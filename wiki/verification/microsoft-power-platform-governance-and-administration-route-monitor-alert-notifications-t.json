@@ -1,0 +1,891 @@
+{
+  "slug": "microsoft-power-platform-governance-and-administration-route-monitor-alert-notifications-t",
+  "roadmapId": 581767,
+  "title": "Power Platform Monitor: route alert notifications to Teams, SMS or work items through a Power Automate trigger",
+  "status": "held",
+  "date": "2026-12-02",
+  "version": 1,
+  "model": "gpt-6.1-sol",
+  "engine": "copilot",
+  "attempts": 1,
+  "standard": "8d9ea11d6387",
+  "writerStandard": "09a7e0bf2292",
+  "verifierVerdict": "hold",
+  "notes": [],
+  "hold": {
+    "reason": "failed",
+    "since": "2026-12-02",
+    "reasons": [
+      "2 blocking findings (claims 45, 46)"
+    ]
+  },
+  "counts": {
+    "claims": 64,
+    "confirmed": 62,
+    "unconfirmed": 0,
+    "contradicted": 2,
+    "blocker": 2,
+    "major": 0,
+    "minor": 1
+  },
+  "summary": "Hold for licensing qualifications: the briefing presents user Premium licences as mandatory without preserving Microsoft's documented capacity-based alternatives. The roadmap facts, preview restrictions and governance operations are supported; the data-policy navigation also stops just before the grouping action.",
+  "claims": [
+    {
+      "n": 1,
+      "where": "front matter: status; What's changing",
+      "type": "record",
+      "claim": "The roadmap status is In development.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"status\": \"In development\", \"statusKey\": \"in-development\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 2,
+      "where": "front matter: targetDate; What's changing; Scope; Open questions",
+      "type": "record",
+      "claim": "General availability is targeted for February CY2027.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"targetDate\": \"February CY2027\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 3,
+      "where": "front matter: previewDate; What's changing; Scope",
+      "type": "record",
+      "claim": "Preview is targeted for November CY2026.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"previewDate\": \"November CY2026\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 4,
+      "where": "front matter: releasePhase",
+      "type": "record",
+      "claim": "The roadmap lists General Availability and Preview release phases.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"releasePhase\": [\"General Availability\", \"Preview\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 5,
+      "where": "front matter: clouds; What's changing; Scope; Open questions",
+      "type": "record",
+      "claim": "The roadmap lists Worldwide (Standard Multi-Tenant), not US Government clouds.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 6,
+      "where": "front matter: platforms; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap lists Web as the platform.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"platforms\": [\"Web\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 7,
+      "where": "front matter: products",
+      "type": "record",
+      "claim": "The roadmap product is Microsoft Power Platform governance and administration.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"products\": [\"Microsoft Power Platform governance and administration\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 8,
+      "where": "front matter: roadmapModified",
+      "type": "record",
+      "claim": "The roadmap modification timestamp is 2026-12-01T23:59:32.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"modified\": \"2026-12-01T23:59:32\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 9,
+      "where": "title; summary; What's changing",
+      "type": "behaviour",
+      "claim": "The When an alert fires trigger on Power Platform for Admins V2 lets custom Monitor alerts start a Power Automate cloud flow.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/monitoring/alerts",
+      "quote": "Use the When an alert fires trigger on the Power Platform for Admins V2 connector to route custom alert notifications through Power Automate to any supported connector-backed destination.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 10,
+      "where": "title; What's changing; Risk assessment",
+      "type": "behaviour",
+      "claim": "A routed alert can be posted to a Microsoft Teams channel.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/monitoring/alerts",
+      "quote": "Bring alerts into the tools your team already uses: post to a Microsoft Teams channel, create Azure DevOps work items, or start a workflow with another connector, such as ServiceNow.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 11,
+      "where": "title; What's changing; Risk assessment",
+      "type": "record",
+      "claim": "A flow can send Monitor alert details as an SMS or text message.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "The flow can send the alert details to any destination that has a connector. For example, it can post to a Microsoft Teams channel, send an SMS or create a work item.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 12,
+      "where": "title; What's changing; Risk assessment",
+      "type": "behaviour",
+      "claim": "A routed alert can create an Azure DevOps work item.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/monitoring/alerts",
+      "quote": "In the No branch of the severity condition, add an Azure DevOps action to create a work item. Configure the Azure DevOps connection, organization, project, and work item type.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 13,
+      "where": "summary; What's changing; Why it matters",
+      "type": "behaviour",
+      "claim": "The flow's connector actions deliver the alert details to supported destinations, including other connected services.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/monitoring/alerts",
+      "quote": "Add the appropriate connector action after the trigger. For example, choose an action to post a message to a Teams channel, create an Azure DevOps work item, or create a record in another connected service.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 14,
+      "where": "front matter: defaultState; summary; Why it matters; rationale: risk",
+      "type": "default",
+      "claim": "Routing is admin-opt-in: an administrator must opt a rule into connector notifications and configure and enable a flow.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/monitoring/alerts",
+      "quote": "Connector: Opts the alert rule into connector notifications. The When an alert fires trigger listens to the rule and starts the flow when the alert fires. ... Save the flow and turn it on.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 15,
+      "where": "What's changing; controls[0].note; Risk assessment; Governance guidance",
+      "type": "behaviour",
+      "claim": "Setting Notification type to Connector opts the rule into connector notifications.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/monitoring/alerts",
+      "quote": "Connector: Opts the alert rule into connector notifications. The When an alert fires trigger listens to the rule and starts the flow when the alert fires.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 16,
+      "where": "What's changing; controls[0].note; Risk assessment; Governance guidance",
+      "type": "behaviour",
+      "claim": "Email and connector sends email to the specified recipients as well as opting the rule into connector notifications.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/monitoring/alerts",
+      "quote": "Email and connector: Sends an email to the specified recipients and also opts the rule into connector notifications, so the trigger starts the flow when the alert fires.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 17,
+      "where": "What's changing; Why it matters; Risk assessment",
+      "type": "behaviour",
+      "claim": "By default each trigger listens to all opted-in custom rules within its connected account's scope.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/monitoring/alerts",
+      "quote": "By default, the trigger listens to all custom alert rules within the connected account's scope that use Connector or Email and connector notifications.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 18,
+      "where": "What's changing; Governance controls",
+      "type": "behaviour",
+      "claim": "The trigger is not bound to a single alert rule; conditions inside the flow narrow the alerts it acts on.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/monitoring/alerts",
+      "quote": "It isn't bound to the rule you just created. To act on only some of those alerts, add conditions after the trigger using information such as severity or alert rule ID.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 19,
+      "where": "What's changing; Governance guidance",
+      "type": "behaviour",
+      "claim": "The alertRuleId body field identifies the rule and can be used to filter notifications.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/monitoring/alerts",
+      "quote": "alertRuleId | Identifier of the alert rule. Use it to filter notifications to a specific rule.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 20,
+      "where": "What's changing; Governance guidance",
+      "type": "behaviour",
+      "claim": "The severity body field can be used in routing conditions.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/monitoring/alerts",
+      "quote": "severity | Severity assigned to the alert. You can optionally use it to route notifications.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 21,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "The alert body carries an identifier for the triggered alert occurrence.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/monitoring/alerts",
+      "quote": "alertId | Identifier of the individual triggered alert occurrence. Use it to distinguish separate firings of the same rule.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 22,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "The alert body carries the evaluated metric.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/monitoring/alerts",
+      "quote": "metric | Metric evaluated by the alert rule.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 23,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "The alert body carries the rule's threshold.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/monitoring/alerts",
+      "quote": "threshold | Threshold configured in the alert rule.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 24,
+      "where": "What's changing; Risk assessment",
+      "type": "behaviour",
+      "claim": "The alert body identifies the affected resources.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/monitoring/alerts",
+      "quote": "affectedResource | Identifiers of the affected resources. Each resource ID corresponds to that resource's metric value and environment.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 25,
+      "where": "What's changing; Risk assessment",
+      "type": "behaviour",
+      "claim": "The alert body associates metric values with affected resources.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/monitoring/alerts",
+      "quote": "metricValues | Metric value reported for each affected resource, paired with that resource's ID and environment.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 26,
+      "where": "What's changing; Risk assessment",
+      "type": "behaviour",
+      "claim": "The alert body includes environment identifiers associated with the affected resources.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/monitoring/alerts",
+      "quote": "environmentId | Environment identifier or context for each affected resource, paired with that resource's ID and metric value.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 27,
+      "where": "What's changing; Risk assessment",
+      "type": "behaviour",
+      "claim": "The alert body includes the tenant ID.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/monitoring/alerts",
+      "quote": "tenantId | Identifier of the tenant associated with the alert.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 28,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "Power Automate notification routing does not change rule evaluation or metric collection cadence.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/monitoring/alerts",
+      "quote": "Routing notifications through Power Automate doesn't change the rule's evaluation cadence or how frequently metrics are collected.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 29,
+      "where": "What's changing; controls[0].note; Risk assessment; Scope",
+      "type": "availability",
+      "claim": "Learn already documents connector-backed alert routing as a preview, despite the roadmap's In development status.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/monitoring/alerts",
+      "quote": "Route alert notifications to any connector-backed destination (preview)",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 30,
+      "where": "What's changing; Risk assessment; Scope; Governance controls; rationale: impact",
+      "type": "role",
+      "claim": "The preview trigger and its connection currently require a tenant-admin account.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/monitoring/alerts",
+      "quote": "The When an alert fires trigger and its Power Platform for Admins V2 connection currently require a tenant-admin account.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 31,
+      "where": "What's changing; Risk assessment; Open questions",
+      "type": "availability",
+      "claim": "Microsoft says environment-admin support for the trigger is coming soon.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/monitoring/alerts",
+      "quote": "Environment-admin support for this trigger is coming soon. Tenant and environment admins can continue to create ordinary alerts.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 32,
+      "where": "What's changing; Scope",
+      "type": "availability",
+      "claim": "Predefined alert rules cannot currently be opted into the trigger.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/monitoring/alerts",
+      "quote": "Predefined alert rules and alerts configured with a 1-hour data review period can't be opted into the When an alert fires trigger at this time.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 33,
+      "where": "What's changing; Scope; controls[0].note",
+      "type": "availability",
+      "claim": "Only 24-hour custom rules, not rules with a 1-hour data review period, can currently opt in.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/monitoring/alerts",
+      "quote": "At the moment, no, only alerts that have a 24-hour data review period can be opted in.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 34,
+      "where": "What's changing; Open questions",
+      "type": "date",
+      "claim": "Learn says Microsoft expects hourly-alert support by January 2027, rather than committing to that date.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/monitoring/alerts",
+      "quote": "We expect to support this functionality for hourly alerts by January 2027.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 35,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "The Power Platform API documents a matching preview On Alert Triggered operation.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/rest/api/power-platform/monitoringhub/monitoring-hub/on-alert-triggered",
+      "quote": "When an alert triggers (preview) Triggers when a daily Power Platform Monitor alert rule fires in your tenant and its notification type is Connector or Email and connector.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 36,
+      "where": "Risk assessment; Governance guidance",
+      "type": "behaviour",
+      "claim": "Creating an eligible rule starts an on-demand evaluation, so validation needs a new firing after the flow is on.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/monitoring/alerts",
+      "quote": "Creating an alert rule starts an on-demand evaluation, so the rule might have fired before you created or turned on the flow. Validate the flow with a new firing after it is on.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 37,
+      "where": "Risk assessment: Security & identity",
+      "type": "behaviour",
+      "claim": "The connector reference lists its OAuth connection as not shareable.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/connectors/powerplatformadminv2/",
+      "quote": "OAuth Connection | OAuth Connection | All regions | Not shareable",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 38,
+      "where": "Risk assessment: Security & identity",
+      "type": "behaviour",
+      "claim": "Power Platform for Admins V2 also exposes Power Platform administrative capabilities.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/connectors/powerplatformadminv2/",
+      "quote": "Unified connector for all administrative capabilities in Microsoft Power Platform",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 39,
+      "where": "Scope; Governance controls",
+      "type": "role",
+      "claim": "Tenant administrators and environment administrators can create and manage ordinary alert rules.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/monitoring/alerts",
+      "quote": "You must be a Tenant administrator or an Environment administrator to create and manage alerts.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 40,
+      "where": "Cost and licensing: Prerequisite cost; Scope; controls[0].note",
+      "type": "availability",
+      "claim": "Custom alerts monitor environments or resources in Managed Environments only.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/monitoring/alerts",
+      "quote": "A custom alert rule for an environment or resource in a Managed Environment, or permission to create one. Custom alerts are available only in Managed Environments.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 41,
+      "where": "Scope: Which alerts",
+      "type": "availability",
+      "claim": "All environment types are supported if they are managed.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/monitoring/alerts",
+      "quote": "All environment types, such as production, sandbox, trial, and developer environment types are supported, but they must be a managed environment.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 42,
+      "where": "Scope: Limits",
+      "type": "behaviour",
+      "claim": "The limit for alert rules with a 24-hour data review period is 50.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/monitoring/alerts",
+      "quote": "You can create up to 10 alert rules with a 1-hour data review period and up to 50 alert rules with a 24-hour data review period for a total of up to 60 alert rules.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 43,
+      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
+      "type": "licensing",
+      "claim": "Power Platform for Admins V2 is Standard class in Power Automate.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/connectors/powerplatformadminv2/",
+      "quote": "Power Automate | Standard | All Power Automate regions",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 44,
+      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
+      "type": "licensing",
+      "claim": "Microsoft 365 seeded licences provide standard-connector cloud-flow rights, subject to the separately described Managed Environment requirement.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/power-automate-licensing/deep-dive-on-specific-license",
+      "quote": "Microsoft 365 (formerly Office 365) / Dynamics 365 Enterprise / Dynamics 365 Professional / Dynamics 365 Team Member ... Those licenses entitle the user to create and run cloud flows with standard connectors.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 45,
+      "where": "Cost and licensing: Where a Premium licence comes in; Governance guidance; rationale: cost",
+      "type": "licensing",
+      "claim": "Using a premium destination connector in an app-independent cloud flow requires a standalone Power Automate Premium user licence.",
+      "status": "contradicted",
+      "source": "https://learn.microsoft.com/power-platform/admin/power-automate-licensing/deep-dive-on-specific-license",
+      "quote": "Allocated to a cloud flow, a Power Automate Process license entitles it to use standard, premium, and custom connectors while being accessed by unlimited users within the organization (regardless of their user license).",
+      "severity": "blocker",
+      "fix": "Qualify the sentence as user-based licensing: 'For a cloud flow running under a user licence and not tied to an app, a premium destination connector requires Power Automate Premium.' Apply the same user-licensing qualification to the premium-destination requirement in Governance guidance and the cost rationale. The cited deep-dive page separately documents Process licensing, so do not present Premium user licensing as the only option."
+    },
+    {
+      "n": 46,
+      "where": "Cost and licensing: Where a Premium licence comes in; Governance guidance; rationale: cost",
+      "type": "licensing",
+      "claim": "Every user running a cloud flow in a Managed Environment must hold one of the listed Premium or qualifying Dynamics 365 Enterprise user licences.",
+      "status": "contradicted",
+      "source": "https://learn.microsoft.com/power-platform/admin/managed-environment-licensing",
+      "quote": "If you use capacity-based licenses, a managed environment must have Power Automate per flow plan such as Flow per business process allocated to it.",
+      "severity": "blocker",
+      "fix": "After the existing Managed Environment user-licence list, add: 'If you use capacity-based licences instead, the Managed Environment must have a Power Automate per flow plan, such as Flow per business process, allocated to it.' In Governance guidance and the cost rationale, replace the unconditional requirement for the flow owner's Premium licence in a Managed Environment with 'a qualifying user licence or allocated per-flow capacity'. This preserves the alternative stated at https://learn.microsoft.com/power-platform/admin/managed-environment-licensing."
+    },
+    {
+      "n": 47,
+      "where": "front matter: licensing.model and licensing.notes",
+      "type": "licensing",
+      "claim": "The mixed licensing model reflects standard-connector seeded entitlements and additional qualifying licensing for premium destinations or Managed Environments.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/power-automate-licensing/deep-dive-on-specific-license",
+      "quote": "Those licenses entitle the user to create and run cloud flows with standard connectors. ... If the cloud flow is isolated and has nothing to do with the application, then a standalone Power Automate Premium must be purchased.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 48,
+      "where": "Risk assessment; Governance guidance; controls[1].governs",
+      "type": "applicability",
+      "claim": "Data policy groups govern which destination connectors can be combined with Power Platform for Admins V2.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/programmability-tutorial-copilot-credit-fabric",
+      "quote": "The environment's data loss prevention (DLP) policy must allow Power Platform for Admins V2 and HTTP with Microsoft Entra ID (preauthorized) in the same group.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 49,
+      "where": "controls[1].note; Risk assessment; Governance controls",
+      "type": "behaviour",
+      "claim": "A Power Automate resource using a Business connector cannot also use a Non-business connector.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/guidance/adoption/dlp-strategy",
+      "quote": "If a Power App or Power Automate resource uses a business connector, it can't use any non-business connector.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 50,
+      "where": "controls[1].scope; Governance controls",
+      "type": "behaviour",
+      "claim": "Data policies apply at environment or tenant level, not per user.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/guidance/adoption/dlp-strategy",
+      "quote": "Policies can't be applied at the user level, only at the environment or tenant level.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 51,
+      "where": "controls[0].ui; Governance controls table",
+      "type": "admin-path",
+      "claim": "The notification setting is reached in the Power Platform admin center through Monitor > Alerts > + Alert rule > Notification type.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/monitoring/alerts",
+      "quote": "In the navigation pane, select Monitor. ... select Alerts. ... Select + Alert rule to create your new alert rule. ... In the Notification type list, select which notification type you'd like this alert to have.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 52,
+      "where": "controls[0].api; Governance controls; Open questions",
+      "type": "absence",
+      "claim": "No Power Platform API or pac CLI operation is documented to create Monitor alert rules or set their notification type.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Power Platform Monitor alert rules create notification type API pac CLI Connector'; 'Power Platform monitoringhub alert rule notification type update create REST API PowerShell'. Opened Monitoring Hub, On Alert Triggered, CLI command groups and pac admin; no rule-write operation.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 53,
+      "where": "controls[1].ui; Governance controls table",
+      "type": "admin-path",
+      "claim": "Security > Settings > Data and privacy > Data policy > + New Policy > Pre-built connectors reaches connector classification in the Power Platform admin center.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/prevent-data-loss",
+      "quote": "In the Pre-built connectors page, review the various attributes and settings you can make on the Assign connectors screen. ... Select one or more pre-built connectors. ... select Move to Business from the top menu bar.",
+      "severity": "minor",
+      "fix": "Complete the path in front matter and the rendered table as 'Security > Settings > Data and privacy > Data policy > + New Policy > Pre-built connectors > connector > Move to Business'. The existing path reaches the correct page but stops before its grouping action."
+    },
+    {
+      "n": 54,
+      "where": "controls[1].api; Governance controls table",
+      "type": "command",
+      "claim": "Add-ConnectorsToPolicy -PolicyName <policy name GUID> -Classification Confidential -Connectors <connector objects> assigns connectors to the policy's Business group.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/microsoft.powerapps.administration.powershell/add-connectorstopolicy",
+      "quote": "Add-ConnectorsToPolicy [-PolicyName] <String> [-Classification] <String> [-Connectors] <Object[]> [[-ApiVersion] <String>] ... The policy name (GUID). ... Allowed values are 'General', 'Confidential', and 'Blocked' (for Non-business, Business, and Blocked, respectively).",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 55,
+      "where": "controls[1].note; Governance controls table",
+      "type": "behaviour",
+      "claim": "The PowerShell classifications Confidential and General mean Business and Non-business respectively.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/microsoft.powerapps.administration.powershell/add-connectorstopolicy",
+      "quote": "Allowed values are 'General', 'Confidential', and 'Blocked' (for Non-business, Business, and Blocked, respectively).",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 56,
+      "where": "controls[2].ui; Governance controls table",
+      "type": "admin-path",
+      "claim": "Manage > Inventory opens the tenant-wide inventory in the Power Platform admin center.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/power-platform-inventory",
+      "quote": "Manage > Inventory: The main inventory page provides a unified view of all resources across your tenant.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 57,
+      "where": "controls[2].api; Governance controls table",
+      "type": "command",
+      "claim": "POST {PowerPlatformAPI url}/resourcequery/resources/query?api-version=2024-10-01 queries Power Platform inventory.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/inventory-api",
+      "quote": "POST {PowerPlatformAPI url}/resourcequery/resources/query?api-version=2024-10-01",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 58,
+      "where": "controls[2].note; Governance guidance: After rollout",
+      "type": "behaviour",
+      "claim": "Cloud-flow inventory exposes the connector that starts the flow in properties.trigger, enabling discovery of flows started by Power Platform for Admins V2.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/inventory-schema",
+      "quote": "properties.trigger | string | The connector that initiates the flow. Empty when the trigger isn't connector-based (for example, recurrence or manual).",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 59,
+      "where": "controls[2].note",
+      "type": "behaviour",
+      "claim": "The inventory grids show a Connectors column.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/power-platform-inventory",
+      "quote": "In the Power Platform admin center, this data appears as a Connectors column across the inventory grids: the unified Manage > Inventory page as well as the resource-specific views under Copilot Studio, Power Apps, and Power Automate.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 60,
+      "where": "controls[2].note; Governance controls",
+      "type": "behaviour",
+      "claim": "The inventory API requires delegated user authentication and does not support service principals.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/inventory-api",
+      "quote": "The inventory API currently supports only delegated user authentication. ... The API doesn't support app-only authentication through a service principal or managed identity.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 61,
+      "where": "Governance controls",
+      "type": "behaviour",
+      "claim": "The Monitoring Hub operation group lists only On Alert Triggered, an alert-reading rather than rule-setting operation.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/rest/api/power-platform/monitoringhub/monitoring-hub/on-alert-triggered",
+      "quote": "GET https://api.powerplatform.com/monitoringhub/powerplatform/triggeredAlerts/poll ... Successful request. The response contains one or more alert events.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 62,
+      "where": "Risk assessment: Autonomy & actions",
+      "type": "behaviour",
+      "claim": "An enabled alert-triggered flow can automatically execute notification or workflow actions when an opted-in rule fires.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/monitoring/alerts",
+      "quote": "The When an alert fires trigger listens to the rule and starts the flow when the alert fires. ... Add the appropriate connector action after the trigger.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 63,
+      "where": "controls[2].note",
+      "type": "behaviour",
+      "claim": "The inventory query provides read-only visibility rather than changing alert routing.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/inventory-api",
+      "quote": "The inventory API allows you to execute structured queries against Azure Resource Graph using a POST request with a query specification in the request body.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 64,
+      "where": "What's changing; Why it matters",
+      "type": "record",
+      "claim": "The roadmap describes this change as extending Monitor alert delivery beyond email.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Power Platform Monitor alerts no longer have to reach your team only by email.",
+      "severity": null,
+      "fix": null
+    }
+  ],
+  "precheck": {
+    "at": "2026-12-02T06:01:54.791Z",
+    "summary": {
+      "links": 15,
+      "unreachable": 0,
+      "uiPaths": 3,
+      "uiPathsWithMissingWords": 0,
+      "apiCalls": 2,
+      "apiCallsNotOnPage": 0,
+      "roadmapDrift": 0
+    },
+    "linkChecks": [
+      {
+        "url": "https://www.microsoft.com/microsoft-365/roadmap?id=581767",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/power-platform/admin/monitoring/alerts",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/connectors/powerplatformadminv2/",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/rest/api/power-platform/monitoringhub/monitoring-hub/on-alert-triggered",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/rest/api/power-platform/monitoringhub/monitoring-hub",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/power-platform/admin/power-automate-licensing/deep-dive-on-specific-license",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/power-platform/admin/managed-environment-licensing",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/power-platform/guidance/adoption/dlp-strategy",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/power-platform/admin/programmability-tutorial-copilot-credit-fabric",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/power-platform/admin/inventory-schema",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/power-platform/admin/prevent-data-loss",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/powershell/module/microsoft.powerapps.administration.powershell/add-connectorstopolicy",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/power-platform/admin/power-platform-inventory",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/power-platform/admin/inventory-api",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/power-platform/admin/power-automate-licensing/deep-dive-on-specific-license#power-automate-seeded-licenses",
+        "ok": true,
+        "status": 200
+      }
+    ],
+    "controlChecks": [
+      {
+        "index": 0,
+        "side": "ui",
+        "governs": "Which alert rules send their firings to the When an alert fires trigger (notification type)",
+        "docs": "https://learn.microsoft.com/power-platform/admin/monitoring/alerts",
+        "reachable": true,
+        "segments": [
+          "Monitor",
+          "Alerts",
+          "+ Alert rule",
+          "Notification type"
+        ],
+        "missing": []
+      },
+      {
+        "index": 1,
+        "side": "ui",
+        "governs": "Which connectors a flow can combine with Power Platform for Admins V2 (data policy group)",
+        "docs": "https://learn.microsoft.com/power-platform/admin/prevent-data-loss",
+        "reachable": true,
+        "segments": [
+          "Security",
+          "Settings",
+          "Data and privacy",
+          "Data policy",
+          "+ New Policy",
+          "Pre-built connectors"
+        ],
+        "missing": []
+      },
+      {
+        "index": 1,
+        "side": "api",
+        "governs": "Which connectors a flow can combine with Power Platform for Admins V2 (data policy group)",
+        "docs": "https://learn.microsoft.com/powershell/module/microsoft.powerapps.administration.powershell/add-connectorstopolicy",
+        "reachable": true,
+        "token": "Add-ConnectorsToPolicy",
+        "found": true
+      },
+      {
+        "index": 2,
+        "side": "ui",
+        "governs": "Which cloud flows are started by the Power Platform for Admins V2 connector",
+        "docs": "https://learn.microsoft.com/power-platform/admin/power-platform-inventory",
+        "reachable": true,
+        "segments": [
+          "Manage",
+          "Inventory"
+        ],
+        "missing": []
+      },
+      {
+        "index": 2,
+        "side": "api",
+        "governs": "Which cloud flows are started by the Power Platform for Admins V2 connector",
+        "docs": "https://learn.microsoft.com/power-platform/admin/inventory-api",
+        "reachable": true,
+        "token": "POST {PowerPlatformAPI",
+        "found": true
+      }
+    ],
+    "roadmapDrift": []
+  },
+  "history": []
+}

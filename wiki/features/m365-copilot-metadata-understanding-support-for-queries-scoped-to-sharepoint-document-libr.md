@@ -106,15 +106,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 61 statements not yet confirmed"
   - date: "2026-12-01"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 54 statements not yet confirmed"
+  - date: "2026-12-02"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 60 statements not yet confirmed"
 version: 3
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-01"
+  date: "2026-12-02"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 54
-  confirmed: 53
+  claims: 60
+  confirmed: 59
   unconfirmed: 0
   contradicted: 1
   attempts: 0
@@ -208,10 +210,10 @@ cost: Low. Microsoft publishes no separate licence or meter for this feature; it
 impact: Low. Only users who attach a library or folder, or give its URL, in Copilot on the web notice, as better-targeted answers.
 -->
 
-<!-- verifier-findings (2026-12-01, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-02, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[2].ui; Governance controls table / admin-path: Restricted Content Discovery is at SharePoint admin center > Sites > Active sites > site > Settings > Restrict content from Microsoft Copilot. | Found: In the SharePoint admin center, expand Sites and select Active sites. ... Open the Settings tab, and then turn Restrict content from Microsoft Copilot on. | Fix: Keep the cited path. Add to controls[2].note: 'Microsoft's readiness guide instead labels this setting Restrict content discovery.' Cite https://learn.microsoft.com/sharepoint/get-ready-copilot-sharepoint-advanced-management#step-3-prevent-accidental-oversharing, which says 'Under Restrict content discovery, select On.' | Source: https://learn.microsoft.com/sharepoint/restricted-content-discovery
-- [supported, minor] controls[2].governs and note; Governance guidance: At rollout / applicability: Restricted Content Discovery limits site-content discovery in organization-wide search and Microsoft Copilot responses. | Found: Restricted Content Discovery helps you limit discovery of content from specific SharePoint sites, including recently interacted files, in organization-wide search results and Microsoft Copilot responses | Fix: Add to controls[2].note: 'Microsoft's Restricted Content Discovery page includes recently interacted files, but its Copilot Search FAQ describes an exception for recent interaction.' Cite https://learn.microsoft.com/copilot/manage/copilot-search-faq#how-can-i-manage-what-information-microsoft-copilot-search-can-find, which says 'unless a user had a recent interaction.' | Source: https://learn.microsoft.com/sharepoint/restricted-content-discovery
-- [contradicted, minor] Governance guidance: Before rollout; Governance controls table / consistency: The checklist tells readers to check site search visibility, but that control has no row in the controls table. | Found: Check ... or the site for Allow this site to appear in Search results. Table rows: library search visibility; column search exclusion; Restricted Content Discovery; tenant-wide metadata switch. | Fix: Remove ', or the site for **Allow this site to appear in Search results**' from the Before rollout checklist bullet. Keep the site-level search setting in the controls notes; do not add a row.
+- [supported, minor] controls[2].ui; Governance controls table / admin-path: Restricted Content Discovery is at SharePoint admin center > Sites > Active sites > site > Settings > Restrict content from Microsoft Copilot. | Found: In the SharePoint admin center, expand Sites and select Active sites. 2. Select the site you want to configure. 3. Open the Settings tab, and then turn Restrict content from Microsoft Copilot on. | Fix: Keep the cited path. Add to controls[2].note: 'Microsoft's readiness guide instead calls this setting Restrict content discovery.' Cite https://learn.microsoft.com/sharepoint/get-ready-copilot-sharepoint-advanced-management#step-3-prevent-accidental-oversharing, which says 'Under Restrict content discovery, select On.' | Source: https://learn.microsoft.com/sharepoint/restricted-content-discovery
+- [supported, minor] controls[2].governs and note; Governance guidance: At rollout; Governance controls table / applicability: Restricted Content Discovery limits site-content discovery in organization-wide search and Microsoft Copilot responses. | Found: Restricted Content Discovery helps you limit discovery of content from specific SharePoint sites, including recently interacted files, in organization-wide search results and Microsoft Copilot responses while those reviews are taking place. | Fix: Add to controls[2].note: 'The Restricted Content Discovery page includes recently interacted files, but Microsoft's Copilot Search management page says an exception applies when a user owns or has recently interacted with content on those sites.' Cite https://learn.microsoft.com/copilot/manage/copilot-search-manage#manage-access-to-files-and-sites. | Source: https://learn.microsoft.com/sharepoint/restricted-content-discovery
+- [contradicted, minor] Governance guidance: Before rollout; Governance controls table / consistency: The checklist asks readers to check site search visibility, but that control has no row in the controls table. | Found: Checklist: 'or the site for Allow this site to appear in Search results'. Table: library search visibility; column search exclusions; Restricted Content Discovery; tenant-wide metadata switch. | Fix: Remove ', or the site for **Allow this site to appear in Search results**' from the Before rollout checklist bullet. Keep the existing site-setting explanation in Governance controls; do not add a row.
 -->

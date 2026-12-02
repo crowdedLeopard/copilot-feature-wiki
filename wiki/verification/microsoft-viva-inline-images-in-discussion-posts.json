@@ -1,0 +1,664 @@
+{
+  "slug": "microsoft-viva-inline-images-in-discussion-posts",
+  "roadmapId": 581740,
+  "title": "Viva Engage: inline images in the body of discussion posts",
+  "status": "held",
+  "date": "2026-12-02",
+  "version": 1,
+  "model": "gpt-6.1-sol",
+  "engine": "copilot",
+  "attempts": 1,
+  "standard": "8d9ea11d6387",
+  "writerStandard": "09a7e0bf2292",
+  "verifierVerdict": "hold",
+  "notes": [],
+  "hold": {
+    "reason": "failed",
+    "since": "2026-12-02",
+    "reasons": [
+      "5 blocking findings (claims 20, 23, 32, 33, 44)"
+    ]
+  },
+  "counts": {
+    "claims": 48,
+    "confirmed": 42,
+    "unconfirmed": 1,
+    "contradicted": 5,
+    "blocker": 5,
+    "major": 1,
+    "minor": 0
+  },
+  "summary": "Hold: both conversation-setting paths omit the Edit step needed to reach the settings. The storage guidance also omits Microsoft's exception for tenants with multiple Engage networks and the different attachment-folder name in older communities.",
+  "claims": [
+    {
+      "n": 1,
+      "where": "summary; What's changing; Scope; rationale: impact",
+      "type": "record",
+      "claim": "Microsoft plans to let Viva Engage users insert images within the body of discussion posts alongside text.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Users will be able to insert images directly within the body of a post, alongside text",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 2,
+      "where": "summary; What's changing; rationale: risk",
+      "type": "record",
+      "claim": "The roadmap contrasts inline placement with images appearing only as attachments at the bottom.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "rather than having images appear only as attachments at the bottom.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 3,
+      "where": "front matter: status; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap status is In development.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"status\": \"In development\", \"statusKey\": \"in-development\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 4,
+      "where": "front matter: targetDate; What's changing; Scope",
+      "type": "record",
+      "claim": "General availability is targeted for January CY2027.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"targetDate\": \"January CY2027\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 5,
+      "where": "front matter: releasePhase; What's changing; Scope",
+      "type": "record",
+      "claim": "The listed release phase is General Availability.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"releasePhase\": [\"General Availability\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 6,
+      "where": "front matter: clouds; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap lists Worldwide (Standard Multi-Tenant).",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 7,
+      "where": "front matter: platforms; What's changing; Scope; Open questions",
+      "type": "record",
+      "claim": "Web is the only platform listed in the roadmap record.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"platforms\": [\"Web\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 8,
+      "where": "front matter: previewDate",
+      "type": "record",
+      "claim": "The record gives no preview date.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"previewDate\": null",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 9,
+      "where": "front matter: roadmapModified",
+      "type": "record",
+      "claim": "The roadmap modification timestamp is 2026-12-01T23:59:32.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"modified\": \"2026-12-01T23:59:32\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 10,
+      "where": "front matter: products, roadmapId; title",
+      "type": "record",
+      "claim": "Roadmap item 581740 concerns Microsoft Viva inline images in discussion posts.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"id\": 581740, \"title\": \"Microsoft Viva: Inline images in discussion posts\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 11,
+      "where": "front matter: defaultState; What's changing; Why it matters; Open questions",
+      "type": "absence",
+      "claim": "Microsoft has not stated the feature's default state on arrival.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Viva Engage inline images discussion posts default admin switch File uploads storage existing posts prerequisites licensing meter; read the roadmap, conversation settings, tenant configuration and setup. No inline-image default was stated.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 12,
+      "where": "front matter: licensing.model; Cost and licensing; rationale: cost",
+      "type": "licensing",
+      "claim": "The included licensing model uses the existing Viva Engage Core entitlement for this option within discussions.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/engage/setup",
+      "quote": "Viva Engage Core or Yammer enterprise | Engage core experiences and the Answers in Viva core experiences Examples: Communities, storyline | Microsoft 365",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 13,
+      "where": "front matter: licensing.notes; Cost and licensing",
+      "type": "licensing",
+      "claim": "Assigning a bundled Microsoft 365 subscription such as Microsoft 365 Enterprise gives the user a Viva Engage Core license.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/engage/manage-engage-licenses-microsoft-365",
+      "quote": "When you assign user licenses as part of a bundled Microsoft 365 subscription plan, such as Microsoft 365 Enterprise, the user receives a Viva Engage Core license.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 14,
+      "where": "front matter: licensing.notes; Cost and licensing",
+      "type": "licensing",
+      "claim": "The service description lists discussions for Small Business, Enterprise and Education.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/office365/servicedescriptions/viva-engage-service-description/viva-engage-service-description",
+      "quote": "Feature | Small Business | Enterprise | Education ... Discussions, Polls, Praise, Announcements, and Questions | Yes | Yes | Yes",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 15,
+      "where": "Cost and licensing; rationale: cost",
+      "type": "licensing",
+      "claim": "Viva Engage is available to all Microsoft 365 or Office 365 enterprise and frontline plan users.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/office365/servicedescriptions/microsoft-viva-service-description",
+      "quote": "Viva Engage is available to all Microsoft 365 or Office 365 enterprise and frontline plan users.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 16,
+      "where": "front matter: licensing.notes; Cost and licensing",
+      "type": "absence",
+      "claim": "No license specific to inline images is published.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Viva Engage \"inline images\" licensing pricing meter prerequisites default; opened setup, Manage Viva Engage Core user licenses and the Viva and Engage service descriptions. They give product entitlements, not an inline-image license.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 17,
+      "where": "Cost and licensing: Meter",
+      "type": "absence",
+      "claim": "Microsoft documents no meter for inline images in discussion posts.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Viva Engage \"inline images\" licensing pricing meter prerequisites default; opened setup and the Viva, Engage and Engage Features service descriptions. No inline-image meter was found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 18,
+      "where": "What's changing; front matter: confidence",
+      "type": "absence",
+      "claim": "Learn does not yet describe this feature, leaving the roadmap as the feature-specific description.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Viva Engage \"inline images\"; opened Engage Features, conversation settings, tenant configuration, setup and file storage. Results described existing attachments or unrelated Teams inline images, not this feature.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 19,
+      "where": "summary",
+      "type": "absence",
+      "claim": "No administrator action has been announced for this feature.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Viva Engage inline images discussion posts storage antivirus prerequisites license price default rollout admin action; read the roadmap, tenant configuration, conversation settings and setup. No feature-specific admin action was found; no Message Center post was supplied.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 20,
+      "where": "controls[0].ui; Governance controls table",
+      "type": "admin-path",
+      "claim": "File uploads is reached through Setup and configuration > Tenant settings > Conversation settings > File uploads.",
+      "status": "contradicted",
+      "source": "https://learn.microsoft.com/viva/engage/report-conversation-overview",
+      "quote": "In the Tenant settings page, under Conversation settings, select Edit. ... In the Conversation settings page, enable the Report conversations toggle.",
+      "severity": "blocker",
+      "fix": "Insert the required Edit selection: 'Setup and configuration > Tenant settings > Conversation settings > Edit > File uploads' in controls[0].ui.path and the rendered table. Add https://learn.microsoft.com/viva/engage/report-conversation-overview to sources for the route into Conversation settings; keep the existing docs link for File uploads."
+    },
+    {
+      "n": 21,
+      "where": "controls[0].api; Governance controls table and prose",
+      "type": "absence",
+      "claim": "No documented automation operation sets the File uploads conversation setting.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Viva Engage \"File uploads\" \"Report conversations\" PowerShell Graph API configuration; Viva Engage tenant conversation settings automate PowerShell file uploads report conversations API. Opened conversation settings and Graph Engage overview; neither supplies such an operation.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 22,
+      "where": "controls[1]; What's changing; Governance controls table; Open questions",
+      "type": "absence",
+      "claim": "No tenant-wide UI or API switch specific to inline images in discussion posts is documented.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Viva Engage inline images discussion posts default admin switch File uploads storage existing posts prerequisites licensing meter; opened tenant configuration, conversation settings, setup and Graph Engage overview. No inline-image switch was found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 23,
+      "where": "controls[2].ui; Governance controls table",
+      "type": "admin-path",
+      "claim": "Report conversations is reached through Setup and configuration > Tenant settings > Conversation settings > Report conversations.",
+      "status": "contradicted",
+      "source": "https://learn.microsoft.com/viva/engage/report-conversation-overview",
+      "quote": "In the Tenant settings page, under Conversation settings, select Edit. ... In the Conversation settings page, enable the Report conversations toggle.",
+      "severity": "blocker",
+      "fix": "Replace the path in controls[2].ui.path and the table with 'Setup and configuration > Tenant settings > Conversation settings > Edit > Report conversations'. Add https://learn.microsoft.com/viva/engage/report-conversation-overview to sources; the existing docs page still documents the control itself."
+    },
+    {
+      "n": 24,
+      "where": "controls[2].api; Governance controls table and prose",
+      "type": "absence",
+      "claim": "No documented automation operation sets Report conversations.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Viva Engage \"File uploads\" \"Report conversations\" PowerShell Graph API configuration; Viva Engage tenant conversation settings automate PowerShell file uploads report conversations API. Opened Report a Viva Engage conversation, conversation settings and Graph Engage overview.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 25,
+      "where": "controls[0].note; controls[2].note; Scope: Roles; Governance controls",
+      "type": "role",
+      "claim": "Configuring these tenant conversation settings requires Engage administrator privileges.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/engage/configure-your-viva-engage-network/configure-viva-engage",
+      "quote": "Configuring the Viva Engage tenant requires Engage administrator privileges.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 26,
+      "where": "controls[0].scope; controls[2].scope; Governance controls",
+      "type": "applicability",
+      "claim": "File uploads and Report conversations are tenant-wide conversation settings.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/engage/configure-your-viva-engage-network/configure-viva-engage",
+      "quote": "Tenant settings cover the following Engage capabilities: ... Conversation settings | Management settings for features of all Engage conversations.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 27,
+      "where": "Governance guidance: Before rollout",
+      "type": "behaviour",
+      "claim": "File uploads offers Allow all files, Allow only images and videos, and Disable uploads.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/engage/configure-your-viva-engage-network/engage-conversation-settings",
+      "quote": "Allow all files: users can attach and upload files in any format; Allow only images and videos. users can attach and upload images and videos. ... Disable uploads. Users can't attach files, including images and videos.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 28,
+      "where": "controls[0].governs; Why it matters; Governance controls",
+      "type": "applicability",
+      "claim": "File uploads controls users attaching files, images and videos in their Engage posting experience.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/engage/configure-your-viva-engage-network/engage-conversation-settings",
+      "quote": "Engage users can attach files, including images and videos, to posts and replies. ... The File uploads setting only affects user actions for file uploads as part of their Viva Engage posting experience.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 29,
+      "where": "controls[0].note; Why it matters; Open questions",
+      "type": "absence",
+      "claim": "Microsoft has not specified whether File uploads governs the new inline-image mechanism.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Viva Engage inline images discussion posts default admin switch File uploads storage existing posts prerequisites licensing meter; Viva Engage \"inline images\". Opened conversation settings and tenant configuration. The documented scope is file uploads; the new mechanism is not described.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 30,
+      "where": "controls[2].governs; Governance guidance; Governance controls",
+      "type": "behaviour",
+      "claim": "Report conversations enables users to report conversations and comments that violate organizational policies.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/engage/configure-your-viva-engage-network/engage-conversation-settings",
+      "quote": "Admins can enable network users to report conversations and comments that don't follow organizational guidelines or policies.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 31,
+      "where": "controls[2].note; Governance controls table",
+      "type": "default",
+      "claim": "Report conversations is off by default.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/engage/configure-your-viva-engage-network/engage-conversation-settings",
+      "quote": "Report conversations | Off by default.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 32,
+      "where": "Risk assessment: Data exposure; Open questions",
+      "type": "behaviour",
+      "claim": "Community post attachments are stored in the community's SharePoint library without qualification.",
+      "status": "contradicted",
+      "source": "https://learn.microsoft.com/viva/engage/get-started-with-viva-engage/file-storage",
+      "quote": "Exception: A single Microsoft 365 tenant that owns multiple Viva Engage networks stores file attachments directly in Viva Engage cloud storage.",
+      "severity": "blocker",
+      "fix": "Qualify the community-storage statement: 'Community post attachments are normally stored in the community's SharePoint library; a Microsoft 365 tenant with multiple Viva Engage networks stores file attachments directly in Viva Engage cloud storage.' Apply the same qualification to the attachment-storage premise in Open questions."
+    },
+    {
+      "n": 33,
+      "where": "Risk assessment: Data exposure; Open questions",
+      "type": "behaviour",
+      "claim": "Storyline attachments are stored in the author's OneDrive without qualification.",
+      "status": "contradicted",
+      "source": "https://learn.microsoft.com/viva/engage/get-started-with-viva-engage/file-storage",
+      "quote": "Storyline posts use a hidden library to store files on the creator's OneDrive. Exception: A single Microsoft 365 tenant that owns multiple Viva Engage networks stores file attachments directly in Viva Engage cloud storage.",
+      "severity": "blocker",
+      "fix": "Qualify the storyline-storage statement: 'Storyline attachments are normally stored in a hidden library in the author's OneDrive; Microsoft documents an exception for tenants with multiple Viva Engage networks, which store file attachments in Viva Engage cloud storage.' Retain that exception wherever the attachment-storage premise is repeated."
+    },
+    {
+      "n": 34,
+      "where": "Why it matters; Risk assessment; Cost and licensing; Open questions",
+      "type": "absence",
+      "claim": "Microsoft has not documented the storage location for the new inline images.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Viva Engage inline images discussion posts storage antivirus prerequisites license price default rollout admin action; Viva Engage \"inline images\". Opened file storage and conversation settings; these describe attachments, not storage for the new inline-image mechanism.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 35,
+      "where": "Risk assessment: Security & identity",
+      "type": "behaviour",
+      "claim": "Uploaded attachments are automatically checked for viruses.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/engage/configure-your-viva-engage-network/engage-conversation-settings",
+      "quote": "All uploaded files are automatically checked for viruses.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 36,
+      "where": "Risk assessment: Security & identity",
+      "type": "absence",
+      "claim": "Whether virus scanning applies to the new inline-image mechanism is not documented.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Viva Engage inline images discussion posts storage antivirus prerequisites license price default rollout admin action; opened conversation settings and file storage. Scanning is documented for uploaded files, but no source describes how inline images are supplied or scanned.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 37,
+      "where": "Risk assessment: Data exposure; Open questions",
+      "type": "applicability",
+      "claim": "SharePoint storage provides eDiscovery and data loss protection for Engage uploaded files stored there.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/engage/get-started-with-viva-engage/file-storage",
+      "quote": "SharePoint has a rich set of security and compliance features for uploaded files in Viva Engage groups. Features include eDiscovery, data loss protection, and in-geo residence for files at rest.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 38,
+      "where": "Risk assessment: Security & identity",
+      "type": "record",
+      "claim": "The roadmap description announces image placement, not new identity, sign-in or permission behavior.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Viva Engage is introducing support for inline images in discussion posts, making it easier to create rich, visually engaging conversations.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 39,
+      "where": "Risk assessment: Autonomy & actions",
+      "type": "record",
+      "claim": "The announced action is a user inserting an image, not autonomous action.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Users will be able to insert images directly within the body of a post, alongside text",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 40,
+      "where": "Risk assessment: Data exposure; rationale: risk",
+      "type": "behaviour",
+      "claim": "Inline images reach the same existing community or storyline audience as the post.",
+      "status": "unsupported",
+      "source": null,
+      "quote": "Searched: Viva Engage \"inline images\" \"audience\"; opened Engage Features, conversation settings and file storage, and read the roadmap. These describe post destinations or image placement but do not state inline-image access boundaries.",
+      "severity": "major",
+      "fix": "Remove 'Inline images reach the post's existing audience, such as a community or a storyline.' Replace the risk rationale with 'Low. Users can already attach images to Engage posts; the roadmap describes a change to image placement within a post.'"
+    },
+    {
+      "n": 41,
+      "where": "Why it matters",
+      "type": "absence",
+      "claim": "No source says existing posts or attachments will change.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Viva Engage inline images discussion posts default admin switch File uploads storage existing posts prerequisites licensing meter; read the roadmap and opened Engage Features, conversation settings and file storage. No migration or modification of existing posts was described.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 42,
+      "where": "Scope: Prerequisites",
+      "type": "absence",
+      "claim": "No feature-specific prerequisite beyond access to Viva Engage is published.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Viva Engage \"inline images\" licensing pricing meter prerequisites default; opened setup and Engage Features. Product prerequisites and licensing are documented, but no additional prerequisite specific to inline images was found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 43,
+      "where": "Cost and licensing: Indirect costs",
+      "type": "cost",
+      "claim": "Attachments stored in SharePoint or OneDrive use storage in those services.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/engage/get-started-with-viva-engage/file-storage",
+      "quote": "Community posts store attachment files in the document library that backs up the community. Storyline posts use a hidden library to store files on the creator's OneDrive.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 44,
+      "where": "Governance guidance: At rollout",
+      "type": "admin-path",
+      "claim": "The community attachment folder to inspect is Documents > Apps > Viva Engage.",
+      "status": "contradicted",
+      "source": "https://learn.microsoft.com/viva/engage/get-started-with-viva-engage/file-storage",
+      "quote": "For communities residing in Yammer before it became Viva Engage, folders that store attachments to community posts are labeled Yammer instead of Viva Engage.",
+      "severity": "blocker",
+      "fix": "Replace the inspection bullet with 'For a community whose attachments are stored in SharePoint, check whether an inline image is saved under Documents > Apps > Viva Engage; for communities that predate the change from Yammer, the attachment folder is named Yammer instead of Viva Engage.'"
+    },
+    {
+      "n": 45,
+      "where": "Governance controls",
+      "type": "applicability",
+      "claim": "File uploads does not affect users uploading files through a community's Files tab.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/engage/configure-your-viva-engage-network/engage-conversation-settings",
+      "quote": "It doesn't affect users' ability to upload files in the Viva Engage community's Files tab.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 46,
+      "where": "Governance controls",
+      "type": "behaviour",
+      "claim": "Disabling uploads does not affect files already uploaded.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/engage/configure-your-viva-engage-network/engage-conversation-settings",
+      "quote": "Disabling uploads doesn't affect existing uploaded files.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 47,
+      "where": "Governance controls",
+      "type": "applicability",
+      "claim": "SharePoint document-library policies take precedence over Engage settings for files, images and videos.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/engage/get-started-with-viva-engage/file-storage",
+      "quote": "Policies in SharePoint's document libraries take precedence over settings for files, images, and videos in Viva Engage.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 48,
+      "where": "Governance controls",
+      "type": "behaviour",
+      "claim": "The Microsoft Graph Viva Engage API documents operations for communities and roles.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/api/resources/engagement-api-overview?view=graph-rest-1.0",
+      "quote": "The Microsoft Graph API enables apps to manage communities and roles in Viva Engage.",
+      "severity": null,
+      "fix": null
+    }
+  ],
+  "precheck": {
+    "at": "2026-12-02T06:01:59.168Z",
+    "summary": {
+      "links": 10,
+      "unreachable": 0,
+      "uiPaths": 2,
+      "uiPathsWithMissingWords": 2,
+      "apiCalls": 0,
+      "apiCallsNotOnPage": 0,
+      "roadmapDrift": 0
+    },
+    "linkChecks": [
+      {
+        "url": "https://www.microsoft.com/microsoft-365/roadmap?id=581740",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/viva/engage/configure-your-viva-engage-network/engage-conversation-settings",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/viva/engage/configure-your-viva-engage-network/configure-viva-engage",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/viva/engage/get-started-with-viva-engage/file-storage",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/viva/engage/setup",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/office365/servicedescriptions/microsoft-viva-service-description",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/office365/servicedescriptions/viva-engage-service-description/viva-engage-service-description",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/office365/servicedescriptions/microsoft-viva-engage-features",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/graph/api/resources/engagement-api-overview?view=graph-rest-1.0",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/viva/engage/manage-engage-licenses-microsoft-365",
+        "ok": true,
+        "status": 200
+      }
+    ],
+    "controlChecks": [
+      {
+        "index": 0,
+        "side": "ui",
+        "governs": "Which files, images and videos users can attach to Engage posts and replies",
+        "docs": "https://learn.microsoft.com/viva/engage/configure-your-viva-engage-network/engage-conversation-settings",
+        "reachable": true,
+        "segments": [
+          "Setup and configuration",
+          "Tenant settings",
+          "Conversation settings",
+          "File uploads"
+        ],
+        "missing": [
+          "Setup and configuration",
+          "Tenant settings"
+        ]
+      },
+      {
+        "index": 2,
+        "side": "ui",
+        "governs": "Whether users can report conversations and comments to admins",
+        "docs": "https://learn.microsoft.com/viva/engage/configure-your-viva-engage-network/engage-conversation-settings",
+        "reachable": true,
+        "segments": [
+          "Setup and configuration",
+          "Tenant settings",
+          "Conversation settings",
+          "Report conversations"
+        ],
+        "missing": [
+          "Setup and configuration",
+          "Tenant settings"
+        ]
+      }
+    ],
+    "roadmapDrift": []
+  },
+  "history": []
+}

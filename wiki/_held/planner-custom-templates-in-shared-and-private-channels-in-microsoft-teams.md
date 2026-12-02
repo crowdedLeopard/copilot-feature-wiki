@@ -40,8 +40,14 @@ sources:
   - title: "Manage the Planner app for your organization in Microsoft Teams"
     url: "https://learn.microsoft.com/microsoftteams/manage-planner-app"
     kind: "learn"
-  - title: "Whether the Planner app is available in Teams (coarse alternative) (PowerShell)"
+  - title: "Update-M365TeamsApp"
     url: "https://learn.microsoft.com/powershell/module/microsoftteams/update-m365teamsapp"
+    kind: "learn"
+  - title: "Shared channels in Microsoft Teams"
+    url: "https://learn.microsoft.com/microsoftteams/shared-channels"
+    kind: "learn"
+  - title: "Security, privacy, and compliance in Microsoft Planner"
+    url: "https://learn.microsoft.com/planner/planner-security-privacy-compliance"
     kind: "learn"
 videos: []
 related: ["planner-tab-support-for-shared-and-private-channels-in-microsoft-teams-in-gcc-gcc-h-and-do","microsoft-teams-private-channels-increased-limits-and-transition-to-group-compliance","ediscovery"]
@@ -65,11 +71,8 @@ controls:
       surface: "Teams admin center"
       path: "Teams apps > Manage apps > Planner > Block"
       docs: "https://learn.microsoft.com/microsoftteams/manage-planner-app"
-    api:
-      kind: "powershell"
-      call: "Update-M365TeamsApp -Id <app id> -IsBlocked $true"
-      docs: "https://learn.microsoft.com/powershell/module/microsoftteams/update-m365teamsapp"
-    note: "Removes Planner from Teams for the whole organisation; not specific to templates or channels."
+    api: null
+    note: "Organisation-wide; not specific to templates or channels. The Update-M365TeamsApp reference describes its -IsBlocked $true example as unblocking the app; use the Teams admin center Block action until that is clarified."
 confidence: "medium"
 created: "2026-12-02"
 updated: "2026-12-02"
@@ -79,19 +82,23 @@ changes:
     note: "New briefing: custom templates for Planner in Teams shared and private channels, with the channel Planner tab switch and template storage rules."
   - date: "2026-12-02"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 51 statements contradicted, 2 unconfirmed; taken offline until corrected"
-version: 1
+  - date: "2026-12-02"
+    note: "Corrected: removed the Update-M365TeamsApp blocking command, whose reference describes -IsBlocked $true as unblocking; narrowed the channel-plan check and the autonomy statement; added shared-channel and Planner security sources."
+  - date: "2026-12-02"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 53 statements contradicted, 0 unconfirmed; taken offline until corrected"
+version: 2
 verification:
   status: "held"
   date: "2026-12-02"
-  version: 1
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 51
-  confirmed: 48
-  unconfirmed: 2
+  claims: 53
+  confirmed: 52
+  unconfirmed: 0
   contradicted: 1
-  attempts: 1
-  hash: "727d2ed6852480b175f399d368cef9d8"
+  attempts: 2
+  hash: "05edded90e54d7b87a3641cfed8f9960"
 ---
 
 ## What's changing
@@ -118,7 +125,7 @@ Microsoft has not stated what happens on arrival. No source says existing plans 
 - Shared channels can include people from other organisations. The Learn page says external users cannot access or use a group template by default, but does not address shared channel members from another tenant.
 
 **Autonomy & actions**
-- No change: templates are created and applied by users; nothing runs on its own.
+- The roadmap describes users creating, publishing and reusing templates.
 
 **Change & support**
 - Users may expect premium plan templates in channels; the custom template page says premium plans are not currently supported.
@@ -141,13 +148,13 @@ The service description publishes no meter for templates. The indirect cost is a
 ## Governance guidance
 
 ### Before rollout
-- Check the current value of `AllowTeamsChannelContainerAccess` with `Get-PlannerConfiguration` to know whether channel plans, and so channel templates, are available in your tenant.
+- Check the current value of `AllowTeamsChannelContainerAccess` with `Get-PlannerConfiguration` to know whether channel plans are enabled in your tenant.
 - Identify shared channels with members from other organisations whose owners use Planner tabs, and tell them a template may copy task notes and attachments.
 - Tell records management that Microsoft lists plans in shared and private channels as unsupported for Purview eDiscovery content search and legal hold.
 
 ### At rollout
 - Tell channel owners that premium plans cannot be published as templates.
-- Search SharePoint for `*.plat` files to see where templates are being saved once the feature arrives.
+- Search SharePoint for `*.plat` files in sites you have access to after SharePoint indexing completes; Microsoft documents this discovery method for existing custom templates.
 
 ### After rollout
 - Re-read the custom template Learn page for a section on shared and private channels, and update guidance on storage and external access.
@@ -162,7 +169,7 @@ The service description publishes no meter for templates. The indirect cost is a
 <tbody>
 <tr><td data-label="Control"><strong>Whether Planner plans can be used in Teams shared and private channels</strong><br><small>Tenant</small><br><small class="controls__note">Enabled by default. Turning it off blocks existing channel plans and the creation of new ones, not templates alone.</small></td><td data-label="Admin UI"><em class="controls__gap">Not yet documented</em></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-PlannerConfiguration -AllowTeamsChannelContainerAccess $false</code> <a href="https://learn.microsoft.com/planner/disable-planner-tab-shared-private-channels" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Tenant-wide switch for Planner custom templates</strong><br><small>Tenant</small><br><small class="controls__note">Not documented for channels or for groups at the time of writing (December 2026).</small></td><td data-label="Admin UI"><em class="controls__gap">Not yet documented</em></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
-<tr><td data-label="Control"><strong>Whether the Planner app is available in Teams (coarse alternative)</strong><br><small>Tenant</small><br><small class="controls__note">Removes Planner from Teams for the whole organisation; not specific to templates or channels.</small></td><td data-label="Admin UI"><strong>Teams admin center</strong><br>Teams apps › Manage apps › Planner › Block <a href="https://learn.microsoft.com/microsoftteams/manage-planner-app" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Update-M365TeamsApp -Id &lt;app id&gt; -IsBlocked $true</code> <a href="https://learn.microsoft.com/powershell/module/microsoftteams/update-m365teamsapp" rel="noopener" class="controls__docs">Learn</a></td></tr>
+<tr><td data-label="Control"><strong>Whether the Planner app is available in Teams (coarse alternative)</strong><br><small>Tenant</small><br><small class="controls__note">Organisation-wide; not specific to templates or channels. The Update-M365TeamsApp reference describes its -IsBlocked $true example as unblocking the app; use the Teams admin center Block action until that is clarified.</small></td><td data-label="Admin UI"><strong>Teams admin center</strong><br>Teams apps › Manage apps › Planner › Block <a href="https://learn.microsoft.com/microsoftteams/manage-planner-app" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
 </tbody>
 </table>
 
@@ -184,11 +191,7 @@ impact: Low. Only members of shared and private channels who use a Planner tab a
 <!-- verifier-findings (2026-12-02, held; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] controls[2].api / command: Update-M365TeamsApp -Id <app id> -IsBlocked $true is a documented command for blocking the Planner app. | Found: Update-M365TeamsApp -Id 4c4ec2e8-4a2c-4bce-8d8f-00fc664a4e5b -IsBlocked $true Unblocks Bookings app (App ID 4c4ec2e8-4a2c-4bce-8d8f-00fc664a4e5b). | Fix: Remove controls[2].api and its rendered command rather than guess another Boolean value. Add to that row's note: 'The Update-M365TeamsApp reference describes its -IsBlocked $true example as unblocking the app; use the documented Teams admin center Block action until the command's behavior is clarified.' Reference: https://learn.microsoft.com/powershell/module/microsoftteams/update-m365teamsapp. Do not label automation absent: the reference exists but is ambiguous. | Source: https://learn.microsoft.com/powershell/module/microsoftteams/update-m365teamsapp
-- [unsupported, blocker] Governance guidance: Before rollout / applicability: Checking AllowTeamsChannelContainerAccess establishes whether channel templates are available in the tenant. | Found: Searched: '"Get-PlannerConfiguration" "AllowTeamsChannelContainerAccess"' and 'Planner custom templates disable tenant admin Set-PlannerConfiguration template switch'; read the channel-tab and custom-template articles. Neither says the setting establishes channel-template availability. | Fix: Replace the first Before rollout bullet with: 'Check the current value of AllowTeamsChannelContainerAccess with Get-PlannerConfiguration to know whether channel plans are enabled in your tenant.' Do not extend that check to establishing whether the new template capability has arrived.
-- [unsupported, major] Risk assessment: Autonomy & actions / behaviour: Nothing runs on its own. | Found: Searched: '"Planner" "custom templates" "automatically"'; read the roadmap record and export-manage-custom-template. They describe user-initiated publishing and reuse, but do not state the absolute absence of autonomous activity. | Fix: Replace the Autonomy & actions bullet with: 'The roadmap describes users creating, publishing and reusing templates.'
+- [contradicted, blocker] controls[2].api; Governance controls table / absence: Automation for changing the Planner app's organisation-wide availability in Teams is not documented. | Found: This cmdlet updates app state and app available values for the Microsoft Teams app. Update-M365TeamsApp -Id <String> [-IsBlocked <Boolean>] | Fix: Replace controls[2].api with kind 'powershell', call 'Update-M365TeamsApp -Id <app-id> -IsBlocked <Boolean>', and docs 'https://learn.microsoft.com/powershell/module/microsoftteams/update-m365teamsapp'. Keep the existing warning that the examples inconsistently describe the Boolean values, and the advice to use the Teams admin center Block action rather than infer a blocking value. A documented but ambiguous operation must not render as 'Not yet documented'. | Source: https://learn.microsoft.com/powershell/module/microsoftteams/update-m365teamsapp
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Risk assessment: Security & identity; Governance guidance / behaviour: Shared channels can include people from other organizations. | Found: you can invite people outside your organization to participate in a shared channel by using Microsoft Entra B2B direct connect. | Fix: Add https://learn.microsoft.com/microsoftteams/shared-channels to sources for the statement that shared channels can include people from other organizations. | Source: https://learn.microsoft.com/microsoftteams/shared-channels
-- [supported, minor] Governance guidance: At rollout / behaviour: SharePoint search for *.plat can locate saved templates. | Found: Users can locate Planner custom templates by using SharePoint search to find .plat files in the sites they have access to. Templates become searchable after SharePoint indexing completes. | Fix: Replace the SharePoint search bullet with: 'Search SharePoint for *.plat files in sites you have access to after SharePoint indexing completes; Microsoft documents this discovery method for existing custom templates.' | Source: https://learn.microsoft.com/planner/export-manage-custom-template
-- [supported, minor] rationale: risk / behaviour: Channel membership defines access to the source plan content that a template can copy. | Found: Within Planner, each Plan is inside a container, and access to the plan is defined by the container. Plans can be inside other types of containers, like a Meeting or a Channel, and will use the membership defined by those containers. | Fix: Add https://learn.microsoft.com/planner/planner-security-privacy-compliance to sources for the rationale's premise that channel members can already see the source plan content. | Source: https://learn.microsoft.com/planner/planner-security-privacy-compliance
+- [supported, minor] Scope: Prerequisite; controls[0].note / default: The existing Planner tab in shared and private channels is enabled by default. | Found: The Planner tab is enabled by default. | Fix: Keep the cited default, but add: 'The private-channels article still says private channels do not support Planner tabs, which conflicts with the Planner-specific control article.' Cite https://learn.microsoft.com/microsoftteams/private-channels#compliance-copies-of-private-channel-messages, whose Private channel limitations section says 'Private channels don't support connectors and tabs in Stream, Planner, Tasks by Planner and To Do, and Forms.' | Source: https://learn.microsoft.com/planner/disable-planner-tab-shared-private-channels
 -->

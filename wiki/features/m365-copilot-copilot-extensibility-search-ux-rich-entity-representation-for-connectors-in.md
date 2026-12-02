@@ -100,15 +100,17 @@ changes:
     note: "Corrected: the page now says Copilot Search builds connector result layouts from semantic labels (title, URL, LastModifiedBy activity), narrows the missing control to a tenant-wide switch back to plain links, and drops the Connection state check."
   - date: "2026-11-30"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 63 statements not yet confirmed"
+  - date: "2026-12-02"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 62 statements not yet confirmed"
 version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-11-30"
+  date: "2026-12-02"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 63
-  confirmed: 63
+  claims: 62
+  confirmed: 62
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -204,8 +206,10 @@ cost: None. Copilot Search comes with an eligible Microsoft Copilot licence at n
 impact: Medium. Users who search in Microsoft Copilot in tenants with Copilot connector connections see connector results as cards rather than links; admins have no step to take.
 -->
 
-<!-- verifier-findings (2026-11-30, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-02, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Risk assessment: Data exposure / behaviour: Microsoft documents LastModifiedBy-based activity information in connector search results. | Found: The activity information is determined by the most recent activity information associated with the LastModifiedBy label; for example, "Modified by Adam 4 hours ago." Activity information isn't available for the Azure DevOps and ServiceNow connectors. | Fix: Add to the activity-information sentence: 'Activity information is not available for Azure DevOps and ServiceNow connectors.' The qualification is stated at https://learn.microsoft.com/microsoft-365/copilot/connectors/frequently-asked-questions#how-is-activity-information-updated-in-search-results. | Source: https://learn.microsoft.com/microsoft-365/copilot/connectors/frequently-asked-questions
+- [supported, minor] Risk assessment: Data exposure / behaviour: Microsoft documents LastModifiedBy-based activity information in search results. | Found: The activity information is determined by the most recent activity information associated with the LastModifiedBy label; for example, "Modified by Adam 4 hours ago." Activity information isn't available for the Azure DevOps and ServiceNow connectors. | Fix: Add after the activity-information sentence: 'Activity information is not available for Azure DevOps and ServiceNow connectors.' This qualification is documented at https://learn.microsoft.com/microsoft-365/copilot/connectors/frequently-asked-questions#how-is-activity-information-updated-in-search-results. | Source: https://learn.microsoft.com/microsoft-365/copilot/connectors/frequently-asked-questions
+- [supported, minor] Risk assessment: Security & identity / behaviour: Users can retrieve connector information only when authorised to view it. | Found: You map existing access control lists to objects in Microsoft 365 and Microsoft Entra ID to ensure that only individuals with the right permissions can access the content. | Fix: Replace 'Microsoft's extensibility overview says users can only retrieve connector information they are authorised to view' with 'Microsoft's connectors FAQ says existing access controls are maintained so that only people with the right permissions can access the content.' The FAQ is already cited; the fetched extensibility overview now redirects to a plugins navigation page. | Source: https://learn.microsoft.com/microsoft-365/copilot/connectors/frequently-asked-questions
+- [supported, minor] controls[2].note; Governance controls row 3 / default: Connector results in the All vertical are on by default. | Found: When you use the Microsoft 365 Copilot connectors to add data sources, your users are able to search for them in the All vertical by default. | Fix: Replace 'On by default.' in controls[2].note and the rendered row with 'The All vertical page says results are on by default; the connectors FAQ qualifies this as the default for prebuilt connectors and says custom connectors must enable the setting.' The differing guidance is at https://learn.microsoft.com/microsoft-365/copilot/connectors/frequently-asked-questions#why-aren't-results-displayed-in-microsoft-search, which is already cited. | Source: https://learn.microsoft.com/microsoftsearch/connectors-in-all-vertical
 -->

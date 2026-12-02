@@ -1,0 +1,922 @@
+{
+  "slug": "m365-copilot-copilot-extensibility-customers-can-connect-m365-copilot-with-trello-to-organ",
+  "roadmapId": 515176,
+  "title": "Microsoft 365 Copilot: Trello connector for indexing Trello cards",
+  "status": "held",
+  "date": "2026-12-02",
+  "version": 1,
+  "model": "gpt-6.1-sol",
+  "engine": "copilot",
+  "attempts": 1,
+  "standard": "8d9ea11d6387",
+  "writerStandard": "09a7e0bf2292",
+  "verifierVerdict": "hold",
+  "notes": [],
+  "hold": {
+    "reason": "failed",
+    "since": "2026-12-02",
+    "reasons": [
+      "3 blocking findings (claims 44, 52, 53)"
+    ]
+  },
+  "counts": {
+    "claims": 70,
+    "confirmed": 66,
+    "unconfirmed": 1,
+    "contradicted": 3,
+    "blocker": 3,
+    "major": 0,
+    "minor": 3
+  },
+  "summary": "Hold: the proposed Copilot Visibility remedy is documented for partner connectors, but its applicability to the Microsoft-built Trello connector was not established. The failure guidance also needs to distinguish permanent crawl failures, which trigger intervention and notifications, from temporary failures that recover automatically.",
+  "claims": [
+    {
+      "n": 1,
+      "where": "front matter: status; What's changing; Open questions",
+      "type": "record",
+      "claim": "The roadmap status is In development.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"status\": \"In development\", \"statusKey\": \"in-development\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 2,
+      "where": "front matter: targetDate; What's changing",
+      "type": "record",
+      "claim": "The roadmap target is December CY2025.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"targetDate\": \"December CY2025\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 3,
+      "where": "front matter: previewDate",
+      "type": "record",
+      "claim": "The roadmap has no preview date.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"previewDate\": null",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 4,
+      "where": "front matter: releasePhase; What's changing",
+      "type": "record",
+      "claim": "The roadmap release phase is General Availability.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"releasePhase\": [\"General Availability\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 5,
+      "where": "front matter: platforms; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap lists Web.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"platforms\": [\"Web\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 6,
+      "where": "front matter: clouds; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap lists Worldwide (Standard Multi-Tenant).",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 7,
+      "where": "front matter: roadmapModified",
+      "type": "record",
+      "claim": "The roadmap modification timestamp is 2025-10-23T23:00:40.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"modified\": \"2025-10-23T23:00:40\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 8,
+      "where": "front matter: products",
+      "type": "record",
+      "claim": "The roadmap product is Microsoft Copilot (Microsoft 365).",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"products\": [\"Microsoft Copilot (Microsoft 365)\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 9,
+      "where": "title; summary; What's changing; rationale: impact",
+      "type": "behaviour",
+      "claim": "The Trello connector indexes Trello cards.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/trello-overview",
+      "quote": "The Trello Microsoft 365 Copilot connector enables your organization to index Trello cards so users can discover, access, and use Trello content directly within Microsoft 365 experiences.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 10,
+      "where": "summary; What's changing",
+      "type": "behaviour",
+      "claim": "This is a connector published by Microsoft.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/prebuilt-connectors-overview",
+      "quote": "The articles in this section provide information about how to deploy connectors published by Microsoft in the Microsoft 365 admin center.",
+      "severity": "minor",
+      "fix": "Add https://learn.microsoft.com/microsoft-365/copilot/connectors/prebuilt-connectors-overview to sources for the Microsoft-published connector classification."
+    },
+    {
+      "n": 11,
+      "where": "summary; What's changing; Why it matters; Risk assessment; rationale: impact",
+      "type": "behaviour",
+      "claim": "Indexed Trello content appears in Microsoft 365 Copilot responses and Microsoft Search.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/trello-overview",
+      "quote": "Surface Trello content in Microsoft 365 Copilot responses and Microsoft Search.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 12,
+      "where": "What's changing; Risk assessment: Autonomy & actions",
+      "type": "behaviour",
+      "claim": "Developers can use the connector as knowledge in declarative agents built with Copilot Studio, Agent Builder or the Microsoft 365 Agents Toolkit.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/trello-overview",
+      "quote": "Developers can use this connector as a knowledge source in declarative agents they build with Copilot Studio, Agent Builder in Microsoft 365 Copilot, or the Microsoft 365 Agents Toolkit.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 13,
+      "where": "What's changing; Governance guidance: Before rollout",
+      "type": "behaviour",
+      "claim": "The overview says public cards from Trello workspaces are indexed.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/trello-overview",
+      "quote": "Index public cards from Trello workspaces.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 14,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "Indexed metadata includes titles, descriptions, due dates, assigned members, board names, labels, creation and last modified dates, and card URLs.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/trello-overview",
+      "quote": "Card titles\nCard descriptions\nDue dates\nAssigned members\nBoard names\nLabels or tags\nCreation and last modified dates\nCard URLs",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 15,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "The connector does not index comments.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/trello-overview",
+      "quote": "It doesn't index comments.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 16,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "Copilot returns card URLs rather than workspace or board URLs.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/trello-overview",
+      "quote": "Copilot returns only card URLs in search results and chat responses. Workspace or board URLs aren't supported.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 17,
+      "where": "front matter: defaultState; summary; Why it matters; rationale: impact",
+      "type": "default",
+      "claim": "The feature is admin-opt-in: nothing reaches users until an administrator creates a connection.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/trello-deployment",
+      "quote": "To add the connector for your organization:\nIn the Microsoft 365 admin center, in the left pane, choose Copilot > Connectors.\nSelect Create to deploy the connection. The Copilot connector starts indexing content right away.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 18,
+      "where": "controls notes; What's changing; Scope; Governance controls; rationale: impact",
+      "type": "role",
+      "claim": "Configuring, deploying and managing these connectors requires the AI administrator role.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/prerequisites",
+      "quote": "To configure and deploy Copilot connectors, you must be an AI administrator in the Microsoft 365 admin center.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 19,
+      "where": "Scope: Roles",
+      "type": "role",
+      "claim": "The Trello deployment page itself lists a Microsoft 365 administrator.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/trello-deployment",
+      "quote": "You're a Microsoft 365 administrator.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 20,
+      "where": "licensing.notes; controls[0].note; Cost and licensing; Scope; Governance guidance; rationale: cost",
+      "type": "licensing",
+      "claim": "The Trello Enterprise plan is a prerequisite.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/trello-deployment",
+      "quote": "Your organization has the Trello Enterprise plan.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 21,
+      "where": "What's changing; Risk assessment; Cost and licensing; Scope; Governance guidance",
+      "type": "role",
+      "claim": "A Trello developer account is required to register the app.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/trello-deployment",
+      "quote": "You have a Trello developer account.\nTo configure a Trello app:\nGo to https://trello.com/power-ups/admin.\nSelect New to add a new app.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 22,
+      "where": "controls[0].note; What's changing; Risk assessment: Security & identity",
+      "type": "behaviour",
+      "claim": "Authentication uses the API key and secret, described as consumer key and private secret, from the Trello app registration.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/trello-deployment",
+      "quote": "Copy the API key and secret from the app for authentication in Microsoft 365 admin center.\nTrello OAuth: Enter the consumer key and private secret from your Trello app registration.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 23,
+      "where": "controls[0].note; What's changing; rationale: risk",
+      "type": "behaviour",
+      "claim": "Indexing starts as soon as the connection is created.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/trello-deployment",
+      "quote": "Select Create to deploy the connection. The Copilot connector starts indexing content right away.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 24,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "The default incremental crawl interval is 15 minutes.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/trello-deployment",
+      "quote": "Incremental crawl: Every 15 minutes.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 25,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "The default full crawl interval is every day.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/trello-deployment",
+      "quote": "Full crawl: Every day.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 26,
+      "where": "summary; controls[1].note; What's changing; Why it matters; Risk assessment; rationale: risk",
+      "type": "default",
+      "claim": "The deployment page sets default access permissions to visible to everyone.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/trello-deployment",
+      "quote": "Default access permission is set to be visible to everyone",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 27,
+      "where": "What's changing; Open questions",
+      "type": "behaviour",
+      "claim": "The overview instead says only users with Trello access can see a card, creating a documented permissions discrepancy.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/trello-overview",
+      "quote": "The connector preserves Trello’s permission model. Only users who have access to a card in Trello can see that card in Microsoft 365 Copilot and Microsoft Search.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 28,
+      "where": "controls[1].note; What's changing; Risk assessment; Governance guidance",
+      "type": "behaviour",
+      "claim": "Access permissions offers Everyone or Only people with access to this data source.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/trello-deployment",
+      "quote": "The Trello connector supports search permissions that are visible to Everyone or Only people with access to this data source.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 29,
+      "where": "controls[1].note; Risk assessment; Governance guidance",
+      "type": "behaviour",
+      "claim": "Default identity mapping compares Trello email with Microsoft Entra UPN or email.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/trello-deployment",
+      "quote": "The default method for mapping your data source identities with Microsoft Entra ID checks whether the email address of Trello users matches the user principal name (UPN) or email of users in Microsoft Entra ID.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 30,
+      "where": "controls[1].note; Risk assessment; Governance guidance",
+      "type": "behaviour",
+      "claim": "A custom mapping formula can be supplied under user settings when default mapping does not work.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/trello-deployment",
+      "quote": "Customize user settings\nMap identities\nIf the default mapping doesn't work for your organization, provide a custom mapping formula.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 31,
+      "where": "controls[0].ui; Governance controls table",
+      "type": "admin-path",
+      "claim": "The Trello connection setup is reached in Microsoft 365 admin center at Copilot > Connectors > Gallery > Trello.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/trello-deployment",
+      "quote": "In the Microsoft 365 admin center, in the left pane, choose Copilot > Connectors.\nChoose the Gallery tab.\nFrom the list of available connectors, choose Trello.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 32,
+      "where": "controls[0].api; Governance controls table and prose",
+      "type": "absence",
+      "claim": "No API is documented to create this Microsoft-built Trello connection.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Trello Microsoft built connector API create connection access permissions staged rollout Copilot Visibility pricing'; 'Trello connector staged rollout API create connection Microsoft Graph'. Opened Trello deployment, Graph connectors API overview, manage-connections and externalConnection.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 33,
+      "where": "controls[1].ui; Governance controls table",
+      "type": "admin-path",
+      "claim": "Access permissions is at Copilot > Connectors > Gallery > Trello > Custom setup > Access permissions.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/trello-deployment",
+      "quote": "To customize settings, on the connector page in the admin center, select Custom setup.\nCustomize user settings\nAccess permissions",
+      "severity": "minor",
+      "fix": "Include the documented heading in both versions of the path: 'Copilot > Connectors > Gallery > Trello > Custom setup > Customize user settings > Access permissions'. The omitted heading does not establish a wrong navigation choice."
+    },
+    {
+      "n": 34,
+      "where": "controls[1].api; Governance controls table and prose",
+      "type": "absence",
+      "claim": "No API is documented to set access permissions for the Microsoft-built Trello connection.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Trello connector API permissions' and 'Trello Microsoft built connector API create connection access permissions staged rollout Copilot Visibility pricing'. Opened Trello deployment, overview, Graph connectors API overview and externalConnection; no prebuilt Trello permission-setting operation.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 35,
+      "where": "controls[2].ui; Governance guidance; Governance controls table",
+      "type": "admin-path",
+      "claim": "Initial staging is at Copilot > Connectors > Gallery > Trello > Rollout to limited audience.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/trello-deployment",
+      "quote": "Choose Copilot > Connectors.\nChoose the Gallery tab.\nFrom the list of available connectors, choose Trello.\nTo roll out to a limited audience, select the toggle next to Rollout to limited audience",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 36,
+      "where": "controls[2].api; Governance controls table and prose",
+      "type": "absence",
+      "claim": "No API is documented to configure staged rollout for this Trello connection.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'staged rollout connectors API'; 'Trello connector staged rollout API create connection Microsoft Graph'. Opened staged-rollout, Trello deployment, Graph manage-connections and externalConnection; no operation for this Microsoft-built connection's staged audience.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 37,
+      "where": "controls[2].note; Scope",
+      "type": "availability",
+      "claim": "Staged rollout supports up to 100 users.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/staged-rollout",
+      "quote": "You can add up to 100 users and 15 Microsoft 365 groups.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 38,
+      "where": "controls[2].note; Scope",
+      "type": "availability",
+      "claim": "Staged rollout supports up to 15 Microsoft 365 groups.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/staged-rollout",
+      "quote": "You can add up to 100 users and 15 Microsoft 365 groups.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 39,
+      "where": "controls[2].note",
+      "type": "applicability",
+      "claim": "Staged rollout applies to Search and Copilot experiences.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/staged-rollout",
+      "quote": "Staged rollout settings are applicable to all Search and Copilot experiences.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 40,
+      "where": "controls[2].note; Governance guidance; Governance controls",
+      "type": "behaviour",
+      "claim": "Ending staging exposes results to all users who have access.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/staged-rollout",
+      "quote": "When you remove staged rollout, the connection results start appearing to all users in the organization who have access.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 41,
+      "where": "Governance controls",
+      "type": "admin-path",
+      "claim": "Staging can be edited or ended later through the Staged Rollout column on Your Connections.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/staged-rollout",
+      "quote": "Go to Copilot > Connectors > Your Connections.\nIn the Staged Rollout column, next to Staged, choose Edit.\nChoose End Staging, and when prompted, choose Remove.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 42,
+      "where": "controls[3].ui; Governance controls table",
+      "type": "admin-path",
+      "claim": "The documented Copilot Visibility path is Copilot > Connectors > Your Connections > connection > Copilot Visibility.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-connector",
+      "quote": "Go to Copilot > Connectors > Your Connections.\nSelect the connection that you want to modify.\nUnder Copilot Visibility, select the toggle to turn the connector on or off, and choose Save.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 43,
+      "where": "controls[3].api; Governance controls table and prose",
+      "type": "absence",
+      "claim": "No API is documented for the Copilot Visibility setting on the Microsoft-built Trello connection.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Copilot Visibility API'; 'Trello Copilot Visibility'; 'Copilot Visibility Microsoft-built'. Opened manage-connector, Graph manage-connections and externalConnection; no matching setting or operation documented for the Microsoft-built Trello connection.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 44,
+      "where": "controls[3].governs and note; Governance guidance: After rollout; Governance controls",
+      "type": "applicability",
+      "claim": "Copilot Visibility can be used to remove this Microsoft-built Trello connection from Copilot Search and Copilot Chat.",
+      "status": "unsupported",
+      "source": null,
+      "quote": "Searched: 'Trello Copilot Visibility'; 'Copilot Visibility Microsoft-built'. Opened manage-connector and Trello deployment/overview. Manage-connector explicitly describes 'partner connectors'; no passage established coverage of this Microsoft-built Trello connector.",
+      "severity": "blocker",
+      "fix": "Narrow controls[3].governs to 'Whether a partner connector appears in Copilot Search and Copilot Chat' and append to its note: 'The cited page documents this for partner connectors, not specifically the Microsoft-built Trello connector.' Remove the After rollout bullet telling readers to use it for Trello. Replace the Trello-specific visibility assertion in Governance controls with: 'Microsoft documents Copilot Visibility for partner connectors; its applicability to the Microsoft-built Trello connector is not established by the cited pages.'"
+    },
+    {
+      "n": 45,
+      "where": "controls[3].note; Governance controls table",
+      "type": "default",
+      "claim": "The documented Copilot Visibility control is visible by default.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-connector",
+      "quote": "The default behavior is visible by default, with changes syncing automatically with search, without affecting declarative agents and their data.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 46,
+      "where": "controls[3].note; Governance controls",
+      "type": "behaviour",
+      "claim": "Turning the documented visibility control off excludes the connector from Copilot Search and Copilot Chat.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-connector",
+      "quote": "When the visibility is off, the connector is excluded from all Copilot Search and Copilot Chat results and responses.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 47,
+      "where": "controls[3].note; Governance controls",
+      "type": "behaviour",
+      "claim": "Turning visibility off does not itself stop crawling.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-connector",
+      "quote": "If the connection is off, it can still crawl the data source, but the data isn't used for search results.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 48,
+      "where": "controls[3].note; Governance controls",
+      "type": "behaviour",
+      "claim": "Visibility changes do not affect declarative agents and their data.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-connector",
+      "quote": "The default behavior is visible by default, with changes syncing automatically with search, without affecting declarative agents and their data.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 49,
+      "where": "controls[3].note",
+      "type": "behaviour",
+      "claim": "Visibility changes can take up to 30 minutes to propagate.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-connector",
+      "quote": "After you update the visibility settings at the connection level, allow up to 30 minutes for the changes to propagate across all Copilot experiences.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 50,
+      "where": "Risk assessment: Data exposure",
+      "type": "behaviour",
+      "claim": "Data indexed before a crawl failure remains searchable.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-connector",
+      "quote": "Failed - The connection had a critical failure. This error requires manual intervention. The admin needs to take appropriate action based on the error message shown. Data that was indexed until the error occurred is searchable.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 51,
+      "where": "Risk assessment: Data exposure",
+      "type": "behaviour",
+      "claim": "Microsoft's general connector guidance says to delete and recreate a connection with an exclusion filter to stop indexing selected items.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-connector",
+      "quote": "To update this connection, first delete the existing connection and create a new one with a data source exclusion filter that excludes the items you no longer want to index.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 52,
+      "where": "Risk assessment: Change & support",
+      "type": "behaviour",
+      "claim": "Failed crawls mark the connection Failed and require administrator resolution.",
+      "status": "contradicted",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-connector",
+      "quote": "Some failures are temporary, and crawl resume automatically, while others are permanent and require administrative intervention to restart. If a permanent failure occurs, the connection is marked as Failed",
+      "severity": "blocker",
+      "fix": "Replace the bullet with: 'Permanent crawl failures mark the connection Failed and raise a service health notification under Issues, requiring administrator intervention; temporary failures can resume automatically.'"
+    },
+    {
+      "n": 53,
+      "where": "Risk assessment: Change & support",
+      "type": "behaviour",
+      "claim": "Failed crawls raise a service health notification under Issues.",
+      "status": "contradicted",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-connector",
+      "quote": "If a permanent failure occurs, the connection is marked as Failed, and notifications are sent to the service health dashboard under the Issues section for your organization to act on.",
+      "severity": "blocker",
+      "fix": "Apply the same replacement to the Change & support bullet: 'Permanent crawl failures mark the connection Failed and raise a service health notification under Issues, requiring administrator intervention; temporary failures can resume automatically.'"
+    },
+    {
+      "n": 54,
+      "where": "Risk assessment: Security & identity",
+      "type": "behaviour",
+      "claim": "The troubleshooting page recommends refreshing expired credentials using the latest Trello app key and secret.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/trello-troubleshooting",
+      "quote": "Security credentials expired | Sign in again and refresh credentials. Copy the latest app key and app secret from the Trello app console.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 55,
+      "where": "licensing.notes; Cost and licensing; Scope",
+      "type": "licensing",
+      "claim": "Any Microsoft 365 plan supports synced connector results in Microsoft Search.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/prerequisites",
+      "quote": "Microsoft 365 (any plan) | ✅ | ❌ | ❌",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 56,
+      "where": "licensing.notes; Cost and licensing; Scope",
+      "type": "licensing",
+      "claim": "Microsoft 365 with the Copilot add-on, or Microsoft 365 E7, supports synced connector Copilot grounding and agents.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/prerequisites",
+      "quote": "Microsoft 365 + Microsoft 365 Copilot add-on | ✅ | ✅ | ✅\nMicrosoft 365 E7 | ✅ | ✅ | ✅",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 57,
+      "where": "licensing.notes; Cost and licensing",
+      "type": "licensing",
+      "claim": "The Copilot Studio licence and Microsoft 365 Copilot pay-as-you-go routes support synced connector agents but not Copilot grounding.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/prerequisites",
+      "quote": "Microsoft 365 + Copilot Studio license | ✅ | Agents only (no Copilot grounding) | ❌\nMicrosoft 365 Copilot pay-as-you-go | ✅ | Agents only (no Copilot grounding) | ❌",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 58,
+      "where": "Cost and licensing; rationale: cost",
+      "type": "cost",
+      "claim": "Indexing synced connector data incurs no extra cost for tenants with Microsoft 365 licences.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/prerequisites",
+      "quote": "Indexing of synced connector data incurs no extra cost for tenants with Microsoft 365 licenses.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 59,
+      "where": "Cost and licensing; rationale: cost",
+      "type": "cost",
+      "claim": "Connector grounding is included without extra charges for organisations with Microsoft 365 Copilot licences.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/prerequisites",
+      "quote": "If your organization has Microsoft 365 Copilot licenses, connector grounding in Copilot is included, and no extra charges apply.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 60,
+      "where": "Cost and licensing",
+      "type": "licensing",
+      "claim": "Semantic search requires at least one Microsoft 365 Copilot licence in the tenant.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/prerequisites",
+      "quote": "Advanced features such as semantic search require at least one Microsoft 365 Copilot license in the tenant.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 61,
+      "where": "Cost and licensing",
+      "type": "cost",
+      "claim": "The connector prerequisites page points to Copilot Studio billing rates for usage billing.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/prerequisites",
+      "quote": "For information about usage billing rates, see Billing rates and management.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 62,
+      "where": "front matter: licensing.model",
+      "type": "licensing",
+      "claim": "The licensing model is mixed, with included Microsoft Search access and additional Copilot or agent entitlement routes.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/prerequisites",
+      "quote": "Microsoft 365 (any plan) | ✅ | ❌ | ❌\nMicrosoft 365 + Microsoft 365 Copilot add-on | ✅ | ✅ | ✅\nMicrosoft 365 + Copilot Studio license | ✅ | Agents only (no Copilot grounding) | ❌",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 63,
+      "where": "Cost and licensing",
+      "type": "absence",
+      "claim": "No price or meter specific to the Trello Copilot connector is published.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Trello connector price'; 'Trello Copilot pricing'. Opened Trello deployment, overview and connector prerequisites; read the Billing rates and management search excerpt. Found general licensing and agent billing, but no Trello-specific connector price or meter.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 64,
+      "where": "Governance controls",
+      "type": "behaviour",
+      "claim": "Microsoft-built connectors support deleting a connection.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-connector",
+      "quote": "Operation | Connectors by Microsoft | Connectors by partners\nDelete a connection | ✔️ | ✔️",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 65,
+      "where": "Governance controls",
+      "type": "behaviour",
+      "claim": "Deleting the connection is a way to stop indexing its content.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-connector",
+      "quote": "Identify connections that contain items you no longer want to index. To update this connection, first delete the existing connection and create a new one with a data source exclusion filter that excludes the items you no longer want to index.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 66,
+      "where": "Governance controls",
+      "type": "behaviour",
+      "claim": "The Microsoft Graph Copilot connectors REST API is documented for building custom connectors.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/connecting-external-content-connectors-api-overview",
+      "quote": "You might want to build a custom connector to integrate with services that aren't available as connectors built by Microsoft. To build custom connectors, you use the Copilot connectors REST API.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 67,
+      "where": "Governance guidance: At rollout",
+      "type": "behaviour",
+      "claim": "The connection display name is used as a content source filter.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/trello-deployment",
+      "quote": "The display name also signifies trusted content and is used as a content source filter.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 68,
+      "where": "Open questions: public cards",
+      "type": "absence",
+      "claim": "The documentation does not resolve whether public cards means public-board cards only or includes workspace-visible boards.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Trello connector public cards workspace permissions'. Opened Trello overview, deployment and the trello-connector URL, which returned deployment. Text says 'public cards from Trello workspaces' without defining these board visibility cases.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 69,
+      "where": "Open questions: Trello administrative role",
+      "type": "role",
+      "claim": "The troubleshooting page refers to a required Trello administrative role without naming that role.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/trello-troubleshooting",
+      "quote": "OAuth 2.0 flow failed due to user role | Confirm that the Trello user associated with the access token holds the required administrative role and is active.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 70,
+      "where": "Governance guidance: Before rollout and At rollout; Governance controls",
+      "type": "consistency",
+      "claim": "The governance checklist asks readers to configure identity mapping and the display name, but neither has its own control row.",
+      "status": "contradicted",
+      "source": "page",
+      "quote": "Checklist: 'prepare a custom mapping formula where they do not'; 'Name the connection with a display name users recognise'. Table rows: connection creation, access permissions, staged rollout and Copilot Visibility; mapping appears only in a note.",
+      "severity": "minor",
+      "fix": "The custom identity-mapping step and connection display-name step have no corresponding control rows. Remove these configuration instructions from the checklist if retaining the existing four-row table."
+    }
+  ],
+  "precheck": {
+    "at": "2026-12-02T06:01:55.459Z",
+    "summary": {
+      "links": 8,
+      "unreachable": 0,
+      "uiPaths": 4,
+      "uiPathsWithMissingWords": 0,
+      "apiCalls": 0,
+      "apiCallsNotOnPage": 0,
+      "roadmapDrift": 0
+    },
+    "linkChecks": [
+      {
+        "url": "https://www.microsoft.com/microsoft-365/roadmap?id=515176",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoft-365/copilot/connectors/trello-overview",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoft-365/copilot/connectors/trello-deployment",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoft-365/copilot/connectors/trello-troubleshooting",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoft-365/copilot/connectors/prerequisites",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-connector",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoft-365/copilot/connectors/staged-rollout",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/graph/connecting-external-content-connectors-api-overview",
+        "ok": true,
+        "status": 200
+      }
+    ],
+    "controlChecks": [
+      {
+        "index": 0,
+        "side": "ui",
+        "governs": "Whether a Trello connection is created for the organisation",
+        "docs": "https://learn.microsoft.com/microsoft-365/copilot/connectors/trello-deployment",
+        "reachable": true,
+        "segments": [
+          "Copilot",
+          "Connectors",
+          "Gallery",
+          "Trello"
+        ],
+        "missing": []
+      },
+      {
+        "index": 1,
+        "side": "ui",
+        "governs": "Who can see indexed Trello cards in search and Copilot",
+        "docs": "https://learn.microsoft.com/microsoft-365/copilot/connectors/trello-deployment",
+        "reachable": true,
+        "segments": [
+          "Copilot",
+          "Connectors",
+          "Gallery",
+          "Trello",
+          "Custom setup",
+          "Access permissions"
+        ],
+        "missing": []
+      },
+      {
+        "index": 2,
+        "side": "ui",
+        "governs": "Which users see the connection's results during staged rollout",
+        "docs": "https://learn.microsoft.com/microsoft-365/copilot/connectors/trello-deployment",
+        "reachable": true,
+        "segments": [
+          "Copilot",
+          "Connectors",
+          "Gallery",
+          "Trello",
+          "Rollout to limited audience"
+        ],
+        "missing": []
+      },
+      {
+        "index": 3,
+        "side": "ui",
+        "governs": "Whether a synced connection's data appears in Copilot Search and Copilot Chat",
+        "docs": "https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-connector",
+        "reachable": true,
+        "segments": [
+          "Copilot",
+          "Connectors",
+          "Your Connections",
+          "connection",
+          "Copilot Visibility"
+        ],
+        "missing": []
+      }
+    ],
+    "roadmapDrift": []
+  },
+  "history": []
+}

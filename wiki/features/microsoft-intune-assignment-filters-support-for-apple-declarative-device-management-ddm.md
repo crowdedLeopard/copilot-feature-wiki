@@ -104,10 +104,12 @@ changes:
     note: "Corrected: removed the claim that a device must be in an assigned group before a filter can include it; expanded the new-policy wizard path; added the User Enrollment MDM fallback and two Intune sources."
   - date: "2026-11-30"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 61 statements confirmed"
+  - date: "2026-12-02"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 61 statements confirmed"
 version: 2
 verification:
   status: "verified"
-  date: "2026-11-30"
+  date: "2026-12-02"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"

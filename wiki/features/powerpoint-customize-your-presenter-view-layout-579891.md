@@ -78,15 +78,17 @@ changes:
     note: "Corrected the update channel row's admin surface to Group Policy Management Editor, and added the Microsoft 365 Apps licence requirement to the licensing notes."
   - date: "2026-12-01"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 49 statements confirmed"
+  - date: "2026-12-02"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 51 statements not yet confirmed"
 version: 2
 verification:
-  status: "verified"
-  date: "2026-12-01"
+  status: "verified-with-gaps"
+  date: "2026-12-02"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 49
-  confirmed: 49
+  claims: 51
+  confirmed: 51
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -177,4 +179,10 @@ The update channel row decides when an updated build is installed on a device, n
 risk: Low. The roadmap describes layout controls for the presenter only and says the existing layout remains the default unless the user changes it; it names no new data access or automated action.
 cost: Low. No separate licence, price or meter is published for this feature; the only cost the sources show is admin time to brief presenters. New features reach Microsoft 365 Apps through its update channels.
 impact: Low. Only desktop presenters who choose to customise Presenter view notice it, because the roadmap says the existing layout stays the default.
+-->
+
+<!-- verifier-findings (2026-12-02, verified-with-gaps; checked by gpt-6.1-sol)
+The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
+- [supported, minor] Why it matters; Data exposure / behaviour: Presenter view provides presenter-side control of notes and presentation flow. | Found: Only Microsoft PowerPoint desktop app allows a presenter a behind-the-scene control of the presentation flow, notes, annotations, and zooming tools. | Fix: Add https://learn.microsoft.com/office365/servicedescriptions/office-online-service-description/powerpoint-online to sources for the existing Presenter view background in Why it matters. | Source: https://learn.microsoft.com/office365/servicedescriptions/office-online-service-description/powerpoint-online
 -->

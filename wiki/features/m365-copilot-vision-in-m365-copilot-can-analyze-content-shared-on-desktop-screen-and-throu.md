@@ -99,15 +99,17 @@ changes:
     note: "Corrected the default state to Not stated, as Microsoft gives no default for the Screen and camera sharing setting; removed the monitorOnly drift-monitor checklist step."
   - date: "2026-11-30"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 65 statements not yet confirmed"
+  - date: "2026-12-02"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 66 statements not yet confirmed"
 version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-11-30"
+  date: "2026-12-02"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 65
-  confirmed: 65
+  claims: 66
+  confirmed: 66
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -212,8 +214,8 @@ cost: Low. Vision comes with the Microsoft Copilot licence; Microsoft's vision p
 impact: Medium. Only users with a Microsoft Copilot licence who start a voice chat with Copilot see it; help desks may get questions about usage limits and wrong-screen answers.
 -->
 
-<!-- verifier-findings (2026-11-30, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-02, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[0].api / command: POST /beta/admin/configurationManagement/configurationMonitors can apply the sharing configuration with mode applyOnce and a baseline. | Found: POST https://graph.microsoft.com/beta/admin/configurationManagement/configurationMonitors An active applyOnce monitor runs in the background on behalf of the signed-in administrator and then becomes inactive. | Fix: Append to controls[0].note: 'Each baseline resource sets properties.value as a string, "0" or "1", as documented at https://learn.microsoft.com/graph/utcm-copilot-resources.' Keep the existing warning that the block-setting polarity is unclear. | Source: https://learn.microsoft.com/graph/api/configurationmanagement-post-configurationmonitors?view=graph-rest-beta
+- [supported, minor] controls[0].api; controls[0].note; Governance controls / command: POST /beta/admin/configurationManagement/configurationMonitors applies a sharing baseline with mode applyOnce. | Found: POST https://graph.microsoft.com/beta/admin/configurationManagement/configurationMonitors An active applyOnce monitor runs in the background on behalf of the signed-in administrator and then becomes inactive. | Fix: Append to controls[0].note and its rendered counterpart: 'Each baseline resource sets properties.value as a string, "0" or "1", as documented at https://learn.microsoft.com/graph/utcm-copilot-resources.' Preserve the existing warning about the block-setting polarity. | Source: https://learn.microsoft.com/graph/api/configurationmanagement-post-configurationmonitors?view=graph-rest-beta
 -->

@@ -95,15 +95,17 @@ changes:
     note: "Corrected: the Graph route now notes it fails if the setting is in any group-level policy; sharing statements now say referenced files open to recipients only where permissions can be updated; removed unsupported sign-in and two-click claims."
   - date: "2026-11-30"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 52 statements not yet confirmed"
+  - date: "2026-12-02"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 50 statements not yet confirmed"
 version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-11-30"
+  date: "2026-12-02"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 52
-  confirmed: 51
+  claims: 50
+  confirmed: 49
   unconfirmed: 1
   contradicted: 0
   attempts: 0
@@ -196,10 +198,12 @@ cost: Low. Copilot Notebooks needs a Microsoft Copilot licence, and Microsoft pu
 impact: Low. Only people who use Copilot Notebooks and open the context menu on a Quick Access item in Search notice the new Add to > Notebook option.
 -->
 
-<!-- verifier-findings (2026-11-30, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-02, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, major] Risk assessment: Autonomy & actions / behaviour: Copilot takes no action on its own here. | Found: Searched: Microsoft 365 Copilot Notebooks Quick Access autonomous automatically add references. Read release-notes and cpcn-admin-configuration; they document user selections, not an explicit guarantee of no autonomous action. | Fix: Replace the Autonomy & actions bullet with 'The documented route requires the user to select a Quick Access item and choose the destination notebook.'
+- [unsupported, major] Risk assessment: Autonomy & actions / behaviour: Copilot takes no action on its own here. | Found: Searched: Copilot Notebooks Quick Access automatically autonomous add references context sources. Read release-notes and cpcn-admin-configuration; the documented user selections do not establish an explicit guarantee against autonomous action. | Fix: Replace the bullet with 'The documented route requires the user to select a Quick Access item and choose the destination notebook.'
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[0].api; controls[0].note; Governance controls / command: POST /beta/admin/configurationManagement/configurationMonitors with mode applyOnce applies the desired-state Notebooks policy. | Found: POST https://graph.microsoft.com/beta/admin/configurationManagement/configurationMonitors An active `applyOnce` monitor runs in the background on behalf of the signed-in administrator and then becomes inactive. | Fix: Keep the call. Replace 'body sets mode applyOnce, resource microsoft.copilot.copilotpagesnotebooks (0 or 1)' in the note with 'body sets mode applyOnce and baseline resourceType microsoft.copilot.copilotpagesnotebooks, resourceVersion 1, properties.value "0" to disable or "1" to enable', as documented at https://learn.microsoft.com/graph/utcm-copilot-resources. | Source: https://learn.microsoft.com/graph/api/configurationmanagement-post-configurationmonitors?view=graph-rest-beta&preserve-view=true
+- [supported, minor] Risk assessment: Security & identity / behaviour: Notebooks and their content reside in the user-owned SharePoint Embedded container also used by Loop My workspace. | Found: Copilot Pages (`.page` files) and Copilot Notebooks are stored in the same user-owned SharePoint Embedded container used by Loop My workspace. | Fix: Replace the storage bullet with: 'Microsoft documentation differs: the admin policies page describes the shared Loop SharePoint Embedded container, but the storage page says Pages and Notebooks are stored in OneDrive for Business and only those created before November 2025 remain in that container.' Cite https://learn.microsoft.com/microsoft-365/loop/cpcn-storage alongside the existing admin policies source. | Source: https://learn.microsoft.com/microsoft-365/loop/cpcn-admin-configuration
+- [supported, minor] Risk assessment: Change & support; Governance guidance: After rollout / behaviour: Notebook storage appears under the application name Loop in SharePoint admin center, PowerShell and Purview audit data. | Found: In the SharePoint admin center, PowerShell, and Purview audit data, this container always appears with an application name of `Loop` | Fix: Narrow both occurrences to 'Legacy notebooks created before November 2025 use a SharePoint Embedded container shown as Loop in SharePoint admin center, PowerShell and Purview audit data; the storage page says newer notebooks are in OneDrive for Business.' Cite https://learn.microsoft.com/microsoft-365/loop/cpcn-storage and acknowledge that the admin policies page still describes container storage without this distinction. | Source: https://learn.microsoft.com/microsoft-365/loop/cpcn-admin-configuration
+- [supported, minor] controls[0].api; controls[0].note; Governance controls / command: POST /beta/admin/configurationManagement/configurationMonitors in applyOnce mode can apply the microsoft.copilot.copilotpagesnotebooks setting with disable/enable values 0 and 1. | Found: Create a new configurationMonitor object that runs periodically in the background at a scheduled frequency to detect configuration drift in `monitorOnly` mode, or applies a desired-state baseline once in `applyOnce` mode. | Fix: Keep the endpoint. Replace 'body sets mode applyOnce, resource microsoft.copilot.copilotpagesnotebooks (0 or 1)' with 'body sets mode applyOnce and a baseline resource with resourceType microsoft.copilot.copilotpagesnotebooks, resourceVersion 1 and properties.value "0" to disable or "1" to enable', as documented at https://learn.microsoft.com/graph/utcm-copilot-resources. | Source: https://learn.microsoft.com/graph/api/configurationmanagement-post-configurationmonitors?view=graph-rest-beta&preserve-view=true
 -->

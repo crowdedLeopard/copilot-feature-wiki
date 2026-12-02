@@ -1,0 +1,651 @@
+{
+  "slug": "microsoft-clipchamp-create-videos-from-powerpoint-with-copilot",
+  "roadmapId": 582054,
+  "title": "Microsoft Clipchamp: create videos from PowerPoint presentations with Copilot",
+  "status": "held",
+  "date": "2026-12-02",
+  "version": 1,
+  "model": "gpt-6.1-sol",
+  "engine": "copilot",
+  "attempts": 1,
+  "standard": "8d9ea11d6387",
+  "writerStandard": "09a7e0bf2292",
+  "verifierVerdict": "hold",
+  "notes": [],
+  "hold": {
+    "reason": "failed",
+    "since": "2026-12-02",
+    "reasons": [
+      "1 blocking finding (claim 21)"
+    ]
+  },
+  "counts": {
+    "claims": 46,
+    "confirmed": 42,
+    "unconfirmed": 2,
+    "contradicted": 2,
+    "blocker": 1,
+    "major": 1,
+    "minor": 4
+  },
+  "summary": "Hold: the briefing implies that a SharePoint setting determines whether a presentation's sensitivity label transfers to its generated video, but Microsoft documents inheritance from Clipchamp projects, not from source presentations. The roadmap facts and the listed control paths and commands check out; feature-specific licensing and rollout details remain unpublished.",
+  "claims": [
+    {
+      "n": 1,
+      "where": "title; summary; What's changing; rationale: risk",
+      "type": "record",
+      "claim": "Microsoft plans to turn PowerPoint presentations into shareable videos using Copilot and Clipchamp.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "We're introducing a new way to transform PowerPoint presentations into engaging, shareable videos using Copilot and Clipchamp.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 2,
+      "where": "summary; What's changing; Scope: Users",
+      "type": "record",
+      "claim": "Users will be able to initiate video creation directly from PowerPoint.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Users can create videos directly from PowerPoint, making it easier to repurpose existing presentations into compelling video content.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 3,
+      "where": "front matter: status; What's changing",
+      "type": "record",
+      "claim": "The roadmap status is In development.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"status\": \"In development\", \"statusKey\": \"in-development\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 4,
+      "where": "front matter: targetDate; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap targets December CY2026.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"targetDate\": \"December CY2026\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 5,
+      "where": "front matter: releasePhase; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap release phase is General Availability.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"releasePhase\": [\"General Availability\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 6,
+      "where": "front matter: clouds; What's changing; Scope",
+      "type": "record",
+      "claim": "Worldwide (Standard Multi-Tenant) is the only cloud listed in the roadmap record.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 7,
+      "where": "front matter: platforms; summary; Scope; rationale: impact",
+      "type": "record",
+      "claim": "The roadmap platforms are Desktop and Mac.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"platforms\": [\"Desktop\", \"Mac\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 8,
+      "where": "front matter: previewDate",
+      "type": "record",
+      "claim": "The roadmap supplies no preview date.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"previewDate\": null",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 9,
+      "where": "front matter: roadmapModified",
+      "type": "record",
+      "claim": "The roadmap record was modified on December 1, 2026 at 23:59:32.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"modified\": \"2026-12-01T23:59:32\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 10,
+      "where": "front matter: defaultState; summary; What's changing; Why it matters; rationales",
+      "type": "absence",
+      "claim": "Microsoft has not stated the default or arrival behavior of the new entry point within PowerPoint.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: '582054'; 'create videos directly from PowerPoint'; 'Clipchamp PowerPoint Copilot video default'. Read roadmap, Clipchamp features, service description and Copilot video support; none specifies the default for the new PowerPoint entry point.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 11,
+      "where": "front matter: licensing.model; licensing.notes; Cost and licensing; Scope",
+      "type": "licensing",
+      "claim": "The licensing model is unknown because feature-specific licensing has not been published.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/office365/servicedescriptions/windows-365-service-description/microsoft-clipchamp-service-description",
+      "quote": "Clipchamp Standard is included for users subscribed to the following licenses: Microsoft 365 E3, Microsoft 365 E5, Microsoft 365 Business Premium, Microsoft 365 Business Standard",
+      "severity": "minor",
+      "fix": "Set licensing.model to included for the documented product-level entitlement. Retain the existing Clipchamp Standard plan list and narrow the gap to: 'Additional licensing requirements specific to video creation directly from PowerPoint are not yet published.' The service description documents the product licence, not this new feature's separate entitlement."
+    },
+    {
+      "n": 12,
+      "where": "summary; licensing.notes; What's changing; Cost and licensing: Meter; controls[0].note; rationale: cost",
+      "type": "absence",
+      "claim": "Microsoft has not explicitly mapped the new PowerPoint entry point to Clipchamp: Copilot video creation billing or published its specific credit rate.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Clipchamp PowerPoint Copilot Credits rate'; '582054'; 'create videos directly from PowerPoint'. Opened usage-based billing overview and Copilot video support. They cover Clipchamp video creation but do not identify the new in-PowerPoint entry point or its rate.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 13,
+      "where": "What's changing",
+      "type": "absence",
+      "claim": "Microsoft Learn does not yet describe the new video-creation entry point within PowerPoint.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: '582054'; 'create videos directly from PowerPoint'; 'Clipchamp create videos from PowerPoint Copilot'. Opened Clipchamp features and service description; read release-note search results. Found existing external routes, not documentation of the new entry point.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 14,
+      "where": "What's changing; Risk assessment: Data exposure; Open questions",
+      "type": "absence",
+      "claim": "The save destination for videos created through the new PowerPoint entry point is not stated.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'PowerPoint Copilot video label saved'; 'create videos directly from PowerPoint'. Opened Clipchamp overview and Copilot video support: the latter saves Clipchamp Home projects in work OneDrive, but neither describes the new PowerPoint entry point's save behavior.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 15,
+      "where": "What's changing; Open questions",
+      "type": "absence",
+      "claim": "Microsoft has not stated whether the new PowerPoint entry point uses the same service as the existing AI Video Creator.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: '582054'; 'Clipchamp create videos from PowerPoint Copilot'; 'create videos directly from PowerPoint'. Read roadmap, Clipchamp features, December 2025 release notes and Copilot video support; no explicit service mapping for the new entry point was found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 16,
+      "where": "Risk assessment: Security & identity",
+      "type": "record",
+      "claim": "The roadmap description names no new sign-in, connection or permission.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Users can create videos directly from PowerPoint, making it easier to repurpose existing presentations into compelling video content.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 17,
+      "where": "What's changing: related route",
+      "type": "date",
+      "claim": "The December 10, 2025 release notes describe AI Video Creator in the Microsoft 365 Copilot app.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/previous-year-release-notes",
+      "quote": "December 10, 2025 ... What changed: With the upgraded AI Video Creator in Microsoft 365 Copilot, use these new capabilities:",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 18,
+      "where": "What's changing: quoted historical instructions",
+      "type": "behaviour",
+      "claim": "Those release notes tell users to select Create in Microsoft 365 Copilot and upload a Word, PDF or PowerPoint file to generate a video draft.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/previous-year-release-notes",
+      "quote": "In Microsoft 365 Copilot, select Create and upload a Word, PDF, or PowerPoint file to generate your first video draft.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 19,
+      "where": "Why it matters; Risk assessment: Data exposure; Cost and licensing: Indirect costs",
+      "type": "behaviour",
+      "claim": "Clipchamp video files and editing projects are stored in their owner's OneDrive or SharePoint.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/clipchamp/",
+      "quote": "Video files and editing projects you own are stored in your OneDrive/SharePoint and can get managed like any other file type.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 20,
+      "where": "Why it matters; Risk assessment: Data exposure",
+      "type": "applicability",
+      "claim": "Existing file-platform sharing, retention and eDiscovery capabilities govern Clipchamp videos stored in OneDrive or SharePoint.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/clipchamp/",
+      "quote": "Because all videos are now regular files in SharePoint, the services and tools built to work with SharePoint and OneDrive now work with video.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 21,
+      "where": "Why it matters: first paragraph",
+      "type": "applicability",
+      "claim": "Whether a presentation's sensitivity label follows it into the generated video depends on the SharePoint tenant setting described below.",
+      "status": "unsupported",
+      "source": null,
+      "quote": "Searched: 'PowerPoint Clipchamp presentation sensitivity label inherit video'. Opened video-purview, sensitivity-labels-sharepoint-onedrive-files and Copilot video support. They document project-to-export inheritance, not source-presentation-to-video inheritance for this entry point.",
+      "severity": "blocker",
+      "fix": "Replace the clause beginning 'whether a presentation's sensitivity label follows it' with: 'a SharePoint tenant setting controls whether MP4 exports inherit a Clipchamp project's label; Microsoft has not stated whether this new PowerPoint entry point transfers the source presentation's label.' Cite https://learn.microsoft.com/purview/sensitivity-labels-sharepoint-onedrive-files."
+    },
+    {
+      "n": 22,
+      "where": "Risk assessment: Data exposure",
+      "type": "behaviour",
+      "claim": "When EnableSensitivityLabelForVideoFiles is false, users can share or download new unlabeled MP4 exports from Clipchamp.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/sensitivity-labels-sharepoint-onedrive-files",
+      "quote": "When the setting is `$false`, users can share or download new, unlabeled MP4 exports from Clipchamp, subject to other permissions and policies.",
+      "severity": "minor",
+      "fix": "Append 'subject to other permissions and policies, after the Clipchamp labeling update reaches the tenant'. The cited page supports the statement, while https://learn.microsoft.com/powershell/module/sharepoint-online/set-spotenant qualifies this behavior as applying after the update announced in MC1454399 reaches the tenant."
+    },
+    {
+      "n": 23,
+      "where": "Risk assessment: Data exposure; Open questions",
+      "type": "absence",
+      "claim": "Microsoft has not described whether a source presentation's label carries into a video created through the new PowerPoint entry point.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'PowerPoint Clipchamp presentation sensitivity label inherit video'. Opened video-purview, sensitivity-labels-sharepoint-onedrive-files and Copilot video support; these cover Clipchamp project labels and permitted presentation inputs, not this entry point's inheritance.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 24,
+      "where": "Risk assessment: Autonomy & actions",
+      "type": "behaviour",
+      "claim": "What the new PowerPoint video-creation feature adds is machine-written.",
+      "status": "unsupported",
+      "source": null,
+      "quote": "Searched: 'Clipchamp create videos from PowerPoint Copilot'; 'create videos directly from PowerPoint'. Read roadmap, release notes and Copilot video support; generated scripts are documented for the existing route, not the additions made by the new in-PowerPoint entry point.",
+      "severity": "major",
+      "fix": "Replace 'What it adds is machine-written, so presenters need to review a video before sharing it as an official message' with 'Presenters should review a video before sharing it as an official message.'"
+    },
+    {
+      "n": 25,
+      "where": "front matter: licensing.notes; Cost and licensing: Licence",
+      "type": "licensing",
+      "claim": "Clipchamp Standard is included with the eight Microsoft 365 and Office 365 E3, E5, Business Premium and Business Standard plans listed in the briefing.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/office365/servicedescriptions/windows-365-service-description/microsoft-clipchamp-service-description",
+      "quote": "Microsoft 365 E3, Microsoft 365 E5, Microsoft 365 Business Premium, Microsoft 365 Business Standard, Office 365 E3, Office 365 E5, Office 365 Business Premium, and Office 365 Business Standard.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 26,
+      "where": "Cost and licensing: Licence",
+      "type": "absence",
+      "claim": "The Clipchamp service description's feature table does not list Copilot video creation.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Clipchamp PowerPoint Copilot license video'. Opened the full Microsoft Clipchamp service description and checked Feature availability; it lists auto-compose, text-to-speech and other AI features, but not Copilot video creation.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 27,
+      "where": "licensing.notes; Why it matters; Cost and licensing: Meter; rationale: cost",
+      "type": "cost",
+      "claim": "Clipchamp: Copilot video creation is listed among services managed by usage-based billing for Copilot Credits.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/plan/usage-based-billing-overview-copilot-credits",
+      "quote": "Services managed by usage-based billing in the Microsoft admin center now include: ... Clipchamp: Copilot video creation",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 28,
+      "where": "controls[0].ui; Governance controls table; Governance guidance: Before rollout; Scope",
+      "type": "admin-path",
+      "claim": "Spending-policy service settings are reached in Microsoft 365 admin center through Copilot > Cost Management > Configuration > spending policy > Agents and services.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/implement/usage-based-billing-manage-copilot-credits",
+      "quote": "go to Copilot > Cost Management. ... Select the Configuration tab. ... Select the spending policy you want to edit. ... The spending policy details fly-out opens ... Agents and services",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 29,
+      "where": "controls[0].api; Governance controls table",
+      "type": "command",
+      "claim": "POST /beta/copilot/costManagement/spendingPolicies/{id}/serviceSettings adds a service setting to a spending policy.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/cost-management/spendingpolicyservicesetting-create",
+      "quote": "Create a new spendingPolicyServiceSetting object to add a service to an existing spending policy. ... POST https://graph.microsoft.com/beta/copilot/costManagement/spendingPolicies/3f9e2c1a-0000-0000-0000-00000000c21b/serviceSettings",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 30,
+      "where": "controls[0].note; Governance controls",
+      "type": "command",
+      "claim": "The service-setting API is beta and requires serviceId and state in its request body.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/cost-management/spendingpolicyservicesetting-create",
+      "quote": "APIs under the `/beta` version are subject to change. ... In the request body, supply a JSON representation of a spendingPolicyServiceSetting object. Required properties are `serviceId` and `state`.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 31,
+      "where": "controls[0].governs; controls[0].scope; Cost and licensing: Meter",
+      "type": "applicability",
+      "claim": "Spending policies can govern service access and credit consumption for selected groups.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/implement/usage-based-billing-manage-copilot-credits",
+      "quote": "Select the agents and services that users and groups in this policy can access. ... Use the check box to select the agents and services that can consume credits against the billing method tied to this policy.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 32,
+      "where": "Cost and licensing: Limits",
+      "type": "cost",
+      "claim": "A spending policy can set a policy-wide monthly spending limit.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/implement/usage-based-billing-manage-copilot-credits",
+      "quote": "Limited monthly budget: When you select a limited monthly budget, you limit the number of credits that this policy can spend each month.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 33,
+      "where": "Cost and licensing: Limits; Governance guidance: After rollout",
+      "type": "cost",
+      "claim": "A spending policy can set per-user monthly credit limits.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/implement/usage-based-billing-manage-copilot-credits",
+      "quote": "Select monthly budget limits for users (optional). Use the toggle to select this option and to set a monthly limit for users to prevent a single person from spending all available credits.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 34,
+      "where": "Cost and licensing: Limits",
+      "type": "behaviour",
+      "claim": "Users who hit a spending-policy limit lose access to agents and services until credits reset on the first of the month.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/implement/usage-based-billing-manage-copilot-credits",
+      "quote": "When users hit the limit, they lose access to agents and services for the rest of the month until credits reset on the first of the month.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 35,
+      "where": "Cost and licensing: Limits",
+      "type": "cost",
+      "claim": "Spending policies use prepaid credits before pay-as-you-go.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/implement/usage-based-billing-manage-copilot-credits",
+      "quote": "The policy always uses prepaid credits first, whether through capacity packs or through pre-purchase plans, before moving to pay-as-you-go.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 36,
+      "where": "Governance guidance: Before rollout",
+      "type": "behaviour",
+      "claim": "Turning off Auto-apply new services prevents newly supported services from being automatically added to that spending policy.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/implement/usage-based-billing-manage-copilot-credits",
+      "quote": "When the setting is off, future services and agents aren't automatically included. Administrators must review and add the new services and agents to the policy.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 37,
+      "where": "Governance guidance: Before rollout",
+      "type": "command",
+      "claim": "Get-SPOTenant | Select-Object EnableSensitivityLabelForVideoFiles reads the tenant's current video-label setting.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/sensitivity-labels-sharepoint-onedrive-files",
+      "quote": "Check your tenant's current value ... Connect to SharePoint Online PowerShell and run: ... Get-SPOTenant | Select-Object EnableSensitivityLabelForVideoFiles",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 38,
+      "where": "controls[1].api; controls[1].governs; Governance controls table",
+      "type": "command",
+      "claim": "Set-SPOTenant -EnableSensitivityLabelForVideoFiles $true enables video-label support and controls Clipchamp project labels and project-to-MP4 label inheritance.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/sensitivity-labels-sharepoint-onedrive-files",
+      "quote": "Set-SPOTenant -EnableSensitivityLabelForVideoFiles $true ... EnableSensitivityLabelForVideoFiles controls whether Clipchamp applies or changes project labels and whether MP4 exports inherit the project's label.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 39,
+      "where": "controls[1].note; Scope: Configuration roles",
+      "type": "role",
+      "claim": "Set-SPOTenant requires a SharePoint Online administrator.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/sharepoint-online/set-spotenant",
+      "quote": "You must be a SharePoint Online administrator to run the cmdlet.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 40,
+      "where": "controls[1].scope; controls[1].note; Governance controls table",
+      "type": "applicability",
+      "claim": "The video-label setting applies tenant-wide, or per connected geo-location in Multi-Geo tenants.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/sensitivity-labels-sharepoint-onedrive-files",
+      "quote": "The setting applies across the tenant, or the connected geo-location in a Multi-Geo organization; review its effect before changing it.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 41,
+      "where": "controls[1].ui; Governance controls table",
+      "type": "absence",
+      "claim": "No admin UI is documented for EnableSensitivityLabelForVideoFiles.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'EnableSensitivityLabelForVideoFiles admin center UI'. Opened sensitivity-labels-sharepoint-onedrive-files, video-purview and Set-SPOTenant. Video support is documented through PowerShell; the portal instructions concern Office-file integration, not this video setting.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 42,
+      "where": "controls[2].ui; controls[2].api; Governance controls; Open questions",
+      "type": "absence",
+      "claim": "No feature-specific tenant UI or API switch is documented for creating videos directly from PowerPoint with Copilot.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'PowerPoint Clipchamp Copilot default disable admin Graph PowerShell'; 'Clipchamp PowerPoint Copilot disable video creation Graph service plan'. Read Clipchamp features, service description, spending-policy references and Copilot video support; no entry-point-specific switch found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 43,
+      "where": "Governance controls: final sentence",
+      "type": "absence",
+      "claim": "The Graph spending-policy reference lists no Clipchamp service identifier.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Clipchamp and serviceId in the opened spendingPolicyServiceSetting resource and create references. The resource gives cowork and workIQ as examples, and the create example uses researcherCritiqueAndCouncil; neither lists a Clipchamp identifier.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 44,
+      "where": "controls[1].note; Governance controls table",
+      "type": "absence",
+      "claim": "Microsoft has not specified the output file format for the new PowerPoint entry point.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: '582054'; 'create videos directly from PowerPoint'. Read roadmap, Clipchamp features and Copilot video support. MP4 export is documented for Clipchamp Home, but the new entry point's output format is not specified.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 45,
+      "where": "Governance guidance: Before rollout; Governance controls",
+      "type": "consistency",
+      "claim": "The checklist instructs readers to change Auto-apply new services, but the controls table has no row for that control.",
+      "status": "contradicted",
+      "source": "page",
+      "quote": "Turn off Auto-apply new services ... Controls rows: service access; Clipchamp project labels and MP4 inheritance; feature-specific switch.",
+      "severity": "minor",
+      "fix": "Remove the checklist bullet beginning 'Turn off Auto-apply new services'. That setting has no row in the existing controls table; this correction does not require adding a row."
+    },
+    {
+      "n": 46,
+      "where": "Governance guidance: After rollout; Governance controls",
+      "type": "consistency",
+      "claim": "The checklist asks readers to review spending-policy alerts and per-user limits, but neither control has a corresponding table row.",
+      "status": "contradicted",
+      "source": "page",
+      "quote": "Review spending policy alerts and per-user limits for users who create videos often. ... Controls rows cover service access, label behavior and the missing feature-specific switch.",
+      "severity": "minor",
+      "fix": "Remove the checklist bullet 'Review spending policy alerts and per-user limits for users who create videos often.' These controls have no rows in the existing table; do not add rows as part of this correction."
+    }
+  ],
+  "precheck": {
+    "at": "2026-12-02T06:01:56.074Z",
+    "summary": {
+      "links": 12,
+      "unreachable": 0,
+      "uiPaths": 1,
+      "uiPathsWithMissingWords": 0,
+      "apiCalls": 2,
+      "apiCallsNotOnPage": 0,
+      "roadmapDrift": 0
+    },
+    "linkChecks": [
+      {
+        "url": "https://www.microsoft.com/microsoft-365/roadmap?id=582054",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/copilot/plan/usage-based-billing-overview-copilot-credits",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/copilot/implement/usage-based-billing-manage-copilot-credits",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/office365/servicedescriptions/windows-365-service-description/microsoft-clipchamp-service-description",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/clipchamp/features-clipchamp",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/clipchamp/",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/clipchamp/video-purview",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoft-365/copilot/previous-year-release-notes",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/cost-management/resources/spendingpolicyservicesetting",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/powershell/module/sharepoint-online/set-spotenant",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/cost-management/spendingpolicyservicesetting-create",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/purview/sensitivity-labels-sharepoint-onedrive-files",
+        "ok": true,
+        "status": 200
+      }
+    ],
+    "controlChecks": [
+      {
+        "index": 0,
+        "side": "ui",
+        "governs": "Whether a spending policy's users can consume Copilot Credits on Clipchamp: Copilot video creation",
+        "docs": "https://learn.microsoft.com/copilot/implement/usage-based-billing-manage-copilot-credits",
+        "reachable": true,
+        "segments": [
+          "Copilot",
+          "Cost Management",
+          "Configuration",
+          "spending policy",
+          "Agents and services"
+        ],
+        "missing": []
+      },
+      {
+        "index": 0,
+        "side": "api",
+        "governs": "Whether a spending policy's users can consume Copilot Credits on Clipchamp: Copilot video creation",
+        "docs": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/cost-management/spendingpolicyservicesetting-create",
+        "reachable": true,
+        "token": "/beta/copilot/costManagement",
+        "found": true
+      },
+      {
+        "index": 1,
+        "side": "api",
+        "governs": "Whether Clipchamp projects take sensitivity labels and MP4 exports inherit them",
+        "docs": "https://learn.microsoft.com/purview/sensitivity-labels-sharepoint-onedrive-files",
+        "reachable": true,
+        "token": "Set-SPOTenant",
+        "found": true
+      }
+    ],
+    "roadmapDrift": []
+  },
+  "history": []
+}

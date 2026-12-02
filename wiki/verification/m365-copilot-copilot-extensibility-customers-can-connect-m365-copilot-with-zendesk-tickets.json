@@ -1,0 +1,1043 @@
+{
+  "slug": "m365-copilot-copilot-extensibility-customers-can-connect-m365-copilot-with-zendesk-tickets",
+  "roadmapId": 515157,
+  "title": "Microsoft 365 Copilot: Zendesk Ticket connector for searching and summarising support tickets",
+  "status": "held",
+  "date": "2026-12-02",
+  "version": 1,
+  "model": "gpt-6.1-sol",
+  "engine": "copilot",
+  "attempts": 1,
+  "standard": "8d9ea11d6387",
+  "writerStandard": "09a7e0bf2292",
+  "verifierVerdict": "hold",
+  "notes": [],
+  "hold": {
+    "reason": "failed",
+    "since": "2026-12-02",
+    "reasons": [
+      "3 blocking findings (claims 28, 53, 77)"
+    ]
+  },
+  "counts": {
+    "claims": 79,
+    "confirmed": 74,
+    "unconfirmed": 2,
+    "contradicted": 3,
+    "blocker": 3,
+    "major": 0,
+    "minor": 4
+  },
+  "summary": "Hold: the briefing recommends Copilot Visibility as an exposure-response control for Zendesk, but Microsoft documents that toggle for partner connectors, not this Microsoft-built connection. It also presents a recommended OAuth client type as a prerequisite and makes an unsupported assertion about who pays Zendesk account costs. The roadmap facts and most deployment, permission and licensing details are supported.",
+  "claims": [
+    {
+      "n": 1,
+      "where": "front matter: status; What's changing; Open questions",
+      "type": "record",
+      "claim": "The roadmap lists the item as In development.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"status\": \"In development\", \"statusKey\": \"in-development\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 2,
+      "where": "front matter: targetDate; What's changing",
+      "type": "record",
+      "claim": "The roadmap target is December CY2025.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"targetDate\": \"December CY2025\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 3,
+      "where": "front matter: previewDate",
+      "type": "record",
+      "claim": "The record provides no preview date.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"previewDate\": null",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 4,
+      "where": "front matter: releasePhase; What's changing",
+      "type": "record",
+      "claim": "The release phase is General Availability.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"releasePhase\": [\"General Availability\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 5,
+      "where": "front matter: clouds; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap lists Worldwide (Standard Multi-Tenant).",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 6,
+      "where": "front matter: platforms; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap platform is Web.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"platforms\": [\"Web\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 7,
+      "where": "front matter: products",
+      "type": "record",
+      "claim": "The roadmap product is Microsoft Copilot (Microsoft 365).",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"products\": [\"Microsoft Copilot (Microsoft 365)\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 8,
+      "where": "front matter: roadmapModified",
+      "type": "record",
+      "claim": "The roadmap record was modified at 2025-10-23T23:00:40.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"modified\": \"2025-10-23T23:00:40\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 9,
+      "where": "What's changing; Open questions",
+      "type": "record",
+      "claim": "The roadmap describes connecting Copilot with Zendesk Tickets to triage and resolve customer issues.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Customers can connect M365 Copilot with Zendesk Tickets to triage and resolve customer issues with Copilot Connector.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 10,
+      "where": "summary; What's changing; Open questions",
+      "type": "behaviour",
+      "claim": "Microsoft provides a prebuilt Zendesk Ticket connector with documented deployment steps.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/prebuilt-connectors-overview",
+      "quote": "The articles in this section provide information about how to deploy connectors published by Microsoft in the Microsoft 365 admin center.",
+      "severity": "minor",
+      "fix": "Add https://learn.microsoft.com/microsoft-365/copilot/connectors/prebuilt-connectors-overview to sources for the Microsoft-built prebuilt-connector classification; the cited Zendesk deployment page supplies the connector-specific setup."
+    },
+    {
+      "n": 11,
+      "where": "summary; What's changing; Why it matters; Scope; rationale: impact",
+      "type": "behaviour",
+      "claim": "After configuration, indexed Zendesk tickets are searchable in Microsoft 365 Copilot and any Microsoft Search client.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/zendesk-ticket-overview",
+      "quote": "After you configure the connector, users can search for these tickets from Zendesk in Microsoft 365 Copilot and from any Microsoft Search client.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 12,
+      "where": "title; summary; What's changing; Risk assessment: Autonomy & actions",
+      "type": "behaviour",
+      "claim": "Copilot can find, retrieve and summarise ticket information.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/zendesk-ticket-overview",
+      "quote": "Performs natural language queries to find tickets. Retrieves ticket details for reporting and analysis.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 13,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "The connector syncs Zendesk users, organisations and groups for access control.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/zendesk-ticket-overview",
+      "quote": "Sync users, organizations, and groups for access control.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 14,
+      "where": "What's changing; Scope: Users",
+      "type": "behaviour",
+      "claim": "The connector can respect Zendesk access permissions in results.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/zendesk-ticket-overview",
+      "quote": "Admins can configure access permissions so that only users with appropriate Zendesk permissions can view indexed ticket data in Copilot and Microsoft Search.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 15,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "Indexed content includes ticket metadata, status, assignee, requester, priority and other properties.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/zendesk-ticket-overview",
+      "quote": "The connector indexes Zendesk ticket data, including ticket metadata, status, assignee, requester, priority, and other properties.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 16,
+      "where": "What's changing; Scope: Out of scope",
+      "type": "behaviour",
+      "claim": "Attachments are not indexed.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/zendesk-ticket-overview",
+      "quote": "Doesn't index attachments.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 17,
+      "where": "What's changing",
+      "type": "default",
+      "claim": "Incremental crawls run every 15 minutes by default.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/zendesk-ticket-deployment",
+      "quote": "The following tables list the default values that are set. Crawl | Incremental crawl | Frequency: Every 15 minutes",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 18,
+      "where": "What's changing",
+      "type": "default",
+      "claim": "Full crawls run daily by default.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/zendesk-ticket-deployment",
+      "quote": "Crawl | Full crawl | Frequency: Every day",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 19,
+      "where": "summary; What's changing",
+      "type": "behaviour",
+      "claim": "The connector can be a knowledge source for declarative agents built with Copilot Studio, Agent Builder or the Microsoft 365 Agents Toolkit.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/zendesk-ticket-overview",
+      "quote": "Developers can use this connector as a knowledge source in declarative agents they build with Copilot Studio, Agent Builder in Microsoft 365 Copilot, or the Microsoft 365 Agents Toolkit.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 20,
+      "where": "What's changing; Risk assessment: Autonomy & actions; Open questions",
+      "type": "absence",
+      "claim": "The documented connector capabilities do not include actions that modify Zendesk tickets.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Zendesk Ticket connector licensing cost service account charge actions update tickets. Opened Zendesk Ticket overview, deployment and troubleshooting; capabilities describe retrieval and indexing, not ticket-write actions.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 21,
+      "where": "front matter: defaultState; summary; Why it matters; controls[0].note; rationales",
+      "type": "default",
+      "claim": "The feature is admin-opt-in: indexing starts when an administrator creates the connection.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/zendesk-ticket-deployment",
+      "quote": "Choose Create to deploy the connection. The Zendesk Ticket connector starts indexing content right away.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 22,
+      "where": "controls notes; What's changing; Risk assessment; Scope; Governance controls",
+      "type": "role",
+      "claim": "Deploying and managing connectors requires the AI administrator role.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/prerequisites",
+      "quote": "To configure and deploy Copilot connectors, you must be an AI administrator in the Microsoft 365 admin center.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 23,
+      "where": "Why it matters; Risk assessment: Security & identity; Scope; Governance guidance",
+      "type": "role",
+      "claim": "A Zendesk administrator must create the OAuth client in Zendesk Admin Center.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/zendesk-ticket-deployment",
+      "quote": "A Zendesk administrator must create an OAuth client in the Zendesk Admin Center.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 24,
+      "where": "Scope: Prerequisites; Risk assessment: Security & identity",
+      "type": "role",
+      "claim": "The connector requires a service account with read permissions.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/zendesk-ticket-deployment",
+      "quote": "To connect to Zendesk Ticket and allow the connector to update tickets regularly, you need a service account with read permissions.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 25,
+      "where": "Why it matters; Risk assessment; Scope; Governance guidance",
+      "type": "role",
+      "claim": "The service account must have the Zendesk Admin role for identity-data permissions.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/zendesk-ticket-deployment",
+      "quote": "The account must have the Admin role to avoid permission issues for identity data (users, groups, organizations).",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 26,
+      "where": "Scope: Prerequisites",
+      "type": "behaviour",
+      "claim": "Setup requires the organisation's Zendesk instance URL.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/zendesk-ticket-deployment",
+      "quote": "To connect to your Zendesk Ticket data, you need your organization's Zendesk instance URL",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 27,
+      "where": "Risk assessment: Security & identity",
+      "type": "behaviour",
+      "claim": "The connector uses OAuth and authenticates crawling using a Zendesk account credential after client-ID and secret entry.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/zendesk-ticket-deployment",
+      "quote": "Enter the client ID and secret to connect to your instance. After you connect, use a Zendesk account credential to authenticate permission to crawl.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 28,
+      "where": "Scope: Prerequisites",
+      "type": "behaviour",
+      "claim": "A Confidential OAuth client is a prerequisite.",
+      "status": "contradicted",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/zendesk-ticket-deployment",
+      "quote": "Client kind | Choose between Confidential and Public OAuth client | Confidential",
+      "severity": "blocker",
+      "fix": "Change 'an OAuth client (Confidential)' to 'an OAuth client (Microsoft recommends Confidential)' in Scope. Confidential is the Recommended value, not the only permitted client kind; the governance recommendation to choose it can remain."
+    },
+    {
+      "n": 29,
+      "where": "Scope: Clouds",
+      "type": "availability",
+      "claim": "The deployment page supplies a Microsoft 365 Government OAuth redirect URL.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/zendesk-ticket-deployment",
+      "quote": "For Microsoft 365 Government: https://gcsgcc.office.com/v1.0/admin/oauth/callback",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 30,
+      "where": "Risk assessment: Change & support; Open questions",
+      "type": "behaviour",
+      "claim": "Each connection supports one Zendesk subdomain, with separate connections needed for multiple brands/subdomains.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/zendesk-ticket-deployment",
+      "quote": "For multi-brand scenarios, each connection currently supports only one subdomain. If you need to support multiple brands, you will need to set up a separate connection for each brand/subdomain.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 31,
+      "where": "controls[1]; Why it matters; Risk assessment; Scope; Governance guidance; rationale: risk",
+      "type": "behaviour",
+      "claim": "Access permissions offers Everyone or Only people with access to this data source; Everyone exposes indexed results to all users.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/zendesk-ticket-deployment",
+      "quote": "The Zendesk Ticket Copilot connector supports Everyone or Only people with access to this data source search permissions. If you choose Everyone, indexed data appears in the search results for all users.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 32,
+      "where": "controls[1].note; Why it matters; Risk assessment; Scope; Governance guidance",
+      "type": "default",
+      "claim": "The access-permission default restricts results to people with access in the data source.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/zendesk-ticket-deployment",
+      "quote": "Users | Access permissions | Only people with access to content in data source",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 33,
+      "where": "controls[2].note; Why it matters; Governance guidance",
+      "type": "default",
+      "claim": "Default identity mapping matches Zendesk email to Microsoft Entra UPN or email.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/zendesk-ticket-deployment",
+      "quote": "The default method for mapping your data source identities with Microsoft Entra ID is to verify that the email ID of Zendesk users is the same as the user principal name (UPN) or email address of the users in Microsoft Entra.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 34,
+      "where": "Risk assessment: Data exposure; Governance guidance: Before rollout",
+      "type": "behaviour",
+      "claim": "Non-Microsoft Entra ID mapping is available when Zendesk email differs from Entra UPN and email.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/zendesk-ticket-deployment",
+      "quote": "Choose the Non-Microsoft Entra ID option if the Zendesk users' email ID is different from the UPN and email in Microsoft Entra ID.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 35,
+      "where": "controls[2].note; Why it matters; Risk assessment; rationale: risk",
+      "type": "behaviour",
+      "claim": "Incorrect identity mapping risks making ticket data visible to everyone.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/zendesk-ticket-troubleshooting",
+      "quote": "Configure identity mapping correctly if you want to restrict visibility. Incorrect mapping can make data visible to everyone.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 36,
+      "where": "Why it matters; Risk assessment: Data exposure; Governance guidance",
+      "type": "behaviour",
+      "claim": "Default indexed properties include requester, collaborators, email CCs, channel and via-source addresses and names.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/zendesk-ticket-deployment",
+      "quote": "The following table lists the properties that are selected by default. Requester | reportedBy; Collaborators | authors; EmailCcs; ViaChannel; ViaSourceFromAddress; ViaSourceFromName; ViaSourceToAddress; ViaSourceToName",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 37,
+      "where": "Risk assessment: Data exposure; Governance guidance: At rollout; Open questions",
+      "type": "admin-path",
+      "claim": "Properties can be removed under the connector's Custom setup > Content > Manage properties.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/zendesk-ticket-deployment",
+      "quote": "When you choose Custom setup, you see three tabs: Users, Content, and Crawl. ... Manage properties ... You can add or remove available properties from your Zendesk Ticket",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 38,
+      "where": "controls[0].ui; What's changing; Governance controls table",
+      "type": "admin-path",
+      "claim": "Setup is reached in Microsoft 365 admin center through Copilot > Connectors > Gallery > Zendesk Ticket.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/zendesk-ticket-deployment",
+      "quote": "choose Copilot > Connectors. ... Choose the Gallery tab. ... choose Zendesk Ticket. ... Choose Create to deploy the connection.",
+      "severity": "minor",
+      "fix": "Complete controls[0].ui.path and the matching table path as 'Copilot > Connectors > Gallery > Zendesk Ticket > Create'. The existing path reaches setup but stops before the creation control."
+    },
+    {
+      "n": 39,
+      "where": "controls[1].ui; Governance controls table",
+      "type": "admin-path",
+      "claim": "Access permissions is reached through Copilot > Connectors > Gallery > Zendesk Ticket > Custom setup > Users > Access permissions.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/zendesk-ticket-deployment",
+      "quote": "choose Copilot > Connectors. ... Choose the Gallery tab. ... choose Zendesk Ticket. ... When you choose Custom setup, you see three tabs: Users, Content, and Crawl. ... Access permissions",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 40,
+      "where": "controls[2].ui; Governance controls table",
+      "type": "admin-path",
+      "claim": "Identity mapping is reached through Copilot > Connectors > Gallery > Zendesk Ticket > Custom setup > Users > Map identities.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/zendesk-ticket-deployment",
+      "quote": "choose Copilot > Connectors. ... Choose the Gallery tab. ... choose Zendesk Ticket. ... When you choose Custom setup, you see three tabs: Users, Content, and Crawl. ... Map identities",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 41,
+      "where": "controls[3].ui; Governance controls table; Governance guidance",
+      "type": "admin-path",
+      "claim": "The staged-rollout toggle is reached through Copilot > Connectors > Gallery > connector > Rollout to limited audience.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/staged-rollout",
+      "quote": "go to Copilot > Connectors. ... On the Gallery tab, choose the connector that you want to deploy. ... Select the toggle next to Rollout to limited audience.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 42,
+      "where": "controls[4].ui; Governance controls table",
+      "type": "admin-path",
+      "claim": "The documented Copilot Visibility path is Copilot > Connectors > Your Connections > connection > Copilot Visibility.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-connector",
+      "quote": "Go to Copilot > Connectors > Your Connections. Select the connection that you want to modify. Under Copilot Visibility, select the toggle to turn the connector on or off",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 43,
+      "where": "controls[0].api; Governance controls table",
+      "type": "absence",
+      "claim": "No automation operation is documented to deploy and start indexing with the Microsoft-built Zendesk Ticket connection.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Zendesk Ticket Microsoft 365 Copilot connector create deploy connection API PowerShell. Opened Zendesk deployment and Graph manage-connections/externalConnection references; Graph provisions an ingestion container, not this managed Zendesk crawler.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 44,
+      "where": "controls[1].api; Governance controls table",
+      "type": "absence",
+      "claim": "No API operation is documented for setting this Zendesk connection's Everyone/source-access option.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Zendesk Ticket connector access permissions identity mapping API Microsoft Graph. Opened Zendesk deployment, externalConnection beta resource and Update connection beta; no managed-connector access-permission setting is documented.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 45,
+      "where": "controls[2].api; Governance controls table",
+      "type": "absence",
+      "claim": "No API operation is documented for configuring Zendesk-to-Entra identity mapping in this managed connector.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Zendesk Ticket connector access permissions identity mapping API Microsoft Graph. Opened Zendesk deployment, externalConnection beta resource and Update connection beta; none exposes this connector's mapping configuration.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 46,
+      "where": "controls[3].api; Governance controls table",
+      "type": "absence",
+      "claim": "No API operation is documented for Copilot connector staged-rollout audiences.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Copilot connectors staged rollout limited audience API Graph PowerShell; \"externalConnection\" \"staged rollout\". Opened staged-rollout, externalConnection beta and Update connection beta; no connector-audience operation found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 47,
+      "where": "controls[4].api; Governance controls table",
+      "type": "absence",
+      "claim": "No API equivalent of the Copilot Visibility toggle is documented.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Copilot Visibility toggle Microsoft built Zendesk connector API; \"Copilot Visibility\" \"API\". Opened manage-connector, externalConnection beta and Update connection beta; no equivalent setting found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 48,
+      "where": "controls[3].note; Governance controls",
+      "type": "behaviour",
+      "claim": "Staged rollout accepts up to 100 users.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/staged-rollout",
+      "quote": "You can only add up to 100 users and 15 Microsoft 365 groups to the staged rollout list.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 49,
+      "where": "controls[3].note; Governance controls",
+      "type": "behaviour",
+      "claim": "Staged rollout accepts up to 15 Microsoft 365 groups.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/staged-rollout",
+      "quote": "You can only add up to 100 users and 15 Microsoft 365 groups to the staged rollout list.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 50,
+      "where": "controls[3].note; Governance controls table",
+      "type": "admin-path",
+      "claim": "An existing staged rollout can be edited on Your Connections, in the Staged Rollout column, using Edit.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/staged-rollout",
+      "quote": "go to Copilot > Connectors > Your Connections. ... In the Staged Rollout column, next to Staged, choose Edit.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 51,
+      "where": "Governance controls",
+      "type": "behaviour",
+      "claim": "Ending staged rollout exposes results to all users in the organisation who have access.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/staged-rollout",
+      "quote": "When you remove staged rollout, the connection results start appearing to all users in the organization who have access.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 52,
+      "where": "controls[3].governs; Scope: Users; Governance guidance",
+      "type": "applicability",
+      "claim": "Staged rollout can limit Zendesk connector results to selected users and groups in Search and Copilot.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/zendesk-ticket-deployment",
+      "quote": "To roll out to a limited audience, choose the toggle next to Rollout to limited audience and specify the users and groups.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 53,
+      "where": "controls[4].governs/note; Governance guidance: After rollout; Governance controls",
+      "type": "applicability",
+      "claim": "Copilot Visibility is an available control for withdrawing this Microsoft-built Zendesk connection's data from Copilot Search and Chat.",
+      "status": "unsupported",
+      "source": null,
+      "quote": "Searched: Copilot Visibility toggle Microsoft built Zendesk connector API; \"Copilot Visibility\" \"API\". Opened manage-connector and Zendesk deployment; the visibility section says partner connectors, without confirming Microsoft-built Zendesk applicability.",
+      "severity": "blocker",
+      "fix": "Remove controls[4] and its rendered row, and remove the After rollout instruction to use Copilot Visibility to withdraw Zendesk data. Replace the unqualified visibility instructions in Governance controls with: 'Microsoft documents Copilot Visibility for partner connectors; whether it applies to this Microsoft-built Zendesk Ticket connection is not confirmed.' Keep the existing Open question. The source is https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-connector."
+    },
+    {
+      "n": 54,
+      "where": "controls[4].note; Governance controls",
+      "type": "default",
+      "claim": "The documented partner-connector Copilot Visibility toggle is visible by default.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-connector",
+      "quote": "The default behavior is visible by default, with changes syncing automatically with search, without affecting declarative agents and their data.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 55,
+      "where": "Governance controls",
+      "type": "behaviour",
+      "claim": "For the documented partner toggle, visibility off excludes the connector from Copilot Search and Copilot Chat results and responses.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-connector",
+      "quote": "When the visibility is off, the connector is excluded from all Copilot Search and Copilot Chat results and responses.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 56,
+      "where": "controls[4].note; Governance controls",
+      "type": "behaviour",
+      "claim": "The documented visibility toggle does not stop crawling.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-connector",
+      "quote": "If the connection is off, it can still crawl the data source, but the data isn't used for search results.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 57,
+      "where": "controls[4].note; Governance controls",
+      "type": "behaviour",
+      "claim": "The documented visibility setting does not affect declarative agents and their data.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-connector",
+      "quote": "without affecting declarative agents and their data.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 58,
+      "where": "Governance controls",
+      "type": "behaviour",
+      "claim": "Documented connection-visibility changes can take up to 30 minutes to propagate.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-connector",
+      "quote": "After you update the visibility settings at the connection level, allow up to 30 minutes for the changes to propagate across all Copilot experiences.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 59,
+      "where": "Governance guidance: After rollout",
+      "type": "admin-path",
+      "claim": "Connection state can be monitored on Your Connections.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-connector",
+      "quote": "You can view the connection state for your deployed connectors on the Your Connections tab in the admin center. The state shows in the Connection state column.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 60,
+      "where": "Risk assessment: Change & support",
+      "type": "behaviour",
+      "claim": "Permanent crawl failures generate service-health notifications.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-connector",
+      "quote": "If a permanent failure occurs, the connection is marked as Failed, and notifications are sent to the service health dashboard under the Issues section for your organization to act on.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 61,
+      "where": "Risk assessment: Change & support",
+      "type": "behaviour",
+      "claim": "An expired OAuth token can cause incremental-crawl failure.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/zendesk-ticket-troubleshooting",
+      "quote": "If incremental crawls fail, verify that the OAuth token isn't expired and refresh it if necessary.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 62,
+      "where": "Governance guidance: After rollout",
+      "type": "behaviour",
+      "claim": "Administrators can subscribe to service-health email that includes Copilot connector failures.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-connector",
+      "quote": "This selection ensures that admins receive all notifications for the Microsoft 365 suite, including Copilot connector notifications, when they subscribe to service health notifications.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 63,
+      "where": "Governance controls",
+      "type": "behaviour",
+      "claim": "An administrator can pause crawls in the admin centre.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-connector",
+      "quote": "Paused - The crawls are paused by the admin via the Pause button on the connector page.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 64,
+      "where": "Governance controls",
+      "type": "behaviour",
+      "claim": "The admin centre supports deleting Microsoft-built connector connections.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-connector",
+      "quote": "Operation | Connectors by Microsoft | Connectors by partners ... Delete a connection | ✔️ | ✔️",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 65,
+      "where": "Governance controls",
+      "type": "applicability",
+      "claim": "The Graph connection API manages connections the caller created or was explicitly authorised to manage.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/connecting-external-content-manage-connections",
+      "quote": "You can only view and manage the connections that you created or were explicitly authorized to manage.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 66,
+      "where": "Governance controls",
+      "type": "absence",
+      "claim": "The Graph externalConnection resource documents no access-permission, staged-rollout or Copilot Visibility property.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"externalConnection\" \"staged rollout\"; \"Copilot Visibility\" \"API\"; Zendesk Ticket connector access permissions identity mapping API Microsoft Graph. Read externalConnection beta properties and Update connection beta; none documents those properties.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 67,
+      "where": "front matter: licensing.model and notes; Cost and licensing",
+      "type": "licensing",
+      "claim": "The licensing model is mixed, with entitlements varying by Search, grounding and agents.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/prerequisites",
+      "quote": "The following table shows which connector types and Copilot experiences each licensing model supports.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 68,
+      "where": "front matter: licensing.notes; Cost and licensing; Scope",
+      "type": "licensing",
+      "claim": "Any Microsoft 365 plan supports synced-connector Microsoft Search results.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/prerequisites",
+      "quote": "Microsoft 365 (any plan) | ✅ | ❌ | ❌",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 69,
+      "where": "front matter: licensing.notes; Cost and licensing; Scope; Governance guidance",
+      "type": "licensing",
+      "claim": "Microsoft 365 plus the Microsoft 365 Copilot add-on supports synced-connector Copilot grounding.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/prerequisites",
+      "quote": "Microsoft 365 + Microsoft 365 Copilot add-on | ✅ | ✅ | ✅",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 70,
+      "where": "front matter: licensing.notes; Cost and licensing; Scope",
+      "type": "licensing",
+      "claim": "Microsoft 365 E7 supports synced-connector Copilot grounding.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/prerequisites",
+      "quote": "Microsoft 365 E7 | ✅ | ✅ | ✅",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 71,
+      "where": "front matter: licensing.notes; Cost and licensing",
+      "type": "licensing",
+      "claim": "The Copilot Studio licensing option supports agents but not Copilot grounding.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/prerequisites",
+      "quote": "Microsoft 365 + Copilot Studio license | ✅ | Agents only (no Copilot grounding) | ❌",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 72,
+      "where": "front matter: licensing.notes; Cost and licensing",
+      "type": "licensing",
+      "claim": "Microsoft 365 Copilot pay-as-you-go supports agents but not Copilot grounding.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/prerequisites",
+      "quote": "Microsoft 365 Copilot pay-as-you-go | ✅ | Agents only (no Copilot grounding) | ❌",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 73,
+      "where": "Cost and licensing; rationale: cost",
+      "type": "cost",
+      "claim": "Connector grounding is included without extra charges for organisations with Microsoft 365 Copilot licences.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/prerequisites",
+      "quote": "If your organization has Microsoft 365 Copilot licenses, connector grounding in Copilot is included, and no extra charges apply.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 74,
+      "where": "Cost and licensing; rationale: cost",
+      "type": "cost",
+      "claim": "Synced-connector indexing has no extra cost for tenants with Microsoft 365 licences.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/prerequisites",
+      "quote": "Indexing of synced connector data incurs no extra cost for tenants with Microsoft 365 licenses.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 75,
+      "where": "Cost and licensing",
+      "type": "absence",
+      "claim": "The Zendesk Ticket pages state no connector-specific licence or charge.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Zendesk Ticket connector licensing cost service account charge actions update tickets; \"Zendesk Ticket\" \"license\" \"cost\". Read overview, deployment, troubleshooting and connector prerequisites; no Zendesk Ticket-specific licence or charge found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 76,
+      "where": "Cost and licensing",
+      "type": "cost",
+      "claim": "The prerequisites page directs readers to Copilot Studio's Billing rates and management page for usage billing rates.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/prerequisites",
+      "quote": "For information about usage billing rates, see Billing rates and management.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 77,
+      "where": "Cost and licensing: final sentence",
+      "type": "cost",
+      "claim": "Microsoft does not cover any Zendesk-side service-account cost.",
+      "status": "unsupported",
+      "source": null,
+      "quote": "Searched: Zendesk Ticket connector licensing cost service account charge actions update tickets; \"Zendesk Ticket\" \"license\" \"cost\". Read Zendesk deployment, overview, troubleshooting and connector prerequisites; none states who covers Zendesk account costs.",
+      "severity": "blocker",
+      "fix": "Remove ', which Microsoft does not cover'. Keep Zendesk-side account cost only as a budget consideration, not a documented Microsoft billing obligation."
+    },
+    {
+      "n": 78,
+      "where": "Governance guidance: At rollout; Governance controls table",
+      "type": "consistency",
+      "claim": "The checklist instructs readers to remove indexed properties, but the controls table has no Manage properties row.",
+      "status": "contradicted",
+      "source": "page",
+      "quote": "Remove default properties you do not want searchable ... under Custom setup > Content > Manage properties. The five rows cover creation, access permissions, identity mapping, staged rollout and visibility.",
+      "severity": "minor",
+      "fix": "No controls-table row corresponds to the At rollout instruction to remove indexed properties. Remove that instruction from the checklist; the supported explanation under Risk assessment can remain. Do not add a row as part of this correction."
+    },
+    {
+      "n": 79,
+      "where": "Governance guidance: After rollout; Governance controls table",
+      "type": "consistency",
+      "claim": "The checklist instructs readers to subscribe to service-health email, but no controls-table row covers that subscription.",
+      "status": "contradicted",
+      "source": "page",
+      "quote": "Watch the connection state on Your Connections and subscribe to service health email for Copilot connector failures. None of the five controls rows covers the email subscription.",
+      "severity": "minor",
+      "fix": "No controls-table row corresponds to the After rollout instruction to subscribe to service-health email. Remove 'and subscribe to service health email for Copilot connector failures' from that checklist bullet. Do not add a row as part of this correction."
+    }
+  ],
+  "precheck": {
+    "at": "2026-12-02T06:01:57.171Z",
+    "summary": {
+      "links": 9,
+      "unreachable": 0,
+      "uiPaths": 5,
+      "uiPathsWithMissingWords": 0,
+      "apiCalls": 0,
+      "apiCallsNotOnPage": 0,
+      "roadmapDrift": 0
+    },
+    "linkChecks": [
+      {
+        "url": "https://www.microsoft.com/microsoft-365/roadmap?id=515157",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoft-365/copilot/connectors/zendesk-ticket-overview",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoft-365/copilot/connectors/zendesk-ticket-deployment",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoft-365/copilot/connectors/zendesk-ticket-troubleshooting",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoft-365/copilot/connectors/prerequisites",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-connector",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoft-365/copilot/connectors/staged-rollout",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/graph/connecting-external-content-manage-connections",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/graph/api/resources/externalconnectors-externalconnection?view=graph-rest-beta",
+        "ok": true,
+        "status": 200
+      }
+    ],
+    "controlChecks": [
+      {
+        "index": 0,
+        "side": "ui",
+        "governs": "Whether a Zendesk Ticket connection is created and starts indexing",
+        "docs": "https://learn.microsoft.com/microsoft-365/copilot/connectors/zendesk-ticket-deployment",
+        "reachable": true,
+        "segments": [
+          "Copilot",
+          "Connectors",
+          "Gallery",
+          "Zendesk Ticket"
+        ],
+        "missing": []
+      },
+      {
+        "index": 1,
+        "side": "ui",
+        "governs": "Who sees indexed tickets: everyone or only people with access in Zendesk",
+        "docs": "https://learn.microsoft.com/microsoft-365/copilot/connectors/zendesk-ticket-deployment",
+        "reachable": true,
+        "segments": [
+          "Copilot",
+          "Connectors",
+          "Gallery",
+          "Zendesk Ticket",
+          "Custom setup",
+          "Users",
+          "Access permissions"
+        ],
+        "missing": []
+      },
+      {
+        "index": 2,
+        "side": "ui",
+        "governs": "How Zendesk identities are matched to Microsoft Entra users",
+        "docs": "https://learn.microsoft.com/microsoft-365/copilot/connectors/zendesk-ticket-deployment",
+        "reachable": true,
+        "segments": [
+          "Copilot",
+          "Connectors",
+          "Gallery",
+          "Zendesk Ticket",
+          "Custom setup",
+          "Users",
+          "Map identities"
+        ],
+        "missing": []
+      },
+      {
+        "index": 3,
+        "side": "ui",
+        "governs": "Which users and groups see the connection's results during staged rollout",
+        "docs": "https://learn.microsoft.com/microsoft-365/copilot/connectors/staged-rollout",
+        "reachable": true,
+        "segments": [
+          "Copilot",
+          "Connectors",
+          "Gallery",
+          "Rollout to limited audience"
+        ],
+        "missing": []
+      },
+      {
+        "index": 4,
+        "side": "ui",
+        "governs": "Whether the connection's data appears in Copilot Search and Copilot Chat",
+        "docs": "https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-connector",
+        "reachable": true,
+        "segments": [
+          "Copilot",
+          "Connectors",
+          "Your Connections",
+          "connection",
+          "Copilot Visibility"
+        ],
+        "missing": []
+      }
+    ],
+    "roadmapDrift": []
+  },
+  "history": []
+}

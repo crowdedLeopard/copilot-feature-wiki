@@ -143,16 +143,18 @@ changes:
     note: "Corrected the role needed to manage scope-group role assignments (Organization > Read is also required), noted the add-owner request body, cited the ADE overview and dropped an unsupported checklist step."
   - date: "2026-11-30"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 65 statements not yet confirmed"
+  - date: "2026-12-02"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 68 statements not yet confirmed"
 version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-11-30"
+  date: "2026-12-02"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 65
-  confirmed: 65
-  unconfirmed: 0
+  claims: 68
+  confirmed: 67
+  unconfirmed: 1
   contradicted: 0
   attempts: 0
   hash: "032dba6fa51b0211a487f178f764adc9"
@@ -257,9 +259,12 @@ cost: Low. Covered by the Intune licence the devices already need; Microsoft pub
 impact: Low. Enrollment administrators configure it; device users notice only faster setup on devices enrolled through a policy that uses it.
 -->
 
-<!-- verifier-findings (2026-11-30, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-02, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [unsupported, major] Risk assessment: Data exposure / behaviour: Enrollment time grouping introduces no new data source. | Found: Searched: 'Intune enrollment time grouping new data sources data access security group membership'; read setup-time-grouping and choose-targeting-method excerpts. Microsoft describes earlier group membership and policy delivery, but does not state that no new data source is introduced. | Fix: Remove 'No new data source:' and retain the documented mechanism: 'The feature changes when a device joins a group, and therefore when the apps and policies assigned to that group arrive.'
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[3].note / role: Role assignments can be managed by Intune Role Administrator or a custom role with Roles Assign, Create, Delete, Read, Update and Organization Read. | Found: The Intune built-in role of Intune Role Administrator. Least privileged built-in role ... Roles: Assign Create Delete Read Update Organization: Read | Fix: Retain the role requirement and append: 'Microsoft documentation differs: Create a custom role in Intune says creating, editing or assigning roles requires the Microsoft Entra Intune Service Administrator role (https://learn.microsoft.com/intune/fundamentals/role-based-access-control/create-custom-role).' | Source: https://learn.microsoft.com/intune/fundamentals/role-based-access-control/assign-role
-- [supported, minor] controls[4].ui / admin-path: The Intune Provisioning Client owner is configured through Groups > All groups > New group > Owners in the Intune admin center. | Found: Go to Groups. Select All groups, and then select New group. ... Owners: Select the No owners selected link. On the Add owners screen that opens, add the Intune Provisioning Client as owner | Fix: Complete controls[4].ui.path as 'Groups > All groups > New group > Owners > No owners selected > Add owners > Intune Provisioning Client', following https://learn.microsoft.com/intune/device-enrollment/setup-time-grouping. Keep the existing AppId in the note. | Source: https://learn.microsoft.com/intune/device-enrollment/setup-time-grouping
+- [supported, minor] controls[2].ui; Governance controls table / admin-path: Tenant administration > Roles > All roles > Create > Basics > Permissions reaches the custom-role permission choices in the Intune admin center. | Found: choose Tenant administration > Roles > All roles > Create. On the Basics page, enter a name and description On the Permissions page, choose the permissions you want to use with this role. | Fix: Complete controls[2].ui.path to 'Tenant administration > Roles > All roles > Create > Basics > Permissions > Enrollment programs > Enrollment time device membership assignment'. The cited custom-role page lists this permission under Enrollment programs, and the cited iOS/iPadOS ADE setup page identifies it as the required permission. | Source: https://learn.microsoft.com/intune/fundamentals/role-based-access-control/create-custom-role
+- [supported, minor] controls[3].note; Governance controls table / role: Intune Role Administrator or a custom role with Roles Assign, Create, Delete, Read, Update and Organization Read can manage role assignments. | Found: The Intune built-in role of Intune Role Administrator. Least privileged built-in role A custom role that includes the following permissions and actions: Roles: Assign Create Delete Read Update Organization: Read | Fix: Retain the role requirement and append to controls[3].note: 'Microsoft documentation differs: Create a custom role in Intune says creating, editing or assigning roles requires the Microsoft Entra Intune Service Administrator role (https://learn.microsoft.com/intune/fundamentals/role-based-access-control/create-custom-role).' | Source: https://learn.microsoft.com/intune/fundamentals/role-based-access-control/assign-role
+- [supported, minor] controls[4].ui; Governance controls table / admin-path: Groups > All groups > New group > Owners reaches the group-owner setting in the Intune admin center. | Found: Go to Groups. Select All groups, and then select New group. Owners: Select the No owners selected link. On the Add owners screen that opens, add the Intune Provisioning Client as owner | Fix: Complete controls[4].ui.path to 'Groups > All groups > New group > Owners > No owners selected > Add owners > Intune Provisioning Client', following https://learn.microsoft.com/intune/device-enrollment/setup-time-grouping. Keep the existing AppId in the note. | Source: https://learn.microsoft.com/intune/device-enrollment/setup-time-grouping
 -->

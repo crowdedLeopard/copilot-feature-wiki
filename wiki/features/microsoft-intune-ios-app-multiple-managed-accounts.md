@@ -102,19 +102,23 @@ changes:
     note: "New briefing: multiple managed accounts in Teams and Outlook for iOS, with the single-account restriction, app protection and selective wipe controls."
   - date: "2026-12-02"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 0 of 54 statements contradicted, 2 unconfirmed; taken offline until corrected"
-version: 1
+  - date: "2026-12-02"
+    note: "Corrected two statements: the Autonomy & actions bullet now says what the feature enables, and 'No meter applies' now says Microsoft documents no feature-specific meter."
+  - date: "2026-12-02"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 53 statements not yet confirmed"
+version: 2
 verification:
-  status: "held"
+  status: "verified-with-gaps"
   date: "2026-12-02"
-  version: 1
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 54
-  confirmed: 52
-  unconfirmed: 2
+  claims: 53
+  confirmed: 53
+  unconfirmed: 0
   contradicted: 0
-  attempts: 1
-  hash: "10bb0715c85a13f281976babe8494305"
+  attempts: 0
+  hash: "e275f237bcf7d32f7b9a30619fe995c2"
 ---
 
 ## What's changing
@@ -142,7 +146,7 @@ The Outlook side matters for support. Mixed views apply the most restrictive beh
 - Mobile Threat Defense threat level is evaluated per device, not per account: accounts from the same tenant may share one threat level, and Learn asks admins to confirm MMA handling with their MTD vendor before relying on it.
 
 **Autonomy & actions**
-- No change: the feature adds sign-in options; it takes no action on its own.
+- The feature enables users to add and manage more than one managed account within a supported app.
 
 **Change & support**
 - Outlook mixed views enforce full lockdown, which users may report as broken copy and paste or screenshots.
@@ -152,7 +156,7 @@ The Outlook side matters for support. Mixed views apply the most restrictive beh
 
 The licence is the Intune licence. The [Microsoft Intune licensing](https://learn.microsoft.com/intune/fundamentals/licensing) page says an Intune licence is required for any user or device that benefits directly or indirectly from Intune, and that most organisations get Intune in a Microsoft 365 bundle such as Microsoft 365 E3, E5 or E7. The [Assign licenses](https://learn.microsoft.com/intune/fundamentals/licensing/assign-licenses) page adds that users assigned an app protection policy without enrolling their devices also need an Intune licence to receive the policy.
 
-No meter applies. A separate licence or price for multiple managed accounts is not yet published. The indirect cost is admin time to decide on the single-account restriction and to prepare the help desk for Outlook mixed-view lockdown.
+Microsoft documents no feature-specific meter for multiple managed accounts at the time of writing (December 2026). A separate licence or price for multiple managed accounts is not yet published. The indirect cost is admin time to decide on the single-account restriction and to prepare the help desk for Outlook mixed-view lockdown.
 
 ## Scope
 
@@ -207,14 +211,10 @@ cost: Low. It works under the Intune licence that app protection policies alread
 impact: Medium. Users with more than one work account (consultants, staff in mergers, shared mailbox users) notice it first; Outlook for iOS users with mixed views also see stricter copy, paste and screenshot blocks.
 -->
 
-<!-- verifier-findings (2026-12-02, held; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-02, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, major] Risk assessment: Autonomy & actions / behaviour: The feature takes no action on its own. | Found: Searched: 'Intune multiple managed accounts automatic actions sign in user adds accounts' and '"multiple managed accounts" "autonomous"'. Opened the MMA and Teams configuration pages; neither states the blanket absence of autonomous actions. | Fix: Replace the bullet with 'The feature enables users to add and manage more than one managed account within a supported app.'
-- [unsupported, blocker] Cost and licensing / cost: No meter applies. | Found: Searched: 'Intune multiple managed accounts licensing price meter billing' and '"multiple managed accounts" "meter" Intune'. Opened MMA, Intune licensing and Microsoft Intune pricing; none explicitly states that no meter applies to MMA. | Fix: Replace 'No meter applies.' with 'Microsoft documents no feature-specific meter for multiple managed accounts at the time of writing (December 2026).'
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[1].ui / admin-path: The printed Intune configuration-policy path reaches the configuration designer for the single-account restriction. | Found: Select Apps > Configuration > Create > Managed devices. | Fix: Keep the path and extend its ending to 'Use configuration designer > Configuration key > Value type > Configuration value'. In the note, specify 'Configuration key IntuneMAMAllowedAccountsOnly; Configuration value Enabled' and explicitly say to select iOS/iPadOS for Platform and the target app at Targeted app, as documented at https://learn.microsoft.com/intune/app-management/configuration/configure-managed-ios. | Source: https://learn.microsoft.com/intune/app-management/configuration/configure-managed-ios
-- [supported, minor] controls[2].ui / admin-path: The printed Intune app-protection path reaches the policy's Data Protection page. | Found: On the Apps page, click Select public apps, then find and select the Microsoft Teams apps. Click Next. On the Data Protection page, find the Org data notifications setting | Fix: Keep the cited route to Data Protection, but add to the note: 'Data protection settings are on Data protection; PIN requirements are on Access requirements; sign-in security requirements are on Conditional launch.' Cite https://learn.microsoft.com/intune/app-management/protection/create-policy for those later pages. That page also specifies selecting Selected apps in Target policy to before Select public apps; report this difference from the Teams instructions rather than silently choosing one. | Source: https://learn.microsoft.com/intune/app-management/configuration/configure-teams-mobile
-- [supported, minor] controls[2].api / command: POST /v1.0/deviceAppManagement/iosManagedAppProtections can create a policy containing PIN, conditional-access checks and data-transfer restrictions. | Found: POST https://graph.microsoft.com/v1.0/deviceAppManagement/iosManagedAppProtections pinRequired | Boolean | Indicates whether an app-level pin is required. | Fix: Add to controls[2].note: 'The request body sets pinRequired, minimumRequiredOsVersion and allowedOutboundDataTransferDestinations for PIN, minimum-OS access and outbound data-transfer rules respectively.' These properties are documented at https://learn.microsoft.com/graph/api/intune-mam-iosmanagedappprotection-create?view=graph-rest-1.0. | Source: https://learn.microsoft.com/graph/api/intune-mam-iosmanagedappprotection-create?view=graph-rest-1.0
-- [supported, minor] controls[3].ui; Governance guidance: After rollout / admin-path: Apps > App selective wipe > Create wipe request reaches the selective-wipe request pane. | Found: Select Apps > App selective wipe > Create wipe request. The Create wipe request pane is displayed. | Fix: Keep the path and add to the note: 'In the request pane, use Select user to choose the account and Select the device to choose the device, then select Create.' The cited page documents these target-selection steps. | Source: https://learn.microsoft.com/intune/app-management/protection/wipe-corporate-data
+- [supported, minor] controls[1].ui / admin-path: Apps > Configuration > Create > Managed devices > Basics > Platform > Targeted app > Settings > Configuration settings format > Use configuration designer reaches the single-account configuration. | Found: Select Apps > Configuration > Create > Managed devices. ... For Platform, select iOS/iPadOS. ... Use configuration designer | Fix: Replace the path with 'Apps > Configuration > Create > Managed devices > Basics > Platform > iOS/iPadOS > Targeted app > Select app > Settings > Configuration settings format > Use configuration designer'. Keep the note specifying IntuneMAMAllowedAccountsOnly = Enabled. | Source: https://learn.microsoft.com/intune/app-management/configuration/configure-managed-ios
+- [supported, minor] controls[2].ui / admin-path: The printed Apps > Protection > Create Policy > iOS/iPadOS > Basics > Apps > Select public apps > Data Protection route reaches app protection configuration. | Found: On the Apps page, click Select public apps, then find and select the Microsoft Teams apps. Click Next. ... On the Data Protection page, find the Org data notifications setting | Fix: Complete the path as 'Apps > Protection > Create policy > iOS/iPadOS > Basics > Apps > Target policy to > Selected apps > Select public apps > Data protection > Access requirements > Conditional launch'. Add https://learn.microsoft.com/intune/app-management/protection/create-policy to sources and use it for this UI docs link. That page specifies Selected apps before Select public apps, unlike the cited Teams procedure, and documents Data protection for transfer rules, Access requirements for PIN and Conditional launch for sign-in security requirements. | Source: https://learn.microsoft.com/intune/app-management/configuration/configure-teams-mobile
+- [supported, minor] controls[2].api / command: POST /v1.0/deviceAppManagement/iosManagedAppProtections can create the PIN, conditional launch and data transfer configuration. | Found: POST https://graph.microsoft.com/v1.0/deviceAppManagement/iosManagedAppProtections pinRequired ... Indicates whether an app-level pin is required. minimumRequiredOsVersion ... Versions less than the specified version will block the managed app from accessing company data. | Fix: Append to controls[2].note: 'The request body sets pinRequired and minimumPinLength for PIN requirements, minimumRequiredOsVersion for an OS-based launch requirement, and allowedInboundDataTransferSources, allowedOutboundDataTransferDestinations and allowedOutboundClipboardSharingLevel for data transfer restrictions.' | Source: https://learn.microsoft.com/graph/api/intune-mam-iosmanagedappprotection-create?view=graph-rest-1.0
 -->

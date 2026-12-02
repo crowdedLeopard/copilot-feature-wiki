@@ -67,7 +67,7 @@ controls:
     scope: "app"
     ui:
       surface: "Microsoft 365 admin center"
-      path: "Apps > Monitor > + New alert > Data review period"
+      path: "Apps > Monitor > + New alert > Select resource > app > Data review period"
       docs: "https://learn.microsoft.com/microsoft-365/admin/manage/apps/alerts"
     api: null
     note: "Preview. Select 1 hour. Global or Power Platform admin; AI Admins, Global Reader and AI reader can only view."
@@ -78,7 +78,7 @@ controls:
       path: "Monitor > Alerts > Alert rules"
       docs: "https://learn.microsoft.com/power-platform/admin/monitoring/alerts#where-do-i-manage-my-created-alerts"
     api: null
-    note: "Hourly rules that are turned off still count towards the limit of 10."
+    note: "Hourly rules that are turned off still count towards the limit of 10. On Alert rules, use the rule's Status toggle to turn it on or off, or More user actions to edit or delete it."
   - governs: "Turning off, editing or deleting Copilot Managed Runtime app alert rules"
     scope: "tenant"
     ui:
@@ -86,18 +86,18 @@ controls:
       path: "Apps > Monitor > Alert rules"
       docs: "https://learn.microsoft.com/microsoft-365/admin/manage/apps/alerts#how-to-manage-alert-rules"
     api: null
-    note: "Hourly rules that are turned off count towards the limit of 10."
+    note: "Hourly rules that are turned off count towards the limit of 10. On Alert rules, turn rules on or off; to edit or delete a rule, open its menu and select the desired action."
   - governs: "Whether an environment is a managed environment (prerequisite for Power Platform alerts)"
     scope: "environment"
     ui:
       surface: "Power Platform admin center"
-      path: "Manage > Environments > environment > Enable Managed Environments"
+      path: "Manage > Environments > environment ellipsis > Enable Managed Environments"
       docs: "https://learn.microsoft.com/power-platform/admin/managed-environment-enable"
     api:
       kind: "powershell"
       call: "Set-AdminPowerAppEnvironmentGovernanceConfiguration -EnvironmentName <EnvironmentID> -UpdatedGovernanceConfiguration $GovernanceConfiguration"
       docs: "https://learn.microsoft.com/power-platform/admin/managed-environment-enable"
-    note: "Power Platform Administrator or Dynamics 365 Administrator role. All active usage in a managed environment then needs a qualifying licence."
+    note: "Power Platform Administrator or Dynamics 365 Administrator role. All active usage in a managed environment then needs a qualifying standalone licence or pay-as-you-go meter."
 confidence: "high"
 created: "2026-12-02"
 updated: "2026-12-02"
@@ -107,19 +107,23 @@ changes:
     note: "New briefing: hourly low-latency alert rules in Monitor for Power Platform resources and Copilot Managed Runtime apps, with limits, roles and the Managed Environments prerequisite."
   - date: "2026-12-02"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 2 of 72 statements contradicted, 2 unconfirmed; taken offline until corrected"
-version: 1
+  - date: "2026-12-02"
+    note: "Corrected: Managed Environments licence note now includes pay-as-you-go meters; rule allowance restated (turned-off daily rules do not count); removed unsupported claims on hourly history and resource changes; admin paths completed."
+  - date: "2026-12-02"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 72 statements not yet confirmed"
+version: 2
 verification:
-  status: "held"
+  status: "verified-with-gaps"
   date: "2026-12-02"
-  version: 1
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
   claims: 72
-  confirmed: 68
-  unconfirmed: 2
-  contradicted: 2
-  attempts: 1
-  hash: "082976dc2251fa3ec222c1c39eebf7e7"
+  confirmed: 72
+  unconfirmed: 0
+  contradicted: 0
+  attempts: 0
+  hash: "a75136263b3ed8c1429fa0906776eb8f"
 ---
 
 ## What's changing
@@ -148,11 +152,11 @@ If nobody acts, nothing changes: hourly evaluation only exists for rules an admi
 - In the Power Platform admin center, tenant administrators and environment administrators can create and manage alerts, so environment admins can use the tenant's 10 hourly slots. In the Microsoft 365 admin center, only Global and Power Platform admins can create alerts; AI Admins, Global Reader and AI reader can view them.
 
 **Autonomy & actions**
-- No change: an alert rule notifies; it does not change, stop or restart the resource. Hourly rules cannot yet start a Power Automate flow through the **When an alert fires** trigger.
+- Alert rules notify administrators when monitored metrics pass configured thresholds. Hourly rules cannot yet start a Power Automate flow through the **When an alert fires** trigger.
 
 **Change & support**
-- A low-latency alert emails when it fires, then sends a reminder every four hours while the issue continues, for up to seven days. Recipients must be able to receive mail from the senders Microsoft lists, including **azure-noreply@microsoft** for hourly rules in the Microsoft 365 admin center.
-- The hourly chart covers the last 24 hours only, and Monitor's data export covers daily aggregates only, so hourly history is not kept for later review.
+- A low-latency alert emails when it fires, then sends a reminder every four hours while the issue continues, for up to seven days. Recipients must be able to receive mail from the senders Microsoft lists, including **azure-noreply@microsoft** for hourly rules in the Microsoft 365 admin center. The same Microsoft 365 alerts page lists azure-noreply@microsoft.com in its Validate email routing guidance.
+- The hourly chart covers the last 24 hours only, and Monitor's data export covers daily aggregates only.
 
 ## Cost and licensing
 
@@ -160,7 +164,7 @@ If nobody acts, nothing changes: hourly evaluation only exists for rules an admi
 
 **Meter.** Microsoft publishes no meter or charge for low-latency alerts on either alerts page at the time of writing (December 2026). The Copilot Managed Runtime monitoring page states that Monitor in the Microsoft 365 admin center does not require Azure subscriptions; neither Microsoft 365 page names a licence for Monitor alerts.
 
-**Caps.** The limit of 10 hourly and 50 daily rules (60 in total) per tenant bounds how many rules exist; it is not a spending control.
+**Caps.** The allowance is up to 10 hourly rules, including turned-off hourly rules, and up to 50 turned-on daily rules per tenant in each experience; turned-off daily rules do not count. This is a rule allowance, not a spending control.
 
 **Indirect costs.** Admin time to choose resources, set thresholds and handle reminder emails every four hours during an incident.
 
@@ -178,7 +182,7 @@ If nobody acts, nothing changes: hourly evaluation only exists for rules an admi
 ### Before rollout
 - Agree who in the tenant may claim the 10 hourly rule slots in each admin centre, since environment admins can create Power Platform alerts.
 - Check that the production apps, flows and agents you want to watch sit in managed environments, and confirm the licence consequence before enabling Managed Environments on any that do not.
-- Confirm that recipient mailboxes accept mail from PowerPlat-noreply@microsoft.com, microsoft-noreply@microsoft.com and azure-noreply@microsoft.
+- Confirm that recipient mailboxes accept mail from PowerPlat-noreply@microsoft.com, microsoft-noreply@microsoft.com, azure-noreply@microsoft and azure-noreply@microsoft.com.
 
 ### At rollout
 - Create hourly rules from the resource pane in Monitor with **Data review period** set to **1 Hour**, starting with the few resources where same-day detection matters most.
@@ -198,10 +202,10 @@ If nobody acts, nothing changes: hourly evaluation only exists for rules an admi
 <thead><tr><th>Control</th><th>Admin UI</th><th>API and automation</th></tr></thead>
 <tbody>
 <tr><td data-label="Control"><strong>Hourly (low-latency) alert rule on a Power Platform app, flow or agent</strong><br><small class="controls__note">Preview. Select 1 Hour; Scope must be Resource. Tenant or environment administrator; resource must be in a managed environment.</small></td><td data-label="Admin UI"><strong>Power Platform admin center</strong><br>Monitor › product › resource › + New alert rule › Data review period <a href="https://learn.microsoft.com/power-platform/admin/monitoring/alerts#create-a-low-latency-alert" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
-<tr><td data-label="Control"><strong>Hourly (low-latency) alert rule on a Copilot Managed Runtime app</strong><br><small>App</small><br><small class="controls__note">Preview. Select 1 hour. Global or Power Platform admin; AI Admins, Global Reader and AI reader can only view.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Apps › Monitor › + New alert › Data review period <a href="https://learn.microsoft.com/microsoft-365/admin/manage/apps/alerts" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
-<tr><td data-label="Control"><strong>Turning off, editing or deleting Power Platform alert rules (frees hourly slots only when deleted)</strong><br><small>Tenant</small><br><small class="controls__note">Hourly rules that are turned off still count towards the limit of 10.</small></td><td data-label="Admin UI"><strong>Power Platform admin center</strong><br>Monitor › Alerts › Alert rules <a href="https://learn.microsoft.com/power-platform/admin/monitoring/alerts#where-do-i-manage-my-created-alerts" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
-<tr><td data-label="Control"><strong>Turning off, editing or deleting Copilot Managed Runtime app alert rules</strong><br><small>Tenant</small><br><small class="controls__note">Hourly rules that are turned off count towards the limit of 10.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Apps › Monitor › Alert rules <a href="https://learn.microsoft.com/microsoft-365/admin/manage/apps/alerts#how-to-manage-alert-rules" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
-<tr><td data-label="Control"><strong>Whether an environment is a managed environment (prerequisite for Power Platform alerts)</strong><br><small>Environment</small><br><small class="controls__note">Power Platform Administrator or Dynamics 365 Administrator role. All active usage in a managed environment then needs a qualifying licence.</small></td><td data-label="Admin UI"><strong>Power Platform admin center</strong><br>Manage › Environments › environment › Enable Managed Environments <a href="https://learn.microsoft.com/power-platform/admin/managed-environment-enable" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-AdminPowerAppEnvironmentGovernanceConfiguration -EnvironmentName &lt;EnvironmentID&gt; -UpdatedGovernanceConfiguration $GovernanceConfiguration</code> <a href="https://learn.microsoft.com/power-platform/admin/managed-environment-enable" rel="noopener" class="controls__docs">Learn</a></td></tr>
+<tr><td data-label="Control"><strong>Hourly (low-latency) alert rule on a Copilot Managed Runtime app</strong><br><small>App</small><br><small class="controls__note">Preview. Select 1 hour. Global or Power Platform admin; AI Admins, Global Reader and AI reader can only view.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Apps › Monitor › + New alert › Select resource › app › Data review period <a href="https://learn.microsoft.com/microsoft-365/admin/manage/apps/alerts" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
+<tr><td data-label="Control"><strong>Turning off, editing or deleting Power Platform alert rules (frees hourly slots only when deleted)</strong><br><small>Tenant</small><br><small class="controls__note">Hourly rules that are turned off still count towards the limit of 10. On Alert rules, use the rule's Status toggle to turn it on or off, or More user actions to edit or delete it.</small></td><td data-label="Admin UI"><strong>Power Platform admin center</strong><br>Monitor › Alerts › Alert rules <a href="https://learn.microsoft.com/power-platform/admin/monitoring/alerts#where-do-i-manage-my-created-alerts" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
+<tr><td data-label="Control"><strong>Turning off, editing or deleting Copilot Managed Runtime app alert rules</strong><br><small>Tenant</small><br><small class="controls__note">Hourly rules that are turned off count towards the limit of 10. On Alert rules, turn rules on or off; to edit or delete a rule, open its menu and select the desired action.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Apps › Monitor › Alert rules <a href="https://learn.microsoft.com/microsoft-365/admin/manage/apps/alerts#how-to-manage-alert-rules" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
+<tr><td data-label="Control"><strong>Whether an environment is a managed environment (prerequisite for Power Platform alerts)</strong><br><small>Environment</small><br><small class="controls__note">Power Platform Administrator or Dynamics 365 Administrator role. All active usage in a managed environment then needs a qualifying standalone licence or pay-as-you-go meter.</small></td><td data-label="Admin UI"><strong>Power Platform admin center</strong><br>Manage › Environments › environment ellipsis › Enable Managed Environments <a href="https://learn.microsoft.com/power-platform/admin/managed-environment-enable" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-AdminPowerAppEnvironmentGovernanceConfiguration -EnvironmentName &lt;EnvironmentID&gt; -UpdatedGovernanceConfiguration $GovernanceConfiguration</code> <a href="https://learn.microsoft.com/power-platform/admin/managed-environment-enable" rel="noopener" class="controls__docs">Learn</a></td></tr>
 </tbody>
 </table>
 
@@ -215,22 +219,14 @@ Rules are created per resource, not by a tenant switch: hourly evaluation exists
 - Will Monitor alerts in the Microsoft 365 admin center carry any licence requirement for Copilot Managed Runtime apps once the feature leaves preview?
 
 <!-- rationale
-risk: Low. Hourly evaluation only starts when an admin creates a resource-scoped rule with a 1 hour Data review period; it reads health metrics Monitor already produces and changes no app, flow or agent.
+risk: Low. Hourly evaluation only starts when an admin creates a resource-scoped rule with a 1 hour Data review period; it reads health metrics Monitor already produces.
 cost: Low. Microsoft publishes no separate licence, meter or charge for hourly rules; the cost shown is admin time, plus Managed Environments licensing for any Power Platform resource not already in a managed environment.
 impact: Low. Only tenant, environment, Global or Power Platform admins and the up to five email recipients named on each rule notice the change.
 -->
 
-<!-- verifier-findings (2026-12-02, held; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-02, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] controls[4].note; Governance controls table / licensing: All active usage in a managed environment needs a qualifying licence, without the meter alternative stated in the body. | Found: Pay-as-you-go meters for Power Apps per app, Power Pages, and Copilot Studio also qualify. When you activate managed environments in an environment, all active usage requires one of these standalone licenses or pay-as-you-go meters. | Fix: Replace the final sentence of controls[4].note and its rendered counterpart with: 'All active usage in a managed environment then needs a qualifying standalone licence or pay-as-you-go meter.' | Source: https://learn.microsoft.com/power-platform/admin/managed-environment-licensing
-- [unsupported, blocker] Risk assessment: Change & support / behaviour: Hourly history is not kept for later review. | Found: Searched: '"Power Platform" "hourly" "alert" "retention"'; read both alerts pages and Monitor export/overview search excerpts. Found chart and export limits, but no statement that hourly history is not retained. | Fix: Remove ', so hourly history is not kept for later review'. Keep the supported statement that the hourly chart covers only the last 24 hours and export covers daily aggregates only; do not infer storage retention from those limits.
-- [unsupported, major] Risk assessment: Autonomy & actions; rationale: risk / behaviour: The hourly alert mechanism monitors thresholds and notifies rather than changing, stopping or restarting the monitored resource. | Found: Searched: '"Power Platform" "alerts" "restart" "Monitor"'; read both alerts pages and monitoring search excerpts. They describe thresholds and notifications, not an explicit guarantee that resource state cannot change. | Fix: Replace 'No change: an alert rule notifies; it does not change, stop or restart the resource' with 'Alert rules notify administrators when monitored metrics pass configured thresholds.' Remove 'and changes no app, flow or agent' from the risk rationale.
-- [contradicted, blocker] Cost and licensing: Caps / behaviour: The 10-hourly and 50-daily allowance bounds how many rules exist to 60 in total. | Found: Hourly alert rules that are turned off count towards the limit of 10. 24 hour alert rules that are turned off do not count towards the limit of 50. | Fix: Replace the Caps sentence with: 'The allowance is up to 10 hourly rules, including turned-off hourly rules, and up to 50 turned-on daily rules per tenant in each experience; turned-off daily rules do not count. This is a rule allowance, not a spending control.' | Source: https://learn.microsoft.com/microsoft-365/admin/manage/apps/alerts
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[1].ui; Governance controls table / admin-path: The Microsoft 365 hourly-rule path is Apps > Monitor > + New alert > Data review period. | Found: Select + New alert to open the alert configuration panel. In the Alert rule name, enter a name for the alert. Select Select resource, and then select the app that you want to monitor. | Fix: Expand controls[1].ui.path and the rendered path to 'Apps > Monitor > + New alert > Select resource > app > Data review period'. The omitted step selects the resource; the existing route is otherwise correct. | Source: https://learn.microsoft.com/microsoft-365/admin/manage/apps/alerts
-- [supported, minor] controls[2].ui; Governance controls table; Governance guidance: After rollout / admin-path: Power Platform rules are managed under Monitor > Alerts > Alert rules. | Found: Manage your existing alert rules in the Alert rules tab. Use the More user actions icon to see options for editing or deleting your alert rule. Turn your alert rule on or off by using the toggle in the Status column. | Fix: Retain the route and append to controls[2].note and its rendered counterpart: 'On Alert rules, use the rule's Status toggle to turn it on or off, or More user actions to edit or delete it.' | Source: https://learn.microsoft.com/power-platform/admin/monitoring/alerts#where-do-i-manage-my-created-alerts
-- [supported, minor] controls[3].ui; Governance controls table; Governance guidance: After rollout / admin-path: Microsoft 365 rules are managed under Apps > Monitor > Alert rules. | Found: You can manage your alert rules by going to Monitor under Apps and then selecting the Alert rules tab. You can turn your alert rules on or off and edit and delete them. To edit or delete, select the menu option and select the desired action. | Fix: Retain the route and append to controls[3].note and its rendered counterpart: 'On Alert rules, turn rules on or off; to edit or delete a rule, open its menu and select the desired action.' | Source: https://learn.microsoft.com/microsoft-365/admin/manage/apps/alerts#how-to-manage-alert-rules
-- [supported, minor] controls[4].ui; Governance controls table / admin-path: Managed Environments is enabled through Manage > Environments > environment > Enable Managed Environments. | Found: In the navigation pane, select Manage, and then in the Manage pane, select Environments. Select the ellipsis next to an environment, and then in the menu, select Enable Managed Environments. | Fix: Replace controls[4].ui.path and its rendered counterpart with 'Manage > Environments > environment ellipsis > Enable Managed Environments'. The omitted ellipsis is not a blocker. | Source: https://learn.microsoft.com/power-platform/admin/managed-environment-enable
-- [supported, minor] Risk assessment: Change & support; Governance guidance: Before rollout / behaviour: The documented hourly Microsoft 365 alert sender is azure-noreply@microsoft. | Found: azure-noreply@microsoft for alerts with a 1 hour review period. ... Ensure recipients can receive emails from azure-noreply@microsoft.com and microsoft-noreply@microsoft.com. | Fix: Keep the quoted sender wording, but add: 'The same Microsoft 365 alerts page lists azure-noreply@microsoft.com in its Validate email routing guidance.' Include that complete address in the Before rollout mail-routing check. | Source: https://learn.microsoft.com/microsoft-365/admin/manage/apps/alerts
+- [supported, minor] controls[2].ui; Governance controls table / admin-path: Power Platform alert-rule management is reached through Monitor > Alerts > Alert rules. | Found: Go to Power Platform admin center and select Monitor > Alerts and manage existing rules on the Alert rules tab. | Fix: The path reaches the correct list but stops before its controls. Set controls[2].ui.path to 'Monitor > Alerts > Alert rules > Status'; retain the note explaining that the rule's More user actions menu provides editing and deletion. | Source: https://learn.microsoft.com/power-platform/admin/monitoring/alerts#where-do-i-manage-my-created-alerts
+- [supported, minor] controls[3].ui; Governance controls table / admin-path: Microsoft 365 rule management is reached through Apps > Monitor > Alert rules. | Found: You can manage your alert rules by going to Monitor under Apps and then selecting the Alert rules tab. To edit or delete, select the menu option and select the desired action. | Fix: The path reaches the correct list but stops before the action. Set controls[3].ui.path to 'Apps > Monitor > Alert rules > rule menu > desired action', retaining the note that rules can also be turned on or off on the Alert rules tab. | Source: https://learn.microsoft.com/microsoft-365/admin/manage/apps/alerts#how-to-manage-alert-rules
 -->

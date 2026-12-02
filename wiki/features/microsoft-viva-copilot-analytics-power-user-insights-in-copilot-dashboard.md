@@ -104,15 +104,17 @@ changes:
     note: "Corrected the licence tiers: the exclusions for 1 to 49 Copilot licences (trendlines, manager views, delegation) apply only with fewer than 50 Viva Insights licences; added the user-selection step to the dashboard access path."
   - date: "2026-11-30"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 83 statements confirmed"
+  - date: "2026-12-02"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 87 statements confirmed"
 version: 3
 verification:
   status: "verified"
-  date: "2026-11-30"
+  date: "2026-12-02"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 83
-  confirmed: 83
+  claims: 87
+  confirmed: 87
   unconfirmed: 0
   contradicted: 0
   attempts: 0

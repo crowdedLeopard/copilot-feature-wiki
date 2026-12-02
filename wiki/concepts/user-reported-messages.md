@@ -5,7 +5,7 @@ slug: "user-reported-messages"
 summary: "User reported messages are the email and Teams items people flag as suspicious or wrongly blocked. The user reported settings in the Microsoft Defender portal decide whether users can report, where reports go and what the reporter is told."
 created: "2026-12-02"
 updated: "2026-12-02"
-version: 2
+version: 3
 tags: ["user-reported-messages","defender-for-office-365","admin-submissions","outlook","teams","exchange","alert-policies","quarantine"]
 covers: []
 sources:
@@ -60,6 +60,7 @@ controls:
       kind: "powershell"
       call: "Set-ReportSubmissionPolicy DefaultReportSubmissionPolicy -EnableReportToMicrosoft $false -EnableThirdPartyAddress $false -ReportJunkToCustomizedAddress $false -ReportNotJunkToCustomizedAddress $false -ReportPhishToCustomizedAddress $false"
       docs: "https://learn.microsoft.com/powershell/module/exchangepowershell/set-reportsubmissionpolicy"
+    note: "The cmdlet reference documents this combination as disabling reporting; the configuration guide also requires -PreSubmitMessageEnabled $true and -PostSubmitMessageEnabled $true to leave Monitor reported messages in Outlook unselected."
   - governs: "Where user reported email goes: Microsoft, the reporting mailbox or both"
     scope: "tenant"
     ui:
@@ -153,7 +154,7 @@ controls:
       docs: "https://learn.microsoft.com/powershell/module/exchangepowershell/set-reportsubmissionpolicy"
     note: "ReportChatMessageAddresses sets the Teams reporting mailbox."
 confidence: "high"
-dependents: 6
+dependents: 7
 changes:
   - date: "2026-12-02"
     note: "New concept page: how user reporting of suspicious email and Teams items works, where reports go, and the Defender, Teams and PowerShell controls."
@@ -163,18 +164,22 @@ changes:
     note: "Corrected two PowerShell commands to set all three CustomizedAddress parameters, removed a wrong note on AllowSecurityEndUserReporting, completed two admin paths, marked meeting reporting as preview and clarified quarantine reporting."
   - date: "2026-12-02"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 101 statements contradicted, 0 unconfirmed; taken offline until corrected"
+  - date: "2026-12-02"
+    note: "Corrected what My reporting mailbox only sends to Microsoft (metadata from non-Microsoft tools still reaches the Submissions page), and noted the PowerShell conditions for turning off Outlook reporting and for quarantine reporting."
+  - date: "2026-12-02"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 112 statements confirmed"
 verification:
-  status: "held"
+  status: "verified"
   date: "2026-12-02"
-  version: 2
+  version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 101
-  confirmed: 100
+  claims: 112
+  confirmed: 112
   unconfirmed: 0
-  contradicted: 1
-  attempts: 2
-  hash: "d8c36841f27733c25499de0f82be9791"
+  contradicted: 0
+  attempts: 0
+  hash: "a8c0c5af1f8458ddd64be6a9153c82fe"
 ---
 
 ## What it is
@@ -192,7 +197,7 @@ In Exchange Online PowerShell the settings are one report submission policy (`De
 
 ## Why it matters
 
-The destination decides whether reported content leaves the tenant. A submission to Microsoft copies the message content, headers, attachments and routing data into Microsoft's algorithm reviews; Microsoft personnel might read it, and it is held in data centres in the USA. For Teams, up to fifteen messages before and after the reported one might also be shared. **My reporting mailbox only** keeps reports inside the organisation, but then nothing reaches Microsoft unless an admin submits it.
+The destination decides whether reported content leaves the tenant. A submission to Microsoft copies the message content, headers, attachments and routing data into Microsoft's algorithm reviews; Microsoft personnel might read it, and it is held in data centres in the USA. For Teams, up to fifteen messages before and after the reported one might also be shared. With **My reporting mailbox only**, reported messages are not sent to Microsoft for analysis unless an admin submits them; for integrated non-Microsoft reporting tools, Microsoft still pulls metadata to populate the **Submissions** page and fire alerts.
 
 The settings also shape whether people keep reporting. The result email is the only part of the security team's work most reporters see. Microsoft documents the default destination as **Microsoft and my reporting mailbox** with no mailbox entered, which means the global admin's Exchange Online mailbox, so in an untouched tenant reports can collect in an administrator's own inbox rather than with the security team.
 
@@ -205,7 +210,7 @@ Microsoft describes the built-in **Report** button as one of the free tools from
 - **Default mailbox.** Until someone names a reporting mailbox, reports go to the global admin's Exchange Online mailbox, which is not shown on the settings page until the first user reports a message. Reports can sit unread in a personal inbox.
 - **Mailbox filtering.** Microsoft says to make the reporting mailbox a SecOps mailbox in the advanced delivery policy and to exclude it from DLP. Without the SecOps entry, a reported simulation message might trigger a training assignment in the phishing simulation product.
 - **US Government clouds.** In GCC, GCC High and DoD, **My reporting mailbox only** is the only email destination, and user reporting in Teams is not supported. See [/features/microsoft-defender-for-office-365-full-submissions-experience-in-gcc/](/features/microsoft-defender-for-office-365-full-submissions-experience-in-gcc/).
-- **Mailbox-only routing.** With **My reporting mailbox only**, reports reach Microsoft only when an admin submits them, and Microsoft says reporting to it is part of how its filtering is trained.
+- **Mailbox-only routing.** With **My reporting mailbox only**, reported messages go to Microsoft for analysis only when an admin submits them, and Microsoft says reporting to it is part of how its filtering is trained.
 - **Half-configured Teams reporting.** Existing tenants must turn on **Monitor reported items in Microsoft Teams**; if Teams lets users report but this setting is off, reports do not show correctly on the **Submissions** page.
 - **Custom result text.** Customising the result email body or footer replaces the localised default text for recipients. See [/features/microsoft-defender-for-office-365-localized-default-mark-and-notify-email-template/](/features/microsoft-defender-for-office-365-localized-default-mark-and-notify-email-template/).
 - **PowerShell drift.** Setting the mailbox with `Set-ReportSubmissionRule` does not copy the address into the policy; Microsoft advises updating both.
@@ -218,7 +223,7 @@ Microsoft describes the built-in **Report** button as one of the free tools from
 <table class="controls">
 <thead><tr><th>Control</th><th>Admin UI</th><th>API and automation</th></tr></thead>
 <tbody>
-<tr><td data-label="Control"><strong>Whether users can report email in Outlook through the Microsoft-integrated experience</strong><br><small>Tenant</small></td><td data-label="Admin UI"><strong>Microsoft Defender portal</strong><br>Settings › Email &amp; collaboration › User reported settings › Outlook › Monitor reported messages in Outlook <a href="https://learn.microsoft.com/defender-office-365/submissions-user-reported-messages-custom-mailbox" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-ReportSubmissionPolicy DefaultReportSubmissionPolicy -EnableReportToMicrosoft $false -EnableThirdPartyAddress $false -ReportJunkToCustomizedAddress $false -ReportNotJunkToCustomizedAddress $false -ReportPhishToCustomizedAddress $false</code> <a href="https://learn.microsoft.com/powershell/module/exchangepowershell/set-reportsubmissionpolicy" rel="noopener" class="controls__docs">Learn</a></td></tr>
+<tr><td data-label="Control"><strong>Whether users can report email in Outlook through the Microsoft-integrated experience</strong><br><small>Tenant</small><br><small class="controls__note">The cmdlet reference documents this combination as disabling reporting; the configuration guide also requires -PreSubmitMessageEnabled $true and -PostSubmitMessageEnabled $true to leave Monitor reported messages in Outlook unselected.</small></td><td data-label="Admin UI"><strong>Microsoft Defender portal</strong><br>Settings › Email &amp; collaboration › User reported settings › Outlook › Monitor reported messages in Outlook <a href="https://learn.microsoft.com/defender-office-365/submissions-user-reported-messages-custom-mailbox" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-ReportSubmissionPolicy DefaultReportSubmissionPolicy -EnableReportToMicrosoft $false -EnableThirdPartyAddress $false -ReportJunkToCustomizedAddress $false -ReportNotJunkToCustomizedAddress $false -ReportPhishToCustomizedAddress $false</code> <a href="https://learn.microsoft.com/powershell/module/exchangepowershell/set-reportsubmissionpolicy" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Where user reported email goes: Microsoft, the reporting mailbox or both</strong><br><small>Tenant</small><br><small class="controls__note">ReportJunkToCustomizedAddress and ReportNotJunkToCustomizedAddress take the same value as ReportPhishToCustomizedAddress. GCC, GCC High and DoD: reporting mailbox only.</small></td><td data-label="Admin UI"><strong>Microsoft Defender portal</strong><br>Settings › Email &amp; collaboration › User reported settings › Reported item destinations › Send reported items to <a href="https://learn.microsoft.com/defender-office-365/submissions-user-reported-messages-custom-mailbox" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-ReportSubmissionPolicy -Identity DefaultReportSubmissionPolicy -EnableReportToMicrosoft &lt;$true | $false&gt; -ReportJunkToCustomizedAddress &lt;value&gt; -ReportNotJunkToCustomizedAddress &lt;value&gt; -ReportPhishToCustomizedAddress &lt;value&gt;</code> <a href="https://learn.microsoft.com/powershell/module/exchangepowershell/set-reportsubmissionpolicy" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Which Exchange Online mailbox receives user reported email</strong><br><small>Tenant</small><br><small class="controls__note">PowerShell does not copy the address into the policy; update ReportJunkAddresses, ReportNotJunkAddresses and ReportPhishAddresses too.</small></td><td data-label="Admin UI"><strong>Microsoft Defender portal</strong><br>Settings › Email &amp; collaboration › User reported settings › Reported item destinations › Add an Exchange Online mailbox to Send reported items to <a href="https://learn.microsoft.com/defender-office-365/submissions-user-reported-messages-custom-mailbox" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-ReportSubmissionRule -Identity DefaultReportSubmissionRule -SentTo &lt;email address&gt;</code> <a href="https://learn.microsoft.com/defender-office-365/submissions-user-reported-messages-custom-mailbox" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Whether the reporting mailbox is delivered to unfiltered as a SecOps mailbox</strong><br><small>Tenant</small><br><small class="controls__note">Microsoft lists this as a configuration requirement for the reporting mailbox. If SecOps entries already exist, select Edit instead of Add.</small></td><td data-label="Admin UI"><strong>Microsoft Defender portal</strong><br>Email &amp; collaboration › Policies &amp; rules › Threat policies › Rules › Advanced delivery › SecOps mailbox › Add <a href="https://learn.microsoft.com/defender-office-365/advanced-delivery-policy-configure" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-SecOpsOverridePolicy -Identity SecOpsOverridePolicy -AddSentTo &lt;EmailAddress1&gt;</code> <a href="https://learn.microsoft.com/defender-office-365/advanced-delivery-policy-configure" rel="noopener" class="controls__docs">Learn</a></td></tr>
@@ -233,7 +238,7 @@ Microsoft describes the built-in **Report** button as one of the free tools from
 
 **Roles.** Email user reported settings: the **Security Administrator** or **Hygiene Management** role groups in Exchange Online, or the Microsoft Entra **Security Administrator** role. Teams admin center reporting settings: **Teams Administrator** or Global Administrator. **Monitor reported items in Microsoft Teams**: the **Organization Management** or **Security Administrator** role groups.
 
-**How they interact.** For Teams, the Teams admin center setting comes first: when it is off, the Defender setting is irrelevant. For email, clearing **Monitor reported messages in Outlook** disables the Microsoft-integrated email reporting experience. Microsoft says quarantine reporting is unconfigurable in its portal instructions, but the same page's PowerShell section says **Allow reporting for quarantined items** is unaffected and can still be enabled or disabled. Email and Teams destinations are set separately, though both sit in the same report submission policy. The AIR notification parameters on `Set-ReportSubmissionPolicy` are documented as reserved for internal Microsoft use.
+**How they interact.** For Teams, the Teams admin center setting comes first: when it is off, the Defender setting is irrelevant. For email, clearing **Monitor reported messages in Outlook** disables the Microsoft-integrated email reporting experience. Microsoft says quarantine reporting is unconfigurable in its portal instructions, but the same page's PowerShell section says **Allow reporting for quarantined items** is unaffected and can still be enabled or disabled. The Set-ReportSubmissionPolicy reference also says DisableQuarantineReportingOption is meaningful only when reporting in Outlook is enabled. Email and Teams destinations are set separately, though both sit in the same report submission policy. The AIR notification parameters on `Set-ReportSubmissionPolicy` are documented as reserved for internal Microsoft use.
 
 **Watching.** Reports appear on the **User reported** tab (Actions & Submissions > Submissions). The default alert policy **Email reported by user as malware or phish** and the Teams alert policies raise alerts when users report; AIR result emails need the email policy enabled. The Teams admin center has its own report: see [/features/microsoft-teams-user-reported-security-signals-in-teams-admin-center/](/features/microsoft-teams-user-reported-security-signals-in-teams-admin-center/).
 
@@ -251,12 +256,3 @@ Microsoft describes the built-in **Report** button as one of the free tools from
 - Does Teams user reporting need Plan 1 or Plan 2? The Defender and Teams pages differ.
 - Which `Set-ReportSubmissionPolicy` parameter, if any, sets **Monitor reported items in Microsoft Teams** or the AIR result emails?
 - How long does Microsoft keep a submission before deleting it as no longer required?
-
-<!-- verifier-findings (2026-12-02, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] Why it matters; Risks and limits: Mailbox-only routing / behaviour: My reporting mailbox only keeps reports inside the organisation and nothing reaches Microsoft unless an administrator submits it. | Found: Reported messages are sent only to the reporting mailbox: Microsoft pulls metadata from messages sent to the Exchange Online reporting mailbox by non-Microsoft tools. Microsoft uses the metadata to populate the submissions page in the Microsoft Defender Portal and fire alerts. | Fix: Replace the final sentence of the first Why it matters paragraph with: 'With My reporting mailbox only, reported messages are not sent to Microsoft for analysis unless an admin submits them; for integrated non-Microsoft reporting tools, Microsoft still pulls metadata to populate the Submissions page and fire alerts.' In Risks and limits, replace 'reports reach Microsoft only when an admin submits them' with 'reported messages go to Microsoft for analysis only when an admin submits them'. Cite the already listed https://learn.microsoft.com/powershell/module/exchangepowershell/set-reportsubmissionpolicy. | Source: https://learn.microsoft.com/powershell/module/exchangepowershell/set-reportsubmissionpolicy
-These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[0].api / command: Set-ReportSubmissionPolicy with the policy name positionally and all five printed Boolean parameters false disables integrated Outlook reporting. | Found: Reporting in Outlook is disabled. ... The EnableThirdPartyAddress, ReportJunkToCustomizedAddress, ReportNotJunkToCustomizedAddress, and ReportPhishToCustomizedAddress parameter values are $false. | Fix: Keep the call, but add to its note: 'The Set-ReportSubmissionPolicy reference documents this combination as disabling reporting. The configuration guide additionally says -PreSubmitMessageEnabled $true and -PostSubmitMessageEnabled $true are required to make Monitor reported messages in Outlook unselected.' Both sources are already cited: https://learn.microsoft.com/powershell/module/exchangepowershell/set-reportsubmissionpolicy and https://learn.microsoft.com/defender-office-365/submissions-user-reported-messages-custom-mailbox. | Source: https://learn.microsoft.com/powershell/module/exchangepowershell/set-reportsubmissionpolicy
-- [supported, minor] Governance controls: How they interact / behaviour: The configuration guide's PowerShell section says quarantine reporting is unaffected and can still be enabled or disabled with Outlook reporting off. | Found: Allow reporting for quarantined items (DisableQuarantineReportingOption) is unaffected, and can be enabled or disabled when reporting in Outlook is turned off. | Fix: After the existing sentence describing the guide's disagreement, add: 'The Set-ReportSubmissionPolicy reference also says DisableQuarantineReportingOption is meaningful only when reporting in Outlook is enabled.' Both pages are already cited; reference: https://learn.microsoft.com/powershell/module/exchangepowershell/set-reportsubmissionpolicy. | Source: https://learn.microsoft.com/defender-office-365/submissions-user-reported-messages-custom-mailbox
--->

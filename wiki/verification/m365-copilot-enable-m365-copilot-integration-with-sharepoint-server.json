@@ -1,0 +1,1167 @@
+{
+  "slug": "m365-copilot-enable-m365-copilot-integration-with-sharepoint-server",
+  "roadmapId": 513284,
+  "title": "Microsoft 365 Copilot: SharePoint Server connector brings on-premises documents into Copilot",
+  "status": "held",
+  "date": "2026-12-02",
+  "version": 1,
+  "model": "gpt-6.1-sol",
+  "engine": "copilot",
+  "attempts": 1,
+  "standard": "8d9ea11d6387",
+  "writerStandard": "09a7e0bf2292",
+  "verifierVerdict": "hold",
+  "notes": [],
+  "hold": {
+    "reason": "failed",
+    "since": "2026-12-02",
+    "reasons": [
+      "1 blocking finding (claim 51)"
+    ]
+  },
+  "counts": {
+    "claims": 89,
+    "confirmed": 87,
+    "unconfirmed": 0,
+    "contradicted": 2,
+    "blocker": 1,
+    "major": 0,
+    "minor": 4
+  },
+  "summary": "Hold: the authentication guidance recommends Entra ID OIDC without stating that it requires a qualifying Subscription Edition farm and connector agent version. The roadmap facts, licensing matrix and listed control routes are supported, with smaller corrections needed to the creation route and source qualifications.",
+  "claims": [
+    {
+      "n": 1,
+      "where": "front matter: status; What's changing; Open questions",
+      "type": "record",
+      "claim": "The roadmap still lists the item as In development.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"status\": \"In development\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 2,
+      "where": "front matter: targetDate; What's changing; Open questions",
+      "type": "record",
+      "claim": "The roadmap target is December CY2025, a month already past on the run date.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"targetDate\": \"December CY2025\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 3,
+      "where": "front matter: previewDate",
+      "type": "record",
+      "claim": "The record gives no preview date.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"previewDate\": null",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 4,
+      "where": "front matter: releasePhase; What's changing",
+      "type": "record",
+      "claim": "The roadmap release phase is General Availability.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"releasePhase\": [\n    \"General Availability\"\n  ]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 5,
+      "where": "front matter: clouds; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap lists Worldwide (Standard Multi-Tenant).",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"clouds\": [\n    \"Worldwide (Standard Multi-Tenant)\"\n  ]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 6,
+      "where": "front matter: platforms; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap lists the Web platform.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"platforms\": [\n    \"Web\"\n  ]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 7,
+      "where": "What's changing",
+      "type": "record",
+      "claim": "The roadmap describes connecting Microsoft 365 Copilot to SharePoint Server with Copilot connectors to query and manage enterprise documents.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Customers can now connect Microsoft 365 Copilot to SharePoint Server with Copilot connectors to query and manage enterprise documents.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 8,
+      "where": "summary; What's changing; Scope",
+      "type": "availability",
+      "claim": "The connector crawls SharePoint Server 2016, 2019 and Subscription Edition farms.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/sharepoint-server-overview",
+      "quote": "It can crawl documents and site pages from SharePoint Server 2016, 2019, and Subscription Edition (SPSE) farms.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 9,
+      "where": "summary; What's changing; Scope",
+      "type": "behaviour",
+      "claim": "Only documents and site pages are indexed.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/sharepoint-server-overview",
+      "quote": "Supports documents and site pages only – The connector only supports indexing documents and site pages.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 10,
+      "where": "summary; What's changing; Scope; rationale: impact",
+      "type": "behaviour",
+      "claim": "Indexed content supports search and reasoning in Microsoft Search, Copilot Search, Copilot Chat and declarative agents.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/sharepoint-server-overview",
+      "quote": "The SharePoint Server Microsoft 365 Copilot connector enables users in your organization to search for and reason over content stored in a SharePoint Server farm across Microsoft Search, Copilot Search, Copilot Chat, and declarative agents.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 11,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "The connector can ground declarative agents built with Agent Builder or the Microsoft 365 Agents Toolkit.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/sharepoint-server-overview",
+      "quote": "Developers can use the connector as a knowledge source in declarative agents built with Microsoft 365 Copilot or the Microsoft 365 Agents Toolkit in Visual Studio Code.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 12,
+      "where": "What's changing; Scope; Open questions",
+      "type": "availability",
+      "claim": "SharePoint Server connector content is not yet supported as a Copilot Studio knowledge source.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/sharepoint-server-overview",
+      "quote": "SharePoint Server connector content isn't yet supported as a knowledge source in Microsoft Copilot Studio.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 13,
+      "where": "Scope",
+      "type": "availability",
+      "claim": "Custom engine agents in Copilot Studio cannot use this connector content.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/sharepoint-server-overview",
+      "quote": "No custom engine agent support – Creating custom engine agents in Microsoft Copilot Studio using the SharePoint Server connector content is not supported.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 14,
+      "where": "What's changing; Risk assessment: Change & support",
+      "type": "behaviour",
+      "claim": "Staged rollout is not supported for SharePoint Server connections.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/sharepoint-server-overview",
+      "quote": "No staged rollout – Staged rollout is not supported in SharePoint Server connections.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 15,
+      "where": "What's changing; Cost and licensing: Indirect costs",
+      "type": "behaviour",
+      "claim": "The Microsoft Graph connector agent runs inside the network with outbound-only connections to Microsoft 365.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/sharepoint-server-overview",
+      "quote": "The Microsoft Graph connector agent runs inside your network with outbound-only connections to Microsoft 365. No inbound firewall rules, no changes to your security perimeter.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 16,
+      "where": "Scope: Prerequisites",
+      "type": "behaviour",
+      "claim": "The Microsoft Graph connector agent must be installed and registered to the tenant.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/sharepoint-server-deployment",
+      "quote": "The Microsoft Graph connector agent is installed and registered to your tenant.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 17,
+      "where": "front matter: defaultState; summary; Why it matters; rationale: impact",
+      "type": "default",
+      "claim": "The feature is admin-opt-in: indexing starts only after an administrator creates a connection.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/sharepoint-server-deployment",
+      "quote": "Choose Create to deploy the connection. The SharePoint Server Copilot connector starts indexing content right away.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 18,
+      "where": "controls[0].note; Why it matters; Scope: Roles",
+      "type": "role",
+      "claim": "The deployment prerequisites require an AI administrator to deploy connectors.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/sharepoint-server-deployment",
+      "quote": "You're an AI administrator in Microsoft 365 to deploy connectors in the Microsoft 365 admin center.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 19,
+      "where": "Scope: Roles",
+      "type": "role",
+      "claim": "The deployment role table uses Microsoft 365 admin for deployment.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/sharepoint-server-deployment",
+      "quote": "Deploy the connector in the Microsoft 365 admin center | Microsoft 365 admin",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 20,
+      "where": "Scope: Roles",
+      "type": "role",
+      "claim": "SharePoint Server farm administrators handle the farm-side setup.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/sharepoint-server-admin-setup",
+      "quote": "Configure authentication | Basic / Windows (NTLM), SharePoint trust configuration: SharePoint Server farm administrator.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 21,
+      "where": "Scope: Roles",
+      "type": "role",
+      "claim": "An Entra ID admin handles directory synchronization.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/sharepoint-server-admin-setup",
+      "quote": "Sync Active Directory to Microsoft Entra ID (required for Only people with access permission option) | Entra ID admin",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 22,
+      "where": "Scope: Roles",
+      "type": "role",
+      "claim": "An Entra ID admin handles OIDC setup.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/sharepoint-server-admin-setup",
+      "quote": "Microsoft Entra ID OpenID Connect (OIDC): Entra ID admin",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 23,
+      "where": "Scope: Roles",
+      "type": "role",
+      "claim": "An Azure App admin handles the agent's Entra app registration.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/sharepoint-server-admin-setup",
+      "quote": "Install and configure the Microsoft Graph connector agent | AI administrator (agent installation), Azure App admin (app registration in Entra ID)",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 24,
+      "where": "controls[0].ui; Governance controls: first row",
+      "type": "admin-path",
+      "claim": "The connection creation route is Microsoft 365 admin center > Copilot > Connectors > Gallery > SharePoint Server.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/sharepoint-server-deployment",
+      "quote": "In the Microsoft 365 admin center, in the left pane, select Copilot > Connectors. 2. Choose the Gallery tab. 3. From the list of available connectors, select SharePoint Server.",
+      "severity": "minor",
+      "fix": "The path reaches the setup page but stops before its creation control. Extend controls[0].ui.path and the rendered row to 'Copilot > Connectors > Gallery > SharePoint Server > Create'; the existing note already explains when indexing starts."
+    },
+    {
+      "n": 25,
+      "where": "controls[1].ui; Governance guidance: At rollout; Governance controls: second row",
+      "type": "admin-path",
+      "claim": "Access permissions is reached through Copilot > Connectors > Gallery > SharePoint Server > Custom setup > Users > Access permissions.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/sharepoint-server-deployment",
+      "quote": "Select Custom setup at the top right of the setup screen to get three additional tabs alongside the standard setup fields: Users, Content, and Sync.\n### Customize user settings\n#### Access permissions",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 26,
+      "where": "controls[2].ui; Governance guidance: At rollout; Governance controls: third row",
+      "type": "admin-path",
+      "claim": "Exclusions are reached through Copilot > Connectors > Gallery > SharePoint Server > Custom setup > Content > Exclude sites from indexing.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/sharepoint-server-deployment",
+      "quote": "Select Custom setup at the top right of the setup screen to get three additional tabs alongside the standard setup fields: Users, Content, and Sync.\n### Customize content settings\n#### Exclude sites from indexing",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 27,
+      "where": "controls[3].ui; Governance controls: fourth row",
+      "type": "admin-path",
+      "claim": "The documented partner-connector visibility route is Copilot > Connectors > Your Connections > connection > Copilot Visibility.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-connector",
+      "quote": "Go to Copilot > Connectors > Your Connections. Select the connection that you want to modify. Under Copilot Visibility, select the toggle to turn the connector on or off, and choose Save.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 28,
+      "where": "controls[4].ui; Governance controls: fifth row",
+      "type": "admin-path",
+      "claim": "User licences are assigned through Microsoft 365 admin center > Users > Active users > user > Licenses and Apps > Licenses.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/admin/manage/assign-licenses-to-users",
+      "quote": "In the admin center, go to the Users > Active users page. 2. Select the row of the user that you want to assign a license to. 3. In the right pane, select Licenses and Apps. 4. Expand the Licenses section, select the boxes for the licenses that you want to assign",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 29,
+      "where": "controls[4].api; Governance controls: fifth row",
+      "type": "command",
+      "claim": "Set-MgUserLicense -UserId $userUPN -AddLicenses @{SkuId = \"<SkuId>\"} -RemoveLicenses @() assigns a user licence.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/enterprise/assign-licenses-to-user-accounts-with-microsoft-365-powershell",
+      "quote": "To assign a license to a user, use the following command in PowerShell.\nSet-MgUserLicense -UserId $userUPN -AddLicenses @{SkuId = \"<SkuId>\"} -RemoveLicenses @()",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 30,
+      "where": "controls[0].api; Governance controls: first row and first bullet",
+      "type": "absence",
+      "claim": "No API for creating and starting ingestion of a Microsoft-built SharePoint Server connection is documented.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: SharePoint Server Copilot connector create connection API PowerShell access permissions exclusion sites configure. Opened SharePoint Server deployment, Graph connectors API overview and externalConnection resource; found custom-connector APIs, not prebuilt SharePoint Server provisioning.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 31,
+      "where": "controls[1].api; Governance controls: second row and first bullet",
+      "type": "absence",
+      "claim": "No API for changing a SharePoint Server connection's access-permission mode is documented.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: SharePoint Server Copilot connector create connection API PowerShell access permissions exclusion sites configure. Read deployment, Graph connectors API overview and externalConnection properties; no SharePoint Server access-mode operation was found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 32,
+      "where": "controls[2].api; Governance controls: third row and first bullet",
+      "type": "absence",
+      "claim": "No API for configuring SharePoint Server connection site exclusions is documented.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"SharePoint Server\" \"connector\" \"API\" \"exclusion\"; SharePoint Server Copilot connector create connection API PowerShell access permissions exclusion sites configure. Read deployment and externalConnection resource; found UI exclusions, no prebuilt-connection exclusion API.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 33,
+      "where": "controls[3].api; Governance controls: fourth row",
+      "type": "absence",
+      "claim": "No API or PowerShell operation for the Copilot Visibility toggle is documented.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Copilot Visibility\" \"API\"; Copilot connectors Copilot Visibility toggle API PowerShell partner Microsoft built SharePoint Server. Read Manage connector connections and externalConnection properties; only the admin-center toggle was documented.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 34,
+      "where": "controls[1].note; What's changing; Risk assessment; Governance guidance",
+      "type": "default",
+      "claim": "The default access mode is Only people with access to the content in the data source.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/sharepoint-server-deployment",
+      "quote": "Only people with access to the content in the data source (default) – Indexed data appears in the search results or in Copilot responses to users who have permission to view it in SharePoint Server.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 35,
+      "where": "controls[1]; Risk assessment: Data exposure; rationale: risk",
+      "type": "behaviour",
+      "claim": "The Everyone access option exposes indexed content to any user in the organisation regardless of SharePoint Server permissions.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/sharepoint-server-deployment",
+      "quote": "Everyone – The connection is open to everyone, and any user in your organization can see the content irrespective of the permissions in SharePoint Server.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 36,
+      "where": "Why it matters; Risk assessment: Data exposure; Scope; Governance guidance",
+      "type": "behaviour",
+      "claim": "Permission trimming requires Active Directory identities synced with Microsoft Entra ID.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/sharepoint-server-deployment",
+      "quote": "For the Only people with access to the content in the data source option to work correctly, Active Directory identities must be synced with Entra ID.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 37,
+      "where": "Risk assessment: Data exposure; Governance guidance: Before rollout",
+      "type": "behaviour",
+      "claim": "Microsoft asks administrators to check Entra Connect Sync for different AD and Entra UPN suffixes.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/sharepoint-server-deployment",
+      "quote": "If you have non-standard identity mappings (for example, different UPN suffixes between Active Directory and Entra ID), confirm that Microsoft Entra Connect Sync is configured correctly.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 38,
+      "where": "Risk assessment: Data exposure",
+      "type": "behaviour",
+      "claim": "SharePoint Server does not support distribution lists as ACLs.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/sharepoint-server-overview",
+      "quote": "SharePoint Server doesn't support distribution lists as access control lists (ACLs) in SharePoint Server.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 39,
+      "where": "Why it matters; Risk assessment: Data exposure; Governance guidance",
+      "type": "behaviour",
+      "claim": "Nested distribution-list members may gain unintended access through the connector.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/sharepoint-server-overview",
+      "quote": "If your SharePoint permissions include groups that contain nested distribution lists, members of those distribution lists might gain unintended access to content through the connector.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 40,
+      "where": "controls[0].note; What's changing; Governance guidance",
+      "type": "behaviour",
+      "claim": "Each SharePoint web application needs its own connection.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/sharepoint-server-deployment",
+      "quote": "Each SharePoint web application requires its own connection.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 41,
+      "where": "Cost and licensing: Indirect costs",
+      "type": "behaviour",
+      "claim": "Microsoft advises no more than three connections per agent and extra agents for more web applications.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/sharepoint-server-deployment",
+      "quote": "don't use more than three connections per agent to maintain optimal indexing performance. If you need to index more than three web applications, install extra agents and distribute the connections across them.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 42,
+      "where": "What's changing",
+      "type": "default",
+      "claim": "By default the connector indexes all selected site collections without exclusion rules.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/sharepoint-server-deployment",
+      "quote": "Content | All selected site collections under the specified web application; no exclusion rules",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 43,
+      "where": "What's changing; Governance controls: Conditional Access",
+      "type": "default",
+      "claim": "The default full crawl interval is daily.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/sharepoint-server-deployment",
+      "quote": "Full crawl — Runs on a recurrence you set (default is every day).",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 44,
+      "where": "What's changing",
+      "type": "default",
+      "claim": "The default incremental crawl interval is 15 minutes.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/sharepoint-server-deployment",
+      "quote": "Incremental crawl — Runs on a recurrence and frequency you set (default is every 15 minutes).",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 45,
+      "where": "controls[1].note; Governance controls: second row",
+      "type": "behaviour",
+      "claim": "Editing an existing connection opens it in Custom setup.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/sharepoint-server-deployment",
+      "quote": "Edit an existing connection — The connection always opens in Custom setup. Some fields on the Setup tab can't be changed after the connection is created.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 46,
+      "where": "controls[2].note; Risk assessment: Data exposure; Governance guidance",
+      "type": "behaviour",
+      "claim": "Exclusions operate only at site or subsite level, not on individual libraries, documents, lists or content types.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/sharepoint-server-overview",
+      "quote": "Site-level exclusions only – Exclusion rules exclude only the specified sites. They can't be used to exclude certain lists, libraries, or content types inside a site.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 47,
+      "where": "controls[2].note; Governance controls: third row",
+      "type": "behaviour",
+      "claim": "A trailing /* excludes URLs beneath the specified site prefix.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/sharepoint-server-deployment",
+      "quote": "If the URL ends with /*, all URLs prefixed with the entered URL are excluded from indexing.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 48,
+      "where": "Risk assessment: Security & identity; Governance guidance: Before rollout",
+      "type": "role",
+      "claim": "The connector account needs at least Full Read at Web Application level regardless of authentication type.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/sharepoint-server-deployment",
+      "quote": "The account used for authentication must have at least Full Read permission at the Web Application level in SharePoint Server, regardless of the authentication type selected.",
+      "severity": "minor",
+      "fix": "Qualify both the risk bullet and the instruction to grant Full Read: 'The deployment page requires at least Full Read for authentication; the service setup page additionally instructs administrators to grant the indexing account full control at Web Application level or make it a farm administrator.' Cite https://learn.microsoft.com/microsoft-365/copilot/connectors/sharepoint-server-admin-setup."
+    },
+    {
+      "n": 49,
+      "where": "Risk assessment: Security & identity; Governance guidance; Open questions",
+      "type": "behaviour",
+      "claim": "Basic authentication is deprecated and will be removed.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/sharepoint-server-deployment",
+      "quote": "Basic (deprecated) — Enter a username and password. This option is deprecated and will be removed.",
+      "severity": "minor",
+      "fix": "Keep the connector-specific removal date open, but qualify the Basic authentication bullet: 'For Subscription Edition, the SharePoint Server deprecation page separately says Basic authentication support ended July 14, 2026; it does not give the connector option's removal date.' Cite https://learn.microsoft.com/sharepoint/what-s-new/what-s-deprecated-or-removed-from-sharepoint-server-subscription-edition#detailed-description-of-features-deprecated-or-removed-in-sharepoint-server-subscription-edition."
+    },
+    {
+      "n": 50,
+      "where": "Risk assessment: Security & identity; Governance guidance",
+      "type": "behaviour",
+      "claim": "Windows authentication supports NTLM but not Kerberos.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/sharepoint-server-deployment",
+      "quote": "Windows (NTLM) — Enter credentials in domain\\alias format and a password. Only NTLM is supported; Kerberos isn't supported.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 51,
+      "where": "Risk assessment: Security & identity; Scope: Prerequisites; Governance guidance: Before rollout",
+      "type": "applicability",
+      "claim": "Entra ID OIDC is recommended as an authentication choice without a SharePoint edition or connector-agent version qualification.",
+      "status": "contradicted",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/sharepoint-server-admin-setup",
+      "quote": "Microsoft Graph connector agent (GCA) version 3.1.2.0 and later supports Microsoft Entra ID-based authentication. Upgrade your agent before proceeding.\nMicrosoft Entra ID-based authentication supports only SharePoint Server Subscription Edition.",
+      "severity": "blocker",
+      "fix": "Qualify the OIDC option, prerequisite and rollout recommendation with: 'Entra ID OIDC requires SharePoint Server Subscription Edition patched to the November 2024 build (16.0.17928.20238) or later, Microsoft Graph connector agent 3.1.2.0 or later, and HTTPS web applications; it is not an option for SharePoint Server 2016 or 2019.' Retain Windows (NTLM) as the documented alternative. Cite https://learn.microsoft.com/microsoft-365/copilot/connectors/sharepoint-server-admin-setup."
+    },
+    {
+      "n": 52,
+      "where": "Risk assessment: Security & identity",
+      "type": "behaviour",
+      "claim": "ADFS authentication is not supported.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/sharepoint-server-deployment",
+      "quote": "Active Directory Federation Services (ADFS) authentication isn't supported.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 53,
+      "where": "Risk assessment: Security & identity; Governance controls: Conditional Access",
+      "type": "applicability",
+      "claim": "For an OIDC authorising account, Microsoft advises a Conditional Access sign-in frequency at least twice the full crawl interval, or 48 hours for the daily default.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/sharepoint-server-deployment",
+      "quote": "if your tenant has a Conditional Access Sign-in Frequency policy applied to the Microsoft Entra ID account used to authorize the connection, ensure that the Sign-in frequency is at least twice your full crawl interval (for example, 48 hours for the default 24-hour full crawl).",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 54,
+      "where": "Risk assessment: Security & identity",
+      "type": "behaviour",
+      "claim": "A shorter OIDC sign-in frequency can expire the refresh token between crawls and cause loss of source access.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/sharepoint-server-deployment",
+      "quote": "Otherwise, the refresh token can expire between crawls and the connection can lose access to SharePoint Server.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 55,
+      "where": "What's changing; Why it matters",
+      "type": "behaviour",
+      "claim": "Setup takes a SharePoint site URL and lets the administrator select site collections in the corresponding web application.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/sharepoint-server-deployment",
+      "quote": "Enter the URL for the SharePoint site or site collection in the format https://{domain}/sites/{site-name}. The connector uses this URL to identify the web application. After you authenticate, it lists all available site collections for you to choose from.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 56,
+      "where": "controls[0].note; What's changing",
+      "type": "behaviour",
+      "claim": "Selecting Create starts indexing immediately.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/sharepoint-server-deployment",
+      "quote": "Choose Create to deploy the connection. The SharePoint Server Copilot connector starts indexing content right away.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 57,
+      "where": "Why it matters; rationale: risk",
+      "type": "behaviour",
+      "claim": "Content and permissions are copied into the Microsoft 365 cloud index.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/overview",
+      "quote": "A Copilot connector defines a connection to an external data source and syncs content into Microsoft 365. It uses the Microsoft Graph connectors API to ingest items into the Microsoft Graph index. Each item includes content, metadata (like title and URL), and an access control list (ACL)",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 58,
+      "where": "Why it matters",
+      "type": "behaviour",
+      "claim": "Copilot can summarise and combine indexed SharePoint Server information.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/sharepoint-server-overview",
+      "quote": "Synthesize strategic plans, board presentations, and business reviews | Surface insights across multiple strategy documents in seconds.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 59,
+      "where": "Risk assessment: Autonomy & actions; Open questions",
+      "type": "absence",
+      "claim": "The SharePoint Server connector documentation does not describe an action that writes changes back to source documents.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"SharePoint Server\" \"connector\" \"write\"; SharePoint Server Copilot connector pricing cost write back documents Basic authentication removal date. Read connector overview, deployment and connectors overview; no write-back action for this synced connector was documented.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 60,
+      "where": "Cost and licensing: Indirect costs",
+      "type": "absence",
+      "claim": "No separate SharePoint Server connector rate is published beyond the general connector licensing terms.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"SharePoint Server\" \"connector\" \"cost\". Read SharePoint Server overview, deployment, service setup and connector prerequisites; found general synced-connector terms, no separate source-specific rate.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 61,
+      "where": "front matter: licensing.model and notes; Cost and licensing",
+      "type": "licensing",
+      "claim": "The licensing model is mixed, with included Microsoft Search access, a Copilot add-on route and agent licensing or pay-as-you-go routes.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/prerequisites",
+      "quote": "Microsoft 365 (any plan) | ✅ | ❌ | ❌\nMicrosoft 365 + Microsoft 365 Copilot add-on | ✅ | ✅ | ✅\nMicrosoft 365 + Copilot Studio license | ✅ | Agents only (no Copilot grounding) | ❌\nMicrosoft 365 Copilot pay-as-you-go | ✅ | Agents only (no Copilot grounding) | ❌",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 62,
+      "where": "front matter: licensing.notes; Cost and licensing: Licence",
+      "type": "licensing",
+      "claim": "Any Microsoft 365 plan enables synced-connector Microsoft Search but not Copilot grounding and agents by itself.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/prerequisites",
+      "quote": "Microsoft 365 (any plan) | ✅ | ❌ | ❌",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 63,
+      "where": "front matter: licensing.notes; controls[4]; Cost and licensing; Governance guidance",
+      "type": "licensing",
+      "claim": "Microsoft 365 plus the Microsoft 365 Copilot add-on enables synced-connector Search, Copilot grounding and agents.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/prerequisites",
+      "quote": "Microsoft 365 + Microsoft 365 Copilot add-on | ✅ | ✅ | ✅",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 64,
+      "where": "front matter: licensing.notes; controls[4]; Cost and licensing; Governance guidance",
+      "type": "licensing",
+      "claim": "Microsoft 365 E7 enables synced-connector Search, Copilot grounding and agents.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/prerequisites",
+      "quote": "Microsoft 365 E7 | ✅ | ✅ | ✅",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 65,
+      "where": "front matter: licensing.notes; Cost and licensing: Licence",
+      "type": "licensing",
+      "claim": "Microsoft 365 plus a Copilot Studio licence enables synced-connector Search and agents, not Copilot grounding.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/prerequisites",
+      "quote": "Microsoft 365 + Copilot Studio license | ✅ | Agents only (no Copilot grounding) | ❌",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 66,
+      "where": "front matter: licensing.notes; Cost and licensing: Licence",
+      "type": "licensing",
+      "claim": "Microsoft 365 Copilot pay-as-you-go enables synced-connector Search and agents, not Copilot grounding.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/prerequisites",
+      "quote": "Microsoft 365 Copilot pay-as-you-go | ✅ | Agents only (no Copilot grounding) | ❌",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 67,
+      "where": "Cost and licensing: Charges; rationale: cost",
+      "type": "cost",
+      "claim": "Indexing synced connector data has no extra cost for tenants with Microsoft 365 licences.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/prerequisites",
+      "quote": "Indexing of synced connector data incurs no extra cost for tenants with Microsoft 365 licenses.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 68,
+      "where": "Cost and licensing: Charges; rationale: cost",
+      "type": "cost",
+      "claim": "Connector grounding is included without extra charges when the organisation has Microsoft 365 Copilot licences.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/prerequisites",
+      "quote": "If your organization has Microsoft 365 Copilot licenses, connector grounding in Copilot is included, and no extra charges apply.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 69,
+      "where": "Cost and licensing: Charges",
+      "type": "cost",
+      "claim": "The prerequisites page refers readers to Copilot Studio Billing rates and management for usage billing rates.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/prerequisites",
+      "quote": "For information about usage billing rates, see Billing rates and management.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 70,
+      "where": "Governance guidance: After rollout",
+      "type": "behaviour",
+      "claim": "The connection Detail tab shows item, user and group errors.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/sharepoint-server-deployment",
+      "quote": "Detail — Shows the number of items indexed, item errors, user and group errors, and the connection description.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 71,
+      "where": "Governance guidance: After rollout",
+      "type": "behaviour",
+      "claim": "The connection Error tab lists indexing errors.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/sharepoint-server-deployment",
+      "quote": "Error — Lists any errors encountered during indexing.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 72,
+      "where": "Governance guidance: At rollout",
+      "type": "behaviour",
+      "claim": "Index browser lets an administrator verify indexing of a SharePoint item by its URL.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/sharepoint-server-deployment",
+      "quote": "Index browser — Lets you verify whether a specific item was indexed by entering its SharePoint URL.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 73,
+      "where": "Governance guidance: At rollout and After rollout",
+      "type": "behaviour",
+      "claim": "The indexed item's Check user access tab verifies a specific user's access.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/sharepoint-server-deployment",
+      "quote": "Check user access — Search by user name or email to confirm whether a specific user has access to the item.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 74,
+      "where": "Governance guidance: At rollout",
+      "type": "behaviour",
+      "claim": "A connection description helps Copilot discover content and helps users select knowledge for declarative agents.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/sharepoint-server-deployment",
+      "quote": "The description helps Copilot discover the connection content better. The better the connection description for the intended content usage, the better Copilot's responses. The description is also useful for users to select the right connection for their declarative agents.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 75,
+      "where": "Risk assessment: Change & support",
+      "type": "behaviour",
+      "claim": "Permanent crawl failures mark a connection Failed.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-connector",
+      "quote": "If a permanent failure occurs, the connection is marked as Failed",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 76,
+      "where": "Risk assessment: Change & support; Governance controls: failure notifications",
+      "type": "behaviour",
+      "claim": "Permanent crawl-failure notifications appear in service health under Issues.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-connector",
+      "quote": "notifications are sent to the service health dashboard under the Issues section for your organization to act on.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 77,
+      "where": "Risk assessment: Change & support",
+      "type": "behaviour",
+      "claim": "When connection failures prevent reliable delete detection, items not rediscovered for 28 days are removed from the Microsoft 365 index.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-connector",
+      "quote": "If connection failures prevent delete detection from running reliably, items that aren't rediscovered during crawls for 28 days are automatically removed from the Microsoft 365 index to maintain compliance.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 78,
+      "where": "Governance controls: failure notifications",
+      "type": "behaviour",
+      "claim": "Up to two email addresses can subscribe to failure notifications using service health's customize settings.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-connector",
+      "quote": "To receive failure notifications and updates via email, admins can add up to two email addresses: 1. Go to the customize section on service health and open the email tab.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 79,
+      "where": "Scope: Roles",
+      "type": "role",
+      "claim": "Managing Copilot connector connections requires the AI administrator role.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-connector",
+      "quote": "To access and manage your Microsoft 365 Copilot connectors, you must be an AI administrator for your organization.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 80,
+      "where": "Governance controls: second bullet",
+      "type": "behaviour",
+      "claim": "The Microsoft 365 admin center supports deletion of Microsoft-built connector connections.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-connector",
+      "quote": "Operation | Connectors by Microsoft | Connectors by partners\nDelete a connection | ✔️ | ✔️",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 81,
+      "where": "Governance controls: second bullet",
+      "type": "behaviour",
+      "claim": "Editing a connection might trigger a full crawl.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-connector",
+      "quote": "Editing a connection might trigger a full crawl, where applicable.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 82,
+      "where": "Governance controls: first bullet",
+      "type": "behaviour",
+      "claim": "Microsoft Graph documents externalConnection APIs for building custom connectors.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/connecting-external-content-connectors-api-overview",
+      "quote": "To build custom connectors, you use the Copilot connectors REST API.\nThe externalConnection resource (external connection API) is a logical container for your external data that you can manage as a single unit.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 83,
+      "where": "controls[3].note; Governance controls: Copilot Visibility; Open questions",
+      "type": "absence",
+      "claim": "The visibility toggle is documented for partner connectors, with no confirmation that it appears for SharePoint Server connections.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Copilot connectors Copilot Visibility toggle API PowerShell partner Microsoft built SharePoint Server. Read Manage connector connections and SharePoint Server overview/deployment; only partner-connector applicability was documented.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 84,
+      "where": "controls[3].note; Governance controls: Copilot Visibility",
+      "type": "behaviour",
+      "claim": "Turning off the documented visibility toggle does not stop crawling.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-connector",
+      "quote": "If the connection is off, it can still crawl the data source, but the data isn't used for search results.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 85,
+      "where": "controls[3]; Governance guidance: After rollout; Governance controls: Copilot Visibility",
+      "type": "behaviour",
+      "claim": "Turning off the documented visibility toggle excludes the connection from Copilot Search and Copilot Chat results and responses.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-connector",
+      "quote": "When the visibility is off, the connector is excluded from all Copilot Search and Copilot Chat results and responses.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 86,
+      "where": "Governance controls: Copilot Visibility",
+      "type": "behaviour",
+      "claim": "Visibility changes can take up to 30 minutes to propagate.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-connector",
+      "quote": "After you update the visibility settings at the connection level, allow up to 30 minutes for the changes to propagate across all Copilot experiences.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 87,
+      "where": "Governance controls: first bullet",
+      "type": "behaviour",
+      "claim": "Access, content exclusions and synchronization settings are available in Custom setup.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/sharepoint-server-deployment",
+      "quote": "You can customize the default values for the SharePoint Server connector settings. To customize settings, on the connector page in the admin center, choose Custom setup.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 88,
+      "where": "front matter: cost; rationale: cost",
+      "type": "cost",
+      "claim": "The connector introduces indirect costs rather than extra connector charges for tenants already licensed for Microsoft 365 Copilot.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/prerequisites",
+      "quote": "If your organization has Microsoft 365 Copilot licenses, connector grounding in Copilot is included, and no extra charges apply.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 89,
+      "where": "Governance guidance; Governance controls table",
+      "type": "consistency",
+      "claim": "The governance checklist names controls and checks that are absent from the controls table.",
+      "status": "contradicted",
+      "source": "page",
+      "quote": "Choose Entra ID OIDC or Windows (NTLM) for the crawl account, grant it Full Read at Web Application level\nCheck sample items on the Index browser tab with Check user access\nReview the connection's Detail and Error tabs",
+      "severity": "minor",
+      "fix": "The directory-sync check, authentication/account-permission instruction, connection-description instruction, Index browser/Check user access check, and Detail/Error monitoring instruction in Governance guidance have no corresponding controls-table rows. Flag these checklist/table gaps; this correction must not add control rows."
+    }
+  ],
+  "precheck": {
+    "at": "2026-12-02T06:01:58.843Z",
+    "summary": {
+      "links": 10,
+      "unreachable": 0,
+      "uiPaths": 5,
+      "uiPathsWithMissingWords": 0,
+      "apiCalls": 1,
+      "apiCallsNotOnPage": 0,
+      "roadmapDrift": 0
+    },
+    "linkChecks": [
+      {
+        "url": "https://learn.microsoft.com/microsoft-365/copilot/connectors/sharepoint-server-overview",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoft-365/copilot/connectors/sharepoint-server-deployment",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoft-365/copilot/connectors/sharepoint-server-admin-setup",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoft-365/copilot/connectors/prerequisites",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-connector",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoft-365/copilot/connectors/overview",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/graph/connecting-external-content-connectors-api-overview",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://www.microsoft.com/microsoft-365/roadmap?id=513284",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoft-365/admin/manage/assign-licenses-to-users",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoft-365/enterprise/assign-licenses-to-user-accounts-with-microsoft-365-powershell",
+        "ok": true,
+        "status": 200
+      }
+    ],
+    "controlChecks": [
+      {
+        "index": 0,
+        "side": "ui",
+        "governs": "Whether a SharePoint Server connection is created and starts indexing",
+        "docs": "https://learn.microsoft.com/microsoft-365/copilot/connectors/sharepoint-server-deployment",
+        "reachable": true,
+        "segments": [
+          "Copilot",
+          "Connectors",
+          "Gallery",
+          "SharePoint Server"
+        ],
+        "missing": []
+      },
+      {
+        "index": 1,
+        "side": "ui",
+        "governs": "Whether indexed content is permission-trimmed or visible to everyone",
+        "docs": "https://learn.microsoft.com/microsoft-365/copilot/connectors/sharepoint-server-deployment",
+        "reachable": true,
+        "segments": [
+          "Copilot",
+          "Connectors",
+          "Gallery",
+          "SharePoint Server",
+          "Custom setup",
+          "Users",
+          "Access permissions"
+        ],
+        "missing": []
+      },
+      {
+        "index": 2,
+        "side": "ui",
+        "governs": "Which sites in the selected site collections are excluded from indexing",
+        "docs": "https://learn.microsoft.com/microsoft-365/copilot/connectors/sharepoint-server-deployment",
+        "reachable": true,
+        "segments": [
+          "Copilot",
+          "Connectors",
+          "Gallery",
+          "SharePoint Server",
+          "Custom setup",
+          "Content",
+          "Exclude sites from indexing"
+        ],
+        "missing": []
+      },
+      {
+        "index": 3,
+        "side": "ui",
+        "governs": "Whether a connection's data appears in Copilot Search and Copilot Chat",
+        "docs": "https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-connector",
+        "reachable": true,
+        "segments": [
+          "Copilot",
+          "Connectors",
+          "Your Connections",
+          "connection",
+          "Copilot Visibility"
+        ],
+        "missing": []
+      },
+      {
+        "index": 4,
+        "side": "ui",
+        "governs": "Which users hold a Microsoft 365 Copilot licence, which Copilot grounding on connector content needs",
+        "docs": "https://learn.microsoft.com/microsoft-365/admin/manage/assign-licenses-to-users",
+        "reachable": true,
+        "segments": [
+          "Users",
+          "Active users",
+          "Licenses and Apps",
+          "Licenses"
+        ],
+        "missing": []
+      },
+      {
+        "index": 4,
+        "side": "api",
+        "governs": "Which users hold a Microsoft 365 Copilot licence, which Copilot grounding on connector content needs",
+        "docs": "https://learn.microsoft.com/microsoft-365/enterprise/assign-licenses-to-user-accounts-with-microsoft-365-powershell",
+        "reachable": true,
+        "token": "Set-MgUserLicense",
+        "found": true
+      }
+    ],
+    "roadmapDrift": []
+  },
+  "history": []
+}

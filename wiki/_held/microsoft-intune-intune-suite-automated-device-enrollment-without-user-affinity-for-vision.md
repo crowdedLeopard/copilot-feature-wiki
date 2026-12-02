@@ -114,32 +114,36 @@ changes:
     note: "New briefing: userless ADE for Apple Vision Pro and Apple TV, with the Plan 2 requirement, platform restriction, enrollment policy and default policy controls."
   - date: "2026-12-02"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 71 statements contradicted, 2 unconfirmed; taken offline until corrected"
-version: 1
+  - date: "2026-12-02"
+    note: "Corrected: the settings catalog configuration limit is now stated for tvOS only; the Autonomy & actions bullet and the configuration-profile checklist step were narrowed or removed."
+  - date: "2026-12-02"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 0 of 75 statements contradicted, 1 unconfirmed; taken offline until corrected"
+version: 2
 verification:
   status: "held"
   date: "2026-12-02"
-  version: 1
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 71
-  confirmed: 68
-  unconfirmed: 2
-  contradicted: 1
-  attempts: 1
-  hash: "391e67f7d35427e2dd30bc45673ce19d"
+  claims: 75
+  confirmed: 74
+  unconfirmed: 1
+  contradicted: 0
+  attempts: 2
+  hash: "855ffb85f4c2b4bd321ec7ae945c698e"
 ---
 
 ## What's changing
 
 Microsoft Intune adds automated device enrollment (ADE, Apple's zero-touch enrolment for corporate devices bought through Apple Business or Apple School Manager) for Apple Vision Pro headsets running visionOS and Apple TV devices running tvOS. Both platforms enrol **without user affinity**: no user is tied to the device, setup is completed through Apple Setup Assistant, and device-targeted policies are applied after enrollment.
 
-An administrator creates a tvOS or visionOS enrollment policy under an enrollment program token. The policy sets **Locked enrollment** (which stops the management profile being removed), **Await final configuration** (which holds the device at the end of Setup Assistant while device configuration policies install; **Yes** is the default for new policies), the department name and phone shown during activation, and an optional static Microsoft Entra security group for enrollment time grouping. Learn lists the limits: compliance policies aren't supported, only custom configuration profiles uploaded through the settings catalog are supported, and hardware inventory currently shows storage capacity as 0. Microsoft's in-development note says support will require tvOS 26 and later or visionOS 26 and later, and that enrolled devices will appear under **Apple mobile** alongside iOS and iPadOS devices.
+An administrator creates a tvOS or visionOS enrollment policy under an enrollment program token. The policy sets **Locked enrollment** (which stops the management profile being removed), **Await final configuration** (which holds the device at the end of Setup Assistant while device configuration policies install; **Yes** is the default for new policies), the department name and phone shown during activation, and an optional static Microsoft Entra security group for enrollment time grouping. Learn lists the limits: compliance policies aren't supported, for tvOS only custom configuration profiles uploaded through the settings catalog are supported, and hardware inventory currently shows storage capacity as 0. Microsoft's in-development note says support will require tvOS 26 and later or visionOS 26 and later, and that enrolled devices will appear under **Apple mobile** alongside iOS and iPadOS devices.
 
 The roadmap item is **In development**, with a target of February CY2026, for General Availability in Worldwide, GCC, GCC High and DoD. The sources disagree on status: Microsoft Learn already has setup articles for tvOS and visionOS ADE, and the What's new entry for service release 2607 (week of July 27, 2026) describes showing or hiding Setup Assistant screens for these enrollments, while the "In development for Microsoft Intune" page still says Intune "will be adding" the capability.
 
 ## Why it matters
 
-This gives organisations with Apple Vision Pro or Apple TV fleets a supported, zero-touch way to bring them under Intune as corporate devices, instead of leaving them unmanaged. The trade-off is that these devices sit outside the usual compliance model: Learn states that compliance policies aren't supported and that configuration is limited to custom profiles uploaded through the settings catalog, so security baselines built for iPhone and iPad do not carry over.
+This gives organisations with Apple Vision Pro or Apple TV fleets a supported, zero-touch way to bring them under Intune as corporate devices, instead of leaving them unmanaged. The trade-off is that these devices sit outside the usual compliance model: Learn states that compliance policies aren't supported and that, for tvOS, only custom configuration profiles uploaded through the settings catalog are supported.
 
 Nothing enrols on its own. Learn states that a device synced from Apple that has no enrollment policy fails to enrol when someone turns it on, so the work for administrators is a licensing decision (Plan 2) and a deliberate policy per token. Learn advises wiping devices before enrollment, and changes to an enrollment policy take effect only after a device is reset and reactivated, so expect devices already set up to need a wipe.
 
@@ -154,7 +158,7 @@ Nothing enrols on its own. Learn states that a device synced from Apple that has
 - Leaving **Locked enrollment** at **No** lets a device user remove the management profile (row 2).
 
 **Autonomy & actions**
-- No change: the feature adds an enrolment route, and no automated action runs on the devices beyond the policies an administrator assigns.
+- The feature adds an enrollment route.
 
 **Change & support**
 - Edits to an enrollment policy apply only after a factory reset and reactivation, and the admin centre currently reports storage capacity as 0 for these devices. Brief the service desk on both.
@@ -174,14 +178,13 @@ Nothing enrols on its own. Learn states that a device synced from Apple that has
 - **Licence:** Microsoft Intune Plan 2, or the Intune Suite, which includes it.
 - **Roles:** creating device platform restrictions needs the Intune Administrator role; other built-in Intune roles have read-only access to them. Enrollment profile and token tasks map to the **Enrollment programs** permissions of an Intune role.
 - **Clouds:** Worldwide, GCC, GCC High and DoD, as the roadmap record lists them.
-- **Out of scope:** user affinity, Intune compliance policies, and configuration other than custom profiles uploaded through the settings catalog.
+- **Out of scope:** user affinity and Intune compliance policies; for tvOS, configuration other than custom configuration profiles uploaded through the settings catalog.
 
 ## Governance guidance
 
 ### Before rollout
 - Confirm that the users of Apple Vision Pro devices hold Microsoft Intune Plan 2 or the Intune Suite, as the specialty device management page requires.
 - Check the default device platform restriction for the **tvOS restrictions** and **visionOS restrictions** tabs, and set **MDM** to **Allow** only where these devices should enrol (row 1).
-- Decide which custom configuration profiles each device type gets through the settings catalog, since compliance policies are not available.
 - Grant enrolment work through a custom Intune role with only the **Enrollment programs** permissions needed (row 4).
 
 ### At rollout
@@ -228,8 +231,5 @@ impact: Low. Endpoint administrators and the people using a small fleet of share
 <!-- verifier-findings (2026-12-02, held; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, blocker] What's changing; Why it matters; Scope: Out of scope; Governance guidance: Before rollout / behaviour: visionOS configuration is limited to custom profiles uploaded through the settings catalog. | Found: Searched: Intune visionOS custom configuration profiles settings catalog supported; visionOS Only custom profiles. Read both setup pages and settings-catalog. The visionOS article's limitation explicitly says tvOS; the catalog confirms visionOS file import, not exclusivity. | Fix: Qualify the exclusive configuration limit as tvOS-only wherever it appears. Use 'For tvOS, only custom configuration profiles uploaded through the settings catalog are supported.' Remove the assertion that other visionOS configuration is out of scope and do not apply the tvOS-only premise to both fleets.
-- [unsupported, major] Risk assessment: Autonomy & actions / behaviour: No automated action runs on these devices beyond administrator-assigned policies. | Found: Searched: Intune tvOS visionOS enrollment automated actions policies assigns; tvOS visionOS no automated actions Intune. Read ADE overview, setup articles and in-development enrollment excerpt; they describe provisioning and remote actions, not this exhaustive exclusion. | Fix: Replace the bullet with 'The feature adds an enrollment route.' Remove the unsupported exclusion of all other automated actions.
-These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [contradicted, minor] Governance guidance: Before rollout / consistency: The checklist tells administrators to decide which settings catalog configuration profiles devices receive, but the controls table has no configuration-profile row. | Found: Decide which custom configuration profiles each device type gets through the settings catalog ... Table rows cover platform restriction, Locked enrollment, default enrollment policy and custom-role permissions. | Fix: The Before rollout configuration-profile step has no matching controls row. Remove this checklist bullet; the configuration discussion can remain in the body, narrowed as specified for tvOS.
+- [unsupported, blocker] Risk assessment: Data exposure, first bullet / applicability: Any access rule relying on an Intune-compliant device has nothing to evaluate for these tvOS and visionOS enrollments. | Found: Searched: Intune tvOS visionOS compliance policies not supported Conditional Access compliant; "visionOS" "Conditional Access" "supported"; "visionOS" "compliance" "evaluate". Read both ADE setup articles and compliance/Conditional Access excerpts; no stated evaluation behaviour. | Fix: Replace the first Data exposure bullet with: "Intune compliance policies aren't supported on these devices. Confirm how your Conditional Access policies treat these devices before they reach corporate apps." The setup articles establish the compliance-policy limitation, not the asserted absence of an access-rule evaluation.
 -->

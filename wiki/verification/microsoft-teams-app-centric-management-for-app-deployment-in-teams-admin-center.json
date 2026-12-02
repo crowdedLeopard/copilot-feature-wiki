@@ -1,0 +1,697 @@
+{
+  "slug": "microsoft-teams-app-centric-management-for-app-deployment-in-teams-admin-center",
+  "roadmapId": 394274,
+  "title": "Microsoft Teams: install apps for users per app with app centric management in the Teams admin center",
+  "status": "held",
+  "date": "2026-12-02",
+  "version": 1,
+  "model": "gpt-6.1-sol",
+  "engine": "copilot",
+  "attempts": 1,
+  "standard": "8d9ea11d6387",
+  "writerStandard": "09a7e0bf2292",
+  "verifierVerdict": "hold",
+  "notes": [],
+  "hold": {
+    "reason": "failed",
+    "since": "2026-12-02",
+    "reasons": [
+      "1 blocking finding (claim 32)"
+    ]
+  },
+  "counts": {
+    "claims": 48,
+    "confirmed": 44,
+    "unconfirmed": 1,
+    "contradicted": 3,
+    "blocker": 1,
+    "major": 1,
+    "minor": 2
+  },
+  "summary": "Hold: the consent guidance overstates the Global Administrator requirement by omitting the documented user-consent exception for selected low-risk Graph permissions. The installation paths, licensing model and roadmap facts are supported, and the briefing correctly reports the conflicting migration statements.",
+  "claims": [
+    {
+      "n": 1,
+      "where": "front matter: status; What's changing",
+      "type": "record",
+      "claim": "The roadmap lists the feature as Launched.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"status\": \"Launched\", \"statusKey\": \"launched\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 2,
+      "where": "front matter: releasePhase; What's changing",
+      "type": "record",
+      "claim": "The roadmap release phase is General Availability.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"releasePhase\": [\"General Availability\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 3,
+      "where": "front matter: targetDate; What's changing",
+      "type": "record",
+      "claim": "The roadmap target is July CY2024.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"targetDate\": \"July CY2024\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 4,
+      "where": "front matter: previewDate",
+      "type": "record",
+      "claim": "The roadmap supplies no preview date.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"previewDate\": null",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 5,
+      "where": "front matter: clouds; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap lists Worldwide (Standard Multi-Tenant).",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 6,
+      "where": "front matter: platforms; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap lists Desktop.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"platforms\": [\"Desktop\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 7,
+      "where": "front matter: roadmapModified",
+      "type": "record",
+      "claim": "The roadmap record was modified on 2026-03-31T23:15:47.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"modified\": \"2026-03-31T23:15:47\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 8,
+      "where": "title; summary; What's changing; Why it matters",
+      "type": "behaviour",
+      "claim": "For organizations using app centric management, per-app installation replaces preinstallation through app setup policies.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/install-teams-apps",
+      "quote": "Previously, you used app setup policy to preinstall apps for users. If your organization is now migrated to use app centric management feature, then you use it to preinstall apps.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 9,
+      "where": "summary; What's changing; Scope: Who receives installs",
+      "type": "record",
+      "claim": "The roadmap describes deployment to all users, specific users and groups, or no users.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "admins will be able to select from three options: 'Deployed to all users', 'Deployed to specific users and groups', or 'Deployed to no users'.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 10,
+      "where": "What's changing; Why it matters; Open questions",
+      "type": "record",
+      "claim": "The roadmap says existing Installed apps settings will be migrated to maintain tenant settings.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "The Installed apps section of app setup policies for existing customers will be migrated to maintain existing admin settings in the tenant.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 11,
+      "where": "controls[0].ui; What's changing; Governance guidance; Governance controls table",
+      "type": "admin-path",
+      "claim": "The installation control is at Teams admin center > Teams apps > Manage apps > app > Users and groups > Installs > Install app.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/install-teams-apps",
+      "quote": "Log into Teams admin center and access Teams apps > Manage apps page. ... Alternately, you can install an app from the app details page. ... Select Users and groups > Installs > Install app.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 12,
+      "where": "controls[0].api; Governance guidance; Governance controls table",
+      "type": "command",
+      "claim": "Update-M365TeamsApp with Id, AppInstallType UsersAndGroups, InstallForOperationType Add and InstallForGroups installs for the specified groups.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/update-m365teamsapp",
+      "quote": "-AppInstallType UsersAndGroups -InstallForOperationType Add ... -InstallForGroups 926d57ad-431c-4e6a-9e16-347eacc91aa4 ... updates installation setting for the app to include 3 users and 1 group.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 13,
+      "where": "controls[1].ui; Governance controls table",
+      "type": "admin-path",
+      "claim": "The printed availability path reaches Available to through Users and groups, Availability and Edit availability.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/app-centric-management",
+      "quote": "Select the Users and groups tab. ... Under Select to manage who this app is installed for or available to in your organization, select Availability. ... Select Edit availability. ... Select the required option from Available to menu.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 14,
+      "where": "controls[1].api; Governance controls table",
+      "type": "command",
+      "claim": "Update-M365TeamsApp -Id <app id> -AppAssignmentType Everyone sets app availability to Everyone.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/update-m365teamsapp",
+      "quote": "PS C:\\> Update-M365TeamsApp -Id 4c4ec2e8-4a2c-4bce-8d8f-00fc664a4e5b -AppAssignmentType Everyone\nUpdates the availability value for Bookings app (App ID 4c4ec2e8-4a2c-4bce-8d8f-00fc664a4e5b) to Everyone.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 15,
+      "where": "controls[2].ui; Governance controls table; Governance guidance: Before rollout",
+      "type": "admin-path",
+      "claim": "The legacy Installed apps section is in a policy under Teams apps > Setup policies.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/install-teams-apps",
+      "quote": "Sign in to Teams admin center, access Teams apps > Setup policies. ... Edit the existing global policy if your change applies to all users. ... Under Installed apps, select Add apps.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 16,
+      "where": "controls[2].api; Governance controls table",
+      "type": "command",
+      "claim": "The documented Set-CsTeamsAppSetupPolicy command exposes Identity and AppPresetList for legacy policy-installed apps, with the printed do-not-use warning.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsappsetuppolicy",
+      "quote": "Set-CsTeamsAppSetupPolicy -Identity 'Set-Test' -AppPresetList $AppPresetList ... Settings to install these apps in your users' personal Teams environment. ... The existence of this cmdlet is being documented for completeness, but do not use this cmdlet.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 17,
+      "where": "controls[2].note; Governance controls",
+      "type": "behaviour",
+      "claim": "Microsoft says not to create or modify app setup policies with Set-CsTeamsAppSetupPolicy and requires the admin center instead.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsappsetuppolicy",
+      "quote": "We require that all creation and modification of app setup polices (not including the assignment or removal of policies from users) happens in the Microsoft Teams & Skype for Business Admin Center",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 18,
+      "where": "What's changing: first paragraph",
+      "type": "admin-path",
+      "claim": "Admins can alternatively select an app on Manage apps and use Edit installs.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/install-teams-apps",
+      "quote": "Select an app, and click Edit installs. Select whom to install the app for and select Apply.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 19,
+      "where": "controls[0].note; What's changing; Risk assessment; Governance guidance; rationales",
+      "type": "behaviour",
+      "claim": "Installing an app also makes it available to the selected users and groups without a separate availability assignment.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/install-teams-apps",
+      "quote": "The app is made available to the selected users and groups and there's no need to separately make the app available for the same users and groups.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 20,
+      "where": "What's changing: second paragraph",
+      "type": "behaviour",
+      "claim": "App centric management replaces app permission policies for controlling per-app access.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/app-centric-management",
+      "quote": "Use the feature if already auto-migrated or manually migrate to app centric management. It replaces app permission policies.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 21,
+      "where": "What's changing; Scope: Rollout",
+      "type": "date",
+      "claim": "Learn says automatic tenant migration to app centric management starts from April 2025.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/app-centric-management",
+      "quote": "Starting from April 2025, your tenant is automatically migrated to app centric management.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 22,
+      "where": "controls[2].governs; What's changing; Why it matters; Risk assessment; rationale: risk",
+      "type": "behaviour",
+      "claim": "Setup-policy installations become read only when app centric management is generally available.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/install-teams-apps",
+      "quote": "Once app centric management is generally available, any installs using app setup policy will be in read only mode.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 23,
+      "where": "What's changing; Why it matters",
+      "type": "behaviour",
+      "claim": "Existing apps installed through setup policies remain intact.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/install-teams-apps",
+      "quote": "Existing installed apps using app setup policies will remain intact.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 24,
+      "where": "What's changing; Why it matters",
+      "type": "behaviour",
+      "claim": "No new additions are permitted to legacy setup-policy installation lists.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/install-teams-apps",
+      "quote": "However, no new additions are permitted, and only deletions are allowed.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 25,
+      "where": "controls[2].governs; What's changing; Governance guidance: After rollout",
+      "type": "behaviour",
+      "claim": "Deletion is the only allowed change to legacy setup-policy installation lists.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/install-teams-apps",
+      "quote": "However, no new additions are permitted, and only deletions are allowed.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 26,
+      "where": "What's changing; Risk assessment; Scope: Out of scope; Governance guidance",
+      "type": "behaviour",
+      "claim": "Pinning, custom app upload and other setup-policy settings remain in setup policies and are unchanged by this installation change.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/install-teams-apps",
+      "quote": "Other settings in app setup policies, including Pinned apps, will remain unchanged.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 27,
+      "where": "What's changing; Why it matters; Risk assessment; Governance guidance; Open questions",
+      "type": "behaviour",
+      "claim": "Learn says prior app setup policy installation settings are not automatically migrated, in disagreement with the roadmap.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/install-teams-apps",
+      "quote": "If you previously used app setup policies to install apps and now migrate to app centric management, then your policy settings will not be automatically migrated to the new experience.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 28,
+      "where": "controls[0].note; What's changing; Scope: Who receives installs",
+      "type": "behaviour",
+      "claim": "Some apps cannot be preinstalled because they lack the required admin installation scopes.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/install-teams-apps",
+      "quote": "You can't preinstall certain apps for users because many of these apps do not support the scopes required for admin installation.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 29,
+      "where": "controls[0].note; What's changing",
+      "type": "behaviour",
+      "claim": "Apps that cannot be preinstalled show as -- on Manage apps after migration.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/install-teams-apps",
+      "quote": "You can't select these apps in the Setup policies page and are denoted as -- in the Manage apps page when migrated to app centric management.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 30,
+      "where": "controls[1].note; Open questions",
+      "type": "behaviour",
+      "claim": "Availability changes take up to 24 hours, rarely up to six days, to appear in the client.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/app-centric-management",
+      "quote": "It takes up to 24 hours for the availability changes to take effect. In rare cases, it might take up to six days for the changes to reflect in the client.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 31,
+      "where": "Scope: Who configures it; Governance controls",
+      "type": "role",
+      "claim": "Learn identifies Teams Administrator as the role for using the Teams admin center.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/manage-apps",
+      "quote": "To use Teams admin center, you must have a Teams Administrator role. Some admins with a higher privilege role can accomplish agent and app governance tasks but we recommend using the lower privilege role where possible.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 32,
+      "where": "Risk assessment: Data exposure; Scope; Governance guidance: Before rollout; Governance controls",
+      "type": "role",
+      "claim": "Granting consent to an app's Graph permissions requires a Global Administrator, without distinguishing org-wide admin consent from permitted user consent.",
+      "status": "contradicted",
+      "source": "https://learn.microsoft.com/microsoftteams/manage-consent-app-permissions",
+      "quote": "You can configure user consent settings to let users consent to selected permissions (recommended approach) and use apps that require only these specific permissions without needing admin consent.",
+      "severity": "blocker",
+      "fix": "Qualify each Global Administrator consent statement as org-wide admin consent for custom and third-party apps in the Teams admin center. Replace the blanket rule with: 'For custom and third-party apps, only Global Administrators can grant org-wide admin consent to Graph permissions in the Teams admin center. Where user consent settings allow it, users can consent to selected low-risk delegated Graph permissions without admin consent.' In Before rollout, replace the consent bullet with: 'Ask a Global Administrator to grant org-wide admin consent where a custom or third-party app requires it before installation.' Source: https://learn.microsoft.com/microsoftteams/manage-consent-app-permissions."
+    },
+    {
+      "n": 33,
+      "where": "Risk assessment: Data exposure; Governance guidance: Before rollout",
+      "type": "behaviour",
+      "claim": "An app requiring permission to access organizational information needs consent as an installation prerequisite.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/install-teams-apps",
+      "quote": "Grant consent to the app permissions if an app requires permission to access organization information.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 34,
+      "where": "front matter: defaultState",
+      "type": "default",
+      "claim": "The management experience arrives automatically rather than requiring an administrator to enable the migration.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/app-centric-management",
+      "quote": "Starting from April 2025, your tenant is automatically migrated to app centric management.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 35,
+      "where": "front matter: licensing.model; licensing.notes; Cost and licensing; rationale: cost",
+      "type": "licensing",
+      "claim": "The included licensing model rests on Teams Apps being included in Teams Business and Teams Enterprise plans.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/office365/servicedescriptions/teams-service-description",
+      "quote": "| Feature | Teams Business plans | Teams Enterprise plans | GCC | GCC - High | DOD | Education |\n| Teams Apps | Yes | Yes | Yes | Yes^1^ | Yes^1^ | Yes |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 36,
+      "where": "front matter: licensing.notes; Cost and licensing",
+      "type": "absence",
+      "claim": "Microsoft publishes no separate licence for the app centric installation management setting.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Teams app centric management install apps licensing additional license price metered charge'. Read install-teams-apps prerequisites, app-centric-management and Teams service description; results discuss paid apps, not a licence for this management setting.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 37,
+      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
+      "type": "absence",
+      "claim": "Microsoft publishes no separate charge for installing apps through this management setting.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Teams app centric management install apps licensing additional license price metered charge'. Read install-teams-apps, app-centric-management, Teams service description and purchase-third-party-apps search excerpts; no charge for the setting found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 38,
+      "where": "Cost and licensing: Meter",
+      "type": "absence",
+      "claim": "No meter is documented for app centric installation at the time of writing.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Teams app centric management install apps licensing additional license price metered charge'. Read install-teams-apps, app-centric-management and Teams service description; found app subscription pricing excerpts but no installation-management meter.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 39,
+      "where": "Risk assessment: Security & identity",
+      "type": "behaviour",
+      "claim": "This feature makes no change to sign-in or identity.",
+      "status": "unsupported",
+      "source": null,
+      "quote": "Searched: 'Teams app centric management installation no changes sign-in identity authentication'. Read install-teams-apps, app-centric-management and sign-in-teams search excerpts; none states that this deployment change leaves sign-in or identity unchanged.",
+      "severity": "major",
+      "fix": "Remove 'No change to sign-in or identity:' and retain the narrower supported statement: 'The install and availability lists use the tenant's users and groups.'"
+    },
+    {
+      "n": 40,
+      "where": "Risk assessment: Security & identity",
+      "type": "behaviour",
+      "claim": "Installation and availability assignments use organizational users and groups.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/install-teams-apps",
+      "quote": "Instead, you can install Teams apps for selected users, groups, or all users directly from the respective app. ... The app is made available to the selected users and groups",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 41,
+      "where": "Risk assessment: Autonomy & actions; rationale: impact",
+      "type": "behaviour",
+      "claim": "The described per-app preinstallation operation is administrator-directed rather than an autonomous app-selection capability.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/install-teams-apps",
+      "quote": "Select an app, and click Edit installs. Select whom to install the app for and select Apply.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 42,
+      "where": "Scope: Rollout",
+      "type": "behaviour",
+      "claim": "The app centric management message on the app setup policy page identifies an organization using the new experience.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/teams-app-setup-policies",
+      "quote": "The below message on app setup policy page indicates that your org is using app centric management functionality.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 43,
+      "where": "Governance controls: prose",
+      "type": "command",
+      "claim": "POST /v1.0/users/{user-id}/teamwork/installedApps installs an app in a user's personal scope.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/install-teams-apps",
+      "quote": "You can use Microsoft Graph to check whether an app is installed and install it in a user's personal scope. ... POST https://graph.microsoft.com/v1.0/users/{user-id}/teamwork/installedApps",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 44,
+      "where": "Open questions: installation timing",
+      "type": "absence",
+      "claim": "Learn's installation instructions state no propagation time specifically for app centric installs.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Teams app centric management install apps changes time take effect installation propagation'. Read install-teams-apps, ACM and timing search excerpts; Q&A repeats availability timing, not an install-specific documented interval.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 45,
+      "where": "Governance guidance: Before rollout; Governance controls table",
+      "type": "consistency",
+      "claim": "The governance checklist's consent control has no corresponding controls-table row.",
+      "status": "contradicted",
+      "source": "page",
+      "quote": "Checklist: 'Ask a Global Administrator to grant consent'. Table rows cover installation, availability and legacy Installed apps only.",
+      "severity": "minor",
+      "fix": "The Before rollout consent step has no corresponding controls-table row. Do not add a row in this correction; remove that checklist bullet or retain the corrected consent guidance as context outside the checklist."
+    },
+    {
+      "n": 46,
+      "where": "Governance guidance: At rollout; Governance controls table",
+      "type": "consistency",
+      "claim": "The governance checklist's pinning control has no corresponding controls-table row.",
+      "status": "contradicted",
+      "source": "page",
+      "quote": "Checklist: 'Keep pinning in app setup policies and confirm the pinned apps there still match the apps you now install.' Table rows cover installation, availability and legacy Installed apps only.",
+      "severity": "minor",
+      "fix": "The At rollout pinned-apps check has no corresponding controls-table row. Do not add a row in this correction; remove that checklist bullet or retain it as contextual advice outside the checklist."
+    },
+    {
+      "n": 47,
+      "where": "controls[1].governs; Governance controls table",
+      "type": "behaviour",
+      "claim": "Per-app availability offers Everyone, Specific users or groups, and No one.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/app-centric-management",
+      "quote": "Everyone | Available to all org users, new users, and guests. ... Specific users or groups | Only the users and groups that you select can use the app. ... No one | Not available to any user",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 48,
+      "where": "Why it matters: first paragraph",
+      "type": "behaviour",
+      "claim": "Preinstallation supplies an app to users such as new employees without them installing it themselves.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/install-teams-apps",
+      "quote": "Follow the applicable method to provide apps to your users, without them having to install apps on their own.",
+      "severity": null,
+      "fix": null
+    }
+  ],
+  "precheck": {
+    "at": "2026-12-02T06:01:57.814Z",
+    "summary": {
+      "links": 9,
+      "unreachable": 0,
+      "uiPaths": 3,
+      "uiPathsWithMissingWords": 0,
+      "apiCalls": 3,
+      "apiCallsNotOnPage": 0,
+      "roadmapDrift": 0
+    },
+    "linkChecks": [
+      {
+        "url": "https://www.microsoft.com/microsoft-365/roadmap?id=394274",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoftteams/install-teams-apps",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoftteams/app-centric-management",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/powershell/module/microsoftteams/update-m365teamsapp",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsappsetuppolicy",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoftteams/teams-app-setup-policies",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoftteams/manage-apps",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoftteams/manage-consent-app-permissions",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/office365/servicedescriptions/teams-service-description",
+        "ok": true,
+        "status": 200
+      }
+    ],
+    "controlChecks": [
+      {
+        "index": 0,
+        "side": "ui",
+        "governs": "Who has an individual app preinstalled (everyone, specific users or groups)",
+        "docs": "https://learn.microsoft.com/microsoftteams/install-teams-apps",
+        "reachable": true,
+        "segments": [
+          "Teams apps",
+          "Manage apps",
+          "Users and groups",
+          "Installs",
+          "Install app"
+        ],
+        "missing": []
+      },
+      {
+        "index": 0,
+        "side": "api",
+        "governs": "Who has an individual app preinstalled (everyone, specific users or groups)",
+        "docs": "https://learn.microsoft.com/powershell/module/microsoftteams/update-m365teamsapp",
+        "reachable": true,
+        "token": "Update-M365TeamsApp",
+        "found": true
+      },
+      {
+        "index": 1,
+        "side": "ui",
+        "governs": "Which users and groups can use each app (Everyone, Specific users or groups, No one)",
+        "docs": "https://learn.microsoft.com/microsoftteams/app-centric-management",
+        "reachable": true,
+        "segments": [
+          "Teams apps",
+          "Manage apps",
+          "Users and groups",
+          "Select to manage who this app is installed for or available to in your organization",
+          "Availability",
+          "Edit availability",
+          "Available to"
+        ],
+        "missing": []
+      },
+      {
+        "index": 1,
+        "side": "api",
+        "governs": "Which users and groups can use each app (Everyone, Specific users or groups, No one)",
+        "docs": "https://learn.microsoft.com/powershell/module/microsoftteams/update-m365teamsapp",
+        "reachable": true,
+        "token": "Update-M365TeamsApp",
+        "found": true
+      },
+      {
+        "index": 2,
+        "side": "ui",
+        "governs": "Legacy installs listed in an app setup policy (read only after migration; deletions only)",
+        "docs": "https://learn.microsoft.com/microsoftteams/install-teams-apps",
+        "reachable": true,
+        "segments": [
+          "Teams apps",
+          "Setup policies",
+          "Installed apps"
+        ],
+        "missing": []
+      },
+      {
+        "index": 2,
+        "side": "api",
+        "governs": "Legacy installs listed in an app setup policy (read only after migration; deletions only)",
+        "docs": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsappsetuppolicy",
+        "reachable": true,
+        "token": "Set-CsTeamsAppSetupPolicy",
+        "found": true
+      }
+    ],
+    "roadmapDrift": []
+  },
+  "history": []
+}

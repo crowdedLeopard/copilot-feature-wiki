@@ -79,19 +79,23 @@ changes:
     note: "New briefing: planned side-by-side view of two shared screens on Teams Rooms on Android with a Pro licence, with the related meeting policy settings."
   - date: "2026-12-02"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 47 statements contradicted, 1 unconfirmed; taken offline until corrected"
-version: 1
+  - date: "2026-12-02"
+    note: "Corrected the Change & support risk: removed the unsupported claim that a phased rollout by room cannot be planned; it now says only that no feature-specific room or tenant setting is documented."
+  - date: "2026-12-02"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 45 statements not yet confirmed"
+version: 2
 verification:
-  status: "held"
+  status: "verified-with-gaps"
   date: "2026-12-02"
-  version: 1
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 47
+  claims: 45
   confirmed: 45
-  unconfirmed: 1
-  contradicted: 1
-  attempts: 1
-  hash: "b07c5e5362755fc7d53c15d2d6f83b16"
+  unconfirmed: 0
+  contradicted: 0
+  attempts: 0
+  hash: "2a21964af1a721b965437eebd2f5832c"
 ---
 
 ## What's changing
@@ -121,7 +125,7 @@ Microsoft has not stated what happens on arrival. With a target about a month aw
 
 **Change & support**
 - Room users meet new layouts and a view switch, and Pro and Basic rooms may behave differently when two people share. Expect service desk questions about why one room shows both shares and another does not.
-- Microsoft Learn documents no room-level or tenant-level setting for this feature at the time of writing (row 1), so a phased rollout by room cannot yet be planned.
+- Microsoft Learn documents no room-level or tenant-level setting for this feature at the time of writing (row 1).
 
 ## Cost and licensing
 
@@ -187,10 +191,9 @@ cost: Low. The roadmap says the feature is available with Teams Rooms Pro, so ro
 impact: Medium. People meeting in Pro-licensed Teams Rooms on Android see new layouts and a view switch when two people share, and the service desk fields their questions.
 -->
 
-<!-- verifier-findings (2026-12-02, held; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-02, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, blocker] Risk assessment: Change & support, second bullet / applicability: The lack of a documented feature-specific switch means a phased rollout by room cannot yet be planned. | Found: Searched: Teams Rooms Android Pro Management update rings staged rollout rooms pause updates. Read rooms/androidupdatemanagementinpmp: Android update rings support gradual deployment and assigning rooms to rings. No source establishes that this feature cannot be phased. | Fix: Remove ', so a phased rollout by room cannot yet be planned' from the second Change & support bullet. Retain the narrower statement that no feature-specific room-level or tenant-level setting is documented; the unpublished delivery mechanism does not establish that phased deployment is impossible.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [contradicted, minor] Governance guidance: Before rollout; Governance controls / consistency: The checklist's licensing-inventory step has a corresponding governance controls row. | Found: List which Teams Rooms on Android devices are licensed Pro and which Basic, using the **License Type** column in the Rooms view of the Teams Rooms Pro Management portal. The table covers only the room switch, Multiple Screenshare and Screen sharing mode. | Fix: The Before rollout step instructing administrators to inventory Pro and Basic licenses using Rooms > License Type has no corresponding row in the existing controls table.
+- [supported, minor] What's changing; Scope / record: The equivalent Windows capability is a separate roadmap item. | Found: 579184: Microsoft Teams: Multiple screen shares in Teams Rooms on Windows. You can now view up to two shared screens side by side during meetings, reducing interruptions from screen hand-offs. | Fix: Add https://www.microsoft.com/microsoft-365/roadmap?id=579184 to sources as the original source for the Windows capability; retain the related-briefing link.
+- [supported, minor] What's changing / record: The meeting-side change allows two presenters to share screens or windows simultaneously. | Found: 80239: Two presenters can share a screen or window at the same time in a Teams meeting. Participants can see both shared content streams simultaneously | Fix: Add https://www.microsoft.com/microsoft-365/roadmap?id=80239 to sources as the original source for simultaneous presenter sharing; retain the related-briefing link.
 -->

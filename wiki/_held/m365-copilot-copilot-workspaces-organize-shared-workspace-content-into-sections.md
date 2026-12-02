@@ -65,19 +65,23 @@ changes:
     note: "New briefing: named sections planned for Copilot Workspaces, with the Copilot Notebooks Cloud Policy setting as the nearest documented control."
   - date: "2026-12-02"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 0 of 43 statements contradicted, 3 unconfirmed; taken offline until corrected"
-version: 1
+  - date: "2026-12-02"
+    note: "Corrected Why it matters: it now says only that the roadmap describes a change to how shared workspace content is arranged, and that members create or reorder sections; unsupported claims about content, access and renaming removed."
+  - date: "2026-12-02"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 3 of 43 statements contradicted, 0 unconfirmed; taken offline until corrected"
+version: 2
 verification:
   status: "held"
   date: "2026-12-02"
-  version: 1
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
   claims: 43
   confirmed: 40
-  unconfirmed: 3
-  contradicted: 0
-  attempts: 1
-  hash: "92d1505508f6b31c49508b2755319e10"
+  unconfirmed: 0
+  contradicted: 3
+  attempts: 2
+  hash: "26b3929a47a1dad487581bf897835795"
 ---
 
 ## What's changing
@@ -90,7 +94,7 @@ The roadmap item is **In development**, targeted for **January CY2027**, on the 
 
 ## Why it matters
 
-This is a change to how shared content is arranged, not to what content a workspace holds or who can reach it. The practical point for a service owner is that the layout is shared: when one member creates, renames or reorders sections, every member sees that arrangement, so teams will want to agree who looks after a workspace's structure. Expect questions from users who find content has moved into a section someone else created.
+The roadmap describes a change to how shared workspace content is arranged. The practical point for a service owner is that the layout is shared: when one member creates or reorders sections, every member sees that arrangement, so teams will want to agree who looks after a workspace's structure. Expect questions from users who find content has moved into a section someone else created.
 
 Microsoft has not stated what happens on arrival, and no source says existing workspace behaviour changes. The roadmap describes sections as something members choose to create, so this is a capability to check for fit and to mention in user guidance rather than one that needs configuration before it lands.
 
@@ -173,10 +177,10 @@ impact: Low. People who use Copilot Workspaces notice it; the roadmap says every
 <!-- verifier-findings (2026-12-02, held; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, major] Why it matters: first sentence / behaviour: Sections do not change what content a workspace holds. | Found: Searched: "Copilot Workspaces" "sections"; "Copilot Workspaces" rename sections permissions sharing storage. Read roadmap and cpcn-admin-configuration; they do not establish that workspace contents remain unchanged. | Fix: Replace the first sentence with: "The roadmap describes a change to how shared workspace content is arranged."
-- [unsupported, major] Why it matters: first sentence / behaviour: Sections do not change who can reach workspace content. | Found: Searched: "Copilot Workspaces" rename sections permissions sharing storage. Read roadmap, cpcn-admin-configuration and permissions search excerpts; none establishes the permission effects of workspace sections. | Fix: Remove "or who can reach it" with the replacement first sentence: "The roadmap describes a change to how shared workspace content is arranged." Keep the existing Open questions item about effects on sharing.
-- [unsupported, major] Why it matters: first paragraph / behaviour: A member can rename an existing section and everyone sees that renamed arrangement. | Found: Searched: "Copilot Workspaces" rename sections permissions sharing storage; "Copilot Workspaces" "sections". The roadmap describes creating and reordering named sections, not renaming them; no relevant Learn passage was returned. | Fix: Change "when one member creates, renames or reorders sections" to "when one member creates or reorders sections".
+- [contradicted, blocker] What's changing / absence: Microsoft Learn does not describe Copilot Workspaces or this feature in December 2026. | Found: Copilot Workspaces (Frontier) brings people and their Autopilots together in Teams to move shared projects forward | Fix: Replace the sentence with 'Microsoft Learn describes Copilot Workspaces as a Frontier experience; the section-specific behaviour below comes from the roadmap.' Cite https://learn.microsoft.com/partner-center/announcements/2026-november. Do not equate the broader product announcement with launch of this sections feature. | Source: https://learn.microsoft.com/partner-center/announcements/2026-november
+- [contradicted, blocker] front matter: licensing.model and notes; Cost and licensing; Open questions; rationale: cost / licensing: The licence covering Copilot Workspaces is unpublished, so its licensing model is unknown. | Found: Copilot Notebooks is now called Copilot Workspaces. | Fix: Set licensing.model to 'included'. Replace the unpublished-Workspaces-licence assertion with 'Copilot Workspaces is the new name for Copilot Notebooks. The requirements page says Microsoft Copilot or Copilot Chat licence; the Graph resource page instead says Microsoft 365 Copilot licence. A licence specific to sections is not yet published.' Retain both existing licensing citations and add https://support.microsoft.com/microsoft-365-copilot/copilot-notebooks-to-copilot-workspaces. In the cost rationale, replace the unpublished Workspaces licence clause with 'a licence specific to sections is not yet published'. | Source: https://support.microsoft.com/microsoft-365-copilot/copilot-notebooks-to-copilot-workspaces
+- [contradicted, blocker] Governance controls; Open questions / applicability: Whether the existing Copilot Notebooks Cloud Policy governs Copilot Workspaces remains an open question. | Found: Copilot Notebooks is now called Copilot Workspaces. ... Do security, compliance, or governance settings change? Core Microsoft 365 security, compliance, and governance controls continue to apply. | Fix: Replace the applicability caveat with 'Copilot Notebooks is now called Copilot Workspaces. Microsoft says core Microsoft 365 security, compliance, and governance controls continue to apply; the documented Cloud Policy still uses the Copilot Pages and Copilot Notebooks name. A separate setting for sections is not documented.' Cite https://support.microsoft.com/microsoft-365-copilot/copilot-notebooks-to-copilot-workspaces alongside the existing policy citation. Remove the open question asking whether the existing Notebooks control governs Workspaces; retain only the question about a sections-specific setting. | Source: https://support.microsoft.com/microsoft-365-copilot/copilot-notebooks-to-copilot-workspaces
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] front matter: licensing.model; licensing.notes; Cost and licensing; rationale: cost / licensing: Workspaces and sections have no published specific licence requirement, so the licensing model is unknown. | Found: Users need a Microsoft Copilot license and a qualifying prerequisite license. | Fix: Set licensing.model to "included" under the standard's product-level-licensing rule. Add and cite https://learn.microsoft.com/copilot/plan/microsoft-copilot-requirements: "Microsoft Copilot requires a Microsoft Copilot licence and a qualifying prerequisite licence. A requirement specific to Copilot Workspaces or sections is not yet published." Keep the specific Workspaces entitlement question open rather than asserting that nothing is known about the parent product's licensing. | Source: https://learn.microsoft.com/copilot/plan/microsoft-copilot-requirements
-- [supported, minor] controls[0].api; controls[0].note; Governance controls / command: POST /beta/admin/configurationManagement/configurationMonitors in applyOnce mode can apply the Notebooks policy. | Found: POST https://graph.microsoft.com/beta/admin/configurationManagement/configurationMonitors | Fix: Retain the call and add to controls[0].note and the rendered note: "Graph beta preview; use in production applications is not supported." The API reference expressly gives that qualification. | Source: https://learn.microsoft.com/graph/api/configurationmanagement-post-configurationmonitors?view=graph-rest-beta
+- [supported, minor] controls[0].api; Governance controls / command: POST /beta/admin/configurationManagement/configurationMonitors with applyOnce can apply the desired configuration. | Found: applies a desired-state baseline once in applyOnce mode. ... APIs under the /beta version in Microsoft Graph are subject to change. Use of these APIs in production applications is not supported. | Fix: Add to controls[0].note: 'Graph TCM is preview; Microsoft does not support using beta APIs in production applications.' Keep the existing endpoint and applyOnce qualification. | Source: https://learn.microsoft.com/graph/api/configurationmanagement-post-configurationmonitors?view=graph-rest-beta
+- [supported, minor] controls[0].note / applicability: The documented general control names Notebooks rather than Workspaces. | Found: Create and view Copilot Pages and Copilot Notebooks | Fix: Replace 'Names Notebooks, not Workspaces.' with 'The policy retains the Notebooks name; Microsoft says Notebooks is now Workspaces and core governance controls continue to apply.' Add https://support.microsoft.com/microsoft-365-copilot/copilot-notebooks-to-copilot-workspaces to sources. Do not present the old setting label as evidence of unknown applicability. | Source: https://learn.microsoft.com/microsoft-365/loop/cpcn-admin-configuration
 -->
