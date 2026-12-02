@@ -4,8 +4,8 @@ title: "Voice and face recognition: who can enrol a biometric profile, and which
 slug: "voice-and-face-recognition"
 summary: "Teams users can enrol voice and face profiles for identification in Teams Rooms, and voice profiles for speaker attribution in BYOD rooms. Administrators control enrolment routes and room recognition."
 created: "2026-11-30"
-updated: "2026-11-30"
-version: 2
+updated: "2026-12-02"
+version: 3
 tags: ["voice-and-face-recognition","teams","teams-rooms","byod-rooms","speaker-attribution","privacy","powershell","pro-management-portal","meeting-policy"]
 covers: []
 sources:
@@ -66,7 +66,7 @@ controls:
     ui: null
     api:
       kind: "powershell"
-      call: "Set-CsTeamsAIPolicy -Identity <policy name> -SpeakerAttributionBYOD Disabled"
+      call: "Set-CsTeamsAIPolicy -Identity <policy name> -SpeakerAttributionForBYOD Disabled"
       docs: "https://learn.microsoft.com/powershell/module/teams/set-csteamsaipolicy"
     note: "Default Enabled. Room host needs Teams Premium or a Copilot licence."
   - governs: "Whether a Teams Rooms device identifies enrolled people by voice or face"
@@ -107,7 +107,7 @@ controls:
     api: null
     note: "The Teams AI policy reference lists no such setting at the time of writing (November 2026)."
 confidence: "high"
-dependents: 7
+dependents: 9
 changes:
   - date: "2026-11-30"
     note: "New concept page explaining voice and face enrolment, room recognition, their defaults, licensing and controls."
@@ -119,18 +119,22 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 101 statements not yet confirmed"
   - date: "2026-12-02"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 2 of 91 statements contradicted, 0 unconfirmed; taken offline until corrected"
+  - date: "2026-12-02"
+    note: "Corrected the BYOD speaker attribution parameter to SpeakerAttributionForBYOD, removed the parameter spelling bullet, and noted the Intelligent Speaker page's statement that BYOD scenarios aren't supported for identification features."
+  - date: "2026-12-02"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 96 statements confirmed"
 verification:
-  status: "held"
+  status: "verified"
   date: "2026-12-02"
-  version: 2
+  version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 91
-  confirmed: 89
+  claims: 96
+  confirmed: 96
   unconfirmed: 0
-  contradicted: 2
-  attempts: 1
-  hash: "bcd5b788724f31feae9c2a9594dc113c"
+  contradicted: 0
+  attempts: 0
+  hash: "a45656dee378ecda6c8ee2893485c005"
 ---
 
 ## What it is
@@ -150,11 +154,11 @@ Microsoft says the Teams AI policy is reachable only through PowerShell and repl
 
 ### Recognition: the room
 
-A separate configuration decides whether Teams Rooms use the profiles. Teams Rooms on Windows support voice and face recognition; Teams Rooms on Android support voice only. Each device has **Voice Recognition** and **Face Recognition** settings, set in the Teams Rooms Pro Management portal or on the room console. The older route through the Teams meeting policy (`roomAttributeUserOverride` for voice, `roomPeopleNameUserOverride` for video) still works, but Microsoft says it will be retired. The People Recognition page permits device settings instead of meeting policy configuration, while the Intelligent Speaker page still calls `roomAttributeUserOverride` required for Rooms and BYOD user accounts. In BYOD (bring your own device) rooms, where a user's laptop drives the room speaker, the Teams AI policy setting `SpeakerAttributionBYOD` turns speaker attribution on or off. People who have not enrolled appear as Speaker X in the transcript and Participant X on video.
+A separate configuration decides whether Teams Rooms use the profiles. Teams Rooms on Windows support voice and face recognition; Teams Rooms on Android support voice only. Each device has **Voice Recognition** and **Face Recognition** settings, set in the Teams Rooms Pro Management portal or on the room console. The older route through the Teams meeting policy (`roomAttributeUserOverride` for voice, `roomPeopleNameUserOverride` for video) still works, but Microsoft says it will be retired. The People Recognition page permits device settings instead of meeting policy configuration, while the Intelligent Speaker page still calls `roomAttributeUserOverride` required for Rooms and BYOD user accounts. In BYOD (bring your own device) rooms, where a user's laptop drives the room speaker, the Teams AI policy setting `SpeakerAttributionForBYOD` turns speaker attribution on or off. People who have not enrolled appear as Speaker X in the transcript and Participant X on video.
 
 ## Why it matters
 
-The mechanism collects biometric data, and its two halves start from opposite defaults. Microsoft documents `EnrollVoice`, `EnrollFace` and `PassiveVoiceEnrollment` as enabled by default, so every user may build a profile unless the Teams AI policy says otherwise; `SpeakerAttributionBYOD` is also enabled by default. `PassiveVoiceEnrollment` is normally Enabled by default; at launch Microsoft copied a previously Disabled `EnrollVoice` state to `PassiveVoiceEnrollment`. On Teams Rooms devices, **Voice Recognition** and **Face Recognition** are off by default. An organisation that has made no decision has therefore already allowed collection, and room recognition follows once a device setting is turned on. Where a privacy notice, works council or biometric-data rule needs a decision before collection, the Teams AI policy is where it is enforced.
+The mechanism collects biometric data, and its two halves start from opposite defaults. Microsoft documents `EnrollVoice`, `EnrollFace` and `PassiveVoiceEnrollment` as enabled by default, so every user may build a profile unless the Teams AI policy says otherwise; `SpeakerAttributionForBYOD` is also enabled by default. `PassiveVoiceEnrollment` is normally Enabled by default; at launch Microsoft copied a previously Disabled `EnrollVoice` state to `PassiveVoiceEnrollment`. On Teams Rooms devices, **Voice Recognition** and **Face Recognition** are off by default. An organisation that has made no decision has therefore already allowed collection, and room recognition follows once a device setting is turned on. Where a privacy notice, works council or biometric-data rule needs a decision before collection, the Teams AI policy is where it is enforced.
 
 The benefit is attribution. Without speaker recognition, Microsoft notes that audio and video from people in the room are attributed to the room itself, which weakens transcripts, [intelligent recap](/concepts/intelligent-recap/) and Copilot answers about who said what. Turning enrolment off is a trade between that attribution and biometric collection.
 
@@ -171,10 +175,10 @@ The benefit is attribution. Without speaker recognition, Microsoft notes that au
 - **Disabling enrolment is not deletion.** Microsoft's page says users can still unenrol after enrolment is turned off; it does not say existing profiles are removed. Administrators can delete profiles in the Teams admin center, but cannot export them.
 - **Retention.** A profile unused for one year is removed automatically; one belonging to a deleted Teams account is removed within 90 days. Media submitted through active enrolment is kept for one year; meeting audio and video used for express enrolment is not kept after the call.
 - **Prerequisites that silently stop recognition.** Voice identification needs transcription enabled in the Teams meeting policy. People must be enrolled and invited to the meeting, with a limit of 50 invitees with a voice profile, and the organiser's mailbox must be in Exchange Online.
+- **Conflicting BYOD guidance.** The Intelligent Speaker page documents BYOD speaker recognition, but its additional requirements also say: "Hybrid deployments are supported only if Teams can access the organizer’s calendar in the cloud. BYOD scenarios aren't supported for identification features."
 - **Hardware.** Teams Rooms on Android do not support face recognition. Face recognition needs a supported camera or Cloud IntelliFrame on Teams Rooms on Windows.
 - **Clouds.** Enrolment is available up to GCC, not in GCC High or DoD.
 - **Policy delay.** After a policy is assigned, it can take up to 48 hours to take effect.
-- **Parameter spelling.** The Intelligent Speaker page prints `SpeakerAttributionForBYOD`; the cmdlet reference names `SpeakerAttributionBYOD`. Script against the reference.
 - **Blocked endpoint.** Enrolment can fail with "Couldn't capture your voice" if `*.speech.microsoft.com` is not allow-listed.
 
 ## Governance controls
@@ -188,7 +192,7 @@ The benefit is attribution. Without speaker recognition, Microsoft notes that au
 <tr><td data-label="Control"><strong>Whether users can enrol their voice from meeting audio (express voice enrolment)</strong><br><small>User</small><br><small class="controls__note">Normally Enabled by default; at launch Microsoft copied a previously Disabled EnrollVoice state to PassiveVoiceEnrollment. Independent of EnrollVoice thereafter; disable both to turn voice enrolment off completely.</small></td><td data-label="Admin UI"><em class="controls__gap">Not yet documented</em></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-CsTeamsAIPolicy -Identity &lt;policy name&gt; -PassiveVoiceEnrollment Disabled</code> <a href="https://learn.microsoft.com/powershell/module/teams/set-csteamsaipolicy" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Whether users can enrol a face profile in the Teams app settings</strong><br><small>User</small><br><small class="controls__note">Default Enabled.</small></td><td data-label="Admin UI"><em class="controls__gap">Not yet documented</em></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-CsTeamsAIPolicy -Identity &lt;policy name&gt; -EnrollFace Disabled</code> <a href="https://learn.microsoft.com/powershell/module/teams/set-csteamsaipolicy" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Which users or groups get a custom Teams AI policy</strong><br><small>User</small><br><small class="controls__note">Use -Group with -Rank for a group, or -Global for the tenant.</small></td><td data-label="Admin UI"><em class="controls__gap">Not yet documented</em></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Grant-CsTeamsAIPolicy -PolicyName &lt;policy name&gt; -Identity &lt;user&gt;</code> <a href="https://learn.microsoft.com/powershell/module/teams/grant-csteamsaipolicy" rel="noopener" class="controls__docs">Learn</a></td></tr>
-<tr><td data-label="Control"><strong>Whether speakers are attributed in BYOD rooms</strong><br><small>User</small><br><small class="controls__note">Default Enabled. Room host needs Teams Premium or a Copilot licence.</small></td><td data-label="Admin UI"><em class="controls__gap">Not yet documented</em></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-CsTeamsAIPolicy -Identity &lt;policy name&gt; -SpeakerAttributionBYOD Disabled</code> <a href="https://learn.microsoft.com/powershell/module/teams/set-csteamsaipolicy" rel="noopener" class="controls__docs">Learn</a></td></tr>
+<tr><td data-label="Control"><strong>Whether speakers are attributed in BYOD rooms</strong><br><small>User</small><br><small class="controls__note">Default Enabled. Room host needs Teams Premium or a Copilot licence.</small></td><td data-label="Admin UI"><em class="controls__gap">Not yet documented</em></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-CsTeamsAIPolicy -Identity &lt;policy name&gt; -SpeakerAttributionForBYOD Disabled</code> <a href="https://learn.microsoft.com/powershell/module/teams/set-csteamsaipolicy" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Whether a Teams Rooms device identifies enrolled people by voice or face</strong><br><small class="controls__note">Per device; both off by default. Needs Teams Rooms Pro. Face recognition is not supported on Teams Rooms on Android.</small></td><td data-label="Admin UI"><strong>Teams Rooms Pro Management portal</strong><br>Rooms › room › Settings › Recognition › Configure with device settings › Voice Recognition / Face Recognition <a href="https://learn.microsoft.com/microsoftteams/rooms/teams-rooms-people-recognition" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
 <tr><td data-label="Control"><strong>Voice and face recognition set locally on a Teams Rooms device</strong><br><small class="controls__note">Same device settings as the portal row, changed on the room itself.</small></td><td data-label="Admin UI"><strong>Teams Rooms console</strong><br>Settings › Recognition › Configure with device settings (Recommended) › Voice recognition / Face recognition <a href="https://learn.microsoft.com/microsoftteams/rooms/teams-rooms-people-recognition" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
 <tr><td data-label="Control"><strong>Voice-based identification in rooms through the meeting policy (to be retired)</strong><br><small>User</small><br><small class="controls__note">Values Off, Attribute or Distinguish. Microsoft recommends device settings instead.</small></td><td data-label="Admin UI"><em class="controls__gap">Not yet documented</em></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-CsTeamsMeetingPolicy -Identity &lt;policy name&gt; -roomAttributeUserOverride Attribute</code> <a href="https://learn.microsoft.com/microsoftteams/rooms/teams-rooms-people-recognition" rel="noopener" class="controls__docs">Learn</a></td></tr>
@@ -207,7 +211,7 @@ The Teams admin center shows each user's voice and face enrolment status and let
 
 ## What to check
 
-- Review `EnrollVoice`, `EnrollFace`, `PassiveVoiceEnrollment` and `SpeakerAttributionBYOD` in the Global Teams AI policy and any custom policies.
+- Review `EnrollVoice`, `EnrollFace`, `PassiveVoiceEnrollment` and `SpeakerAttributionForBYOD` in the Global Teams AI policy and any custom policies.
 - Decide whether voice enrolment should be off completely, and if so set both voice settings to Disabled.
 - List which rooms have **Voice Recognition** or **Face Recognition** turned on in the Teams Rooms Pro Management portal or on the console.
 - Find meeting policies assigned to room resource accounts that set `roomAttributeUserOverride` or `roomPeopleNameUserOverride`, and plan the move to device settings.
@@ -220,12 +224,3 @@ The Teams admin center shows each user's voice and face enrolment status and let
 - What is the Teams admin center path for enrolment status and profile deletion, and is there a PowerShell or Graph equivalent?
 - Which audit events, if any, record enrolment, unenrolment or an administrator deleting a profile?
 - When will meeting policy-based room recognition be retired?
-
-<!-- verifier-findings (2026-12-02, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] controls[4].api; What it is; Why it matters; What to check / command: The Teams AI policy parameter for BYOD speaker attribution is SpeakerAttributionBYOD, as used in Set-CsTeamsAIPolicy -Identity <policy name> -SpeakerAttributionBYOD Disabled. | Found: Set-CsTeamsAIPolicy -Identity Global -SpeakerAttributionForBYOD Disabled | Fix: Replace controls[4].api.call with 'Set-CsTeamsAIPolicy -Identity <policy name> -SpeakerAttributionForBYOD Disabled'. Replace SpeakerAttributionBYOD with SpeakerAttributionForBYOD in the rendered table, What it is, Why it matters and What to check. The current reference documents -SpeakerAttributionForBYOD, not -SpeakerAttributionBYOD. | Source: https://learn.microsoft.com/powershell/module/teams/set-csteamsaipolicy
-- [contradicted, blocker] Risks and limits: Parameter spelling / command: The Intelligent Speaker page says SpeakerAttributionForBYOD but the cmdlet reference instead names SpeakerAttributionBYOD. | Found: ### -SpeakerAttributionForBYOD Policy value of the Teams AI SpeakerAttributionForBYOD policy. Setting to "Enabled" turns on speaker attribution in BYOD scenarios while "Disabled" will turn off the function. | Fix: Remove the Parameter spelling bullet. Both the current cmdlet reference and the Intelligent Speaker page document SpeakerAttributionForBYOD; the claimed discrepancy no longer exists. | Source: https://learn.microsoft.com/powershell/module/teams/set-csteamsaipolicy
-These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] summary; What it is: Recognition / applicability: Voice profiles support speaker attribution in BYOD rooms. | Found: Teams Rooms and BYOD Rooms use advanced technology called speaker recognition to analyze the distinct vocal characteristics of each speaker | Fix: Add to Risks and limits: 'The Intelligent Speaker page documents BYOD speaker recognition, but its additional requirements also say: "Hybrid deployments are supported only if Teams can access the organizer’s calendar in the cloud. BYOD scenarios aren't supported for identification features."' Preserve both statements rather than resolving the source's inconsistent BYOD guidance. | Source: https://learn.microsoft.com/microsoftteams/rooms/voice-recognition
--->

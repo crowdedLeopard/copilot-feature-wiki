@@ -31,6 +31,9 @@ sources:
   - title: "Update-M365TeamsApp"
     url: "https://learn.microsoft.com/powershell/module/microsoftteams/update-m365teamsapp"
     kind: "learn"
+  - title: "Use app centric management to manage access to apps"
+    url: "https://learn.microsoft.com/microsoftteams/app-centric-management"
+    kind: "learn"
   - title: "Microsoft 365 Roadmap: Microsoft Teams: Channel Agent Updates"
     url: "https://www.microsoft.com/microsoft-365/roadmap?id=557555"
     kind: "roadmap"
@@ -70,19 +73,23 @@ changes:
     note: "New briefing on the Channel Agent updates: welcome messages, channel creation with or without an agent, member-management permissions and scheduling."
   - date: "2026-12-02"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 52 statements contradicted, 1 unconfirmed; taken offline until corrected"
-version: 1
+  - date: "2026-12-02"
+    note: "Corrected: Why it matters no longer says the updates reach every tenant where Channel Agent runs, as Microsoft has not stated that; removed the team-owner app setting from the checklist; added the app centric management page to sources."
+  - date: "2026-12-02"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 61 statements confirmed"
+version: 2
 verification:
-  status: "held"
+  status: "verified"
   date: "2026-12-02"
-  version: 1
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 52
-  confirmed: 50
-  unconfirmed: 1
-  contradicted: 1
-  attempts: 1
-  hash: "acccdcfee42c589611c0637bf4de3955"
+  claims: 61
+  confirmed: 61
+  unconfirmed: 0
+  contradicted: 0
+  attempts: 0
+  hash: "a2ed62b95a0d83b917adbb653a9a782f"
 ---
 
 ## What's changing
@@ -97,7 +104,7 @@ The roadmap item is **Rolling out**, with a target of March CY2026, for General 
 
 Channel Agent already reads channel conversations, files and meeting transcripts, and the agent is allowed by default. These updates change how channels are created and what the agent may do with channel membership, so a channel owner's first encounter with the agent, and the agent's reach over who is in the channel, both shift. Microsoft has not stated whether the new behaviours arrive switched on or how they interact with the existing auto-creation setting.
 
-The practical decision is the one the existing controls already offer: who can use Channel Agent, and whether new channels get an agent automatically. A tenant that has not looked at those settings will see these updates wherever Channel Agent already runs. The member-management change is the one to watch, because Microsoft has not described what the agent will be allowed to do.
+The practical decision is the one the existing controls already offer: who can use Channel Agent, and whether new channels get an agent automatically. Microsoft has not stated whether these updates automatically apply wherever Channel Agent already runs. The member-management change is the one to watch, because Microsoft has not described what the agent will be allowed to do.
 
 ## Risk assessment
 
@@ -140,7 +147,6 @@ The setup page publishes no meter or separate price for Channel Agent, and no li
 
 ### At rollout
 - Tell channel owners that creating a channel will offer a choice of with or without an agent, and what the tenant's auto-creation default is.
-- Remind team owners that turning off **Allow members to add and remove apps** limits who can create and delete a Channel Agent in their team.
 - Watch the Channel Agent setup page for documentation of the welcome messages, member-management permissions and scheduling changes.
 
 ### After rollout
@@ -176,13 +182,4 @@ At team level, the team owner setting **Allow members to add and remove apps** d
 risk: Medium. The roadmap item expands what the agent may do with channel membership, and Microsoft Learn does not yet describe those permissions; availability and auto-creation controls already exist.
 cost: Low. Channel Agent already needs a Microsoft Copilot licence per user; Microsoft publishes no separate charge for these updates, so the known cost is admin and change-communication time.
 impact: Medium. Channel owners and members in teams where Channel Agent is used, and anyone who creates channels, notice the new welcome messages and channel-creation choice.
--->
-
-<!-- verifier-findings (2026-12-02, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, blocker] Why it matters: second paragraph / default: A tenant that has not reviewed the settings will see these updates wherever Channel Agent already runs. | Found: Searched: '"Channel Agent" "welcome messages" default permissions settings' and '"Channel Agent" "member management" "scheduling"'; read roadmap, setup and manage-apps pages. None states automatic application of these updates to all existing deployments. | Fix: Replace 'A tenant that has not looked at those settings will see these updates wherever Channel Agent already runs.' with 'Microsoft has not stated whether these updates automatically apply wherever Channel Agent already runs.' This also aligns the paragraph with defaultState: unknown and the preceding paragraph.
-These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[0].api / command: Update-M365TeamsApp -Id <app-id> -AppAssignmentType Everyone is the MicrosoftTeams PowerShell call for app availability. | Found: Update-M365TeamsApp -Id 4c4ec2e8-4a2c-4bce-8d8f-00fc664a4e5b -AppAssignmentType Everyone | Fix: Add https://learn.microsoft.com/microsoftteams/app-centric-management to sources. The setup page explicitly directs Channel Agent administrators to app-centric management, and that page identifies Update-M365TeamsApp as its availability automation. | Source: https://learn.microsoft.com/powershell/module/microsoftteams/update-m365teamsapp
-- [contradicted, minor] Governance guidance: At rollout; controls / consistency: Every control the governance checklist asks readers to check or set appears in the controls table. | Found: Remind team owners that turning off Allow members to add and remove apps limits who can create and delete a Channel Agent in their team. ... Controls table: availability; auto-creation; update-specific admin setting. | Fix: The At rollout checklist item about Allow members to add and remove apps has no matching controls row. Remove that checklist item; retain the verified explanation of the team-owner setting in Governance controls. Do not add a row as part of this correction.
 -->

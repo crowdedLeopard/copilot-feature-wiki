@@ -83,15 +83,17 @@ changes:
     note: "Corrected the licensing after the independent check: service-side entitlement now cites the Microsoft Purview service description (Microsoft 365 E5 and E5 Information Protection and Governance); removed E5 Compliance, AIP P2 and the P2 add-on route."
   - date: "2026-11-28"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 65 statements confirmed"
+  - date: "2026-12-02"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 68 statements confirmed"
 version: 3
 verification:
   status: "verified"
-  date: "2026-11-28"
+  date: "2026-12-02"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 65
-  confirmed: 65
+  claims: 68
+  confirmed: 68
   unconfirmed: 0
   contradicted: 0
   attempts: 0

@@ -1,0 +1,657 @@
+{
+  "slug": "m365-copilot-recent-activity-is-part-of-copilot-s-dynamic-document-snapshot-in-word-497940",
+  "roadmapId": 497940,
+  "title": "Word for Mac: Activity tab in Copilot's document summary recaps recent comments and changes",
+  "status": "held",
+  "date": "2026-12-02",
+  "version": 1,
+  "model": "gpt-6.1-sol",
+  "engine": "copilot",
+  "attempts": 1,
+  "standard": "8d9ea11d6387",
+  "writerStandard": "09a7e0bf2292",
+  "verifierVerdict": "hold",
+  "notes": [],
+  "hold": {
+    "reason": "failed",
+    "since": "2026-12-02",
+    "reasons": [
+      "2 blocking findings (claims 19, 20)",
+      "6 major findings"
+    ]
+  },
+  "counts": {
+    "claims": 48,
+    "confirmed": 40,
+    "unconfirmed": 8,
+    "contradicted": 0,
+    "blocker": 2,
+    "major": 6,
+    "minor": 0
+  },
+  "summary": "Hold: the Cloud Policy control links to instructions that do not name the setting, and the Mac automation entry describes a preference rather than giving an operation that sets it. The roadmap facts and surrounding privacy controls are supported, but several assurances about activation, identity, sharing and document actions go beyond the published description.",
+  "claims": [
+    {
+      "n": 1,
+      "where": "summary; What's changing; title",
+      "type": "record",
+      "claim": "Microsoft plans an Activity tab within the Copilot summary at the top of a Word document.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Select the Activity tab within the Copilot summary at the top of a document for a summary of recent comments and changes.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 2,
+      "where": "summary; What's changing; Why it matters; Risk assessment; Governance guidance; rationale: risk",
+      "type": "record",
+      "claim": "The planned tab summarizes recent comments and changes in the document.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Select the Activity tab within the Copilot summary at the top of a document for a summary of recent comments and changes.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 3,
+      "where": "summary; What's changing",
+      "type": "record",
+      "claim": "The reader chooses a time window of 3 days, 1 week or 2 weeks.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Choose a time window of 3 days, 1 week, or 2 weeks.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 4,
+      "where": "front matter: platforms; title; What's changing; Scope; rationale: impact",
+      "type": "record",
+      "claim": "This roadmap item covers Word for Mac.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"products\": [\"Word\", \"Microsoft Copilot (Microsoft 365)\"], \"platforms\": [\"Mac\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 5,
+      "where": "front matter: status; What's changing",
+      "type": "record",
+      "claim": "The roadmap status is In development.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"status\": \"In development\", \"statusKey\": \"in-development\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 6,
+      "where": "front matter: targetDate; What's changing; Open questions",
+      "type": "record",
+      "claim": "The roadmap target is August CY2025, a date that has passed by this run.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"targetDate\": \"August CY2025\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 7,
+      "where": "front matter: releasePhase; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap release phase is General Availability.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"releasePhase\": [\"General Availability\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 8,
+      "where": "front matter: clouds; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap lists Worldwide (Standard Multi-Tenant).",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 9,
+      "where": "front matter: roadmapModified",
+      "type": "record",
+      "claim": "The roadmap modification timestamp is 2025-07-08T23:15:08.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"modified\": \"2025-07-08T23:15:08\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 10,
+      "where": "front matter: previewDate",
+      "type": "record",
+      "claim": "The record gives no preview date.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"previewDate\": null",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 11,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "The 2025 release notes document automatic summaries on file-open in Word for Windows, Mac and the web.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/previous-year-release-notes",
+      "quote": "Automatic summary of documents on file-open in Word [Windows, Mac, Web]\n\nWhen users open a document, Copilot generates a summary in the Word window.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 12,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "Users can hide the existing automatic summary.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/previous-year-release-notes",
+      "quote": "You can hide the summary or open the Copilot chat pane to ask specific questions about the document.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 13,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "The 2025 release notes list a Discussion tab summarizing open comments for Word on the web.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/previous-year-release-notes",
+      "quote": "Catch up on a summary of document comments in the top of your document [Web]\n\nCopilot now has a Discussion tab in the top of your document to summarize open comments",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 14,
+      "where": "What's changing",
+      "type": "absence",
+      "claim": "Microsoft Learn does not yet describe the Activity tab.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Word Copilot \"Activity tab\"; \"Word\" \"Activity tab\"; Copilot Word Activity tab document snapshot tracked changes version history sign-in sharing. Read both Copilot release-note pages and searched them for Activity tab, the three roadmap IDs and dynamic document.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 15,
+      "where": "What's changing",
+      "type": "absence",
+      "claim": "The 2025 and 2026 Copilot release notes contain no Activity tab entry for Word.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: fetched previous-year-release-notes and release-notes for \"Activity tab\", \"497940\", \"497936\", \"497941\", \"dynamic document\" and \"recent comments and changes\"; no matches. Read the separate file-open-summary and Discussion-tab entries.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 16,
+      "where": "What's changing; Scope; Open questions",
+      "type": "record",
+      "claim": "Roadmap item 497936 describes the same feature for the web with an August CY2025 target.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "497936: \"platforms\": [\"Web\"], \"targetDate\": \"August CY2025\"; \"Select the Activity tab within the Copilot summary at the top of a document for a summary of recent comments and changes.\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 17,
+      "where": "What's changing; Scope; Risk assessment; Open questions",
+      "type": "record",
+      "claim": "Roadmap item 497941 describes the same feature for desktop with a September CY2025 target.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "497941: \"platforms\": [\"Desktop\"], \"targetDate\": \"September CY2025\"; \"Select the Activity tab within the Copilot summary at the top of a document for a summary of recent comments and changes.\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 18,
+      "where": "front matter: defaultState; Why it matters; Open questions",
+      "type": "absence",
+      "claim": "The Activity tab's default state and whether it appears automatically are not stated.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Activity tab\" \"Copilot\" policy disable default; Word Copilot \"Activity tab\" admin settings license meter default change history. Read roadmap, release notes, Mac privacy preferences and Copilot admin settings; none states the tab's arrival default.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 19,
+      "where": "controls[0].ui; Governance controls",
+      "type": "admin-path",
+      "claim": "The Cloud Policy row supplies a documented route to the analyze-content setting and a docs link showing that control.",
+      "status": "unsupported",
+      "source": null,
+      "quote": "Searched: read overview-cloud-policy's creation and management steps; it names Configure Settings, but not the analyze-content setting. Read mac-privacy-preferences, which explicitly lists that Cloud Policy setting.",
+      "severity": "blocker",
+      "fix": "Change controls[0].ui.docs and the corresponding rendered Learn link to https://learn.microsoft.com/microsoft-365-apps/privacy/mac-privacy-preferences, which names the control itself. The already-cited overview-cloud-policy supplies the route to policy configuration."
+    },
+    {
+      "n": 20,
+      "where": "controls[0].api; Governance controls",
+      "type": "command",
+      "claim": "The automation entry 'Preference domain com.microsoft.office, key OfficeExperiencesAnalyzingContentPreference = FALSE' is an operation that sets the preference.",
+      "status": "unsupported",
+      "source": null,
+      "quote": "Searched: \"OfficeExperiencesAnalyzingContentPreference\" \"defaults write\". Read mac-privacy-preferences: the domain, Boolean key and FALSE value are real, but the printed text is not a call. Read deploy-preferences-for-office-for-mac for defaults write.",
+      "severity": "blocker",
+      "fix": "Replace controls[0].api.call and the rendered automation text with 'defaults write com.microsoft.office OfficeExperiencesAnalyzingContentPreference -bool false'. Keep the Mac privacy reference and state in the note that the command runs in the user's context, as documented at https://learn.microsoft.com/microsoft-365-apps/mac/deploy-preferences-for-office-for-mac. Boolean defaults syntax is also shown at https://learn.microsoft.com/office/dev/add-ins/testing/debug-office-add-ins-on-ipad-and-mac."
+    },
+    {
+      "n": 21,
+      "where": "controls[0].note; Scope; Governance guidance; Governance controls; rationale: risk",
+      "type": "applicability",
+      "claim": "Disabling connected experiences that analyze content disables Copilot features in Word, Excel, PowerPoint, OneNote and Outlook on current Mac clients, including this Copilot feature in Word.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/plan/microsoft-365-copilot-privacy",
+      "quote": "Microsoft Copilot features won't be available to your users in the following apps:\n\n- Excel\n- OneNote\n- Outlook\n- PowerPoint\n- Word\n\nThis applies to when you're running the most current version of these apps on Windows, Mac, iOS, or Android devices.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 22,
+      "where": "controls[0].note; Governance controls",
+      "type": "default",
+      "claim": "If the Mac analyze-content preference is not set, those connected experiences are available.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/privacy/mac-privacy-preferences",
+      "quote": "If you don't set this preference, connected experiences that analyze content are available to users.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 23,
+      "where": "Governance controls",
+      "type": "behaviour",
+      "claim": "Mac privacy preferences can be set using the defaults command.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/privacy/mac-privacy-preferences",
+      "quote": "These new preference settings are CFPreferences API compatible and can be set using the defaults command in Terminal",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 24,
+      "where": "Governance controls",
+      "type": "behaviour",
+      "claim": "Mac privacy preferences can be enforced using a configuration profile or MDM server.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/privacy/mac-privacy-preferences",
+      "quote": "or enforced through a Configuration Profile or Mobile Device Management (MDM) server.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 25,
+      "where": "Governance controls",
+      "type": "behaviour",
+      "claim": "Users cannot change the values of enforced Mac privacy preferences.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/privacy/mac-privacy-preferences",
+      "quote": "When the preferences are enforced, the user can't change the values, and any in-app controls will appear disabled.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 26,
+      "where": "Governance guidance; Governance controls",
+      "type": "applicability",
+      "claim": "The analyze-content policy can also be set for Office for Mac through Cloud Policy.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/privacy/mac-privacy-preferences",
+      "quote": "You can also use Cloud Policy and these five policy settings:\n\n- Configure the level of client software diagnostic data sent by Office to Microsoft\n- Allow the use of connected experiences in Office that analyze content",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 27,
+      "where": "controls[1].api; Governance controls; Governance guidance",
+      "type": "command",
+      "claim": "Set-Label -Identity <label GUID> -AdvancedSettings @{BlockContentAnalysisServices=\"True\"} configures the label using Security & Compliance PowerShell.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/sensitivity-labels-office-apps",
+      "quote": "Set-Label -Identity \"8faca7b8-8d20-48a3-8ea2-0f96310a848e\" -AdvancedSettings @{BlockContentAnalysisServices=\"True\"}",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 28,
+      "where": "controls[1].ui; Governance controls",
+      "type": "absence",
+      "claim": "The label's BlockContentAnalysisServices configuration is not available in the Microsoft Purview portal.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/sensitivity-labels-office-apps",
+      "quote": "This configuration isn't available in the Microsoft Purview portal. You must use the PowerShell advanced setting BlockContentAnalysisServices with the Set-Label or New-Label cmdlet after you've connected to Security & Compliance PowerShell.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 29,
+      "where": "controls[1].governs; Risk assessment; rationale: risk",
+      "type": "applicability",
+      "claim": "BlockContentAnalysisServices excludes labeled content from Copilot in Word, including on supported Mac clients.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/sensitivity-labels-office-apps",
+      "quote": "On newer Windows clients and on all supported MacOS and mobile client versions, the setting affects all connected experiences that analyze content in Word, Excel, and PowerPoint.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 30,
+      "where": "controls[1].note; Governance controls",
+      "type": "behaviour",
+      "claim": "The label setting also affects content-analysis services other than Copilot.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/sensitivity-labels-office-apps",
+      "quote": "However, when it's set, it means that some services won't work as designed, such as data loss prevention policy tips for Outlook, automatic and recommended labeling, and Microsoft 365 Copilot.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 31,
+      "where": "controls[1].note; Governance controls",
+      "type": "applicability",
+      "claim": "Content with the configured label remains available to Copilot in other scenarios, including Teams and Copilot Chat.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/sensitivity-labels-office-apps",
+      "quote": "Although content with the configured sensitivity label will be excluded from Microsoft 365 Copilot in the named Office apps, the content remains available to Microsoft 365 Copilot for other scenarios. For example, in Teams, and in Microsoft 365 Copilot Chat.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 32,
+      "where": "Cost and licensing",
+      "type": "licensing",
+      "claim": "The overview says Copilot Chat (Basic) users do not have the Copilot add-on or access to Copilot in Word.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/plan/copilot-overview",
+      "quote": "You don't have the Microsoft 365 Copilot add-on license and don't have access to Copilot in Word, Excel, PowerPoint, and OneNote.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 33,
+      "where": "front matter: licensing.notes; Cost and licensing; Scope; rationale: cost",
+      "type": "licensing",
+      "claim": "The overview says Microsoft 365 Copilot (Basic) users can use Copilot in Word without the Copilot add-on license.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/plan/copilot-overview",
+      "quote": "You don't have the Microsoft 365 Copilot add-on license but can use Copilot in Word, Excel, PowerPoint, and OneNote.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 34,
+      "where": "front matter: licensing.notes; Cost and licensing; Scope; rationale: cost",
+      "type": "licensing",
+      "claim": "Microsoft 365 Copilot (Premium) users have the add-on license and the full Copilot in Word experience.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/plan/copilot-overview",
+      "quote": "You have the Microsoft 365 Copilot add-on license with access to the full experience of Copilot in Word, Excel, PowerPoint, and OneNote.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 35,
+      "where": "Cost and licensing",
+      "type": "licensing",
+      "claim": "The overview says some Copilot features are subject to fair use limits.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/plan/copilot-overview",
+      "quote": "Some features are subject to fair use limits.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 36,
+      "where": "front matter: licensing.model",
+      "type": "licensing",
+      "claim": "The mixed licensing model describes the surrounding Word experience as accessible through Basic and the Premium add-on, without promising this tab in both tiers.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/plan/copilot-overview",
+      "quote": "Microsoft 365 Copilot (Basic) refers to users without the Copilot add-on license, but who have access to Copilot capabilities inside apps (for example, Word or Excel).",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 37,
+      "where": "front matter: licensing.notes; Cost and licensing; Governance guidance; Open questions; rationale: cost",
+      "type": "absence",
+      "claim": "A license or tier requirement specific to the Activity tab has not been published.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Activity tab\" \"Word\" \"license\"; \"Word\" \"recent comments and changes\" license billing. Read copilot-overview's comparison and Basic/Premium sections; searched it and both release notes for Activity tab and roadmap IDs; no specific entitlement.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 38,
+      "where": "Cost and licensing",
+      "type": "absence",
+      "claim": "No meter is documented specifically for this feature.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Copilot Word Activity tab licensing pricing consumption meter. Read copilot-overview and pay-as-you-go-meters; the latter bills Chat agents and SharePoint agents, not this Word tab. Neither release-note page names the tab or a meter for it.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 39,
+      "where": "Risk assessment; Open questions",
+      "type": "absence",
+      "claim": "Microsoft has not described which change history the Activity recap reads.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Copilot Word Activity tab document snapshot tracked changes version history sign-in sharing. Read roadmap and searched both release notes; no source identifies tracked changes or version history.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 40,
+      "where": "Why it matters; Risk assessment",
+      "type": "behaviour",
+      "claim": "Copilot's generative AI output is not guaranteed to be factual and can misstate information.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/plan/microsoft-365-copilot-privacy",
+      "quote": "The responses that generative AI produces aren't guaranteed to be 100% factual. While we continue to improve responses, users should still use their judgment when reviewing the output before sending them to others.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 41,
+      "where": "Why it matters; rationale: impact",
+      "type": "behaviour",
+      "claim": "The tab only shows a recap once a user selects it, and only users who open the summary and select the tab will notice it.",
+      "status": "unsupported",
+      "source": null,
+      "quote": "Searched: \"Activity tab\" \"Copilot\" policy disable default. Read roadmap and searched both release notes. The roadmap says to select the tab, but does not state selection is the only way it becomes visible.",
+      "severity": "major",
+      "fix": "Replace 'the tab only shows a recap once a user selects it' with 'the roadmap describes selecting the tab to view a recap'. Replace the impact rationale with 'Low. The roadmap describes a recap accessed by selecting the Activity tab in Word for Mac; Microsoft has not stated whether the tab appears automatically.'"
+    },
+    {
+      "n": 42,
+      "where": "Risk assessment: Security & identity",
+      "type": "behaviour",
+      "claim": "The feature adds no new sign-in.",
+      "status": "unsupported",
+      "source": null,
+      "quote": "Searched: Copilot Word Activity tab document snapshot tracked changes version history sign-in sharing. Read roadmap and privacy page; searched both release notes for Activity tab and its roadmap IDs. None states the tab's sign-in behavior.",
+      "severity": "major",
+      "fix": "Replace the sign-in assurance with 'Microsoft has not documented a change to sign-in for this tab.'"
+    },
+    {
+      "n": 43,
+      "where": "Risk assessment: Security & identity",
+      "type": "behaviour",
+      "claim": "The feature adds no new connection.",
+      "status": "unsupported",
+      "source": null,
+      "quote": "Searched: Copilot Word Activity tab document snapshot tracked changes version history sign-in sharing. Read roadmap and privacy page; searched both release notes for Activity tab and its roadmap IDs. None states whether the tab introduces a connection.",
+      "severity": "major",
+      "fix": "Replace the connection assurance with 'Microsoft has not documented a change to connections for this tab.'"
+    },
+    {
+      "n": 44,
+      "where": "Risk assessment: Security & identity; rationale: risk",
+      "type": "behaviour",
+      "claim": "The feature adds no new sharing.",
+      "status": "unsupported",
+      "source": null,
+      "quote": "Searched: Copilot Word Activity tab document snapshot tracked changes version history sign-in sharing. Read roadmap and privacy page; searched both release notes for Activity tab and its roadmap IDs. None states that the tab adds no sharing.",
+      "severity": "major",
+      "fix": "Replace the sharing assurance with 'Microsoft has not documented a change to sharing for this tab.' Remove 'it adds no new sharing or action' from the risk rationale; retain its supported statements about document summaries and existing controls."
+    },
+    {
+      "n": 45,
+      "where": "Risk assessment: Autonomy & actions; rationale: risk",
+      "type": "behaviour",
+      "claim": "The Activity summary is read-only and does not edit the document.",
+      "status": "unsupported",
+      "source": null,
+      "quote": "Searched: Word Copilot \"Activity tab\"; Copilot Word Activity tab document snapshot tracked changes version history sign-in sharing. The roadmap describes a summary, not an explicit read-only restriction; no matching release-note entry supplies that restriction.",
+      "severity": "major",
+      "fix": "Replace 'the roadmap describes a read-only summary; it does not edit the document or resolve comments' with 'the roadmap describes a summary of recent comments and changes; it does not describe document editing or comment resolution.' Remove the unsupported no-new-action assurance from the risk rationale."
+    },
+    {
+      "n": 46,
+      "where": "Risk assessment: Autonomy & actions",
+      "type": "behaviour",
+      "claim": "The Activity tab does not resolve comments.",
+      "status": "unsupported",
+      "source": null,
+      "quote": "Searched: Word Copilot \"Activity tab\"; Copilot Word Activity tab document snapshot tracked changes version history sign-in sharing. Read roadmap and searched both release notes; none states that comment resolution is unavailable in the tab.",
+      "severity": "major",
+      "fix": "Use the narrowed sentence 'The roadmap describes a summary of recent comments and changes; it does not describe document editing or comment resolution.'"
+    },
+    {
+      "n": 47,
+      "where": "controls[2]; summary; Governance controls",
+      "type": "absence",
+      "claim": "No UI or API switch specific to the Activity tab is documented.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Activity tab\" \"Copilot\" policy disable default. Read Mac privacy preferences, Cloud Policy overview and configure-copilot-admin-center; searched both release notes. No tab-specific control.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 48,
+      "where": "Why it matters",
+      "type": "absence",
+      "claim": "No source states that this tab changes existing Copilot behavior in Word.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Word Copilot \"Activity tab\". Read roadmap and searched both release notes for Activity tab and its roadmap IDs; no statement that this tab replaces or changes existing behavior.",
+      "severity": null,
+      "fix": null
+    }
+  ],
+  "precheck": {
+    "at": "2026-12-02T14:20:28.808Z",
+    "summary": {
+      "links": 8,
+      "unreachable": 0,
+      "uiPaths": 1,
+      "uiPathsWithMissingWords": 1,
+      "apiCalls": 2,
+      "apiCallsNotOnPage": 0,
+      "roadmapDrift": 0
+    },
+    "linkChecks": [
+      {
+        "url": "https://learn.microsoft.com/microsoft-365/copilot/previous-year-release-notes",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoft-365/copilot/release-notes",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/copilot/plan/copilot-overview",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/copilot/plan/microsoft-365-copilot-privacy",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoft-365-apps/privacy/mac-privacy-preferences",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoft-365-apps/admin-center/overview-cloud-policy",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/purview/sensitivity-labels-office-apps",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://www.microsoft.com/microsoft-365/roadmap?id=497940",
+        "ok": true,
+        "status": 200
+      }
+    ],
+    "controlChecks": [
+      {
+        "index": 0,
+        "side": "ui",
+        "governs": "Whether Copilot features, this tab included, are available in Word for Mac",
+        "docs": "https://learn.microsoft.com/microsoft-365-apps/admin-center/overview-cloud-policy",
+        "reachable": true,
+        "segments": [
+          "Customization",
+          "Policy Management",
+          "policy configuration",
+          "Choose the scope",
+          "Configure Settings",
+          "Allow the use of connected experiences in Office that analyze content"
+        ],
+        "missing": [
+          "Allow the use of connected experiences in Office that analyze content"
+        ]
+      },
+      {
+        "index": 0,
+        "side": "api",
+        "governs": "Whether Copilot features, this tab included, are available in Word for Mac",
+        "docs": "https://learn.microsoft.com/microsoft-365-apps/privacy/mac-privacy-preferences",
+        "reachable": true,
+        "token": "Preference domain",
+        "found": true
+      },
+      {
+        "index": 1,
+        "side": "api",
+        "governs": "Whether documents with a given sensitivity label are excluded from Copilot in Word",
+        "docs": "https://learn.microsoft.com/purview/sensitivity-labels-office-apps",
+        "reachable": true,
+        "token": "Set-Label",
+        "found": true
+      }
+    ],
+    "roadmapDrift": []
+  },
+  "history": []
+}

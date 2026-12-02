@@ -1,0 +1,901 @@
+{
+  "slug": "microsoft-teams-simplified-controls-to-manage-external-collaboration",
+  "roadmapId": 523211,
+  "title": "Microsoft Teams: one overview page and preset modes for external collaboration settings",
+  "status": "held",
+  "date": "2026-12-02",
+  "version": 1,
+  "model": "gpt-6.1-sol",
+  "engine": "copilot",
+  "attempts": 1,
+  "standard": "8d9ea11d6387",
+  "writerStandard": "09a7e0bf2292",
+  "verifierVerdict": "hold",
+  "notes": [],
+  "hold": {
+    "reason": "failed",
+    "since": "2026-12-02",
+    "reasons": [
+      "2 blocking findings (claims 24, 30)"
+    ]
+  },
+  "counts": {
+    "claims": 63,
+    "confirmed": 59,
+    "unconfirmed": 1,
+    "contradicted": 3,
+    "blocker": 2,
+    "major": 1,
+    "minor": 6
+  },
+  "summary": "Hold: the default-state field describes the controls as enforcing on arrival, whereas the documented experience reflects existing settings and lets an administrator confirm changes. The claim that shared channels can connect to any consenting Microsoft Entra organisation also needs Microsoft's same-cloud restriction.",
+  "claims": [
+    {
+      "n": 1,
+      "where": "front matter: status; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap status is Launched.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"status\": \"Launched\", \"statusKey\": \"launched\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 2,
+      "where": "front matter: releasePhase; What's changing; Scope",
+      "type": "record",
+      "claim": "The release phase is General Availability.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"releasePhase\": [\"General Availability\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 3,
+      "where": "front matter: targetDate; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap target is February CY2026.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"targetDate\": \"February CY2026\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 4,
+      "where": "front matter: clouds; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap lists Worldwide (Standard Multi-Tenant) and GCC.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\", \"GCC\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 5,
+      "where": "front matter: platforms; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap platform is Web.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"platforms\": [\"Web\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 6,
+      "where": "front matter: previewDate",
+      "type": "record",
+      "claim": "The roadmap provides no preview date.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"previewDate\": null",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 7,
+      "where": "title; summary; What's changing",
+      "type": "behaviour",
+      "claim": "A new Teams admin center External collaboration Overview page shows the tenant's posture and offers guided configuration.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/unified-external-collab-settings-management-experience",
+      "quote": "The overview page provides a snapshot of the organization's external collaboration posture at a glance. It also offers a simplified management experience",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 8,
+      "where": "What's changing: first paragraph",
+      "type": "admin-path",
+      "claim": "The External Collaboration section includes the existing External access, B2B Guest Access and B2B Member Access pages.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/unified-external-collab-settings-management-experience",
+      "quote": "The section includes:\n1. Overview: ...\n2. External access: ...\n3. B2B Guest Access: ...\n4. B2B Member Access:",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 9,
+      "where": "What's changing; Risk assessment: Change & support",
+      "type": "behaviour",
+      "claim": "B2B guest and member access pages are hidden for organisations using unified policies and settings management.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/unified-external-collab-settings-management-experience",
+      "quote": "B2B guest access and member access pages aren't displayed for organizations using unified policies and settings management in Teams Admin Center.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 10,
+      "where": "summary; What's changing: guided flow",
+      "type": "behaviour",
+      "claim": "Administrators can select Open, Controlled or Custom.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/unified-external-collab-settings-management-experience",
+      "quote": "Admins can now manage their external collaboration settings by choosing between two predefined modes—Open and Controlled—or opt for a Custom mode",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 11,
+      "where": "What's changing: Open mode",
+      "type": "behaviour",
+      "claim": "Open enables chats, calls and meetings with all external domains and Teams personal accounts.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/unified-external-collab-settings-management-experience",
+      "quote": "Chats, calls, and meetings with all external domains and Teams personal accounts using federation or Teams external access.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 12,
+      "where": "What's changing: Open mode",
+      "type": "behaviour",
+      "claim": "Open enables teams and channels collaboration through B2B collaboration and B2B direct connect.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/unified-external-collab-settings-management-experience",
+      "quote": "Teams and channels collaboration with all Microsoft and non-Microsoft partners using B2B collab and B2B direct connect.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 13,
+      "where": "What's changing: Controlled mode",
+      "type": "behaviour",
+      "claim": "Microsoft describes Controlled as aligning with current Microsoft 365 enterprise and education defaults.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/unified-external-collab-settings-management-experience",
+      "quote": "Aligns with current defaults for M365 enterprise and education tenants.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 14,
+      "where": "What's changing: Controlled mode",
+      "type": "behaviour",
+      "claim": "Controlled allows chats, calls and meetings with all external domains.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/unified-external-collab-settings-management-experience",
+      "quote": "Enables chats, calls, and meetings with all external domains using federation or external access",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 15,
+      "where": "What's changing: Controlled mode",
+      "type": "behaviour",
+      "claim": "Controlled blocks external collaboration in shared channels.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/unified-external-collab-settings-management-experience",
+      "quote": "Enables chats, calls, and meetings with all external domains using federation or external access but blocks collab in shared channels.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 16,
+      "where": "What's changing: Custom mode",
+      "type": "behaviour",
+      "claim": "Custom lets administrators configure each external collaboration setting.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/unified-external-collab-settings-management-experience",
+      "quote": "Provides full control over each external collaboration setting",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 17,
+      "where": "What's changing; Governance guidance: At rollout",
+      "type": "behaviour",
+      "claim": "Administrators can copy a preset into Custom and adjust its values.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/unified-external-collab-settings-management-experience",
+      "quote": "Admins who prefer the Open or Controlled preset but require additional changes can copy the preset’s settings and adjust them within the custom settings experience.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 18,
+      "where": "What's changing; Governance guidance: At rollout",
+      "type": "behaviour",
+      "claim": "The flow lets administrators compare existing and new values before confirmation.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/unified-external-collab-settings-management-experience",
+      "quote": "After making changes, admins click next and can view, compare existing and new changes and confirm new configuration.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 19,
+      "where": "What's changing; Governance guidance: At rollout",
+      "type": "behaviour",
+      "claim": "The flow reports an error if one or more settings could not be applied.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/unified-external-collab-settings-management-experience",
+      "quote": "An error shall be shown in case there's an error and one or more settings couldn't be applied.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 20,
+      "where": "What's changing: third paragraph",
+      "type": "availability",
+      "claim": "The new management experience is enabled for all customers.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/unified-external-collab-settings-management-experience",
+      "quote": "The new experience is enabled for all customers.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 21,
+      "where": "What's changing; Governance guidance: After rollout",
+      "type": "behaviour",
+      "claim": "The displayed mode tracks active settings, including changes made through PowerShell and other management interfaces.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/unified-external-collab-settings-management-experience",
+      "quote": "The experience always reflects the current state of settings, including changes made via PowerShell or other management interfaces, and dynamically adjusts the tenant's mode based on the active configuration.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 22,
+      "where": "summary; What's changing; Scope; controls[0].note",
+      "type": "applicability",
+      "claim": "Changes target Global org-wide policies and org-wide settings.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/unified-external-collab-settings-management-experience",
+      "quote": "Any changes made in custom mode only apply to the Global org-wide policies & Org-wide settings.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 23,
+      "where": "What's changing; Scope; controls[0].note",
+      "type": "applicability",
+      "claim": "The experience leaves custom policies assigned to users or groups unchanged.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/unified-external-collab-settings-management-experience",
+      "quote": "It also offers a simplified management experience that allows IT admins to setup external collaboration policies across the organization while keeping custom user or group settings intact.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 24,
+      "where": "front matter: defaultState; summary; rationale: risk",
+      "type": "consistency",
+      "claim": "The control's default state is on.",
+      "status": "contradicted",
+      "source": "page",
+      "quote": "defaultState: \"on\"; \"Nothing changes until an admin applies a mode.\"; \"The page changes no setting on arrival.\"",
+      "severity": "blocker",
+      "fix": "Set defaultState to admin-opt-in: the standard rates enforcement by a new control, not visibility of its administration page. The documented workflow reflects current settings and requires an administrator to select and confirm a configuration; keep the distinction that the page itself is enabled for all customers."
+    },
+    {
+      "n": 25,
+      "where": "summary; Why it matters; Autonomy & actions; rationales: risk and impact",
+      "type": "default",
+      "claim": "The Overview reflects the current posture; applying changed settings requires administrator confirmation rather than merely receiving the page.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/unified-external-collab-settings-management-experience",
+      "quote": "The page reflects tenant's current setup and updates based on changes made to settings. ... After making changes, admins click next and can view, compare existing and new changes and confirm new configuration.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 26,
+      "where": "Why it matters: first paragraph",
+      "type": "behaviour",
+      "claim": "Applying a preset applies its bundle of setting values, not just the single setting that prompted the administrator to select it.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/unified-external-collab-settings-management-experience",
+      "quote": "Admins who prefer the Open or Controlled preset but require additional changes can copy the preset’s settings and adjust them within the custom settings experience.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 27,
+      "where": "Why it matters: second paragraph",
+      "type": "behaviour",
+      "claim": "A tenant whose Global meeting policy or external access settings have been tightened will show as Custom.",
+      "status": "unsupported",
+      "source": null,
+      "quote": "Searched: Teams unified external collaboration settings automatically default mode existing settings Custom tightened policies. Opened the unified external collab settings management page; it says the mode adjusts to active configuration but does not state this unconditional classification rule.",
+      "severity": "major",
+      "fix": "Replace 'a tenant whose Global meeting policy or external access settings have been tightened will show as Custom' with 'the displayed mode adjusts to the active configuration'. Keep the advice to compare current values before applying Controlled."
+    },
+    {
+      "n": 28,
+      "where": "Why it matters; Data exposure; rationale: risk",
+      "type": "behaviour",
+      "claim": "Open allows inbound B2B direct connect for all users and applications.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/unified-external-collab-settings-management-experience",
+      "quote": "B2B direct connect inbound | Allowed for all users and applications | Blocked for all users and applications",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 29,
+      "where": "Why it matters; Data exposure",
+      "type": "behaviour",
+      "claim": "Open allows outbound B2B direct connect for all users and applications.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/unified-external-collab-settings-management-experience",
+      "quote": "B2B direct connect outbound | Allowed for all users and applications | Blocked for all users and application",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 30,
+      "where": "Why it matters: first paragraph; Risk assessment: Data exposure",
+      "type": "availability",
+      "claim": "Open permits shared channels with any Microsoft Entra organisation that also allows B2B direct connect.",
+      "status": "contradicted",
+      "source": "https://learn.microsoft.com/entra/external-id/cross-tenant-access-overview",
+      "quote": "B2B direct connect isn't supported for collaboration with Microsoft Entra tenants in a different Microsoft cloud.",
+      "severity": "blocker",
+      "fix": "Replace 'any Microsoft Entra organisation that allows the same' and 'any external Microsoft Entra organisation that also allows it' with 'an external Microsoft Entra organisation in the same Microsoft cloud that also allows it'. Retain the qualification about organisation-specific overrides."
+    },
+    {
+      "n": 31,
+      "where": "Why it matters: first paragraph",
+      "type": "default",
+      "claim": "Microsoft Entra initially blocks inbound and outbound B2B direct connect.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/entra/external-id/cross-tenant-access-settings-b2b-direct-connect",
+      "quote": "By default, outbound B2B direct connect is blocked for your entire tenant, and inbound B2B direct connect is blocked for all external Microsoft Entra organizations.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 32,
+      "where": "Data exposure; controls[2].note; Governance guidance: Before rollout",
+      "type": "applicability",
+      "claim": "Organisation-specific cross-tenant access settings take precedence over defaults.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/entra/external-id/cross-tenant-access-settings-b2b-direct-connect",
+      "quote": "Organizational settings take precedence over default settings.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 33,
+      "where": "Why it matters; Change & support; Governance guidance; rationale: risk",
+      "type": "behaviour",
+      "claim": "Both presets set Who can bypass the lobby to Everyone.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/unified-external-collab-settings-management-experience",
+      "quote": "Setting Name | Value in Open and Controlled mode ... Who can bypass the lobby | Everyone",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 34,
+      "where": "Why it matters; Data exposure; Governance guidance",
+      "type": "behaviour",
+      "claim": "Both presets set Anonymous users can join a meeting to On.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/unified-external-collab-settings-management-experience",
+      "quote": "Setting Name | Value in Open and Controlled mode ... Anonymous users can join a meeting | On",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 35,
+      "where": "Risk assessment: Data exposure",
+      "type": "behaviour",
+      "claim": "Both presets set Participants can share content in external meeting hosted by to Any Org.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/unified-external-collab-settings-management-experience",
+      "quote": "Setting Name | Value in Open and Controlled mode ... Participants can share content in external meeting hosted by | Any Org",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 36,
+      "where": "Security & identity; Scope; controls[0].note; Governance guidance: Before rollout",
+      "type": "role",
+      "claim": "Global Administrators have full access to the Overview experience's external collaboration settings and modes.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/unified-external-collab-settings-management-experience",
+      "quote": "Global Admin | Full access to configure all external collaboration settings and modes",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 37,
+      "where": "Security & identity; Scope",
+      "type": "role",
+      "claim": "Teams Administrators can view the settings and modify Teams-related configurations.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/unified-external-collab-settings-management-experience",
+      "quote": "Teams Admin | Can view settings and modify Teams related configurations.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 38,
+      "where": "Security & identity; Scope; controls[0].note; Governance controls",
+      "type": "role",
+      "claim": "Teams Administrators cannot change B2B direct connect from the Overview experience.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/unified-external-collab-settings-management-experience",
+      "quote": "Teams Admin ... Can't change B2B direct connect or select Open mode",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 39,
+      "where": "Security & identity; Scope; controls[0].note",
+      "type": "role",
+      "claim": "Teams Administrators cannot select Open mode.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/unified-external-collab-settings-management-experience",
+      "quote": "Teams Admin ... Can't change B2B direct connect or select Open mode",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 40,
+      "where": "Security & identity; controls[2].note; controls[3].note; Governance controls",
+      "type": "role",
+      "claim": "Changing cross-tenant settings through the Microsoft Entra admin center requires at least Security Administrator.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/entra/external-id/cross-tenant-access-settings-b2b-direct-connect",
+      "quote": "To configure cross-tenant access settings in the Microsoft Entra admin center, you need an account with at least the Security Administrator role.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 41,
+      "where": "Risk assessment: Change & support",
+      "type": "applicability",
+      "claim": "Users without an assigned custom meeting policy receive the Global meeting policy.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/meeting-policies-overview",
+      "quote": "Users get the global policy unless you create and assign a custom policy.",
+      "severity": "minor",
+      "fix": "Add https://learn.microsoft.com/microsoftteams/meeting-policies-overview to sources for the statement about which users receive the Global meeting policy."
+    },
+    {
+      "n": 42,
+      "where": "licensing.notes; Cost and licensing: Licence",
+      "type": "licensing",
+      "claim": "The feature's Learn page names administrator roles but no licence for the Overview page.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/unified-external-collab-settings-management-experience",
+      "quote": "Role-Based Access ... Global Admin | Full access to configure all external collaboration settings and modes ... Teams Admin | Can view settings and modify Teams related configurations.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 43,
+      "where": "Cost and licensing: Licence; rationale: cost",
+      "type": "absence",
+      "claim": "A licence specific to the Overview page is not published.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Teams unified external collaboration overview license pricing billing meter; Microsoft Teams license required each user Teams admin center licensing service description. Opened the feature page and Manage Teams licenses; neither names a licence specific to this Overview page.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 44,
+      "where": "front matter: licensing.model",
+      "type": "licensing",
+      "claim": "The licensing model for this new Teams administration option is unknown.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/user-access",
+      "quote": "Except for joining Teams meetings anonymously, each user in your organization must have a Teams license before they can use Teams.",
+      "severity": "minor",
+      "fix": "Set licensing.model to included under the standard's product-level licensing rule. Add to licensing.notes: 'Teams users need a Teams licence, except for joining meetings anonymously; no licence specific to this Overview page is published.' Cite https://learn.microsoft.com/microsoftteams/user-access and retain the separate B2B direct connect P1 qualification."
+    },
+    {
+      "n": 45,
+      "where": "Cost and licensing: Meter",
+      "type": "absence",
+      "claim": "Microsoft documents no meter for the Overview page itself.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Teams unified external collaboration overview license pricing billing meter; Teams external collaboration overview Open Controlled Custom mode PowerShell Microsoft Graph set mode licensing meter. Opened the feature page and Manage Teams licenses; no Overview-page meter was stated.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 46,
+      "where": "licensing.notes; Cost and licensing; rationale: cost",
+      "type": "licensing",
+      "claim": "B2B direct connect requires Microsoft Entra ID P1 in both tenants.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/entra/external-id/cross-tenant-access-overview",
+      "quote": "For B2B direct connect, where mutual trust relationship with another Microsoft Entra organization is required, you need a Microsoft Entra ID P1 license in both tenants.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 47,
+      "where": "Cost and licensing: Related licensing",
+      "type": "licensing",
+      "claim": "Applying access settings to specific users, groups or applications requires Microsoft Entra ID P1.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/entra/external-id/cross-tenant-access-overview",
+      "quote": "To configure trust settings, change the default redemption order, or apply access settings to specific users, groups, or applications, you need a Microsoft Entra ID P1 license. The license is required on the tenant that you configure.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 48,
+      "where": "controls[0].ui; Governance guidance: Before rollout",
+      "type": "admin-path",
+      "claim": "The mode control is at Teams admin center > External collaboration > Overview > Change mode.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/unified-external-collab-settings-management-experience",
+      "quote": "navigate to the \"Overview\" page under external collaboration settings section on the left rail. ... To view details or change settings at the org level, admins can navigate to \"Change mode\" experience.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 49,
+      "where": "controls[0].api; Governance controls; Open questions",
+      "type": "absence",
+      "claim": "No PowerShell or Graph operation is documented to set the external collaboration mode itself.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: site:learn.microsoft.com/powershell/module/microsoftteams external collaboration mode Open Controlled Custom; site:learn.microsoft.com/graph Teams external collaboration mode Open Controlled configuration. Opened the feature page; results document underlying settings, not a mode setter.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 50,
+      "where": "controls[1].ui; Governance controls: navigation",
+      "type": "admin-path",
+      "claim": "The external-domain control is at Teams admin center > Users > External access > Teams and Skype for Business users in external organizations.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/trusted-organizations-external-meetings-chat",
+      "quote": "In the Teams admin center, go to Users > External access. ... Next to Teams and Skype for Business users in external organizations, choose Allow only specific external domains.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 51,
+      "where": "controls[1].api",
+      "type": "command",
+      "claim": "Set-CsTenantFederationConfiguration -AllowFederatedUsers $false disables federation with other Teams organisations.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-cstenantfederationconfiguration?view=teams-ps",
+      "quote": "Administrators can use the Set-CsTenantFederationConfiguration cmdlet to enable and disable federation with other domains ... -AllowFederatedUsers ... Type: | Boolean",
+      "severity": "minor",
+      "fix": "Add https://learn.microsoft.com/powershell/module/microsoftteams/set-cstenantfederationconfiguration to sources as the parameter and Boolean-value reference. The current docs link also documents the operation and parameter, so it need not be replaced."
+    },
+    {
+      "n": 52,
+      "where": "controls[1].note",
+      "type": "default",
+      "claim": "Allow all external domains is the Teams default.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/trusted-organizations-external-meetings-chat",
+      "quote": "Allow all external domains: The default setting in Teams",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 53,
+      "where": "controls[1].note",
+      "type": "command",
+      "claim": "The federation cmdlet's -AllowedDomains and -BlockedDomains parameters configure the respective domain lists.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/trusted-organizations-external-meetings-chat",
+      "quote": "Trusted organizations can be configured by using the Set-CsTenantFederationConfiguration cmdlet. ... Specify allowed domains | -AllowedDomains ... Specify blocked domains | -BlockedDomains",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 54,
+      "where": "controls[2].ui",
+      "type": "admin-path",
+      "claim": "The inbound default control is at Entra ID > External Identities > Cross-tenant access settings > Default settings > Edit inbound defaults > B2B direct connect > External users and groups > Access status.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/entra/external-id/cross-tenant-access-settings-b2b-direct-connect",
+      "quote": "select the Default settings tab, and then under Inbound access settings, select Edit inbound defaults. ... Select the B2B direct connect tab ... Select External users and groups. ... Under Access status",
+      "severity": "minor",
+      "fix": "Insert the documented heading: 'Entra ID > External Identities > Cross-tenant access settings > Default settings > Inbound access settings > Edit inbound defaults > B2B direct connect > External users and groups > Access status'. The omitted heading does not make the route unusable."
+    },
+    {
+      "n": 55,
+      "where": "controls[2].api; controls[2].note",
+      "type": "command",
+      "claim": "PATCH /v1.0/policies/crossTenantAccessPolicy/default updates the inbound default through b2bDirectConnectInbound.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/api/crosstenantaccesspolicyconfigurationdefault-update?view=graph-rest-1.0",
+      "quote": "PATCH https://graph.microsoft.com/v1.0/policies/crossTenantAccessPolicy/default ... b2bDirectConnectInbound ... Defines your default configuration for users from other organizations accessing your resources via Microsoft Entra B2B direct connect.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 56,
+      "where": "controls[3].ui",
+      "type": "admin-path",
+      "claim": "The outbound default control is at Entra ID > External Identities > Cross-tenant access settings > Default settings > Edit outbound defaults > B2B direct connect > Users and groups > Access status.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/entra/external-id/cross-tenant-access-settings-b2b-direct-connect",
+      "quote": "select the Default settings tab, and then under Outbound access settings, select Edit outbound defaults. ... Select the B2B direct connect tab. ... Select Users and groups. ... Under Access status",
+      "severity": "minor",
+      "fix": "Insert the documented heading: 'Entra ID > External Identities > Cross-tenant access settings > Default settings > Outbound access settings > Edit outbound defaults > B2B direct connect > Users and groups > Access status'. The omitted heading does not make the route unusable."
+    },
+    {
+      "n": 57,
+      "where": "controls[3].api; controls[3].note",
+      "type": "command",
+      "claim": "PATCH /v1.0/policies/crossTenantAccessPolicy/default updates the outbound default through b2bDirectConnectOutbound.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/api/crosstenantaccesspolicyconfigurationdefault-update?view=graph-rest-1.0",
+      "quote": "PATCH https://graph.microsoft.com/v1.0/policies/crossTenantAccessPolicy/default ... b2bDirectConnectOutbound ... Defines your default configuration for users in your organization going outbound to access resources in another organization via Microsoft Entra B2B direct connect.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 58,
+      "where": "controls[4].ui; Governance controls: navigation",
+      "type": "admin-path",
+      "claim": "The guest access switch is at Teams admin center > Users > Guest access > Guest access.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/set-up-guests",
+      "quote": "Sign in to the Microsoft Teams admin center. ... Select Users > Guest access. ... Set Guest access to On.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 59,
+      "where": "controls[4].api",
+      "type": "command",
+      "claim": "Set-CsTeamsClientConfiguration -AllowGuestUser $false disables guest access to the Teams client.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsclientconfiguration",
+      "quote": "-AllowGuestUser ... Designates whether or not guest users in your organization will have access to the Teams client. If $true, guests in your tenant will be able to access the Teams client. ... Type: | Boolean",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 60,
+      "where": "controls[4].note",
+      "type": "behaviour",
+      "claim": "Turning guest access off removes existing guests' access without removing them from the team.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/set-up-guests",
+      "quote": "If you turn guest access off in Teams, existing guests lose access to their team. However, they are not removed from the team.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 61,
+      "where": "Scope: Clouds",
+      "type": "availability",
+      "claim": "Chats and meetings with unmanaged Teams accounts are unavailable in GCC, despite the feature's preset table listing personal Teams account communication as On.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/trusted-organizations-external-meetings-chat",
+      "quote": "Chats and meetings with external unmanaged Teams users isn't available in Microsoft 365 Government Community Cloud (GCC), GCC High, or DOD deployments, or in private cloud environments.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 62,
+      "where": "Governance controls; Why it matters; Data exposure",
+      "type": "applicability",
+      "claim": "Both organisations must permit B2B direct connect; changing one side alone does not establish access.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/entra/external-id/b2b-direct-connect-overview",
+      "quote": "B2B direct connect is possible only when both organizations allow access to and from the other organization.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 63,
+      "where": "Governance guidance: Before rollout, third bullet",
+      "type": "consistency",
+      "claim": "The checklist asks readers to review organisation-specific cross-tenant entries, but the controls table covers only default inbound and outbound settings.",
+      "status": "contradicted",
+      "source": "page",
+      "quote": "\"Check the default B2B direct connect inbound and outbound settings ... and any organisation-specific entries that override them.\" The corresponding rows govern \"Default inbound\" and \"Default outbound\" access only.",
+      "severity": "minor",
+      "fix": "Remove 'and any organisation-specific entries that override them' from the Before rollout checklist bullet because that review has no corresponding control row. This finding does not request another row."
+    }
+  ],
+  "precheck": {
+    "at": "2026-12-02T14:20:30.226Z",
+    "summary": {
+      "links": 9,
+      "unreachable": 0,
+      "uiPaths": 5,
+      "uiPathsWithMissingWords": 0,
+      "apiCalls": 4,
+      "apiCallsNotOnPage": 0,
+      "roadmapDrift": 0
+    },
+    "linkChecks": [
+      {
+        "url": "https://www.microsoft.com/microsoft-365/roadmap?id=523211",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoftteams/unified-external-collab-settings-management-experience",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoftteams/trusted-organizations-external-meetings-chat",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/entra/external-id/cross-tenant-access-settings-b2b-direct-connect",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/entra/external-id/b2b-direct-connect-overview",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/entra/external-id/cross-tenant-access-overview",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoftteams/set-up-guests",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/graph/api/crosstenantaccesspolicyconfigurationdefault-update?view=graph-rest-1.0",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsclientconfiguration",
+        "ok": true,
+        "status": 200
+      }
+    ],
+    "controlChecks": [
+      {
+        "index": 0,
+        "side": "ui",
+        "governs": "Which external collaboration mode (Open, Controlled or Custom) the Global org-wide settings follow",
+        "docs": "https://learn.microsoft.com/microsoftteams/unified-external-collab-settings-management-experience",
+        "reachable": true,
+        "segments": [
+          "External collaboration",
+          "Overview",
+          "Change mode"
+        ],
+        "missing": []
+      },
+      {
+        "index": 1,
+        "side": "ui",
+        "governs": "Whether users can chat, call and meet with people in other Teams organisations, and which domains",
+        "docs": "https://learn.microsoft.com/microsoftteams/trusted-organizations-external-meetings-chat",
+        "reachable": true,
+        "segments": [
+          "Users",
+          "External access",
+          "Teams and Skype for Business users in external organizations"
+        ],
+        "missing": []
+      },
+      {
+        "index": 1,
+        "side": "api",
+        "governs": "Whether users can chat, call and meet with people in other Teams organisations, and which domains",
+        "docs": "https://learn.microsoft.com/microsoftteams/trusted-organizations-external-meetings-chat",
+        "reachable": true,
+        "token": "Set-CsTenantFederationConfiguration",
+        "found": true
+      },
+      {
+        "index": 2,
+        "side": "ui",
+        "governs": "Default inbound B2B direct connect access for external organisations (shared channels)",
+        "docs": "https://learn.microsoft.com/entra/external-id/cross-tenant-access-settings-b2b-direct-connect",
+        "reachable": true,
+        "segments": [
+          "Entra ID",
+          "External Identities",
+          "Cross-tenant access settings",
+          "Default settings",
+          "Edit inbound defaults",
+          "B2B direct connect",
+          "External users and groups",
+          "Access status"
+        ],
+        "missing": []
+      },
+      {
+        "index": 2,
+        "side": "api",
+        "governs": "Default inbound B2B direct connect access for external organisations (shared channels)",
+        "docs": "https://learn.microsoft.com/graph/api/crosstenantaccesspolicyconfigurationdefault-update?view=graph-rest-1.0",
+        "reachable": true,
+        "token": "/v1.0/policies/crossTenantAccessPolicy",
+        "found": true
+      },
+      {
+        "index": 3,
+        "side": "ui",
+        "governs": "Default outbound B2B direct connect access for your users (shared channels)",
+        "docs": "https://learn.microsoft.com/entra/external-id/cross-tenant-access-settings-b2b-direct-connect",
+        "reachable": true,
+        "segments": [
+          "Entra ID",
+          "External Identities",
+          "Cross-tenant access settings",
+          "Default settings",
+          "Edit outbound defaults",
+          "B2B direct connect",
+          "Users and groups",
+          "Access status"
+        ],
+        "missing": []
+      },
+      {
+        "index": 3,
+        "side": "api",
+        "governs": "Default outbound B2B direct connect access for your users (shared channels)",
+        "docs": "https://learn.microsoft.com/graph/api/crosstenantaccesspolicyconfigurationdefault-update?view=graph-rest-1.0",
+        "reachable": true,
+        "token": "/v1.0/policies/crossTenantAccessPolicy",
+        "found": true
+      },
+      {
+        "index": 4,
+        "side": "ui",
+        "governs": "Whether guests can access teams and channels in Teams",
+        "docs": "https://learn.microsoft.com/microsoftteams/set-up-guests",
+        "reachable": true,
+        "segments": [
+          "Users",
+          "Guest access",
+          "Guest access"
+        ],
+        "missing": []
+      },
+      {
+        "index": 4,
+        "side": "api",
+        "governs": "Whether guests can access teams and channels in Teams",
+        "docs": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsclientconfiguration",
+        "reachable": true,
+        "token": "Set-CsTeamsClientConfiguration",
+        "found": true
+      }
+    ],
+    "roadmapDrift": []
+  },
+  "history": []
+}

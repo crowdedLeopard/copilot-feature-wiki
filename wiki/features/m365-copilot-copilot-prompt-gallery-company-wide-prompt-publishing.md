@@ -105,15 +105,17 @@ changes:
     note: "Corrected the Graph role-assignment permission to cover delegated access and custom roles, removed an unsupported note on a separate delegated-publishing item, extended the publish path to Publish and trimmed checklist steps without table rows."
   - date: "2026-11-28"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 63 statements confirmed"
+  - date: "2026-12-02"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 74 statements confirmed"
 version: 2
 verification:
   status: "verified"
-  date: "2026-11-28"
+  date: "2026-12-02"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 63
-  confirmed: 63
+  claims: 74
+  confirmed: 74
   unconfirmed: 0
   contradicted: 0
   attempts: 0

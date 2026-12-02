@@ -1,0 +1,838 @@
+{
+  "slug": "sharepoint-content-security-policy-control-in-tenant-administration",
+  "roadmapId": 485797,
+  "title": "SharePoint: Content Security Policy and trusted script sources for modern pages",
+  "status": "held",
+  "date": "2026-12-02",
+  "version": 1,
+  "model": "gpt-6.1-sol",
+  "engine": "copilot",
+  "attempts": 1,
+  "standard": "8d9ea11d6387",
+  "writerStandard": "09a7e0bf2292",
+  "verifierVerdict": "hold",
+  "notes": [
+    "claim 61: severity blocker on a rationale: impact rating lowered to minor; ratings are judgements and cannot hold a page"
+  ],
+  "hold": {
+    "reason": "failed",
+    "since": "2026-12-02",
+    "reasons": [
+      "1 blocking finding (claim 24)"
+    ]
+  },
+  "counts": {
+    "claims": 63,
+    "confirmed": 59,
+    "unconfirmed": 1,
+    "contradicted": 3,
+    "blocker": 1,
+    "major": 1,
+    "minor": 3
+  },
+  "summary": "Hold: the briefing incorrectly says dynamic script loading always breaks under enforcement, although Microsoft documents allowing those scripts through trusted sources. It also says pages without custom solutions are unaffected, despite Microsoft's documented browser-extension impact. The listed commands, admin paths and roadmap details are supported.",
+  "claims": [
+    {
+      "n": 1,
+      "where": "front matter: status; What's changing",
+      "type": "record",
+      "claim": "The roadmap status is Launched.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"status\": \"Launched\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 2,
+      "where": "front matter: targetDate; What's changing",
+      "type": "record",
+      "claim": "The roadmap target is March CY2025.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"targetDate\": \"March CY2025\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 3,
+      "where": "front matter: previewDate",
+      "type": "record",
+      "claim": "The roadmap supplies no preview date.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"previewDate\": null",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 4,
+      "where": "front matter: releasePhase; What's changing",
+      "type": "record",
+      "claim": "The release phases are General Availability and Targeted Release.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"releasePhase\": [\"General Availability\", \"Targeted Release\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 5,
+      "where": "front matter: clouds; Scope",
+      "type": "record",
+      "claim": "The roadmap lists Worldwide (Standard Multi-Tenant), GCC, GCC High and DoD.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\", \"GCC\", \"GCC High\", \"DoD\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 6,
+      "where": "front matter: platforms; Scope",
+      "type": "record",
+      "claim": "The roadmap platform is Desktop.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"platforms\": [\"Desktop\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 7,
+      "where": "What's changing: roadmap description",
+      "type": "record",
+      "claim": "The roadmap describes tenant administrators enabling enforcement through SharePoint Online Management Shell.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Tenant Administrators can also enforce browsers to only load scripts from allowed sources. This behavior can be enabled using SharePoint Online Management Shell.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 8,
+      "where": "summary; What's changing",
+      "type": "behaviour",
+      "claim": "SharePoint sends browser CSP rules and appends the tenant's trusted script locations to the CSP header.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/dev/spfx/content-securty-policy-trusted-script-sources",
+      "quote": "SharePoint Online will append supported locations listed in the Trusted Script Sources area of the SharePoint Online Admin Center in the CSP header so that script can be loaded from these locations.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 9,
+      "where": "What's changing: SPFx definition",
+      "type": "behaviour",
+      "claim": "SharePoint Framework is the model for custom web parts and extensions.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/dev/spfx/enterprise-guidance",
+      "quote": "The SharePoint Framework extends the SharePoint user interface with client-side web parts and extensions.",
+      "severity": "minor",
+      "fix": "Add https://learn.microsoft.com/sharepoint/dev/spfx/enterprise-guidance to sources for the SPFx definition."
+    },
+    {
+      "n": 10,
+      "where": "What's changing: packaged scripts",
+      "type": "default",
+      "claim": "Scripts included in SPFx packages and hosted in SharePoint are allowed by default.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/dev/spfx/content-securty-policy-trusted-script-sources",
+      "quote": "By default, SharePoint Online is configured to allow the browser to load scripts used to implement SharePoint Online. This includes scripts from custom SPFx solutions that include scripts in the *.sppkg deployment packages.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 11,
+      "where": "What's changing: external script sources",
+      "type": "behaviour",
+      "claim": "External script locations must be allowed by the CSP rules to load under enforcement.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/dev/spfx/content-securty-policy-trusted-script-sources",
+      "quote": "If the CSP restrictions allow the location of the script to be loaded by the browser, the browser proceeds with the request. However, if CSP rules to not allow the location, the browser doesn't load the script",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 12,
+      "where": "summary; What's changing; Risk assessment; rationale: risk",
+      "type": "behaviour",
+      "claim": "Inline scripts are blocked when CSP is enforced.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/dev/spfx/content-securty-policy-trusted-script-sources",
+      "quote": "If your SPFx solutions use inline script, then the recommended approach is to move the inline script into a script file, as inline script will be blocked by the Content Security Policy (CSP) in SharePoint Online.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 13,
+      "where": "What's changing; Risk assessment: Autonomy & actions",
+      "type": "behaviour",
+      "claim": "Installing an SPFx solution automatically adds its cdnBasePath and externals locations to trusted script sources.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/dev/spfx/content-securty-policy-trusted-script-sources",
+      "quote": "When the SPFx solution is installed in a site, SharePoint Online will add the value set in the project's cdnBasePath and externals to the new Trusted script sources in the SharePoint Online Admin Center.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 14,
+      "where": "What's changing: existing tenant app catalog",
+      "type": "behaviour",
+      "claim": "Script sources for solutions already in the tenant app catalog were added at CSP rollout.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/dev/spfx/content-securty-policy-trusted-script-sources",
+      "quote": "When rolling out CSP, all scripts sources for solutions in the tenant app catalog were added as trusted source, which could have led to too many or redundant script sources.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 15,
+      "where": "What's changing: violation reporting",
+      "type": "behaviour",
+      "claim": "CSP violations appear in the browser console.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/dev/spfx/content-securty-policy-trusted-script-sources",
+      "quote": "When the browser requests a script that violates the SharePoint Online CSP settings, it will display a message in the browser's console and log it to Microsoft Purview.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 16,
+      "where": "What's changing; Why it matters; controls[3].note; Governance guidance",
+      "type": "behaviour",
+      "claim": "Purview logs CSP violations as ViolatedContentSecurityPolicy, with DocumentUrl and BlockedUrl identifying the page and script.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/dev/spfx/content-securty-policy-trusted-script-sources",
+      "quote": "Activity - operation names value ViolatedContentSecurityPolicy ... DocumentUrl: This indicates the page in the SharePoint Online site where the CSP violation occurred. ... BlockedUrl: This indicates the URL of the script that violated the CSP configuration",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 17,
+      "where": "What's changing; Scope: Pages",
+      "type": "applicability",
+      "claim": "CSP is enforced on modern, non-classic pages, not SPFx web parts hosted on classic pages.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/dev/spfx/content-securty-policy-trusted-script-sources",
+      "quote": "CSP is only enforced for scripts on non-classic pages; for example, a SharePoint SPFx web part hosted on a classic wiki page will not have policies applied.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 18,
+      "where": "What's changing; Scope: Pages",
+      "type": "applicability",
+      "claim": "CSP does not apply to SharePoint Add-ins.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/dev/spfx/content-securty-policy-trusted-script-sources",
+      "quote": "Does CSP apply to the retired SharePoint Add-Ins? No, CSP does not apply to Add-Ins.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 19,
+      "where": "front matter: defaultState; Why it matters; rationale: risk",
+      "type": "default",
+      "claim": "CSP arrives on by default, with reporting rolled out and enforcement scheduled without requiring an administrator to enable it.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/dev/spfx/content-securty-policy-trusted-script-sources",
+      "quote": "Content Security Policy (CSP) is currently rolled out in SharePoint Online in reporting mode and thus not impacting solutions; the enforcement of Content Security Policy (CSP) will start from March 1, 2026.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 20,
+      "where": "What's changing; Open questions",
+      "type": "date",
+      "claim": "Microsoft's CSP documentation schedules enforcement from March 1, 2026.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/dev/spfx/content-securty-policy-trusted-script-sources",
+      "quote": "the enforcement of Content Security Policy (CSP) will start from March 1, 2026.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 21,
+      "where": "What's changing; Open questions",
+      "type": "date",
+      "claim": "Microsoft documents a 90-day enforcement delay until June 1, 2026.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/dev/spfx/content-securty-policy-trusted-script-sources",
+      "quote": "you can delay the enforcement by 90 days, until June 1, 2026, using SPO Management Shell",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 22,
+      "where": "What's changing: delay command",
+      "type": "command",
+      "claim": "Set-SPOTenant -DelayContentSecurityPolicyEnforcement $true sets the documented enforcement delay.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/microsoft.online.sharepoint.powershell/set-spotenant",
+      "quote": "This parameter allows administrators to delay the enforcement of Content Security Policy checking from March 1, 2026 to June 1, 2026. ... True - The Content Security Enforcement checking will start from June 1, 2026.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 23,
+      "where": "What's changing; Governance guidance; Open questions",
+      "type": "behaviour",
+      "claim": "The CSP page still contains reporting-only and no-blocking notes despite its passed enforcement dates.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/dev/spfx/content-securty-policy-trusted-script-sources",
+      "quote": "Content Security Policy (CSP) is currently rolling out in SharePoint Online; no scripts are currently being blocked. CSP violations are only being logged at this time.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 24,
+      "where": "Why it matters; Risk assessment: Change & support",
+      "type": "behaviour",
+      "claim": "Any custom solution using SPComponentLoader.loadScript or dynamic script loading stops running that script under enforcement.",
+      "status": "contradicted",
+      "source": "https://learn.microsoft.com/sharepoint/dev/spfx/content-securty-policy-trusted-script-sources",
+      "quote": "If your SPFx solution loads scripts any other way, you'll need to manually add an entry to the Trusted script sources.",
+      "severity": "blocker",
+      "fix": "In Why it matters replace the breakage sentence with 'Under enforcement, dynamically loaded scripts are blocked if their locations are not allowed by CSP; inline scripts, including those added through the community Script Editor web part, are blocked.' In Change & support replace the first sentence with 'Inline scripts and dynamically loaded scripts from locations not allowed by CSP break under enforcement.' See https://learn.microsoft.com/sharepoint/dev/spfx/content-securty-policy-trusted-script-sources."
+    },
+    {
+      "n": 25,
+      "where": "Risk assessment: Data exposure",
+      "type": "behaviour",
+      "claim": "CSP reads no content and introduces no new data access.",
+      "status": "unsupported",
+      "source": null,
+      "quote": "Searched: 'SharePoint Content Security Policy reads content data SPComponentLoader loadScript trusted sources'; read the CSP feature page. It describes browser script-location checks, not an explicit guarantee about reading no content or all data access.",
+      "severity": "major",
+      "fix": "Replace 'No new data access. CSP limits which scripts a modern page may load; it reads no content.' with 'CSP instructs the browser which script locations it may load.'"
+    },
+    {
+      "n": 26,
+      "where": "Risk assessment: Data exposure",
+      "type": "behaviour",
+      "claim": "A broad trusted location permits scripts from that location across the tenant's modern pages.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/dev/spfx/content-securty-policy-trusted-script-sources",
+      "quote": "If you want to allow all scripts in a specific domain (cdn.jsdelivr.net), then use https://cdn.jsdelivr.net, https://cdn.jsdelivr.net/ or cdn.jsdelivr.net.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 27,
+      "where": "Risk assessment: Data exposure",
+      "type": "behaviour",
+      "claim": "The trusted list rejects overly permissive expressions including * and 'unsafe-inline'.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/dev/spfx/content-securty-policy-trusted-script-sources",
+      "quote": "CSP expressions that are too permissive such as *, *.domain, 'unsafe-inline', 'wasm-unsafe-eval' and 'strict-dynamic' are not allowed.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 28,
+      "where": "Why it matters; Risk assessment: Security & identity",
+      "type": "behaviour",
+      "claim": "CSP helps defend against cross-site scripting and code injection.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/dev/spfx/content-securty-policy-trusted-script-sources",
+      "quote": "Content Security Policy (CSP) is a security feature that helps prevent against various attack vectors, including cross-site scripting (XSS), clickjacking, and other code injection attacks.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 29,
+      "where": "Risk assessment: Security & identity",
+      "type": "behaviour",
+      "claim": "Browser extensions injecting CSP-incompliant inline scripts can be blocked, generate audit entries and malfunction.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/dev/spfx/content-securty-policy-trusted-script-sources",
+      "quote": "If a browser extension rewrites the page HTML by adding CSP incompliant script then that will get blocked, leading to an entry in the Audit log and most likely functional issues in the browser extension.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 30,
+      "where": "Risk assessment: Autonomy & actions; Governance guidance",
+      "type": "behaviour",
+      "claim": "The Status column identifies automatically imported external-CDN solution sources as Imported from app catalog.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/dev/spfx/content-securty-policy-trusted-script-sources",
+      "quote": "If it was automatically added from a SPFx solution that implements Option 1: Deploy SPFx Scripts to an External CDN, the column states Imported from app catalog.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 31,
+      "where": "Risk assessment: Change & support; Governance guidance",
+      "type": "behaviour",
+      "claim": "Script Editor web part scripts do not execute under enforcement, but its added HTML still works.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/dev/spfx/content-securty-policy-trusted-script-sources",
+      "quote": "The community Script Editor web part and its variations also use an inline script whenever the user adds a script on a page via the web part. Added script will not execute, added HTML will still work.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 32,
+      "where": "controls[1].note; Risk assessment; Cost and licensing; Open questions",
+      "type": "behaviour",
+      "claim": "Trusted Script Sources has a maximum of 300 entries.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/dev/spfx/content-securty-policy-trusted-script-sources",
+      "quote": "The maximum number of entries in the Trusted Script Sources is 300.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 33,
+      "where": "Risk assessment: Change & support; Open questions",
+      "type": "behaviour",
+      "claim": "Reaching the 300-entry limit can affect app catalog uploads, particularly with unique sources per build.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/dev/spfx/content-securty-policy-trusted-script-sources",
+      "quote": "when the 300 limit is reached, uploading new solutions to your app catalog can be impacted. If you're using an automated deployment system with unique script sources per build, then the 300 limit can be reached soon.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 34,
+      "where": "Risk assessment: Change & support; Open questions",
+      "type": "behaviour",
+      "claim": "Automatically added cdnBasePath entries lacking a trailing slash need a manual slash correction, with automatic correction described as future work.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/dev/spfx/content-securty-policy-trusted-script-sources",
+      "quote": "When you've configured the cdnBasePath without a trailing slash, then the added entry in Trusted script sources needs to be updated by adding the trailing slash. In the future, this will happen automatically",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 35,
+      "where": "front matter: licensing.model; Cost and licensing; rationale: cost",
+      "type": "licensing",
+      "claim": "The feature is an included SharePoint option, with the admin center and Management Shell available across plans including SharePoint.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/office365/servicedescriptions/sharepoint-online-service-description/sharepoint-online-service-description",
+      "quote": "the following table lists the major features available across all plans ... that include SharePoint, and all SharePoint standalone plans. ... SharePoint admin center and SharePoint Online Management Shell",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 36,
+      "where": "Cost and licensing: Licence",
+      "type": "licensing",
+      "claim": "Organisations with Frontline workers need at least one Enterprise user to access the SharePoint admin center.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/office365/servicedescriptions/sharepoint-online-service-description/sharepoint-online-service-description",
+      "quote": "SharePoint admin center and SharePoint Online Management Shell: organizations with Frontline workers need at least one Enterprise user to access the admin center",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 37,
+      "where": "front matter: licensing.notes; Cost and licensing",
+      "type": "absence",
+      "claim": "No licensing requirement specific to CSP is published.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'SharePoint Content Security Policy licensing price meter charge'; read the CSP feature page and SharePoint service description. Neither names a CSP-specific licence, and search returned no relevant requirement.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 38,
+      "where": "front matter: licensing.notes; Cost and licensing: Meter",
+      "type": "absence",
+      "claim": "No meter or charge specific to this feature is published.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'SharePoint Content Security Policy licensing price meter charge'; read the CSP feature page, service description and returned billing excerpts. No CSP meter or charge was stated; Embedded and document-processing meters describe other services.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 39,
+      "where": "controls[1].note; Scope: Multi-Geo",
+      "type": "behaviour",
+      "claim": "CSP configuration is unique to each geo in multi-geo environments.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/microsoft.online.sharepoint.powershell/add-spocontentsecuritypolicy",
+      "quote": "In multi-geo environments, Content Security Policy configuration is unique to each geo.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 40,
+      "where": "controls[0].note; Scope: Roles",
+      "type": "role",
+      "claim": "Set-SPOTenant requires a SharePoint Online administrator.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/microsoft.online.sharepoint.powershell/set-spotenant",
+      "quote": "You must be a SharePoint Online administrator to run the cmdlet.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 41,
+      "where": "Scope: Testing; Governance guidance: Before rollout",
+      "type": "behaviour",
+      "claim": "The csp=enforce page URL parameter tests CSP-enforced behaviour.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/dev/spfx/content-securty-policy-trusted-script-sources",
+      "quote": "verify your application's behavior by adding the csp=enforce URL parameter to the page containing the SPFx solution you want to test.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 42,
+      "where": "Scope: Testing",
+      "type": "behaviour",
+      "claim": "The csp=report URL parameter uses reporting mode.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/dev/spfx/content-securty-policy-trusted-script-sources",
+      "quote": "To enforce CSP in reporting mode, use csp=report.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 43,
+      "where": "controls[0].ui; Governance controls",
+      "type": "absence",
+      "claim": "No admin UI control for enabling CSP enforcement is documented.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'SharePoint Content Security Policy enforcement resync admin center UI Script sources setting'; read the CSP page and returned excerpts. They document enforcement with ContentSecurityPolicyEnforcement in SPO Management Shell, not an admin UI toggle.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 44,
+      "where": "controls[0].api",
+      "type": "command",
+      "claim": "Set-SPOTenant -ContentSecurityPolicyEnforcement $true enables CSP enforcement.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/microsoft.online.sharepoint.powershell/set-spotenant",
+      "quote": "-ContentSecurityPolicyEnforcement: Controls whether content security policy is enabled. PARAMVALUE: True | False",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 45,
+      "where": "controls[1].ui",
+      "type": "admin-path",
+      "claim": "SharePoint admin center > Advanced > Script sources > Add source adds a trusted script source.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/dev/spfx/content-securty-policy-trusted-script-sources",
+      "quote": "SharePoint Online Admin Center > Advanced > Script sources. ... Add a new entry by selecting Add source, or select and edit an existing entry.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 46,
+      "where": "controls[1].api",
+      "type": "command",
+      "claim": "Add-SPOContentSecurityPolicy -Source <String> adds a source to the CSP configuration.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/microsoft.online.sharepoint.powershell/add-spocontentsecuritypolicy",
+      "quote": "Add-SPOContentSecurityPolicy [-Source] <String> [<CommonParameters>] ... Adds a source to the Content Security Policy configuration.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 47,
+      "where": "controls[2].ui; Governance controls",
+      "type": "absence",
+      "claim": "No admin UI control for resynchronising automatically added CSP sources is documented.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'SharePoint Content Security Policy enforcement resync admin center UI Script sources setting'; read the CSP page and returned excerpts. Resync is documented through ResyncContentSecurityPolicyConfigurationEntries in SPO Management Shell, not an admin UI.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 48,
+      "where": "controls[2].api",
+      "type": "command",
+      "claim": "Set-SPOTenant -ResyncContentSecurityPolicyConfigurationEntries $true triggers synchronisation for tenant app catalog sources.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/microsoft.online.sharepoint.powershell/set-spotenant",
+      "quote": "-ResyncContentSecurityPolicyConfigurationEntries ... When set to True, forces a sync of Content Security Policy sources for SharePoint Framework components in the tenant application catalog.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 49,
+      "where": "controls[3].ui",
+      "type": "admin-path",
+      "claim": "Microsoft Purview portal > Audit > Search is the route to search CSP violations.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/dev/spfx/content-securty-policy-trusted-script-sources",
+      "quote": "navigate to the Audit solution in Microsoft Purview ... From the Search page, search for the Activity - friendly names value Violated Content Security Policy",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 50,
+      "where": "controls[3].api",
+      "type": "command",
+      "claim": "Search-UnifiedAuditLog -StartDate <ExDateTime> -EndDate <ExDateTime> -Operations ViolatedContentSecurityPolicy searches for CSP violation events.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/search-unifiedauditlog",
+      "quote": "Search-UnifiedAuditLog -EndDate <ExDateTime> -StartDate <ExDateTime> ... [-Operations <String[]>] ... The Operations parameter filters the log entries by operation.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 51,
+      "where": "controls[2].note; Governance guidance: After rollout",
+      "type": "behaviour",
+      "claim": "Resynchronisation can take up to 24 hours.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/microsoft.online.sharepoint.powershell/set-spotenant",
+      "quote": "The sync may take up to 24 hours to complete.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 52,
+      "where": "controls[2].note; Governance controls",
+      "type": "behaviour",
+      "claim": "The resync never deletes manually added trusted sources.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/dev/spfx/content-securty-policy-trusted-script-sources",
+      "quote": "Manually added trusted sources will never be deleted by the sync job",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 53,
+      "where": "Governance controls: resync behaviour",
+      "type": "behaviour",
+      "claim": "Resync removes and re-adds automatically imported tenant app catalog sources, accounting for redundant sources.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/dev/spfx/content-securty-policy-trusted-script-sources",
+      "quote": "Trusted sources for solutions in the tenant app catalog will be automatically removed and added again by the sync job, taking in account previously added trusted source to avoid too many entries",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 54,
+      "where": "Governance controls: trusted list cmdlets",
+      "type": "command",
+      "claim": "Get-SPOContentSecurityPolicy lists trusted sources through SPO Management Shell.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/dev/spfx/content-securty-policy-trusted-script-sources",
+      "quote": "you can update the trusted script sources using the SharePoint Online (SPO) Management shell: ... # List current sources ... Get-SPOContentSecurityPolicy",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 55,
+      "where": "Governance controls: trusted list cmdlets",
+      "type": "command",
+      "claim": "Remove-SPOContentSecurityPolicy removes a trusted script source.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/dev/spfx/content-securty-policy-trusted-script-sources",
+      "quote": "# Remove a source ... Remove-SPOContentSecurityPolicy -Source \"https://cdn.host.com/source/\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 56,
+      "where": "Governance controls: persistence",
+      "type": "command",
+      "claim": "The CSP page requires reading the corresponding Get-SPOTenant property after its Set-SPOTenant changes to persist the setting.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/dev/spfx/content-securty-policy-trusted-script-sources",
+      "quote": "# IMPORTANT: List the applied setting again as mandatory step to correctly persist the setting (will be fixed)\n(Get-SPOTenant).ContentSecurityPolicyEnforcement",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 57,
+      "where": "controls[0].note; Governance controls; Open questions",
+      "type": "command",
+      "claim": "Set-SPOTenant also documents EnforceContentSecurityPolicyConfiguration, with default False, as enforcing CSP violations when True.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/microsoft.online.sharepoint.powershell/set-spotenant",
+      "quote": "-EnforceContentSecurityPolicyConfiguration ... When set to True Content Security Policy violations will be enforced. ... Default value: False",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 58,
+      "where": "Governance controls: site collection app catalogs",
+      "type": "behaviour",
+      "claim": "Site collection app catalog solutions were not processed to pre-populate script sources at rollout.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/dev/spfx/content-securty-policy-trusted-script-sources",
+      "quote": "Solutions in site collection app catalogs were not processed for pre-populating script URL's.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 59,
+      "where": "Governance controls: site collection app catalogs",
+      "type": "behaviour",
+      "claim": "Deploying or updating site collection app catalog solutions adds their declared script URLs when not already covered.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/dev/spfx/content-securty-policy-trusted-script-sources",
+      "quote": "When users deploy new/updated solutions to the site collection app catalogs then those URLs will get pre-added (if there where in the solution and if there was not yet a valid trusted source covering this URL).",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 60,
+      "where": "Governance controls: list view cache",
+      "type": "behaviour",
+      "claim": "List view pages may need a cache refresh before new CSP headers apply.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/dev/spfx/content-securty-policy-trusted-script-sources",
+      "quote": "Lists and libraries are performance optimized and heavily depend on local cach,e which can result in new CSP headers not getting applied without a cache refresh.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 61,
+      "where": "rationale: impact",
+      "type": "behaviour",
+      "claim": "Pages without custom SPFx or Script Editor code are not affected.",
+      "status": "contradicted",
+      "source": "https://learn.microsoft.com/sharepoint/dev/spfx/content-securty-policy-trusted-script-sources",
+      "quote": "If you've confirmed there are no SharePoint SPFx solutions loaded on the page ... If a browser extension rewrites the page HTML by adding CSP incompliant script then that will get blocked",
+      "severity": "minor",
+      "fix": "Remove '; pages without such code are not affected' from the impact rationale. The documented browser-extension exception is already covered in Risk assessment."
+    },
+    {
+      "n": 62,
+      "where": "Governance guidance: Before rollout",
+      "type": "consistency",
+      "claim": "Every control the governance checklist tells readers to configure or check appears in the controls table.",
+      "status": "contradicted",
+      "source": "page",
+      "quote": "Test key pages with the csp=enforce URL parameter before relying on them under enforcement. ... Table rows: tenant enforcement, trusted script sources, source resync, violation audit.",
+      "severity": "minor",
+      "fix": "The checklist's page-level csp=enforce testing control has no corresponding table row. Remove that checklist bullet; the documented testing explanation can remain in Scope."
+    },
+    {
+      "n": 63,
+      "where": "Governance guidance: At rollout",
+      "type": "behaviour",
+      "claim": "Trusted sources can specify an exact script URL or a folder URL, with a trailing slash required for the folder form.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/dev/spfx/content-securty-policy-trusted-script-sources",
+      "quote": "The most secure way is to qualify the exact script you want load ... If you want to allow all scripts in a specific domain + folder ... then use https://cdn.jsdelivr.net/npm/. Note the trailing slash!",
+      "severity": null,
+      "fix": null
+    }
+  ],
+  "precheck": {
+    "at": "2026-12-02T14:20:32.440Z",
+    "summary": {
+      "links": 6,
+      "unreachable": 0,
+      "uiPaths": 2,
+      "uiPathsWithMissingWords": 0,
+      "apiCalls": 4,
+      "apiCallsNotOnPage": 0,
+      "roadmapDrift": 0
+    },
+    "linkChecks": [
+      {
+        "url": "https://learn.microsoft.com/sharepoint/dev/spfx/content-securty-policy-trusted-script-sources",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/powershell/module/microsoft.online.sharepoint.powershell/set-spotenant",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/powershell/module/microsoft.online.sharepoint.powershell/add-spocontentsecuritypolicy",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/powershell/module/exchangepowershell/search-unifiedauditlog",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/office365/servicedescriptions/sharepoint-online-service-description/sharepoint-online-service-description",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://www.microsoft.com/microsoft-365/roadmap?id=485797",
+        "ok": true,
+        "status": 200
+      }
+    ],
+    "controlChecks": [
+      {
+        "index": 0,
+        "side": "api",
+        "governs": "Whether browsers block scripts that the Content Security Policy does not allow",
+        "docs": "https://learn.microsoft.com/powershell/module/microsoft.online.sharepoint.powershell/set-spotenant",
+        "reachable": true,
+        "token": "Set-SPOTenant",
+        "found": true
+      },
+      {
+        "index": 1,
+        "side": "ui",
+        "governs": "Which external script sources modern pages may load",
+        "docs": "https://learn.microsoft.com/sharepoint/dev/spfx/content-securty-policy-trusted-script-sources",
+        "reachable": true,
+        "segments": [
+          "Advanced",
+          "Script sources",
+          "Add source"
+        ],
+        "missing": []
+      },
+      {
+        "index": 1,
+        "side": "api",
+        "governs": "Which external script sources modern pages may load",
+        "docs": "https://learn.microsoft.com/powershell/module/microsoft.online.sharepoint.powershell/add-spocontentsecuritypolicy",
+        "reachable": true,
+        "token": "Add-SPOContentSecurityPolicy",
+        "found": true
+      },
+      {
+        "index": 2,
+        "side": "api",
+        "governs": "Resync of script sources added automatically from the tenant app catalog",
+        "docs": "https://learn.microsoft.com/powershell/module/microsoft.online.sharepoint.powershell/set-spotenant",
+        "reachable": true,
+        "token": "Set-SPOTenant",
+        "found": true
+      },
+      {
+        "index": 3,
+        "side": "ui",
+        "governs": "Audit record of Content Security Policy violations on SharePoint pages",
+        "docs": "https://learn.microsoft.com/sharepoint/dev/spfx/content-securty-policy-trusted-script-sources",
+        "reachable": true,
+        "segments": [
+          "Audit",
+          "Search"
+        ],
+        "missing": []
+      },
+      {
+        "index": 3,
+        "side": "api",
+        "governs": "Audit record of Content Security Policy violations on SharePoint pages",
+        "docs": "https://learn.microsoft.com/powershell/module/exchangepowershell/search-unifiedauditlog",
+        "reachable": true,
+        "token": "Search-UnifiedAuditLog",
+        "found": true
+      }
+    ],
+    "roadmapDrift": []
+  },
+  "history": []
+}

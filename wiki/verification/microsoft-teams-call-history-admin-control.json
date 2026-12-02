@@ -1,0 +1,495 @@
+{
+  "slug": "microsoft-teams-call-history-admin-control",
+  "roadmapId": 503106,
+  "title": "Microsoft Teams: admin control over whether Teams calls and meetings appear in iPhone call logs",
+  "status": "held",
+  "date": "2026-12-02",
+  "version": 1,
+  "model": "gpt-6.1-sol",
+  "engine": "copilot",
+  "attempts": 1,
+  "standard": "8d9ea11d6387",
+  "writerStandard": "09a7e0bf2292",
+  "verifierVerdict": "hold",
+  "notes": [
+    "claim 36: severity blocker on a rationale: impact rating lowered to minor; ratings are judgements and cannot hold a page"
+  ],
+  "hold": {
+    "reason": "failed",
+    "since": "2026-12-02",
+    "reasons": [
+      "1 blocking finding (claim 28)"
+    ]
+  },
+  "counts": {
+    "claims": 37,
+    "confirmed": 34,
+    "unconfirmed": 2,
+    "contradicted": 1,
+    "blocker": 1,
+    "major": 1,
+    "minor": 1
+  },
+  "summary": "Hold: the impact rationale promises that users notice changes only after administrator action, although the control's default is not documented. The blanket statement that no administrator role is documented also overlooks Microsoft's published Teams Administrator permissions.",
+  "claims": [
+    {
+      "n": 1,
+      "where": "title; summary; What's changing; controls[0].governs; Governance controls; rationale: impact",
+      "type": "record",
+      "claim": "The roadmap describes a Teams administrator control over whether Teams meetings and calls appear in users' iPhone call logs.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Teams admins can now control whether Teams meetings and calls appear in users’ iPhone call logs.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 2,
+      "where": "front matter: products",
+      "type": "record",
+      "claim": "The roadmap product is Microsoft Teams.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"products\": [\"Microsoft Teams\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 3,
+      "where": "front matter: status; summary; What's changing; Scope; controls[0].note; changes",
+      "type": "record",
+      "claim": "The roadmap item is marked Launched.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"status\": \"Launched\", \"statusKey\": \"launched\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 4,
+      "where": "front matter: releasePhase; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap release phase is General Availability.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"releasePhase\": [\"General Availability\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 5,
+      "where": "front matter: targetDate; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap target is October CY2025.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"targetDate\": \"October CY2025\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 6,
+      "where": "front matter: previewDate",
+      "type": "record",
+      "claim": "The roadmap has no preview date.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"previewDate\": null",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 7,
+      "where": "front matter: platforms; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap lists iOS as the platform.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"platforms\": [\"iOS\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 8,
+      "where": "front matter: clouds; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap lists Worldwide (Standard Multi-Tenant).",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"Worldwide (Standard Multi-Tenant)\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 9,
+      "where": "front matter: clouds; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap lists GCC.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"GCC\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 10,
+      "where": "front matter: clouds; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap lists GCC High.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"GCC High\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 11,
+      "where": "front matter: clouds; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap lists DoD.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"DoD\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 12,
+      "where": "front matter: roadmapModified",
+      "type": "record",
+      "claim": "The roadmap modification timestamp is 2026-03-13T22:00:48.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"modified\": \"2026-03-13T22:00:48\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 13,
+      "where": "front matter: defaultState; summary; What's changing; Why it matters; Open questions",
+      "type": "default",
+      "claim": "The default state of the iPhone call log control is not stated.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Teams iPhone call logs admin control 503106 policy default CallKit'; 'Teams iPhone call logs default policy'. Read settings-policies-reference, Set-CsTeamsCallingPolicy, Set-CsTeamsMobilityPolicy and configure-teams-mobile; none states this control's default.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 14,
+      "where": "front matter: licensing.model; licensing.notes; rationale: cost",
+      "type": "licensing",
+      "claim": "The licensing model is included under the existing Teams entitlement, with no feature-specific requirement published.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/cloud-voice-landing-page",
+      "quote": "All users licensed for Teams can make calls to other Teams users.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 15,
+      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
+      "type": "licensing",
+      "claim": "All users licensed for Teams can make calls to other Teams users.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/cloud-voice-landing-page",
+      "quote": "All users licensed for Teams can make calls to other Teams users.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 16,
+      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
+      "type": "absence",
+      "claim": "Microsoft has not published a licence requirement specific to this call log control.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Teams iOS call logs license'; 'Teams iOS call history admin control licensing price meter prerequisites role default policy existing logs'. Read cloud-voice-landing-page and Teams Phone licensing/calling-feature search excerpts; no specific requirement found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 17,
+      "where": "Cost and licensing: Meter; rationale: cost",
+      "type": "absence",
+      "claim": "No meter is documented for this control.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Teams iOS call history admin control licensing price meter prerequisites role default policy existing logs'. Read cloud-voice-landing-page and licensing search results; none identifies a meter for controlling iPhone call log entries.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 18,
+      "where": "controls[0].ui and controls[0].api; summary; Governance controls; Governance guidance",
+      "type": "absence",
+      "claim": "No admin UI path or automation operation for the iPhone call log control is documented.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Teams iPhone call logs admin control 503106 policy default CallKit'; 'Teams native call history admin'. Read settings-policies-reference, Set-CsTeamsCallingPolicy, Set-CsTeamsMobilityPolicy, Set-CsTeamsMeetingPolicy and configure-teams-mobile; no matching control.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 19,
+      "where": "What's changing; Governance guidance; Open questions",
+      "type": "absence",
+      "claim": "Microsoft has not documented which policy holds this setting.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Teams iPhone call logs admin control 503106 policy default CallKit'; 'iOS CallKit policy Teams client configuration'. Read settings-policies-reference and calling, mobility and meeting policy cmdlet references; no holding policy found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 20,
+      "where": "What's changing",
+      "type": "absence",
+      "claim": "Microsoft has not documented the values the setting takes.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Teams iPhone call logs default policy'; 'Teams iPhone call logs admin control 503106 policy default CallKit'. Read settings-policies-reference, calling and mobility cmdlet references and configure-teams-mobile; no parameter or values found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 21,
+      "where": "What's changing; Risk assessment: Change & support; Open questions",
+      "type": "absence",
+      "claim": "Microsoft has not stated whether changing the setting affects existing iPhone call log entries.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Teams iPhone native call log admin policy license meter default role existing entries call history'; 'Teams iOS call history admin control licensing price meter prerequisites role default policy existing logs'. Read cited policy, Intune and release-note pages; no answer.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 22,
+      "where": "Why it matters; rationale: risk",
+      "type": "absence",
+      "claim": "No source found says this release changes existing iPhone behaviour without administrator action.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Teams iPhone call logs default policy'; 'Teams iPhone call logs admin control 503106 policy default CallKit'. Read roadmap, settings-policies-reference, teams-admin release notes and configure-teams-mobile; no arrival behaviour stated.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 23,
+      "where": "What's changing; Governance controls",
+      "type": "absence",
+      "claim": "The settings and policies reference has no iPhone call log setting, including in Calling policies and Mobility policies.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Teams call history admin control'. Opened settings-policies-reference; searched its text for iPhone, call log, call history, CallKit, Recents and native; read Calling policies and Mobility policies tables. No iPhone call log setting appears.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 24,
+      "where": "What's changing; Governance guidance: After rollout",
+      "type": "absence",
+      "claim": "The Teams admin release notes do not mention this control.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Teams call history admin control'. Opened officeupdates/teams-admin; searched its text for iPhone, call log, call history, CallKit, Recents and native. Its call-history entries concern other features, not the iPhone call log control.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 25,
+      "where": "Why it matters: first sentence; rationale: risk",
+      "type": "behaviour",
+      "claim": "The iPhone call log in question belongs to the phone's own Phone app rather than Teams.",
+      "status": "unsupported",
+      "source": null,
+      "quote": "Searched: 'Teams iPhone Phone app history'; 'iPhone Phone app call history'; 'Teams CallKit history'; 'iPhone call Recents Teams'. Read cited calling, Intune and policy pages and search excerpts; none identifies this control's log as the Phone app's log.",
+      "severity": "major",
+      "fix": "Remove the first sentence of Why it matters. In the risk rationale replace \"the iPhone's own call log, outside Teams\" with \"users' iPhone call logs\", matching the roadmap without adding an undocumented application or storage boundary."
+    },
+    {
+      "n": 26,
+      "where": "Risk assessment: Security & identity",
+      "type": "record",
+      "claim": "The roadmap describes no alteration to sign-in, permissions or identity.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Teams admins can now control whether Teams meetings and calls appear in users’ iPhone call logs.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 27,
+      "where": "Scope: Prerequisites",
+      "type": "absence",
+      "claim": "Prerequisites specific to this control are not stated.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Teams iOS call history admin control licensing price meter prerequisites role default policy existing logs'. Read roadmap, settings-policies-reference, configure-teams-mobile and cloud-voice-landing-page; no feature-specific prerequisites found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 28,
+      "where": "Scope: Who configures it; Governance controls: final sentence",
+      "type": "absence",
+      "claim": "Microsoft has not documented the administrator role needed to set the control.",
+      "status": "contradicted",
+      "source": "https://learn.microsoft.com/microsoftteams/using-admin-roles",
+      "quote": "Teams Administrator | Manage the Teams service, and manage and create Microsoft 365 Groups. | Everything in the Microsoft Teams admin center and associated PowerShell controls, including:",
+      "severity": "blocker",
+      "fix": "Replace the role-absence wording in Scope and Governance controls with: \"Microsoft documents Teams Administrator access to everything in the Teams admin center and associated PowerShell controls; the administrator account must have a valid Teams license.\" Cite https://learn.microsoft.com/microsoftteams/using-admin-roles. Retain the separate statement that this control's admin path is not documented."
+    },
+    {
+      "n": 29,
+      "where": "Governance controls: Set-CsTeamsCallingPolicy",
+      "type": "absence",
+      "claim": "Set-CsTeamsCallingPolicy lists no parameter for iPhone call logs.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Teams iPhone call logs admin control 503106 policy default CallKit'. Opened Set-CsTeamsCallingPolicy, read its full syntax and searched its reference text for iPhone, call log, call history, CallKit, Recents and native; no matching parameter.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 30,
+      "where": "Governance controls: Set-CsTeamsMobilityPolicy",
+      "type": "absence",
+      "claim": "Set-CsTeamsMobilityPolicy lists no parameter for iPhone call logs.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'iOS CallKit policy Teams client configuration'; 'Teams native call history admin'. Read the complete Set-CsTeamsMobilityPolicy reference; it documents mobile audio/video, dialer preference and links, but no iPhone call log parameter.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 31,
+      "where": "Governance controls: Intune guidance",
+      "type": "behaviour",
+      "claim": "Microsoft's Teams mobile Intune guidance documents account configuration.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/intune/app-management/configuration/configure-teams-mobile",
+      "quote": "Teams for iOS and Android on enrolled devices can be configured to only allow a single corporate account to be provisioned within the app.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 32,
+      "where": "Governance controls: Intune guidance",
+      "type": "behaviour",
+      "claim": "Microsoft's Teams mobile Intune guidance documents sign-in configuration keys.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/intune/app-management/configuration/configure-teams-mobile",
+      "quote": "You can simplify the sign-in experience on Teams for iOS and Android by pre-filling the domain name on the sign-in screen for users on shared and managed devices by applying the following policies:",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 33,
+      "where": "Governance controls: Intune guidance",
+      "type": "behaviour",
+      "claim": "Microsoft's Teams mobile Intune guidance documents notification configuration keys.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/intune/app-management/configuration/configure-teams-mobile",
+      "quote": "Under General configuration settings, set any of the notification keys to 1 to turn the feature ON for chat, channels, all other notifications or any of these combinations. And, set to 0 to turn off the feature.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 34,
+      "where": "Governance controls: Intune guidance",
+      "type": "absence",
+      "claim": "The cited Teams mobile Intune guidance documents no call log configuration key.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Teams call log Intune'; 'iOS CallKit policy Teams client configuration'. Read the complete configure-teams-mobile page: account restrictions, domain-less sign-in, notifications and multiple managed accounts; no call log key.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 35,
+      "where": "Scope: Users; Open questions",
+      "type": "record",
+      "claim": "The roadmap description names iPhone call logs and does not mention iPad or Android.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Teams admins can now control whether Teams meetings and calls appear in users’ iPhone call logs.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 36,
+      "where": "rationale: impact",
+      "type": "default",
+      "claim": "iPhone users of Teams notice a change only if the organisation changes what appears in their call log.",
+      "status": "unsupported",
+      "source": null,
+      "quote": "Searched: 'Teams iPhone call logs default policy'; 'Teams iPhone call logs admin control 503106 policy default CallKit'. Read roadmap, settings-policies-reference, calling and mobility references, Intune guidance and release notes; none promises no automatic change.",
+      "severity": "minor",
+      "fix": "Replace the impact rationale with: \"Low. The roadmap describes an administrator control for iPhone call logs; Microsoft has not stated its default or whether existing behaviour changes.\" Keep defaultState as unknown."
+    },
+    {
+      "n": 37,
+      "where": "What's changing: Microsoft Learn does not describe this feature yet; summary; changes",
+      "type": "absence",
+      "claim": "No Microsoft Learn documentation describing this particular control was found at the time of writing.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Teams iPhone call logs admin control 503106 policy default CallKit'; 'Teams call history admin control'; 'Teams native call history admin'. Read all six cited Learn pages and searched Set-CsTeamsMeetingPolicy; no documentation of this control found.",
+      "severity": null,
+      "fix": null
+    }
+  ],
+  "precheck": {
+    "at": "2026-12-02T14:20:26.290Z",
+    "summary": {
+      "links": 7,
+      "unreachable": 0,
+      "uiPaths": 0,
+      "uiPathsWithMissingWords": 0,
+      "apiCalls": 0,
+      "apiCallsNotOnPage": 0,
+      "roadmapDrift": 0
+    },
+    "linkChecks": [
+      {
+        "url": "https://www.microsoft.com/microsoft-365/roadmap?id=503106",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoftteams/settings-policies-reference",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamscallingpolicy",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmobilitypolicy",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoftteams/cloud-voice-landing-page",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/intune/app-management/configuration/configure-teams-mobile",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/officeupdates/teams-admin",
+        "ok": true,
+        "status": 200
+      }
+    ],
+    "controlChecks": [],
+    "roadmapDrift": []
+  },
+  "history": []
+}

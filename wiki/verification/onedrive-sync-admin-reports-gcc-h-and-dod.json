@@ -1,0 +1,1051 @@
+{
+  "slug": "onedrive-sync-admin-reports-gcc-h-and-dod",
+  "roadmapId": 496988,
+  "title": "OneDrive: sync health reports in the Microsoft 365 Apps admin center for GCC High and DoD",
+  "status": "held",
+  "date": "2026-12-02",
+  "version": 1,
+  "model": "gpt-6.1-sol",
+  "engine": "copilot",
+  "attempts": 1,
+  "standard": "8d9ea11d6387",
+  "writerStandard": "09a7e0bf2292",
+  "verifierVerdict": "hold",
+  "notes": [],
+  "hold": {
+    "reason": "failed",
+    "since": "2026-12-02",
+    "reasons": [
+      "2 blocking findings (claims 77, 78)"
+    ]
+  },
+  "counts": {
+    "claims": 81,
+    "confirmed": 77,
+    "unconfirmed": 1,
+    "contradicted": 3,
+    "blocker": 2,
+    "major": 1,
+    "minor": 2
+  },
+  "summary": "Hold: Microsoft documents that Graph Data Connect does not support national clouds, so exporting these reports is not an unresolved option for GCC High and DoD. Microsoft also publishes the government admin-center sign-in addresses that the briefing treats as unknown. The device controls and roadmap details are supported.",
+  "claims": [
+    {
+      "n": 1,
+      "where": "summary; What's changing",
+      "type": "record",
+      "claim": "Microsoft added OneDrive sync admin report support for GCC High and DoD.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"description\": \"We are adding support for the OneDrive Sync admin reports for the GCC-H and DoD environments.\"; \"status\": \"Launched\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 2,
+      "where": "front matter: status; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap status is Launched.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"status\": \"Launched\", \"statusKey\": \"launched\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 3,
+      "where": "front matter: releasePhase; What's changing; Scope",
+      "type": "record",
+      "claim": "The release phase is General Availability.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"releasePhase\": [\"General Availability\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 4,
+      "where": "front matter: clouds; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap lists GCC High and DoD.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"clouds\": [\"GCC High\", \"DoD\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 5,
+      "where": "front matter: platforms; What's changing",
+      "type": "record",
+      "claim": "The roadmap lists Desktop and Mac.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"platforms\": [\"Desktop\", \"Mac\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 6,
+      "where": "front matter: targetDate; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap target is August CY2025.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"targetDate\": \"August CY2025\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 7,
+      "where": "front matter: previewDate",
+      "type": "record",
+      "claim": "The record provides no preview date.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"previewDate\": null",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 8,
+      "where": "front matter: roadmapModified",
+      "type": "record",
+      "claim": "The roadmap modification timestamp is 2026-03-04T00:15:19.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"modified\": \"2026-03-04T00:15:19\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 9,
+      "where": "front matter: defaultState; summary; What's changing; Why it matters; rationale: risk",
+      "type": "default",
+      "claim": "Reporting is admin-opt-in: devices do not report unless the administrator enables EnableSyncAdminReports.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/use-group-policy",
+      "quote": "You must enable this setting on the devices you want to get reports from.\n\nIf you disable or don't configure this setting, OneDrive sync app device and health data won't appear in the admin reports.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 10,
+      "where": "controls[0].ui; Governance controls table",
+      "type": "admin-path",
+      "claim": "Group Policy Management Editor exposes the setting at Computer Configuration > Policies > Administrative Templates > OneDrive > Enable sync health reporting for OneDrive.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/use-group-policy",
+      "quote": "Under Computer Configuration\\Policies\\Administrative Templates\\OneDrive, navigate to Computer Configuration > Policies.\n\n### Enable sync health reporting for OneDrive",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 11,
+      "where": "controls[0].api; Governance controls table",
+      "type": "command",
+      "claim": "Setting [HKLM\\SOFTWARE\\Policies\\Microsoft\\OneDrive]\"EnableSyncAdminReports\"=dword:00000001 enables reporting for Windows devices.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/use-group-policy",
+      "quote": "Enabling this policy sets the following registry key value to 1:\n\n[HKLM\\SOFTWARE\\Policies\\Microsoft\\OneDrive]\"EnableSyncAdminReports\"=dword:00000001",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 12,
+      "where": "controls[1].ui; Governance controls table; Governance guidance",
+      "type": "admin-path",
+      "claim": "Intune provides Devices > Configuration > new policy > Windows 10 and later > Settings catalog > Add settings > OneDrive > Enable sync health reporting for OneDrive.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/sync-health",
+      "quote": "select Devices > Configuration\n8. Create a new policy, select Windows 10 and later or macOS for platform and Settings catalog for policy type.\n10. Select Add settings and then navigate to OneDrive\n11. Check the box for Enable sync health reporting for OneDrive",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 13,
+      "where": "controls[1].api; Governance controls table",
+      "type": "command",
+      "claim": "An elevated Command Prompt can enable reporting with reg.exe add HKLM\\Software\\Policies\\Microsoft\\OneDrive /v EnableSyncAdminReports /t REG_DWORD /d 1.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/sync-health",
+      "quote": "Run Command Prompt as an administrator, and then run the following command:\n\nreg.exe add HKLM\\Software\\Policies\\Microsoft\\OneDrive /v EnableSyncAdminReports /t REG_DWORD /d 1",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 14,
+      "where": "controls[2].ui; Governance controls table; Governance guidance",
+      "type": "admin-path",
+      "claim": "Intune provides Devices > Configuration > new policy > macOS > Settings catalog > Add settings > OneDrive > Enable sync health reporting for OneDrive.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/sync-health",
+      "quote": "select Devices > Configuration\n8. Create a new policy, select Windows 10 and later or macOS for platform and Settings catalog for policy type.\n10. Select Add settings and then navigate to OneDrive\n11. Check the box for Enable sync health reporting for OneDrive",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 15,
+      "where": "controls[2].api; Governance controls table; Governance guidance",
+      "type": "command",
+      "claim": "The standalone Mac edition enables reporting with the integer EnableSyncAdminReports value 1 in /Library/Preferences/com.microsoft.OneDrive.plist.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/deploy-and-configure-on-macos",
+      "quote": ".plist location | /Library/Preferences/com.microsoft.OneDrive.plist\n\n### EnableSyncAdminReports\nYou must enable this setting on the devices you want to get reports from.\n\n<key>EnableSyncAdminReports</key>\n<integer>1</integer>",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 16,
+      "where": "controls[2].note; Governance controls table; Scope; Governance guidance",
+      "type": "command",
+      "claim": "The Mac App Store edition uses /Library/Containers/com.microsoft.OneDrive-mac/Data/Library/Preferences/com.microsoft.OneDrive-mac.plist.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/deploy-and-configure-on-macos",
+      "quote": "| - | Standalone | Mac App Store |\n| .plist location | /Library/Preferences/com.microsoft.OneDrive.plist | /Library/Containers/com.microsoft.OneDrive-mac/Data/Library/Preferences/com.microsoft.OneDrive-mac.plist |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 17,
+      "where": "What's changing; Governance guidance; Open questions",
+      "type": "admin-path",
+      "claim": "The reports are the Microsoft 365 Apps admin center dashboard at Health > OneDrive Sync.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/sync-health",
+      "quote": "Go to Microsoft 365 Apps admin center ...\n3. From the left navigation menu, select Health > OneDrive Sync.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 18,
+      "where": "summary; What's changing; Why it matters",
+      "type": "behaviour",
+      "claim": "The dashboard shows sync errors on individual devices.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/sync-health",
+      "quote": "An icon and status in the Errors column indicate the state of each device.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 19,
+      "where": "summary; What's changing",
+      "type": "behaviour",
+      "claim": "The dashboard shows the sync app version of individual devices.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/sync-health",
+      "quote": "The dashboard provides you with sync health reports for ... checking the sync status and app version of individual devices",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 20,
+      "where": "summary; What's changing; Why it matters",
+      "type": "behaviour",
+      "claim": "Known Folder Move reporting tracks Desktop, Documents and Pictures folders moved into OneDrive.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/sync-health",
+      "quote": "Known Folder Move allows people to keep their Desktop, Documents, and Pictures folders protected by syncing them to the cloud with OneDrive.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 21,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "The dashboard has Overview, Devices and Issues tabs.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/sync-health",
+      "quote": "The Overview tab (the default view) ...\nThe Devices tab shows all users ...\nThe Issues tab shows you a list of OneDrive error messages",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 22,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "Overview summarizes devices with at least one sync issue.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/sync-health",
+      "quote": "The Overview tab (the default view) shows a summary of devices that have at least one sync issue",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 23,
+      "where": "What's changing; Why it matters; Governance guidance",
+      "type": "behaviour",
+      "claim": "The Known folders card shows Known Folder Move rollout progress.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/sync-health",
+      "quote": "If you're rolling out Known Folder Move for your organization, the Known folders card is a great way for you to monitor progress.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 24,
+      "where": "What's changing; Why it matters",
+      "type": "behaviour",
+      "claim": "The Sync app version card shows how many devices run the current OneDrive version.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/sync-health",
+      "quote": "Sync app version | Shows the number of devices running on the current version of OneDrive.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 25,
+      "where": "What's changing; Why it matters; Risk assessment; rationale: risk",
+      "type": "behaviour",
+      "claim": "The Devices tab displays user names.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/sync-health",
+      "quote": "| User | The name of the user |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 26,
+      "where": "What's changing; Why it matters; Risk assessment; rationale: risk",
+      "type": "behaviour",
+      "claim": "The Devices tab displays user email addresses.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/sync-health",
+      "quote": "| User email | The user's email address |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 27,
+      "where": "What's changing; Why it matters; Risk assessment; rationale: risk",
+      "type": "behaviour",
+      "claim": "The Devices tab displays device names.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/sync-health",
+      "quote": "| Device name | The device name |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 28,
+      "where": "What's changing; Risk assessment",
+      "type": "behaviour",
+      "claim": "The Devices tab displays device error status.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/sync-health",
+      "quote": "| Errors | The health status of a device |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 29,
+      "where": "What's changing; Risk assessment",
+      "type": "behaviour",
+      "claim": "The Devices tab identifies known folders moved to OneDrive.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/sync-health",
+      "quote": "| Known folders | The name of folders moved to OneDrive |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 30,
+      "where": "What's changing; Risk assessment",
+      "type": "behaviour",
+      "claim": "The Devices tab displays the installed OneDrive app version.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/sync-health",
+      "quote": "| App version | The current version of OneDrive running on the device |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 31,
+      "where": "What's changing; Risk assessment",
+      "type": "behaviour",
+      "claim": "The Devices tab displays the device operating system version.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/sync-health",
+      "quote": "| Operating system | The current version of the OS running on the device |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 32,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "The Devices tab displays the last synced time.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/sync-health",
+      "quote": "| Last synced timestamp (UTC) | The last time that the sync app was fully up to date with the cloud |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 33,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "The Devices tab displays the last status reporting time.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/sync-health",
+      "quote": "| Last status reported timestamp (UTC) | The last time that the sync app reported health data to the dashboard |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 34,
+      "where": "What's changing; Governance guidance",
+      "type": "behaviour",
+      "claim": "The Issues tab lists error messages found in the reports.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/sync-health",
+      "quote": "The Issues tab shows you a list of OneDrive error messages found in the health report",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 35,
+      "where": "What's changing; Governance guidance",
+      "type": "behaviour",
+      "claim": "The Issues tab shows the number of devices affected by each error.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/sync-health",
+      "quote": "The Issues tab shows you a list of OneDrive error messages found in the health report and the number of devices affected by them in your organization.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 36,
+      "where": "Why it matters: second paragraph",
+      "type": "behaviour",
+      "claim": "Administrators can browse error history in the dashboard.",
+      "status": "unsupported",
+      "source": null,
+      "quote": "Searched: 'OneDrive sync health error history' and 'sync health error history dashboard'; read sync-health Devices, Issues, export and limitations sections. Dashboard text describes current errors; historical extraction is described separately.",
+      "severity": "major",
+      "fix": "Replace 'error history' with 'error status' in Why it matters, matching the Devices tab description at https://learn.microsoft.com/sharepoint/sync-health."
+    },
+    {
+      "n": 37,
+      "where": "What's changing; Scope; Governance controls; Open questions",
+      "type": "behaviour",
+      "claim": "GCC High and DoD customers do not need a Tenant Association Key.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/sync-health",
+      "quote": "Customers who have Office 365 GCC or Office 365 GCC High and DoD do not need a Tenant Association Key.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 38,
+      "where": "Risk assessment: Data exposure",
+      "type": "behaviour",
+      "claim": "Device records expire from the report after 30 days by default.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/sync-health",
+      "quote": "Device Records: By default, device records are kept in inventory for 30 days, after which they expire from the report.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 39,
+      "where": "Risk assessment: Data exposure",
+      "type": "behaviour",
+      "claim": "The general sync-health documentation describes Graph Data Connect exporting data to Azure storage managed by the customer.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/sync-health",
+      "quote": "use Microsoft Graph Data Connect to copy the data to a supported destination that you manage.\n\nSink: A supported Azure storage destination.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 40,
+      "where": "Risk assessment: Data exposure",
+      "type": "behaviour",
+      "claim": "Microsoft advises planning access restrictions and retention before exporting sync health data.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/sync-health",
+      "quote": "Before you export data, plan how you'll restrict access, apply your organization's retention requirements, and monitor the Azure resources that store and process the data.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 41,
+      "where": "Risk assessment: Security & identity; Scope",
+      "type": "role",
+      "claim": "Office Apps Administrator is a documented setup role.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/sync-health",
+      "quote": "Office Apps Administrator or Microsoft 365 Administrator role access is required to enable and set up the dashboard for your organization.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 42,
+      "where": "Risk assessment: Security & identity; Scope",
+      "type": "role",
+      "claim": "Microsoft 365 Administrator is the other setup role named by the sync-health page.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/sync-health",
+      "quote": "Office Apps Administrator or Microsoft 365 Administrator role access is required to enable and set up the dashboard for your organization.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 43,
+      "where": "Risk assessment: Security & identity; Scope; Governance guidance",
+      "type": "role",
+      "claim": "Global Reader can view the dashboard after setup.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/sync-health",
+      "quote": "After you set up the dashboard as described in the previous section, the Global Reader admin role is sufficient to access and view reports.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 44,
+      "where": "Risk assessment: Security & identity; Scope; Governance guidance",
+      "type": "role",
+      "claim": "Security Administrator can view the dashboard after setup.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/sync-health",
+      "quote": "After the feature is enabled by one of these roles, one can also view the dashboard using Global Reader, Security Administrator, Office Apps Administrator, or Reports Reader access.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 45,
+      "where": "Risk assessment: Security & identity; Scope",
+      "type": "role",
+      "claim": "Office Apps Administrator can view the dashboard after setup.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/sync-health",
+      "quote": "After the feature is enabled by one of these roles, one can also view the dashboard using Global Reader, Security Administrator, Office Apps Administrator, or Reports Reader access.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 46,
+      "where": "Risk assessment: Security & identity; Scope; Governance guidance",
+      "type": "role",
+      "claim": "Reports Reader can view the dashboard after setup.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/sync-health",
+      "quote": "After the feature is enabled by one of these roles, one can also view the dashboard using Global Reader, Security Administrator, Office Apps Administrator, or Reports Reader access.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 47,
+      "where": "controls[1].note; Scope",
+      "type": "role",
+      "claim": "The Intune setup procedure calls for an Intune Administrator sign-in.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/sync-health",
+      "quote": "Go to Intune admin center and sign in as an Intune Administrator.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 48,
+      "where": "Risk assessment: Change & support; Governance guidance",
+      "type": "behaviour",
+      "claim": "Reports can take up to three days to appear after enabling the setting.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/sync-health",
+      "quote": "When you enable the EnableSyncAdminReports setting on devices, it can take up to three days for reports to be available.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 49,
+      "where": "Risk assessment: Change & support",
+      "type": "behaviour",
+      "claim": "Devices must be on for at least five hours to be eligible for reports.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/sync-health",
+      "quote": "Devices need to be turned on for a minimum of five hours to be eligible for the report.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 50,
+      "where": "Risk assessment: Change & support",
+      "type": "behaviour",
+      "claim": "Clients do not report status while the user is signed out.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/sync-health",
+      "quote": "Clients won't report status to the report if the user is signed out.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 51,
+      "where": "Risk assessment: Change & support",
+      "type": "behaviour",
+      "claim": "Forcing a specific device to report is unsupported.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/sync-health",
+      "quote": "Forcing a specific device to report data is unsupported.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 52,
+      "where": "Risk assessment: Change & support",
+      "type": "command",
+      "claim": "The older SyncAdminReports registry policy is no longer supported.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/sync-health",
+      "quote": "The previous Group Policy HKLM\\SOFTWARE\\Policies\\Microsoft\\OneDrive\\SyncAdminReports is no longer supported",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 53,
+      "where": "Risk assessment: Change & support",
+      "type": "behaviour",
+      "claim": "Devices using the older SyncAdminReports policy no longer appear in the dashboard.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/sync-health",
+      "quote": "machines using that key will no longer appear in the sync health dashboard. Admins need to switch to the currently supported key",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 54,
+      "where": "Cost and licensing; Scope; Governance guidance",
+      "type": "behaviour",
+      "claim": "Windows devices require OneDrive sync app version 22.232 or later.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/sync-health",
+      "quote": "OneDrive sync app version 22.232 or later for Windows and macOS.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 55,
+      "where": "Cost and licensing; Scope; Governance guidance",
+      "type": "behaviour",
+      "claim": "Mac devices require OneDrive sync app version 22.232 or later.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/sync-health",
+      "quote": "OneDrive sync app version 22.232 or later for Windows and macOS.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 56,
+      "where": "Cost and licensing; Scope",
+      "type": "behaviour",
+      "claim": "Supported sync app rings are Insiders, Production and Deferred.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/sync-health",
+      "quote": "OneDrive sync apps on the Insiders, Production, or Deferred ring.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 57,
+      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
+      "type": "absence",
+      "claim": "The sync reports page's requirements name app version, ring, roles and network access, but no licence.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'OneDrive sync reports license' and 'OneDrive sync dashboard charge license'; opened sync-health, including its complete Requirements section, and the OneDrive service description. Requirements name version, ring, roles and connectivity, not a licence.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 58,
+      "where": "front matter: licensing.model",
+      "type": "licensing",
+      "claim": "The licensing model is unknown.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/office365/servicedescriptions/onedrive-for-business-service-description",
+      "quote": "OneDrive is included in Microsoft 365 and Office 365 plans, in SharePoint plans, and can also be purchased as a standalone plan.",
+      "severity": "minor",
+      "fix": "Set licensing.model to 'included'. Replace licensing.notes and the Licence paragraph with: 'OneDrive is included in Microsoft 365 and Office 365 plans and SharePoint plans, and is also available as a standalone plan. No licence specific to sync admin reports is published at the time of writing (December 2026).' Cite https://learn.microsoft.com/office365/servicedescriptions/onedrive-for-business-service-description. This is the standard's product-level licensing understatement, not a feature-specific entitlement contradiction."
+    },
+    {
+      "n": 59,
+      "where": "front matter: licensing.notes; Cost and licensing",
+      "type": "absence",
+      "claim": "No licence specific to sync admin reports is published at the time of writing.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'OneDrive sync reports license', 'OneDrive service description plans', and 'OneDrive sync dashboard charge license'; opened sync-health, the OneDrive service description and OneDrive for US government environments. No report-specific licence found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 60,
+      "where": "Cost and licensing: Meter",
+      "type": "absence",
+      "claim": "The sync reports page names no charge for the dashboard itself.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'OneDrive sync dashboard charge license'; read all of sync-health, including Requirements and Export sync health data. Its charge statement concerns Graph Data Connect and Azure pipeline services, not dashboard access.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 61,
+      "where": "Cost and licensing: Meter; rationale: cost",
+      "type": "cost",
+      "claim": "The general sync reports page says Graph Data Connect and Azure pipeline services can incur charges.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/sync-health",
+      "quote": "Microsoft Graph Data Connect and the Azure services used by your pipeline can incur charges.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 62,
+      "where": "Scope: Clouds",
+      "type": "availability",
+      "claim": "The feature is unavailable to Office 365 operated by 21Vianet customers.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/sync-health",
+      "quote": "This feature isn't available to customers who have Office 365 operated by 21Vianet.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 63,
+      "where": "Scope: Platforms",
+      "type": "behaviour",
+      "claim": "The dashboard displays the installed version for Mac App Store devices.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/sync-health",
+      "quote": "For devices using the Mac App Store edition of the sync app, the version installed on each device is displayed in the Devices tab.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 64,
+      "where": "Scope: Platforms",
+      "type": "behaviour",
+      "claim": "Mac App Store devices are excluded from the Overview Sync app version card.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/sync-health",
+      "quote": "If any devices use this edition, they are excluded from the Sync app version section of the Overview tab and the number of excluded devices is displayed.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 65,
+      "where": "Scope: Network; Governance guidance; Open questions",
+      "type": "behaviour",
+      "claim": "The sync reports page tells devices to allow connections to https://clients.config.office.net.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/sync-health",
+      "quote": "Devices in your organization should allow connections to https://clients.config.office.net.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 66,
+      "where": "Scope: Network; Governance guidance; Open questions",
+      "type": "behaviour",
+      "claim": "The Apps admin center overview lists *.office365.us for GCC High.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/admin-center/overview",
+      "quote": "| GCC High | Microsoft 365 Apps admin center | - *.office365.us |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 67,
+      "where": "Scope: Network; Governance guidance; Open questions",
+      "type": "behaviour",
+      "claim": "The Apps admin center overview lists *.apps.mil and *.office365.us for DoD.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/admin-center/overview",
+      "quote": "| DoD | Microsoft 365 Apps admin center | - *.apps.mil - *.office365.us |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 68,
+      "where": "Governance guidance: At rollout",
+      "type": "command",
+      "claim": "OneDrive should be quit before deploying the Mac reporting preference.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/sync-health",
+      "quote": "Before proceeding, ensure that the OneDrive application has been quit.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 69,
+      "where": "Governance guidance: At rollout; Cost and licensing",
+      "type": "behaviour",
+      "claim": "Microsoft recommends rollout from a few test devices per day to 100 per day and then gradually to 10,000 per day.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/sync-health",
+      "quote": "We recommend a gradual rollout starting with a few test devices per day, then up to 100 devices per day, then gradually up to 10,000 devices per day until you finish.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 70,
+      "where": "Governance guidance: After rollout",
+      "type": "command",
+      "claim": "An elevated reg.exe query HKLM\\Software\\Policies\\Microsoft\\OneDrive /v EnableSyncAdminReports checks whether the Windows setting applied.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/sync-health",
+      "quote": "Confirm that the EnableSyncAdminReports setting is applied to the device. Run Command Prompt as an administrator, and then run the following command:\n\nreg.exe query HKLM\\Software\\Policies\\Microsoft\\OneDrive /v EnableSyncAdminReports",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 71,
+      "where": "Governance controls: closing paragraph",
+      "type": "behaviour",
+      "claim": "Changing an existing Group Policy setting to Not configured does not modify its registry value.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/use-group-policy",
+      "quote": "If you later change the setting back to Not configured, the corresponding registry key isn't modified, and the change doesn't take effect.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 72,
+      "where": "Governance controls: closing paragraph",
+      "type": "command",
+      "claim": "Disabling the reporting Group Policy stops device data appearing in reports.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/use-group-policy",
+      "quote": "If you disable or don't configure this setting, OneDrive sync app device and health data won't appear in the admin reports.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 73,
+      "where": "Governance controls: closing paragraph",
+      "type": "behaviour",
+      "claim": "The setting has no effect on devices that do not meet the requirements.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/sync-health",
+      "quote": "If you enable the EnableSyncAdminReports setting on devices that don't meet the requirements, it has no effect. The app won't send reports.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 74,
+      "where": "Governance controls: closing paragraph; Open questions",
+      "type": "behaviour",
+      "claim": "The Intune instructions also select Sync Admin Reports to hold the Tenant Association Key.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/sync-health",
+      "quote": "Check the box for Enable sync health reporting for OneDrive and check the box for Sync Admin Reports\n12. Under the Sync Admin Reports option, paste your Tenant Association Key",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 75,
+      "where": "Risk assessment: Autonomy & actions",
+      "type": "absence",
+      "claim": "The sync-health page describes reporting status, not actions the dashboard takes on devices or files.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'sync health dashboard remediation automatically'; read the complete sync-health page, including navigation, data, limitations and troubleshooting. It describes monitoring and administrator-led investigation, not dashboard actions on devices or files.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 76,
+      "where": "rationale: impact",
+      "type": "behaviour",
+      "claim": "Microsoft's setup steps state that enabling the setting does not affect users.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/sync-health",
+      "quote": "You must enable this setting on the devices from which you want to get reports. This setting doesn't affect users.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 77,
+      "where": "Open questions: admin-center sign-in address",
+      "type": "absence",
+      "claim": "The GCC High and DoD Microsoft 365 Apps admin center sign-in addresses remain an open question.",
+      "status": "contradicted",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/admin-center/overview-cloud-policy",
+      "quote": "US Government Community (GCC) High customers can access the Microsoft 365 Apps admin center at https://config.office365.us\nDepartment of Defense (DoD) customers can access the Microsoft 365 Apps admin center at https://config.apps.mil",
+      "severity": "blocker",
+      "fix": "Replace the sign-in-address Open questions bullet with: 'Microsoft documents https://config.office365.us for GCC High and https://config.apps.mil for DoD access to the Microsoft 365 Apps admin center; the sync-health setup page links https://config.office.com.' Cite https://learn.microsoft.com/microsoft-365-apps/admin-center/overview-cloud-policy. Do not claim that the cloud-policy page independently documents the OneDrive navigation."
+    },
+    {
+      "n": 78,
+      "where": "Open questions: Graph Data Connect; Risk assessment; Cost and licensing; rationale: cost",
+      "type": "absence",
+      "claim": "Whether GCC High and DoD can export the OneDrive sync datasets through Graph Data Connect is undocumented.",
+      "status": "contradicted",
+      "source": "https://learn.microsoft.com/graph/deployments",
+      "quote": "Microsoft Graph Data Connect does not support any of the national cloud deployments.\n\nMicrosoft Graph for US Government L4 (GCC High)\nMicrosoft Graph for US Government L5 (DOD)",
+      "severity": "blocker",
+      "fix": "Replace the Graph Data Connect Open questions bullet with: 'Microsoft Graph Data Connect does not support national cloud deployments, including GCC High and DoD.' Cite https://learn.microsoft.com/graph/deployments. Replace the Data exposure export bullet with that same sentence. In Meter, replace the export discussion with: 'The general sync reports page describes chargeable Microsoft Graph Data Connect exports, but Microsoft Graph Data Connect does not support GCC High or DoD.' Remove 'plus possible Azure and Microsoft Graph Data Connect charges if you export the data' from the cost rationale."
+    },
+    {
+      "n": 79,
+      "where": "Open questions: Intune Sync Admin Reports key selection",
+      "type": "absence",
+      "claim": "The documented instructions do not resolve whether GCC High and DoD should leave the Intune key setting unticked or select it with an empty value.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'sync health Tenant Association Key GCC Intune' and 'EnableSyncAdminReports GCC empty'; opened sync-health. It says these clouds need no key but its Intune steps still select Sync Admin Reports and paste a key; no cloud-specific selection instruction found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 80,
+      "where": "Open questions: reporting endpoint; Scope: Network; Governance guidance",
+      "type": "absence",
+      "claim": "The cited pages do not reconcile the sync-reporting endpoint with the government admin-center endpoints.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'sync health GCC High endpoint'; read sync-health, Apps admin center overview and overview-cloud-policy. The first names clients.config.office.net; the others list government allowlists without reconciling the sync-health requirement.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 81,
+      "where": "Governance guidance: Before rollout; Governance controls",
+      "type": "consistency",
+      "claim": "The checklist instructs administrators to review role assignments, but the controls table contains only device-reporting settings.",
+      "status": "contradicted",
+      "source": "page",
+      "quote": "review who holds Reports Reader, Global Reader and Security Administrator\n\nControl rows: Which domain-joined Windows devices ...; Which Intune-managed Windows devices ...; Which Mac devices send sync health data to the dashboard",
+      "severity": "minor",
+      "fix": "The Before rollout instruction to review who holds Reports Reader, Global Reader and Security Administrator has no corresponding controls-table row. Remove that checklist instruction; retain the documented role information under Scope and the advice to decide who should see the data."
+    }
+  ],
+  "precheck": {
+    "at": "2026-12-02T14:20:30.687Z",
+    "summary": {
+      "links": 6,
+      "unreachable": 0,
+      "uiPaths": 3,
+      "uiPathsWithMissingWords": 0,
+      "apiCalls": 3,
+      "apiCallsNotOnPage": 1,
+      "roadmapDrift": 0
+    },
+    "linkChecks": [
+      {
+        "url": "https://www.microsoft.com/microsoft-365/roadmap?id=496988",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/sharepoint/sync-health",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/sharepoint/use-group-policy",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/sharepoint/deploy-and-configure-on-macos",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoft-365-apps/admin-center/overview",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/office365/servicedescriptions/office-365-platform-service-description/office-365-us-government/onedrive",
+        "ok": true,
+        "status": 200
+      }
+    ],
+    "controlChecks": [
+      {
+        "index": 0,
+        "side": "ui",
+        "governs": "Which domain-joined Windows devices send sync health data to the dashboard",
+        "docs": "https://learn.microsoft.com/sharepoint/use-group-policy",
+        "reachable": true,
+        "segments": [
+          "Computer Configuration",
+          "Policies",
+          "Administrative Templates",
+          "OneDrive",
+          "Enable sync health reporting for OneDrive"
+        ],
+        "missing": []
+      },
+      {
+        "index": 0,
+        "side": "api",
+        "governs": "Which domain-joined Windows devices send sync health data to the dashboard",
+        "docs": "https://learn.microsoft.com/sharepoint/use-group-policy",
+        "reachable": true,
+        "token": "[HKLM\\SOFTWARE\\Policies\\Microsoft\\OneDrive]\"EnableSyncAdminReports\"=dword:00000001",
+        "found": true
+      },
+      {
+        "index": 1,
+        "side": "ui",
+        "governs": "Which Intune-managed Windows devices send sync health data to the dashboard",
+        "docs": "https://learn.microsoft.com/sharepoint/sync-health",
+        "reachable": true,
+        "segments": [
+          "Devices",
+          "Configuration",
+          "new policy",
+          "Windows 10 and later",
+          "Settings catalog",
+          "Add settings",
+          "OneDrive",
+          "Enable sync health reporting for OneDrive"
+        ],
+        "missing": []
+      },
+      {
+        "index": 1,
+        "side": "api",
+        "governs": "Which Intune-managed Windows devices send sync health data to the dashboard",
+        "docs": "https://learn.microsoft.com/sharepoint/sync-health",
+        "reachable": true,
+        "token": "reg.exe add",
+        "found": true
+      },
+      {
+        "index": 2,
+        "side": "ui",
+        "governs": "Which Mac devices send sync health data to the dashboard",
+        "docs": "https://learn.microsoft.com/sharepoint/sync-health",
+        "reachable": true,
+        "segments": [
+          "Devices",
+          "Configuration",
+          "new policy",
+          "macOS",
+          "Settings catalog",
+          "Add settings",
+          "OneDrive",
+          "Enable sync health reporting for OneDrive"
+        ],
+        "missing": []
+      },
+      {
+        "index": 2,
+        "side": "api",
+        "governs": "Which Mac devices send sync health data to the dashboard",
+        "docs": "https://learn.microsoft.com/sharepoint/deploy-and-configure-on-macos",
+        "reachable": true,
+        "token": "EnableSyncAdminReports key",
+        "found": false
+      }
+    ],
+    "roadmapDrift": []
+  },
+  "history": []
+}

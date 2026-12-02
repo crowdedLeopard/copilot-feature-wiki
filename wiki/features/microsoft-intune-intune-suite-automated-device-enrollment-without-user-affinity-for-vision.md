@@ -52,11 +52,14 @@ sources:
   - title: "depTvOSEnrollmentProfile resource type"
     url: "https://learn.microsoft.com/graph/api/resources/intune-enrollment-deptvosenrollmentprofile?view=graph-rest-beta"
     kind: "docs"
-  - title: "deviceEnrollmentPlatformRestrictionConfiguration resource type"
-    url: "https://learn.microsoft.com/graph/api/resources/intune-onboarding-deviceenrollmentplatformrestrictionconfiguration?view=graph-rest-beta"
+  - title: "deviceEnrollmentPlatformRestrictionsConfiguration resource type"
+    url: "https://learn.microsoft.com/graph/api/resources/intune-onboarding-deviceenrollmentplatformrestrictionsconfiguration?view=graph-rest-beta"
     kind: "docs"
-  - title: "Which enrollment policy a token applies by default to devices synced from Apple (Microsoft Graph)"
-    url: "https://learn.microsoft.com/graph/api/intune-enrollment-enrollmentprofile-setdefaultprofile?view=graph-rest-beta"
+  - title: "deviceEnrollmentPlatformRestriction resource type"
+    url: "https://learn.microsoft.com/graph/api/resources/intune-onboarding-deviceenrollmentplatformrestriction?view=graph-rest-1.0"
+    kind: "docs"
+  - title: "Whether tvOS or visionOS devices may enrol in Intune at all (Microsoft Graph)"
+    url: "https://learn.microsoft.com/graph/api/intune-onboarding-deviceenrollmentplatformrestrictionsconfiguration-update?view=graph-rest-beta"
     kind: "learn"
   - title: "Which enrolment permissions a custom Intune role grants, such as Enrollment programs create, update and assign profile (Microsoft Intune admin center)"
     url: "https://learn.microsoft.com/intune/fundamentals/role-based-access-control/create-custom-role"
@@ -73,8 +76,11 @@ controls:
       surface: "Microsoft Intune admin center"
       path: "Devices > Device onboarding > Enrollment > Enrollment options > Device platform restriction > tvOS restrictions > Create restriction > Basics > Platform settings > MDM"
       docs: "https://learn.microsoft.com/intune/device-enrollment/create-platform-restrictions"
-    api: null
-    note: "Use the visionOS restrictions tab for Apple Vision Pro. Intune Administrator role required. The default policy applies to all user and userless enrollments until a higher-priority policy is assigned."
+    api:
+      kind: "graph"
+      call: "PATCH /beta/deviceManagement/deviceEnrollmentConfigurations/{deviceEnrollmentConfigurationId}"
+      docs: "https://learn.microsoft.com/graph/api/intune-onboarding-deviceenrollmentplatformrestrictionsconfiguration-update?view=graph-rest-beta"
+    note: "Use the visionOS restrictions tab for Apple Vision Pro. Intune Administrator role required. For the default restrictions, the request body sets platformBlocked within tvosRestriction or visionOSRestriction; true blocks enrollment."
   - governs: "Whether device users can remove the management profile (Locked enrollment) in a tvOS or visionOS enrollment policy"
     scope: "other"
     ui:
@@ -89,11 +95,8 @@ controls:
       surface: "Microsoft Intune admin center"
       path: "Devices > Device onboarding > Enrollment > Apple mobile > Enrollment program tokens > token > Set Default Policy"
       docs: "https://learn.microsoft.com/intune/device-enrollment/apple/setup-automated-vision-os"
-    api:
-      kind: "graph"
-      call: "POST /beta/deviceManagement/depOnboardingSettings/{depOnboardingSettingId}/enrollmentProfiles/{enrollmentProfileId}/setDefaultProfile"
-      docs: "https://learn.microsoft.com/graph/api/intune-enrollment-enrollmentprofile-setdefaultprofile?view=graph-rest-beta"
-    note: "Scope is the enrollment program token. The Graph action is documented on the enrollmentProfile base type; the depTvOSEnrollmentProfile reference says that type supports no operations."
+    api: null
+    note: "Scope is the enrollment program token. The API for setting a tvOS or visionOS policy as the token default in the new Enrollment policies experience is not yet documented."
   - governs: "Which enrolment permissions a custom Intune role grants, such as Enrollment programs create, update and assign profile"
     scope: "tenant"
     ui:
@@ -122,19 +125,23 @@ changes:
     note: "Corrected: the first Data exposure bullet now states only that Intune compliance policies aren't supported, without saying how access rules evaluate these devices."
   - date: "2026-12-02"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 74 statements contradicted, 1 unconfirmed; taken offline until corrected"
-version: 3
+  - date: "2026-12-02"
+    note: "Corrected: added the Graph beta PATCH call for tvOS and visionOS platform restrictions; the default-policy row's API is now Not yet documented; the OS version range question is narrowed."
+  - date: "2026-12-02"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 77 statements confirmed"
+version: 4
 verification:
-  status: "held"
+  status: "verified"
   date: "2026-12-02"
-  version: 3
+  version: 4
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 74
-  confirmed: 72
-  unconfirmed: 1
-  contradicted: 1
-  attempts: 3
-  hash: "438bae6dfc0cd58864ba64dd4e0d3f46"
+  claims: 77
+  confirmed: 77
+  unconfirmed: 0
+  contradicted: 0
+  attempts: 0
+  hash: "19f02d967f6706399a59c406d3a5f709"
 ---
 
 ## What's changing
@@ -207,16 +214,16 @@ Nothing enrols on its own. Learn states that a device synced from Apple that has
 <table class="controls">
 <thead><tr><th>Control</th><th>Admin UI</th><th>API and automation</th></tr></thead>
 <tbody>
-<tr><td data-label="Control"><strong>Whether tvOS or visionOS devices may enrol in Intune at all</strong><br><small>Tenant</small><br><small class="controls__note">Use the visionOS restrictions tab for Apple Vision Pro. Intune Administrator role required. The default policy applies to all user and userless enrollments until a higher-priority policy is assigned.</small></td><td data-label="Admin UI"><strong>Microsoft Intune admin center</strong><br>Devices › Device onboarding › Enrollment › Enrollment options › Device platform restriction › tvOS restrictions › Create restriction › Basics › Platform settings › MDM <a href="https://learn.microsoft.com/intune/device-enrollment/create-platform-restrictions" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
+<tr><td data-label="Control"><strong>Whether tvOS or visionOS devices may enrol in Intune at all</strong><br><small>Tenant</small><br><small class="controls__note">Use the visionOS restrictions tab for Apple Vision Pro. Intune Administrator role required. For the default restrictions, the request body sets platformBlocked within tvosRestriction or visionOSRestriction; true blocks enrollment.</small></td><td data-label="Admin UI"><strong>Microsoft Intune admin center</strong><br>Devices › Device onboarding › Enrollment › Enrollment options › Device platform restriction › tvOS restrictions › Create restriction › Basics › Platform settings › MDM <a href="https://learn.microsoft.com/intune/device-enrollment/create-platform-restrictions" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>Microsoft Graph</strong><br><code>PATCH /beta/deviceManagement/deviceEnrollmentConfigurations/{deviceEnrollmentConfigurationId}</code> <a href="https://learn.microsoft.com/graph/api/intune-onboarding-deviceenrollmentplatformrestrictionsconfiguration-update?view=graph-rest-beta" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Whether device users can remove the management profile (Locked enrollment) in a tvOS or visionOS enrollment policy</strong><br><small class="controls__note">Scope is the enrollment program token. For Apple Vision Pro the visionOS article gives Create policies &gt; visionOS. Changes apply only after a device is reset and reactivated.</small></td><td data-label="Admin UI"><strong>Microsoft Intune admin center</strong><br>Devices › Device onboarding › Enrollment › Apple mobile › Enrollment program tokens › token › Enrollment policies › Create policy › tvOS › Basics › Device group › Configuration settings › Locked enrollment <a href="https://learn.microsoft.com/intune/device-enrollment/apple/setup-automated-tv-os" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
-<tr><td data-label="Control"><strong>Which enrollment policy a token applies by default to devices synced from Apple</strong><br><small class="controls__note">Scope is the enrollment program token. The Graph action is documented on the enrollmentProfile base type; the depTvOSEnrollmentProfile reference says that type supports no operations.</small></td><td data-label="Admin UI"><strong>Microsoft Intune admin center</strong><br>Devices › Device onboarding › Enrollment › Apple mobile › Enrollment program tokens › token › Set Default Policy <a href="https://learn.microsoft.com/intune/device-enrollment/apple/setup-automated-vision-os" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>Microsoft Graph</strong><br><code>POST /beta/deviceManagement/depOnboardingSettings/{depOnboardingSettingId}/enrollmentProfiles/{enrollmentProfileId}/setDefaultProfile</code> <a href="https://learn.microsoft.com/graph/api/intune-enrollment-enrollmentprofile-setdefaultprofile?view=graph-rest-beta" rel="noopener" class="controls__docs">Learn</a></td></tr>
+<tr><td data-label="Control"><strong>Which enrollment policy a token applies by default to devices synced from Apple</strong><br><small class="controls__note">Scope is the enrollment program token. The API for setting a tvOS or visionOS policy as the token default in the new Enrollment policies experience is not yet documented.</small></td><td data-label="Admin UI"><strong>Microsoft Intune admin center</strong><br>Devices › Device onboarding › Enrollment › Apple mobile › Enrollment program tokens › token › Set Default Policy <a href="https://learn.microsoft.com/intune/device-enrollment/apple/setup-automated-vision-os" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
 <tr><td data-label="Control"><strong>Which enrolment permissions a custom Intune role grants, such as Enrollment programs create, update and assign profile</strong><br><small>Tenant</small><br><small class="controls__note">The request body sets rolePermissions. The tvOS and visionOS articles require the Enrollment time device membership assignment permission to choose a device group.</small></td><td data-label="Admin UI"><strong>Microsoft Intune admin center</strong><br>Tenant administration › Roles › All roles › Create › Basics › Permissions <a href="https://learn.microsoft.com/intune/fundamentals/role-based-access-control/create-custom-role" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>Microsoft Graph</strong><br><code>POST /v1.0/deviceManagement/roleDefinitions</code> <a href="https://learn.microsoft.com/graph/api/intune-rbac-roledefinition-create?view=graph-rest-1.0" rel="noopener" class="controls__docs">Learn</a></td></tr>
 </tbody>
 </table>
 
 The device platform restriction decides whether these devices can enrol at all; the enrollment policy decides how they enrol. Learn warns that if the default **All Users** restriction blocks tvOS or visionOS, automated enrolment fails and the device shows as Invalid Profile; to keep personal devices out, block only personally owned devices. Only the Intune Administrator role can create, edit or reprioritise platform restrictions.
 
-On the Graph side, the beta reference for platform restrictions lists no tvOS or visionOS platform type at the time of writing (December 2026). The depTvOSEnrollmentProfile reference says that type supports no operations and that the new entity is handled through device configuration (DCV2) Graph calls, without naming them; the setDefaultProfile action is documented on the enrollmentProfile base type, so test it against tvOS policies before scripting. In the visionOS wizard the menu reads **Create policies** rather than **Create policy**.
+On the Graph side, the depTvOSEnrollmentProfile reference says that type supports no operations and that the new entity is handled through device configuration (DCV2) Graph calls, without naming them. In the visionOS wizard the menu reads **Create policies** rather than **Create policy**.
 
 ## Open questions
 
@@ -224,19 +231,10 @@ On the Graph side, the beta reference for platform restrictions lists no tvOS or
 - Does Apple TV, like Apple Vision Pro, need a Plan 2 licence assigned to its users, given that the devices enrol without a user? Watch the specialty device management page.
 - When will the roadmap status move from In development, given that the February CY2026 target has passed and Learn already documents the setup? Watch the roadmap item and Message center.
 - Which Microsoft Graph calls create and assign tvOS and visionOS enrollment policies in the new **Enrollment policies** experience, and which setting carries **Locked enrollment**? Watch the Intune Graph beta reference.
-- Will device platform restrictions for tvOS and visionOS gain OS version ranges, so that devices below tvOS 26 or visionOS 26 can be kept out? Watch the device platform restrictions article.
+- Will the admin center expose OS version ranges for tvOS and visionOS? The device platform restrictions article lists **Allow min/max range** only for Android, Windows and iOS/iPadOS, while the [Graph beta default-restrictions resource](https://learn.microsoft.com/graph/api/resources/intune-onboarding-deviceenrollmentplatformrestrictionsconfiguration?view=graph-rest-beta) includes osMinimumVersion and osMaximumVersion within tvosRestriction and visionOSRestriction. Watch the device platform restrictions article.
 
 <!-- rationale
 risk: Low. Devices enrol only after an administrator creates and assigns a tvOS or visionOS enrollment policy, and Intune compliance policies are not supported on these devices, so plan how they are kept away from corporate data.
 cost: Medium. Microsoft Learn states that Microsoft Intune Plan 2 (an add-on to Plan 1, also included in the Intune Suite) is required for tvOS and visionOS device management.
 impact: Low. Endpoint administrators and the people using a small fleet of shared headsets or Apple TVs notice; other users see no change.
--->
-
-<!-- verifier-findings (2026-12-02, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] controls[0].api; Governance controls table / absence: An API for allowing or blocking tvOS and visionOS enrollment through platform restrictions is not yet documented. | Found: PATCH /deviceManagement/deviceEnrollmentConfigurations/{deviceEnrollmentConfigurationId} ... visionOSRestriction ... Indicates restrictions for VisionOS platform. ... tvosRestriction ... Indicates restrictions for TvOS platform. | Fix: Replace controls[0].api null with kind graph, call 'PATCH /beta/deviceManagement/deviceEnrollmentConfigurations/{deviceEnrollmentConfigurationId}', and docs https://learn.microsoft.com/graph/api/intune-onboarding-deviceenrollmentplatformrestrictionsconfiguration-update?view=graph-rest-beta. Add to the note: 'For the default platform restrictions configuration, the request body sets platformBlocked within tvosRestriction or visionOSRestriction; true blocks enrollment and false allows it.' Cite that URL and https://learn.microsoft.com/graph/api/resources/intune-onboarding-deviceenrollmentplatformrestriction?view=graph-rest-1.0, which defines platformBlocked. | Source: https://learn.microsoft.com/graph/api/intune-onboarding-deviceenrollmentplatformrestrictionsconfiguration-update?view=graph-rest-beta
-- [unsupported, blocker] controls[2].api; Governance controls table / command: POST /beta/deviceManagement/depOnboardingSettings/{depOnboardingSettingId}/enrollmentProfiles/{enrollmentProfileId}/setDefaultProfile is the automation counterpart for the new tvOS or visionOS default enrollment policy. | Found: Searched: site:learn.microsoft.com/graph setDefaultProfile tvOS; deviceManagementConfigurationPolicy enrollment tvOS. Read setDefaultProfile, enrollmentProfile and depTvOSEnrollmentProfile references; the action exists, but no passage ties it to the new tvOS/visionOS policies. | Fix: Set controls[2].api to null. Replace its note with 'Scope is the enrollment program token. The API for setting a tvOS or visionOS policy as the token default in the new Enrollment policies experience is not yet documented.' Remove the instruction to test the enrollmentProfile setDefaultProfile action against tvOS policies; its reference does not establish that applicability.
-These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Open questions: OS version ranges / absence: The device platform restrictions article does not list tvOS or visionOS among platforms with an Allow min/max range setting. | Found: Allow min/max range (Android, Windows, iOS/iPadOS): Enter the minimum and maximum OS versions allowed to enroll. | Fix: Narrow the question to 'Will the admin center expose OS version ranges for tvOS and visionOS? The device platform restrictions article lists Allow min/max range only for Android, Windows and iOS/iPadOS, while the Graph beta default-restrictions resource includes osMinimumVersion and osMaximumVersion within tvosRestriction and visionOSRestriction.' Cite https://learn.microsoft.com/graph/api/resources/intune-onboarding-deviceenrollmentplatformrestrictionsconfiguration?view=graph-rest-beta; the broader question currently overlooks those documented API fields. | Source: https://learn.microsoft.com/intune/device-enrollment/create-platform-restrictions
 -->

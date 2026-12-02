@@ -108,18 +108,20 @@ changes:
     note: "Corrected: OneDrive retention and eDiscovery holds cover audio recap files; Microsoft Support limits recaps to transcribed meetings under 120 days, keeps them private to the user and lists more languages; noted the cmdlet reference caveat and the Teams Premium listing conflict."
   - date: "2026-11-29"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 69 statements not yet confirmed"
+  - date: "2026-12-02"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 4 of 54 statements contradicted, 0 unconfirmed; taken offline until corrected"
 version: 2
 verification:
-  status: "verified-with-gaps"
-  date: "2026-11-29"
+  status: "held"
+  date: "2026-12-02"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 69
-  confirmed: 69
+  claims: 54
+  confirmed: 50
   unconfirmed: 0
-  contradicted: 0
-  attempts: 0
+  contradicted: 4
+  attempts: 1
   hash: "cff3281a8ed835f4bc986188792e8912"
 ---
 
@@ -214,9 +216,14 @@ cost: Low. Audio recap needs the Microsoft Copilot licence and no separate charg
 impact: Medium. Users with a Microsoft Copilot licence who attend transcribed scheduled meetings see the option; other users do not.
 -->
 
-<!-- verifier-findings (2026-11-29, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-02, held; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [contradicted, blocker] controls[0].ui; Governance controls / absence: No admin UI for controlling intelligent recap is documented; it is PowerShell-only. | Found: Under **Copilot and other AI**, choose one of the **Intelligent recap** options: **For all meetings**, **Only for transcribed meetings**, or **Off**. | Fix: Set controls[0].ui to Teams admin center, path 'Meetings > Meeting policies > policy > Copilot and other AI > Intelligent recap', docs https://learn.microsoft.com/microsoftteams/manage-intelligent-recap-meetings. Replace 'documented in PowerShell only' with 'also documented in the Teams admin center where the meeting type controls are available; these controls are rolling out and might not be available in every tenant'. Update the rendered table to match. | Source: https://learn.microsoft.com/microsoftteams/manage-intelligent-recap-meetings
+- [contradicted, blocker] controls[0].api / command: The linked without-saving-transcripts article documents Set-CsTeamsMeetingPolicy -Identity <policyname> -AllowIntelligentRecap $false. | Found: For more information about how to manage intelligent recap availability and default settings, see [Manage intelligent recap for Teams meetings](manage-intelligent-recap-meetings). | Fix: Keep the command but change controls[0].api.docs and its rendered Learn link to https://learn.microsoft.com/microsoftteams/manage-intelligent-recap-meetings#turn-off-intelligent-recap, which explicitly gives Set-CsTeamsMeetingPolicy -Identity "SalesMeetingPolicy" -AllowIntelligentRecap $false. The currently linked page no longer contains Set-CsTeamsMeetingPolicy or AllowIntelligentRecap. | Source: https://learn.microsoft.com/microsoftteams/intelligent-recap-without-saving-transcripts
+- [contradicted, blocker] controls[0].governs and note; Risk assessment: Security & identity; Governance guidance; Governance controls / applicability: Turning off intelligent recap removes every intelligent recap feature for all meetings of users assigned the policy. | Found: As an admin, you use Teams meeting policies to control intelligent recap for meetings created by organizers who are assigned the policy. ... Changes to the intelligent recap policy apply to newly created meetings. | Fix: Change controls[0].governs to 'Whether intelligent recap is allowed for newly created meetings organized by users assigned the policy'. Replace the all-meetings and all-features-for-those-users assertions with 'Policy changes apply to newly created meetings organized by assigned users; existing recaps from meetings with saved transcripts are not affected.' Apply this qualification to the rendered row, Security & identity, the rollout checklist and Governance controls. Retain the enforcement caveat and the statement that audio recap is listed among intelligent recap features. | Source: https://learn.microsoft.com/microsoftteams/manage-intelligent-recap-meetings
+- [contradicted, blocker] Scope: Policies; Governance controls / applicability: Transcription must be enabled for intelligent recap generally. | Found: For scheduled meetings, organizers with a Microsoft Copilot license can generate AI summaries without saving a transcript. | Fix: Replace 'transcription must be turned on in the meeting policy for intelligent recap' and 'the intelligent recap prerequisites require transcription to be enabled' with 'Audio recap requires meetings with transcripts, according to Microsoft Support.' Retain the audio-specific transcript requirement and its Support citation. | Source: https://learn.microsoft.com/microsoftteams/intelligent-recap-calls-meetings
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[0].governs and note; Why it matters; Governance controls / applicability: The admin article says turning off intelligent recap disables it for all meetings, covering its listed audio recap feature rather than audio alone. | Found: Turning off intelligent recap disables intelligent recap for all meetings, regardless of whether transcripts are saved. | Fix: After the existing enforcement caveat, add: 'The Teams Premium overview also lists intelligent meeting recap as "No, contact support for assistance" in its admin on/off table (https://learn.microsoft.com/microsoftteams/enhanced-teams-experience#intelligent-meeting-features).' Cite that URL in sources. | Source: https://learn.microsoft.com/microsoftteams/intelligent-recap-without-saving-transcripts
-- [supported, minor] Open questions: changing the storage period / behaviour: The meeting policy allows administrators to configure expiration for intelligent recap .docx files. | Found: AI summary documents are stored in the Meetings folder of the meeting organizer's OneDrive and, by default, expire after 120 days. You can configure a different expiration period in the Teams admin center or by using PowerShell. | Fix: Append to that open-question bullet: 'The Set-CsTeamsMeetingPolicy reference also marks -IntelligentRecapDocxFileExpirationDays as having no effect yet; confirm enforcement (https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmeetingpolicy#-intelligentrecapdocxfileexpirationdays).' | Source: https://learn.microsoft.com/microsoftteams/intelligent-recap-without-saving-transcripts
+- [supported, minor] front matter: defaultState; summary; Why it matters; Governance guidance / default: Audio recap is available without an administrator enabling intelligent recap for otherwise eligible licensed users. | Found: Intelligent recap is enabled by default in Teams meeting policies. | Fix: Cite https://learn.microsoft.com/microsoftteams/manage-intelligent-recap-meetings in sources and for the default-state explanation; retain the licensing and transcript prerequisites. | Source: https://learn.microsoft.com/microsoftteams/manage-intelligent-recap-meetings
+- [supported, minor] Open questions: changing the storage period / behaviour: The meeting policy supports configuring expiration for intelligent recap .docx files. | Found: This setting currently applies only to AI summary documents from meetings without a saved transcript. ... By default, they expire after 120 days. You can change the expiration period in the Teams admin center or by using PowerShell. | Fix: Narrow the comparison to 'AI summary .docx files from meetings without a saved transcript' and cite https://learn.microsoft.com/microsoftteams/manage-intelligent-recap-meetings#configure-expiration-for-ai-summary-documents. Add: 'The cmdlet reference still marks -IntelligentRecapDocxFileExpirationDays as having no effect yet; confirm enforcement.' Keep audio recap expiration configurability as an open question, not a documented capability. | Source: https://learn.microsoft.com/microsoftteams/manage-intelligent-recap-meetings
 -->

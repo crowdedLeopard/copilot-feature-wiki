@@ -122,15 +122,17 @@ changes:
     note: "Corrected: added that a Standard/Plan 1 licence must be assigned alongside Premium/Plan 2 for sensitivity labelling; noted that earlier portal experiences open Activity explorer from View details."
   - date: "2026-11-29"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 92 statements not yet confirmed"
+  - date: "2026-12-02"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 76 statements not yet confirmed"
 version: 4
 verification:
   status: "verified-with-gaps"
-  date: "2026-11-29"
+  date: "2026-12-02"
   version: 4
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 92
-  confirmed: 92
+  claims: 76
+  confirmed: 76
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -237,9 +239,9 @@ cost: Low. Service-side auto-labeling is included in Microsoft 365 E5-tier and O
 impact: Low. Only compliance admins see a change until a policy is turned on; after that, owners of matching files in the policy's sites and OneDrive accounts find their labels replaced or removed.
 -->
 
-<!-- verifier-findings (2026-11-29, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-02, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[0].ui; Governance controls: first row / admin-path: The printed apply-label wizard path reaches Additional label settings > All locations in the Microsoft Purview portal. | Found: Or, select Custom > Custom policy ... For the Set up common or advanced rules page: Keep the default of Common rules ... Specify optional configurations on the Additional label settings page: ... All locations | Fix: Use this path in controls[0].ui and the rendered row: 'Solutions > Information Protection > Policies > Auto-labeling policies > + Create auto-labeling policy > apply a sensitivity label > Choose info you want this label applied to > Custom > Custom policy > Name your auto-labeling policy > Choose a label to auto-apply > Assign admin units > Choose locations where you want to apply the label > Set up common or advanced rules > Common rules > Additional label settings > All locations'. These omitted wizard headings are documented at https://learn.microsoft.com/purview/apply-sensitivity-label-automatically; retain the existing note about intervening label, admin-unit and location selections. | Source: https://learn.microsoft.com/purview/apply-sensitivity-label-automatically
-- [supported, minor] controls[2].ui; Governance controls: third row / admin-path: The printed removal-policy wizard path reaches the simulation page where automatic turn-on is configured. | Found: For the Set up common or advanced rules page: Keep the default of Common rules ... For the Decide if you want to test out the policy now or later page: Select Run policy in simulation mode ... Then decide whether to automatically turn on the policy if it's not edited for 7 days. | Fix: Use this path in controls[2].ui and the rendered row: 'Solutions > Information Protection > Policies > Auto-labeling policies > + Create auto-labeling policy > remove a label > Name your policy for auto-removing label > Choose a label to auto-remove > Assign admin units > Choose locations where you want to remove the label > Set up common or advanced rules > Common rules > Decide if you want to test out the policy now or later > Run policy in simulation mode'. These omitted wizard headings are documented at https://learn.microsoft.com/purview/apply-sensitivity-label-automatically; retain the note explaining the automatic turn-on decision on that page. | Source: https://learn.microsoft.com/purview/apply-sensitivity-label-automatically
+- [supported, minor] controls[0].ui; Governance controls: first row / admin-path: The apply-label wizard path reaches Additional label settings > All locations in the Microsoft Purview portal. | Found: Or, select Custom > Custom policy; For the Set up common or advanced rules page: Keep the default of Common rules; Specify optional configurations on the Additional label settings page: All locations | Fix: Use this full path in controls[0].ui and its rendered row: 'Solutions > Information Protection > Policies > Auto-labeling policies > + Create auto-labeling policy > apply a sensitivity label > Choose info you want this label applied to > Custom > Custom policy > Name your auto-labeling policy > Choose a label to auto-apply > Assign admin units > Choose locations where you want to apply the label > Set up common or advanced rules > Common rules > Additional label settings > All locations'. These intervening wizard headings are documented at https://learn.microsoft.com/purview/apply-sensitivity-label-automatically. | Source: https://learn.microsoft.com/purview/apply-sensitivity-label-automatically
+- [supported, minor] controls[2].ui; Governance controls: third row / admin-path: The removal-policy wizard path reaches the simulation page where automatic activation is configured. | Found: For the Set up common or advanced rules page: Keep the default of Common rules; For the Decide if you want to test out the policy now or later page: Select Run policy in simulation mode | Fix: Use this full path in controls[2].ui and its rendered row: 'Solutions > Information Protection > Policies > Auto-labeling policies > + Create auto-labeling policy > remove a label > Name your policy for auto-removing label > Choose a label to auto-remove > Assign admin units > Choose locations where you want to remove the label > Set up common or advanced rules > Common rules > Decide if you want to test out the policy now or later > Run policy in simulation mode'. These intervening wizard headings are documented at https://learn.microsoft.com/purview/apply-sensitivity-label-automatically; retain the note about the automatic activation decision on that page. | Source: https://learn.microsoft.com/purview/apply-sensitivity-label-automatically
 -->

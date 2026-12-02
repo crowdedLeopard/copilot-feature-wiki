@@ -117,18 +117,20 @@ changes:
     note: "Corrected: the transcription control now says video recap, not intelligent recap, depends on it; added the guest and external attendee limit on recording access; noted that the reference says -AllowIntelligentRecap has no effect yet."
   - date: "2026-11-28"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 56 statements confirmed"
+  - date: "2026-12-02"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 3 of 47 statements contradicted, 0 unconfirmed; taken offline until corrected"
 version: 2
 verification:
-  status: "verified"
-  date: "2026-11-28"
+  status: "held"
+  date: "2026-12-02"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 56
-  confirmed: 56
+  claims: 47
+  confirmed: 44
   unconfirmed: 0
-  contradicted: 0
-  attempts: 0
+  contradicted: 3
+  attempts: 1
   hash: "d27b3302f616c303e3a04c049f3526bf"
 ---
 
@@ -220,4 +222,14 @@ None of these controls is specific to video recap or to Copilot Chat: Microsoft 
 risk: Medium. It replays clips of recorded meetings with AI-written narration, and Microsoft documents no switch for video recap itself; the levers are recording, transcription, intelligent recap and the Copilot licence.
 cost: Low. Microsoft states video recap requires a Microsoft Copilot licence, which tenants using it already hold; no separate meter is published, and the extra cost is a small amount of OneDrive or SharePoint storage per recording.
 impact: Medium. Copilot-licensed users who attend recorded and transcribed meetings notice it; meeting organisers and presenters appear in the clips others watch.
+-->
+
+<!-- verifier-findings (2026-12-02, held; checked by gpt-6.1-sol)
+The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [contradicted, blocker] controls[3].ui; Governance controls table / absence: Microsoft has not documented an admin UI for controlling intelligent recap availability. | Found: go to Meetings > Meeting policies. ... Select the policy you want to change. ... Under Copilot and other AI, choose one of the Intelligent recap options: For all meetings, Only for transcribed meetings, or Off. | Fix: Replace controls[3].ui null with surface 'Teams admin center', path 'Meetings > Meeting policies > policy > Copilot and other AI > Intelligent recap', and docs https://learn.microsoft.com/microsoftteams/manage-intelligent-recap-meetings. Add to its note: 'The meeting type controls are rolling out and might not be available in your tenant yet; they apply to newly created meetings when AllowIntelligentRecap is $true.' Mirror the correction in the rendered table. | Source: https://learn.microsoft.com/microsoftteams/manage-intelligent-recap-meetings
+- [contradicted, blocker] controls[3].api; Governance controls table / command: The cited intelligent-recap-without-saving-transcripts page documents Set-CsTeamsMeetingPolicy -Identity <policyname> -AllowIntelligentRecap $false. | Found: For more information about how to manage intelligent recap availability and default settings, see Manage intelligent recap for Teams meetings. | Fix: Keep the call unchanged, but set controls[3].api.docs and the rendered automation link to https://learn.microsoft.com/microsoftteams/manage-intelligent-recap-meetings#turn-off-intelligent-recap, which prints Set-CsTeamsMeetingPolicy -Identity "SalesMeetingPolicy" -AllowIntelligentRecap $false. Add that page to sources. The old page now links onward rather than documenting the command. | Source: https://learn.microsoft.com/microsoftteams/intelligent-recap-without-saving-transcripts
+- [contradicted, blocker] Governance controls; Governance guidance: Before rollout; Risk assessment: Change & support / applicability: AllowIntelligentRecap $false turns off intelligent recap for all meetings with the policy, removing all intelligent recap. | Found: Changes to the intelligent recap policy apply to newly created meetings. ... Existing recaps from meetings with saved transcripts aren't affected by policy changes. | Fix: Replace the all-meetings/all-recaps assertions with: 'Microsoft's management guidance says -AllowIntelligentRecap $false turns off intelligent recap for both meeting types in newly created meetings organised by users assigned the policy. Existing recaps from meetings with saved transcripts are not affected.' Cite https://learn.microsoft.com/microsoftteams/manage-intelligent-recap-meetings. Retain the separately verified reference warning and the uncertainty about Copilot Chat. | Source: https://learn.microsoft.com/microsoftteams/manage-intelligent-recap-meetings
+These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
+- [supported, minor] Why it matters / default: Teams intelligent recap is available automatically to users with the required licences and policies. | Found: Intelligent recap is enabled by default in Teams meeting policies. | Fix: Cite https://learn.microsoft.com/microsoftteams/manage-intelligent-recap-meetings for the Teams default statement; retain the distinction from the undocumented Copilot Chat arrival default. | Source: https://learn.microsoft.com/microsoftteams/manage-intelligent-recap-meetings
 -->

@@ -112,15 +112,17 @@ changes:
     note: "Corrected: the transcription check now covers both the meeting organiser's policy and the policy of the user who starts transcription; removed a role-review step that had no matching control."
   - date: "2026-11-28"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 77 statements not yet confirmed"
+  - date: "2026-12-02"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 66 statements not yet confirmed"
 version: 3
 verification:
   status: "verified-with-gaps"
-  date: "2026-11-28"
+  date: "2026-12-02"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 77
-  confirmed: 77
+  claims: 66
+  confirmed: 66
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -223,8 +225,8 @@ cost: Low. Recognition is exclusive to rooms with a Teams Rooms Pro licence; bey
 impact: Low. Room administrators see the new settings; enrolled meeting participants can notice speaker attribution in rooms configured for recognition.
 -->
 
-<!-- verifier-findings (2026-11-28, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-02, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[3].note; Why it matters / default: The enrollment overview describes voice enrollment as enabled by default for all users. | Found: By default, voice and face recognition is available and enrollment is enabled for all users in the organization. | Fix: After the default-enrollment sentence add: 'The Set-CsTeamsAIPolicy reference qualifies the express-enrollment default: organizations that previously disabled EnrollVoice received the same initial state for PassiveVoiceEnrollment.' Cite https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsaipolicy, whose description states the one-time state duplication; retain the overview's stated general default. | Source: https://learn.microsoft.com/microsoftteams/rooms/voice-and-face-recognition
+- [supported, minor] controls[3].note; Why it matters / default: The enrollment overview describes voice enrollment as enabled by default for all users. | Found: By default, voice and face recognition is available and enrollment is enabled for all users in the organization. | Fix: After the enrollment-default sentence, add: 'The Set-CsTeamsAIPolicy reference qualifies the express-enrollment default: organizations that previously disabled EnrollVoice received the same initial state for PassiveVoiceEnrollment.' Cite https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsaipolicy, which documents this one-time state duplication; retain the overview's general default. | Source: https://learn.microsoft.com/microsoftteams/rooms/voice-and-face-recognition
 -->

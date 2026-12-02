@@ -1,0 +1,819 @@
+{
+  "slug": "microsoft-teams-deploy-teams-frontline-worker-pilot-in-teams-admin-center",
+  "roadmapId": 498226,
+  "title": "Microsoft Teams: start a frontline worker pilot from the Teams admin center",
+  "status": "verified-with-gaps",
+  "date": "2026-12-02",
+  "version": 1,
+  "model": "gpt-6.1-sol",
+  "engine": "copilot",
+  "attempts": 0,
+  "standard": "8d9ea11d6387",
+  "writerStandard": "09a7e0bf2292",
+  "verifierVerdict": "pass",
+  "notes": [],
+  "hold": null,
+  "counts": {
+    "claims": 63,
+    "confirmed": 62,
+    "unconfirmed": 0,
+    "contradicted": 1,
+    "blocker": 0,
+    "major": 0,
+    "minor": 6
+  },
+  "summary": "The briefing passes: the roadmap facts, pilot behaviour, Teams licensing requirement and policy-assignment command are supported. Minor corrections should complete abbreviated navigation, acknowledge the general policy documentation's qualification on unpinning, and reconcile checklist instructions with the controls table.",
+  "claims": [
+    {
+      "n": 1,
+      "where": "front matter: status; What's changing; Open questions",
+      "type": "record",
+      "claim": "The roadmap status is Launched.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"status\": \"Launched\", \"statusKey\": \"launched\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 2,
+      "where": "front matter: targetDate; What's changing",
+      "type": "record",
+      "claim": "The roadmap target is November CY2025.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"targetDate\": \"November CY2025\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 3,
+      "where": "front matter: previewDate",
+      "type": "record",
+      "claim": "The roadmap gives no preview date.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"previewDate\": null",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 4,
+      "where": "front matter: releasePhase; What's changing",
+      "type": "record",
+      "claim": "The roadmap lists General Availability and Targeted Release.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"releasePhase\": [\"General Availability\", \"Targeted Release\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 5,
+      "where": "front matter: clouds; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap lists Worldwide (Standard Multi-Tenant).",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 6,
+      "where": "front matter: platforms; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap lists the Web platform.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"platforms\": [\"Web\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 7,
+      "where": "title; summary; What's changing; Why it matters",
+      "type": "behaviour",
+      "claim": "A Teams admin center wizard starts a pilot for a subset of frontline workers and managers.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/frontline/startafrontlinepilot",
+      "quote": "Pilots allow you to pin and configure Teams capabilities for a subset of users before rolling out to your broader frontline workforce.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 8,
+      "where": "What's changing; Scope: Capabilities",
+      "type": "behaviour",
+      "claim": "Pilot capabilities include Chat, Channels, Shifts, Tasks (Planner), Walkie Talkie, Connections - Home and Engage Communities.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/frontline/startafrontlinepilot",
+      "quote": "Capabilities include Chat, Channels, Shifts, Tasks (Planner), Walkie Talkie, Connections - Home and Engage Communities.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 9,
+      "where": "What's changing; Risk assessment: Data exposure",
+      "type": "behaviour",
+      "claim": "All pilot members have access to Chat.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/frontline/startafrontlinepilot",
+      "quote": "All members of a pilot have access to Chat and are added to a team.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 10,
+      "where": "summary; What's changing; Why it matters; Risk assessment: Data exposure",
+      "type": "behaviour",
+      "claim": "The pilot creates a Teams team for its members rather than merely changing their pinned apps.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/frontline/startafrontlinepilot",
+      "quote": "All members of a pilot have access to Chat and are added to a team. You can add channels to the pilot team after you complete the wizard.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 11,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "Pilot members and owners are added to a group.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/frontline/startafrontlinepilot",
+      "quote": "When you create a pilot, members and owners are added to a group that receives an app setup policy based on selected capabilities.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 12,
+      "where": "summary; What's changing; Why it matters",
+      "type": "behaviour",
+      "claim": "The pilot group's app setup policy reflects the selected capabilities and pins apps to the app bar.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/frontline/startafrontlinepilot",
+      "quote": "Apps under \"You will get\" are pinned to the Teams app bar; apps under \"Available apps\" are not pinned unless selected.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 13,
+      "where": "What's changing; controls[1].note; rationale: risk",
+      "type": "behaviour",
+      "claim": "The pilot's group policy assignment is set to rank 1.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/frontline/startafrontlinepilot",
+      "quote": "The group policy rank is set to 1, overriding previous policy assignments.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 14,
+      "where": "Why it matters; Risk assessment: Change & support; Governance guidance; rationale: risk",
+      "type": "behaviour",
+      "claim": "Rank 1 takes precedence over other group assignments of the same policy type.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/assign-policies-users-and-groups",
+      "quote": "the user inherits the policy of the group assignment that has the highest ranking. Smaller the number, the higher the ranking with 1 being the highest ranking.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 15,
+      "where": "Why it matters; Risk assessment: Change & support; controls[1].note; Governance guidance",
+      "type": "behaviour",
+      "claim": "A direct user app setup policy assignment takes precedence over the pilot's group assignment.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/frontline/startafrontlinepilot",
+      "quote": "Direct user app setup policy assignment takes precedence over a group policy.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 16,
+      "where": "What's changing; Governance guidance: At rollout",
+      "type": "behaviour",
+      "claim": "Pilot deployment can take up to 30 minutes.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/frontline/startafrontlinepilot",
+      "quote": "Select Deploy to launch the pilot. Deployment can take up to 30 minutes.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 17,
+      "where": "What's changing; Governance guidance: At rollout",
+      "type": "behaviour",
+      "claim": "Pinned apps can take up to 24 hours to appear in the Teams client.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/frontline/startafrontlinepilot",
+      "quote": "Pinned apps can take up to 24 hours to reflect on the Teams client for your pilot members and owners.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 18,
+      "where": "What's changing; Scope; controls[0].note; rationale: impact",
+      "type": "behaviour",
+      "claim": "A tenant can have up to five pilots and must delete an existing pilot to start another at that limit.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/frontline/startafrontlinepilot",
+      "quote": "You can start up to 5 pilots. To start a new pilot after you reach this limit, delete an existing pilot.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 19,
+      "where": "What's changing; Why it matters; Governance guidance: After rollout",
+      "type": "behaviour",
+      "claim": "Deleting a pilot leaves its team and channels in place.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/frontline/startafrontlinepilot",
+      "quote": "Deleting a pilot does not delete the team or channels.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 20,
+      "where": "What's changing; Open questions",
+      "type": "behaviour",
+      "claim": "Deleting the pilot restores the previous app policy, or the default Teams app bar when no previous policy existed.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/frontline/startafrontlinepilot",
+      "quote": "Pilot members' and owners' app bar reverts to the previous app policy. If no prior policy existed, the app bar returns to the default Teams experience.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 21,
+      "where": "front matter: defaultState; summary; Why it matters; Risk assessment; rationale: risk",
+      "type": "default",
+      "claim": "The pilot is admin-opt-in: an administrator must configure and deploy it before users receive the pilot experience.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/frontline/startafrontlinepilot",
+      "quote": "Select Deploy to launch the pilot. Deployment can take up to 30 minutes. Pinned apps can take up to 24 hours to reflect on the Teams client for your pilot members and owners.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 22,
+      "where": "controls[0].note; What's changing; Risk assessment; Scope; Governance controls",
+      "type": "role",
+      "claim": "The pilot documentation requires the Teams admin role.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/frontline/startafrontlinepilot",
+      "quote": "Confirm you have the Teams admin role.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 23,
+      "where": "controls[0].note; What's changing; Open questions",
+      "type": "availability",
+      "claim": "The pilot Learn page labels the feature public preview, unlike the roadmap's Launched status.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/frontline/startafrontlinepilot",
+      "quote": "This feature is in public preview.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 24,
+      "where": "What's changing",
+      "type": "availability",
+      "claim": "Scale a pilot to your frontline organization is documented as private preview.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/frontline/scale-pilot-to-your-frontline-organization",
+      "quote": "This feature is currently in private preview.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 25,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "The scale-up wizard can extend an existing pilot to the broader frontline workforce.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/frontline/scale-pilot-to-your-frontline-organization",
+      "quote": "If you have already validated a frontline pilot, extend it directly to your broader organization. Your capability configurations carry forward automatically so you can build on what you have already tested.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 26,
+      "where": "Risk assessment: Security & identity",
+      "type": "role",
+      "claim": "Pilot owners have team owner permissions.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/frontline/startafrontlinepilot",
+      "quote": "Add user(s) who should be owner(s) of your pilot. We recommend you include frontline managers, department heads, or any other senior staff as owners. Learn more about what permissions are granted to Owners.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 27,
+      "where": "Risk assessment: Security & identity",
+      "type": "behaviour",
+      "claim": "Microsoft recommends frontline managers, department heads or other senior staff as pilot owners.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/frontline/startafrontlinepilot",
+      "quote": "We recommend you include frontline managers, department heads, or any other senior staff as owners.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 28,
+      "where": "Scope: Channels; Why it matters; Risk assessment: Data exposure",
+      "type": "behaviour",
+      "claim": "Administrators can add only standard pilot channels through the Teams admin center.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/frontline/startafrontlinepilot",
+      "quote": "Admins can add only standard channels to the pilot in the Teams admin center.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 29,
+      "where": "Why it matters; Risk assessment: Data exposure; Scope",
+      "type": "behaviour",
+      "claim": "Pilot owners can add standard, private and shared channels in the Teams client.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/frontline/startafrontlinepilot",
+      "quote": "Pilot owners can add standard, private, and shared channels in the Teams client.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 30,
+      "where": "Why it matters; Risk assessment: Data exposure",
+      "type": "behaviour",
+      "claim": "The pilot admin center view shows only the standard channels administrators create.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/frontline/startafrontlinepilot",
+      "quote": "In the Teams admin center, admins see only the standard channels they create.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 31,
+      "where": "Why it matters; Risk assessment: Autonomy & actions",
+      "type": "behaviour",
+      "claim": "Users a team owner adds through the Teams client adopt the pilot configuration.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/frontline/startafrontlinepilot",
+      "quote": "Q: What happens if the team owner adds a member or owner to the team from the Teams client? A: The added users adopt the pilot configuration.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 32,
+      "where": "Risk assessment: Change & support; Governance guidance: Before rollout",
+      "type": "behaviour",
+      "claim": "Owners added after pilot creation do not see the pilot's configured pinned apps.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/frontline/startafrontlinepilot",
+      "quote": "Owners added to the pilot after pilot creation will not see the pinned apps based on the pilot configuration.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 33,
+      "where": "Risk assessment: Change & support; Governance guidance: Before rollout",
+      "type": "behaviour",
+      "claim": "A user in multiple pilots receives the most recently created pilot's app configuration.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/frontline/startafrontlinepilot",
+      "quote": "We don't recommend adding a user to multiple pilots. A user receives the app configuration from the most recently created pilot.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 34,
+      "where": "Risk assessment: Change & support",
+      "type": "behaviour",
+      "claim": "Users can temporarily unpin an admin-pinned app, with pilot pins restored on their next sign-in.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/frontline/startafrontlinepilot",
+      "quote": "Users can unpin an app temporarily. When they sign in again, pinned apps reset to the pilot configuration.",
+      "severity": "minor",
+      "fix": "Replace the bullet with: 'The pilot FAQ says users can temporarily unpin apps and that pilot pins return at the next sign-in. The general setup-policy documentation qualifies unpinning: users can unpin policy-pinned apps if user pinning is allowed in the policy.' Cite https://learn.microsoft.com/microsoftteams/teams-app-setup-policies alongside the pilot page."
+    },
+    {
+      "n": 35,
+      "where": "Scope: Who receives it",
+      "type": "behaviour",
+      "claim": "The Members tab supports adding members or owners up to 20 at a time.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/frontline/startafrontlinepilot",
+      "quote": "Add members or owners (up to 20 at a time) by selecting Add members or Add owners.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 36,
+      "where": "What's changing; Scope: Capabilities",
+      "type": "behaviour",
+      "claim": "Additional apps, including third-party apps, can be added after the pilot wizard.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/frontline/startafrontlinepilot",
+      "quote": "After you complete the wizard, you can configure and pin additional apps. Add more apps via Add (top left of the table), including third-party apps.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 37,
+      "where": "front matter: licensing.model and notes",
+      "type": "licensing",
+      "claim": "The pilot wizard is an included option within Teams under the product-level Teams licence requirement.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/user-access",
+      "quote": "Except for joining Teams meetings anonymously, each user in your organization must have a Teams license before they can use Teams.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 38,
+      "where": "Cost and licensing; Scope; Governance guidance: Before rollout; rationale: cost",
+      "type": "licensing",
+      "claim": "Pilot members need a Teams licence, as do other Teams users except anonymous meeting participants.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/user-access",
+      "quote": "Except for joining Teams meetings anonymously, each user in your organization must have a Teams license before they can use Teams.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 39,
+      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
+      "type": "absence",
+      "claim": "The pilot page names no licence specifically for the wizard.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Teams frontline pilot wizard licensing price meter startafrontlinepilot. Opened startafrontlinepilot in full and microsoftteams/user-access; the pilot prerequisites name the Teams admin role but no wizard-specific licence.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 40,
+      "where": "Cost and licensing; rationale: cost",
+      "type": "absence",
+      "claim": "The pilot page publishes no meter or separate wizard charge as of December 2026.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Teams frontline pilot wizard licensing price meter startafrontlinepilot. Opened learn.microsoft.com/microsoft-365/frontline/startafrontlinepilot in full; it specifies no meter, rate or separate wizard charge.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 41,
+      "where": "Cost and licensing; Governance guidance: At rollout; rationale: cost",
+      "type": "behaviour",
+      "claim": "Microsoft tells administrators to provide devices and training as needed for pilot participants.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/frontline/startafrontlinepilot",
+      "quote": "Communicate the pilot goals and provide devices and training as needed.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 42,
+      "where": "Cost and licensing",
+      "type": "licensing",
+      "claim": "The separate flexible-membership Frontline Deployment tool requires its administrator to have Microsoft 365 F1, F3, E3 or E5.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/frontline/deploy-flexible-membership-teams-at-scale",
+      "quote": "Admin using the Frontline Deployment tool must have a Microsoft 365 F1, F3, E3 or E5 license.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 43,
+      "where": "Cost and licensing; Open questions",
+      "type": "licensing",
+      "claim": "Flexible-membership team owners and users need Microsoft 365 F3, F1, E3 or E5, or a Microsoft Entra ID P1 add-on if they lack one.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/frontline/deploy-flexible-membership-teams-at-scale",
+      "quote": "Teams owners and users must have a Microsoft 365 F3, F1, E3, or E5 license. If a user doesn't have one of these licenses, they need a Microsoft Entra ID P1 add-on license.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 44,
+      "where": "Cost and licensing",
+      "type": "behaviour",
+      "claim": "The pilot page links to flexible-membership deployment as a wider-rollout option.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/frontline/startafrontlinepilot",
+      "quote": "When you are ready to deploy this experience to the rest of your frontline workers, deploy frontline teams with flexible membership.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 45,
+      "where": "controls[0].ui; Governance guidance: At rollout; Governance controls",
+      "type": "admin-path",
+      "claim": "The pilot starts in Teams admin center at Frontline management > Frontline hub > Suggested actions > Start a pilot.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/frontline/startafrontlinepilot",
+      "quote": "Go to the Teams admin center > Frontline management > Frontline hub, then select Start a pilot under Suggested actions.",
+      "severity": "minor",
+      "fix": "Keep controls[0].ui unchanged. In the At rollout checklist, expand the abbreviated route to 'Teams admin center > Frontline management > Frontline hub > Suggested actions > Start a pilot'; the omitted Suggested actions is a heading, not a missing selectable step."
+    },
+    {
+      "n": 46,
+      "where": "controls[1].ui; Governance guidance: After rollout",
+      "type": "admin-path",
+      "claim": "Teams apps > Setup policies > Group policy assignment > Add group reaches the pane where group assignment ranking is set.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/assign-policies-users-and-groups",
+      "quote": "Select the Group policy assignment tab. Select Add group, and then in the Assign policy to group pane, do the following: ... Set the ranking for the group assignment.",
+      "severity": "minor",
+      "fix": "Extend controls[1].ui.path to 'Teams apps > Setup policies > Group policy assignment > Add group > Assign policy to group > ranking'. The cited page supplies the control's last steps; the already-cited https://learn.microsoft.com/microsoftteams/teams-app-setup-policies supplies Teams apps > Setup policies, so the pre-check's missing words do not invalidate that navigation."
+    },
+    {
+      "n": 47,
+      "where": "controls[1].api",
+      "type": "command",
+      "claim": "MicrosoftTeams Grant-CsTeamsAppSetupPolicy -Group <group> -PolicyName <policy name> -Rank <rank> assigns a group app setup policy with the specified ranking.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/grant-csteamsappsetuppolicy",
+      "quote": "Grant-CsTeamsAppSetupPolicy [[-PolicyName] <String>] [-Group] <String> [-Rank] <Int32>; -Rank: The rank of the policy assignment, relative to other group policy assignments for the same policy type.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 48,
+      "where": "controls[0].api; Governance controls; Open questions",
+      "type": "absence",
+      "claim": "No PowerShell cmdlet or Microsoft Graph API is documented for creating or managing the frontline pilot itself.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: site:learn.microsoft.com/powershell/module/microsoftteams frontline pilot; site:learn.microsoft.com/graph frontline pilot create manage deployment API. Read pilot and scale-up pages; searched MicrosoftTeams module index for frontline|pilot (no matches). No pilot operation found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 49,
+      "where": "Governance controls",
+      "type": "role",
+      "claim": "A Teams Administrator or an administrator with a higher role can manage app setup policies.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/teams-app-setup-policies",
+      "quote": "A Teams Administrator or an admin with a higher role can manage these policies.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 50,
+      "where": "Governance controls",
+      "type": "command",
+      "claim": "Get-CsGroupPolicyAssignment lists policies assigned to a group.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/assign-policies-users-and-groups",
+      "quote": "Use the Get-CsGroupPolicyAssignment cmdlet to get all policies assigned to a group.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 51,
+      "where": "Governance controls",
+      "type": "behaviour",
+      "claim": "Changing group assignment ranking through Teams admin center requires removing the assignment and assigning it again.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/assign-policies-users-and-groups",
+      "quote": "To change the ranking of a group assignment, you need to remove the group policy assignment first. Then, follow the steps above to assign the policy to a group.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 52,
+      "where": "Governance guidance: At rollout",
+      "type": "behaviour",
+      "claim": "Active status means the pilot is deployed and members and owners see the experience.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/frontline/startafrontlinepilot",
+      "quote": "Active: The pilot is deployed; members and owners see the pilot experience in Teams.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 53,
+      "where": "Governance guidance: At rollout",
+      "type": "behaviour",
+      "claim": "The Failed status banner offers Retry to restart pilot deployment.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/frontline/startafrontlinepilot",
+      "quote": "Failed: Select Retry on the banner to restart deployment.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 54,
+      "where": "Governance guidance: At rollout",
+      "type": "behaviour",
+      "claim": "The wizard provides a download link or QR code to share with pilot members and owners.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/frontline/startafrontlinepilot",
+      "quote": "Share the download link or QR code to your pilot members and owners. After they sign in, users see the pilot experience with your pinned apps.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 55,
+      "where": "Governance guidance: After rollout; Governance controls",
+      "type": "admin-path",
+      "claim": "Usage insights, filtered by Pilots, measures pilot adoption.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/frontline/startafrontlinepilot",
+      "quote": "Use the Usage insights tab (under Frontline Deployment in the left navigation bar) to measure adoption. Filter by Pilots under the Teams dropdown, choose a date range, then select Generate report.",
+      "severity": "minor",
+      "fix": "Expand the After rollout instruction to: 'Measure adoption in Teams admin center > Frontline Deployment > Usage insights; select Pilots in the Teams dropdown, choose a date range and select Generate report.' This supplies the navigation already identified in Governance controls and the omitted report-generation steps."
+    },
+    {
+      "n": 56,
+      "where": "Governance guidance: After rollout; Open questions",
+      "type": "behaviour",
+      "claim": "The pilot report does not yet include Shifts, Tasks, Engage Communities or Connections Home usage data.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/frontline/startafrontlinepilot",
+      "quote": "Usage data for Shifts, Tasks, Engage Communities, and Connections Home will be available soon.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 57,
+      "where": "Governance controls: navigation labels",
+      "type": "admin-path",
+      "claim": "The scale-up page uses Teams admin center > Frontline > Frontline hub rather than the pilot page's Frontline management label.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/frontline/scale-pilot-to-your-frontline-organization",
+      "quote": "Go to Teams admin center > Frontline > Frontline hub, then select Scale fast with teams and groups under Suggested actions.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 58,
+      "where": "Governance controls: navigation labels",
+      "type": "admin-path",
+      "claim": "The scale-up page locates pilots at Teams admin center > Frontline > Manage organization > Pilots.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/frontline/scale-pilot-to-your-frontline-organization",
+      "quote": "In the Teams admin center, go to Frontline > Manage organization. Select the Pilots tab.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 59,
+      "where": "Risk assessment: Data exposure",
+      "type": "absence",
+      "claim": "The pilot Learn page describes no new data path beyond the Teams capabilities and team it configures.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"startafrontlinepilot\" data storage privacy data access. Read learn.microsoft.com/microsoft-365/frontline/startafrontlinepilot in full; it describes Teams capabilities, team membership and app policies, not a separate data-processing path.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 60,
+      "where": "Governance guidance: Before rollout",
+      "type": "admin-path",
+      "claim": "Teams apps > Setup policies is the starting location given for reviewing pilot candidates' existing direct and group setup policy assignments.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/teams-app-setup-policies",
+      "quote": "Sign in to the Teams admin center and go to Teams apps > Setup policies. ... To view the policies ... go to Users > Manage users. ... Select View policies under the Policies assigned column.",
+      "severity": "minor",
+      "fix": "Replace the first Before rollout bullet with: 'Check pilot candidates in Teams admin center > Users > Manage users > user > View policies under Policies assigned. Review group setup-policy assignments in Teams apps > Setup policies > Group policy assignment; the pilot is assigned rank 1, while direct user assignments take precedence.' The existing route stops on the policy page rather than explaining the per-user review."
+    },
+    {
+      "n": 61,
+      "where": "Governance guidance: Before rollout and After rollout; Governance controls table",
+      "type": "consistency",
+      "claim": "Every control the governance checklist asks readers to check has a corresponding controls-table row.",
+      "status": "contradicted",
+      "source": "page",
+      "quote": "Checklist: 'Confirm every pilot member holds a licence that includes Teams' and 'Measure adoption on the Usage insights tab'. Table rows cover pilot creation and group app setup policy ranking, not licence assignment or usage reporting.",
+      "severity": "minor",
+      "fix": "The licence-check and Usage insights checklist steps have no matching controls-table rows. Move those instructions from the governance checklist to Cost and licensing and the surrounding governance notes respectively; do not add control rows as part of this correction."
+    },
+    {
+      "n": 62,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "The pilot wizard includes naming the pilot.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/frontline/startafrontlinepilot",
+      "quote": "Give your pilot a name and an optional description.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 63,
+      "where": "What's changing; Scope: Who receives it; controls[0].governs",
+      "type": "behaviour",
+      "claim": "Administrators choose pilot members and owners in the wizard.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/frontline/startafrontlinepilot",
+      "quote": "Add users by clicking Add members or Add. ... Add user(s) who should be owner(s) of your pilot.",
+      "severity": null,
+      "fix": null
+    }
+  ],
+  "precheck": {
+    "at": "2026-12-02T14:20:27.666Z",
+    "summary": {
+      "links": 8,
+      "unreachable": 0,
+      "uiPaths": 2,
+      "uiPathsWithMissingWords": 1,
+      "apiCalls": 1,
+      "apiCallsNotOnPage": 0,
+      "roadmapDrift": 0
+    },
+    "linkChecks": [
+      {
+        "url": "https://learn.microsoft.com/microsoft-365/frontline/startafrontlinepilot",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoft-365/frontline/scale-pilot-to-your-frontline-organization",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoftteams/teams-app-setup-policies",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoftteams/assign-policies-users-and-groups",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoftteams/user-access",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoft-365/frontline/deploy-flexible-membership-teams-at-scale",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://www.microsoft.com/microsoft-365/roadmap?id=498226",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/powershell/module/microsoftteams/grant-csteamsappsetuppolicy",
+        "ok": true,
+        "status": 200
+      }
+    ],
+    "controlChecks": [
+      {
+        "index": 0,
+        "side": "ui",
+        "governs": "Whether a frontline pilot is created, and which capabilities, members and owners it includes",
+        "docs": "https://learn.microsoft.com/microsoft-365/frontline/startafrontlinepilot",
+        "reachable": true,
+        "segments": [
+          "Frontline management",
+          "Frontline hub",
+          "Suggested actions",
+          "Start a pilot"
+        ],
+        "missing": []
+      },
+      {
+        "index": 1,
+        "side": "ui",
+        "governs": "Which app setup policy a user in several groups receives (group assignment ranking)",
+        "docs": "https://learn.microsoft.com/microsoftteams/assign-policies-users-and-groups",
+        "reachable": true,
+        "segments": [
+          "Teams apps",
+          "Setup policies",
+          "Group policy assignment",
+          "Add group"
+        ],
+        "missing": [
+          "Teams apps",
+          "Setup policies"
+        ]
+      },
+      {
+        "index": 1,
+        "side": "api",
+        "governs": "Which app setup policy a user in several groups receives (group assignment ranking)",
+        "docs": "https://learn.microsoft.com/powershell/module/microsoftteams/grant-csteamsappsetuppolicy",
+        "reachable": true,
+        "token": "Grant-CsTeamsAppSetupPolicy",
+        "found": true
+      }
+    ],
+    "roadmapDrift": []
+  },
+  "history": []
+}

@@ -1,0 +1,776 @@
+{
+  "slug": "onenote-microsoft-purview-sensitivity-labels-in-onenote",
+  "roadmapId": 500020,
+  "title": "OneNote: Microsoft Purview sensitivity labels on notebook sections",
+  "status": "verified-with-gaps",
+  "date": "2026-12-02",
+  "version": 1,
+  "model": "gpt-6.1-sol",
+  "engine": "copilot",
+  "attempts": 0,
+  "standard": "8d9ea11d6387",
+  "writerStandard": "09a7e0bf2292",
+  "verifierVerdict": "pass",
+  "notes": [],
+  "hold": null,
+  "counts": {
+    "claims": 54,
+    "confirmed": 54,
+    "unconfirmed": 0,
+    "contradicted": 0,
+    "blocker": 0,
+    "major": 0,
+    "minor": 1
+  },
+  "summary": "The briefing's opt-in requirement, commands, licensing statements and OneNote capability limitations are supported by Microsoft documentation. The label-publishing path reaches the correct wizard but should explain the remaining configuration steps.",
+  "claims": [
+    {
+      "n": 1,
+      "where": "front matter: status; What's changing",
+      "type": "record",
+      "claim": "The roadmap item is Launched.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"status\": \"Launched\", \"statusKey\": \"launched\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 2,
+      "where": "front matter: releasePhase; What's changing",
+      "type": "record",
+      "claim": "The release phase is General Availability.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"releasePhase\": [\"General Availability\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 3,
+      "where": "front matter: targetDate; What's changing",
+      "type": "record",
+      "claim": "The record gives a February CY2026 target.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"targetDate\": \"February CY2026\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 4,
+      "where": "front matter: clouds; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap lists Worldwide (Standard Multi-Tenant), GCC, GCC High and DoD.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\", \"GCC\", \"GCC High\", \"DoD\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 5,
+      "where": "front matter: platforms; What's changing",
+      "type": "record",
+      "claim": "The roadmap lists Android, Desktop, iOS, Mac and Web.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"platforms\": [\"Android\", \"Desktop\", \"iOS\", \"Mac\", \"Web\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 6,
+      "where": "What's changing",
+      "type": "record",
+      "claim": "The roadmap describes classifying and protecting OneNote sections with encryption, access control and compliance.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Users will be able to apply labels directly within OneNote, ensuring sensitive content is encrypted, access-controlled, and compliant with the organization's policies.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 7,
+      "where": "title; summary; What's changing; Why it matters; Scope",
+      "type": "behaviour",
+      "claim": "Sensitivity labels in OneNote apply at notebook-section level.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/sensitivity-labels-sharepoint-onedrive-files",
+      "quote": "If you want to additionally enable sensitivity labels for OneNote (supported at the section level), run Set-SPOTenant again",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 8,
+      "where": "front matter: defaultState; summary; What's changing; Why it matters; rationales; changes",
+      "type": "default",
+      "claim": "The feature is admin-opt-in and remains disabled until the administrator enables it.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/microsoft.online.sharepoint.powershell/set-spotenant?view=sharepoint-ps",
+      "quote": "Allows tenant admins to turn on support for sections in OneNote with sensitivity labels for the following scenarios: ... False (default) - Disables support for OneNote files.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 9,
+      "where": "controls[0].ui; Governance controls",
+      "type": "absence",
+      "claim": "No admin UI route is documented for the tenant-wide OneNote opt-in.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: OneNote sensitivity labels enable admin portal; OneNote sensitivity labels default label mandatory labeling admin portal enable disable existing sections. Opened sensitivity-labels-sharepoint-onedrive-files and sensitivity-labels-versions; OneNote requires an additional PowerShell step.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 10,
+      "where": "controls[0].api; Governance guidance; What's changing",
+      "type": "command",
+      "claim": "Set-SPOTenant -EnableSensitivityLabelforOneNote $true enables manual OneNote section labelling.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/microsoft.online.sharepoint.powershell/set-spotenant?view=sharepoint-ps",
+      "quote": "Manually apply a sensitivity label in OneNote across endpoints. The valid values are: True - Enables support for OneNote files.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 11,
+      "where": "controls[0].note; Risk assessment: Security & identity; Scope; Governance guidance",
+      "type": "role",
+      "claim": "Running Set-SPOTenant requires a SharePoint Online administrator.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/microsoft.online.sharepoint.powershell/set-spotenant?view=sharepoint-ps",
+      "quote": "You must be a SharePoint Online administrator to run the cmdlet.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 12,
+      "where": "controls[0].note; Scope: Prerequisites; Governance guidance",
+      "type": "availability",
+      "claim": "Enabling OneNote labelling requires SharePoint Online Management Shell 16.0.26914.12004 or later.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/sensitivity-labels-sharepoint-onedrive-files",
+      "quote": "To additionally support sensitivity labels for OneNote, you need SharePoint Online Management Shell version 16.0.26914.12004 or later.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 13,
+      "where": "controls[0].note; Scope; Governance guidance; Governance controls",
+      "type": "applicability",
+      "claim": "Multi-Geo tenants must repeat the OneNote enabling command for each geo-location.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/sensitivity-labels-sharepoint-onedrive-files",
+      "quote": "Set-SPOTenant -EnableSensitivityLabelforOneNote $true ... For Microsoft 365 Multi-Geo, repeat this step for each of your remaining geo-location.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 14,
+      "where": "controls[1].note; Scope: Prerequisites; Governance controls",
+      "type": "applicability",
+      "claim": "Microsoft documents OneNote enablement as an additional step after enabling SharePoint and OneDrive label support.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/sensitivity-labels-sharepoint-onedrive-files",
+      "quote": "However, enabling sensitivity labels for OneNote requires an additional step that uses PowerShell.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 15,
+      "where": "controls[1].ui; Governance guidance: Before rollout",
+      "type": "admin-path",
+      "claim": "The SharePoint and OneDrive opt-in is at Microsoft Purview portal > Solutions > Information Protection > Sensitivity labels > Turn on now.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/sensitivity-labels-sharepoint-onedrive-files",
+      "quote": "Sign in to the Microsoft Purview portal > Solutions > Information Protection > Sensitivity labels. ... If you see a message to turn on the ability to process content in Office online files, select Turn on now",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 16,
+      "where": "controls[1].note; Risk assessment: Security & identity",
+      "type": "role",
+      "claim": "The portal route for enabling SharePoint and OneDrive sensitivity labels requires a global administrator.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/sensitivity-labels-sharepoint-onedrive-files",
+      "quote": "This option is the easiest way to enable sensitivity labels for SharePoint and OneDrive. You must sign in as a global administrator for your tenant.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 17,
+      "where": "controls[1].note; Governance controls",
+      "type": "applicability",
+      "claim": "Multi-Geo tenants must use PowerShell to enable label support across their geo-locations.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/sensitivity-labels-sharepoint-onedrive-files",
+      "quote": "If you have Microsoft 365 Multi-Geo, you must use PowerShell to enable these capabilities for all your geo-locations.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 18,
+      "where": "controls[1].api",
+      "type": "command",
+      "claim": "Set-SPOTenant -EnableAIPIntegration $true enables SharePoint and OneDrive sensitivity-label support.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/sensitivity-labels-sharepoint-onedrive-files",
+      "quote": "To enable the new capabilities, use the Set-SPOTenant cmdlet with the EnableAIPIntegration parameter: ... Set-SPOTenant -EnableAIPIntegration $true",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 19,
+      "where": "controls[2].ui",
+      "type": "admin-path",
+      "claim": "Microsoft Purview portal > Solutions > Information Protection > Publishing policies > Publish label is the route to label publishing.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/create-sensitivity-labels",
+      "quote": "On the Label policies page, select Publish label to start the Create policy configuration. ... On the Choose sensitivity labels to publish page, select the Choose sensitivity labels to publish link.",
+      "severity": "minor",
+      "fix": "The route correctly reaches the wizard but stops before label selection. Extend controls[2].ui.path to 'Solutions > Information Protection > Publishing policies > Publish label > Choose sensitivity labels to publish > Choose sensitivity labels to publish > labels > Add'. The cited page gives these steps."
+    },
+    {
+      "n": 20,
+      "where": "controls[2].api; controls[2].note",
+      "type": "command",
+      "claim": "New-LabelPolicy -Name <policy name> -Labels <label names> creates a sensitivity-label policy in Security & Compliance PowerShell.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/exchange/new-labelpolicy",
+      "quote": "This cmdlet is available only in Security & Compliance PowerShell. ... New-LabelPolicy -Name \"Research and Development\" -Labels \"R and D\",\"R and D Management\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 21,
+      "where": "controls[2].note; What's changing; Scope: Users; Governance controls; rationale: impact",
+      "type": "applicability",
+      "claim": "Publishing policies decide which labels selected users see in apps that support sensitivity labels, rather than only in OneNote.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/create-sensitivity-labels",
+      "quote": "When you publish the label policy to your chosen users: The labels become visible to these users in their apps that support sensitivity labels",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 22,
+      "where": "controls[2].note; Risk assessment: Change & support",
+      "type": "behaviour",
+      "claim": "Microsoft advises allowing 24 hours for label and label-policy changes to propagate.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/create-sensitivity-labels",
+      "quote": "For labels and label policy settings, allow 24 hours for the changes to propagate through the services.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 23,
+      "where": "Scope: Roles",
+      "type": "role",
+      "claim": "Label publishing requires permissions to create and manage sensitivity labels.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/create-sensitivity-labels",
+      "quote": "Before you begin ... To make sure you have permissions to create and manage sensitivity labels, see Permissions required to create and manage sensitivity labels.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 24,
+      "where": "What's changing; Why it matters; Risk assessment: Autonomy & actions",
+      "type": "behaviour",
+      "claim": "OneNote supports users manually applying, changing and removing sensitivity labels.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/sensitivity-labels-versions",
+      "quote": "Manually apply, change, or remove label | Current Channel: 16.0.19426+ Monthly Enterprise Channel: 16.0.19426+ | 16.103+ | 16.103+ | 16.0.19426+ | Yes",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 25,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "The OneNote capability table supports content markings.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/sensitivity-labels-versions",
+      "quote": "Mark the content | Current Channel: 16.0.19426+ Monthly Enterprise Channel: 16.0.19426+ | 16.103+ | 16.103+ | 16.0.19426+ | Yes",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 26,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "The OneNote capability table supports requiring justification to change a label.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/sensitivity-labels-versions",
+      "quote": "Require a justification to change a label | Current Channel: 16.0.19426+ Monthly Enterprise Channel: 16.0.19426+ | 16.103+ | 16.103+ | 16.0.19426+ | Yes",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 27,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "The OneNote capability table supports the sensitivity bar.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/sensitivity-labels-versions",
+      "quote": "Sensitivity bar and display label color | Current Channel: 16.0.19426+ Monthly Enterprise Channel: 16.0.19426+ | 16.103+ | 16.103+ | 16.0.19426+ | Yes",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 28,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "The OneNote capability table lists co-authoring and AutoSave for labelled and encrypted documents as supported.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/sensitivity-labels-versions",
+      "quote": "Support co-authoring and AutoSave for labeled and encrypted documents | Current Channel: 16.0.19426+ Monthly Enterprise Channel: 16.0.19426+ | 16.103+ | 16.103+ | 16.0.19426+ | Yes",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 29,
+      "where": "controls[4].note; What's changing; Governance guidance: After rollout",
+      "type": "applicability",
+      "claim": "OneNote supports auditing label-related user activity.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/sensitivity-labels-versions",
+      "quote": "Audit label-related user activity:- Includes encryption details | Current Channel: 16.0.19426+ Monthly Enterprise Channel: 16.0.19426+ | 16.103+ | 16.103+ | 16.0.19426+ | Yes",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 30,
+      "where": "controls[3].ui and .api; What's changing; Why it matters; Risk assessment; Governance controls",
+      "type": "absence",
+      "claim": "No supported default-label or mandatory-labelling control is documented for OneNote on any platform.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: OneNote sensitivity labels default label mandatory labeling admin portal enable disable existing sections. Opened sensitivity-labels-versions and sensitivity-labels-office-apps; default and mandatory labels are Not available in every OneNote column.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 31,
+      "where": "What's changing; Why it matters; Risk assessment; Governance guidance: At rollout",
+      "type": "behaviour",
+      "claim": "The OneNote capability table lists automatic labelling as unavailable across platforms.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/sensitivity-labels-versions",
+      "quote": "Apply a sensitivity label to files automatically- Using sensitive info types | Not available | Not available | Not available | Not available | Not available",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 32,
+      "where": "What's changing; Why it matters; Risk assessment; Governance guidance; Open questions",
+      "type": "behaviour",
+      "claim": "The OneNote table lists the admin-assigned encryption option Assign permissions now as unavailable on every platform.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/sensitivity-labels-versions",
+      "quote": "Assign permissions now | Not available | Not available | Not available | Not available | Not available",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 33,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "The OneNote table lists user-assigned permissions as unavailable on every platform.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/sensitivity-labels-versions",
+      "quote": "Let users assign permissions:- Prompt users for custom permissions (users, groups, and organizations) | Not available | Not available | Not available | Not available | Not available",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 34,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "Double Key Encryption is listed as unavailable in OneNote on every platform.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/sensitivity-labels-versions",
+      "quote": "Double Key Encryption (DKE) | Not available | Not available | Not available | Not available | Not available",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 35,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "Dynamic watermarks are listed as unavailable in OneNote on every platform.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/sensitivity-labels-versions",
+      "quote": "Dynamic watermarks | Not available | Not available | Not available | Not available | Not available",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 36,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "Prevent connected experiences that analyze content is listed as unavailable in OneNote on every platform.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/sensitivity-labels-versions",
+      "quote": "Prevent connected experiences that analyze content | Not available | Not available | Not available | Not available | Not available",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 37,
+      "where": "Risk assessment: Change & support; Scope: Users",
+      "type": "availability",
+      "claim": "Windows manual labelling requires OneNote 16.0.19426+ on Current Channel or Monthly Enterprise Channel.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/sensitivity-labels-versions",
+      "quote": "Manually apply, change, or remove label | Current Channel: 16.0.19426+ Monthly Enterprise Channel: 16.0.19426+",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 38,
+      "where": "Risk assessment: Change & support; Scope: Users",
+      "type": "availability",
+      "claim": "Mac manual labelling requires OneNote 16.103+.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/sensitivity-labels-versions",
+      "quote": "Capability | Windows | Mac | iOS | Android | Web ... Manually apply, change, or remove label | Current Channel: 16.0.19426+ Monthly Enterprise Channel: 16.0.19426+ | 16.103+ | 16.103+ | 16.0.19426+ | Yes",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 39,
+      "where": "Risk assessment: Change & support; Scope: Users",
+      "type": "availability",
+      "claim": "iOS manual labelling requires OneNote 16.103+.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/sensitivity-labels-versions",
+      "quote": "Capability | Windows | Mac | iOS | Android | Web ... Manually apply, change, or remove label | Current Channel: 16.0.19426+ Monthly Enterprise Channel: 16.0.19426+ | 16.103+ | 16.103+ | 16.0.19426+ | Yes",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 40,
+      "where": "Risk assessment: Change & support; Scope: Users",
+      "type": "availability",
+      "claim": "Android manual labelling requires OneNote 16.0.19426+.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/sensitivity-labels-versions",
+      "quote": "Capability | Windows | Mac | iOS | Android | Web ... Manually apply, change, or remove label | Current Channel: 16.0.19426+ Monthly Enterprise Channel: 16.0.19426+ | 16.103+ | 16.103+ | 16.0.19426+ | Yes",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 41,
+      "where": "Scope: Users",
+      "type": "availability",
+      "claim": "Manual sensitivity labelling is supported in OneNote on the web.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/sensitivity-labels-versions",
+      "quote": "Capability | Windows | Mac | iOS | Android | Web ... Manually apply, change, or remove label | Current Channel: 16.0.19426+ Monthly Enterprise Channel: 16.0.19426+ | 16.103+ | 16.103+ | 16.0.19426+ | Yes",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 42,
+      "where": "front matter: licensing.model and notes; Cost and licensing; rationale: cost",
+      "type": "licensing",
+      "claim": "Manual labelling is included in Microsoft 365 E5/A5/G5/E3/A3/G3/F1/F3/Business Premium, OneDrive Plan 2, EMS E3/E5, Office 365 E5/A5/E3/A3 and AIP Plans 1/2.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description",
+      "quote": "Feature | Microsoft 365 E5/A5/G5/E3/A3/G3/F1/F3/Business Premium | OneDrive for Business (Plan 2) | Enterprise Mobility + Security E3/E5 | Office 365 E5/A5/E3/A3 | AIP Plan 1, AIP Plan 2 ... Manual Sensitivity Labeling | Included | Included | Included | Included | Included",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 43,
+      "where": "Cost and licensing: Licence; Open questions",
+      "type": "licensing",
+      "claim": "The same service description also states that sensitivity labelling, including automatic or policy-based labelling, requires Microsoft 365 E5 or IPG.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description",
+      "quote": "Sensitivity labeling, including automatic or policy-based labeling, requires a Microsoft 365 E5 license or Microsoft 365 Information Protection and Governance (IPG).",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 44,
+      "where": "Cost and licensing: Licence",
+      "type": "licensing",
+      "claim": "Sensitivity labels in Office apps require a subscription edition of Office.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/sensitivity-labels-office-apps",
+      "quote": "To use sensitivity labels in Office apps, you must use a subscription edition of Office.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 45,
+      "where": "Cost and licensing: Meter",
+      "type": "absence",
+      "claim": "No meter for OneNote section labelling is documented at the time of writing.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: OneNote sensitivity labels licensing price pay as you go meter manual sensitivity labeling. Read Purview service description, get-started-with-sensitivity-labels licensing excerpt and Office-apps documentation; no OneNote meter found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 46,
+      "where": "front matter: licensing.notes; Cost and licensing: Not yet published",
+      "type": "absence",
+      "claim": "No separate licensing requirement specific to OneNote section labelling is published.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"OneNote\" \"sensitivity labels\" \"licensing\"; OneNote sensitivity labels licensing price pay as you go meter manual sensitivity labeling. Read service description, Office-apps and OneNote capability documentation; only general labelling entitlements found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 47,
+      "where": "Governance controls",
+      "type": "command",
+      "claim": "Setting EnableSensitivityLabelforOneNote to $false disables support for OneNote labels.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/microsoft.online.sharepoint.powershell/set-spotenant?view=sharepoint-ps",
+      "quote": "False (default) - Disables support for OneNote files.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 48,
+      "where": "Governance controls; Open questions",
+      "type": "absence",
+      "claim": "What happens to already labelled OneNote sections after the OneNote setting is disabled is not documented.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"EnableSensitivityLabelforOneNote\" \"false\" existing labeled sections. Read Set-SPOTenant and sensitivity-labels-sharepoint-onedrive-files including opt-out and Label behavior; those instructions concern EnableAIPIntegration, not disabling the OneNote setting.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 49,
+      "where": "controls[4].note; Open questions",
+      "type": "absence",
+      "claim": "Microsoft does not state OneNote-specific audit activity names.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: OneNote sensitivity label audit activity names section labeled relabeled unlabelled. Read Office-apps auditing section and audit-log-activities sensitivity-label table; searched full audit reference for OneNote with no match. General Microsoft 365-app label operations are listed.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 50,
+      "where": "controls[4].ui",
+      "type": "admin-path",
+      "claim": "Microsoft Purview portal > Audit > Search reaches audit-log search.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/audit-search",
+      "quote": "Select the Audit solution card. ... On the Search page, configure the following search criteria as applicable",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 51,
+      "where": "controls[4].api",
+      "type": "command",
+      "claim": "Search-UnifiedAuditLog -StartDate <start date> -EndDate <end date> -Operations <operation names> searches audit records by date and operation.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/search-unifiedauditlog?view=exchange-ps",
+      "quote": "Search-UnifiedAuditLog -EndDate <ExDateTime> -StartDate <ExDateTime> ... [-Operations <String[]>] ... The Operations parameter filters the log entries by operation.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 52,
+      "where": "front matter: previewDate",
+      "type": "record",
+      "claim": "The roadmap record supplies no preview date.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"previewDate\": null",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 53,
+      "where": "front matter: roadmapModified",
+      "type": "record",
+      "claim": "The roadmap record modification time is 2026-03-06T00:00:43.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"modified\": \"2026-03-06T00:00:43\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 54,
+      "where": "Open questions: Semi-Annual Enterprise Channel",
+      "type": "behaviour",
+      "claim": "The OneNote capability table specifies Windows versions for Current Channel and Monthly Enterprise Channel, but not Semi-Annual Enterprise Channel.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/sensitivity-labels-versions",
+      "quote": "Manually apply, change, or remove label | Current Channel: 16.0.19426+ Monthly Enterprise Channel: 16.0.19426+ | 16.103+ | 16.103+ | 16.0.19426+ | Yes",
+      "severity": null,
+      "fix": null
+    }
+  ],
+  "precheck": {
+    "at": "2026-12-02T14:20:31.571Z",
+    "summary": {
+      "links": 12,
+      "unreachable": 0,
+      "uiPaths": 3,
+      "uiPathsWithMissingWords": 0,
+      "apiCalls": 4,
+      "apiCallsNotOnPage": 0,
+      "roadmapDrift": 0
+    },
+    "linkChecks": [
+      {
+        "url": "https://www.microsoft.com/microsoft-365/roadmap?id=500020",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/purview/sensitivity-labels-sharepoint-onedrive-files",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/purview/sensitivity-labels-versions",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/powershell/module/microsoft.online.sharepoint.powershell/set-spotenant?view=sharepoint-ps",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/purview/create-sensitivity-labels",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/purview/sensitivity-labels-office-apps",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/powershell/module/exchange/new-labelpolicy",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/purview/audit-search",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/powershell/module/exchangepowershell/search-unifiedauditlog?view=exchange-ps",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/purview/sensitivity-labels-versions#sensitivity-label-capabilities-in-onenote",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description#microsoft-purview-information-protection-sensitivity-labeling",
+        "ok": true,
+        "status": 200
+      }
+    ],
+    "controlChecks": [
+      {
+        "index": 0,
+        "side": "api",
+        "governs": "Whether users can apply sensitivity labels to OneNote sections",
+        "docs": "https://learn.microsoft.com/powershell/module/microsoft.online.sharepoint.powershell/set-spotenant?view=sharepoint-ps",
+        "reachable": true,
+        "token": "Set-SPOTenant",
+        "found": true
+      },
+      {
+        "index": 1,
+        "side": "ui",
+        "governs": "Whether SharePoint and OneDrive support sensitivity labels for Office files",
+        "docs": "https://learn.microsoft.com/purview/sensitivity-labels-sharepoint-onedrive-files",
+        "reachable": true,
+        "segments": [
+          "Solutions",
+          "Information Protection",
+          "Sensitivity labels",
+          "Turn on now"
+        ],
+        "missing": []
+      },
+      {
+        "index": 1,
+        "side": "api",
+        "governs": "Whether SharePoint and OneDrive support sensitivity labels for Office files",
+        "docs": "https://learn.microsoft.com/purview/sensitivity-labels-sharepoint-onedrive-files",
+        "reachable": true,
+        "token": "Set-SPOTenant",
+        "found": true
+      },
+      {
+        "index": 2,
+        "side": "ui",
+        "governs": "Which sensitivity labels are published to users",
+        "docs": "https://learn.microsoft.com/purview/create-sensitivity-labels",
+        "reachable": true,
+        "segments": [
+          "Solutions",
+          "Information Protection",
+          "Publishing policies",
+          "Publish label"
+        ],
+        "missing": []
+      },
+      {
+        "index": 2,
+        "side": "api",
+        "governs": "Which sensitivity labels are published to users",
+        "docs": "https://learn.microsoft.com/powershell/module/exchange/new-labelpolicy",
+        "reachable": true,
+        "token": "New-LabelPolicy",
+        "found": true
+      },
+      {
+        "index": 4,
+        "side": "ui",
+        "governs": "Searching audit records of label activity",
+        "docs": "https://learn.microsoft.com/purview/audit-search",
+        "reachable": true,
+        "segments": [
+          "Audit",
+          "Search"
+        ],
+        "missing": []
+      },
+      {
+        "index": 4,
+        "side": "api",
+        "governs": "Searching audit records of label activity",
+        "docs": "https://learn.microsoft.com/powershell/module/exchangepowershell/search-unifiedauditlog?view=exchange-ps",
+        "reachable": true,
+        "token": "Search-UnifiedAuditLog",
+        "found": true
+      }
+    ],
+    "roadmapDrift": []
+  },
+  "history": []
+}

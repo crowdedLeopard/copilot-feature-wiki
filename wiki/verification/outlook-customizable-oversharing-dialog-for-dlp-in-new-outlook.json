@@ -1,0 +1,924 @@
+{
+  "slug": "outlook-customizable-oversharing-dialog-for-dlp-in-new-outlook",
+  "roadmapId": 498921,
+  "title": "Outlook: custom DLP oversharing dialog in new Outlook for Windows",
+  "status": "verified-with-gaps",
+  "date": "2026-12-02",
+  "version": 1,
+  "model": "gpt-6.1-sol",
+  "engine": "copilot",
+  "attempts": 0,
+  "standard": "8d9ea11d6387",
+  "writerStandard": "09a7e0bf2292",
+  "verifierVerdict": "pass",
+  "notes": [],
+  "hold": null,
+  "counts": {
+    "claims": 70,
+    "confirmed": 69,
+    "unconfirmed": 0,
+    "contradicted": 1,
+    "blocker": 0,
+    "major": 0,
+    "minor": 7
+  },
+  "summary": "The roadmap facts, dialog configuration and automation are supported by Microsoft's documentation. Minor corrections should acknowledge differing Microsoft licensing and timeout guidance, clarify the JSON variable, and complete the navigation and governance-table references.",
+  "claims": [
+    {
+      "n": 1,
+      "where": "front matter: status; What's changing",
+      "type": "record",
+      "claim": "The roadmap status is Launched.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"status\": \"Launched\", \"statusKey\": \"launched\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 2,
+      "where": "front matter: targetDate; What's changing",
+      "type": "record",
+      "claim": "The roadmap target is January CY2026.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"targetDate\": \"January CY2026\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 3,
+      "where": "front matter: previewDate",
+      "type": "record",
+      "claim": "The record gives no preview date.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"previewDate\": null",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 4,
+      "where": "front matter: clouds; Scope",
+      "type": "record",
+      "claim": "Worldwide (Standard Multi-Tenant) is listed on the roadmap.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\", \"GCC\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 5,
+      "where": "front matter: clouds; Scope",
+      "type": "record",
+      "claim": "GCC is listed on the roadmap.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\", \"GCC\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 6,
+      "where": "front matter: platforms; Scope",
+      "type": "record",
+      "claim": "The roadmap platform is Desktop.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"platforms\": [\"Desktop\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 7,
+      "where": "front matter: releasePhase; What's changing",
+      "type": "record",
+      "claim": "The roadmap release phase is General Availability.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"releasePhase\": [\"General Availability\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 8,
+      "where": "front matter: roadmapModified",
+      "type": "record",
+      "claim": "The roadmap modification timestamp is 2026-03-16T23:00:10.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"modified\": \"2026-03-16T23:00:10\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 9,
+      "where": "title; summary; What's changing",
+      "type": "behaviour",
+      "claim": "New Outlook for Windows supports customized DLP oversharing dialogs.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/dlp-policy-reference-new-outlook",
+      "quote": "You can choose to tailor your oversharing dialog with a customized title, body, and dynamic variables like %%MatchedRecipientsList%%, and justification options.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 10,
+      "where": "front matter: defaultState; summary; Why it matters; rationales",
+      "type": "default",
+      "claim": "The dialog is admin-opt-in through configuration of a DLP rule.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/dlp-policy-reference-new-outlook",
+      "quote": "When enabled in a DLP rule, this feature displays popups for warning, override, or block actions to end users who are sharing labeled or sensitive emails in Outlook desktop.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 11,
+      "where": "summary; licensing.notes; Cost and licensing; Scope; rationale: cost",
+      "type": "licensing",
+      "claim": "The feature requires E5, described in the summary as E5 users only.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/dlp-osp-get-started",
+      "quote": "Oversharing pop-ups require a Microsoft 365 E5 subscription, along with a version of Outlook that supports oversharing pop-ups.",
+      "severity": "minor",
+      "fix": "Replace 'E5 users only' with 'The feature guide specifies E5.' Keep the attributed E5 requirement, but replace 'tenants without E5 would need that licence first' with 'Confirm entitlement before deployment.' Add: 'Microsoft's Purview service description also lists Microsoft 365 E5/A5/G5, Microsoft Purview Suite/EDU/GOV/FLW and Microsoft Defender + Purview Suite FLW, and Microsoft 365 E5/A5/F5/G5 Information Protection & Governance for advanced Outlook policy tips, including the oversharing dialog.' Cite https://learn.microsoft.com/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description and identify this as broader guidance than the feature guide."
+    },
+    {
+      "n": 12,
+      "where": "front matter: licensing.model",
+      "type": "licensing",
+      "claim": "The dialog is included in the named E5 entitlement rather than licensed as a separate dialog product.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/dlp-policy-reference-new-outlook",
+      "quote": "The oversharing dialog is available in DLP for new Outlook for E5 users.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 13,
+      "where": "licensing.notes; Cost and licensing: Meter",
+      "type": "absence",
+      "claim": "No separate price or meter is published for the custom dialog.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'new Outlook customizable oversharing dialog licensing price meter E5 Purview'; 'oversharing price licensing'. Opened new Outlook reference, oversharing get-started guide and Purview service description; found licence requirements but no custom-dialog price or meter.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 14,
+      "where": "What's changing; Risk assessment",
+      "type": "behaviour",
+      "claim": "An enabled rule displays warning, override or block pop-ups for labeled or sensitive email.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/dlp-policy-reference-new-outlook",
+      "quote": "When enabled in a DLP rule, this feature displays popups for warning, override, or block actions to end users who are sharing labeled or sensitive emails in Outlook desktop.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 15,
+      "where": "What's changing: default dialog",
+      "type": "behaviour",
+      "claim": "The default dialog uses the rule's policy-tip text.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/dlp-policy-reference-new-outlook",
+      "quote": "This dialog uses the exact same text as the policy tip (default or custom)",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 16,
+      "where": "What's changing: default dialog",
+      "type": "behaviour",
+      "claim": "The default dialog has noncustomizable justification options when applicable.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/dlp-policy-reference-new-outlook",
+      "quote": "when applicable, a noncustomizable set of justification options to override the policy.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 17,
+      "where": "What's changing; Why it matters; Governance controls",
+      "type": "behaviour",
+      "claim": "Custom dialog text is supplied by a JSON file uploaded to a DLP rule.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/dlp-policy-reference-new-outlook",
+      "quote": "The above JSON content can be uploaded in a DLP rule using below options:",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 18,
+      "where": "What's changing; Governance guidance: Before rollout",
+      "type": "behaviour",
+      "claim": "The Title limit is 75 characters.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/dlp-policy-reference-new-outlook",
+      "quote": "Title | Y | Specify the title for the dialog. Limited to 75 characters.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 19,
+      "where": "What's changing; Governance guidance: Before rollout",
+      "type": "behaviour",
+      "claim": "The Body limit is 800 characters.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/dlp-policy-reference-new-outlook",
+      "quote": "Body | Y | Specify the body for the dialog. Limited to 800 characters.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 20,
+      "where": "What's changing: customized dialog",
+      "type": "behaviour",
+      "claim": "The custom body supports bold, italic, underline and line breaks.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/dlp-policy-reference-new-outlook",
+      "quote": "You can apply bold, underline, italic formatting, and line breaks.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 21,
+      "where": "What's changing; Governance guidance: Before rollout",
+      "type": "behaviour",
+      "claim": "There can be up to three justification options.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/dlp-policy-reference-new-outlook",
+      "quote": "There can be up to three justifications options plus an option for free-text input.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 22,
+      "where": "What's changing; Governance guidance: Before rollout",
+      "type": "behaviour",
+      "claim": "The optional HasFreeTextOption adds a free-text box.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/dlp-policy-reference-new-outlook",
+      "quote": "HasFreeTextOption | N | This can be set to true or false. True will display a text box as a last option in the dialog.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 23,
+      "where": "What's changing: languages",
+      "type": "behaviour",
+      "claim": "The JSON supports up to 10 languages.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/dlp-policy-reference-new-outlook",
+      "quote": "Language | Y | Specify language code, limited to 10 languages.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 24,
+      "where": "What's changing; Governance guidance: Before rollout",
+      "type": "behaviour",
+      "claim": "The JSON must specify a default language.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/dlp-policy-reference-new-outlook",
+      "quote": "DefaultLanguage | Y | One of the languages must be defined as DefaultLanguage within the LocalizationData key.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 25,
+      "where": "Governance guidance: Before rollout",
+      "type": "behaviour",
+      "claim": "The JSON keys are case-sensitive.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/dlp-policy-reference-new-outlook",
+      "quote": "The keys are all case sensitive.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 26,
+      "where": "Governance guidance: Before rollout",
+      "type": "behaviour",
+      "claim": "The JSON file must be UTF-8 encoded.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/dlp-policy-reference-new-outlook",
+      "quote": "The file is UTF-8 encoded.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 27,
+      "where": "Governance guidance: Before rollout",
+      "type": "behaviour",
+      "claim": "The JSON content must be plain text.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/dlp-policy-reference-new-outlook",
+      "quote": "The content is plain text.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 28,
+      "where": "Governance guidance: Before rollout",
+      "type": "behaviour",
+      "claim": "The JSON file must contain no comments.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/dlp-policy-reference-new-outlook",
+      "quote": "No comments are included.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 29,
+      "where": "What's changing; Why it matters; Risk assessment: Data exposure",
+      "type": "behaviour",
+      "claim": "The %%MatchedRecipientsList%% body token displays recipients matched by the rule.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/dlp-policy-reference-new-outlook",
+      "quote": "%%MatchedRecipientsList%% | Display the matched recipients for a given DLP rule",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 30,
+      "where": "What's changing; Why it matters; Risk assessment: Data exposure",
+      "type": "behaviour",
+      "claim": "The %%MatchedLabelName%% body token displays sensitivity labels matched by the rule.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/dlp-policy-reference-new-outlook",
+      "quote": "%%MatchedLabelName%% | Display the matched labels for a given DLP rule for this condition: - Content contains sensitivity label",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 31,
+      "where": "What's changing; Why it matters; Risk assessment: Data exposure",
+      "type": "behaviour",
+      "claim": "The %%MatchedAttachmentName%% body token displays attachments matched by the rule.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/dlp-policy-reference-new-outlook",
+      "quote": "%%MatchedAttachmentName%% | Display the matched attachments for a given DLP rule",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 32,
+      "where": "What's changing: customization limitations",
+      "type": "behaviour",
+      "claim": "Acknowledgement option text is not customizable.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/dlp-policy-reference-new-outlook",
+      "quote": "The text for Acknowledgement and False positive overrides isn't customizable.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 33,
+      "where": "What's changing: customization limitations",
+      "type": "behaviour",
+      "claim": "False positive override text is not customizable.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/dlp-policy-reference-new-outlook",
+      "quote": "The text for Acknowledgement and False positive overrides isn't customizable.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 34,
+      "where": "Why it matters; Scope: Platforms",
+      "type": "availability",
+      "claim": "Classic Outlook for Microsoft 365 also supports customized oversharing dialogs.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/dlp-ol365-win32-policy-tips",
+      "quote": "Customized Oversharing Dialog\nApplies to:\n- Online E5 users with connected experience enabled\n- Production version 2404 (Build 16.0.17531.20000) or higher.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 35,
+      "where": "Why it matters: existing classic Outlook rules",
+      "type": "command",
+      "claim": "The classic Outlook reference documents the same NotifyPolicyTipCustomDialog parameter.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/dlp-ol365-win32-policy-tips",
+      "quote": "Set-DlpComplianceRule -Identity \"<Rule_name>\" `-NotifyPolicyTipCustomDialog $content `-NotifyPolicyTipDisplayOption Dialog",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 36,
+      "where": "Risk assessment: Autonomy & actions; Governance controls",
+      "type": "behaviour",
+      "claim": "The selected override option is stored in the audit log.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/dlp-policy-reference",
+      "quote": "When a user overrides a block with override action on an email, the override option and the text that they provide are stored in the Audit log and in the email X-header.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 37,
+      "where": "Risk assessment: Autonomy & actions; Governance controls",
+      "type": "behaviour",
+      "claim": "User-provided override text is stored in the audit log.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/dlp-policy-reference",
+      "quote": "the override option and the text that they provide are stored in the Audit log and in the email X-header.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 38,
+      "where": "Risk assessment: Autonomy & actions; Governance controls",
+      "type": "behaviour",
+      "claim": "The selected override option is stored in the email X-header.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/dlp-policy-reference",
+      "quote": "the override option and the text that they provide are stored in the Audit log and in the email X-header.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 39,
+      "where": "Risk assessment: Autonomy & actions; Governance controls",
+      "type": "behaviour",
+      "claim": "User-provided override text is stored in the email X-header.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/dlp-policy-reference",
+      "quote": "the override option and the text that they provide are stored in the Audit log and in the email X-header.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 40,
+      "where": "Governance guidance: After rollout",
+      "type": "behaviour",
+      "claim": "ExceptionInfo is the audit-log value to search for business justification details.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/dlp-policy-reference",
+      "quote": "To view the business justification overrides, search the audit log for ExceptionInfo value for the details.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 41,
+      "where": "Risk assessment: Autonomy & actions; controls[1].note; rationale: risk",
+      "type": "behaviour",
+      "claim": "Policy-tip configuration does not remove a block imposed by the DLP rule.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/dlp-osp-get-started",
+      "quote": "If the block rules defined in the DLP policy are met, the message will be blocked regardless of how Policy tips is configured.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 42,
+      "where": "Risk assessment: Change & support; Scope: Platforms",
+      "type": "availability",
+      "claim": "Outlook on the web does not support the default oversharing dialog.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/dlp-policy-tips-reference",
+      "quote": "Feature | Outlook for Microsoft 365 | Outlook On the Web | new Outlook for Windows\nDefault Oversharing Dialog | Yes | No | Yes",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 43,
+      "where": "Risk assessment: Change & support; Scope; Governance guidance; Open questions",
+      "type": "availability",
+      "claim": "Outlook on the web does not support the customized oversharing dialog.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/dlp-policy-tips-reference",
+      "quote": "Feature | Outlook for Microsoft 365 | Outlook On the Web | new Outlook for Windows\nCustomized Oversharing Dialog | Yes | No | Yes",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 44,
+      "where": "Risk assessment: Change & support",
+      "type": "behaviour",
+      "claim": "New Outlook does not support offline DLP evaluation.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/dlp-policy-reference-new-outlook",
+      "quote": "Offline evaluation for data loss prevention isn't available for new Outlook.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 45,
+      "where": "Cost and licensing: Licence",
+      "type": "licensing",
+      "claim": "The new Outlook reference lists only sensitive information types and shared-from-Microsoft-365 conditions under E3 and equivalent licenses.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/dlp-policy-reference-new-outlook",
+      "quote": "E3 and equivalent licenses | - Content contains Microsoft built-in or custom sensitive information types- Content is shared from Microsoft 365",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 46,
+      "where": "Cost and licensing: Licence",
+      "type": "licensing",
+      "claim": "The reference lists sensitivity-label and recipient conditions under E5 and equivalent licenses.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/dlp-policy-reference-new-outlook",
+      "quote": "E5 and equivalent licenses | ... Content contains sensitivity labels (works for email and Office and PDF file types) ... Recipient is ... Recipient domain is",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 47,
+      "where": "Scope: Users; Governance guidance: Before rollout",
+      "type": "applicability",
+      "claim": "Connected experience must be turned on for the reference's listed DLP conditions.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/dlp-policy-reference-new-outlook",
+      "quote": "Features are enabled based on Licenses and connected experience settings. ... For any of the following conditions to work, connected experience must be turned on.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 48,
+      "where": "Scope: Roles; Governance controls",
+      "type": "role",
+      "claim": "The guide lists Compliance administrator, Compliance data administrator, Information Protection, Information Protection Admin or Security administrator for creating and deploying policies.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/dlp-osp-get-started",
+      "quote": "The account you use to create and deploy policies must be a member of one of the following role groups\n- Compliance administrator\n- Compliance data administrator\n- Information Protection\n- Information Protection Admin\n- Security administrator",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 49,
+      "where": "Governance controls: administrative units",
+      "type": "role",
+      "claim": "Microsoft advises reading administrative-unit guidance before configuring policies.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/dlp-osp-get-started",
+      "quote": "Read Administrative units before you start to make sure you understand the difference between an unrestricted administrator and an administrative unit restricted administrator.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 50,
+      "where": "Scope: Limits",
+      "type": "behaviour",
+      "claim": "Attachment conditions cannot scan .msg, .eml or encrypted attachments for content.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/dlp-policy-reference-new-outlook",
+      "quote": "Conditions related to attachments are supported, except for messages (.msg) and emails (.eml), and encrypted attachments, which can't be scanned for content.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 51,
+      "where": "controls[0].ui",
+      "type": "admin-path",
+      "claim": "The printed Purview route reaches the rule's Show the policy tip as a dialog for the end user before send option.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/dlp-osp-get-started",
+      "quote": "Select Full directory under Admin units. ... On the Define policy settings page, select Create or customize advanced DLP rules. ... Select Policy tips > Show the policy tip as a dialog for the end user before send (available for Exchange workload only).",
+      "severity": "minor",
+      "fix": "Use 'Data loss prevention > Policies > + Create policy > Custom > Custom > Admin units > Full directory > Exchange email > Define policy settings > Create or customize advanced DLP rules > Create rule > User notifications > Policy tips > Show the policy tip as a dialog for the end user before send (available for Exchange workload only)'. The existing route omits a scope selection and a wizard-page heading, not a different navigation branch."
+    },
+    {
+      "n": 52,
+      "where": "controls[0].api; controls[0].note; Governance guidance: At rollout",
+      "type": "command",
+      "claim": "Set-DlpComplianceRule with NotifyPolicyTipCustomDialog and NotifyPolicyTipDisplayOption Dialog applies the custom dialog to the identified rule.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/dlp-policy-reference-new-outlook",
+      "quote": "$content = Get-Content \"path to the JSON file\" -Encoding utf8| Out-String\nSet-DlpComplianceRule -Identity \"<Rule_name>\" `-NotifyPolicyTipCustomDialog $content `-NotifyPolicyTipDisplayOption Dialog",
+      "severity": "minor",
+      "fix": "Keep the call unchanged. Replace '$content is the UTF-8 JSON file' in the note and rendered table with '$content contains the JSON file's plain-text contents, read with UTF-8 encoding, not the file path.'"
+    },
+    {
+      "n": 53,
+      "where": "controls[1].ui",
+      "type": "admin-path",
+      "claim": "The printed Purview route reaches the DLP rule's Allow override from M365 services option.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/dlp-osp-get-started",
+      "quote": "Select Full directory under Admin units. ... On the Define policy settings page, select Create or customize advanced DLP rules. ... Set the User notifications toggle to On. ... If already selected, uncheck the Allow override from M365 services option.",
+      "severity": "minor",
+      "fix": "Use 'Data loss prevention > Policies > + Create policy > Custom > Custom > Admin units > Full directory > Exchange email > Define policy settings > Create or customize advanced DLP rules > Create rule > User notifications > Allow override from M365 services'. This restores the omitted scope selection and wizard-page heading."
+    },
+    {
+      "n": 54,
+      "where": "controls[1].api; Governance guidance: At rollout",
+      "type": "command",
+      "claim": "New-DlpComplianceRule -Name <DLP Rule Name> -Policy <DLP Policy Name> -NotifyAllowOverride \"WithJustification\" configures justified overrides on the new rule.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/dlp-osp-get-started",
+      "quote": "New-DlpComplianceRule -Name <DLP Rule Name> -Policy <DLP Policy Name> ... -NotifyAllowOverride \"WithJustification\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 55,
+      "where": "controls[1].note; Risk assessment: Autonomy & actions",
+      "type": "behaviour",
+      "claim": "WithJustification enables the justification radio buttons for an allowed override.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/dlp-osp-get-started",
+      "quote": "\"WithJustification\" enables justification radio buttons, \"WithoutJustification\" disables them.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 56,
+      "where": "controls[1].note",
+      "type": "behaviour",
+      "claim": "WithoutJustification disables the justification radio buttons.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/dlp-osp-get-started",
+      "quote": "\"WithJustification\" enables justification radio buttons, \"WithoutJustification\" disables them.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 57,
+      "where": "controls[2].ui",
+      "type": "absence",
+      "claim": "An admin-center UI for new Outlook's wait-on-send control is not documented.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'new Outlook DLP wait on send DLPWaitOnSendEnabled admin center UI'; 'new Outlook wait admin center DLPWaitOnSend'. Opened new Outlook reference, Set-OrganizationConfig and oversharing guide; the new Outlook control is documented through Exchange parameters, not a portal UI.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 58,
+      "where": "controls[2].api; controls[2].scope; Governance guidance: At rollout",
+      "type": "command",
+      "claim": "Set-OrganizationConfig -DLPWaitOnSendEnabled $true -DLPWaitOnSendTimeout <seconds> enables organization-level wait-on-send and sets its timeout in Exchange Online.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/set-organizationconfig",
+      "quote": "$true: Mail sent from Outlook for Windows to Exchange is evaluated by DLP. ... To set the timeout value, use the DLPWaitOnSendTimeout parameter.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 59,
+      "where": "controls[2].note; Governance controls: Wait-on-send",
+      "type": "applicability",
+      "claim": "Microsoft says new Outlook's wait-to-send experience is controlled solely through DLPWaitOnSendEnabled and DLPWaitOnSendTimeout.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/dlp-policy-reference-new-outlook",
+      "quote": "The wait-to-send experience is controlled solely through the following Exchange mailbox parameters:\n- DLPWaitOnSendEnabled\n- DLPWaitOnSendTimeout",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 60,
+      "where": "Governance controls: Wait-on-send timeout range",
+      "type": "behaviour",
+      "claim": "The new Outlook reference gives a DLPWaitOnSendTimeout range of 0 to 10,000 seconds.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/dlp-policy-reference-new-outlook",
+      "quote": "DLPWaitOnSendTimeout Integer: range 0–10,000 seconds.",
+      "severity": "minor",
+      "fix": "Replace the range clause with 'The new Outlook reference gives a timeout range of 0 to 10,000 seconds, but the Set-OrganizationConfig reference gives a valid range of 0 to 9999 seconds.' Cite both https://learn.microsoft.com/purview/dlp-policy-reference-new-outlook and https://learn.microsoft.com/powershell/module/exchangepowershell/set-organizationconfig. The latter states: 'A valid value is an integer from 0 to 9999.'"
+    },
+    {
+      "n": 61,
+      "where": "Governance controls: Wait-on-send threshold",
+      "type": "behaviour",
+      "claim": "The new Outlook reference says a timeout of 9999 or above prevents sending before DLP evaluation completes.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/dlp-policy-reference-new-outlook",
+      "quote": "When DLPWaitOnSendTimeout >= 9999, user will never be allowed to send the email without DLP evaluation getting completed.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 62,
+      "where": "Governance guidance: At rollout",
+      "type": "behaviour",
+      "claim": "The dialog-upload cmdlet validates the JSON content.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/dlp-policy-reference-new-outlook",
+      "quote": "When you run the cmdlet, validation checks are run on the content. The validation checks include, the JSON character limit, formatting and, mandatory presence of one default language validation.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 63,
+      "where": "Governance guidance: At rollout",
+      "type": "behaviour",
+      "claim": "Administrators are notified of JSON validation errors.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/dlp-policy-reference-new-outlook",
+      "quote": "The administrator is notified of any errors so that they can be corrected",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 64,
+      "where": "controls[0].note; Governance controls: JSON upload",
+      "type": "behaviour",
+      "claim": "The new Outlook reference illustrates the portal JSON-upload option with a screenshot rather than textual UI steps.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/dlp-policy-reference-new-outlook",
+      "quote": "The above JSON content can be uploaded in a DLP rule using below options:\nUX instructions\nScreenshot of where in the user interface to select the option for uploading a custom JSON file.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 65,
+      "where": "Governance controls: no single tenant switch",
+      "type": "absence",
+      "claim": "There is no separately documented single tenant switch for the new Outlook oversharing dialog.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'oversharing dialog tenant disable Set-PolicyConfig'. Opened new Outlook reference, classic Outlook reference, Set-DlpComplianceRule and Set-PolicyConfig; found per-rule dialog parameters, no separate tenant-wide dialog switch.",
+      "severity": "minor",
+      "fix": "Replace 'so there is no single tenant switch for the new Outlook dialog; it follows the rules a compliance administrator configures' with 'Microsoft documents these settings per DLP rule; no separate tenant-wide switch for this dialog was found as of December 2026'. This reports the researched documentation gap rather than an absolute product limitation."
+    },
+    {
+      "n": 66,
+      "where": "Governance guidance: At rollout",
+      "type": "admin-path",
+      "claim": "The policy wizard supports Run the policy in test mode with Show policy tips while in simulation mode.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/dlp-osp-get-started",
+      "quote": "On the Policy mode page, select Run the policy in test mode and check the box for the Show policy tips while in simulation mode option.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 67,
+      "where": "Open questions: minimum new Outlook build",
+      "type": "absence",
+      "claim": "The new Outlook reference does not specify a minimum build for the customized dialog.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'new Outlook customized oversharing dialog minimum version build'. Read the new Outlook reference and the returned March 6, 2026 targeted-release notes excerpt; neither specifies a minimum new Outlook build for this dialog.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 68,
+      "where": "Open questions: classic Outlook versions",
+      "type": "availability",
+      "claim": "The classic Outlook reference specifies versions for its customized oversharing dialog.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/dlp-ol365-win32-policy-tips",
+      "quote": "Production version 2404 (Build 16.0.17531.20000) or higher.\nSemi-Annual Enterprise Channel version 2408 (Build TBD) or higher.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 69,
+      "where": "Scope: Users; Governance guidance: Before rollout",
+      "type": "applicability",
+      "claim": "Oversharing pop-ups use rules in a policy scoped to the Exchange location.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/dlp-osp-get-started",
+      "quote": "To enable these pop-ups, first scope your policy to the Exchange location and then select the Show policy tip as a dialog for the user before send option in the policy tip when you create a data loss prevention (DLP) rule for that policy.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 70,
+      "where": "Governance guidance versus Governance controls",
+      "type": "consistency",
+      "claim": "Every control the governance checklist asks administrators to check or use has a corresponding controls-table row.",
+      "status": "contradicted",
+      "source": "page",
+      "quote": "Checklist: 'connected experience is on'; 'Show policy tips while in simulation mode'; 'Search the audit log for the ExceptionInfo value'. Table: dialog customization, override justification, wait-on-send only.",
+      "severity": "minor",
+      "fix": "The connected-experience, policy-simulation and audit-search checklist steps have no corresponding controls-table rows. Remove these checklist bullets from Governance guidance; retain their already documented prerequisite and audit facts in Scope and Governance controls. Do not add unverified control rows."
+    }
+  ],
+  "precheck": {
+    "at": "2026-12-02T14:20:32.000Z",
+    "summary": {
+      "links": 8,
+      "unreachable": 0,
+      "uiPaths": 2,
+      "uiPathsWithMissingWords": 0,
+      "apiCalls": 3,
+      "apiCallsNotOnPage": 0,
+      "roadmapDrift": 0
+    },
+    "linkChecks": [
+      {
+        "url": "https://www.microsoft.com/microsoft-365/roadmap?id=498921",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/purview/dlp-policy-reference-new-outlook",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/purview/dlp-osp-get-started",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/purview/dlp-policy-tips-reference",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/purview/dlp-policy-reference",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/purview/dlp-ol365-win32-policy-tips",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/powershell/module/exchangepowershell/set-dlpcompliancerule",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/powershell/module/exchangepowershell/set-organizationconfig",
+        "ok": true,
+        "status": 200
+      }
+    ],
+    "controlChecks": [
+      {
+        "index": 0,
+        "side": "ui",
+        "governs": "Whether a DLP rule shows its policy tip as an oversharing dialog, and the dialog's custom title, body and options",
+        "docs": "https://learn.microsoft.com/purview/dlp-osp-get-started",
+        "reachable": true,
+        "segments": [
+          "Data loss prevention",
+          "Policies",
+          "+ Create policy",
+          "Custom",
+          "Custom",
+          "Exchange email",
+          "Create or customize advanced DLP rules",
+          "Create rule",
+          "User notifications",
+          "Policy tips",
+          "Show the policy tip as a dialog for the end user before send"
+        ],
+        "missing": []
+      },
+      {
+        "index": 0,
+        "side": "api",
+        "governs": "Whether a DLP rule shows its policy tip as an oversharing dialog, and the dialog's custom title, body and options",
+        "docs": "https://learn.microsoft.com/purview/dlp-policy-reference-new-outlook",
+        "reachable": true,
+        "token": "Set-DlpComplianceRule",
+        "found": true
+      },
+      {
+        "index": 1,
+        "side": "ui",
+        "governs": "Whether users may override the rule with a justification",
+        "docs": "https://learn.microsoft.com/purview/dlp-osp-get-started",
+        "reachable": true,
+        "segments": [
+          "Data loss prevention",
+          "Policies",
+          "+ Create policy",
+          "Custom",
+          "Custom",
+          "Exchange email",
+          "Create or customize advanced DLP rules",
+          "Create rule",
+          "User notifications",
+          "Allow override from M365 services"
+        ],
+        "missing": []
+      },
+      {
+        "index": 1,
+        "side": "api",
+        "governs": "Whether users may override the rule with a justification",
+        "docs": "https://learn.microsoft.com/purview/dlp-osp-get-started",
+        "reachable": true,
+        "token": "New-DlpComplianceRule",
+        "found": true
+      },
+      {
+        "index": 2,
+        "side": "api",
+        "governs": "Whether new Outlook holds mail for DLP evaluation before send, and for how long",
+        "docs": "https://learn.microsoft.com/powershell/module/exchangepowershell/set-organizationconfig",
+        "reachable": true,
+        "token": "Set-OrganizationConfig",
+        "found": true
+      }
+    ],
+    "roadmapDrift": []
+  },
+  "history": []
+}

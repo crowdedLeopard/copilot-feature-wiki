@@ -112,15 +112,17 @@ changes:
     note: "Corrected: Microsoft Entra role assignments, not only Purview role groups, grant diagnostic access; Get-AutoSensitivityLabelPolicy reports labelling progress, not file failures; failure path now ends at Labeling failures."
   - date: "2026-11-28"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 77 statements not yet confirmed"
+  - date: "2026-12-02"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 82 statements not yet confirmed"
 version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-11-28"
+  date: "2026-12-02"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 77
-  confirmed: 77
+  claims: 82
+  confirmed: 82
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -214,9 +216,9 @@ cost: Low. No licence or meter specific to the diagnostics is published; they si
 impact: Low. Only administrators holding the listed Purview roles see and run the diagnostics; end users notice nothing.
 -->
 
-<!-- verifier-findings (2026-11-28, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-02, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[0].ui; Governance guidance: Before rollout / admin-path: Purview role-group membership is managed through Settings > Roles and scopes > Role groups > Role groups for Microsoft Purview solutions > role group > Edit > Edit members of the role group > Choose users. | Found: Select Role groups. On Role groups for Microsoft Purview solutions, select a Microsoft Purview role group you want to add users to. Select Edit on the control bar. On Edit members of the role group, select Choose users or Choose groups. | Fix: The control row is correct. In Before rollout, expand the shortened route to 'Settings > Roles and scopes > Role groups > Role groups for Microsoft Purview solutions > role group > Edit > Edit members of the role group > Choose users', matching the existing row and https://learn.microsoft.com/purview/purview-permissions. | Source: https://learn.microsoft.com/purview/purview-permissions
-- [supported, minor] Why it matters; Risk assessment: Data exposure; rationale: risk / role: The accepted roles include read-only Security Reader and View-Only DLP Compliance Management, allowing diagnostic access without DLP policy-editing permissions. | Found: Security Reader | View the configuration and reports for Security features. ... View-Only DLP Compliance Management | View the settings and reports for data loss prevention (DLP) policies. | Fix: Add https://learn.microsoft.com/defender-office-365/scc-permissions to sources as 'Roles and role groups in Microsoft Defender for Office 365 and Microsoft Purview'; it documents the read-only permission scopes used in the risk explanation. | Source: https://learn.microsoft.com/defender-office-365/scc-permissions
+- [supported, minor] Why it matters; Risk assessment: Data exposure; rationale: risk / role: The accepted reader roles allow viewing security or DLP settings and reports without granting policy-editing rights. | Found: Security Reader | View the configuration and reports for Security features. ... View-Only DLP Compliance Management | View the settings and reports for data loss prevention (DLP) policies. | Fix: Add https://learn.microsoft.com/defender-office-365/scc-permissions to sources as 'Roles and role groups in Microsoft Defender for Office 365 and Microsoft Purview'; it supports the read-only permission scopes described in Why it matters and Risk assessment. | Source: https://learn.microsoft.com/defender-office-365/scc-permissions
+- [supported, minor] Governance guidance: Before rollout / admin-path: The checklist directs membership review to Settings > Roles and scopes > Role groups. | Found: Go to Settings > Roles and scopes ... Select Role groups. On Role groups for Microsoft Purview solutions, select a Microsoft Purview role group you want to add users to. Select Edit on the control bar. | Fix: In Before rollout, replace the shortened route with 'Settings > Roles and scopes > Role groups > Role groups for Microsoft Purview solutions > role group > Edit > Edit members of the role group > Choose users', matching controls[0].ui and https://learn.microsoft.com/purview/purview-permissions. | Source: https://learn.microsoft.com/purview/purview-permissions
 -->

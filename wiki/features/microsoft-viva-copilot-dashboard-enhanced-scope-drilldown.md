@@ -40,6 +40,12 @@ sources:
   - title: "Add-VivaModuleFeaturePolicy"
     url: "https://learn.microsoft.com/powershell/module/exchangepowershell/add-vivamodulefeaturepolicy?view=exchange-ps"
     kind: "learn"
+  - title: "Control who can access features in Microsoft Viva using the Microsoft 365 admin center"
+    url: "https://learn.microsoft.com/viva/control-access-admin-center"
+    kind: "learn"
+  - title: "Control access to features in Microsoft 365"
+    url: "https://learn.microsoft.com/viva/feature-access-management"
+    kind: "learn"
 videos: []
 related: ["microsoft-viva-access-management-for-copilot-analytics","viva-feature-access-management","organizational-data-service","microsoft-viva-copilot-dashboard-broader-access-to-m365-copilot-chat-insights"]
 controls:
@@ -56,12 +62,15 @@ controls:
     note: "AI Administrator. The admin centre path adds users (or groups); the cmdlet turns the whole web app off for the tenant, groups or users."
   - governs: "Whether senior leaders are given dashboard access automatically"
     scope: "tenant"
-    ui: null
+    ui:
+      surface: "Microsoft 365 admin center"
+      path: "Settings > Viva > Settings > Manage feature access > Create a policy > Viva Insights > Copilot Dashboard Auto Enablement > Access setting"
+      docs: "https://learn.microsoft.com/viva/control-access-admin-center"
     api:
       kind: "powershell"
       call: "Add-VivaModuleFeaturePolicy -ModuleId VivaInsights -FeatureId AutoCxoIdentification -Name DisableFeatureForAll -IsFeatureEnabled $false -Everyone"
       docs: "https://learn.microsoft.com/viva/insights/advanced/admin/manage-settings-copilot-dashboard"
-    note: "AI Administrator. Enabled by default; tenant-level policies only. The settings page documents this control through PowerShell."
+    note: "AI Administrator. Enabled by default; tenant-level policies only, so in the admin centre choose Everyone under Apply access settings to."
   - governs: "Whether managers get team-scoped Copilot insights in the dashboard"
     scope: "group"
     ui:
@@ -91,19 +100,23 @@ changes:
     note: "New briefing: planned indirect-group drilldown in the Copilot Dashboard, with the access, manager and minimum group size controls that govern it."
   - date: "2026-12-02"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 2 of 71 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 1
+  - date: "2026-12-02"
+    note: "Corrected: the automatic senior-leader access control now shows its Microsoft 365 admin center feature-access path; added the role difference between Learn pages and removed two hierarchy-maintenance checklist items."
+  - date: "2026-12-02"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 88 statements confirmed"
+version: 2
 verification:
-  status: "held"
+  status: "verified"
   date: "2026-12-02"
-  version: 1
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 71
-  confirmed: 69
+  claims: 88
+  confirmed: 88
   unconfirmed: 0
-  contradicted: 2
-  attempts: 1
-  hash: "b06a818a044849525f2f3b9517637c31"
+  contradicted: 0
+  attempts: 0
+  hash: "735a550264fe1764059b5a21ecbee198"
 ---
 
 ## What's changing
@@ -156,7 +169,7 @@ Microsoft has not stated what happens on arrival. No source says that who can op
 ## Governance guidance
 
 ### Before rollout
-- Compare the groups listed under **Scope** in the dashboard with your organisation chart for one or two leaders, and correct Entra ID "ManagerID" values or the uploaded organisational data where they differ.
+- Compare the groups listed under **Scope** in the dashboard with your organisation chart for one or two leaders.
 - Review who can open the Viva Insights web app under Manage access settings for Microsoft Copilot Dashboard, and remove anyone who should not see Copilot adoption data.
 - Decide whether to keep automatic access for senior leaders, which the AI Administrator can turn off for the tenant with Add-VivaModuleFeaturePolicy.
 - Confirm which managers have **Grant managers scoped access to Copilot insights** and what **Minimum team size** applies.
@@ -166,7 +179,6 @@ Microsoft has not stated what happens on arrival. No source says that who can op
 - Tell enabled managers and delegates that sub-groups below the minimum group size show no metrics, and where to report a wrong reporting line.
 
 ### After rollout
-- Re-upload organisational data on a fixed schedule if the dashboard uses an uploaded file, since Learn says the file is then the permanent source.
 - Check the Copilot Dashboard Learn page and Message center for a description of the drilldown and any setting that controls it.
 
 ## Governance controls
@@ -177,7 +189,7 @@ Microsoft has not stated what happens on arrival. No source says that who can op
 <thead><tr><th>Control</th><th>Admin UI</th><th>API and automation</th></tr></thead>
 <tbody>
 <tr><td data-label="Control"><strong>Who can open the Viva Insights web app, and with it the Copilot Dashboard</strong><br><small>User</small><br><small class="controls__note">AI Administrator. The admin centre path adds users (or groups); the cmdlet turns the whole web app off for the tenant, groups or users.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Settings › Microsoft Viva › Viva Insights › Set up and management › Microsoft Copilot Dashboard › Manage access settings for Microsoft Copilot Dashboard › Users › Add <a href="https://learn.microsoft.com/viva/insights/advanced/admin/manage-settings-copilot-dashboard" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Add-VivaModuleFeaturePolicy -ModuleId VivaInsights -FeatureId &quot;Viva Insights web app&quot; -Name DisableFeatureForAll -IsFeatureEnabled $false -Everyone</code> <a href="https://learn.microsoft.com/viva/insights/advanced/admin/manage-settings-copilot-dashboard" rel="noopener" class="controls__docs">Learn</a></td></tr>
-<tr><td data-label="Control"><strong>Whether senior leaders are given dashboard access automatically</strong><br><small>Tenant</small><br><small class="controls__note">AI Administrator. Enabled by default; tenant-level policies only. The settings page documents this control through PowerShell.</small></td><td data-label="Admin UI"><em class="controls__gap">Not yet documented</em></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Add-VivaModuleFeaturePolicy -ModuleId VivaInsights -FeatureId AutoCxoIdentification -Name DisableFeatureForAll -IsFeatureEnabled $false -Everyone</code> <a href="https://learn.microsoft.com/viva/insights/advanced/admin/manage-settings-copilot-dashboard" rel="noopener" class="controls__docs">Learn</a></td></tr>
+<tr><td data-label="Control"><strong>Whether senior leaders are given dashboard access automatically</strong><br><small>Tenant</small><br><small class="controls__note">AI Administrator. Enabled by default; tenant-level policies only, so in the admin centre choose Everyone under Apply access settings to.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Settings › Viva › Settings › Manage feature access › Create a policy › Viva Insights › Copilot Dashboard Auto Enablement › Access setting <a href="https://learn.microsoft.com/viva/control-access-admin-center" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Add-VivaModuleFeaturePolicy -ModuleId VivaInsights -FeatureId AutoCxoIdentification -Name DisableFeatureForAll -IsFeatureEnabled $false -Everyone</code> <a href="https://learn.microsoft.com/viva/insights/advanced/admin/manage-settings-copilot-dashboard" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Whether managers get team-scoped Copilot insights in the dashboard</strong><br><small>Group</small><br><small class="controls__note">Viva Insights Administrator or AI admin. The same page sets Minimum team size and chooses all managers, an Entra ID group or a .csv list.</small></td><td data-label="Admin UI"><strong>Viva Insights Admin portal</strong><br>Settings › Manager Settings › Grant managers scoped access to Copilot insights <a href="https://learn.microsoft.com/viva/insights/advanced/setup-maint/manager-settings" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
 <tr><td data-label="Control"><strong>Minimum group size below which group metrics are hidden</strong><br><small>Tenant</small><br><small class="controls__note">AI Administrator or Viva Insights Administrator. Default 10, at least five. This path is for tenants without a Viva Insights licence.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Settings › Microsoft Viva › Microsoft Viva Insights › Copilot Dashboard in Microsoft 365 › Manage minimum group size <a href="https://learn.microsoft.com/viva/insights/advanced/admin/manage-settings-copilot-dashboard" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
 <tr><td data-label="Control"><strong>Separate switch for the indirect-group drilldown</strong><br><small>Tenant</small></td><td data-label="Admin UI"><em class="controls__gap">Not yet documented</em></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
@@ -189,6 +201,7 @@ Microsoft has not stated what happens on arrival. No source says that who can op
 - Access changes take effect in 24 hours, manager settings after one hour, and minimum group size changes in 24 hours.
 - The minimum group size path shown applies to tenants without a Viva Insights licence; Viva Insights-licensed tenants set it in the [Viva Insights privacy settings](https://learn.microsoft.com/viva/insights/advanced/setup-maint/privacy-settings).
 - Automatic access for senior leaders supports tenant-level policies only; Learn says user- and group-level policies for it will not take effect.
+- The [feature-access overview](https://learn.microsoft.com/viva/feature-access-management) lists Global admin for Viva Insights web app and Copilot Dashboard Auto Enablement, whereas the dashboard settings page names AI Administrator.
 
 ## Open questions
 
@@ -201,13 +214,4 @@ Microsoft has not stated what happens on arrival. No source says that who can op
 risk: Low. The drilldown is an aggregated view inside the dashboard, and Microsoft Learn says metrics are not shown for groups smaller than the minimum group size, which defaults to 10 employees.
 cost: Low. Learn says dashboard users need no paid Viva Insights or Copilot licence; the cost is admin time keeping the manager hierarchy accurate. Licensing specific to this drilldown is not yet published.
 impact: Medium. Leaders, enabled managers and their delegates who use the Copilot Dashboard notice it; other employees see no change.
--->
-
-<!-- verifier-findings (2026-12-02, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] controls[1].ui / absence: Microsoft has not documented an admin UI for automatic dashboard enablement. | Found: Name the policy and select the app and feature for which you'd like to set the policy. Select the Access setting option and choose On or Off to enable or disable the feature. | Fix: Replace controls[1].ui null with surface 'Microsoft 365 admin center', path 'Settings > Viva > Settings > Manage feature access > Create a policy > Viva Insights > Copilot Dashboard Auto Enablement > Access setting', docs 'https://learn.microsoft.com/viva/control-access-admin-center'. Keep the tenant-only note and specify Apply access settings to: Everyone. The overview https://learn.microsoft.com/viva/feature-access-management lists Copilot Dashboard Auto Enablement among managed features and says policies can be created in the admin center or PowerShell; add both URLs to sources. | Source: https://learn.microsoft.com/viva/control-access-admin-center
-These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[0].note; Scope: Roles; controls[1].note; Governance guidance / role: AI Administrators manage web app access and automatic dashboard enablement. | Found: This feature access control allows AI Administrators to enable or disable the auto-enablement feature for the Viva Insights web app in their tenant. | Fix: Keep the AI Administrator role supported by the settings page, but add: 'The feature-access overview lists Global admin for Viva Insights web app and Copilot Dashboard Auto Enablement, whereas the dashboard settings page names AI Administrator.' Cite https://learn.microsoft.com/viva/feature-access-management. | Source: https://learn.microsoft.com/viva/insights/advanced/admin/manage-settings-copilot-dashboard
-- [contradicted, minor] Governance guidance: Before rollout; After rollout / consistency: The checklist tells administrators to correct hierarchy data and re-upload organizational data, but the controls table has no organizational-data maintenance row. | Found: correct Entra ID "ManagerID" values or the uploaded organisational data where they differ; Re-upload organisational data on a fixed schedule; controls: web app access, automatic access, manager access, minimum group size, drilldown switch. | Fix: In Before rollout, end the first bullet after 'one or two leaders', removing the instruction to correct hierarchy data. Remove the After rollout bullet beginning 'Re-upload organisational data on a fixed schedule'. This resolves the checklist/table mismatch without adding unverified control rows.
 -->
