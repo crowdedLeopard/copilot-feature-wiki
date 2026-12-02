@@ -59,7 +59,7 @@ controls:
     scope: "tenant"
     ui:
       surface: "Microsoft 365 admin center"
-      path: "Copilot > Connectors > Gallery > SharePoint Server"
+      path: "Copilot > Connectors > Gallery > SharePoint Server > Create"
       docs: "https://learn.microsoft.com/microsoft-365/copilot/connectors/sharepoint-server-deployment"
     api: null
     note: "AI administrator. Each SharePoint web application needs its own connection; indexing starts when Create is selected."
@@ -107,19 +107,23 @@ changes:
     note: "New briefing: SharePoint Server connector deployment, permission options, licensing by plan and the controls an AI administrator sets at connection time."
   - date: "2026-12-02"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 2 of 89 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 1
+  - date: "2026-12-02"
+    note: "Corrected: Entra ID OIDC is now qualified as Subscription Edition only (November 2024 build or later, connector agent 3.1.2.0 or later, HTTPS); added the setup page's full-control instruction for the indexing account; connection path now ends at Create."
+  - date: "2026-12-02"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 100 statements not yet confirmed"
+version: 2
 verification:
-  status: "held"
+  status: "verified-with-gaps"
   date: "2026-12-02"
-  version: 1
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 89
-  confirmed: 87
+  claims: 100
+  confirmed: 99
   unconfirmed: 0
-  contradicted: 2
-  attempts: 1
-  hash: "05d14f87098af47ce5b4b6cad2461399"
+  contradicted: 1
+  attempts: 0
+  hash: "253ede03fa5268fe9d8b1c3c459b491f"
 ---
 
 ## What's changing
@@ -147,8 +151,8 @@ If nobody acts, nothing changes: the connector indexes nothing until an AI admin
 - Exclusion rules work at site or subsite level only; they can't exclude individual lists, libraries or content types. A sensitive library inside an indexed site is indexed unless the whole site is excluded.
 
 **Security & identity**
-- The crawl account needs at least **Full Read** at the Web Application level in SharePoint Server, whatever the authentication type. Treat it as a high-value credential.
-- Authentication options are Basic (deprecated, to be removed), Windows (NTLM, Kerberos isn't supported) and Entra ID OIDC, which Microsoft recommends as the most secure. ADFS authentication isn't supported.
+- The deployment page requires at least **Full Read** at the Web Application level in SharePoint Server for authentication, whatever the authentication type; the [service setup page](https://learn.microsoft.com/microsoft-365/copilot/connectors/sharepoint-server-admin-setup) additionally instructs administrators to grant the indexing account full control at Web Application level or make it a farm administrator. Treat it as a high-value credential.
+- Authentication options are Basic (deprecated, to be removed), Windows (NTLM, Kerberos isn't supported) and Entra ID OIDC, which Microsoft recommends as the most secure. Entra ID OIDC requires SharePoint Server Subscription Edition patched to the November 2024 build (16.0.17928.20238) or later, Microsoft Graph connector agent 3.1.2.0 or later, and HTTPS web applications; it is not an option for SharePoint Server 2016 or 2019. ADFS authentication isn't supported.
 - With Entra ID OIDC, a Conditional Access sign-in frequency shorter than twice the full crawl interval can let the refresh token expire, and the connection loses access to SharePoint Server.
 
 **Autonomy & actions**
@@ -179,7 +183,7 @@ If nobody acts, nothing changes: the connector indexes nothing until an AI admin
 - **Sources:** SharePoint Server 2016, 2019 and Subscription Edition (SPSE) farms; documents and site pages only.
 - **Surfaces:** Microsoft Search, Copilot Search, Copilot Chat and declarative agents. Not supported: Copilot Studio knowledge sources and custom engine agents in Copilot Studio.
 - **Roles:** the deployment page's prerequisites name the **AI administrator** to deploy connectors, while its role table lists "Microsoft 365 admin" for the deploy step; the manage page requires an AI administrator to manage connections. SharePoint Server farm administrators configure the farm; an Entra ID admin handles directory sync and OIDC; an Azure App admin registers the Entra app.
-- **Prerequisites:** the Microsoft Graph connector agent installed and registered to the tenant; Active Directory synced to Entra ID for permission trimming; OIDC configured if used.
+- **Prerequisites:** the Microsoft Graph connector agent installed and registered to the tenant; Active Directory synced to Entra ID for permission trimming; OIDC configured if used. Entra ID OIDC requires SharePoint Server Subscription Edition patched to the November 2024 build (16.0.17928.20238) or later, Microsoft Graph connector agent 3.1.2.0 or later, and HTTPS web applications; it is not an option for SharePoint Server 2016 or 2019.
 - **Cloud and platform:** Worldwide (Standard Multi-Tenant), Web, as the roadmap record lists them.
 
 ## Governance guidance
@@ -188,7 +192,7 @@ If nobody acts, nothing changes: the connector indexes nothing until an AI admin
 - Decide which SharePoint Server web applications and site collections to index, and list the sites to exclude, with the farm owners.
 - Confirm Microsoft Entra Connect Sync maps every SharePoint Server user to an Entra ID account, including users with different UPN suffixes.
 - Check SharePoint Server permissions on candidate sites for nested distribution lists and broad groups before they are indexed.
-- Choose Entra ID OIDC or Windows (NTLM) for the crawl account, grant it Full Read at Web Application level, and avoid Basic, which is deprecated.
+- Choose Windows (NTLM), or Entra ID OIDC where the farm meets its requirements, for the crawl account, and avoid Basic, which is deprecated. Entra ID OIDC requires SharePoint Server Subscription Edition patched to the November 2024 build (16.0.17928.20238) or later, Microsoft Graph connector agent 3.1.2.0 or later, and HTTPS web applications; it is not an option for SharePoint Server 2016 or 2019. The deployment page requires at least Full Read for authentication; the service setup page additionally instructs administrators to grant the indexing account full control at Web Application level or make it a farm administrator.
 - Confirm which users hold a Microsoft 365 Copilot licence or Microsoft 365 E7, which Copilot grounding on connector content needs.
 
 ### At rollout
@@ -209,7 +213,7 @@ If nobody acts, nothing changes: the connector indexes nothing until an AI admin
 <table class="controls">
 <thead><tr><th>Control</th><th>Admin UI</th><th>API and automation</th></tr></thead>
 <tbody>
-<tr><td data-label="Control"><strong>Whether a SharePoint Server connection is created and starts indexing</strong><br><small>Tenant</small><br><small class="controls__note">AI administrator. Each SharePoint web application needs its own connection; indexing starts when Create is selected.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Copilot › Connectors › Gallery › SharePoint Server <a href="https://learn.microsoft.com/microsoft-365/copilot/connectors/sharepoint-server-deployment" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
+<tr><td data-label="Control"><strong>Whether a SharePoint Server connection is created and starts indexing</strong><br><small>Tenant</small><br><small class="controls__note">AI administrator. Each SharePoint web application needs its own connection; indexing starts when Create is selected.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Copilot › Connectors › Gallery › SharePoint Server › Create <a href="https://learn.microsoft.com/microsoft-365/copilot/connectors/sharepoint-server-deployment" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
 <tr><td data-label="Control"><strong>Whether indexed content is permission-trimmed or visible to everyone</strong><br><small class="controls__note">Per connection. Default: Only people with access to the content in the data source. Editing an existing connection opens in Custom setup.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Copilot › Connectors › Gallery › SharePoint Server › Custom setup › Users › Access permissions <a href="https://learn.microsoft.com/microsoft-365/copilot/connectors/sharepoint-server-deployment" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
 <tr><td data-label="Control"><strong>Which sites in the selected site collections are excluded from indexing</strong><br><small>Site</small><br><small class="controls__note">Site or subsite level only; a trailing /* excludes everything under a URL. Exclusions of libraries or documents aren't honoured.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Copilot › Connectors › Gallery › SharePoint Server › Custom setup › Content › Exclude sites from indexing <a href="https://learn.microsoft.com/microsoft-365/copilot/connectors/sharepoint-server-deployment" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
 <tr><td data-label="Control"><strong>Whether a connection's data appears in Copilot Search and Copilot Chat</strong><br><small class="controls__note">Documented for partner connectors; not stated whether it shows for SharePoint Server connections. Crawling continues when off.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Copilot › Connectors › Your Connections › connection › Copilot Visibility <a href="https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-connector" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
@@ -237,13 +241,10 @@ cost: Low. Microsoft says synced connector indexing costs nothing extra with Mic
 impact: Low. Nobody notices until an administrator deploys a connection; after that, users who can see SharePoint Server content find it in Copilot and Microsoft Search.
 -->
 
-<!-- verifier-findings (2026-12-02, held; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-02, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] Risk assessment: Security & identity; Scope: Prerequisites; Governance guidance: Before rollout / applicability: Entra ID OIDC is recommended as an authentication choice without a SharePoint edition or connector-agent version qualification. | Found: Microsoft Graph connector agent (GCA) version 3.1.2.0 and later supports Microsoft Entra ID-based authentication. Upgrade your agent before proceeding. Microsoft Entra ID-based authentication supports only SharePoint Server Subscription Edition. | Fix: Qualify the OIDC option, prerequisite and rollout recommendation with: 'Entra ID OIDC requires SharePoint Server Subscription Edition patched to the November 2024 build (16.0.17928.20238) or later, Microsoft Graph connector agent 3.1.2.0 or later, and HTTPS web applications; it is not an option for SharePoint Server 2016 or 2019.' Retain Windows (NTLM) as the documented alternative. Cite https://learn.microsoft.com/microsoft-365/copilot/connectors/sharepoint-server-admin-setup. | Source: https://learn.microsoft.com/microsoft-365/copilot/connectors/sharepoint-server-admin-setup
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[0].ui; Governance controls: first row / admin-path: The connection creation route is Microsoft 365 admin center > Copilot > Connectors > Gallery > SharePoint Server. | Found: In the Microsoft 365 admin center, in the left pane, select Copilot > Connectors. 2. Choose the Gallery tab. 3. From the list of available connectors, select SharePoint Server. | Fix: The path reaches the setup page but stops before its creation control. Extend controls[0].ui.path and the rendered row to 'Copilot > Connectors > Gallery > SharePoint Server > Create'; the existing note already explains when indexing starts. | Source: https://learn.microsoft.com/microsoft-365/copilot/connectors/sharepoint-server-deployment
-- [supported, minor] Risk assessment: Security & identity; Governance guidance: Before rollout / role: The connector account needs at least Full Read at Web Application level regardless of authentication type. | Found: The account used for authentication must have at least Full Read permission at the Web Application level in SharePoint Server, regardless of the authentication type selected. | Fix: Qualify both the risk bullet and the instruction to grant Full Read: 'The deployment page requires at least Full Read for authentication; the service setup page additionally instructs administrators to grant the indexing account full control at Web Application level or make it a farm administrator.' Cite https://learn.microsoft.com/microsoft-365/copilot/connectors/sharepoint-server-admin-setup. | Source: https://learn.microsoft.com/microsoft-365/copilot/connectors/sharepoint-server-deployment
-- [supported, minor] Risk assessment: Security & identity; Governance guidance; Open questions / behaviour: Basic authentication is deprecated and will be removed. | Found: Basic (deprecated) — Enter a username and password. This option is deprecated and will be removed. | Fix: Keep the connector-specific removal date open, but qualify the Basic authentication bullet: 'For Subscription Edition, the SharePoint Server deprecation page separately says Basic authentication support ended July 14, 2026; it does not give the connector option's removal date.' Cite https://learn.microsoft.com/sharepoint/what-s-new/what-s-deprecated-or-removed-from-sharepoint-server-subscription-edition#detailed-description-of-features-deprecated-or-removed-in-sharepoint-server-subscription-edition. | Source: https://learn.microsoft.com/microsoft-365/copilot/connectors/sharepoint-server-deployment
-- [contradicted, minor] Governance guidance; Governance controls table / consistency: The governance checklist names controls and checks that are absent from the controls table. | Found: Choose Entra ID OIDC or Windows (NTLM) for the crawl account, grant it Full Read at Web Application level Check sample items on the Index browser tab with Check user access Review the connection's Detail and Error tabs | Fix: The directory-sync check, authentication/account-permission instruction, connection-description instruction, Index browser/Check user access check, and Detail/Error monitoring instruction in Governance guidance have no corresponding controls-table rows. Flag these checklist/table gaps; this correction must not add control rows.
+- [supported, minor] What's changing / behaviour: This is a Microsoft-built connector deployed in the Microsoft 365 admin center. | Found: The articles in this section provide information about how to deploy connectors published by Microsoft in the Microsoft 365 admin center. | Fix: Add https://learn.microsoft.com/microsoft-365/copilot/connectors/prebuilt-connectors-overview to sources to support the Microsoft-published connector classification. | Source: https://learn.microsoft.com/microsoft-365/copilot/connectors/prebuilt-connectors-overview
+- [supported, minor] Risk assessment: Security & identity; Governance guidance; Open questions / behaviour: The deployment page offers Basic authentication as deprecated and to be removed. | Found: Basic (deprecated) — Enter a username and password. This option is deprecated and will be removed. | Fix: Keep the connector-specific statement, and add: 'Separately, SharePoint Server Subscription Edition documentation says Basic authentication support ended July 14, 2026, with eventual removal for all scenarios.' Cite https://learn.microsoft.com/sharepoint/what-s-new/what-s-deprecated-or-removed-from-sharepoint-server-subscription-edition#basic-authentication. This is the server support deadline, not a published connector removal date. | Source: https://learn.microsoft.com/microsoft-365/copilot/connectors/sharepoint-server-deployment
+- [contradicted, minor] Governance guidance versus controls / consistency: Every control the governance checklist asks readers to set or check has a controls-table row. | Found: Confirm Microsoft Entra Connect Sync ... Choose Windows (NTLM), or Entra ID OIDC ... Write a connection description ... Check sample items on the Index browser ... Review the connection's Detail and Error tabs | Fix: The checklist's directory-sync verification, source-permission review, authentication/indexing-account configuration, connection description, Index browser/Check user access and Detail/Error monitoring have no corresponding controls-table rows. Remove these checklist bullets from Governance guidance to make it agree with the existing table; keep the verified explanations in the other sections. Do not add control rows as part of this correction.
 -->

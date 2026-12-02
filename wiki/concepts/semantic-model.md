@@ -158,14 +158,16 @@ changes:
     note: "Corrected: the open question on index storage no longer asks how semantic indexes are billed, which Microsoft documents; the signal route now ends at the toggle; the app setting's two Learn labels are noted."
   - date: "2026-12-01"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 98 statements confirmed"
+  - date: "2026-12-02"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 110 statements confirmed"
 verification:
   status: "verified"
-  date: "2026-12-01"
+  date: "2026-12-02"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 98
-  confirmed: 98
+  claims: 110
+  confirmed: 110
   unconfirmed: 0
   contradicted: 0
   attempts: 0

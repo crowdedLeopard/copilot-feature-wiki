@@ -2,42 +2,36 @@
   "slug": "power-automate-invoke-llm-with-expanded-model-and-tool-support-in-desktop-flows",
   "roadmapId": 582057,
   "title": "Power Automate for desktop: Invoke LLM action with Foundry, OpenAI-compatible models and MCP tools",
-  "status": "held",
+  "status": "verified-with-gaps",
   "date": "2026-12-02",
-  "version": 1,
+  "version": 2,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
-  "attempts": 1,
+  "attempts": 0,
   "standard": "8d9ea11d6387",
   "writerStandard": "09a7e0bf2292",
-  "verifierVerdict": "hold",
+  "verifierVerdict": "pass",
   "notes": [],
-  "hold": {
-    "reason": "failed",
-    "since": "2026-12-02",
-    "reasons": [
-      "6 blocking findings (claims 37, 43, 44, 57, 58, 59)"
-    ]
-  },
+  "hold": null,
   "counts": {
-    "claims": 62,
-    "confirmed": 55,
+    "claims": 70,
+    "confirmed": 70,
     "unconfirmed": 0,
-    "contradicted": 7,
-    "blocker": 6,
+    "contradicted": 0,
+    "blocker": 0,
     "major": 0,
-    "minor": 10
+    "minor": 5
   },
-  "summary": "Hold: the briefing understates documented model-endpoint costs and casts tenant-wide MCP safeguards as unconfirmed merely because their documentation does not name this action. The roadmap dates and scope match, but the cost assessment and advice about recovering suspended flows need correction.",
+  "summary": "The briefing's rollout targets, licensing context and governance limitations are supported. Minor corrections would complete the data-policy navigation, acknowledge Microsoft's differing tenant-settings routes and cite the background claims about file access, screen extraction and variable model responses.",
   "claims": [
     {
       "n": 1,
-      "where": "front matter: products; title",
+      "where": "title; front matter: products; What's changing",
       "type": "record",
-      "claim": "This roadmap change is for Power Automate.",
+      "claim": "The planned change expands Invoke LLM in Power Automate for desktop.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"products\": [\"Power Automate\"]",
+      "quote": "We're expanding the Invoke LLM action in Power Automate for desktop, enabling makers to incorporate AI-powered reasoning, content processing, and tool-based capabilities into their desktop flows.",
       "severity": null,
       "fix": null
     },
@@ -45,26 +39,15 @@
       "n": 2,
       "where": "front matter: status; What's changing",
       "type": "record",
-      "claim": "The roadmap status is In development.",
+      "claim": "The feature is in development.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"status\": \"In development\"",
+      "quote": "\"status\": \"In development\", \"statusKey\": \"in-development\"",
       "severity": null,
       "fix": null
     },
     {
       "n": 3,
-      "where": "front matter: previewDate; What's changing; Scope; Governance guidance",
-      "type": "record",
-      "claim": "Preview is targeted for January CY2027.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"previewDate\": \"January CY2027\"",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 4,
       "where": "front matter: targetDate; What's changing; Scope",
       "type": "record",
       "claim": "General availability is targeted for March CY2027.",
@@ -75,29 +58,18 @@
       "fix": null
     },
     {
+      "n": 4,
+      "where": "front matter: previewDate; What's changing; Scope; Governance guidance",
+      "type": "record",
+      "claim": "Preview is targeted for January CY2027.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"previewDate\": \"January CY2027\"",
+      "severity": null,
+      "fix": null
+    },
+    {
       "n": 5,
-      "where": "front matter: clouds; What's changing; Scope",
-      "type": "record",
-      "claim": "The roadmap lists Worldwide (Standard Multi-Tenant), GCC, GCC High and DoD.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\", \"GCC\", \"GCC High\", \"DoD\"]",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 6,
-      "where": "front matter: platforms; What's changing; Scope",
-      "type": "record",
-      "claim": "Desktop is the listed platform.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"platforms\": [\"Desktop\"]",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 7,
       "where": "front matter: releasePhase; Scope",
       "type": "record",
       "claim": "The record lists General Availability and Preview release phases.",
@@ -108,21 +80,32 @@
       "fix": null
     },
     {
-      "n": 8,
-      "where": "front matter: roadmapModified",
+      "n": 6,
+      "where": "front matter: clouds; What's changing; Scope",
       "type": "record",
-      "claim": "The roadmap record was modified at 2026-12-01T23:59:32.",
+      "claim": "The roadmap lists Worldwide (Standard Multi-Tenant), GCC, GCC High and DoD.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"modified\": \"2026-12-01T23:59:32\"",
+      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\", \"GCC\", \"GCC High\", \"DoD\"]",
       "severity": null,
       "fix": null
     },
     {
-      "n": 9,
-      "where": "summary; What's changing; Why it matters; Scope",
+      "n": 7,
+      "where": "front matter: platforms; What's changing; Scope",
       "type": "record",
-      "claim": "Microsoft plans an Invoke LLM expansion enabling desktop-flow makers to submit prompts and files and use model responses in later actions.",
+      "claim": "The roadmap platform is Desktop.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"platforms\": [\"Desktop\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 8,
+      "where": "summary; What's changing; Scope",
+      "type": "record",
+      "claim": "Makers will be able to submit natural-language prompts to their chosen model.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "Makers can connect to their preferred AI models, submit natural language prompts, process files, and use model-generated responses in subsequent automation steps.",
@@ -130,21 +113,43 @@
       "fix": null
     },
     {
-      "n": 10,
-      "where": "title; summary; What's changing; Scope",
+      "n": 9,
+      "where": "summary; What's changing",
       "type": "record",
-      "claim": "Planned model sources are Microsoft Foundry and compatible OpenAI API endpoints.",
+      "claim": "The planned action supports attaching files to prompts.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "Connect to models available through Microsoft Foundry or compatible OpenAI API endpoints.",
+      "quote": "File processing: Attach files to prompts for AI-powered document processing, information extraction, summarization, and OCR, depending on the selected model's capabilities.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 10,
+      "where": "What's changing; Why it matters; Risk assessment",
+      "type": "record",
+      "claim": "Model-generated responses can be used in subsequent desktop flow actions.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Integration with desktop flows: Use model-generated responses in subsequent Power Automate for desktop actions, combining AI-powered processing with deterministic automation steps.",
       "severity": null,
       "fix": null
     },
     {
       "n": 11,
-      "where": "What's changing; Why it matters",
+      "where": "title; summary; What's changing; Scope",
       "type": "record",
-      "claim": "The roadmap describes models hosted in the cloud, on-premises or locally on compatible devices.",
+      "claim": "The planned model connections include Microsoft Foundry and compatible OpenAI API endpoints.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Invoke LLM supports models available through Microsoft Foundry and compatible OpenAI API endpoints.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 12,
+      "where": "What's changing; Why it matters; Governance guidance",
+      "type": "record",
+      "claim": "Models may be hosted in the cloud, on-premises or locally on compatible devices.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "Choose models hosted in the cloud, on-premises, or locally on compatible devices.",
@@ -152,10 +157,10 @@
       "fix": null
     },
     {
-      "n": 12,
-      "where": "summary; What's changing; Risk assessment; Scope; Governance guidance",
+      "n": 13,
+      "where": "summary; What's changing; Scope; Governance guidance",
       "type": "record",
-      "claim": "The roadmap describes MCP tool support, including Work IQ servers available in Power Platform, when Microsoft Foundry is used.",
+      "claim": "Tool calling through Power Platform MCP servers is described for Microsoft Foundry.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "When using Microsoft Foundry, enable the model to access tools exposed through MCP servers available in Power Platform, including Work IQ.",
@@ -163,10 +168,21 @@
       "fix": null
     },
     {
-      "n": 13,
+      "n": 14,
+      "where": "What's changing; Risk assessment",
+      "type": "record",
+      "claim": "The roadmap includes Work IQ among the MCP servers.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "tools exposed through MCP servers available in Power Platform, including Work IQ",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 15,
       "where": "What's changing; Why it matters; Risk assessment",
       "type": "record",
-      "claim": "The planned MCP support lets models retrieve information and interact with supported services during execution.",
+      "claim": "The planned MCP tools let models retrieve information and interact with supported services during execution.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "This allows models to retrieve information and interact with supported services as part of their execution.",
@@ -174,7 +190,7 @@
       "fix": null
     },
     {
-      "n": 14,
+      "n": 16,
       "where": "What's changing; Cost and licensing",
       "type": "record",
       "claim": "Customers configure their preferred model provider, connection and model.",
@@ -185,10 +201,10 @@
       "fix": null
     },
     {
-      "n": 15,
+      "n": 17,
       "where": "What's changing",
       "type": "record",
-      "claim": "File processing and tool calling depend on the selected model and provider.",
+      "claim": "File processing depends on the selected model and provider.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "File processing and tool-calling capabilities depend on the selected model and provider.",
@@ -196,7 +212,18 @@
       "fix": null
     },
     {
-      "n": 16,
+      "n": 18,
+      "where": "What's changing",
+      "type": "record",
+      "claim": "Tool-calling capabilities depend on the selected model and provider.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "File processing and tool-calling capabilities depend on the selected model and provider.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 19,
       "where": "What's changing; Why it matters; Risk assessment; rationale: risk",
       "type": "record",
       "claim": "Prompts and attached files are sent to the configured model endpoint.",
@@ -207,10 +234,10 @@
       "fix": null
     },
     {
-      "n": 17,
+      "n": 20,
       "where": "What's changing",
       "type": "record",
-      "claim": "The roadmap asks customers to ensure their deployment meets organizational security and data-handling requirements.",
+      "claim": "Microsoft asks customers to ensure their deployment meets their organisation's security and data-handling requirements.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "Customers should ensure their deployment meets their organization's security and data-handling requirements",
@@ -218,8 +245,8 @@
       "fix": null
     },
     {
-      "n": 18,
-      "where": "What's changing; front matter: changes",
+      "n": 21,
+      "where": "What's changing",
       "type": "behaviour",
       "claim": "Build 2606 introduced Invoke Local LLM in a new Local LLM module.",
       "status": "supported",
@@ -229,10 +256,10 @@
       "fix": null
     },
     {
-      "n": 19,
+      "n": 22,
       "where": "What's changing",
       "type": "behaviour",
-      "claim": "Invoke Local LLM sends prompts to servers compatible with the OpenAI chat completions API, specifically local models such as those served by Ollama.",
+      "claim": "The existing action sends prompts to OpenAI chat completions API-compatible servers, specifically locally hosted models such as Ollama.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-platform/released-versions/power-automate-desktop/2606",
       "quote": "enabling desktop flows to send prompts to large language model servers that are compatible with the OpenAI chat completions API, specifically locally hosted models such as those served by Ollama.",
@@ -240,10 +267,10 @@
       "fix": null
     },
     {
-      "n": 20,
-      "where": "What's changing; Risk assessment: Data exposure",
+      "n": 23,
+      "where": "What's changing; Risk assessment; Governance guidance",
       "type": "behaviour",
-      "claim": "The existing action exposes endpoint URL, model configuration, user prompt and optional file attachments as primary inputs.",
+      "claim": "The existing action's primary inputs are endpoint URL, model configuration, user prompt and optional file attachments.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-platform/released-versions/power-automate-desktop/2606",
       "quote": "The action exposes the endpoint URL, model configuration, user prompt, and optional file attachments as primary inputs",
@@ -251,10 +278,10 @@
       "fix": null
     },
     {
-      "n": 21,
-      "where": "What's changing; Risk assessment: Security & identity",
+      "n": 24,
+      "where": "What's changing; Risk assessment; Governance guidance",
       "type": "behaviour",
-      "claim": "The existing action's advanced options include system prompt, temperature, maximum tokens, response format, timeout and API key.",
+      "claim": "Advanced options include system prompt, temperature, maximum tokens, response format, timeout and API key.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-platform/released-versions/power-automate-desktop/2606",
       "quote": "with system prompt, temperature, maximum tokens, response format, timeout, and API key available as advanced options.",
@@ -262,54 +289,54 @@
       "fix": null
     },
     {
-      "n": 22,
+      "n": 25,
       "where": "What's changing",
       "type": "absence",
-      "claim": "Learn does not yet describe the expanded desktop action's Foundry connection or tool calling.",
+      "claim": "Learn does not yet describe the expanded action's Foundry connection or tool calling.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: '\"Invoke LLM\" \"Power Automate\"'; '\"Invoke Local LLM\"'; '\"Power Automate\" \"Invoke LLM\" Foundry MCP authentication version prerequisites'. Read Build 2606 and search results; no expanded-action connection or tool-calling instructions found.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 23,
-      "where": "controls[0]; summary; What's changing; Why it matters; rationale: risk",
-      "type": "absence",
-      "claim": "No action-specific tenant/environment admin switch, API setting or registry entry is documented as of December 2026.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: '\"Power Automate\" \"Invoke Local LLM\" disable admin registry'; '\"Invoke LLM\" \"Power Automate\" \"admin\"'. Read desktop-flows/governance, Build 2606 and DLP creation; searched governance for LLM/model. No action-specific setting found.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 24,
-      "where": "front matter: defaultState",
-      "type": "default",
-      "claim": "The capability is user-opt-in: a maker chooses to use and configure the action.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "Makers can connect to their preferred AI models, submit natural language prompts, process files, and use model-generated responses in subsequent automation steps.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 25,
-      "where": "controls[1].note; Why it matters; Risk assessment; rationale: risk",
-      "type": "absence",
-      "claim": "Microsoft's published desktop-flow DLP module list does not name Local LLM.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: '\"Local LLM\" \"Power Automate\" \"DLP\" module' and '\"Power Automate\" \"Local LLM\" endpoint filtering DLP'. Read the full 'Desktop flow modules in DLP' list in power-automate/prevent-data-loss; no Local LLM or LLM entry.",
+      "quote": "Searched: \"Power Automate\" \"Local LLM\"; \"Invoke LLM\" \"Power Automate\" \"Foundry\" authentication version. Opened Build 2606; results describe Local LLM or unrelated Foundry prompt-flow tools, not the expanded desktop action.",
       "severity": null,
       "fix": null
     },
     {
       "n": 26,
-      "where": "Risk assessment: Data exposure; controls[1]",
+      "where": "controls[0]; summary; What's changing; Why it matters; rationale: risk",
+      "type": "absence",
+      "claim": "No action-specific tenant/environment admin switch or registry setting is documented.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Power Automate desktop Invoke LLM Invoke Local LLM admin disable registry tenant setting PowerShell API endpoint filtering; \"Power Automate\" \"Invoke LLM\" admin Power Platform API pac tenant settings. Opened desktop Governance and Tenant settings; no action-specific setting found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 27,
+      "where": "front matter: defaultState",
+      "type": "default",
+      "claim": "The feature is user-opt-in: makers choose whether to use the action.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Power Automate desktop Invoke LLM Invoke Local LLM admin disable registry tenant setting PowerShell API endpoint filtering. Opened Build 2606, Governance and Tenant settings; no enabling switch found. Roadmap: Customers configure their preferred model provider, connection, and model.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 28,
+      "where": "controls[1].note; Why it matters; Risk assessment; rationale: risk",
+      "type": "absence",
+      "claim": "The published desktop flow modules in DLP list does not name Local LLM.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Power Automate desktop Invoke LLM Invoke Local LLM admin disable registry tenant setting PowerShell API endpoint filtering. Opened power-automate/prevent-data-loss and read the complete Desktop flow modules in DLP list; no Local LLM or Invoke LLM entry.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 29,
+      "where": "Risk assessment; Governance controls",
       "type": "behaviour",
-      "claim": "Data policies classify desktop-flow modules and individual actions as Business, Non-business or Blocked.",
+      "claim": "Data policies classify desktop flow modules as Business, Non-business or Blocked.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-automate/prevent-data-loss",
       "quote": "Power Automate allows you to create and enforce DLP policies that classify desktop flow modules and individual module actions as Business, Non-business, or Blocked.",
@@ -317,10 +344,10 @@
       "fix": null
     },
     {
-      "n": 27,
+      "n": 30,
       "where": "controls[1].note; Risk assessment; Governance guidance; Governance controls",
       "type": "behaviour",
-      "claim": "Only explicitly classified desktop-flow modules are enforced, even if the default group is Blocked.",
+      "claim": "Only explicitly classified desktop flow modules are enforced, even when the default group is Blocked.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-automate/prevent-data-loss",
       "quote": "Desktop flow modules that aren't explicitly added to any group aren't subject to the default group classification and aren't blocked, even if the default group is set to Blocked.",
@@ -328,40 +355,51 @@
       "fix": null
     },
     {
-      "n": 28,
-      "where": "controls[2].note; Why it matters; Risk assessment: Data exposure",
-      "type": "behaviour",
-      "claim": "The connector endpoint-filtering preview lists HTTP, HTTP with Microsoft Entra ID (AD), HTTP Webhook, SQL Server, Azure Blob Storage, SMTP, Browser Automation and UI Automation.",
+      "n": 31,
+      "where": "controls[2].note; Why it matters; Risk assessment",
+      "type": "applicability",
+      "claim": "The preview endpoint-filtering page lists HTTP-type connectors, SQL Server, Azure Blob Storage, SMTP, Browser Automation and UI Automation.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-platform/admin/connector-endpoint-filtering",
-      "quote": "it's exclusively available for the following connectors:\n\n- HTTP\n- HTTP with Microsoft Entra ID (AD)\n- HTTP Webhook\n- SQL Server (includes using SQL Server Connector to access Azure Synapse data warehouse)\n- Azure Blob Storage\n- SMTP\n- Browser Automation\n- UI Automation",
+      "quote": "it's exclusively available for the following connectors:\n- HTTP\n- HTTP with Microsoft Entra ID (AD)\n- HTTP Webhook\n- SQL Server (includes using SQL Server Connector to access Azure Synapse data warehouse)\n- Azure Blob Storage\n- SMTP\n- Browser Automation\n- UI Automation",
       "severity": null,
       "fix": null
     },
     {
-      "n": 29,
-      "where": "controls[2]; Why it matters; Open questions",
+      "n": 32,
+      "where": "controls[2]; Open questions",
       "type": "absence",
-      "claim": "No UI or API control specifically restricting the LLM action's model endpoints is documented.",
+      "claim": "An admin UI or automation control restricting this action's model endpoints is not yet documented.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: '\"Power Automate\" \"Local LLM\" endpoint filtering DLP'. Read connector-endpoint-filtering, including PowerShell support, and desktop-flows/data-loss-prevention endpoint sections; these cover other actions, not Invoke LLM.",
+      "quote": "Searched: Power Automate desktop Invoke LLM Invoke Local LLM admin disable registry tenant setting PowerShell API endpoint filtering. Opened connector-endpoint-filtering, desktop-flows/data-loss-prevention and desktop Governance; none describes an LLM endpoint control.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 30,
-      "where": "Risk assessment: Security & identity; Open questions",
+      "n": 33,
+      "where": "Risk assessment; Open questions",
       "type": "absence",
-      "claim": "The expanded action's Foundry authentication and the identity presented for attended or unattended MCP tool calls are not described.",
+      "claim": "How the expanded desktop action authenticates to Foundry is not described.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: '\"Power Automate\" \"Invoke LLM\" Foundry MCP authentication version prerequisites' and '\"Invoke Local LLM\"'. Read Build 2606, Work IQ tool reference and Foundry authentication search excerpts; none specifies the desktop action's Foundry/MCP identity.",
+      "quote": "Searched: \"Invoke LLM\" \"Power Automate\" \"Foundry\" authentication version. Opened Build 2606 and Work IQ MCP tool reference; Foundry authentication results concern other clients, not the expanded desktop action.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 31,
+      "n": 34,
+      "where": "Risk assessment; Open questions",
+      "type": "absence",
+      "claim": "Which account the desktop action presents for MCP tool calls is not documented.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Power Automate Invoke LLM Foundry tool calling authentication minimum version premium licensing billing meter; \"Invoke LLM\" \"Power Automate\" \"Foundry\" authentication version. Opened Build 2606 and Work IQ MCP tool reference; no desktop-to-MCP identity mapping.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 35,
       "where": "Risk assessment: Security & identity",
       "type": "behaviour",
       "claim": "Work IQ MCP uses Microsoft Entra authentication.",
@@ -372,21 +410,21 @@
       "fix": null
     },
     {
-      "n": 32,
+      "n": 36,
       "where": "Risk assessment: Security & identity",
       "type": "behaviour",
-      "claim": "Work IQ MCP uses the signed-in user's Microsoft 365 permissions.",
+      "claim": "Work IQ MCP uses the signed-in user's Microsoft 365 permissions for Microsoft Graph resource paths.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/work-iq/mcp/tool-reference",
-      "quote": "Work IQ MCP uses Microsoft Entra authentication and the signed-in user's Microsoft 365 permissions when its tools access Microsoft Graph resource paths.",
-      "severity": "minor",
-      "fix": "Add the source's qualification to this sentence: 'when its tools access Microsoft Graph resource paths'. The reference also describes connected enterprise sources."
+      "quote": "the signed-in user's Microsoft 365 permissions when its tools access Microsoft Graph resource paths.",
+      "severity": null,
+      "fix": null
     },
     {
-      "n": 33,
+      "n": 37,
       "where": "Risk assessment: Autonomy & actions",
       "type": "behaviour",
-      "claim": "A separate Work IQ tenant policy layer evaluates each tool request.",
+      "claim": "A tenant policy layer evaluates each Work IQ MCP tool request.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/work-iq/mcp/tool-reference",
       "quote": "A separate tenant policy layer evaluates each tool request",
@@ -394,7 +432,7 @@
       "fix": null
     },
     {
-      "n": 34,
+      "n": 38,
       "where": "Risk assessment: Autonomy & actions",
       "type": "default",
       "claim": "Work IQ MCP mutation operations are blocked by default.",
@@ -405,65 +443,109 @@
       "fix": null
     },
     {
-      "n": 35,
-      "where": "Risk assessment: Change & support",
-      "type": "behaviour",
-      "claim": "A model's reply can differ between runs on the same input.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/azure/ai-foundry/openai/how-to/completions",
-      "quote": "You might get a slightly different completion each time you call the API, even if your prompt stays the same. You can control this behavior with the Temperature setting.",
-      "severity": "minor",
-      "fix": "Cite https://learn.microsoft.com/azure/ai-foundry/openai/how-to/completions for the factual premise about model-output variability; retain the resulting support-risk discussion as analysis."
-    },
-    {
-      "n": 36,
-      "where": "Risk assessment: Change & support; Cost and licensing; Governance guidance",
-      "type": "behaviour",
-      "claim": "A desktop flow violating a data policy is marked suspended and its run option is disabled.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/power-automate/desktop-flows/data-loss-prevention",
-      "quote": "A desktop flow that violates a data loss prevention (DLP) policy will be marked as suspended and the run option will be disabled.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 37,
-      "where": "Risk assessment: Change & support",
-      "type": "behaviour",
-      "claim": "Existing flows affected by classifying the module stop until makers remove the action.",
-      "status": "contradicted",
-      "source": "https://learn.microsoft.com/power-automate/desktop-flows/data-loss-prevention",
-      "quote": "To resolve a violation, go to the designer and delete or disable the actions causing this error.",
-      "severity": "blocker",
-      "fix": "Replace 'so existing flows that use the action stop until makers remove it' with 'so affected flows cannot run while they violate the policy; makers can delete or disable the actions causing the violation'."
-    },
-    {
-      "n": 38,
-      "where": "front matter: licensing.model; licensing.notes; Cost and licensing; rationale: cost",
-      "type": "licensing",
-      "claim": "Action-specific licensing is unpublished and the licensing model is unknown.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/power-platform/admin/power-automate-licensing/types",
-      "quote": "The Power Automate Free license includes creating and running cloud flows (without sharing), as well as authoring and running desktop flows locally (attended). Connector usage is limited to standard connectors only.",
-      "severity": "minor",
-      "fix": "Set licensing.model to 'included' under the standard's product-level entitlement rule, and cite https://learn.microsoft.com/power-platform/admin/power-automate-licensing/types. Say: 'Power Automate Free includes local attended desktop flows with standard connectors only; Power Automate Premium includes attended desktop automation. Microsoft has not published an Invoke LLM-specific entitlement.' Searches for '\"Power Automate\" \"Invoke LLM\" licensing pricing meter' and the action release notes found no action-specific licence."
-    },
-    {
       "n": 39,
-      "where": "front matter: licensing.notes; Cost and licensing",
-      "type": "absence",
-      "claim": "The Premium RPA features page does not list Invoke LLM.",
+      "where": "Risk assessment: Change & support",
+      "type": "behaviour",
+      "claim": "A model can give different responses to the same input.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: '\"Power Automate\" \"Invoke LLM\" licensing pricing meter'. Read the entire Premium RPA features list and Build 2606 release notes; neither lists an LLM action as a premium RPA feature.",
-      "severity": null,
-      "fix": null
+      "source": "https://learn.microsoft.com/azure/foundry-classic/openai/how-to/reproducible-output",
+      "quote": "By default if you ask an Azure OpenAI Chat Completion model the same question multiple times you're likely to get a different response. The responses are therefore considered to be nondeterministic.",
+      "severity": "minor",
+      "fix": "Add https://learn.microsoft.com/azure/foundry-classic/openai/how-to/reproducible-output to sources for the statement that a model's reply can differ between runs."
     },
     {
       "n": 40,
+      "where": "Risk assessment; Cost and licensing; Governance guidance",
+      "type": "behaviour",
+      "claim": "A desktop flow violating a data policy is marked suspended.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-automate/desktop-flows/data-loss-prevention",
+      "quote": "A desktop flow that violates a data loss prevention (DLP) policy will be marked as suspended",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 41,
+      "where": "Risk assessment: Change & support",
+      "type": "behaviour",
+      "claim": "A suspended desktop flow cannot run and its run option is disabled.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-automate/desktop-flows/data-loss-prevention",
+      "quote": "the run option will be disabled.\n\nFor cases that a desktop flow is suspended, it won't be able to run it.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 42,
+      "where": "Risk assessment: Change & support",
+      "type": "behaviour",
+      "claim": "Makers can resolve a violation by deleting or disabling its offending actions.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-automate/desktop-flows/data-loss-prevention",
+      "quote": "To resolve a violation, go to the designer and delete or disable the actions causing this error.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 43,
+      "where": "front matter: licensing.model",
+      "type": "licensing",
+      "claim": "The licensing model is included under the existing Power Automate desktop-flow entitlements, with no action-specific entitlement asserted.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/power-automate-licensing/types",
+      "quote": "With a Power Automate Premium user license, users gain the full set of capabilities for cloud and desktop automation including premium connectors, process and task mining, AI Builder, use of managed environments, and Microsoft Dataverse storage.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 44,
+      "where": "front matter: licensing.notes; Cost and licensing",
+      "type": "licensing",
+      "claim": "Power Automate Free includes authoring and running desktop flows locally in attended mode.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/power-automate-licensing/types",
+      "quote": "The Power Automate Free license includes creating and running cloud flows (without sharing), as well as authoring and running desktop flows locally (attended).",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 45,
+      "where": "front matter: licensing.notes; Cost and licensing",
+      "type": "licensing",
+      "claim": "Connector usage under Power Automate Free is limited to standard connectors.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/power-automate-licensing/types",
+      "quote": "Connector usage is limited to standard connectors only.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 46,
+      "where": "front matter: licensing.notes; Cost and licensing",
+      "type": "licensing",
+      "claim": "Power Automate Premium includes executing attended desktop flows on a registered machine.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/power-automate-licensing/types",
+      "quote": "this license includes the ability for users to register their workstation, to create unlimited desktop flows, and to execute their desktop flows in attended mode on their registered machine through an attended bot borne by the license.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 47,
+      "where": "front matter: licensing.notes; Cost and licensing; Open questions",
+      "type": "absence",
+      "claim": "Microsoft has not published an Invoke LLM-specific entitlement or said whether it is a premium RPA feature.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Invoke Local LLM\" \"premium\"; \"Power Automate\" \"Invoke LLM\" endpoint filtering pricing premium. Opened Types of Power Automate licenses, Premium RPA features and Build 2606; none assigns an action-specific entitlement.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 48,
       "where": "Cost and licensing: Licence",
       "type": "licensing",
-      "claim": "Triggering or scheduling desktop-flow runs from cloud flows is among the Premium RPA features.",
+      "claim": "Premium RPA features include triggering or scheduling desktop flow runs from cloud flows.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-automate/desktop-flows/premium-features",
       "quote": "Trigger or schedule attended or unattended desktop flow runs from cloud flows.",
@@ -471,65 +553,98 @@
       "fix": null
     },
     {
-      "n": 41,
-      "where": "front matter: licensing.notes; Cost and licensing: Licence",
-      "type": "licensing",
-      "claim": "The Premium RPA features page states that unattended desktop executions require the Power Automate Process plan.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/power-automate/desktop-flows/premium-features",
-      "quote": "Unattended desktop flow executions require the Power Automate Process plan (previously named Power Automate per flow).",
-      "severity": "minor",
-      "fix": "Keep the attribution to the Premium RPA page, but replace 'that rule governs how a flow runs, whatever actions it contains' with: 'Microsoft also documents pay-as-you-go as an alternative for unattended desktop flows.' Cite https://learn.microsoft.com/power-platform/admin/power-automate-licensing/types, which says to subscribe to Process licences 'or enable pay-as-you-go', and https://learn.microsoft.com/power-platform/admin/pay-as-you-go-meters, which documents per-run unattended billing."
-    },
-    {
-      "n": 42,
-      "where": "Cost and licensing: Meter; Not yet published",
+      "n": 49,
+      "where": "Cost and licensing: Licence",
       "type": "absence",
-      "claim": "No separate Power Platform meter or charge specific to the Invoke LLM action is documented.",
+      "claim": "The Premium RPA features list does not name Invoke LLM.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: '\"Power Automate\" \"Invoke LLM\" licensing pricing meter'. Read Premium RPA features, licensing types, Build 2606 and pay-as-you-go meters, searching the latter for Invoke/LLM. General desktop-flow run meters exist; no action-specific meter was found.",
+      "quote": "Searched: \"Invoke Local LLM\" \"premium\". Opened and read the full Premium feature list at power-automate/desktop-flows/premium-features; neither Invoke LLM nor Invoke Local LLM is listed.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 43,
-      "where": "front matter: licensing.notes; rationale: cost",
-      "type": "absence",
-      "claim": "Charges for calls to the model endpoint the maker configures are not documented.",
-      "status": "contradicted",
-      "source": "https://learn.microsoft.com/azure/foundry/concepts/billing-concepts",
-      "quote": "Billing typically uses separate meters for input and output tokens, and some models also have a meter for cached tokens. The billing unit and rate can vary by model, deployment type, and meter.",
-      "severity": "blocker",
-      "fix": "Replace the model-endpoint billing absence in licensing.notes and the cost rationale with: 'Foundry documents model billing, typically through input and output token meters; units and rates depend on the model and deployment. Confirm the selected endpoint's billing with its provider. No separate Invoke LLM action charge is documented.' Cite https://learn.microsoft.com/azure/foundry/concepts/billing-concepts."
+      "n": 50,
+      "where": "Cost and licensing: Licence",
+      "type": "licensing",
+      "claim": "The Premium RPA features page states that unattended executions require the Power Automate Process plan.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-automate/desktop-flows/premium-features",
+      "quote": "Unattended desktop flow executions require the Power Automate Process plan (previously named Power Automate per flow).",
+      "severity": null,
+      "fix": null
     },
     {
-      "n": 44,
-      "where": "front matter: cost; rationale: cost",
-      "type": "consistency",
-      "claim": "Cost is low because the only documented cost is admin time.",
-      "status": "contradicted",
+      "n": 51,
+      "where": "Cost and licensing: Licence",
+      "type": "licensing",
+      "claim": "Microsoft also documents pay-as-you-go as an alternative for running unattended desktop flows.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/power-automate-licensing/types",
+      "quote": "For additional capacity, running desktop flows unattended, or licensing flows on their own without use licenses, subscribe to Power Automate Process licenses or enable pay-as-you-go.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 52,
+      "where": "Cost and licensing: Meter, Not yet published; rationale: cost; Open questions",
+      "type": "absence",
+      "claim": "A separate Power Platform meter or additional Power Automate charge specific to Invoke LLM is not documented.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Invoke LLM\" \"Power Automate\" \"meter\". Opened Pay-as-you-go meters, Types of Power Automate licenses and Build 2606; general desktop flow-run billing is documented, but no Invoke LLM-specific meter or charge.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 53,
+      "where": "Cost and licensing: Meter; rationale: cost",
+      "type": "cost",
+      "claim": "A configured Foundry deployment incurs billing for its underlying Azure services and models.",
+      "status": "supported",
       "source": "https://learn.microsoft.com/azure/foundry/concepts/billing-concepts",
       "quote": "Microsoft Foundry bills you for the underlying Azure services and models that you use. How each charge accrues depends on its billing model, such as pay-as-you-go or provisioned throughput.",
-      "severity": "blocker",
-      "fix": "Set cost to 'variable'. Replace the cost rationale with: 'Variable. Calls to a configured Foundry deployment use its model billing, typically input and output token meters, with rates depending on the model and deployment. A separate Power Automate charge for this action is not yet published.' Cite https://learn.microsoft.com/azure/foundry/concepts/billing-concepts in Cost and licensing."
+      "severity": null,
+      "fix": null
     },
     {
-      "n": 45,
+      "n": 54,
+      "where": "front matter: cost, licensing.notes; Cost and licensing; rationale: cost",
+      "type": "cost",
+      "claim": "Foundry model billing typically uses separate input-token and output-token meters, supporting a variable cost rating.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/azure/foundry/concepts/billing-concepts",
+      "quote": "Billing typically uses separate meters for input and output tokens, and some models also have a meter for cached tokens.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 55,
+      "where": "Cost and licensing: Meter; rationale: cost",
+      "type": "cost",
+      "claim": "The Foundry billing unit and rate vary by model, deployment type and meter.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/azure/foundry/concepts/billing-concepts",
+      "quote": "The billing unit and rate can vary by model, deployment type, and meter.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 56,
       "where": "Scope: Prerequisites",
       "type": "absence",
       "claim": "The minimum desktop version for the expanded action is not yet published.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: '\"Power Automate\" \"Invoke LLM\" Foundry MCP authentication version prerequisites', '\"Invoke LLM\" \"Power Automate\"', and '\"Invoke Local LLM\"'. Read Build 2606 and Build 2609 search excerpts; neither specifies a minimum version for the planned expansion.",
+      "quote": "Searched: Power Automate Invoke LLM Foundry tool calling authentication minimum version premium licensing billing meter; \"Invoke LLM\" \"Power Automate\" \"Foundry\" authentication version. Opened Build 2606; it specifies the existing Local LLM action, not the expanded action's minimum version.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 46,
+      "n": 57,
       "where": "Scope: Prerequisites",
-      "type": "behaviour",
-      "claim": "Desktop-flow data-policy enforcement needs Power Automate for desktop 2.14.173.21294 or later.",
+      "type": "availability",
+      "claim": "Desktop-flow DLP requires Power Automate for desktop 2.14.173.21294 or later.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-automate/prevent-data-loss",
       "quote": "DLP for desktop flows is available for versions of Power Automate for desktop 2.14.173.21294 or later.",
@@ -537,21 +652,21 @@
       "fix": null
     },
     {
-      "n": 47,
-      "where": "controls[1].ui",
+      "n": 58,
+      "where": "controls[1].ui; Governance guidance: At rollout; Governance controls table",
       "type": "admin-path",
-      "claim": "The Power Platform admin center route is Security > Settings > Data and privacy > Data policy > + New Policy > Pre-built connectors.",
+      "claim": "The Power Platform admin center data-policy path runs through Security, Settings, Data and privacy, Data policy, + New Policy and Pre-built connectors.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-platform/admin/prevent-data-loss",
-      "quote": "In the Security pane, under Settings, select Data and privacy.\nIn the Data protection and privacy screen, select the Data policy section. Select + New Policy.",
+      "quote": "In the Security pane, under Settings, select Data and privacy.\nIn the Data protection and privacy screen, select the Data policy section. Select + New Policy.\nIn the Pre-built connectors page, review the various attributes and settings you can make on the Assign connectors screen.",
       "severity": "minor",
-      "fix": "The labels and order are correct, but the path stops on the connector-assignment page. Extend it to 'Security > Settings > Data and privacy > Data policy > + New Policy > Pre-built connectors > connectors > Move to Business', the classification operation the cited walkthrough explicitly demonstrates. Keep policy grouping choices explained by the row's note rather than treating arrival at the page as a change."
+      "fix": "Expand controls[1].ui.path and its rendered counterpart to 'Security > Settings > Data and privacy > Data protection and privacy > Data policy > + New Policy > Policy name > Pre-built connectors > Assign connectors'. The current route reaches the correct page but omits intervening headings and the naming page; no different wizard choice is required."
     },
     {
-      "n": 48,
-      "where": "controls[1].api",
+      "n": 59,
+      "where": "controls[1].api; Governance controls table",
       "type": "command",
-      "claim": "Add-ConnectorsToPolicy -Connectors <desktop flow module objects> -PolicyName <policy name> -Classification Blocked adds desktop modules to the policy's Blocked group.",
+      "claim": "Add-ConnectorsToPolicy with -Connectors, -PolicyName and -Classification Blocked adds desktop flow modules to a policy's blocked group.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-automate/prevent-data-loss",
       "quote": "Add-ConnectorsToPolicy -Connectors $desktopFlowModulesToAddToPolicy -PolicyName $dlpPolicy.name -classification Blocked -Verbose",
@@ -559,32 +674,21 @@
       "fix": null
     },
     {
-      "n": 49,
-      "where": "Governance guidance: At rollout",
+      "n": 60,
+      "where": "Governance controls: paragraph below table",
       "type": "admin-path",
-      "claim": "The prose gives Power Platform admin center > Security > Data and privacy > Data policy as the data-policy editor route.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/power-platform/admin/prevent-data-loss",
-      "quote": "Select Security in the navigation pane.\nIn the Security pane, under Settings, select Data and privacy.\nIn the Data protection and privacy screen, select the Data policy section.",
-      "severity": "minor",
-      "fix": "Use 'Power Platform admin center > Security > Settings > Data and privacy > Data policy'. Settings is the documented heading, not an additional selectable page; the printed route is otherwise correct."
-    },
-    {
-      "n": 50,
-      "where": "Governance controls: desktop-flow action groups paragraph",
-      "type": "admin-path",
-      "claim": "The tenant-setting route is Power Platform admin center > Settings > Tenant settings > Desktop flow actions in DLP.",
+      "claim": "The cited DLP page gives Settings > Tenant settings > Desktop flow actions in DLP > Show desktop flow actions in DLP policies.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-automate/prevent-data-loss",
-      "quote": "On the Tenant settings page, select Desktop flow actions in DLP.\nTurn on Show desktop flow actions in DLP policies, and then select Save.",
+      "quote": "On the left side panel, select Settings.\nOn the Tenant settings page, select Desktop flow actions in DLP.\nTurn on Show desktop flow actions in DLP policies, and then select Save.",
       "severity": "minor",
-      "fix": "Complete the route to the toggle: 'Power Platform admin center > Settings > Tenant settings > Desktop flow actions in DLP > Show desktop flow actions in DLP policies'."
+      "fix": "Replace the parenthesised route with 'Power Platform admin center > Manage > Tenant settings > Desktop flow actions in DLP > Show desktop flow actions in DLP policies'. Cite https://learn.microsoft.com/power-platform/admin/tenant-settings, which gives Manage > Tenant settings, and note: 'The desktop-flow DLP article still gives Settings as the entry point.'"
     },
     {
-      "n": 51,
-      "where": "Governance controls: desktop-flow action groups paragraph",
-      "type": "default",
-      "claim": "Desktop-flow action groups are hidden in the policy editor by default and can be shown by enabling the tenant setting.",
+      "n": 61,
+      "where": "Governance controls: paragraph below table",
+      "type": "behaviour",
+      "claim": "Desktop flow action groups are hidden in the policy editor until Show desktop flow actions in DLP policies is enabled.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-automate/prevent-data-loss",
       "quote": "By default, desktop flow action groups don't appear when you're creating a DLP policy. You need to turn on the Show desktop flow actions in DLP policies setting in your tenant settings.",
@@ -592,10 +696,10 @@
       "fix": null
     },
     {
-      "n": 52,
-      "where": "Governance controls: desktop-flow action groups paragraph",
+      "n": 62,
+      "where": "Governance controls: paragraph below table",
       "type": "behaviour",
-      "claim": "The Show desktop flow actions in DLP policies setting cannot be changed after it is enabled.",
+      "claim": "The documentation says this tenant setting cannot be changed after enabling it.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-automate/prevent-data-loss",
       "quote": "After this setting is enabled, it can't be changed.",
@@ -603,10 +707,10 @@
       "fix": null
     },
     {
-      "n": 53,
-      "where": "Governance controls: desktop-flow action groups paragraph",
+      "n": 63,
+      "where": "Governance controls: paragraph below table",
       "type": "behaviour",
-      "claim": "Microsoft provides a PowerShell alternative to enabling the UI setting.",
+      "claim": "A PowerShell script can add desktop flow modules to a policy without enabling the visibility setting.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-automate/prevent-data-loss",
       "quote": "If you don't want to turn on the Show desktop flow actions in DLP policies setting, you can use the following PowerShell script to add all desktop flow modules to the Blocked group of a DLP policy.",
@@ -614,10 +718,10 @@
       "fix": null
     },
     {
-      "n": 54,
-      "where": "Governance controls: tool-side controls paragraph",
-      "type": "behaviour",
-      "claim": "Advanced connector policies can block an entire MCP server in Power Platform.",
+      "n": 64,
+      "where": "Governance controls: tool-side controls",
+      "type": "applicability",
+      "claim": "Advanced connector policies support blocking an entire MCP server in Power Platform.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-platform/admin/advanced-connector-policies",
       "quote": "Within advanced connector policies, administrators can see MCP servers listed alongside other connector types and can choose to block an entire MCP server.",
@@ -625,10 +729,43 @@
       "fix": null
     },
     {
-      "n": 55,
-      "where": "Governance controls: tool-side controls paragraph",
+      "n": 65,
+      "where": "Governance controls: tool-side controls",
       "type": "behaviour",
-      "claim": "The Work IQ MCP availability control in the Microsoft 365 admin center applies to the whole server.",
+      "claim": "Advanced connector policies do not currently offer granular blocking of individual tools within an MCP server.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/advanced-connector-policies",
+      "quote": "As of now, granular control over individual MCP tools (endpoints and actions) within an MCP server isn't available. Blocking the entire MCP server is supported.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 66,
+      "where": "Governance controls: tool-side controls",
+      "type": "admin-path",
+      "claim": "Work IQ MCP availability can be blocked in Microsoft 365 admin center > Agents > Tools > Work IQ MCP > Block.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/business-applications-work-iq/manage-ai-experience-access",
+      "quote": "Sign in to the Microsoft 365 admin center.\nSelect Agents > Tools.\nSelect Work IQ MCP.\nReview its current availability.\n\nTo block access to the server, select Block.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 67,
+      "where": "Governance controls: tool-side controls",
+      "type": "applicability",
+      "claim": "The Work IQ MCP availability control applies to the entire server.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/business-applications-work-iq/manage-ai-experience-access",
+      "quote": "This control applies to the entire Work IQ MCP server",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 68,
+      "where": "Governance controls: tool-side controls",
+      "type": "behaviour",
+      "claim": "Work IQ MCP availability is separate from Copilot audience settings and App Access.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-platform/admin/business-applications-work-iq/manage-ai-experience-access",
       "quote": "This control applies to the entire Work IQ MCP server, separate from Copilot audience settings or App Access.",
@@ -636,87 +773,32 @@
       "fix": null
     },
     {
-      "n": 56,
-      "where": "Governance controls: tool-side controls paragraph",
-      "type": "admin-path",
-      "claim": "The Microsoft 365 admin center route to block Work IQ MCP is Agents > Tools > Work IQ MCP > Block.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/power-platform/admin/business-applications-work-iq/manage-ai-experience-access",
-      "quote": "Select Agents > Tools.\nSelect Work IQ MCP.\nReview its current availability.\nTo block access to the server, select Block.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 57,
-      "where": "Governance controls: tool-side caveat; Open questions: final bullet",
-      "type": "applicability",
-      "claim": "Whether advanced connector policy server blocks stop the planned action's MCP tool calls is unconfirmed because the documentation does not name desktop flows or this action.",
-      "status": "contradicted",
-      "source": "https://learn.microsoft.com/power-platform/admin/advanced-connector-policies",
-      "quote": "MCP servers are special connector endpoints that expose MCP-enabled APIs and tooling capabilities within Power Platform.\nBlocking the entire MCP server is supported.",
-      "severity": "blocker",
-      "fix": "Replace the advanced-connector-policy part of the caveat with: 'Advanced connector policies support blocking an entire MCP server in Power Platform; they do not provide granular control over individual MCP tools.' Remove the corresponding applicability question. The roadmap explicitly places the planned tools on MCP servers available in Power Platform. Do not equate the separate exclusion of desktop-flow virtual connectors with an exclusion of MCP servers."
-    },
-    {
-      "n": 58,
-      "where": "Governance controls: tool-side caveat",
-      "type": "applicability",
-      "claim": "Whether the Work IQ MCP availability block stops calls through this action is an open question because the page does not name desktop flows.",
-      "status": "contradicted",
-      "source": "https://learn.microsoft.com/power-platform/admin/business-applications-work-iq/manage-ai-experience-access",
-      "quote": "The Work IQ MCP server has its own availability control for connected AI experiences and coding agents. This control applies to the entire Work IQ MCP server",
-      "severity": "blocker",
-      "fix": "Remove the Work IQ availability caveat and retain the documented reach: 'The Work IQ MCP availability control applies to the entire server, separate from Copilot audience settings or App Access.' The unknown desktop-flow authentication identity can remain an open question."
-    },
-    {
-      "n": 59,
-      "where": "Open questions: final bullet",
-      "type": "applicability",
-      "claim": "Whether Work IQ MCP tenant policies apply to tool calls through this action remains undocumented.",
-      "status": "contradicted",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/work-iq/mcp/policy-governance-mcp",
-      "quote": "Tenant-level control applies across the tenant. Per-user, per-app, per-agent, or scenario-specific policy templates aren't part of the initial policy control surface.",
-      "severity": "blocker",
-      "fix": "Remove the Work IQ tenant-policy applicability question. If replacing it, say: 'Work IQ MCP policy adds a tenant-wide request-time governance layer; the identity presented by this desktop action remains undocumented.' Cite https://learn.microsoft.com/microsoft-365/copilot/extensibility/work-iq/mcp/policy-governance-mcp."
-    },
-    {
-      "n": 60,
-      "where": "Governance guidance: Before rollout; Governance controls table",
-      "type": "consistency",
-      "claim": "The checklist asks readers to check desktop-action visibility, but the controls table has no row for its documented tenant setting.",
-      "status": "contradicted",
-      "source": "page",
-      "quote": "Check the data policies that cover environments where desktop flows run, and whether desktop flow modules are shown in the policy editor at all.",
-      "severity": "minor",
-      "fix": "The checklist's desktop-action visibility check has no corresponding control row. Without adding rows, remove ', and whether desktop flow modules are shown in the policy editor at all' from the Before rollout bullet; retain the separately documented explanation in Governance controls."
-    },
-    {
-      "n": 61,
+      "n": 69,
       "where": "Why it matters: first paragraph",
       "type": "behaviour",
       "claim": "Desktop flows can read files on the machine.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/power-automate/desktop-flows/actions-reference/file",
-      "quote": "You can use the file actions to manage files, retrieve their properties, read and write data, and convert them to other types.",
+      "source": "https://learn.microsoft.com/power-automate/desktop-flows/actions-reference/file#read-text-from-file",
+      "quote": "Read text from file\nRead the contents of a text file.",
       "severity": "minor",
-      "fix": "Cite https://learn.microsoft.com/power-automate/desktop-flows/actions-reference/file for the existing ability to read files."
+      "fix": "Add https://learn.microsoft.com/power-automate/desktop-flows/actions-reference/file to sources for the statement that desktop flows already read files."
     },
     {
-      "n": 62,
+      "n": 70,
       "where": "Why it matters: first paragraph",
       "type": "behaviour",
-      "claim": "Desktop flows can extract data from application windows and their UI components.",
+      "claim": "Desktop flows can extract data from screens and applications.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-automate/desktop-flows/desktop-automation",
-      "quote": "To extract a piece of data from an application window, such as its title, location, or size, use the Get details of window action.",
+      "quote": "Power Automate offers UI automation actions to allow users to interact with Windows applications and their components by either providing input with mouse clicks and keyboard strokes or extracting data.",
       "severity": "minor",
-      "fix": "Cite https://learn.microsoft.com/power-automate/desktop-flows/desktop-automation for the existing ability to extract application-window and UI-element data."
+      "fix": "Add https://learn.microsoft.com/power-automate/desktop-flows/desktop-automation to sources for the statement that desktop flows already read screens and applications."
     }
   ],
   "precheck": {
-    "at": "2026-12-02T06:01:56.405Z",
+    "at": "2026-12-02T07:48:48.304Z",
     "summary": {
-      "links": 11,
+      "links": 13,
       "unreachable": 0,
       "uiPaths": 1,
       "uiPathsWithMissingWords": 0,
@@ -757,6 +839,16 @@
       },
       {
         "url": "https://learn.microsoft.com/power-automate/desktop-flows/premium-features",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/power-platform/admin/power-automate-licensing/types",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/azure/foundry/concepts/billing-concepts",
         "ok": true,
         "status": 200
       },
@@ -810,5 +902,12 @@
     ],
     "roadmapDrift": []
   },
-  "history": []
+  "history": [
+    {
+      "date": "2026-12-02",
+      "status": "held",
+      "version": 1,
+      "model": "gpt-6.1-sol"
+    }
+  ]
 }

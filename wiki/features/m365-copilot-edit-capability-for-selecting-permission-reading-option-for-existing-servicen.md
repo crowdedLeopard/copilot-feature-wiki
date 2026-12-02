@@ -66,15 +66,17 @@ changes:
     note: "New briefing: editing the Simple or Advanced user criteria flow on existing ServiceNow Knowledge and Catalog connections."
   - date: "2026-11-29"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 50 statements not yet confirmed"
+  - date: "2026-12-02"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 49 statements not yet confirmed"
 version: 1
 verification:
   status: "verified-with-gaps"
-  date: "2026-11-29"
+  date: "2026-12-02"
   version: 1
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 50
-  confirmed: 49
+  claims: 49
+  confirmed: 48
   unconfirmed: 0
   contradicted: 1
   attempts: 0
@@ -170,10 +172,10 @@ cost: Low. Synced connector indexing carries no extra cost for tenants with Micr
 impact: Low. AI administrators make the change; end users notice only if a switch changes which ServiceNow articles or catalog items they see in Copilot and Microsoft Search.
 -->
 
-<!-- verifier-findings (2026-11-29, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-02, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[0].ui; Governance controls; Governance guidance / admin-path: The Microsoft 365 admin center route is Copilot > Connectors > Your Connections > connection > Edit. | Found: Go to **Copilot** > **Connectors** > **Your Connections**. Select the connection that you want to modify. Edit a published connection | Fix: The path reaches the edit surface but stops before the permission option. Use 'Copilot > Connectors > Your Connections > connection > Edit > permission handling option (Simple or Advanced)' in the front matter and table; the final step is documented at https://learn.microsoft.com/microsoft-365/copilot/release-notes#july-01,-2026. | Source: https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-connector
-- [supported, minor] Governance guidance: After rollout / behaviour: The Knowledge deployment page says to validate article permissions with a knowledge article sys_id when the connection is Ready. | Found: When the connection status is **Ready**, you can validate the connection by providing the `sys_id` of any knowledge article and verifying its user permissions. | Fix: Append to the validation bullet: 'Microsoft's indexed-content page instead lists the article number and the knowledge-base sys_id for ServiceNow KB, so its identifier guidance differs from the deployment page.' Both linked Microsoft pages were read; retain the deployment-page attribution rather than silently choosing one. | Source: https://learn.microsoft.com/microsoft-365/copilot/connectors/servicenow-knowledge-deployment
-- [contradicted, minor] Governance guidance: Before rollout; Governance controls / consistency: The checklist directs readers to configure or check ServiceNow prerequisite controls absent from the controls table. | Found: Have the ServiceNow admin set up the scripted REST API with the `GetAllUserCriteriaV2` resource Confirm the service account can read the `sys_properties` table The table contains only the Simple/Advanced connection-flow control. | Fix: The REST API setup and the sys_properties/HR-role verification checklist steps have no corresponding control rows. Remove those two imperative bullets from Before rollout; retain the existing prerequisite statements in Scope and Risk assessment. Do not add control rows.
+- [supported, minor] controls[0].ui; Governance controls; Governance guidance: Before rollout / admin-path: The Microsoft 365 admin center route is Copilot > Connectors > Your Connections > connection > Edit. | Found: Go to **Copilot** > **Connectors** > **Your Connections**. Select the connection that you want to modify. Edit a published connection | Fix: In controls[0].ui.path and the rendered table, use 'Copilot > Connectors > Your Connections > connection > Edit > permission handling option (Simple or Advanced)'. The final step is documented at https://learn.microsoft.com/microsoft-365/copilot/release-notes#july-01,-2026. | Source: https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-connector
+- [supported, minor] Governance guidance: After rollout / behaviour: The Knowledge deployment page describes validating a Ready connection using a knowledge article sys_id and verifying permissions. | Found: When the connection status is **Ready**, you can validate the connection by providing the `sys_id` of any knowledge article and verifying its user permissions. | Fix: Append to the validation bullet: 'The linked indexed-content page instead lists the article number and the knowledge-base sys_id for ServiceNow KB, so Microsoft's identifier guidance differs between these pages.' The second page is https://learn.microsoft.com/microsoft-365/copilot/connectors/indexed-content. | Source: https://learn.microsoft.com/microsoft-365/copilot/connectors/servicenow-knowledge-deployment
+- [contradicted, minor] Governance guidance: Before rollout; Governance controls / consistency: Every prerequisite control the checklist directs administrators to configure or check is represented in the controls table. | Found: Have the ServiceNow admin set up the scripted REST API with the `GetAllUserCriteriaV2` resource Confirm the service account can read the `sys_properties` table The table contains only the Simple/Advanced flow control. | Fix: Remove the two Before rollout bullets beginning 'Have the ServiceNow admin set up the scripted REST API' and 'Confirm the service account can read the sys_properties table'. These prerequisite checks have no corresponding control rows; retain the existing prerequisite and risk statements elsewhere. Do not add rows.
 -->

@@ -4,7 +4,7 @@ slug: "sharepoint-site-branding-governance-via-powershell"
 roadmapId: 526794
 topic: "modern-work"
 products: ["SharePoint"]
-summary: "SharePoint administrators can disable branding on chosen sites, apply themes to sites and audit branding changes through PowerShell. Nothing to switch on; review whether to restrict site owners' branding."
+summary: "SharePoint administrators can disable branding on chosen sites, apply themes to sites and audit branding changes through PowerShell. The arrival default is not stated; review whether to restrict site branding."
 status: "launched"
 releasePhase: ["General Availability","Targeted Release"]
 clouds: ["Worldwide (Standard Multi-Tenant)","GCC","GCC High","DoD"]
@@ -108,19 +108,23 @@ changes:
     note: "New briefing: site branding controls in SharePoint Online PowerShell (DisableSiteBranding, Set-SPOWebTheme, default themes) and the audit events that record branding changes."
   - date: "2026-12-02"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 53 statements contradicted, 3 unconfirmed; taken offline until corrected"
-version: 1
+  - date: "2026-12-02"
+    note: "Corrected: removed unsupported claims that the branding cmdlets do not touch content, permissions or sharing, and wording that implied unchanged behaviour on arrival; the arrival default is not stated."
+  - date: "2026-12-02"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 53 statements confirmed"
+version: 2
 verification:
-  status: "held"
+  status: "verified"
   date: "2026-12-02"
-  version: 1
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
   claims: 53
-  confirmed: 49
-  unconfirmed: 3
-  contradicted: 1
-  attempts: 1
-  hash: "66e7abddf2c8cf5898fccd13cfaa7d79"
+  confirmed: 53
+  unconfirmed: 0
+  contradicted: 0
+  attempts: 0
+  hash: "95145192f281026cc9783e2af142dac6"
 ---
 
 ## What's changing
@@ -137,18 +141,18 @@ SharePoint administrators get PowerShell controls over how sites look. The roadm
 
 Site owners brand their own sites today: they pick a theme under **Change the look** and manage the site header and footer, and brand managers publish organisation themes in the brand center. This release gives the SharePoint administrator a scripted way to take that choice away from a named site, or set the theme for it, and a set of audit events to show who changed what. That matters for sites that carry the organisation's identity, such as the home site, intranet portals and news sites, where an owner's colour choice is a brand or accessibility problem.
 
-Microsoft has not stated what happens on arrival. No source says existing site branding changes, so plan on site owners keeping their current freedom until an administrator runs the cmdlets. The control is per site, so a tenant with hundreds of branded sites needs a script and a list of target sites, not a one-off setting.
+Microsoft has not stated what happens on arrival. No source says existing site branding changes, so use current site-owner branding behaviour as a planning baseline, not a confirmed arrival default. The control is per site, so a tenant with hundreds of branded sites needs a script and a list of target sites, not a one-off setting.
 
 ## Risk assessment
 
 **Data exposure**
-- No change: the cmdlets set site colours and branding and do not touch content, permissions or sharing.
+- The documented operations disable site branding, set a site theme or hide default themes.
 
 **Security & identity**
 - `Set-SPOSite` requires the caller to be a SharePoint Online administrator and a site collection administrator of the target site, so a script that disables branding across many sites runs under an account with broad site access. Keep it to the administrators who already manage sites.
 
 **Autonomy & actions**
-- No change: nothing runs on its own. Each change is an administrator running a cmdlet, or a site owner using **Change the look**.
+- The documented controls are administrator-run cmdlets and the site-owner Change the look panel.
 
 **Change & support**
 - Site owners whose branding is disabled may raise tickets when options they used before stop working. Microsoft does not document what the disabled state looks like to them, so test on one site before scripting a wider change.
@@ -216,16 +220,7 @@ Microsoft has not stated what happens on arrival. No source says existing site b
 - Which cmdlet or setting applies a theme across all sites, as the `TenantWideTheme` audit events describe? Watch the site theming PowerShell page.
 
 <!-- rationale
-risk: Low. The controls govern site colours and branding, not content, permissions or sharing; left unused, site owners keep branding their sites as they do today.
+risk: Low. The documented controls govern site colours and branding. With the arrival default unstated, this rating uses current site-owner branding behaviour as its planning baseline.
 cost: Low. The SharePoint Online Management Shell is listed among features in plans that include SharePoint; the cost is administrator time to script and maintain branding settings.
 impact: Low. SharePoint administrators use the cmdlets; site owners notice on the sites where an administrator disables branding or sets the theme.
--->
-
-<!-- verifier-findings (2026-12-02, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, major] Risk assessment: Data exposure; rationale: risk / behaviour: The branding cmdlets do not touch content. | Found: Searched: SharePoint branding DisableSiteBranding Set-SPOWebTheme content permissions sharing changes. Read Set-SPOSite, Set-SPOWebTheme and the theming references; they describe branding operations but do not state this no-content-effects assurance. | Fix: Replace the Data exposure bullet with 'The documented operations disable site branding, set a site theme or hide default themes.' Remove 'not content, permissions or sharing' from the risk rationale; the references do not state these categorical assurances.
-- [unsupported, major] Risk assessment: Data exposure; rationale: risk / behaviour: The branding cmdlets do not touch permissions. | Found: Searched: SharePoint branding DisableSiteBranding Set-SPOWebTheme content permissions sharing changes. Read Set-SPOSite and Set-SPOWebTheme; neither states that these branding operations have no effects on permissions. | Fix: Remove the assurance that these operations do not touch permissions from the Data exposure bullet and risk rationale. Describe only their documented branding operations.
-- [unsupported, major] Risk assessment: Data exposure; rationale: risk / behaviour: The branding cmdlets do not touch sharing. | Found: Searched: SharePoint branding DisableSiteBranding Set-SPOWebTheme content permissions sharing changes. Read Set-SPOSite and Set-SPOWebTheme; neither states that these branding operations have no effects on sharing. | Fix: Remove the assurance that these operations do not touch sharing from the Data exposure bullet and risk rationale. Describe only their documented branding operations.
-- [contradicted, blocker] summary; front matter: defaultState; Risk assessment: Autonomy & actions; rationale: risk / consistency: The page treats arrival behaviour as unknown while also asserting unchanged site-owner freedom and no automatic action. | Found: defaultState: "unknown"; "Microsoft has not stated what happens on arrival." versus "Nothing to switch on"; "No change: nothing runs on its own"; "left unused, site owners keep branding their sites as they do today." | Fix: Keep defaultState unknown. Replace the summary's second sentence with 'The arrival default is not stated; review whether to restrict site branding.' Replace the Autonomy & actions bullet with 'The documented controls are administrator-run cmdlets and the site-owner Change the look panel.' Replace the risk rationale with 'Low. The documented controls govern site colours and branding. With the arrival default unstated, this rating uses current site-owner branding behaviour as its planning baseline.' In Why it matters, replace 'so plan on site owners keeping their current freedom until an administrator runs the cmdlets' with 'so use current site-owner branding behaviour as a planning baseline, not a confirmed arrival default'.
 -->

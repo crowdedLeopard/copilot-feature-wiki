@@ -1,0 +1,824 @@
+{
+  "slug": "microsoft-teams-share-file-in-chat-with-external-users",
+  "roadmapId": 492625,
+  "title": "Microsoft Teams: share files and Loop components in chats with external users",
+  "status": "verified-with-gaps",
+  "date": "2026-12-02",
+  "version": 1,
+  "model": "gpt-6.1-sol",
+  "engine": "copilot",
+  "attempts": 0,
+  "standard": "8d9ea11d6387",
+  "writerStandard": "09a7e0bf2292",
+  "verifierVerdict": "pass",
+  "notes": [],
+  "hold": null,
+  "counts": {
+    "claims": 60,
+    "confirmed": 60,
+    "unconfirmed": 0,
+    "contradicted": 0,
+    "blocker": 0,
+    "major": 0,
+    "minor": 3
+  },
+  "summary": "The briefing's defaults, commands, administrative paths and roadmap details are supported. Minor corrections should acknowledge conflicting guidance about guests leaving an organization and Loop availability, and cite the storage evidence.",
+  "claims": [
+    {
+      "n": 1,
+      "where": "front matter: status; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap status is Launched.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"status\": \"Launched\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 2,
+      "where": "front matter: targetDate; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap target is November CY2025.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"targetDate\": \"November CY2025\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 3,
+      "where": "front matter: previewDate",
+      "type": "record",
+      "claim": "The roadmap gives no preview date.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"previewDate\": null",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 4,
+      "where": "front matter: clouds; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap lists only Worldwide (Standard Multi-Tenant).",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"clouds\": [ \"Worldwide (Standard Multi-Tenant)\" ]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 5,
+      "where": "front matter: platforms; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap platforms are Desktop, Mac and Web.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"platforms\": [ \"Desktop\", \"Mac\", \"Web\" ]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 6,
+      "where": "front matter: releasePhase; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap release phases are General Availability and Targeted Release.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"releasePhase\": [ \"General Availability\", \"Targeted Release\" ]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 7,
+      "where": "title; summary; What's changing; Scope",
+      "type": "behaviour",
+      "claim": "Users can share files and Loop components in external federated 1:1, group and meeting chats.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/share-files-loop-in-external-chats",
+      "quote": "When enabled, users can share files and Loop components securely with external people",
+      "severity": "minor",
+      "fix": "After the external-chat scope sentence, add: 'The general Loop overview still says Loop components are disabled in most federated environments; the feature-specific page documents this external-sharing experience.' The other source is https://learn.microsoft.com/microsoft-365/loop/loop-components-teams, which says 'Loop components are disabled in most federated environments.'"
+    },
+    {
+      "n": 8,
+      "where": "What's changing; controls[2].note; Cost and licensing; rationale: cost",
+      "type": "behaviour",
+      "claim": "Files shared in these chats are stored in the sender's OneDrive.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/share-files-loop-in-external-chats",
+      "quote": "Files are stored in the sender’s OneDrive and shared according to Microsoft 365 sharing policies.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 9,
+      "where": "What's changing; Why it matters; Governance controls",
+      "type": "applicability",
+      "claim": "Existing OneDrive and SharePoint sharing policies govern access and are not overridden by enabling Teams file sharing.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/share-files-loop-in-external-chats",
+      "quote": "File access is governed by existing OneDrive and SharePoint sharing settings. Enabling file sharing in Teams doesn't override these controls.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 10,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "Shared files carry an External label.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/share-files-loop-in-external-chats",
+      "quote": "Files display an External label to clearly indicate cross-organization content.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 11,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "External recipients open files in the browser.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/share-files-loop-in-external-chats",
+      "quote": "External recipients open files in the browser.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 12,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "External recipients can request file access if needed.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/share-files-loop-in-external-chats",
+      "quote": "If needed, external recipients can request access to the file.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 13,
+      "where": "front matter: defaultState; summary; What's changing; controls[0].note; rationales",
+      "type": "default",
+      "claim": "File sharing is admin-opt-in: it defaults to Disabled and requires explicit administrative enablement.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/share-files-loop-in-external-chats",
+      "quote": "File sharing in external (federated) chats is turned off by default. IT Admins must explicitly enable this capability before users can share files with people outside the organization.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 14,
+      "where": "What's changing; Why it matters; rationale: impact",
+      "type": "behaviour",
+      "claim": "The file attachment option is hidden and direct uploads are unavailable while file sharing is disabled.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/share-files-loop-in-external-chats",
+      "quote": "When file sharing is turned OFF (default)\n- The file attachment option is hidden in external chats\n- Users can only paste existing links\n- No files can be uploaded directly to the chat",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 15,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "Users can still paste existing links when file sharing is disabled.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/share-files-loop-in-external-chats",
+      "quote": "If file sharing is disabled, users do not see the paperclip (Attach) icon in external chats but can still paste links and share it.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 16,
+      "where": "controls[0].api; What's changing; Governance guidance",
+      "type": "command",
+      "claim": "MicrosoftTeams PowerShell enables external-chat uploads using Set-CsTeamsFilesPolicy -Identity Global -FileSharingInChatsWithExternalUsers Enabled.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsfilespolicy",
+      "quote": "Indicates if file sharing in chats with external users is enabled. It is by default disabled, to enable admins can run following command.\nSet-CsTeamsFilesPolicy -Identity Global -FileSharingInChatswithExternalUsers Enabled",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 17,
+      "where": "controls[0].ui; Governance controls",
+      "type": "absence",
+      "claim": "No Teams admin center control is documented for external-chat file uploads at the time of writing.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Teams external chats FileSharingInChatsWithExternalUsers AutoShareFilesInExternalChats Teams admin center settings. Opened share-files-loop-in-external-chats and set-csteamsfilespolicy; the feature page requires PowerShell and supplies no UI route.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 18,
+      "where": "controls[0].note; Risk assessment; Governance guidance",
+      "type": "behaviour",
+      "claim": "Policy changes can take several hours to propagate.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/share-files-loop-in-external-chats",
+      "quote": "Changes can take several hours to propagate before users see the updated experience.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 19,
+      "where": "controls[1].note; What's changing; Governance controls; rationale: risk",
+      "type": "default",
+      "claim": "Automatic sharing defaults to Enabled.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmessagingpolicy",
+      "quote": "### -AutoShareFilesInExternalChats\nDetermines whether files are automatically shared in external chats.\nDefault value: | Enabled",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 20,
+      "where": "summary; What's changing; Why it matters; Risk assessment; Governance guidance",
+      "type": "behaviour",
+      "claim": "Automatic sharing grants all external-chat participants the necessary permissions when files or Loop components are uploaded.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/share-files-loop-in-external-chats",
+      "quote": "When files and Loop components are uploaded to chat, Teams automatically adds the required permissions to share it with the audience in the external chat.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 21,
+      "where": "controls[1].api; Risk assessment; Governance guidance",
+      "type": "command",
+      "claim": "MicrosoftTeams PowerShell disables automatic sharing using Set-CsTeamsMessagingPolicy -Identity Global -AutoShareFilesInExternalChats Disabled.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmessagingpolicy",
+      "quote": "### -AutoShareFilesInExternalChats\nDetermines whether files are automatically shared in external chats.\nPossible values:\n- Enabled: Files are automatically shared in external chats.\n- Disabled: Files are not automatically shared in external chats.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 22,
+      "where": "controls[1].ui; Governance controls",
+      "type": "absence",
+      "claim": "No Teams admin center setting for automatic sharing is documented at the time of writing.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Teams admin center automatic sharing external files messaging policy; Teams external chats FileSharingInChatsWithExternalUsers AutoShareFilesInExternalChats Teams admin center settings. Opened messaging-policies-in-teams and share-files-loop-in-external-chats; neither gives this UI.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 23,
+      "where": "controls[1].note; What's changing; Scope; Governance guidance",
+      "type": "availability",
+      "claim": "Learn marks automatic sharing as public preview.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/share-files-loop-in-external-chats",
+      "quote": "Automatic sharing of Files and Loop components (public preview)",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 24,
+      "where": "What's changing; Scope",
+      "type": "availability",
+      "claim": "Learn marks guest-initiated sharing from the guest's home tenant as public preview.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/share-files-loop-in-external-chats",
+      "quote": "Guest-initiated sharing from home tenant (public preview)",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 25,
+      "where": "What's changing; Risk assessment; controls[3].note",
+      "type": "behaviour",
+      "claim": "External recipients access files as Entra B2B guests if policy allows.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/share-files-loop-in-external-chats",
+      "quote": "External recipients access files as Entra B2B guests, if allowed by policy",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 26,
+      "where": "What's changing; Why it matters; Risk assessment; Governance guidance; rationale: risk",
+      "type": "behaviour",
+      "claim": "A recipient's guest object is created on demand if it does not exist.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/share-files-loop-in-external-chats",
+      "quote": "If a guest object doesn’t exist, it's created on demand",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 27,
+      "where": "What's changing; Governance guidance",
+      "type": "behaviour",
+      "claim": "Pasted existing links do not trigger automatic sharing and retain their existing permissions.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/share-files-loop-in-external-chats",
+      "quote": "automatic sharing does not occur. This is intentional: pasting a link represents an explicit user choice to reuse the file’s existing share settings and access scope.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 28,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "Senders can modify or revoke access.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/share-files-loop-in-external-chats",
+      "quote": "Senders can still modify or revoke access if desired",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 29,
+      "where": "Why it matters; Risk assessment; Governance controls",
+      "type": "behaviour",
+      "claim": "Microsoft's feature page says Loop components continue to be shared automatically when file sharing is disabled.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/share-files-loop-in-external-chats",
+      "quote": "If file sharing in chats is itself disabled, then enabling automatic sharing has no effect. However, Loop components continue to be shared automatically.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 30,
+      "where": "Governance controls",
+      "type": "behaviour",
+      "claim": "Enabling automatic sharing has no effect on files when file sharing itself is disabled.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/share-files-loop-in-external-chats",
+      "quote": "If file sharing in chats is itself disabled, then enabling automatic sharing has no effect.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 31,
+      "where": "Why it matters; Risk assessment",
+      "type": "applicability",
+      "claim": "Sensitivity labels continue to apply to this sharing experience.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/share-files-loop-in-external-chats",
+      "quote": "Sensitivity labels, domain restrictions and malicious link protections continue to apply",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 32,
+      "where": "Why it matters; Risk assessment",
+      "type": "applicability",
+      "claim": "Domain restrictions continue to apply to this sharing experience.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/share-files-loop-in-external-chats",
+      "quote": "Sensitivity labels, domain restrictions and malicious link protections continue to apply",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 33,
+      "where": "Why it matters; Risk assessment; Governance guidance; controls[3]",
+      "type": "applicability",
+      "claim": "Entra external collaboration settings govern who can invite guests for this experience.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/share-files-loop-in-external-chats",
+      "quote": "Guest access and external collaboration are managed centrally in Microsoft Entra. Administrators can control who can invite guests",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 34,
+      "where": "Risk assessment: Security & identity",
+      "type": "behaviour",
+      "claim": "Recipients may see a consent prompt.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/share-files-loop-in-external-chats",
+      "quote": "Recipients may see:\n- A consent prompt",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 35,
+      "where": "Risk assessment: Security & identity",
+      "type": "behaviour",
+      "claim": "Recipients may encounter multifactor authentication depending on tenant policy.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/share-files-loop-in-external-chats",
+      "quote": "Multifactor authentication, depending on tenant policy",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 36,
+      "where": "Risk assessment: Security & identity",
+      "type": "behaviour",
+      "claim": "Recipients can remove their guest presence through https://myapps.microsoft.com/.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/share-files-loop-in-external-chats",
+      "quote": "External recipients can remove their guest presence at any time by navigating to https://myapps.microsoft.com/ .",
+      "severity": "minor",
+      "fix": "Qualify the sentence: 'The Teams feature page says recipients can remove their guest presence at https://myapps.microsoft.com/; the Entra configuration page says External user leave settings can prevent users leaving without admin assistance.' Cite https://learn.microsoft.com/entra/external-id/external-collaboration-settings-configure, which says for No: 'Users can't leave your organization themselves.'"
+    },
+    {
+      "n": 37,
+      "where": "Risk assessment: Change & support",
+      "type": "behaviour",
+      "claim": "Non-federated users can access and upload files during a meeting but lose post-meeting access.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/share-files-loop-in-external-chats",
+      "quote": "Non‑federated users can access and upload files during a meeting but lose post‑meeting access.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 38,
+      "where": "Cost and licensing; Scope",
+      "type": "availability",
+      "claim": "The documented sender experience requires Teams for Work.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/share-files-loop-in-external-chats",
+      "quote": "File and Loop sharing is supported when the sender is using Teams for Work.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 39,
+      "where": "Risk assessment: Change & support; Scope",
+      "type": "availability",
+      "claim": "Teams Free participants cannot share files or Loop components from their OneDrive with Teams for Work participants but can receive them.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/share-files-loop-in-external-chats",
+      "quote": "Teams Free users can’t share files or Loop components from their OneDrive, but they can receive and access files and Loop components shared with them by Teams for Work users.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 40,
+      "where": "Risk assessment: Autonomy & actions",
+      "type": "behaviour",
+      "claim": "The sharing experience is triggered by a user sharing a file or Loop component.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/share-files-loop-in-external-chats",
+      "quote": "When files and Loop components are uploaded to chat, Teams automatically adds the required permissions to share it with the audience in the external chat.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 41,
+      "where": "front matter: licensing.model and notes; Cost and licensing; rationale: cost",
+      "type": "licensing",
+      "claim": "The included licensing model rests on the existing Teams product entitlement rather than a published feature-specific add-on.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/office365/servicedescriptions/teams-service-description",
+      "quote": "Microsoft Teams can be licensed as part of qualifying Microsoft 365 offerings or as a standalone SKU.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 42,
+      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
+      "type": "licensing",
+      "claim": "The Teams service description lists Chat in Teams Business and Enterprise plans.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/office365/servicedescriptions/teams-service-description",
+      "quote": "| Feature | Teams Business plans | Teams Enterprise plans | GCC | GCC - High | DOD | Education |\n| Chat | Yes | Yes | Yes | Yes | Yes | Yes |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 43,
+      "where": "Cost and licensing",
+      "type": "licensing",
+      "claim": "Teams can be licensed through qualifying Microsoft 365 offerings or as a standalone SKU.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/office365/servicedescriptions/teams-service-description",
+      "quote": "Microsoft Teams can be licensed as part of qualifying Microsoft 365 offerings or as a standalone SKU.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 44,
+      "where": "front matter: licensing.notes; Cost and licensing",
+      "type": "absence",
+      "claim": "The feature page names Teams for Work but no further licence specific to external-chat sharing.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Teams share files Loop external chats licensing pricing meter additional license. Opened share-files-loop-in-external-chats, teams-service-description and loop-requirements; the feature page names Teams for Work and no feature-specific add-on.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 45,
+      "where": "Cost and licensing: Meter; rationale: cost",
+      "type": "absence",
+      "claim": "Microsoft publishes no separate feature-specific price or meter for external-chat file sharing.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Teams share files Loop external chats licensing pricing meter additional license. Opened share-files-loop-in-external-chats and teams-service-description; neither publishes a separate sharing price or meter. Search pricing results concerned unrelated Azure Communication Services APIs.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 46,
+      "where": "Cost and licensing: Indirect costs; rationale: cost",
+      "type": "cost",
+      "claim": "Files stored in the sender's OneDrive consume the OneDrive storage already managed for that user.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/site-storage-overquota-enforcement-faq",
+      "quote": "Individual OneDrive (per-user) entitlement: The maximum amount a single user's OneDrive can hold, set by their license.",
+      "severity": "minor",
+      "fix": "Add https://learn.microsoft.com/sharepoint/site-storage-overquota-enforcement-faq to sources for the OneDrive storage-cost statement."
+    },
+    {
+      "n": 47,
+      "where": "controls[2].ui; Governance guidance: Before rollout; Scope",
+      "type": "admin-path",
+      "claim": "The tenant OneDrive external sharing level is under SharePoint admin center > Policies > Sharing > External sharing.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/turn-external-sharing-on-or-off",
+      "quote": "In the SharePoint admin center, expand Policies, and then select Sharing.\nUnder External sharing, set your sharing level for SharePoint and OneDrive.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 48,
+      "where": "controls[2].api",
+      "type": "command",
+      "claim": "Set-SPOTenant -OneDriveSharingCapability ExistingExternalUserSharingOnly configures tenant OneDrive sharing to existing guests.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/microsoft.online.sharepoint.powershell/set-spotenant",
+      "quote": "### -OneDriveSharingCapability\nDetermines what level of sharing is available for OneDrive sites.\nExistingExternalUserSharingOnly - Only guests already in your organization's directory.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 49,
+      "where": "controls[2].note",
+      "type": "default",
+      "claim": "The documented default OneDriveSharingCapability is ExternalUserAndGuestSharing.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/microsoft.online.sharepoint.powershell/set-spotenant",
+      "quote": "ExternalUserAndGuestSharing (default) - External user sharing (share by email) and guest link sharing are both enabled.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 50,
+      "where": "controls[2].note; Scope",
+      "type": "role",
+      "claim": "Set-SPOTenant requires a SharePoint Online administrator.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/microsoft.online.sharepoint.powershell/set-spotenant",
+      "quote": "You must be a SharePoint Online administrator to run the cmdlet.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 51,
+      "where": "Governance controls",
+      "type": "behaviour",
+      "claim": "The OneDrive sharing setting can be more restrictive than SharePoint but not more permissive.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/turn-external-sharing-on-or-off",
+      "quote": "The OneDrive setting can be more restrictive than the SharePoint setting, but not more permissive.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 52,
+      "where": "controls[3].ui; Scope",
+      "type": "admin-path",
+      "claim": "Guest invitation controls are at Microsoft Entra admin center > Entra ID > External Identities > External collaboration settings > Guest invite settings.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/entra/external-id/external-collaboration-settings-configure",
+      "quote": "Browse to Entra ID > External Identities > External collaboration settings.\nUnder Guest invite settings, choose the appropriate settings:",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 53,
+      "where": "controls[3].api",
+      "type": "command",
+      "claim": "PATCH /v1.0/policies/authorizationPolicy updates the guest invitation policy.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/api/authorizationpolicy-update",
+      "quote": "PATCH /policies/authorizationPolicy\nallowInvitesFrom | allowInvitesFrom | Indicates who can invite external users to the organization.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 54,
+      "where": "controls[3].note",
+      "type": "command",
+      "claim": "The request body's allowInvitesFrom property sets who can invite external users.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/api/authorizationpolicy-update",
+      "quote": "allowInvitesFrom | allowInvitesFrom | Indicates who can invite external users to the organization.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 55,
+      "where": "Governance controls",
+      "type": "role",
+      "claim": "The Entra portal requires a role able to update external collaboration settings, such as Global Administrator or External Identity Provider Administrator.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/entra/external-id/external-collaboration-settings-configure",
+      "quote": "In the Microsoft Entra admin center, you need a role that can update external collaboration settings, such as Global Administrator or External Identity Provider Administrator.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 56,
+      "where": "Governance controls",
+      "type": "role",
+      "claim": "Privileged Role Administrator is the least privileged supported role for the Graph operation.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/api/authorizationpolicy-update",
+      "quote": "For delegated access using work or school accounts, the signed-in user must be assigned a supported Microsoft Entra role or a custom role that grants the permissions required for this operation. Privileged Role Administrator is the least privileged role supported for this operation.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 57,
+      "where": "controls[1].note; Governance controls",
+      "type": "command",
+      "claim": "Custom messaging policies are assigned to users using Grant-CsTeamsMessagingPolicy.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmessagingpolicy",
+      "quote": "Custom policies can then be assigned to users using the Grant-CsTeamsMessagingPolicy cmdlet.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 58,
+      "where": "Governance controls",
+      "type": "behaviour",
+      "claim": "Loop components in Teams have their own administrative settings.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/loop/loop-components-teams",
+      "quote": "For information on admin settings for Loop components in Teams, see Settings management for Loop functionality in Teams.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 59,
+      "where": "controls[0].scope",
+      "type": "applicability",
+      "claim": "Teams files policies can govern individual users.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsfilespolicy",
+      "quote": "Teams files policies determine whether or not files entry points to SharePoint enabled for a user.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 60,
+      "where": "controls[1].scope",
+      "type": "applicability",
+      "claim": "Teams messaging policies can govern individual users.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmessagingpolicy",
+      "quote": "Custom policies can then be assigned to users using the Grant-CsTeamsMessagingPolicy cmdlet.",
+      "severity": null,
+      "fix": null
+    }
+  ],
+  "precheck": {
+    "at": "2026-12-02T07:48:51.648Z",
+    "summary": {
+      "links": 11,
+      "unreachable": 0,
+      "uiPaths": 2,
+      "uiPathsWithMissingWords": 0,
+      "apiCalls": 4,
+      "apiCallsNotOnPage": 0,
+      "roadmapDrift": 0
+    },
+    "linkChecks": [
+      {
+        "url": "https://learn.microsoft.com/microsoftteams/share-files-loop-in-external-chats",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsfilespolicy",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmessagingpolicy",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/sharepoint/turn-external-sharing-on-or-off",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/entra/external-id/external-collaboration-settings-configure",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/graph/api/authorizationpolicy-update",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/office365/servicedescriptions/teams-service-description",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoft-365/loop/loop-components-teams",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://www.microsoft.com/microsoft-365/roadmap?id=492625",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/powershell/module/microsoft.online.sharepoint.powershell/set-spotenant",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoft-365/loop/loop-admin-configuration#settings-management-for-loop-functionality-in-teams",
+        "ok": true,
+        "status": 200
+      }
+    ],
+    "controlChecks": [
+      {
+        "index": 0,
+        "side": "api",
+        "governs": "Whether users can attach and upload files in external (federated) chats",
+        "docs": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsfilespolicy",
+        "reachable": true,
+        "token": "Set-CsTeamsFilesPolicy",
+        "found": true
+      },
+      {
+        "index": 1,
+        "side": "api",
+        "governs": "Whether Teams automatically grants external chat participants access to shared files and Loop components",
+        "docs": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmessagingpolicy",
+        "reachable": true,
+        "token": "Set-CsTeamsMessagingPolicy",
+        "found": true
+      },
+      {
+        "index": 2,
+        "side": "ui",
+        "governs": "How far OneDrive files can be shared outside the organisation",
+        "docs": "https://learn.microsoft.com/sharepoint/turn-external-sharing-on-or-off",
+        "reachable": true,
+        "segments": [
+          "Policies",
+          "Sharing",
+          "External sharing"
+        ],
+        "missing": []
+      },
+      {
+        "index": 2,
+        "side": "api",
+        "governs": "How far OneDrive files can be shared outside the organisation",
+        "docs": "https://learn.microsoft.com/powershell/module/microsoft.online.sharepoint.powershell/set-spotenant",
+        "reachable": true,
+        "token": "Set-SPOTenant",
+        "found": true
+      },
+      {
+        "index": 3,
+        "side": "ui",
+        "governs": "Who in the organisation can invite guest users",
+        "docs": "https://learn.microsoft.com/entra/external-id/external-collaboration-settings-configure",
+        "reachable": true,
+        "segments": [
+          "Entra ID",
+          "External Identities",
+          "External collaboration settings",
+          "Guest invite settings"
+        ],
+        "missing": []
+      },
+      {
+        "index": 3,
+        "side": "api",
+        "governs": "Who in the organisation can invite guest users",
+        "docs": "https://learn.microsoft.com/graph/api/authorizationpolicy-update",
+        "reachable": true,
+        "token": "/v1.0/policies/authorizationPolicy",
+        "found": true
+      }
+    ],
+    "roadmapDrift": []
+  },
+  "history": []
+}

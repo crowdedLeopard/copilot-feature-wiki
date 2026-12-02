@@ -99,15 +99,17 @@ changes:
     note: "Corrected: the room Face Recognition setting is now attributed to the documented Windows experience, with Android configuration not yet documented; added the Grant-CsTeamsAIPolicy reference."
   - date: "2026-12-01"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 62 statements confirmed"
+  - date: "2026-12-02"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 61 statements confirmed"
 version: 3
 verification:
   status: "verified"
-  date: "2026-12-01"
+  date: "2026-12-02"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 62
-  confirmed: 62
+  claims: 61
+  confirmed: 61
   unconfirmed: 0
   contradicted: 0
   attempts: 0

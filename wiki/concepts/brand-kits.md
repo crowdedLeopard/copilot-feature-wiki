@@ -86,14 +86,16 @@ changes:
     note: "Corrected who can create personal brand kits when creation is unrestricted, per Microsoft's Support guide; added the Premium licence note and the Make Official distinction; extended two admin paths; removed two checklist items with no control row."
   - date: "2026-11-30"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 91 statements not yet confirmed"
+  - date: "2026-12-02"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 85 statements not yet confirmed"
 verification:
   status: "verified-with-gaps"
-  date: "2026-11-30"
+  date: "2026-12-02"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 91
-  confirmed: 91
+  claims: 85
+  confirmed: 85
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -183,10 +185,10 @@ The two policies depend on Cloud Policy, which supports most Microsoft 365 subsc
 - Where are brand kits and their assets stored, and do retention and eDiscovery reach them?
 - Is there an audit event or report for publishing or editing an official brand kit?
 
-<!-- verifier-findings (2026-11-30, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-02, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] What it is: Personal and official kits; Two independent policies: No/No row / behaviour: Users in neither permitted group use published official kits. | Found: A | No | No | Can use published official brand kits but can't create or edit brand kits. | Fix: Replace 'Uses official kits only' in the No/No table row with 'Can use published official kits; cannot create or edit kits'. The source states access to official kits, not that every other shared kit is unusable. | Source: https://learn.microsoft.com/copilot/implement/configure-brand-kit-governance-organizational-assets
-- [supported, minor] What it is: Personal and official kits; Two independent policies: No/No row / behaviour: Users in neither permitted group cannot create brand kits under the documented restricted-creation configuration. | Found: A | No | No | Can use published official brand kits but can't create or edit brand kits. | Fix: Prefix the sentence about users in neither permitted group with 'When creation is restricted,'. Introduce the membership table with 'With both policies configured as described below, the expected results are:'. The Support guide's unrestricted-creation rule is already stated in Why it matters. | Source: https://learn.microsoft.com/copilot/implement/configure-brand-kit-governance-organizational-assets
-- [supported, minor] What it is: Two independent policies: Yes/No row / behaviour: Users in the creation group but not the brand manager group cannot publish their personal kits as official. | Found: B | Yes | No | Can create personal brand kits but can't publish them as official brand kits. | Fix: Replace 'Creates personal kits, cannot publish' with 'Creates personal kits, cannot publish them as official kits'. This preserves the source's restriction and the page's separate explanation of ordinary publishing. | Source: https://learn.microsoft.com/copilot/implement/configure-brand-kit-governance-organizational-assets
+- [supported, minor] What it is: Personal and official kits; Two independent policies; Why it matters; Risks and limits / behaviour: Users outside the creation group cannot create or edit kits under the documented policy configuration. | Found: C | No | Yes | Can't create or edit brand kits because the creation policy requirement isn't satisfied. | Fix: Prefix the sentence about users in neither group with 'When creation is restricted,'. Introduce the membership table with 'With both policies configured as described below, the expected results are:'. In Why it matters and Risks and limits, qualify the brand-manager-without-creation-rights example with 'When creation is restricted,'. The cited Support guide already supplies the unrestricted-creation rule. | Source: https://learn.microsoft.com/copilot/implement/configure-brand-kit-governance-organizational-assets
+- [supported, minor] What it is: Two independent policies: No/No row / behaviour: Users in neither group use official kits only. | Found: A | No | No | Can use published official brand kits but can't create or edit brand kits. | Fix: Replace 'Uses official kits only' with 'Can use published official kits; cannot create or edit kits'. The source does not establish that every other shared kit is unusable. | Source: https://learn.microsoft.com/copilot/implement/configure-brand-kit-governance-organizational-assets
+- [supported, minor] What it is: Two independent policies: Yes/No row / behaviour: Users in the creation group but not the brand manager group cannot publish. | Found: B | Yes | No | Can create personal brand kits but can't publish them as official brand kits. | Fix: Replace 'Creates personal kits, cannot publish' with 'Creates personal kits, cannot publish them as official kits'. This preserves the source's qualification and the page's separate explanation of ordinary publishing. | Source: https://learn.microsoft.com/copilot/implement/configure-brand-kit-governance-organizational-assets
 -->

@@ -4,7 +4,7 @@ slug: "microsoft-defender-for-office-365-automated-investigation-and-response-ai
 roadmapId: 503108
 topic: "governance"
 products: ["Microsoft Defender for Office 365"]
-summary: "Microsoft has rebuilt the automated investigation and response (AIR) platform so the playbook that investigates user-reported phishing reaches verdicts faster. Plan 2 tenants get it with no admin action; nothing new to configure."
+summary: "Microsoft has rebuilt the automated investigation and response (AIR) platform so the playbook that investigates user-reported phishing reaches verdicts faster. Microsoft has not stated how tenants adopt the modernised platform."
 status: "launched"
 releasePhase: ["General Availability"]
 clouds: ["Worldwide (Standard Multi-Tenant)","GCC","GCC High","DoD"]
@@ -14,7 +14,7 @@ previewDate: null
 risk: "low"
 cost: "none"
 impact: "low"
-defaultState: "on"
+defaultState: "unknown"
 action: "none"
 licensing:
   model: "included"
@@ -46,15 +46,18 @@ sources:
   - title: "Microsoft Defender for Office 365 permissions in the Microsoft Defender portal"
     url: "https://learn.microsoft.com/defender-office-365/mdo-portal-permissions"
     kind: "learn"
+  - title: "Unified RBAC permissions for Microsoft Defender for Office 365"
+    url: "https://learn.microsoft.com/defender-office-365/defender-office-365-unified-rbac-permissions"
+    kind: "learn"
   - title: "Set-ReportSubmissionPolicy"
     url: "https://learn.microsoft.com/powershell/module/exchangepowershell/set-reportsubmissionpolicy"
     kind: "docs"
   - title: "Set-ProtectionAlert"
     url: "https://learn.microsoft.com/powershell/module/exchangepowershell/set-protectionalert"
     kind: "docs"
-  - title: "Who can approve or reject AIR recommended actions through legacy Email & collaboration role groups (Search and Purge) (PowerShell)"
+  - title: "Add-RoleGroupMember"
     url: "https://learn.microsoft.com/powershell/module/exchangepowershell/add-rolegroupmember"
-    kind: "learn"
+    kind: "docs"
 videos: []
 related: ["microsoft-defender-for-office-365-auto-remediation-of-malicious-similarity-clusters-in-air","microsoft-defender-for-office-365-agentic-ai-phish-submission-analysis-and-response","microsoft-defender-for-office-365-localized-default-mark-and-notify-email-template","microsoft-defender-for-office-365-additional-actions-include-submit-allow-block-and-trigge"]
 controls:
@@ -82,7 +85,7 @@ controls:
       docs: "https://learn.microsoft.com/defender-office-365/air-user-automatic-feedback-response"
     api: null
     note: "Choose Phishing or malware, Spam and No threats found. The cmdlet reference lists the AIR notification parameters as reserved for internal Microsoft use."
-  - governs: "Who can approve or reject AIR recommended actions through legacy Email & collaboration role groups (Search and Purge)"
+  - governs: "Which legacy Email & collaboration role groups hold Search and Purge, one requirement for approving AIR actions"
     scope: "group"
     ui:
       surface: "Microsoft Defender portal"
@@ -92,7 +95,7 @@ controls:
       kind: "powershell"
       call: "Add-RoleGroupMember -Identity <role group> -Member <security principal>"
       docs: "https://learn.microsoft.com/powershell/module/exchangepowershell/add-rolegroupmember"
-    note: "Legacy model, not available to new Plan 2 organisations, which use Unified RBAC. Search and Purge is assigned by default only to Data Investigator and Organization Management."
+    note: "Legacy model; not for new Plan 2 organisations on Unified RBAC. Approving also requires membership in Organization Management, Security Administrator, Security Operator, Security Reader or Global Reader."
 confidence: "medium"
 created: "2026-12-02"
 updated: "2026-12-02"
@@ -102,19 +105,23 @@ changes:
     note: "New briefing: the launched AIR platform modernisation for the user submission playbook, with the alert policy, automated remediation, result email and approval controls."
   - date: "2026-12-02"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 2 of 67 statements contradicted, 1 unconfirmed; taken offline until corrected"
-version: 1
+  - date: "2026-12-02"
+    note: "Corrected: default state is now Not stated, as Microsoft has not said how tenants adopt the modernised platform; legacy approval permissions now include the required role-group membership; noted the Unified RBAC reference's differing permissions; removed two monitoring steps."
+  - date: "2026-12-02"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 2 of 75 statements contradicted, 0 unconfirmed; taken offline until corrected"
+version: 2
 verification:
   status: "held"
   date: "2026-12-02"
-  version: 1
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 67
-  confirmed: 64
-  unconfirmed: 1
+  claims: 75
+  confirmed: 73
+  unconfirmed: 0
   contradicted: 2
-  attempts: 1
-  hash: "9a015952894708a3f2fa0253a157b9c1"
+  attempts: 2
+  hash: "7d5c500b27c5a618a107876860e19990"
 ---
 
 ## What's changing
@@ -129,7 +136,7 @@ The roadmap item lists the change as Launched and in General Availability, with 
 
 For a SecOps team this is about queue time. Expect user-reported messages that AIR finds harmless to be closed sooner, and malicious findings to reach the Action center sooner for approval. Where an admin has opted message cluster types into automated remediation, the soft deletes AIR makes without approval will also follow a report sooner, so the choice of cluster types matters a little more than it did.
 
-Users notice only through the result email. Where **Automatically email users the results of the investigation** is selected, the reporter is emailed based on the AIR verdict (for high confidence phishing or malware, only once the message has been remediated), so expect those emails to arrive sooner. If nobody acts, the playbook keeps running on the default alert policy; the roadmap item describes no setting to adopt or refuse the new platform.
+Users notice only through the result email. Where **Automatically email users the results of the investigation** is selected, the reporter is emailed based on the AIR verdict (for high confidence phishing or malware, only once the message has been remediated), so expect those emails to arrive sooner. Learn documents automatic execution of the existing playbook when its alert policy is enabled; it does not describe adoption of the modernised platform. The roadmap item describes no setting to adopt or refuse the new platform.
 
 ## Risk assessment
 
@@ -137,7 +144,7 @@ Users notice only through the result email. Where **Automatically email users th
 - No change: the roadmap item describes speed and scale, not new data that the playbook reads or new places it sends reported messages.
 
 **Security & identity**
-- No change to who can act on findings. Starting an investigation or approving its recommended actions needs **Email & collaboration advanced actions (manage)** under Microsoft Defender XDR Unified RBAC, or the **Search and Purge** role under the legacy Email & collaboration role groups (see the controls table).
+- No change to who can act on findings. Starting an investigation or approving its recommended actions needs **Email & collaboration advanced actions (manage)** under Microsoft Defender XDR Unified RBAC. Under legacy Email & collaboration permissions, starting investigations or approving or rejecting actions requires membership in Organization Management, Security Administrator, Security Operator, Security Reader or Global Reader, together with **Search and Purge** (see the controls table).
 
 **Autonomy & actions**
 - The playbook closes submissions where no action is needed by itself, so faster verdicts mean those close with less time for an analyst to see them first. Investigation details stay on the **Investigations** page after it closes.
@@ -171,11 +178,10 @@ Users notice only through the result email. Where **Automatically email users th
 
 ### At rollout
 - Decide whether to select **Automatically email users the results of the investigation** under User reported settings, and for which verdicts, now that verdicts are meant to arrive sooner.
-- Review the membership of role groups that hold the **Search and Purge** role, since those members approve or reject the playbook's recommended actions.
+- Review the membership of role groups that hold the **Search and Purge** role. Under legacy Email & collaboration permissions, approving or rejecting the playbook's recommended actions requires **Search and Purge** together with membership in Organization Management, Security Administrator, Security Operator, Security Reader or Global Reader.
 
 ### After rollout
-- Filter the **History** tab of the Action center by **Decided by** = **Automation** to see which clusters were remediated without approval.
-- Check the **User reported** tab on the **Submissions** page for entries with **Marked by** = **Automation** to see how many reports AIR settled by itself.
+No after-rollout step is specific to this change.
 
 ## Governance controls
 
@@ -187,14 +193,14 @@ Users notice only through the result email. Where **Automatically email users th
 <tr><td data-label="Control"><strong>Whether the Email reported by user as malware or phish alert, which launches the playbook, is on</strong><br><small>Tenant</small><br><small class="controls__note">On by default. AIR isn't triggered when this alert is disabled or replaced by a custom alert. Set-ProtectionAlert can't edit default alert policies.</small></td><td data-label="Admin UI"><strong>Microsoft Defender portal</strong><br>Email &amp; collaboration › Policies &amp; rules › Alert policy › policy <a href="https://learn.microsoft.com/defender-xdr/alert-policies" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
 <tr><td data-label="Control"><strong>Which malicious message cluster types AIR soft deletes without SecOps approval</strong><br><small>Tenant</small><br><small class="controls__note">Message clusters also offers Similar files and Similar URLs. Soft delete is the only remediation action. Clusters larger than 10,000 messages stay as Pending action.</small></td><td data-label="Admin UI"><strong>Microsoft Defender portal</strong><br>Settings › Email &amp; collaboration › MDO automation settings › Message clusters › Multiple similar attributes <a href="https://learn.microsoft.com/defender-office-365/air-auto-remediation" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
 <tr><td data-label="Control"><strong>Automatic result emails to users from automated investigation (Plan 2)</strong><br><small>Tenant</small><br><small class="controls__note">Choose Phishing or malware, Spam and No threats found. The cmdlet reference lists the AIR notification parameters as reserved for internal Microsoft use.</small></td><td data-label="Admin UI"><strong>Microsoft Defender portal</strong><br>Settings › Email &amp; collaboration › User reported settings › Email notifications › Results email › Automatically email users the results of the investigation <a href="https://learn.microsoft.com/defender-office-365/air-user-automatic-feedback-response" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
-<tr><td data-label="Control"><strong>Who can approve or reject AIR recommended actions through legacy Email &amp; collaboration role groups (Search and Purge)</strong><br><small>Group</small><br><small class="controls__note">Legacy model, not available to new Plan 2 organisations, which use Unified RBAC. Search and Purge is assigned by default only to Data Investigator and Organization Management.</small></td><td data-label="Admin UI"><strong>Microsoft Defender portal</strong><br>Permissions › Email &amp; collaboration roles › Roles › role group › Edit role group › Choose members › Edit › Add <a href="https://learn.microsoft.com/defender-office-365/mdo-portal-permissions" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Add-RoleGroupMember -Identity &lt;role group&gt; -Member &lt;security principal&gt;</code> <a href="https://learn.microsoft.com/powershell/module/exchangepowershell/add-rolegroupmember" rel="noopener" class="controls__docs">Learn</a></td></tr>
+<tr><td data-label="Control"><strong>Which legacy Email &amp; collaboration role groups hold Search and Purge, one requirement for approving AIR actions</strong><br><small>Group</small><br><small class="controls__note">Legacy model; not for new Plan 2 organisations on Unified RBAC. Approving also requires membership in Organization Management, Security Administrator, Security Operator, Security Reader or Global Reader.</small></td><td data-label="Admin UI"><strong>Microsoft Defender portal</strong><br>Permissions › Email &amp; collaboration roles › Roles › role group › Edit role group › Choose members › Edit › Add <a href="https://learn.microsoft.com/defender-office-365/mdo-portal-permissions" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Add-RoleGroupMember -Identity &lt;role group&gt; -Member &lt;security principal&gt;</code> <a href="https://learn.microsoft.com/powershell/module/exchangepowershell/add-rolegroupmember" rel="noopener" class="controls__docs">Learn</a></td></tr>
 </tbody>
 </table>
 
 - None of these controls is specific to the modernised platform; they govern AIR and the user submission playbook as a whole.
 - Default alert policies can be turned off or on, with notification recipients and a daily notification limit, but their other settings can't be edited. The **Set-ProtectionAlert** cmdlet can't edit default alert policies.
 - The **Set-ReportSubmissionPolicy** reference lists its AIR notification parameters (such as **NotificationsForSubmissionAirInvestigationsEnabled**) as reserved for internal Microsoft use, so the result email is set in the portal.
-- Microsoft Defender XDR Unified RBAC is the default permission model for new Defender for Office 365 Plan 2 organisations from July 2026, and the legacy Email & collaboration roles aren't available to them. There, approving AIR actions needs **Security operations/Security data/Email & collaboration advanced actions (manage)**, as the [AIR overview page](https://learn.microsoft.com/defender-office-365/air-about) lists it.
+- Microsoft Defender XDR Unified RBAC is the default permission model for new Defender for Office 365 Plan 2 organisations from July 2026, and the legacy Email & collaboration roles aren't available to them, as the [Unified RBAC permissions reference](https://learn.microsoft.com/defender-office-365/defender-office-365-unified-rbac-permissions) states. There, approving AIR actions needs **Security operations/Security data/Email & collaboration advanced actions (manage)**, as the [AIR overview page](https://learn.microsoft.com/defender-office-365/air-about) lists it. Microsoft's Unified RBAC reference instead lists **Alerts (manage)** for starting investigations and **Response (manage)** for approving AIR actions; the two Learn pages disagree.
 - Built-in alert tuning rules suppress alerts without affecting AIR investigations.
 
 ## Open questions
@@ -213,10 +219,9 @@ impact: Low. Security operations teams notice quicker verdicts on reported messa
 <!-- verifier-findings (2026-12-02, held; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, blocker] front matter: defaultState; summary; Why it matters / default: The modernised platform reaches Plan 2 tenants with no admin action, so its default state is on. | Found: Searched: Defender Office 365 AIR platform modernization user submission playbook no admin action automatic rollout; AIR modernisation automatic rollout default. Read roadmap, air-about, air-examples and What's new results; none states how tenants adopt the modernised platform. | Fix: Set defaultState to unknown. Replace 'Plan 2 tenants get it with no admin action; nothing new to configure' with 'Microsoft has not stated how tenants adopt the modernised platform.' In Why it matters, replace 'If nobody acts, the playbook keeps running on the default alert policy' with 'Learn documents automatic execution of the existing playbook when its alert policy is enabled; it does not describe adoption of the modernised platform.' Retain the separately supported default of the existing alert policy.
-- [contradicted, blocker] Risk assessment: Security & identity; controls[3].governs; Governance guidance: At rollout / role: Legacy role-group membership carrying Search and Purge is presented as sufficient to start investigations or approve and reject recommended actions. | Found: Membership in the Organization Management, Security Administrator, Security Operator, Security Reader, or Global Reader role groups. The Search and Purge role, which is assigned only to the Data Investigator or Organization Management role groups by default. | Fix: Qualify the legacy approval guidance in Risk assessment, controls[3].note and the At rollout checklist: 'Under legacy Email & collaboration permissions, starting investigations or approving or rejecting actions requires membership in Organization Management, Security Administrator, Security Operator, Security Reader or Global Reader, together with Search and Purge.' Cite https://learn.microsoft.com/defender-office-365/air-about#required-permissions-and-licensing-for-air. Keep the existing membership path and cmdlet. | Source: https://learn.microsoft.com/defender-office-365/air-about
+- [contradicted, blocker] controls[3].ui / admin-path: The Choose members > Edit > Add route controls which legacy role groups hold Search and Purge. | Found: To add or remove members in an Email & collaboration role group, perform the following steps: | Fix: Keep the membership-management route, but change controls[3].governs and the rendered row heading to 'Who belongs to legacy Email & collaboration role groups that hold Search and Purge, one requirement for approving AIR actions'. The cited page distinguishes adding members from assigning roles under Choose roles. | Source: https://learn.microsoft.com/defender-office-365/mdo-portal-permissions
+- [contradicted, blocker] controls[3].api / command: Add-RoleGroupMember -Identity <role group> -Member <security principal> controls which role groups hold Search and Purge. | Found: Use the Add-RoleGroupMember cmdlet to add members to a management role group. | Fix: Keep the valid cmdlet and parameters, but change controls[3].governs and the rendered row heading to 'Who belongs to legacy Email & collaboration role groups that hold Search and Purge, one requirement for approving AIR actions'. This command adds a principal to an existing group; it does not assign Search and Purge to a group. | Source: https://learn.microsoft.com/powershell/module/exchangepowershell/add-rolegroupmember
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Risk assessment: Security & identity; Governance controls / role: The AIR overview lists Security operations/Security data/Email & collaboration advanced actions (manage) for starting investigations and approving or rejecting recommended actions under Unified RBAC. | Found: Start an automated investigation or Approve or reject recommended actions: Security operations/Security data/Email & collaboration advanced actions (manage). | Fix: Retain the attribution to the AIR overview, but add: 'Microsoft's Unified RBAC reference instead lists Alerts (manage) for starting investigations and Response (manage) for approving AIR actions; the two Learn pages disagree.' Cite https://learn.microsoft.com/defender-office-365/defender-office-365-unified-rbac-permissions, whose Security operations table and AIR mapping state those permissions. | Source: https://learn.microsoft.com/defender-office-365/air-about
-- [supported, minor] controls[3].note; Governance controls / date: Unified RBAC is the default permission model for new Defender for Office 365 Plan 2 organisations starting July 2026. | Found: Starting July 2026, Unified RBAC is the default permission model for new Microsoft Defender for Office 365 Plan 2 organizations. | Fix: Add https://learn.microsoft.com/defender-office-365/defender-office-365-unified-rbac-permissions to sources and cite it for the July 2026 default and unavailable legacy roles page. The cited mdo-portal-permissions page says Unified RBAC 'will become' the default but does not state July 2026. | Source: https://learn.microsoft.com/defender-office-365/defender-office-365-unified-rbac-permissions
-- [contradicted, minor] Governance guidance: After rollout; Governance controls / consistency: The checklist asks readers to monitor Action center History and Submissions User reported, but neither monitoring surface has a controls-table row. | Found: Filter the History tab of the Action center by Decided by = Automation ... Check the User reported tab on the Submissions page ... The table instead lists alert enablement, cluster remediation, feedback emails and role-group membership. | Fix: The two After rollout monitoring checks have no corresponding controls-table rows. Remove those two checklist bullets; this correction does not require adding control rows.
+- [supported, minor] Why it matters; Risk assessment; controls[1].governs; Governance guidance; rationale: risk / applicability: Selecting malicious cluster types for automated remediation lets AIR soft delete them without SecOps approval. | Found: After you select the cluster types to automatically remediate, the selected remediation action occurs without the need for SecOps approval. | Fix: Keep the claim and add: 'The general Defender XDR configuration page still says all email remediation actions await approval, unlike the AIR automated-remediation page.' Cite https://learn.microsoft.com/defender-xdr/m365d-configure-auto-investigation-response#review-your-security-and-alert-policies-in-office-365, which says 'no remediation actions are taken automatically for email and content'. | Source: https://learn.microsoft.com/defender-office-365/air-auto-remediation
+- [supported, minor] Why it matters / behaviour: For high confidence phishing or malware, automatic result email follows remediation. | Found: For high confidence phishing or malware, the investigation might immediate close as Remediated if the message isn't found in the mailbox (the message was deleted). There's no pending investigation to close, so no email notification is sent to the user who reported the message. | Fix: Add to the result-email sentence: 'If the message was already deleted and the investigation immediately closes as Remediated, no result email is sent.' The same cited notification page documents this exception. | Source: https://learn.microsoft.com/defender-office-365/air-user-automatic-feedback-response
 -->

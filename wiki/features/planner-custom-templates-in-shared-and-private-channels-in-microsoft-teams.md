@@ -71,7 +71,10 @@ controls:
       surface: "Teams admin center"
       path: "Teams apps > Manage apps > Planner > Block"
       docs: "https://learn.microsoft.com/microsoftteams/manage-planner-app"
-    api: null
+    api:
+      kind: "powershell"
+      call: "Update-M365TeamsApp -Id <app-id> -IsBlocked <Boolean>"
+      docs: "https://learn.microsoft.com/powershell/module/microsoftteams/update-m365teamsapp"
     note: "Organisation-wide; not specific to templates or channels. The Update-M365TeamsApp reference describes its -IsBlocked $true example as unblocking the app; use the Teams admin center Block action until that is clarified."
 confidence: "medium"
 created: "2026-12-02"
@@ -86,19 +89,23 @@ changes:
     note: "Corrected: removed the Update-M365TeamsApp blocking command, whose reference describes -IsBlocked $true as unblocking; narrowed the channel-plan check and the autonomy statement; added shared-channel and Planner security sources."
   - date: "2026-12-02"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 53 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 2
+  - date: "2026-12-02"
+    note: "Corrected: the Planner app row now gives Update-M365TeamsApp -IsBlocked as its PowerShell operation, keeping the warning that the reference's examples describe the Boolean values inconsistently."
+  - date: "2026-12-02"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 58 statements not yet confirmed"
+version: 3
 verification:
-  status: "held"
+  status: "verified-with-gaps"
   date: "2026-12-02"
-  version: 2
+  version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 53
-  confirmed: 52
+  claims: 58
+  confirmed: 58
   unconfirmed: 0
-  contradicted: 1
-  attempts: 2
-  hash: "05edded90e54d7b87a3641cfed8f9960"
+  contradicted: 0
+  attempts: 0
+  hash: "8d4e4646bf3cb86299b267f4ab295350"
 ---
 
 ## What's changing
@@ -169,7 +176,7 @@ The service description publishes no meter for templates. The indirect cost is a
 <tbody>
 <tr><td data-label="Control"><strong>Whether Planner plans can be used in Teams shared and private channels</strong><br><small>Tenant</small><br><small class="controls__note">Enabled by default. Turning it off blocks existing channel plans and the creation of new ones, not templates alone.</small></td><td data-label="Admin UI"><em class="controls__gap">Not yet documented</em></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-PlannerConfiguration -AllowTeamsChannelContainerAccess $false</code> <a href="https://learn.microsoft.com/planner/disable-planner-tab-shared-private-channels" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Tenant-wide switch for Planner custom templates</strong><br><small>Tenant</small><br><small class="controls__note">Not documented for channels or for groups at the time of writing (December 2026).</small></td><td data-label="Admin UI"><em class="controls__gap">Not yet documented</em></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
-<tr><td data-label="Control"><strong>Whether the Planner app is available in Teams (coarse alternative)</strong><br><small>Tenant</small><br><small class="controls__note">Organisation-wide; not specific to templates or channels. The Update-M365TeamsApp reference describes its -IsBlocked $true example as unblocking the app; use the Teams admin center Block action until that is clarified.</small></td><td data-label="Admin UI"><strong>Teams admin center</strong><br>Teams apps › Manage apps › Planner › Block <a href="https://learn.microsoft.com/microsoftteams/manage-planner-app" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
+<tr><td data-label="Control"><strong>Whether the Planner app is available in Teams (coarse alternative)</strong><br><small>Tenant</small><br><small class="controls__note">Organisation-wide; not specific to templates or channels. The Update-M365TeamsApp reference describes its -IsBlocked $true example as unblocking the app; use the Teams admin center Block action until that is clarified.</small></td><td data-label="Admin UI"><strong>Teams admin center</strong><br>Teams apps › Manage apps › Planner › Block <a href="https://learn.microsoft.com/microsoftteams/manage-planner-app" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Update-M365TeamsApp -Id &lt;app-id&gt; -IsBlocked &lt;Boolean&gt;</code> <a href="https://learn.microsoft.com/powershell/module/microsoftteams/update-m365teamsapp" rel="noopener" class="controls__docs">Learn</a></td></tr>
 </tbody>
 </table>
 
@@ -188,10 +195,8 @@ cost: None. The Planner service description lists templates as included with Mic
 impact: Low. Only members of shared and private channels who use a Planner tab and choose to publish or reuse a template will notice.
 -->
 
-<!-- verifier-findings (2026-12-02, held; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-02, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] controls[2].api; Governance controls table / absence: Automation for changing the Planner app's organisation-wide availability in Teams is not documented. | Found: This cmdlet updates app state and app available values for the Microsoft Teams app. Update-M365TeamsApp -Id <String> [-IsBlocked <Boolean>] | Fix: Replace controls[2].api with kind 'powershell', call 'Update-M365TeamsApp -Id <app-id> -IsBlocked <Boolean>', and docs 'https://learn.microsoft.com/powershell/module/microsoftteams/update-m365teamsapp'. Keep the existing warning that the examples inconsistently describe the Boolean values, and the advice to use the Teams admin center Block action rather than infer a blocking value. A documented but ambiguous operation must not render as 'Not yet documented'. | Source: https://learn.microsoft.com/powershell/module/microsoftteams/update-m365teamsapp
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Scope: Prerequisite; controls[0].note / default: The existing Planner tab in shared and private channels is enabled by default. | Found: The Planner tab is enabled by default. | Fix: Keep the cited default, but add: 'The private-channels article still says private channels do not support Planner tabs, which conflicts with the Planner-specific control article.' Cite https://learn.microsoft.com/microsoftteams/private-channels#compliance-copies-of-private-channel-messages, whose Private channel limitations section says 'Private channels don't support connectors and tabs in Stream, Planner, Tasks by Planner and To Do, and Forms.' | Source: https://learn.microsoft.com/planner/disable-planner-tab-shared-private-channels
+- [supported, minor] controls[0].api; Scope; Governance guidance; Governance controls / command: Set-PlannerConfiguration -AllowTeamsChannelContainerAccess $false disables the tenant's Planner tab in shared and private channels. | Found: Open PowerShell and run the following command to disable the Planner tab for shared and private channels in your tenant. Set-PlannerConfiguration -AllowTeamsChannelContainerAccess $false | Fix: Add: 'Microsoft documentation differs: https://learn.microsoft.com/planner/disable-planner-tab-shared-private-channels documents the channel Planner tab and its disabling command, while https://learn.microsoft.com/microsoftteams/private-channels still lists Planner tabs as unsupported in private channels.' Cite the latter page. | Source: https://learn.microsoft.com/planner/disable-planner-tab-shared-private-channels
 -->

@@ -18,7 +18,7 @@ defaultState: "admin-opt-in"
 action: "review"
 licensing:
   model: "mixed"
-  notes: "The trigger's connector is Standard class, and Microsoft 365 seeded licences entitle users to run cloud flows with standard connectors. Premium destination connectors, or running the flow in a Managed Environment, need Power Automate Premium or another qualifying licence."
+  notes: "The trigger's connector is Standard class, and Microsoft 365 seeded licences entitle users to run cloud flows with standard connectors. Premium destination connectors, or running the flow in a Managed Environment, need a qualifying user licence such as Power Automate Premium, or allocated per-flow capacity."
 audiences: ["power-platform-admin","service-owner"]
 tags: ["power-platform","power-automate","monitoring","power-platform-admin-center","connectors","managed-environments","data-policies"]
 sources:
@@ -79,7 +79,7 @@ controls:
     scope: "environment"
     ui:
       surface: "Power Platform admin center"
-      path: "Security > Settings > Data and privacy > Data policy > + New Policy > Pre-built connectors"
+      path: "Security > Settings > Data and privacy > Data policy > + New Policy > Pre-built connectors > connector > Move to Business"
       docs: "https://learn.microsoft.com/power-platform/admin/prevent-data-loss"
     api:
       kind: "powershell"
@@ -106,19 +106,23 @@ changes:
     note: "New briefing: the preview When an alert fires trigger, its tenant-admin requirement, connector licensing, data policy grouping and inventory checks."
   - date: "2026-12-02"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 2 of 64 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 1
+  - date: "2026-12-02"
+    note: "Corrected premium-connector and Managed Environment licensing to include Process licences and per-flow capacity as alternatives to user licences; completed the data policy path to Move to Business."
+  - date: "2026-12-02"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 62 statements not yet confirmed"
+version: 2
 verification:
-  status: "held"
+  status: "verified-with-gaps"
   date: "2026-12-02"
-  version: 1
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 64
-  confirmed: 62
+  claims: 62
+  confirmed: 61
   unconfirmed: 0
-  contradicted: 2
-  attempts: 1
-  hash: "5c1775a7b226849df6ff5911d85d6bf9"
+  contradicted: 1
+  attempts: 0
+  hash: "05add95f8a55536ae9d4383714a85e2e"
 ---
 
 ## What's changing
@@ -158,7 +162,7 @@ The cost of that is a new admin-owned automation: a flow holding a tenant-admin 
 
 **Licence a user needs.** The [Power Platform for Admins V2 connector reference](https://learn.microsoft.com/connectors/powerplatformadminv2/) lists the connector as **Standard** class in Power Automate. Microsoft's [seeded licences page](https://learn.microsoft.com/power-platform/admin/power-automate-licensing/deep-dive-on-specific-license#power-automate-seeded-licenses) says Microsoft 365 and other seeded licences "entitle the user to create and run cloud flows with standard connectors". A flow that uses only standard connectors is covered by those licences.
 
-**Where a Premium licence comes in.** The destination decides the rest. The same page says a premium connector in a cloud flow that is not tied to an app needs a standalone Power Automate Premium licence; check each destination connector's class on its reference page. If the flow itself is built in a Managed Environment, the [Managed Environments licensing page](https://learn.microsoft.com/power-platform/admin/managed-environment-licensing) says every user running a cloud flow there needs Power Apps Premium, Power Automate Premium or a Dynamics 365 Enterprise licence that gives premium Power Apps usage rights.
+**Where a Premium licence comes in.** The destination decides the rest. For a cloud flow running under a user licence and not tied to an app, a premium destination connector requires Power Automate Premium. The same page separately documents the Power Automate Process licence: allocated to a cloud flow, it entitles the flow to use standard, premium and custom connectors, whatever the user licence of the people using it. Check each destination connector's class on its reference page. If the flow itself is built in a Managed Environment, the [Managed Environments licensing page](https://learn.microsoft.com/power-platform/admin/managed-environment-licensing) says every user running a cloud flow there needs Power Apps Premium, Power Automate Premium or a Dynamics 365 Enterprise licence that gives premium Power Apps usage rights. If you use capacity-based licences instead, the Managed Environment must have a Power Automate per flow plan, such as Flow per business process, allocated to it.
 
 **Prerequisite cost.** Custom alerts work only on Managed Environments, so the monitored environments already carry that licensing condition (see [/concepts/managed-environments/](/concepts/managed-environments/)).
 
@@ -178,7 +182,7 @@ The cost of that is a new admin-owned automation: a flow holding a tenant-admin 
 - Decide, with each operations team, which alert rules and severities should reach which destination, and record the alert rule IDs the flows will filter on.
 - Check the data policy that covers the environment where the flow will live, and place Power Platform for Admins V2 in the same data group as the destination connectors you approve (row 2).
 - Choose the tenant-admin account that will own the trigger connection, and agree who may edit flows that hold it.
-- Confirm the class of each destination connector on its reference page, and the Premium licence the flow owner needs if any is premium or the flow sits in a Managed Environment.
+- Confirm the class of each destination connector on its reference page and, if any is premium and the flow runs under a user licence, or the flow sits in a Managed Environment, the qualifying user licence or allocated per-flow capacity the flow needs.
 
 ### At rollout
 - Set **Notification type** to **Email and connector** on the 24-hour custom rules you are routing, so email remains a fallback while the flow is proven (row 1).
@@ -198,7 +202,7 @@ The cost of that is a new admin-owned automation: a flow holding a tenant-admin 
 <thead><tr><th>Control</th><th>Admin UI</th><th>API and automation</th></tr></thead>
 <tbody>
 <tr><td data-label="Control"><strong>Which alert rules send their firings to the When an alert fires trigger (notification type)</strong><br><small>Environment</small><br><small class="controls__note">Choose Connector or Email and connector. Custom rules with a 24-hour data review period in Managed Environments only; preview.</small></td><td data-label="Admin UI"><strong>Power Platform admin center</strong><br>Monitor › Alerts › + Alert rule › Notification type <a href="https://learn.microsoft.com/power-platform/admin/monitoring/alerts" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
-<tr><td data-label="Control"><strong>Which connectors a flow can combine with Power Platform for Admins V2 (data policy group)</strong><br><small>Environment</small><br><small class="controls__note">Confidential is the Business group, General the Non-business group. A resource using a business connector can't use any non-business connector.</small></td><td data-label="Admin UI"><strong>Power Platform admin center</strong><br>Security › Settings › Data and privacy › Data policy › + New Policy › Pre-built connectors <a href="https://learn.microsoft.com/power-platform/admin/prevent-data-loss" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Add-ConnectorsToPolicy -PolicyName &lt;policy name GUID&gt; -Classification Confidential -Connectors &lt;connector objects&gt;</code> <a href="https://learn.microsoft.com/powershell/module/microsoft.powerapps.administration.powershell/add-connectorstopolicy" rel="noopener" class="controls__docs">Learn</a></td></tr>
+<tr><td data-label="Control"><strong>Which connectors a flow can combine with Power Platform for Admins V2 (data policy group)</strong><br><small>Environment</small><br><small class="controls__note">Confidential is the Business group, General the Non-business group. A resource using a business connector can't use any non-business connector.</small></td><td data-label="Admin UI"><strong>Power Platform admin center</strong><br>Security › Settings › Data and privacy › Data policy › + New Policy › Pre-built connectors › connector › Move to Business <a href="https://learn.microsoft.com/power-platform/admin/prevent-data-loss" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Add-ConnectorsToPolicy -PolicyName &lt;policy name GUID&gt; -Classification Confidential -Connectors &lt;connector objects&gt;</code> <a href="https://learn.microsoft.com/powershell/module/microsoft.powerapps.administration.powershell/add-connectorstopolicy" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Which cloud flows are started by the Power Platform for Admins V2 connector</strong><br><small>Tenant</small><br><small class="controls__note">Read-only visibility. The cloud flow record's properties.trigger field gives the connector that starts the flow; the grid shows a Connectors column. Delegated user authentication only.</small></td><td data-label="Admin UI"><strong>Power Platform admin center</strong><br>Manage › Inventory <a href="https://learn.microsoft.com/power-platform/admin/power-platform-inventory" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>Power Platform API</strong><br><code>POST {PowerPlatformAPI url}/resourcequery/resources/query?api-version=2024-10-01</code> <a href="https://learn.microsoft.com/power-platform/admin/inventory-api" rel="noopener" class="controls__docs">Learn</a></td></tr>
 </tbody>
 </table>
@@ -219,15 +223,12 @@ The cost of that is a new admin-owned automation: a flow holding a tenant-admin 
 
 <!-- rationale
 risk: Low. Nothing is routed until a tenant admin opts an alert rule into connector notifications and turns on a flow; the exposure is alert details reaching whatever destination that flow writes to.
-cost: Low. The Power Platform for Admins V2 connector is Standard class in Power Automate, which Microsoft 365 seeded licences cover; premium destination connectors, or a flow in a Managed Environment, need a Premium licence.
+cost: Low. The Power Platform for Admins V2 connector is Standard class in Power Automate, which Microsoft 365 seeded licences cover; premium destination connectors in a flow running under a user licence, or a flow in a Managed Environment, need a qualifying user licence or allocated per-flow capacity.
 impact: Low. Only tenant admins can build the flow today, and only the operations teams who receive the routed alerts notice the change.
 -->
 
-<!-- verifier-findings (2026-12-02, held; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-02, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] Cost and licensing: Where a Premium licence comes in; Governance guidance; rationale: cost / licensing: Using a premium destination connector in an app-independent cloud flow requires a standalone Power Automate Premium user licence. | Found: Allocated to a cloud flow, a Power Automate Process license entitles it to use standard, premium, and custom connectors while being accessed by unlimited users within the organization (regardless of their user license). | Fix: Qualify the sentence as user-based licensing: 'For a cloud flow running under a user licence and not tied to an app, a premium destination connector requires Power Automate Premium.' Apply the same user-licensing qualification to the premium-destination requirement in Governance guidance and the cost rationale. The cited deep-dive page separately documents Process licensing, so do not present Premium user licensing as the only option. | Source: https://learn.microsoft.com/power-platform/admin/power-automate-licensing/deep-dive-on-specific-license
-- [contradicted, blocker] Cost and licensing: Where a Premium licence comes in; Governance guidance; rationale: cost / licensing: Every user running a cloud flow in a Managed Environment must hold one of the listed Premium or qualifying Dynamics 365 Enterprise user licences. | Found: If you use capacity-based licenses, a managed environment must have Power Automate per flow plan such as Flow per business process allocated to it. | Fix: After the existing Managed Environment user-licence list, add: 'If you use capacity-based licences instead, the Managed Environment must have a Power Automate per flow plan, such as Flow per business process, allocated to it.' In Governance guidance and the cost rationale, replace the unconditional requirement for the flow owner's Premium licence in a Managed Environment with 'a qualifying user licence or allocated per-flow capacity'. This preserves the alternative stated at https://learn.microsoft.com/power-platform/admin/managed-environment-licensing. | Source: https://learn.microsoft.com/power-platform/admin/managed-environment-licensing
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[1].ui; Governance controls table / admin-path: Security > Settings > Data and privacy > Data policy > + New Policy > Pre-built connectors reaches connector classification in the Power Platform admin center. | Found: In the Pre-built connectors page, review the various attributes and settings you can make on the Assign connectors screen. ... Select one or more pre-built connectors. ... select Move to Business from the top menu bar. | Fix: Complete the path in front matter and the rendered table as 'Security > Settings > Data and privacy > Data policy > + New Policy > Pre-built connectors > connector > Move to Business'. The existing path reaches the correct page but stops before its grouping action. | Source: https://learn.microsoft.com/power-platform/admin/prevent-data-loss
+- [contradicted, minor] Governance guidance: At rollout; Governance controls / consistency: Every configuration control the governance checklist tells readers to set is represented in the controls table. | Found: Add conditions on `alertRuleId` or `severity` straight after the trigger ... The table lists notification type, data policy group and inventory, but not flow conditions. | Fix: The At rollout step 'Add conditions on `alertRuleId` or `severity` straight after the trigger, so each flow handles only the rules it was built for' has no corresponding controls row. Remove this checklist bullet; retain the existing explanation of flow filtering in What's changing.
 -->

@@ -92,15 +92,17 @@ changes:
     note: "Corrected the before-rollout checklist: the step to check each existing connection's access rules no longer names the Users tab as where they are reviewed."
   - date: "2026-11-29"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 68 statements not yet confirmed"
+  - date: "2026-12-02"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 64 statements not yet confirmed"
 version: 4
 verification:
   status: "verified-with-gaps"
-  date: "2026-11-29"
+  date: "2026-12-02"
   version: 4
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 68
-  confirmed: 68
+  claims: 64
+  confirmed: 64
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -199,8 +201,8 @@ cost: Low. Microsoft says indexing synced connector data incurs no extra cost fo
 impact: Medium. People who ask Copilot about ServiceNow tickets, mostly IT support staff and requesters checking their own tickets, see more up-to-date status; others notice nothing.
 -->
 
-<!-- verifier-findings (2026-11-29, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-02, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[0].ui; Governance controls table; Governance guidance / admin-path: Microsoft 365 admin center > Copilot > Connectors > Your Connections > connection reaches the published connection's query-edit surface. | Found: Edit a published connection | ... Query string (ServiceNow) ... Go to Copilot > Connectors > Your Connections. Select the connection that you want to modify. | Fix: Add to controls[0].note: 'This path opens the connection pane; Microsoft documents Query string (ServiceNow) as editable but does not give the remaining query-edit navigation steps.' Keep the supported path and cited manage-connector URL unchanged. | Source: https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-connector
+- [supported, minor] controls[0].ui; Governance controls table; Governance guidance / admin-path: Microsoft 365 admin center > Copilot > Connectors > Your Connections > connection reaches the published connection pane for this editable query string. | Found: Edit a published connection | ... Query string (ServiceNow) ... Go to Copilot > Connectors > Your Connections. Select the connection that you want to modify. | Fix: Add to controls[0].note and the rendered row note: 'This path opens the connection pane; Microsoft documents Query string (ServiceNow) as editable but does not give the remaining query-edit navigation steps.' Keep the path and its manage-connector URL unchanged. | Source: https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-connector
 -->

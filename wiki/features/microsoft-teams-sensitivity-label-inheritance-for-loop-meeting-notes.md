@@ -84,17 +84,19 @@ changes:
     note: "Corrected after the independent check: replaced the claim that unlabelled notes rely on manual labelling, removed the client-side framing and the 'no other action' wording, narrowed the impact rationale and the PowerShell absence note."
   - date: "2026-11-30"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 57 statements confirmed"
+  - date: "2026-12-02"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 52 statements not yet confirmed"
 version: 2
 verification:
-  status: "verified"
-  date: "2026-11-30"
+  status: "verified-with-gaps"
+  date: "2026-12-02"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 57
-  confirmed: 57
+  claims: 52
+  confirmed: 51
   unconfirmed: 0
-  contradicted: 0
+  contradicted: 1
   attempts: 0
   hash: "4258c5158ffc5a43b28837f4b0e0012c"
 ---
@@ -185,4 +187,10 @@ The first row is the control for this feature; the second is a tenant prerequisi
 risk: Low. The roadmap item says inheritance applies when admins enable it in the sensitivity label policy, and its effect is to add the meeting's protection to notes that would otherwise carry none from the meeting.
 cost: Low. It works only for meetings that already carry a label, which the Purview service description ties to Microsoft 365 E5-level suites plus Teams Premium; no separate licence or meter for this setting is published.
 impact: Low. The change is admin-opt-in and affects Loop notes from labelled meetings in the policy's scope.
+-->
+
+<!-- verifier-findings (2026-12-02, verified-with-gaps; checked by gpt-6.1-sol)
+The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
+- [contradicted, minor] Governance guidance: After rollout; Governance controls / consistency: The governance checklist's audit-monitoring step has no corresponding controls-table row. | Found: Check the audit events Applied sensitivity label to file and Changed sensitivity label applied to file ...; the controls table lists only meeting-artifact inheritance and enabling SharePoint/OneDrive sensitivity labels. | Fix: The After rollout step that asks readers to check Applied sensitivity label to file and Changed sensitivity label applied to file has no corresponding row in Governance controls.
 -->

@@ -76,15 +76,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 2 of 52 statements not yet confirmed"
   - date: "2026-12-01"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 2 of 50 statements not yet confirmed"
+  - date: "2026-12-02"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 2 of 47 statements not yet confirmed"
 version: 1
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-01"
+  date: "2026-12-02"
   version: 1
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 50
-  confirmed: 48
+  claims: 47
+  confirmed: 45
   unconfirmed: 2
   contradicted: 0
   attempts: 0
@@ -177,9 +179,9 @@ cost: Medium. Microsoft Copilot comes with Microsoft 365 E7 or as an add-on, and
 impact: Medium. Presentation authors who use Copilot in PowerPoint on the web notice it when they choose to reference an email in a prompt.
 -->
 
-<!-- verifier-findings (2026-12-01, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-02, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, major] Why it matters / behaviour: A thread forwarded to the user can be turned into a presentation with this feature. | Found: Searched: 'PowerPoint Copilot reference email forwarded thread web presentation license' and 'PowerPoint email forwarded Copilot presentation'; read the email-reference release-notes entry and Copilot privacy page. Neither specifically states support for forwarded threads. | Fix: Remove 'including one forwarded to them' from the first paragraph of Why it matters.
-- [unsupported, major] Governance guidance: At rollout / behaviour: PowerPoint users on the web can identify an email reference by its subject, senders and time frame or date. | Found: Searched: 'PowerPoint Copilot email reference web presentation subject sender date documentation'; read roadmap 555891 and release-notes. The roadmap confirms email referencing on Web, but subject/sender/date instructions appear only in the Windows and Mac entry. | Fix: Replace the first At rollout bullet with: 'Confirm whether PowerPoint on the web accepts email references by subject, senders and time frame or date before giving web users those instructions; Microsoft documents them for Windows and Mac.'
+- [unsupported, major] Why it matters / behaviour: A thread forwarded to the user can be turned into a deck with this capability. | Found: Searched: 'PowerPoint Copilot reference email forwarded thread web subject sender date presentation'; read the current email-reference release-notes entry and Copilot privacy page. Neither states support for forwarded threads. | Fix: Remove 'including one forwarded to them' from the first paragraph of Why it matters.
+- [unsupported, major] Governance guidance: At rollout / behaviour: PowerPoint users on the web can identify an email reference by its subject, senders and time frame or date. | Found: Searched: 'PowerPoint Copilot reference email forwarded thread web subject sender date presentation'; read roadmap 555891 and current release-notes. Web email referencing is confirmed, but subject/sender/date instructions appear only in the Windows and Mac entry. | Fix: Replace the first At rollout bullet with: 'Confirm whether PowerPoint on the web accepts email references by subject, senders and time frame or date before giving web users those instructions; Microsoft documents them for Windows and Mac.'
 -->

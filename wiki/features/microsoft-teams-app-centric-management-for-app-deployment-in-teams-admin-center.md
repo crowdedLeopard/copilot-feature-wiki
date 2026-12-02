@@ -94,19 +94,23 @@ changes:
     note: "New briefing: per-app installation under app centric management, the read-only Installed apps section of app setup policies, and the roadmap and Learn disagreement on migrating installs."
   - date: "2026-12-02"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 3 of 48 statements contradicted, 1 unconfirmed; taken offline until corrected"
-version: 1
+  - date: "2026-12-02"
+    note: "Corrected: consent now reads as org-wide admin consent by Global Administrators for custom and third-party apps, with user consent to selected low-risk delegated permissions where allowed; removed the unsupported sign-in claim and two checklist steps with no control row."
+  - date: "2026-12-02"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 46 statements confirmed"
+version: 2
 verification:
-  status: "held"
+  status: "verified"
   date: "2026-12-02"
-  version: 1
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 48
-  confirmed: 44
-  unconfirmed: 1
-  contradicted: 3
-  attempts: 1
-  hash: "43671602e103d2afe2249d782c361f55"
+  claims: 46
+  confirmed: 46
+  unconfirmed: 0
+  contradicted: 0
+  attempts: 0
+  hash: "d73f339b9e0fc283cba397e36b26c18b"
 ---
 
 ## What's changing
@@ -129,10 +133,10 @@ The disagreement between the roadmap and Learn about migrating install settings 
 
 **Data exposure**
 - Installing an app makes it available to the selected users and groups, so an install scoped wider than the app's intended audience also widens who can use it. Review **Available to** on the same tab after each install.
-- Apps that request Microsoft Graph permissions need consent; the consent page says only Global Administrators can grant it, which limits who can open an app's data access.
+- For custom and third-party apps, only Global Administrators can grant org-wide admin consent to Graph permissions in the Teams admin center. Where user consent settings allow it, users can consent to selected low-risk delegated Graph permissions without admin consent.
 
 **Security & identity**
-- No change to sign-in or identity: the install and availability lists use the tenant's users and groups.
+- The install and availability lists use the tenant's users and groups.
 
 **Autonomy & actions**
 - No change: the feature installs apps only when an administrator selects them.
@@ -149,7 +153,7 @@ The disagreement between the roadmap and Learn about migrating install settings 
 
 ## Scope
 
-- **Who configures it.** The Teams admin center overview says you must have a Teams Administrator role to use the Teams admin center. Granting consent to an app's Microsoft Graph permissions needs a Global Administrator.
+- **Who configures it.** The Teams admin center overview says you must have a Teams Administrator role to use the Teams admin center. For custom and third-party apps, only Global Administrators can grant org-wide admin consent to Graph permissions in the Teams admin center.
 - **Who receives installs.** Users and groups an administrator selects, or everyone. Apps that do not support admin installation scopes cannot be selected.
 - **Clouds and platforms.** The roadmap record lists Worldwide (Standard Multi-Tenant) and Desktop.
 - **Rollout.** Arrives with app centric management, to which Learn says tenants are automatically migrated starting from April 2025. A tenant whose app setup policy page shows the app centric management message is using the new experience.
@@ -160,11 +164,9 @@ The disagreement between the roadmap and Learn about migrating install settings 
 ### Before rollout
 - Record the list under **Installed apps** in each app setup policy, with the users and groups each policy is assigned to, because Learn says these settings are not automatically migrated.
 - Decide for each preinstalled app whether it should install for everyone or for named groups, and prefer existing security groups over individual users.
-- Ask a Global Administrator to grant consent for any app that requests Microsoft Graph permissions before it is installed for users.
 ### At rollout
 - Install each app from **Teams apps > Manage apps > app > Users and groups > Installs > Install app**, or script it with `Update-M365TeamsApp -AppInstallType` for many apps.
 - Check **Available to** on the same tab after each install, since installing also makes the app available to the selected users and groups.
-- Keep pinning in app setup policies and confirm the pinned apps there still match the apps you now install.
 ### After rollout
 - Compare the per-app install lists against the recorded setup-policy lists and close any gaps for new joiners.
 - Confirm what deleting an entry under **Installed apps** does to existing users before removing it, since deletion is the only change Learn allows there.
@@ -182,7 +184,7 @@ The disagreement between the roadmap and Learn about migrating install settings 
 </tbody>
 </table>
 
-Installation and availability are set on the same **Users and groups** tab, and an install also grants availability to the users and groups chosen; set availability first if an app should be usable by more people than it is installed for. The `Set-CsTeamsAppSetupPolicy` reference says the cmdlet is documented for completeness and should not be used to create or modify app setup policies, which Microsoft wants changed in the Teams admin center. Microsoft Graph also documents installing an app in a single user's personal scope (`POST /v1.0/users/{user-id}/teamwork/installedApps`, see [Preinstall apps for your users](https://learn.microsoft.com/microsoftteams/install-teams-apps)), which is a per-user route alongside the per-app setting. Learn gives the Teams Administrator role for the Teams admin center and Global Administrator for consent to Graph permissions.
+Installation and availability are set on the same **Users and groups** tab, and an install also grants availability to the users and groups chosen; set availability first if an app should be usable by more people than it is installed for. The `Set-CsTeamsAppSetupPolicy` reference says the cmdlet is documented for completeness and should not be used to create or modify app setup policies, which Microsoft wants changed in the Teams admin center. Microsoft Graph also documents installing an app in a single user's personal scope (`POST /v1.0/users/{user-id}/teamwork/installedApps`, see [Preinstall apps for your users](https://learn.microsoft.com/microsoftteams/install-teams-apps)), which is a per-user route alongside the per-app setting. Learn gives the Teams Administrator role for the Teams admin center and, for custom and third-party apps, Global Administrator for org-wide admin consent to Graph permissions.
 
 ## Open questions
 
@@ -195,14 +197,4 @@ Installation and availability are set on the same **Users and groups** tab, and 
 risk: Medium. Installing an app also makes it available to the users chosen, and installs set in app setup policies become read only, so existing install plans need re-checking.
 cost: Low. Teams apps are part of the Teams Business and Enterprise plans; the only cost the sources show is admin time to move and review installs.
 impact: Low. Teams administrators notice the new screens; users see a change only when an administrator installs or removes an app for them.
--->
-
-<!-- verifier-findings (2026-12-02, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] Risk assessment: Data exposure; Scope; Governance guidance: Before rollout; Governance controls / role: Granting consent to an app's Graph permissions requires a Global Administrator, without distinguishing org-wide admin consent from permitted user consent. | Found: You can configure user consent settings to let users consent to selected permissions (recommended approach) and use apps that require only these specific permissions without needing admin consent. | Fix: Qualify each Global Administrator consent statement as org-wide admin consent for custom and third-party apps in the Teams admin center. Replace the blanket rule with: 'For custom and third-party apps, only Global Administrators can grant org-wide admin consent to Graph permissions in the Teams admin center. Where user consent settings allow it, users can consent to selected low-risk delegated Graph permissions without admin consent.' In Before rollout, replace the consent bullet with: 'Ask a Global Administrator to grant org-wide admin consent where a custom or third-party app requires it before installation.' Source: https://learn.microsoft.com/microsoftteams/manage-consent-app-permissions. | Source: https://learn.microsoft.com/microsoftteams/manage-consent-app-permissions
-- [unsupported, major] Risk assessment: Security & identity / behaviour: This feature makes no change to sign-in or identity. | Found: Searched: 'Teams app centric management installation no changes sign-in identity authentication'. Read install-teams-apps, app-centric-management and sign-in-teams search excerpts; none states that this deployment change leaves sign-in or identity unchanged. | Fix: Remove 'No change to sign-in or identity:' and retain the narrower supported statement: 'The install and availability lists use the tenant's users and groups.'
-These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [contradicted, minor] Governance guidance: Before rollout; Governance controls table / consistency: The governance checklist's consent control has no corresponding controls-table row. | Found: Checklist: 'Ask a Global Administrator to grant consent'. Table rows cover installation, availability and legacy Installed apps only. | Fix: The Before rollout consent step has no corresponding controls-table row. Do not add a row in this correction; remove that checklist bullet or retain the corrected consent guidance as context outside the checklist.
-- [contradicted, minor] Governance guidance: At rollout; Governance controls table / consistency: The governance checklist's pinning control has no corresponding controls-table row. | Found: Checklist: 'Keep pinning in app setup policies and confirm the pinned apps there still match the apps you now install.' Table rows cover installation, availability and legacy Installed apps only. | Fix: The At rollout pinned-apps check has no corresponding controls-table row. Do not add a row in this correction; remove that checklist bullet or retain it as contextual advice outside the checklist.
 -->

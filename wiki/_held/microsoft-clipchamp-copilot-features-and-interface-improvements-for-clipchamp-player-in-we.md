@@ -71,19 +71,23 @@ changes:
     note: "New briefing on planned Copilot enhancements in the Clipchamp Player on the web, targeted for December CY2026."
   - date: "2026-12-02"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 48 statements contradicted, 1 unconfirmed; taken offline until corrected"
-version: 1
+  - date: "2026-12-02"
+    note: "Corrected the data-access statement to Microsoft's published rule that Copilot only reaches data the user can already access, and reworded the tenant-switch gap as undocumented rather than impossible."
+  - date: "2026-12-02"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 50 statements contradicted, 0 unconfirmed; taken offline until corrected"
+version: 2
 verification:
   status: "held"
   date: "2026-12-02"
-  version: 1
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 48
-  confirmed: 46
-  unconfirmed: 1
+  claims: 50
+  confirmed: 49
+  unconfirmed: 0
   contradicted: 1
-  attempts: 1
-  hash: "409fdf991a293e0f0d96cb606918c236"
+  attempts: 2
+  hash: "5eb42e2f12e573a45465c71d08fe91ec"
 ---
 
 ## What's changing
@@ -103,7 +107,7 @@ The practical lever for administrators today is the transcript. Microsoft descri
 ## Risk assessment
 
 **Data exposure**
-- Copilot in the player works from a video's transcript (application card). Teams transcripts are stored with meeting recordings in OneDrive and SharePoint. Microsoft has not described how Copilot in the player checks access, so confirm that it answers only for people who can open the video file; the roadmap describes no new data source.
+- Copilot in the player works from a video's transcript (application card). Teams transcripts are stored with meeting recordings in OneDrive and SharePoint. Microsoft states that Copilot only accesses data the individual user already has access to, based on existing Microsoft 365 role-based access controls; the roadmap describes no new data source.
 
 **Security & identity**
 - No change described. Microsoft has not said whether the enhanced experience uses any identity or permission other than the viewer's own access to the video file.
@@ -112,7 +116,7 @@ The practical lever for administrators today is the transcript. Microsoft descri
 - No change described: the roadmap describes asking questions and understanding content, not Copilot taking actions on the video or elsewhere.
 
 **Change & support**
-- The interface in the player changes for people who already use Copilot there. Microsoft Learn documents no admin setting specific to Copilot in the Clipchamp player at the time of writing (December 2026), so the change cannot be staged by a tenant switch; brief the service desk before the December CY2026 target.
+- The interface in the player changes for people who already use Copilot there. Microsoft Learn documents no admin setting specific to Copilot in the Clipchamp player at the time of writing (December 2026), and Microsoft has not documented a tenant switch for staging this change; brief the service desk before the December CY2026 target.
 
 ## Cost and licensing
 
@@ -178,8 +182,5 @@ impact: Medium. People who already use Copilot when watching videos in the Clipc
 <!-- verifier-findings (2026-12-02, held; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] Risk assessment: Data exposure / absence: Microsoft has not described how Copilot in the player checks access. | Found: Microsoft Copilot only accesses data that an individual user has existing access to, based on, for example, existing Microsoft 365 role-based access controls. | Fix: Replace 'Microsoft has not described how Copilot in the player checks access, so confirm that it answers only for people who can open the video file' with 'Microsoft states that Copilot only accesses data the individual user already has access to, based on existing Microsoft 365 role-based access controls.' Retain the roadmap qualification about no new data source. | Source: https://learn.microsoft.com/copilot/plan/microsoft-365-copilot-application-card
-- [unsupported, blocker] Risk assessment: Change & support / applicability: The change cannot be staged by a tenant switch. | Found: Searched: 'Clipchamp player Copilot disable admin setting API turn off'; '"Clipchamp" "Copilot" "tenant" "switch"'. Read configure-copilot-admin-center and copilotAdminSetting; neither states that this rollout cannot be staged. | Fix: Replace 'so the change cannot be staged by a tenant switch' with 'and Microsoft has not documented a tenant switch for staging this change'.
-These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] front matter: licensing.model; summary; Cost and licensing; Scope; Open questions; rationale: cost / licensing: Licensing is unknown and the licence covering Copilot in the player is not yet published. | Found: Microsoft Copilot | Users need a Microsoft Copilot license and a qualifying prerequisite license. | Fix: Set licensing.model to 'included' for this enhancement to the existing Copilot experience. Replace the blanket licensing gap throughout with: 'Microsoft Copilot requires a Microsoft Copilot license and a qualifying prerequisite license; no licensing change specific to these player enhancements is published.' Add https://learn.microsoft.com/copilot/plan/microsoft-copilot-requirements to sources. Keep cost low for the change and replace the cost rationale's licensing clause with 'no licensing change specific to these enhancements is published'. | Source: https://learn.microsoft.com/copilot/plan/microsoft-copilot-requirements#licensing-requirements
+- [contradicted, blocker] front matter: licensing; summary; Cost and licensing; Scope; Open questions; rationale: cost / licensing: The licence covering Copilot in the Clipchamp player is not yet published, so the licensing model is unknown. | Found: To use Copilot in Clipchamp through the player page, you need to have a Microsoft 365 Copilot license and the Microsoft 365 Copilot for SharePoint service plan. | Fix: Set licensing.model to 'add-on'. Replace the repeated claim that player licensing is unpublished with: 'Copilot in the Clipchamp player requires a Microsoft 365 Copilot licence and the Microsoft 365 Copilot for SharePoint service plan. Requirements specific to the planned enhancements are not yet published.' Cite https://support.microsoft.com/clipchamp/stream-pages/ask-questions-get-summaries-of-any-video-with-microsoft-copilot-in-the-clipchamp-player and the Microsoft Copilot service description at https://learn.microsoft.com/office365/servicedescriptions/office-365-platform-service-description/microsoft-365-copilot, which identifies Microsoft 365 Copilot as an add-on plan. Apply the same distinction in the summary, licensing notes, Scope, the licensing open question and cost rationale; do not infer a new charge for existing licensed users from this interface update. | Source: https://support.microsoft.com/clipchamp/stream-pages/ask-questions-get-summaries-of-any-video-with-microsoft-copilot-in-the-clipchamp-player
 -->

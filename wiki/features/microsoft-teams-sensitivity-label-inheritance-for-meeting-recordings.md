@@ -85,15 +85,17 @@ changes:
     note: "Corrected the default-state wording: Microsoft has not stated whether the setting is selected on arrival, so check both settings rather than assuming recordings stay unlabelled."
   - date: "2026-11-30"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 65 statements not yet confirmed"
+  - date: "2026-12-02"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 53 statements not yet confirmed"
 version: 3
 verification:
   status: "verified-with-gaps"
-  date: "2026-11-30"
+  date: "2026-12-02"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 65
-  confirmed: 65
+  claims: 53
+  confirmed: 53
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -192,8 +194,8 @@ cost: Low. No meter is documented; the cost is admin time. Labels for Teams onli
 impact: Medium. Noticed by organisers and attendees of labelled meetings that are recorded: recordings with an encrypting label play in the browser but cannot be downloaded.
 -->
 
-<!-- verifier-findings (2026-11-30, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-02, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[0].ui / admin-path: The Microsoft Purview portal route is Solutions > Information Protection > Publishing policies > Publish label > Apply meeting label to artifacts. | Found: Solutions > Information Protection > Publishing policies. ... select Publish label to start the Create policy configuration. ... To edit an existing label policy, select it, and then select the Edit Policy button from the flyout pane | Fix: For the existing-policy configuration described in the checklist, replace the path with 'Solutions > Information Protection > Publishing policies > policy > Edit Policy > Apply meeting label to artifacts'. Keep the meeting-label documentation link for the setting; the already cited https://learn.microsoft.com/purview/create-sensitivity-labels supplies the route into the policy. Publish label instead creates a new policy and requires choosing the labels and publication targets in the wizard. | Source: https://learn.microsoft.com/purview/create-sensitivity-labels
+- [supported, minor] controls[0].ui; Governance controls table / admin-path: The Purview route is Solutions > Information Protection > Publishing policies > Publish label > Apply meeting label to artifacts. | Found: Solutions > Information Protection > Publishing policies. ... select Publish label to start the Create policy configuration. ... To edit an existing label policy, select it, and then select the Edit Policy button from the flyout pane | Fix: For the checklist's existing-policy configuration, replace the path in front matter and the table with 'Solutions > Information Protection > Publishing policies > policy > Edit Policy > Apply meeting label to artifacts'. The already cited https://learn.microsoft.com/purview/create-sensitivity-labels documents entry to the policy; retain the meeting-label docs link for the setting. The printed Publish label route instead creates a new policy and omits the label and publication-target selections. | Source: https://learn.microsoft.com/purview/create-sensitivity-labels
 -->

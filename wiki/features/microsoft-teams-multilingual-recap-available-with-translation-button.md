@@ -28,6 +28,9 @@ sources:
   - title: "Intelligent recap for Teams calls, meetings, and events"
     url: "https://learn.microsoft.com/microsoftteams/intelligent-recap-calls-meetings"
     kind: "learn"
+  - title: "Manage intelligent recap for Teams meetings"
+    url: "https://learn.microsoft.com/microsoftteams/manage-intelligent-recap-meetings"
+    kind: "learn"
   - title: "Admins - Manage transcription and captions for Teams meetings"
     url: "https://learn.microsoft.com/microsoftteams/meeting-transcription-captions"
     kind: "learn"
@@ -52,6 +55,12 @@ sources:
   - title: "Which users hold a Teams Premium or Microsoft Copilot licence, which intelligent recap requires (PowerShell)"
     url: "https://learn.microsoft.com/microsoft-365/enterprise/assign-licenses-to-user-accounts-with-microsoft-365-powershell"
     kind: "learn"
+  - title: "Whether intelligent recap is available for newly created meetings organized by users assigned the policy (Teams admin center)"
+    url: "https://learn.microsoft.com/microsoftteams/manage-intelligent-recap-meetings#configure-intelligent-recap-by-meeting-type"
+    kind: "learn"
+  - title: "Whether intelligent recap is available for newly created meetings organized by users assigned the policy (PowerShell)"
+    url: "https://learn.microsoft.com/microsoftteams/manage-intelligent-recap-meetings#turn-off-intelligent-recap"
+    kind: "learn"
 videos: []
 related: ["intelligent-recap","teams-premium","meeting-policy","meeting-transcripts"]
 controls:
@@ -66,14 +75,17 @@ controls:
       call: "Set-MgUserLicense -UserId $userUPN -AddLicenses @{SkuId = \"<SkuId>\"} -RemoveLicenses @()"
       docs: "https://learn.microsoft.com/microsoft-365/enterprise/assign-licenses-to-user-accounts-with-microsoft-365-powershell"
     note: "Live translated transcription also needs the meeting organiser to hold a Teams Premium licence."
-  - governs: "Whether intelligent recap, multilingual recap included, is available to users with a meeting policy"
+  - governs: "Whether intelligent recap is available for newly created meetings organized by users assigned the policy"
     scope: "user"
-    ui: null
+    ui:
+      surface: "Teams admin center"
+      path: "Meetings > Meeting policies > policy > Copilot and other AI > Intelligent recap"
+      docs: "https://learn.microsoft.com/microsoftteams/manage-intelligent-recap-meetings#configure-intelligent-recap-by-meeting-type"
     api:
       kind: "powershell"
       call: "Set-CsTeamsMeetingPolicy -Identity <policyname> -AllowIntelligentRecap $false"
-      docs: "https://learn.microsoft.com/microsoftteams/intelligent-recap-without-saving-transcripts"
-    note: "Turns off intelligent recap for all meetings, whether or not transcripts are saved. The Set-CsTeamsMeetingPolicy reference says AllowIntelligentRecap has not been fully released and the setting will have no effect."
+      docs: "https://learn.microsoft.com/microsoftteams/manage-intelligent-recap-meetings#turn-off-intelligent-recap"
+    note: "Newly created meetings organised by users with the policy; existing recaps from transcribed meetings are unaffected. Admin centre option still rolling out. Cmdlet reference: AllowIntelligentRecap not fully released and will have no effect."
   - governs: "Whether users can transcribe meetings, needed for transcript-based intelligent recap and live translated transcription"
     scope: "user"
     ui:
@@ -92,7 +104,7 @@ controls:
     note: "Not documented at the time of writing (November 2026); use the intelligent recap or transcription settings above."
 confidence: "medium"
 created: "2026-11-30"
-updated: "2026-11-30"
+updated: "2026-12-02"
 roadmapModified: "2026-08-12T22:47:48"
 changes:
   - date: "2026-11-30"
@@ -105,19 +117,23 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 41 statements confirmed"
   - date: "2026-12-02"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 3 of 44 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 2
+  - date: "2026-12-02"
+    note: "Added the Teams admin center path for the intelligent recap meeting policy option, linked the AllowIntelligentRecap command to Manage intelligent recap for Teams meetings, and narrowed its reach to newly created meetings organised by users with the policy."
+  - date: "2026-12-02"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 47 statements confirmed"
+version: 3
 verification:
-  status: "held"
+  status: "verified"
   date: "2026-12-02"
-  version: 2
+  version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 44
-  confirmed: 41
+  claims: 47
+  confirmed: 47
   unconfirmed: 0
-  contradicted: 3
-  attempts: 1
-  hash: "9a715086b1389489dc81f939dbb3348a"
+  contradicted: 0
+  attempts: 0
+  hash: "4a74c74e5a9202328117ed6a17065d29"
 ---
 
 ## What's changing
@@ -132,7 +148,7 @@ The roadmap item is **Rolling out**, for General Availability and Targeted Relea
 
 For organisations that run meetings across languages, this means a participant who picked an unhelpful live translation language, or who reads the recap with a colleague who prefers another language, can switch the recap's language after the meeting. That is a support and adoption point more than a governance one: the roadmap describes it as changing the language of the existing recap, not as a new source of data.
 
-If nobody acts, licensed users in multilingual meetings will find the option in their recap as the rollout reaches them. Microsoft Learn documents no administrator setting specific to the button, so the controls that decide who sees it are the ones that already decide who gets intelligent recap: licences, the transcription policy and the intelligent recap policy setting.
+If nobody acts, licensed users in multilingual meetings will find the option in their recap as the rollout reaches them. Microsoft Learn documents no administrator setting specific to the button, so the controls that decide who sees it are the ones that already decide who gets intelligent recap: licences, the transcription policy and the intelligent recap policy setting, which applies to newly created meetings organised by users assigned the policy.
 
 ## Risk assessment
 
@@ -173,7 +189,7 @@ If nobody acts, licensed users in multilingual meetings will find the option in 
 ### Before rollout
 - Check which users hold Teams Premium or Microsoft Copilot licences (Microsoft 365 admin center > Billing > Licenses), since intelligent recap requires one of them.
 - Confirm that meeting policies for multilingual teams have **Transcription** on, because turning it off removes both live translated transcription and transcript-based intelligent recap.
-- Decide whether any meeting policy should have intelligent recap off with `-AllowIntelligentRecap $false`; that removes the multilingual recap along with every other intelligent recap.
+- Decide whether any meeting policy should have intelligent recap off with `-AllowIntelligentRecap $false`. Manage intelligent recap for Teams meetings documents this for newly created meetings, with or without a saved transcript, organised by users assigned the policy; existing recaps from meetings with saved transcripts are not affected.
 
 ### At rollout
 - Tell licensed users that the roadmap describes changing a recap to another language after generation; the button's supported languages are not yet documented. The existing multilingual recap does not currently support town halls.
@@ -191,13 +207,13 @@ If nobody acts, licensed users in multilingual meetings will find the option in 
 <thead><tr><th>Control</th><th>Admin UI</th><th>API and automation</th></tr></thead>
 <tbody>
 <tr><td data-label="Control"><strong>Which users hold a Teams Premium or Microsoft Copilot licence, which intelligent recap requires</strong><br><small>User</small><br><small class="controls__note">Live translated transcription also needs the meeting organiser to hold a Teams Premium licence.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Billing › Licenses › product › Assign licenses <a href="https://learn.microsoft.com/microsoft-365/admin/manage/assign-licenses-to-users" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-MgUserLicense -UserId $userUPN -AddLicenses @{SkuId = &quot;&lt;SkuId&gt;&quot;} -RemoveLicenses @()</code> <a href="https://learn.microsoft.com/microsoft-365/enterprise/assign-licenses-to-user-accounts-with-microsoft-365-powershell" rel="noopener" class="controls__docs">Learn</a></td></tr>
-<tr><td data-label="Control"><strong>Whether intelligent recap, multilingual recap included, is available to users with a meeting policy</strong><br><small>User</small><br><small class="controls__note">Turns off intelligent recap for all meetings, whether or not transcripts are saved. The Set-CsTeamsMeetingPolicy reference says AllowIntelligentRecap has not been fully released and the setting will have no effect.</small></td><td data-label="Admin UI"><em class="controls__gap">Not yet documented</em></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-CsTeamsMeetingPolicy -Identity &lt;policyname&gt; -AllowIntelligentRecap $false</code> <a href="https://learn.microsoft.com/microsoftteams/intelligent-recap-without-saving-transcripts" rel="noopener" class="controls__docs">Learn</a></td></tr>
+<tr><td data-label="Control"><strong>Whether intelligent recap is available for newly created meetings organized by users assigned the policy</strong><br><small>User</small><br><small class="controls__note">Newly created meetings organised by users with the policy; existing recaps from transcribed meetings are unaffected. Admin centre option still rolling out. Cmdlet reference: AllowIntelligentRecap not fully released and will have no effect.</small></td><td data-label="Admin UI"><strong>Teams admin center</strong><br>Meetings › Meeting policies › policy › Copilot and other AI › Intelligent recap <a href="https://learn.microsoft.com/microsoftteams/manage-intelligent-recap-meetings#configure-intelligent-recap-by-meeting-type" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-CsTeamsMeetingPolicy -Identity &lt;policyname&gt; -AllowIntelligentRecap $false</code> <a href="https://learn.microsoft.com/microsoftteams/manage-intelligent-recap-meetings#turn-off-intelligent-recap" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Whether users can transcribe meetings, needed for transcript-based intelligent recap and live translated transcription</strong><br><small>User</small><br><small class="controls__note">Setting Transcription to Off also turns off live translated transcription and transcript-based intelligent recap for users with the policy.</small></td><td data-label="Admin UI"><strong>Teams admin center</strong><br>Meetings › Meeting policies › policy › Transcription <a href="https://learn.microsoft.com/microsoftteams/meeting-transcription-captions" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-CsTeamsMeetingPolicy -Identity &lt;policy name&gt; -AllowTranscription $true</code> <a href="https://learn.microsoft.com/microsoftteams/meeting-transcription-captions" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Separate switch for the recap translation button</strong><br><small>Tenant</small><br><small class="controls__note">Not documented at the time of writing (November 2026); use the intelligent recap or transcription settings above.</small></td><td data-label="Admin UI"><em class="controls__gap">Not yet documented</em></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
 </tbody>
 </table>
 
-Microsoft Learn documents no setting that turns the translation button on or off by itself at the time of writing (November 2026). The controls that reach it act on intelligent recap as a whole: `-AllowIntelligentRecap $false` turns off intelligent recap for all meetings for users with that policy, regardless of whether transcripts are saved. The Set-CsTeamsMeetingPolicy reference says AllowIntelligentRecap has not been fully released and the setting will have no effect, unlike the transcript-free recap guidance. The Teams Premium overview answers "No, contact support for assistance" to whether admins can turn intelligent meeting recap on or off. This conflicts with the transcript-free recap guidance, which documents `Set-CsTeamsMeetingPolicy -Identity <policyname> -AllowIntelligentRecap $false`. The same overview notes that turning **Transcription** off makes intelligent meeting recap unavailable for users with that policy; the transcript-free recap page documents AI summaries even when recording and transcription are not enabled. Live translated transcription, which sets the recap's first language, follows the **Transcription** setting and needs a Teams Premium licence on the organiser.
+Microsoft Learn documents no setting that turns the translation button on or off by itself at the time of writing (November 2026). The controls that reach it act on intelligent recap as a whole: Manage intelligent recap for Teams meetings documents `-AllowIntelligentRecap $false` for newly created meetings, with or without a saved transcript, organised by users assigned the policy. Existing recaps from meetings with saved transcripts are not affected. The same page documents the **Intelligent recap** option under **Copilot and other AI** in a meeting policy as one of the meeting type controls, which are currently rolling out and might not be available in your tenant yet; they apply to newly created meetings when `AllowIntelligentRecap` is `$true`. The Set-CsTeamsMeetingPolicy reference says AllowIntelligentRecap has not been fully released and the setting will have no effect, unlike Manage intelligent recap for Teams meetings. The Teams Premium overview answers "No, contact support for assistance" to whether admins can turn intelligent meeting recap on or off. This conflicts with Manage intelligent recap for Teams meetings, which documents `Set-CsTeamsMeetingPolicy -Identity "SalesMeetingPolicy" -AllowIntelligentRecap $false`. The same overview notes that turning **Transcription** off makes intelligent meeting recap unavailable for users with that policy; the transcript-free recap page documents AI summaries even when recording and transcription are not enabled. Live translated transcription, which sets the recap's first language, follows the **Transcription** setting and needs a Teams Premium licence on the organiser.
 
 ## Open questions
 
@@ -211,12 +227,4 @@ Microsoft Learn documents no setting that turns the translation button on or off
 risk: Low. The roadmap describes users changing the language of a recap they already have, and intelligent recap itself stays under the existing licence and meeting policy controls.
 cost: Low. Known indirect costs are communication and help-desk time for users already licensed for intelligent recap. Microsoft has not published a price or licence rule specific to the translation button.
 impact: Low. Users who hold a Teams Premium or Microsoft Copilot licence and attend meetings with live translated transcription are the ones who notice the option.
--->
-
-<!-- verifier-findings (2026-12-02, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] controls[1].ui; Governance controls / absence: No admin UI is documented for controlling intelligent recap availability through a meeting policy. | Found: Under Copilot and other AI, choose one of the Intelligent recap options: For all meetings, Only for transcribed meetings, or Off. | Fix: Replace controls[1].ui null with surface 'Teams admin center', path 'Meetings > Meeting policies > policy > Copilot and other AI > Intelligent recap', and docs 'https://learn.microsoft.com/microsoftteams/manage-intelligent-recap-meetings#configure-intelligent-recap-by-meeting-type'. Add that the meeting-type controls are rolling out, might not be available in the tenant yet, and apply to newly created meetings when AllowIntelligentRecap is $true. Add this URL to sources and mirror the correction in the rendered table. | Source: https://learn.microsoft.com/microsoftteams/manage-intelligent-recap-meetings
-- [contradicted, blocker] controls[1].api; Governance controls / command: The linked transcript-free recap page documents Set-CsTeamsMeetingPolicy -Identity <policyname> -AllowIntelligentRecap $false. | Found: For more information about how to manage intelligent recap availability and default settings, see Manage intelligent recap for Teams meetings. | Fix: Keep the call but change controls[1].api.docs and the rendered command link to 'https://learn.microsoft.com/microsoftteams/manage-intelligent-recap-meetings#turn-off-intelligent-recap', which explicitly documents Set-CsTeamsMeetingPolicy -Identity "SalesMeetingPolicy" -AllowIntelligentRecap $false. Add that source. In the following prose, attribute the command to 'Manage intelligent recap for Teams meetings', not the transcript-free recap guidance; retain the explicitly attributed conflicting cmdlet-reference and Premium-overview statements. | Source: https://learn.microsoft.com/microsoftteams/intelligent-recap-without-saving-transcripts
-- [contradicted, blocker] controls[1].governs; controls[1].note; Why it matters; Governance guidance; Governance controls; rationale / applicability: The intelligent recap policy turns off every intelligent recap for users with that policy, without a new-meeting or organizer qualification. | Found: Changes to the intelligent recap policy apply to newly created meetings. The meeting type controls apply when AllowIntelligentRecap is $true. Existing recaps from meetings with saved transcripts aren't affected by policy changes. | Fix: Replace controls[1].governs with 'Whether intelligent recap is available for newly created meetings organized by users assigned the policy'. Replace the unqualified all-meetings statements in its note, the rendered table, Governance guidance and Governance controls with 'Manage intelligent recap for Teams meetings documents -AllowIntelligentRecap $false for newly created meetings, with or without a saved transcript, organized by users assigned the policy. Existing recaps from meetings with saved transcripts are not affected.' Apply the same organizer/new-meeting qualification wherever Why it matters or the rationales describe the policy's reach. Cite https://learn.microsoft.com/microsoftteams/manage-intelligent-recap-meetings and retain the separate attribution that the cmdlet reference says the setting has no effect. | Source: https://learn.microsoft.com/microsoftteams/manage-intelligent-recap-meetings
 -->

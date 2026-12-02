@@ -49,6 +49,9 @@ sources:
   - title: "externalConnection resource type"
     url: "https://learn.microsoft.com/graph/api/resources/externalconnectors-externalconnection?view=graph-rest-beta"
     kind: "learn"
+  - title: "Prebuilt connectors"
+    url: "https://learn.microsoft.com/microsoft-365/copilot/connectors/prebuilt-connectors-overview"
+    kind: "learn"
 videos: []
 related: ["copilot-connectors","oversharing","m365-copilot-ticket-status-updates-more-frequently-in-servicenow-tickets-copilot-connector","m365-copilot-copilot-extensibility-customers-can-connect-m365-copilot-with-pagerduty-to-ac","declarative-agents"]
 controls:
@@ -56,7 +59,7 @@ controls:
     scope: "tenant"
     ui:
       surface: "Microsoft 365 admin center"
-      path: "Copilot > Connectors > Gallery > Zendesk Ticket"
+      path: "Copilot > Connectors > Gallery > Zendesk Ticket > Create"
       docs: "https://learn.microsoft.com/microsoft-365/copilot/connectors/zendesk-ticket-deployment"
     api: null
     note: "Requires the AI administrator role. Indexing starts when the connection is created."
@@ -84,14 +87,6 @@ controls:
       docs: "https://learn.microsoft.com/microsoft-365/copilot/connectors/staged-rollout"
     api: null
     note: "Up to 100 users and 15 Microsoft 365 groups. Edit later from Your Connections, Staged Rollout column, Edit."
-  - governs: "Whether the connection's data appears in Copilot Search and Copilot Chat"
-    scope: "app"
-    ui:
-      surface: "Microsoft 365 admin center"
-      path: "Copilot > Connectors > Your Connections > connection > Copilot Visibility"
-      docs: "https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-connector"
-    api: null
-    note: "Visible by default. Crawling continues when off; declarative agents and their data are not affected."
 confidence: "high"
 created: "2026-12-02"
 updated: "2026-12-02"
@@ -101,19 +96,23 @@ changes:
     note: "New briefing: the Zendesk Ticket connector, its permission and identity-mapping defaults, licensing by experience and admin centre controls."
   - date: "2026-12-02"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 3 of 79 statements contradicted, 2 unconfirmed; taken offline until corrected"
-version: 1
+  - date: "2026-12-02"
+    note: "Corrected: the Confidential OAuth client is Microsoft's recommendation, not a requirement; removed the Copilot Visibility row and instruction as unconfirmed for this connector; dropped an unsupported cost statement; completed the creation path."
+  - date: "2026-12-02"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 83 statements not yet confirmed"
+version: 2
 verification:
-  status: "held"
+  status: "verified-with-gaps"
   date: "2026-12-02"
-  version: 1
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 79
-  confirmed: 74
-  unconfirmed: 2
-  contradicted: 3
-  attempts: 1
-  hash: "a068a55088e8230437b3c111157184cd"
+  claims: 83
+  confirmed: 82
+  unconfirmed: 0
+  contradicted: 1
+  attempts: 0
+  hash: "b1a77a42fcb6407fd3ecc76f164bb77c"
 ---
 
 ## What's changing
@@ -152,7 +151,7 @@ If nobody acts, nothing changes: no ticket is indexed until an AI administrator 
 
 The connectors prerequisites page sets the licence by experience. Any Microsoft 365 plan covers synced connector results in Microsoft Search. Copilot grounding on connector content needs the Microsoft 365 Copilot add-on or Microsoft 365 E7; that page says that with Microsoft 365 Copilot licences "connector grounding in Copilot is included, and no extra charges apply". A Copilot Studio licence or Microsoft 365 Copilot pay-as-you-go covers agents only, with no Copilot grounding; for usage billing rates the page points to Copilot Studio's Billing rates and management page.
 
-The same page states that indexing of synced connector data incurs no extra cost for tenants with Microsoft 365 licences. The Zendesk Ticket pages name no licence or charge specific to this connector. The indirect cost is administrator time in both Microsoft 365 and Zendesk, plus any Zendesk-side cost of the service account, which Microsoft does not cover.
+The same page states that indexing of synced connector data incurs no extra cost for tenants with Microsoft 365 licences. The Zendesk Ticket pages name no licence or charge specific to this connector. The indirect cost is administrator time in both Microsoft 365 and Zendesk, plus any Zendesk-side cost of the service account.
 
 ## Scope
 
@@ -160,7 +159,7 @@ The same page states that indexing of synced connector data incurs no extra cost
 - **Roles:** an AI administrator in Microsoft 365; a Zendesk administrator to create the OAuth client.
 - **Clouds:** the roadmap record lists Worldwide (Standard Multi-Tenant). The deployment page also gives a redirect URL for Microsoft 365 Government.
 - **Platforms:** web, per the record; results appear in Microsoft 365 Copilot and Microsoft Search clients.
-- **Prerequisites:** the Zendesk instance URL, an OAuth client (Confidential) and a service account with read permissions and the Admin role.
+- **Prerequisites:** the Zendesk instance URL, an OAuth client (Microsoft recommends Confidential) and a service account with read permissions and the Admin role.
 - **Out of scope:** ticket attachments are not indexed.
 
 ## Governance guidance
@@ -173,13 +172,11 @@ The same page states that indexing of synced connector data incurs no extra cost
 
 ### At rollout
 - Keep **Access permissions** at **Only people with access to this data source** unless every ticket is meant for every user.
-- Remove default properties you do not want searchable, such as email CCs and via-source addresses, under **Custom setup > Content > Manage properties**.
 - Turn on **Rollout to limited audience** and start with the support team's users or groups.
 
 ### After rollout
 - Test with a user who lacks Zendesk access that restricted tickets do not appear in Copilot or search.
-- Watch the connection state on **Your Connections** and subscribe to service health email for Copilot connector failures.
-- Use the **Copilot Visibility** toggle to withdraw ticket data from Copilot Search and Copilot Chat quickly if exposure is found.
+- Watch the connection state on **Your Connections**.
 
 ## Governance controls
 
@@ -188,15 +185,14 @@ The same page states that indexing of synced connector data incurs no extra cost
 <table class="controls">
 <thead><tr><th>Control</th><th>Admin UI</th><th>API and automation</th></tr></thead>
 <tbody>
-<tr><td data-label="Control"><strong>Whether a Zendesk Ticket connection is created and starts indexing</strong><br><small>Tenant</small><br><small class="controls__note">Requires the AI administrator role. Indexing starts when the connection is created.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Copilot › Connectors › Gallery › Zendesk Ticket <a href="https://learn.microsoft.com/microsoft-365/copilot/connectors/zendesk-ticket-deployment" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
+<tr><td data-label="Control"><strong>Whether a Zendesk Ticket connection is created and starts indexing</strong><br><small>Tenant</small><br><small class="controls__note">Requires the AI administrator role. Indexing starts when the connection is created.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Copilot › Connectors › Gallery › Zendesk Ticket › Create <a href="https://learn.microsoft.com/microsoft-365/copilot/connectors/zendesk-ticket-deployment" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
 <tr><td data-label="Control"><strong>Who sees indexed tickets: everyone or only people with access in Zendesk</strong><br><small>App</small><br><small class="controls__note">Default is Only people with access to content in data source.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Copilot › Connectors › Gallery › Zendesk Ticket › Custom setup › Users › Access permissions <a href="https://learn.microsoft.com/microsoft-365/copilot/connectors/zendesk-ticket-deployment" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
 <tr><td data-label="Control"><strong>How Zendesk identities are matched to Microsoft Entra users</strong><br><small>App</small><br><small class="controls__note">Default matches Zendesk email to Entra UPN or email. Incorrect mapping can make data visible to everyone.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Copilot › Connectors › Gallery › Zendesk Ticket › Custom setup › Users › Map identities <a href="https://learn.microsoft.com/microsoft-365/copilot/connectors/zendesk-ticket-deployment" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
 <tr><td data-label="Control"><strong>Which users and groups see the connection's results during staged rollout</strong><br><small>Group</small><br><small class="controls__note">Up to 100 users and 15 Microsoft 365 groups. Edit later from Your Connections, Staged Rollout column, Edit.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Copilot › Connectors › Gallery › connector › Rollout to limited audience <a href="https://learn.microsoft.com/microsoft-365/copilot/connectors/staged-rollout" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
-<tr><td data-label="Control"><strong>Whether the connection's data appears in Copilot Search and Copilot Chat</strong><br><small>App</small><br><small class="controls__note">Visible by default. Crawling continues when off; declarative agents and their data are not affected.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Copilot › Connectors › Your Connections › connection › Copilot Visibility <a href="https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-connector" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
 </tbody>
 </table>
 
-All controls sit in the Microsoft 365 admin center and need the AI administrator role. Staged rollout accepts up to 100 users and 15 Microsoft 365 groups; ending it shows results to everyone in the organisation who has access. Turning **Copilot Visibility** off stops the connection's data being used in Copilot Search and Copilot Chat results, but crawling continues and, per the page, declarative agents and their data are not affected; changes take up to 30 minutes. The admin centre can also pause crawls and delete the connection. Learn describes the visibility toggle under "Manage visibility of partner data sources in Copilot". The Microsoft Graph connection API manages only connections an app created or was explicitly authorised to manage, and its connection resource has no property for access permissions, staged rollout or Copilot visibility at the time of writing (December 2026).
+All controls sit in the Microsoft 365 admin center and need the AI administrator role. Staged rollout accepts up to 100 users and 15 Microsoft 365 groups; ending it shows results to everyone in the organisation who has access. Microsoft documents Copilot Visibility for partner connectors; whether it applies to this Microsoft-built Zendesk Ticket connection is not confirmed. The admin centre can also pause crawls and delete the connection. The Microsoft Graph connection API manages only connections an app created or was explicitly authorised to manage, and its connection resource has no property for access permissions, staged rollout or Copilot visibility at the time of writing (December 2026).
 
 ## Open questions
 
@@ -211,15 +207,9 @@ cost: Low. Microsoft says synced connector indexing costs nothing extra for tena
 impact: Low. Only administrators are involved until a connection is deployed; after that, support staff and others granted access see Zendesk tickets in Copilot and search results.
 -->
 
-<!-- verifier-findings (2026-12-02, held; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-02, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] Scope: Prerequisites / behaviour: A Confidential OAuth client is a prerequisite. | Found: Client kind | Choose between Confidential and Public OAuth client | Confidential | Fix: Change 'an OAuth client (Confidential)' to 'an OAuth client (Microsoft recommends Confidential)' in Scope. Confidential is the Recommended value, not the only permitted client kind; the governance recommendation to choose it can remain. | Source: https://learn.microsoft.com/microsoft-365/copilot/connectors/zendesk-ticket-deployment
-- [unsupported, blocker] controls[4].governs/note; Governance guidance: After rollout; Governance controls / applicability: Copilot Visibility is an available control for withdrawing this Microsoft-built Zendesk connection's data from Copilot Search and Chat. | Found: Searched: Copilot Visibility toggle Microsoft built Zendesk connector API; "Copilot Visibility" "API". Opened manage-connector and Zendesk deployment; the visibility section says partner connectors, without confirming Microsoft-built Zendesk applicability. | Fix: Remove controls[4] and its rendered row, and remove the After rollout instruction to use Copilot Visibility to withdraw Zendesk data. Replace the unqualified visibility instructions in Governance controls with: 'Microsoft documents Copilot Visibility for partner connectors; whether it applies to this Microsoft-built Zendesk Ticket connection is not confirmed.' Keep the existing Open question. The source is https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-connector.
-- [unsupported, blocker] Cost and licensing: final sentence / cost: Microsoft does not cover any Zendesk-side service-account cost. | Found: Searched: Zendesk Ticket connector licensing cost service account charge actions update tickets; "Zendesk Ticket" "license" "cost". Read Zendesk deployment, overview, troubleshooting and connector prerequisites; none states who covers Zendesk account costs. | Fix: Remove ', which Microsoft does not cover'. Keep Zendesk-side account cost only as a budget consideration, not a documented Microsoft billing obligation.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] summary; What's changing; Open questions / behaviour: Microsoft provides a prebuilt Zendesk Ticket connector with documented deployment steps. | Found: The articles in this section provide information about how to deploy connectors published by Microsoft in the Microsoft 365 admin center. | Fix: Add https://learn.microsoft.com/microsoft-365/copilot/connectors/prebuilt-connectors-overview to sources for the Microsoft-built prebuilt-connector classification; the cited Zendesk deployment page supplies the connector-specific setup. | Source: https://learn.microsoft.com/microsoft-365/copilot/connectors/prebuilt-connectors-overview
-- [supported, minor] controls[0].ui; What's changing; Governance controls table / admin-path: Setup is reached in Microsoft 365 admin center through Copilot > Connectors > Gallery > Zendesk Ticket. | Found: choose Copilot > Connectors. ... Choose the Gallery tab. ... choose Zendesk Ticket. ... Choose Create to deploy the connection. | Fix: Complete controls[0].ui.path and the matching table path as 'Copilot > Connectors > Gallery > Zendesk Ticket > Create'. The existing path reaches setup but stops before the creation control. | Source: https://learn.microsoft.com/microsoft-365/copilot/connectors/zendesk-ticket-deployment
-- [contradicted, minor] Governance guidance: At rollout; Governance controls table / consistency: The checklist instructs readers to remove indexed properties, but the controls table has no Manage properties row. | Found: Remove default properties you do not want searchable ... under Custom setup > Content > Manage properties. The five rows cover creation, access permissions, identity mapping, staged rollout and visibility. | Fix: No controls-table row corresponds to the At rollout instruction to remove indexed properties. Remove that instruction from the checklist; the supported explanation under Risk assessment can remain. Do not add a row as part of this correction.
-- [contradicted, minor] Governance guidance: After rollout; Governance controls table / consistency: The checklist instructs readers to subscribe to service-health email, but no controls-table row covers that subscription. | Found: Watch the connection state on Your Connections and subscribe to service health email for Copilot connector failures. None of the five controls rows covers the email subscription. | Fix: No controls-table row corresponds to the After rollout instruction to subscribe to service-health email. Remove 'and subscribe to service health email for Copilot connector failures' from that checklist bullet. Do not add a row as part of this correction.
+- [supported, minor] Governance controls / applicability: The Microsoft Graph connection API manages only connections an app created or was explicitly authorised to manage. | Found: You can only view and manage the connections that you created or were explicitly authorized to manage. | Fix: Replace this clause with: 'The Graph connection-management overview says apps can manage connections they created or were explicitly authorised to manage; however, the permissions reference documents ExternalConnection.ReadWrite.All as allowing an app to read and write all external connections.' Cite https://learn.microsoft.com/graph/permissions-reference#externalconnectionreadwriteall alongside the existing overview. | Source: https://learn.microsoft.com/graph/connecting-external-content-manage-connections
+- [contradicted, minor] Governance guidance: After rollout; Governance controls / consistency: The monitoring control named in the governance checklist is represented in the controls table. | Found: Watch the connection state on Your Connections. ... The controls table lists connection creation, access permissions, identity mapping and staged rollout, but not connection-state monitoring. | Fix: Remove the checklist bullet 'Watch the connection state on Your Connections.' It names a monitoring control that has no table row; do not add a new row as part of this correction.
 -->

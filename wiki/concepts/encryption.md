@@ -153,14 +153,16 @@ changes:
     note: "Corrected: Customer Key now names Windows 365 Enterprise Cloud PCs; the label encryption and offline-access paths now include the label scope, Edit label and Access control steps; added Copilot's documented EXTRACT exceptions and that AIP P1 standalone is closed to new customers."
   - date: "2026-11-30"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 122 statements not yet confirmed"
+  - date: "2026-12-02"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 120 statements not yet confirmed"
 verification:
   status: "verified-with-gaps"
-  date: "2026-11-30"
+  date: "2026-12-02"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 122
-  confirmed: 122
+  claims: 120
+  confirmed: 120
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -248,9 +250,9 @@ The service also gives the organisation a way back in. The super user feature le
 - How long does a tenant remain able to open encrypted content after its subscription expires? Microsoft says only "an extended period".
 - How will usage rights such as EXTRACT be honoured by apps that Microsoft documents only as varying in their implementation, beyond Office and Copilot?
 
-<!-- verifier-findings (2026-11-30, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-02, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[2].ui; controls[2].note; Governance controls table / admin-path: The classic and modern Purview label creation routes lead through label scope and Control access to Configure access control settings. | Found: Then, on the Choose protection settings for the types of items you selected page, make sure you select Control access. | Fix: Complete the printed classic path as 'Solutions > Information Protection > Sensitivity labels > + Create a label > Define the scope for this label > Files & other data assets > Choose protection settings for the types of items you selected > Control access > Access control > Configure access control settings > Assign permissions now > Choose permissions'. Retain the note that the modern scheme uses '+ Create > Label'. The missing wizard heading and permissions steps are documented at https://learn.microsoft.com/purview/encryption-sensitivity-labels; the entry route and both creation buttons are documented by the already-cited https://learn.microsoft.com/purview/create-sensitivity-labels. | Source: https://learn.microsoft.com/purview/encryption-sensitivity-labels
-- [supported, minor] controls[3].ui; controls[3].note; Governance controls table / admin-path: Editing a label in Purview and configuring access control with Assign permissions now exposes Allow offline access. | Found: Allow offline access never, always, or for a specific number of days after the label is applied. | Fix: Include the wizard page heading in the printed path: 'Solutions > Information Protection > Sensitivity labels > label > Edit label > Choose protection settings for the types of items you selected > Control access > Access control > Configure access control settings > Assign permissions now > Allow offline access'. The heading and final setting are documented at https://learn.microsoft.com/purview/encryption-sensitivity-labels; the already-cited https://learn.microsoft.com/purview/create-sensitivity-labels documents selecting the label and Edit label. | Source: https://learn.microsoft.com/purview/encryption-sensitivity-labels
+- [supported, minor] controls[2].ui; Governance controls table / admin-path: The printed classic Purview label creation route reaches Configure access control settings. | Found: on the Choose protection settings for the types of items you selected page, make sure you select Control access. On the Access control page, select one of the following options: | Fix: Complete the classic path as 'Solutions > Information Protection > Sensitivity labels > + Create a label > Define the scope for this label > Files & other data assets > Choose protection settings for the types of items you selected > Control access > Access control > Configure access control settings > Assign permissions now > Choose permissions'. The existing cited create-sensitivity-labels page documents the entry route; encryption-sensitivity-labels documents the protection heading and permissions settings. Retain the modern '+ Create > Label' alternative. | Source: https://learn.microsoft.com/purview/encryption-sensitivity-labels
+- [supported, minor] controls[3].ui; Governance controls table / admin-path: Editing a Purview label and choosing Configure access control settings and Assign permissions now exposes Allow offline access. | Found: Allow offline access never, always, or for a specific number of days after the label is applied. | Fix: Complete the path as 'Solutions > Information Protection > Sensitivity labels > label > Edit label > Choose protection settings for the types of items you selected > Control access > Access control > Configure access control settings > Assign permissions now > Allow offline access'. The already-cited create-sensitivity-labels page supplies the entry and Edit label steps; encryption-sensitivity-labels supplies the omitted wizard page heading. | Source: https://learn.microsoft.com/purview/encryption-sensitivity-labels
 -->

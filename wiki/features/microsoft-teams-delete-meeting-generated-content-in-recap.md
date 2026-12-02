@@ -31,6 +31,9 @@ sources:
   - title: "Intelligent recap in Teams meetings without saving transcripts"
     url: "https://learn.microsoft.com/microsoftteams/intelligent-recap-without-saving-transcripts"
     kind: "learn"
+  - title: "Manage intelligent recap for Teams meetings"
+    url: "https://learn.microsoft.com/microsoftteams/manage-intelligent-recap-meetings"
+    kind: "learn"
   - title: "Memory for Microsoft Teams Meetings"
     url: "https://learn.microsoft.com/microsoftteams/ai-archive-teams-meetings"
     kind: "learn"
@@ -58,6 +61,9 @@ sources:
   - title: "Set-CsTeamsMeetingPolicy (MicrosoftTeams)"
     url: "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmeetingpolicy?view=teams-ps"
     kind: "learn"
+  - title: "Expiry of AI summary documents for meetings without saved transcripts (Teams admin center)"
+    url: "https://learn.microsoft.com/microsoftteams/manage-intelligent-recap-meetings#configure-expiration-for-ai-summary-documents"
+    kind: "learn"
 videos: []
 related: ["teams-intelligent-recap-without-saving-transcript","teams-ai-generated-meeting-memory","meeting-transcripts","meeting-policy","ediscovery"]
 controls:
@@ -81,7 +87,7 @@ controls:
     scope: "user"
     ui:
       surface: "Teams admin center"
-      path: "Meetings > Meeting policies > Recording & transcription > Recordings and transcriptions automatically expire"
+      path: "Meetings > Meeting policies > policy > Recording & transcription > Recordings and transcriptions automatically expire"
       docs: "https://learn.microsoft.com/microsoftteams/manage-teams-recording-expiration-policy"
     api:
       kind: "powershell"
@@ -93,15 +99,15 @@ controls:
     ui:
       surface: "Teams admin center"
       path: "Meetings > Meeting policies > policy > Copilot and other AI > Set a default expiration time for Intelligent Recap .docx files for non-transcribed meetings"
-      docs: "https://learn.microsoft.com/microsoftteams/intelligent-recap-without-saving-transcripts"
+      docs: "https://learn.microsoft.com/microsoftteams/manage-intelligent-recap-meetings#configure-expiration-for-ai-summary-documents"
     api:
       kind: "powershell"
       call: "Set-CsTeamsMeetingPolicy -Identity <policyname> -IntelligentRecapDocxFileExpirationDays 180"
-      docs: "https://learn.microsoft.com/microsoftteams/intelligent-recap-without-saving-transcripts"
+      docs: "https://learn.microsoft.com/microsoftteams/manage-intelligent-recap-meetings#configure-expiration-for-ai-summary-documents"
     note: "Applies to recap without saving transcripts; Learn gives 1 to 9999 days, or -1 for no expiration. The Set-CsTeamsMeetingPolicy reference says this feature has not been fully released yet, so the setting will have no effect."
 confidence: "medium"
 created: "2026-11-23"
-updated: "2026-11-30"
+updated: "2026-12-02"
 roadmapModified: "2026-10-08T23:04:12"
 changes:
   - date: "2026-11-23"
@@ -120,19 +126,23 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 66 statements not yet confirmed"
   - date: "2026-12-02"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 3 of 66 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 3
+  - date: "2026-12-02"
+    note: "Corrected after verification: the AI summary expiry row now links to the Manage intelligent recap page that gives its path and command, the recording expiry path includes the policy step, and the Purview pilot-test checklist items are removed."
+  - date: "2026-12-02"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 68 statements not yet confirmed"
+version: 4
 verification:
-  status: "held"
+  status: "verified-with-gaps"
   date: "2026-12-02"
-  version: 3
+  version: 4
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 66
-  confirmed: 63
-  unconfirmed: 0
-  contradicted: 3
-  attempts: 1
-  hash: "80b8f4d3bfb9b546c47205847ef57a85"
+  claims: 68
+  confirmed: 67
+  unconfirmed: 1
+  contradicted: 0
+  attempts: 0
+  hash: "32a309cfd6fec0c27c412a51a26e99e5"
 ---
 
 ## What's changing
@@ -184,14 +194,12 @@ The recap itself depends on policy. The full intelligent recap experience requir
 ### Before rollout
 - Check which Teams meeting policies turn Transcription on, because transcripts exist only where it is on (second controls row).
 - Review the recording and transcript expiry, and the AI summary document expiry, so organiser deletion is not your only route to removing content (third and fourth controls rows).
-- Ask your compliance team to test, on a pilot meeting, whether content deleted from the recap is preserved under your Purview retention policies, and which artifacts the button removes.
 
 ### At rollout
 - Tell organisers what the button deletes (recording, transcript, AI summary and notes) and that files shared in the meeting remain, as the roadmap states.
 - Brief the service desk that no policy setting specifically for the recap delete button is documented as of November 2026.
 
 ### After rollout
-- Review the pilot result against your retention and eDiscovery obligations, and record whether deleted recap content reached the Preservation Hold library.
 - Watch the Teams meeting policy reference and Message center for a setting that governs the button.
 
 ## Governance controls
@@ -203,8 +211,8 @@ The recap itself depends on policy. The full intelligent recap experience requir
 <tbody>
 <tr><td data-label="Control"><strong>Tenant or policy switch for the recap delete button</strong><br><small>Tenant</small><br><small class="controls__note">Not yet documented at the time of writing (November 2026). Meeting policy settings below govern transcripts and expiry, not the button.</small></td><td data-label="Admin UI"><em class="controls__gap">Not yet documented</em></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
 <tr><td data-label="Control"><strong>Whether users can transcribe meetings</strong><br><small>User</small><br><small class="controls__note">Decides whether transcripts exist to be deleted; it is not a button-specific switch.</small></td><td data-label="Admin UI"><strong>Teams admin center</strong><br>Meetings › Meeting policies › policy › Transcription <a href="https://learn.microsoft.com/microsoftteams/meeting-transcription-captions" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-CsTeamsMeetingPolicy -Identity &lt;policy name&gt; -AllowTranscription $true</code> <a href="https://learn.microsoft.com/microsoftteams/meeting-transcription-captions" rel="noopener" class="controls__docs">Learn</a></td></tr>
-<tr><td data-label="Control"><strong>Whether recordings and transcripts expire automatically, and after how many days</strong><br><small>User</small><br><small class="controls__note">Learn says changes affect only newly created recordings and transcripts, and that users can change the expiry of recordings they control.</small></td><td data-label="Admin UI"><strong>Teams admin center</strong><br>Meetings › Meeting policies › Recording &amp; transcription › Recordings and transcriptions automatically expire <a href="https://learn.microsoft.com/microsoftteams/manage-teams-recording-expiration-policy" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-CsTeamsMeetingPolicy -Identity &lt;policy name&gt; -NewMeetingRecordingExpirationDays &lt;days&gt;</code> <a href="https://learn.microsoft.com/microsoftteams/manage-teams-recording-expiration-policy" rel="noopener" class="controls__docs">Learn</a></td></tr>
-<tr><td data-label="Control"><strong>Expiry of AI summary documents for meetings without saved transcripts</strong><br><small>User</small><br><small class="controls__note">Applies to recap without saving transcripts; Learn gives 1 to 9999 days, or -1 for no expiration. The Set-CsTeamsMeetingPolicy reference says this feature has not been fully released yet, so the setting will have no effect.</small></td><td data-label="Admin UI"><strong>Teams admin center</strong><br>Meetings › Meeting policies › policy › Copilot and other AI › Set a default expiration time for Intelligent Recap .docx files for non-transcribed meetings <a href="https://learn.microsoft.com/microsoftteams/intelligent-recap-without-saving-transcripts" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-CsTeamsMeetingPolicy -Identity &lt;policyname&gt; -IntelligentRecapDocxFileExpirationDays 180</code> <a href="https://learn.microsoft.com/microsoftteams/intelligent-recap-without-saving-transcripts" rel="noopener" class="controls__docs">Learn</a></td></tr>
+<tr><td data-label="Control"><strong>Whether recordings and transcripts expire automatically, and after how many days</strong><br><small>User</small><br><small class="controls__note">Learn says changes affect only newly created recordings and transcripts, and that users can change the expiry of recordings they control.</small></td><td data-label="Admin UI"><strong>Teams admin center</strong><br>Meetings › Meeting policies › policy › Recording &amp; transcription › Recordings and transcriptions automatically expire <a href="https://learn.microsoft.com/microsoftteams/manage-teams-recording-expiration-policy" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-CsTeamsMeetingPolicy -Identity &lt;policy name&gt; -NewMeetingRecordingExpirationDays &lt;days&gt;</code> <a href="https://learn.microsoft.com/microsoftteams/manage-teams-recording-expiration-policy" rel="noopener" class="controls__docs">Learn</a></td></tr>
+<tr><td data-label="Control"><strong>Expiry of AI summary documents for meetings without saved transcripts</strong><br><small>User</small><br><small class="controls__note">Applies to recap without saving transcripts; Learn gives 1 to 9999 days, or -1 for no expiration. The Set-CsTeamsMeetingPolicy reference says this feature has not been fully released yet, so the setting will have no effect.</small></td><td data-label="Admin UI"><strong>Teams admin center</strong><br>Meetings › Meeting policies › policy › Copilot and other AI › Set a default expiration time for Intelligent Recap .docx files for non-transcribed meetings <a href="https://learn.microsoft.com/microsoftteams/manage-intelligent-recap-meetings#configure-expiration-for-ai-summary-documents" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-CsTeamsMeetingPolicy -Identity &lt;policyname&gt; -IntelligentRecapDocxFileExpirationDays 180</code> <a href="https://learn.microsoft.com/microsoftteams/manage-intelligent-recap-meetings#configure-expiration-for-ai-summary-documents" rel="noopener" class="controls__docs">Learn</a></td></tr>
 </tbody>
 </table>
 
@@ -225,13 +233,8 @@ cost: Low. No licence or meter is documented for the delete button; the cost sho
 impact: Medium. Meeting organisers who use Teams recap see the button, and attendees lose access to anything an organiser deletes.
 -->
 
-<!-- verifier-findings (2026-12-02, held; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-02, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] controls[3].ui; Governance controls table / admin-path: The cited no-transcript recap page documents Meetings > Meeting policies > policy > Copilot and other AI > Set a default expiration time for Intelligent Recap .docx files for non-transcribed meetings. | Found: ### How can I set expiration for AI summary documents? To set when AI summary documents expire, see [Configure expiration for AI summary documents](manage-intelligent-recap-meetings#configure-expiration-for-ai-summary-documents). | Fix: Keep the path unchanged, but replace controls[3].ui.docs and its rendered Learn link with https://learn.microsoft.com/microsoftteams/manage-intelligent-recap-meetings#configure-expiration-for-ai-summary-documents and cite that page in sources. It now contains the complete path; the current link only points onwards. | Source: https://learn.microsoft.com/microsoftteams/intelligent-recap-without-saving-transcripts
-- [contradicted, blocker] controls[3].api; Governance controls table / command: The cited no-transcript recap page documents Set-CsTeamsMeetingPolicy -Identity <policyname> -IntelligentRecapDocxFileExpirationDays 180. | Found: To set when AI summary documents expire, see [Configure expiration for AI summary documents](manage-intelligent-recap-meetings#configure-expiration-for-ai-summary-documents). | Fix: Keep the command unchanged, but replace controls[3].api.docs and its rendered Learn link with https://learn.microsoft.com/microsoftteams/manage-intelligent-recap-meetings#configure-expiration-for-ai-summary-documents and cite that page in sources. The destination explicitly gives Set-CsTeamsMeetingPolicy -Identity "SalesMeetingPolicy" -IntelligentRecapDocxFileExpirationDays 180; the current link no longer gives the call. | Source: https://learn.microsoft.com/microsoftteams/intelligent-recap-without-saving-transcripts
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[2].ui; Governance controls table / admin-path: Recording expiry is at Teams admin center > Meetings > Meeting policies > Recording & transcription > Recordings and transcriptions automatically expire. | Found: You can turn off the **Recordings and transcriptions automatically expire** setting in the Teams admin center under **Meetings** > **Meeting policies** > **Recording & transcription**. | Fix: Use 'Meetings > Meeting policies > policy > Recording & transcription > Recordings and transcriptions automatically expire'. Policy selection is documented at the already-cited https://learn.microsoft.com/microsoftteams/meeting-transcription-captions. The printed path otherwise reaches the right control. | Source: https://learn.microsoft.com/microsoftteams/manage-teams-recording-expiration-policy
-- [supported, minor] controls[3].note; Governance controls table / applicability: The AI-summary document expiration control applies to meetings without a saved transcript. | Found: This setting currently applies only to AI summary documents from meetings without a saved transcript. Support for setting expiration for documents from meetings with a saved transcript is in development. | Fix: Cite https://learn.microsoft.com/microsoftteams/manage-intelligent-recap-meetings#configure-expiration-for-ai-summary-documents for the expiration row and its note. This is the new supporting page, not currently in sources; the same citation correction also supports the documented numeric range. | Source: https://learn.microsoft.com/microsoftteams/manage-intelligent-recap-meetings#configure-expiration-for-ai-summary-documents
-- [contradicted, minor] Governance guidance: Before rollout; Governance controls / consistency: Every control that the governance checklist asks readers to check has a controls-table row. | Found: Ask your compliance team to test, on a pilot meeting, whether content deleted from the recap is preserved under your Purview retention policies ... Table rows cover only the recap delete switch, transcription, recording/transcript expiry and AI-summary expiry. | Fix: The Before rollout bullet asking the compliance team to test preservation under Purview retention policies has no corresponding controls-table row. Remove that checklist bullet; retain the existing explanation of retention in the body. Do not add a control row.
+- [unsupported, minor] rationale: impact / behaviour: Attendees lose access to anything an organiser deletes. | Found: Searched: Teams delete recap content no longer access participants AI summary notes deleted. Opened recording compliance, meeting memory and recap without transcripts; recording access loss is stated, but equivalent wording covering every deleted artifact was not found. | Fix: Remove 'and attendees lose access to anything an organiser deletes' from the impact rationale.
 -->

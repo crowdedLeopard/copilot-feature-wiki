@@ -117,17 +117,19 @@ changes:
     note: "Summary no longer says BYOD rooms use face recognition; dropped the claim that recognition needs current enrolment permission; added the room step to the portal path; qualified the PassiveVoiceEnrollment default; noted the Intelligent Speaker page's meeting policy note."
   - date: "2026-11-30"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 101 statements not yet confirmed"
+  - date: "2026-12-02"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 2 of 91 statements contradicted, 0 unconfirmed; taken offline until corrected"
 verification:
-  status: "verified-with-gaps"
-  date: "2026-11-30"
+  status: "held"
+  date: "2026-12-02"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 101
-  confirmed: 101
+  claims: 91
+  confirmed: 89
   unconfirmed: 0
-  contradicted: 0
-  attempts: 0
+  contradicted: 2
+  attempts: 1
   hash: "bcd5b788724f31feae9c2a9594dc113c"
 ---
 
@@ -219,8 +221,11 @@ The Teams admin center shows each user's voice and face enrolment status and let
 - Which audit events, if any, record enrolment, unenrolment or an administrator deleting a profile?
 - When will meeting policy-based room recognition be retired?
 
-<!-- verifier-findings (2026-11-30, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-02, held; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [contradicted, blocker] controls[4].api; What it is; Why it matters; What to check / command: The Teams AI policy parameter for BYOD speaker attribution is SpeakerAttributionBYOD, as used in Set-CsTeamsAIPolicy -Identity <policy name> -SpeakerAttributionBYOD Disabled. | Found: Set-CsTeamsAIPolicy -Identity Global -SpeakerAttributionForBYOD Disabled | Fix: Replace controls[4].api.call with 'Set-CsTeamsAIPolicy -Identity <policy name> -SpeakerAttributionForBYOD Disabled'. Replace SpeakerAttributionBYOD with SpeakerAttributionForBYOD in the rendered table, What it is, Why it matters and What to check. The current reference documents -SpeakerAttributionForBYOD, not -SpeakerAttributionBYOD. | Source: https://learn.microsoft.com/powershell/module/teams/set-csteamsaipolicy
+- [contradicted, blocker] Risks and limits: Parameter spelling / command: The Intelligent Speaker page says SpeakerAttributionForBYOD but the cmdlet reference instead names SpeakerAttributionBYOD. | Found: ### -SpeakerAttributionForBYOD Policy value of the Teams AI SpeakerAttributionForBYOD policy. Setting to "Enabled" turns on speaker attribution in BYOD scenarios while "Disabled" will turn off the function. | Fix: Remove the Parameter spelling bullet. Both the current cmdlet reference and the Intelligent Speaker page document SpeakerAttributionForBYOD; the claimed discrepancy no longer exists. | Source: https://learn.microsoft.com/powershell/module/teams/set-csteamsaipolicy
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] summary / applicability: Voice profiles support speaker attribution in BYOD rooms. | Found: Teams Rooms and BYOD Rooms use advanced technology called speaker recognition to analyze the distinct vocal characteristics of each speaker | Fix: Add to Risks and limits: 'The Intelligent Speaker page documents BYOD speaker recognition, but its additional requirements also say: "Hybrid deployments are supported only if Teams can access the organizer’s calendar in the cloud. BYOD scenarios aren't supported for identification features."' This preserves the source's wording rather than resolving its inconsistent BYOD guidance by inference. | Source: https://learn.microsoft.com/microsoftteams/rooms/voice-recognition
+- [supported, minor] summary; What it is: Recognition / applicability: Voice profiles support speaker attribution in BYOD rooms. | Found: Teams Rooms and BYOD Rooms use advanced technology called speaker recognition to analyze the distinct vocal characteristics of each speaker | Fix: Add to Risks and limits: 'The Intelligent Speaker page documents BYOD speaker recognition, but its additional requirements also say: "Hybrid deployments are supported only if Teams can access the organizer’s calendar in the cloud. BYOD scenarios aren't supported for identification features."' Preserve both statements rather than resolving the source's inconsistent BYOD guidance. | Source: https://learn.microsoft.com/microsoftteams/rooms/voice-recognition
 -->

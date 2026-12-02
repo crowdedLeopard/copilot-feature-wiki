@@ -90,19 +90,23 @@ changes:
     note: "New briefing: PostgreSQL Copilot connector (preview on Learn), its licensing, access-control columns, staged rollout and Copilot Visibility controls."
   - date: "2026-12-02"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 3 of 70 statements contradicted, 1 unconfirmed; taken offline until corrected"
-version: 1
+  - date: "2026-12-02"
+    note: "Corrected the roles for installing and registering the connector agent, the column-indexing statement and the reach of Copilot Visibility (documented for partner connectors); Service health notices narrowed to permanent crawl failures."
+  - date: "2026-12-02"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 80 statements not yet confirmed"
+version: 2
 verification:
-  status: "held"
+  status: "verified-with-gaps"
   date: "2026-12-02"
-  version: 1
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 70
-  confirmed: 66
-  unconfirmed: 1
-  contradicted: 3
-  attempts: 1
-  hash: "23c10dcea96b4bff4a5d77a83c3010dd"
+  claims: 80
+  confirmed: 80
+  unconfirmed: 0
+  contradicted: 0
+  attempts: 0
+  hash: "4c249def3c0867ce5fd8050aa608088f"
 ---
 
 ## What's changing
@@ -122,18 +126,18 @@ If nobody acts, nothing changes: the connector does nothing until an AI administ
 ## Risk assessment
 
 **Data exposure**
-- The SQL query decides which columns are copied into the Microsoft 365 index; anything selected becomes answerable in Copilot. Review each query as you would a data export.
+- The SQL query selects the database columns to index for Copilot and Search; rich content inside columns is not supported. Review each query as you would a data export.
 - Access-control columns (AllowedUsers, AllowedGroups, DeniedUsers, DeniedGroups) are optional, and the Access permissions step can override them to make content visible to everyone. Per-record access works only with UPNs, Microsoft Entra IDs or Active Directory security IDs, so applications that hold their own user IDs need a mapping before rows can be restricted.
 
 **Security & identity**
 - The connector authenticates to PostgreSQL with a password-based service account that holds read permissions. Scope that account to the tables the query needs.
-- The Microsoft Graph connector agent runs on a server in your network; installing it needs the AI administrator or Copilot admin role.
+- The Microsoft Graph connector agent runs on a server in your network. Installing the agent requires local administrator permissions on the Windows computer. Agent registration requires AI Administrator or Search Administrator; app configuration requires Application Administrator or Cloud Application Administrator, and Microsoft Graph application-permission consent requires Privileged Role Administrator.
 
 **Autonomy & actions**
 - No change: the PostgreSQL page describes indexing records for search and Copilot answers through a service account with read permissions.
 
 **Change & support**
-- Crawls run on a schedule against a production database; the page limits support to OLTP queries that complete within 40 seconds. Failed crawls appear in Service health under Issues.
+- Crawls run on a schedule against a production database; the page limits support to OLTP queries that complete within 40 seconds. Permanent crawl failures appear in Service health under Issues.
 
 ## Cost and licensing
 
@@ -146,7 +150,7 @@ If nobody acts, nothing changes: the connector does nothing until an AI administ
 ## Scope
 
 - **Users:** those included by the connection's access-control columns, or everyone if the override is chosen, narrowed further by any staged rollout. Copilot grounding on the records needs the Microsoft 365 Copilot add-on or Microsoft 365 E7.
-- **Roles:** AI administrator to create and manage connections; AI administrator or Copilot admin to install the connector agent.
+- **Roles:** AI administrator to create and manage connections. Installing the agent requires local administrator permissions on the Windows computer. Agent registration requires AI Administrator or Search Administrator; app configuration requires Application Administrator or Cloud Application Administrator, and Microsoft Graph application-permission consent requires Privileged Role Administrator.
 - **Clouds:** Worldwide (Standard Multi-Tenant), as the roadmap item lists.
 - **Platforms:** Web, per the roadmap item.
 - **Prerequisites:** PostgreSQL 14 or later, the Microsoft Graph connector agent 3.1.5.0 or later, the server address, port and database name, and a read-only service account.
@@ -167,8 +171,7 @@ If nobody acts, nothing changes: the connector does nothing until an AI administ
 
 ### After rollout
 - End staging only after the pilot confirms the access columns behave as intended.
-- Subscribe to Service health email for Issues in your environment that require action, so failed crawls reach the connector owner.
-- Use the Copilot Visibility toggle to remove a connection from Copilot Search and Copilot Chat if an exposure is found while you fix the query.
+- Confirm whether Copilot Visibility is available for the PostgreSQL connection before relying on it for containment.
 
 ## Governance controls
 
@@ -184,7 +187,7 @@ If nobody acts, nothing changes: the connector does nothing until an AI administ
 </tbody>
 </table>
 
-All four controls need the AI administrator role. They work in layers: the access-control columns decide which records each user may see; staged rollout narrows that to listed users and groups, across Search and Copilot experiences; Copilot Visibility removes the whole connection from Copilot Search and Copilot Chat. Microsoft states that turning visibility off does not affect declarative agents and their data, and that crawls continue while it is off. Pausing a connection with the Pause button stops crawls but leaves indexed data searchable; deleting the connection is listed as a supported operation on the [manage connections page](https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-connector). Microsoft Learn documents no Microsoft Graph setting for staged rollout or Copilot Visibility at the time of writing (December 2026).
+All four controls need the AI administrator role. They work in layers: the access-control columns decide which records each user may see; staged rollout narrows that to listed users and groups, across Search and Copilot experiences; for partner connectors, Copilot Visibility removes the connection from Copilot Search and Copilot Chat, and Microsoft Learn does not state whether it is available for the PostgreSQL connector at the time of writing (December 2026). Microsoft states that turning visibility off does not affect declarative agents and their data, and that crawls continue while it is off. Pausing a connection with the Pause button stops crawls but leaves indexed data searchable; deleting the connection is listed as a supported operation on the [manage connections page](https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-connector). Microsoft Learn documents no Microsoft Graph setting for staged rollout or Copilot Visibility at the time of writing (December 2026).
 
 ## Open questions
 
@@ -199,13 +202,8 @@ cost: Low. Microsoft states that connector grounding is included with Microsoft 
 impact: Medium. The records reach the users the connection’s access columns and staged rollout admit, typically the teams who use that database, not the whole organisation by default.
 -->
 
-<!-- verifier-findings (2026-12-02, held; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-02, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, blocker] Governance guidance: After rollout; Governance controls: closing paragraph / applicability: Copilot Visibility can be used to remove this PostgreSQL connection from Copilot Search and Copilot Chat during an exposure. | Found: Searched: "PostgreSQL" "Copilot Visibility"; "Copilot Visibility" "Microsoft" "connectors" PostgreSQL built. Read postgresql-connector and manage-connector. Visibility is documented for partner connectors; neither page establishes applicability to Microsoft's PostgreSQL connector. | Fix: Replace the After rollout visibility bullet with 'Confirm whether Copilot Visibility is available for the PostgreSQL connection before relying on it for containment.' Replace 'Copilot Visibility removes the whole connection from Copilot Search and Copilot Chat' in Governance controls with 'For partner connectors, Copilot Visibility removes the connection from Copilot Search and Copilot Chat; its availability for PostgreSQL is not established by the cited documentation.' Retain the existing control-row caveat.
-- [contradicted, blocker] Risk assessment: Security & identity; Scope: Roles / role: Installing the connector agent requires the AI administrator or Copilot admin role. | Found: Install the agent on the Windows computer | Local administrator permissions on the computer. ... Sign in to the agent configuration app and register the agent | AI Administrator or Search Administrator in the Microsoft 365 tenant. | Fix: Replace the agent-installation role statement in both Risk assessment and Scope with: 'Installing the agent requires local administrator permissions on the Windows computer. Agent registration requires AI Administrator or Search Administrator; app configuration requires Application Administrator or Cloud Application Administrator, and Microsoft Graph application-permission consent requires Privileged Role Administrator.' The source also explicitly states that Copilot admin is not a Microsoft Entra built-in role name. | Source: https://learn.microsoft.com/microsoft-365/copilot/connectors/connector-agent
-- [contradicted, blocker] Risk assessment: Data exposure / behaviour: Anything selected by the SQL query becomes answerable in Copilot. | Found: Indexing rich content inside database columns isn't supported. Examples of such content are HTML, JSON, XML, blobs, and document parsings that exist as links inside the database columns. | Fix: Replace 'The SQL query decides which columns are copied into the Microsoft 365 index; anything selected becomes answerable in Copilot' with 'The SQL query selects the database columns to index for Copilot and Search; rich content inside columns is not supported.' This also removes the conflict with What's changing, which already gives that limitation. | Source: https://learn.microsoft.com/microsoft-365/copilot/connectors/postgresql-connector
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Risk assessment: Change & support / behaviour: Failed crawls appear in Service health under Issues. | Found: If a permanent failure occurs, the connection is marked as Failed, and notifications are sent to the service health dashboard under the Issues section | Fix: Replace 'Failed crawls appear in Service health under Issues' with 'Permanent crawl failures appear in Service health under Issues'; the documented notification mechanism is not stated for temporary failures. | Source: https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-connector
-- [contradicted, minor] Governance guidance: After rollout; Governance controls / consistency: The governance checklist recommends a Service health email subscription that has no corresponding controls-table row. | Found: Subscribe to Service health email for Issues in your environment that require action ... [The four control rows cover connection creation, access permissions, staged rollout and Copilot Visibility.] | Fix: Remove the Service health email subscription bullet from the checklist to keep its instructions within the existing controls table; no new control row is requested.
+- [supported, minor] Cost and licensing / behaviour: One agent handles up to three connections with the recommended configuration. | Found: When you use the recommended configuration, the connector agent instance can handle up to three connections. Any connections beyond that might degrade the performance of all connections on the agent. | Fix: Replace 'and one agent handles up to three connections' with 'and an agent using the recommended configuration can handle up to three connections; adding more might degrade performance for all connections on that agent'. This is sizing guidance, not an absolute connection limit. | Source: https://learn.microsoft.com/microsoft-365/copilot/connectors/connector-agent
 -->

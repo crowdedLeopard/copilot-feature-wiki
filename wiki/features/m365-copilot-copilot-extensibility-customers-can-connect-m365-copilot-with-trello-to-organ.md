@@ -46,6 +46,9 @@ sources:
   - title: "Work with the Copilot connectors API"
     url: "https://learn.microsoft.com/graph/connecting-external-content-connectors-api-overview"
     kind: "learn"
+  - title: "Prebuilt connectors"
+    url: "https://learn.microsoft.com/microsoft-365/copilot/connectors/prebuilt-connectors-overview"
+    kind: "learn"
 videos: []
 related: ["copilot-connectors","oversharing","m365-copilot-copilot-extensibility-customers-can-connect-m365-copilot-with-egnyte-to-colla","m365-copilot-copilot-extensibility-customers-can-connect-m365-copilot-with-pagerduty-to-ac","declarative-agents"]
 controls:
@@ -61,7 +64,7 @@ controls:
     scope: "app"
     ui:
       surface: "Microsoft 365 admin center"
-      path: "Copilot > Connectors > Gallery > Trello > Custom setup > Access permissions"
+      path: "Copilot > Connectors > Gallery > Trello > Custom setup > Customize user settings > Access permissions"
       docs: "https://learn.microsoft.com/microsoft-365/copilot/connectors/trello-deployment"
     api: null
     note: "Everyone (default) or Only people with access to this data source. Identity mapping, with an optional custom formula, is set in the same user settings."
@@ -73,14 +76,14 @@ controls:
       docs: "https://learn.microsoft.com/microsoft-365/copilot/connectors/trello-deployment"
     api: null
     note: "Up to 100 users and 15 Microsoft 365 groups; applies to Search and Copilot experiences. Ending staging shows results to all users who have access."
-  - governs: "Whether a synced connection's data appears in Copilot Search and Copilot Chat"
+  - governs: "Whether a partner connector appears in Copilot Search and Copilot Chat"
     scope: "app"
     ui:
       surface: "Microsoft 365 admin center"
       path: "Copilot > Connectors > Your Connections > connection > Copilot Visibility"
       docs: "https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-connector"
     api: null
-    note: "Visible by default. Off excludes it from Copilot Search and Copilot Chat; crawling continues and declarative agents are not affected. Up to 30 minutes to take effect."
+    note: "Visible by default; crawling continues when off. The cited page documents this for partner connectors, not specifically the Microsoft-built Trello connector."
 confidence: "high"
 created: "2026-12-02"
 updated: "2026-12-02"
@@ -90,19 +93,23 @@ changes:
     note: "New briefing: Trello connector deployment, default access setting, licensing by connector type and the four admin centre controls."
   - date: "2026-12-02"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 3 of 70 statements contradicted, 1 unconfirmed; taken offline until corrected"
-version: 1
+  - date: "2026-12-02"
+    note: "Corrected: Copilot Visibility is now described as documented for partner connectors, not established for the Trello connector; crawl failure behaviour narrowed to permanent failures; Access permissions path completed; two checklist steps without control rows removed."
+  - date: "2026-12-02"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 84 statements not yet confirmed"
+version: 2
 verification:
-  status: "held"
+  status: "verified-with-gaps"
   date: "2026-12-02"
-  version: 1
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 70
-  confirmed: 66
-  unconfirmed: 1
-  contradicted: 3
-  attempts: 1
-  hash: "eb2569363f70557092229db32dd2a7e9"
+  claims: 84
+  confirmed: 83
+  unconfirmed: 0
+  contradicted: 1
+  attempts: 0
+  hash: "1e9b5d6b7ed093467901838cfd3ca2c5"
 ---
 
 ## What's changing
@@ -135,7 +142,7 @@ If nobody acts, nothing happens: the connection exists only when an administrato
 - Nothing new to report: the connector indexes cards for search, Copilot responses and agent knowledge.
 
 **Change & support**
-- Failed crawls mark the connection **Failed** and raise a service health notification under Issues, which the AI administrator has to resolve.
+- Permanent crawl failures mark the connection **Failed** and raise a service health notification under Issues, requiring administrator intervention; temporary failures can resume automatically.
 
 ## Cost and licensing
 
@@ -155,18 +162,15 @@ Outside Microsoft, the [deployment page](https://learn.microsoft.com/microsoft-3
 
 ### Before rollout
 - Confirm the organisation holds the Trello Enterprise plan and decide who owns the Trello app registration and its key and secret.
-- Check that Trello email addresses match Microsoft Entra UPNs or email, and prepare a custom mapping formula where they do not.
 - Decide which boards hold content that should not reach Copilot, since the overview says public cards from Trello workspaces are indexed.
 
 ### At rollout
 - Select **Custom setup** and set **Access permissions** to **Only people with access to this data source** rather than the default.
 - Turn on **Rollout to limited audience** with a pilot group before exposing results to everyone.
-- Name the connection with a display name users recognise, because it is used as a content source filter.
 
 ### After rollout
 - Watch **Your Connections** and service health Issues for a **Failed** connection state.
 - Test with pilot users that private cards do not appear for people outside the board before ending staging.
-- Use **Copilot Visibility** to pull the connection out of Copilot Search and Copilot Chat if content turns out to be overshared.
 
 ## Governance controls
 
@@ -176,13 +180,13 @@ Outside Microsoft, the [deployment page](https://learn.microsoft.com/microsoft-3
 <thead><tr><th>Control</th><th>Admin UI</th><th>API and automation</th></tr></thead>
 <tbody>
 <tr><td data-label="Control"><strong>Whether a Trello connection is created for the organisation</strong><br><small>Tenant</small><br><small class="controls__note">AI administrator role. Needs the Trello Enterprise plan and a Trello app key and secret. Indexing starts as soon as the connection is created.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Copilot › Connectors › Gallery › Trello <a href="https://learn.microsoft.com/microsoft-365/copilot/connectors/trello-deployment" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
-<tr><td data-label="Control"><strong>Who can see indexed Trello cards in search and Copilot</strong><br><small>App</small><br><small class="controls__note">Everyone (default) or Only people with access to this data source. Identity mapping, with an optional custom formula, is set in the same user settings.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Copilot › Connectors › Gallery › Trello › Custom setup › Access permissions <a href="https://learn.microsoft.com/microsoft-365/copilot/connectors/trello-deployment" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
+<tr><td data-label="Control"><strong>Who can see indexed Trello cards in search and Copilot</strong><br><small>App</small><br><small class="controls__note">Everyone (default) or Only people with access to this data source. Identity mapping, with an optional custom formula, is set in the same user settings.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Copilot › Connectors › Gallery › Trello › Custom setup › Customize user settings › Access permissions <a href="https://learn.microsoft.com/microsoft-365/copilot/connectors/trello-deployment" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
 <tr><td data-label="Control"><strong>Which users see the connection's results during staged rollout</strong><br><small>User</small><br><small class="controls__note">Up to 100 users and 15 Microsoft 365 groups; applies to Search and Copilot experiences. Ending staging shows results to all users who have access.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Copilot › Connectors › Gallery › Trello › Rollout to limited audience <a href="https://learn.microsoft.com/microsoft-365/copilot/connectors/trello-deployment" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
-<tr><td data-label="Control"><strong>Whether a synced connection's data appears in Copilot Search and Copilot Chat</strong><br><small>App</small><br><small class="controls__note">Visible by default. Off excludes it from Copilot Search and Copilot Chat; crawling continues and declarative agents are not affected. Up to 30 minutes to take effect.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Copilot › Connectors › Your Connections › connection › Copilot Visibility <a href="https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-connector" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
+<tr><td data-label="Control"><strong>Whether a partner connector appears in Copilot Search and Copilot Chat</strong><br><small>App</small><br><small class="controls__note">Visible by default; crawling continues when off. The cited page documents this for partner connectors, not specifically the Microsoft-built Trello connector.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Copilot › Connectors › Your Connections › connection › Copilot Visibility <a href="https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-connector" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
 </tbody>
 </table>
 
-All four controls are in the Microsoft 365 admin center and need the AI administrator role. Access permissions and staged rollout are set when the connection is created; staged rollout can be edited or ended later from the **Staged Rollout** column on **Your Connections**. Copilot Visibility stops results in Copilot Search and Copilot Chat but does not stop crawling, and the page says declarative agents are not affected, so an agent grounded on the connection still uses it. Deleting the connection, which the manage page lists as supported for connectors by Microsoft, is the way to stop indexing. The Copilot connectors REST API in Microsoft Graph is documented for building custom connectors; Microsoft Learn documents no API for these settings on a Microsoft-built connection at the time of writing (December 2026).
+All four controls are in the Microsoft 365 admin center and need the AI administrator role. Access permissions and staged rollout are set when the connection is created; staged rollout can be edited or ended later from the **Staged Rollout** column on **Your Connections**. Microsoft documents Copilot Visibility for partner connectors; Microsoft Learn does not establish its applicability to the Microsoft-built Trello connector at the time of writing (December 2026). Deleting the connection, which the manage page lists as supported for connectors by Microsoft, is the way to stop indexing. The Copilot connectors REST API in Microsoft Graph is documented for building custom connectors; Microsoft Learn documents no API for these settings on a Microsoft-built connection at the time of writing (December 2026).
 
 ## Open questions
 
@@ -197,14 +201,9 @@ cost: Low. Microsoft's prerequisites page says indexing synced connector data co
 impact: Medium. Only tenants that create a Trello connection see a change; there, Trello users find cards in Copilot and Microsoft Search, and the AI administrator owns the connection.
 -->
 
-<!-- verifier-findings (2026-12-02, held; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-02, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, blocker] controls[3].governs and note; Governance guidance: After rollout; Governance controls / applicability: Copilot Visibility can be used to remove this Microsoft-built Trello connection from Copilot Search and Copilot Chat. | Found: Searched: 'Trello Copilot Visibility'; 'Copilot Visibility Microsoft-built'. Opened manage-connector and Trello deployment/overview. Manage-connector explicitly describes 'partner connectors'; no passage established coverage of this Microsoft-built Trello connector. | Fix: Narrow controls[3].governs to 'Whether a partner connector appears in Copilot Search and Copilot Chat' and append to its note: 'The cited page documents this for partner connectors, not specifically the Microsoft-built Trello connector.' Remove the After rollout bullet telling readers to use it for Trello. Replace the Trello-specific visibility assertion in Governance controls with: 'Microsoft documents Copilot Visibility for partner connectors; its applicability to the Microsoft-built Trello connector is not established by the cited pages.'
-- [contradicted, blocker] Risk assessment: Change & support / behaviour: Failed crawls mark the connection Failed and require administrator resolution. | Found: Some failures are temporary, and crawl resume automatically, while others are permanent and require administrative intervention to restart. If a permanent failure occurs, the connection is marked as Failed | Fix: Replace the bullet with: 'Permanent crawl failures mark the connection Failed and raise a service health notification under Issues, requiring administrator intervention; temporary failures can resume automatically.' | Source: https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-connector
-- [contradicted, blocker] Risk assessment: Change & support / behaviour: Failed crawls raise a service health notification under Issues. | Found: If a permanent failure occurs, the connection is marked as Failed, and notifications are sent to the service health dashboard under the Issues section for your organization to act on. | Fix: Apply the same replacement to the Change & support bullet: 'Permanent crawl failures mark the connection Failed and raise a service health notification under Issues, requiring administrator intervention; temporary failures can resume automatically.' | Source: https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-connector
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] summary; What's changing / behaviour: This is a connector published by Microsoft. | Found: The articles in this section provide information about how to deploy connectors published by Microsoft in the Microsoft 365 admin center. | Fix: Add https://learn.microsoft.com/microsoft-365/copilot/connectors/prebuilt-connectors-overview to sources for the Microsoft-published connector classification. | Source: https://learn.microsoft.com/microsoft-365/copilot/connectors/prebuilt-connectors-overview
-- [supported, minor] controls[1].ui; Governance controls table / admin-path: Access permissions is at Copilot > Connectors > Gallery > Trello > Custom setup > Access permissions. | Found: To customize settings, on the connector page in the admin center, select Custom setup. Customize user settings Access permissions | Fix: Include the documented heading in both versions of the path: 'Copilot > Connectors > Gallery > Trello > Custom setup > Customize user settings > Access permissions'. The omitted heading does not establish a wrong navigation choice. | Source: https://learn.microsoft.com/microsoft-365/copilot/connectors/trello-deployment
-- [contradicted, minor] Governance guidance: Before rollout and At rollout; Governance controls / consistency: The governance checklist asks readers to configure identity mapping and the display name, but neither has its own control row. | Found: Checklist: 'prepare a custom mapping formula where they do not'; 'Name the connection with a display name users recognise'. Table rows: connection creation, access permissions, staged rollout and Copilot Visibility; mapping appears only in a note. | Fix: The custom identity-mapping step and connection display-name step have no corresponding control rows. Remove these configuration instructions from the checklist if retaining the existing four-row table.
+- [supported, minor] controls[0].ui; Governance controls table / admin-path: Microsoft 365 admin center > Copilot > Connectors > Gallery > Trello reaches Trello connection creation. | Found: choose Copilot > Connectors. ... Choose the Gallery tab. ... choose Trello. ... Select Create to deploy the connection. | Fix: Complete controls[0].ui.path and its rendered table path as 'Copilot > Connectors > Gallery > Trello > Create'. The existing route reaches the correct setup page but stops before its creation control. | Source: https://learn.microsoft.com/microsoft-365/copilot/connectors/trello-deployment
+- [contradicted, minor] Governance guidance: After rollout; Governance controls table / consistency: The checklist tells administrators to watch connection states and service health, but the controls table has no corresponding monitoring row. | Found: Watch Your Connections and service health Issues for a Failed connection state. The table covers connection creation, access permissions, staged rollout and partner Copilot Visibility, not monitoring. | Fix: Remove the checklist bullet 'Watch **Your Connections** and service health Issues for a **Failed** connection state.' Keep the verified failure and notification information in Risk assessment; do not add a control row.
 -->
