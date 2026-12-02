@@ -118,15 +118,17 @@ changes:
     note: "Corrected the label editing path to include the label scope page and the user-defined permissions options, replaced 'any browser' with the web apps, and narrowed a checklist step."
   - date: "2026-11-27"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 77 statements not yet confirmed"
+  - date: "2026-12-02"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 84 statements not yet confirmed"
 version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-11-27"
+  date: "2026-12-02"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 77
-  confirmed: 77
+  claims: 84
+  confirmed: 84
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -232,8 +234,8 @@ cost: Low. The Microsoft Purview service description lists manual sensitivity la
 impact: Medium. Only users who are published a label configured for user-defined permissions notice, and only in Word, Excel and PowerPoint for the web.
 -->
 
-<!-- verifier-findings (2026-11-27, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-02, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[0].ui; Governance controls table / admin-path: The Purview path through Sensitivity labels, Edit label, scope and Control access reaches the Access control page for configuring user-defined permissions. | Found: on the **Choose protection settings for the types of items you selected** page, make sure you select **Control access**. ... On the **Access control** page, select one of the following options | Fix: Extend controls[0].ui.path to 'Solutions > Information Protection > Sensitivity labels > label > Edit label > Define the scope for this label > Files & other data assets > Choose protection settings for the types of items you selected > Control access > Access control > Configure access control settings > Let users assign permissions when they apply the label > In Word, PowerPoint, and Excel, prompt users to specify permissions'. The existing note already gives these final choices. The entry steps are supported by the already-cited https://learn.microsoft.com/purview/create-sensitivity-labels. | Source: https://learn.microsoft.com/purview/encryption-sensitivity-labels
+- [supported, minor] controls[0].ui; Governance controls table / admin-path: The label-editing path through scope, Files & other data assets and Control access reaches the Access control page for configuring the prompt. | Found: on the Choose protection settings for the types of items you selected page, make sure you select Control access. ... On the Access control page, select one of the following options | Fix: Extend controls[0].ui.path and the matching table path to 'Solutions > Information Protection > Sensitivity labels > label > Edit label > Define the scope for this label > Files & other data assets > Choose protection settings for the types of items you selected > Control access > Access control > Configure access control settings > Let users assign permissions when they apply the label > In Word, PowerPoint, and Excel, prompt users to specify permissions'. The existing note already gives these final choices. The entry and editing steps are documented on the already-cited https://learn.microsoft.com/purview/create-sensitivity-labels; the protection choices are documented on https://learn.microsoft.com/purview/encryption-sensitivity-labels. | Source: https://learn.microsoft.com/purview/encryption-sensitivity-labels
 -->

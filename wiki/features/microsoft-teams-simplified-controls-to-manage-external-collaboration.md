@@ -14,11 +14,11 @@ previewDate: null
 risk: "low"
 cost: "low"
 impact: "low"
-defaultState: "on"
+defaultState: "admin-opt-in"
 action: "review"
 licensing:
-  model: "unknown"
-  notes: "Microsoft Learn names no licence for the overview page, only admin roles. Microsoft Entra documents that B2B direct connect needs a Microsoft Entra ID P1 licence in both tenants."
+  model: "included"
+  notes: "Teams users need a Teams licence, except for joining meetings anonymously; no licence specific to this Overview page is published. Microsoft Entra documents that B2B direct connect needs a Microsoft Entra ID P1 licence in both tenants."
 audiences: ["m365-admin","security"]
 tags: ["teams","external-access","guest-access","cross-tenant","admin-center","entra-id","gcc"]
 sources:
@@ -49,6 +49,15 @@ sources:
   - title: "Whether guests can access teams and channels in Teams (PowerShell)"
     url: "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsclientconfiguration"
     kind: "learn"
+  - title: "Manage meeting and events policies in Microsoft Teams"
+    url: "https://learn.microsoft.com/microsoftteams/meeting-policies-overview"
+    kind: "learn"
+  - title: "Set-CsTenantFederationConfiguration (MicrosoftTeams)"
+    url: "https://learn.microsoft.com/powershell/module/microsoftteams/set-cstenantfederationconfiguration"
+    kind: "learn"
+  - title: "Manage user access to Microsoft Teams"
+    url: "https://learn.microsoft.com/microsoftteams/user-access"
+    kind: "learn"
 videos: []
 related: ["guest-access","meeting-policy","microsoft-teams-external-domains-anomalies-report","microsoft-defender-for-office-365-admins-can-block-external-users-in-microsoft-teams-from"]
 controls:
@@ -75,7 +84,7 @@ controls:
     scope: "tenant"
     ui:
       surface: "Microsoft Entra admin center"
-      path: "Entra ID > External Identities > Cross-tenant access settings > Default settings > Edit inbound defaults > B2B direct connect > External users and groups > Access status"
+      path: "Entra ID > External Identities > Cross-tenant access settings > Default settings > Inbound access settings > Edit inbound defaults > B2B direct connect > External users and groups > Access status"
       docs: "https://learn.microsoft.com/entra/external-id/cross-tenant-access-settings-b2b-direct-connect"
     api:
       kind: "graph"
@@ -86,7 +95,7 @@ controls:
     scope: "tenant"
     ui:
       surface: "Microsoft Entra admin center"
-      path: "Entra ID > External Identities > Cross-tenant access settings > Default settings > Edit outbound defaults > B2B direct connect > Users and groups > Access status"
+      path: "Entra ID > External Identities > Cross-tenant access settings > Default settings > Outbound access settings > Edit outbound defaults > B2B direct connect > Users and groups > Access status"
       docs: "https://learn.microsoft.com/entra/external-id/cross-tenant-access-settings-b2b-direct-connect"
     api:
       kind: "graph"
@@ -113,19 +122,23 @@ changes:
     note: "New briefing: the External collaboration overview page, its Open, Controlled and Custom modes, and where each underlying setting can still be changed."
   - date: "2026-12-02"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 3 of 63 statements contradicted, 1 unconfirmed; taken offline until corrected"
-version: 1
+  - date: "2026-12-02"
+    note: "Corrected: default state is admin-opt-in; Open mode limited to organisations in the same Microsoft cloud; mode display wording; licensing set to the Teams licence; Entra paths include the access settings headings."
+  - date: "2026-12-02"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 68 statements not yet confirmed"
+version: 2
 verification:
-  status: "held"
+  status: "verified-with-gaps"
   date: "2026-12-02"
-  version: 1
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 63
-  confirmed: 59
-  unconfirmed: 1
-  contradicted: 3
-  attempts: 1
-  hash: "c8906d3c2ca208a504d4b6c79bb20d13"
+  claims: 68
+  confirmed: 67
+  unconfirmed: 0
+  contradicted: 1
+  attempts: 0
+  hash: "859fecec3e1002a69c3b9dfb4ccf560d"
 ---
 
 ## What's changing
@@ -140,14 +153,14 @@ The roadmap item is **Launched** (General Availability), with a target of Februa
 
 ## Why it matters
 
-This page writes to settings that today live in several places, including one outside Teams: B2B direct connect is a Microsoft Entra cross-tenant access setting, and Entra blocks it inbound and outbound by default. Picking **Open** allows B2B direct connect for all users and applications in both directions, which opens shared channels to any Microsoft Entra organisation that allows the same. A preset is a bundle, so an admin who chooses one to change a single setting also writes every other value in it.
+This page writes to settings that today live in several places, including one outside Teams: B2B direct connect is a Microsoft Entra cross-tenant access setting, and Entra blocks it inbound and outbound by default. Picking **Open** allows B2B direct connect for all users and applications in both directions, which opens shared channels to an external Microsoft Entra organisation in the same Microsoft cloud that also allows it. A preset is a bundle, so an admin who chooses one to change a single setting also writes every other value in it.
 
-If nobody acts, the page simply shows the current posture; no source says it changes a setting on arrival. The useful work is to read the page as an audit: a tenant whose Global meeting policy or external access settings have been tightened will show as Custom, and applying Controlled to "tidy up" would set values such as **Who can bypass the lobby** to Everyone and **Anonymous users can join a meeting** to On, as listed for both presets.
+If nobody acts, the page simply shows the current posture; no source says it changes a setting on arrival. The useful work is to read the page as an audit: the displayed mode adjusts to the active configuration, and applying Controlled to "tidy up" would set values such as **Who can bypass the lobby** to Everyone and **Anonymous users can join a meeting** to On, as listed for both presets.
 
 ## Risk assessment
 
 **Data exposure**
-- Open mode sets B2B direct connect inbound and outbound to allowed for all users and applications. Shared channels can then include people from any external Microsoft Entra organisation that also allows it; organisation-specific cross-tenant settings take precedence over these defaults.
+- Open mode sets B2B direct connect inbound and outbound to allowed for all users and applications. Shared channels can then include people from an external Microsoft Entra organisation in the same Microsoft cloud that also allows it; organisation-specific cross-tenant settings take precedence over these defaults.
 - Both presets list **Anonymous users can join a meeting** as On and **Participants can share content in external meeting hosted by** as Any Org, so applying a preset can loosen a tightened Global policy.
 
 **Security & identity**
@@ -163,7 +176,7 @@ If nobody acts, the page simply shows the current posture; no source says it cha
 
 ## Cost and licensing
 
-- **Licence:** the Learn page for the feature lists admin roles and names no licence. A licence specific to this page is not yet published.
+- **Licence:** the Learn page for the feature lists admin roles and names no licence. Microsoft Learn's [user access page](https://learn.microsoft.com/microsoftteams/user-access) states that, except for joining Teams meetings anonymously, each user must have a Teams licence before they can use Teams. A licence specific to this page is not yet published.
 - **Meter:** none is documented for the page.
 - **Related licensing:** the Microsoft Entra cross-tenant access overview states that for B2B direct connect you need a Microsoft Entra ID P1 licence in both tenants, and that P1 is needed to apply access settings to specific users, groups or applications. That matters if Open mode or shared channels are in scope.
 - **Indirect cost:** admin time to compare the current posture with each preset, and to communicate any change to meeting or shared-channel behaviour.
@@ -181,7 +194,7 @@ If nobody acts, the page simply shows the current posture; no source says it cha
 ### Before rollout
 - Open Teams admin center > External collaboration > Overview and record the mode it shows for the tenant.
 - Compare the current Global meeting policy values with the preset values Microsoft lists, especially **Who can bypass the lobby** and **Anonymous users can join a meeting**.
-- Check the default B2B direct connect inbound and outbound settings in the Microsoft Entra admin center, and any organisation-specific entries that override them.
+- Check the default B2B direct connect inbound and outbound settings in the Microsoft Entra admin center.
 - Decide which role may change the mode; Open mode and B2B direct connect need a Global Administrator.
 
 ### At rollout
@@ -202,8 +215,8 @@ If nobody acts, the page simply shows the current posture; no source says it cha
 <tbody>
 <tr><td data-label="Control"><strong>Which external collaboration mode (Open, Controlled or Custom) the Global org-wide settings follow</strong><br><small>Tenant</small><br><small class="controls__note">Teams Administrators can't change B2B direct connect or select Open mode; Global Administrator has full access. Custom policies are not changed.</small></td><td data-label="Admin UI"><strong>Teams admin center</strong><br>External collaboration › Overview › Change mode <a href="https://learn.microsoft.com/microsoftteams/unified-external-collab-settings-management-experience" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
 <tr><td data-label="Control"><strong>Whether users can chat, call and meet with people in other Teams organisations, and which domains</strong><br><small>Tenant</small><br><small class="controls__note">Allow all external domains is the default in Teams. -AllowedDomains and -BlockedDomains set the domain lists.</small></td><td data-label="Admin UI"><strong>Teams admin center</strong><br>Users › External access › Teams and Skype for Business users in external organizations <a href="https://learn.microsoft.com/microsoftteams/trusted-organizations-external-meetings-chat" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-CsTenantFederationConfiguration -AllowFederatedUsers $false</code> <a href="https://learn.microsoft.com/microsoftteams/trusted-organizations-external-meetings-chat" rel="noopener" class="controls__docs">Learn</a></td></tr>
-<tr><td data-label="Control"><strong>Default inbound B2B direct connect access for external organisations (shared channels)</strong><br><small>Tenant</small><br><small class="controls__note">The request body sets b2bDirectConnectInbound. At least Security Administrator. Organisation-specific settings take precedence over defaults.</small></td><td data-label="Admin UI"><strong>Microsoft Entra admin center</strong><br>Entra ID › External Identities › Cross-tenant access settings › Default settings › Edit inbound defaults › B2B direct connect › External users and groups › Access status <a href="https://learn.microsoft.com/entra/external-id/cross-tenant-access-settings-b2b-direct-connect" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>Microsoft Graph</strong><br><code>PATCH /v1.0/policies/crossTenantAccessPolicy/default</code> <a href="https://learn.microsoft.com/graph/api/crosstenantaccesspolicyconfigurationdefault-update?view=graph-rest-1.0" rel="noopener" class="controls__docs">Learn</a></td></tr>
-<tr><td data-label="Control"><strong>Default outbound B2B direct connect access for your users (shared channels)</strong><br><small>Tenant</small><br><small class="controls__note">The request body sets b2bDirectConnectOutbound. At least Security Administrator.</small></td><td data-label="Admin UI"><strong>Microsoft Entra admin center</strong><br>Entra ID › External Identities › Cross-tenant access settings › Default settings › Edit outbound defaults › B2B direct connect › Users and groups › Access status <a href="https://learn.microsoft.com/entra/external-id/cross-tenant-access-settings-b2b-direct-connect" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>Microsoft Graph</strong><br><code>PATCH /v1.0/policies/crossTenantAccessPolicy/default</code> <a href="https://learn.microsoft.com/graph/api/crosstenantaccesspolicyconfigurationdefault-update?view=graph-rest-1.0" rel="noopener" class="controls__docs">Learn</a></td></tr>
+<tr><td data-label="Control"><strong>Default inbound B2B direct connect access for external organisations (shared channels)</strong><br><small>Tenant</small><br><small class="controls__note">The request body sets b2bDirectConnectInbound. At least Security Administrator. Organisation-specific settings take precedence over defaults.</small></td><td data-label="Admin UI"><strong>Microsoft Entra admin center</strong><br>Entra ID › External Identities › Cross-tenant access settings › Default settings › Inbound access settings › Edit inbound defaults › B2B direct connect › External users and groups › Access status <a href="https://learn.microsoft.com/entra/external-id/cross-tenant-access-settings-b2b-direct-connect" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>Microsoft Graph</strong><br><code>PATCH /v1.0/policies/crossTenantAccessPolicy/default</code> <a href="https://learn.microsoft.com/graph/api/crosstenantaccesspolicyconfigurationdefault-update?view=graph-rest-1.0" rel="noopener" class="controls__docs">Learn</a></td></tr>
+<tr><td data-label="Control"><strong>Default outbound B2B direct connect access for your users (shared channels)</strong><br><small>Tenant</small><br><small class="controls__note">The request body sets b2bDirectConnectOutbound. At least Security Administrator.</small></td><td data-label="Admin UI"><strong>Microsoft Entra admin center</strong><br>Entra ID › External Identities › Cross-tenant access settings › Default settings › Outbound access settings › Edit outbound defaults › B2B direct connect › Users and groups › Access status <a href="https://learn.microsoft.com/entra/external-id/cross-tenant-access-settings-b2b-direct-connect" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>Microsoft Graph</strong><br><code>PATCH /v1.0/policies/crossTenantAccessPolicy/default</code> <a href="https://learn.microsoft.com/graph/api/crosstenantaccesspolicyconfigurationdefault-update?view=graph-rest-1.0" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Whether guests can access teams and channels in Teams</strong><br><small>Tenant</small><br><small class="controls__note">Turning guest access off removes existing guests' access to their teams without removing them from the team.</small></td><td data-label="Admin UI"><strong>Teams admin center</strong><br>Users › Guest access › Guest access <a href="https://learn.microsoft.com/microsoftteams/set-up-guests" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-CsTeamsClientConfiguration -AllowGuestUser $false</code> <a href="https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsclientconfiguration" rel="noopener" class="controls__docs">Learn</a></td></tr>
 </tbody>
 </table>
@@ -226,17 +239,8 @@ cost: Low. The only cost the sources show is admin time to review the mode and i
 impact: Low. Admins see the new page. Users notice only if an admin applies a mode whose values differ from the tenant's current settings.
 -->
 
-<!-- verifier-findings (2026-12-02, held; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-02, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] front matter: defaultState; summary; rationale: risk / consistency: The control's default state is on. | Found: defaultState: "on"; "Nothing changes until an admin applies a mode."; "The page changes no setting on arrival." | Fix: Set defaultState to admin-opt-in: the standard rates enforcement by a new control, not visibility of its administration page. The documented workflow reflects current settings and requires an administrator to select and confirm a configuration; keep the distinction that the page itself is enabled for all customers.
-- [unsupported, major] Why it matters: second paragraph / behaviour: A tenant whose Global meeting policy or external access settings have been tightened will show as Custom. | Found: Searched: Teams unified external collaboration settings automatically default mode existing settings Custom tightened policies. Opened the unified external collab settings management page; it says the mode adjusts to active configuration but does not state this unconditional classification rule. | Fix: Replace 'a tenant whose Global meeting policy or external access settings have been tightened will show as Custom' with 'the displayed mode adjusts to the active configuration'. Keep the advice to compare current values before applying Controlled.
-- [contradicted, blocker] Why it matters: first paragraph; Risk assessment: Data exposure / availability: Open permits shared channels with any Microsoft Entra organisation that also allows B2B direct connect. | Found: B2B direct connect isn't supported for collaboration with Microsoft Entra tenants in a different Microsoft cloud. | Fix: Replace 'any Microsoft Entra organisation that allows the same' and 'any external Microsoft Entra organisation that also allows it' with 'an external Microsoft Entra organisation in the same Microsoft cloud that also allows it'. Retain the qualification about organisation-specific overrides. | Source: https://learn.microsoft.com/entra/external-id/cross-tenant-access-overview
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Risk assessment: Change & support / applicability: Users without an assigned custom meeting policy receive the Global meeting policy. | Found: Users get the global policy unless you create and assign a custom policy. | Fix: Add https://learn.microsoft.com/microsoftteams/meeting-policies-overview to sources for the statement about which users receive the Global meeting policy. | Source: https://learn.microsoft.com/microsoftteams/meeting-policies-overview
-- [supported, minor] front matter: licensing.model / licensing: The licensing model for this new Teams administration option is unknown. | Found: Except for joining Teams meetings anonymously, each user in your organization must have a Teams license before they can use Teams. | Fix: Set licensing.model to included under the standard's product-level licensing rule. Add to licensing.notes: 'Teams users need a Teams licence, except for joining meetings anonymously; no licence specific to this Overview page is published.' Cite https://learn.microsoft.com/microsoftteams/user-access and retain the separate B2B direct connect P1 qualification. | Source: https://learn.microsoft.com/microsoftteams/user-access
-- [supported, minor] controls[1].api / command: Set-CsTenantFederationConfiguration -AllowFederatedUsers $false disables federation with other Teams organisations. | Found: Administrators can use the Set-CsTenantFederationConfiguration cmdlet to enable and disable federation with other domains ... -AllowFederatedUsers ... Type: | Boolean | Fix: Add https://learn.microsoft.com/powershell/module/microsoftteams/set-cstenantfederationconfiguration to sources as the parameter and Boolean-value reference. The current docs link also documents the operation and parameter, so it need not be replaced. | Source: https://learn.microsoft.com/powershell/module/microsoftteams/set-cstenantfederationconfiguration?view=teams-ps
-- [supported, minor] controls[2].ui / admin-path: The inbound default control is at Entra ID > External Identities > Cross-tenant access settings > Default settings > Edit inbound defaults > B2B direct connect > External users and groups > Access status. | Found: select the Default settings tab, and then under Inbound access settings, select Edit inbound defaults. ... Select the B2B direct connect tab ... Select External users and groups. ... Under Access status | Fix: Insert the documented heading: 'Entra ID > External Identities > Cross-tenant access settings > Default settings > Inbound access settings > Edit inbound defaults > B2B direct connect > External users and groups > Access status'. The omitted heading does not make the route unusable. | Source: https://learn.microsoft.com/entra/external-id/cross-tenant-access-settings-b2b-direct-connect
-- [supported, minor] controls[3].ui / admin-path: The outbound default control is at Entra ID > External Identities > Cross-tenant access settings > Default settings > Edit outbound defaults > B2B direct connect > Users and groups > Access status. | Found: select the Default settings tab, and then under Outbound access settings, select Edit outbound defaults. ... Select the B2B direct connect tab. ... Select Users and groups. ... Under Access status | Fix: Insert the documented heading: 'Entra ID > External Identities > Cross-tenant access settings > Default settings > Outbound access settings > Edit outbound defaults > B2B direct connect > Users and groups > Access status'. The omitted heading does not make the route unusable. | Source: https://learn.microsoft.com/entra/external-id/cross-tenant-access-settings-b2b-direct-connect
-- [contradicted, minor] Governance guidance: Before rollout, third bullet / consistency: The checklist asks readers to review organisation-specific cross-tenant entries, but the controls table covers only default inbound and outbound settings. | Found: "Check the default B2B direct connect inbound and outbound settings ... and any organisation-specific entries that override them." The corresponding rows govern "Default inbound" and "Default outbound" access only. | Fix: Remove 'and any organisation-specific entries that override them' from the Before rollout checklist bullet because that review has no corresponding control row. This finding does not request another row.
+- [contradicted, minor] Governance guidance: Before rollout, second bullet / consistency: Every control the checklist asks readers to inspect is represented in the controls table. | Found: Compare the current Global meeting policy values with the preset values Microsoft lists, especially Who can bypass the lobby and Anonymous users can join a meeting. The table covers mode selection, external access, direct-connect defaults and guest access, not these meeting-policy controls. | Fix: The second Before rollout bullet asks readers to inspect Global meeting-policy lobby and anonymous-join settings without a corresponding table row. Replace that bullet with 'Review the preset values Microsoft lists before selecting a mode.' Do not add a control row.
 -->

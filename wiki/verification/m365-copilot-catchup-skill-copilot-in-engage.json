@@ -1,0 +1,512 @@
+{
+  "slug": "m365-copilot-catchup-skill-copilot-in-engage",
+  "roadmapId": 481283,
+  "title": "Viva Engage: Copilot catch-up card summarises what you missed in your home feed and communities",
+  "status": "held",
+  "date": "2026-12-02",
+  "version": 1,
+  "model": "gpt-6.1-sol",
+  "engine": "copilot",
+  "attempts": 1,
+  "standard": "8d9ea11d6387",
+  "writerStandard": "09a7e0bf2292",
+  "verifierVerdict": "hold",
+  "notes": [],
+  "hold": {
+    "reason": "failed",
+    "since": "2026-12-02",
+    "reasons": [
+      "4 blocking findings (claims 15, 29, 31, 36)"
+    ]
+  },
+  "counts": {
+    "claims": 37,
+    "confirmed": 32,
+    "unconfirmed": 3,
+    "contradicted": 2,
+    "blocker": 4,
+    "major": 0,
+    "minor": 1
+  },
+  "summary": "Hold: the briefing treats the general Copilot in Engage default and licensing documentation as confirmation of the planned card's automatic arrival and separate pricing. It also incorrectly says removing a Copilot licence removes Copilot from every app; Microsoft documents app capabilities available without that add-on.",
+  "claims": [
+    {
+      "n": 1,
+      "where": "title; summary; What's changing",
+      "type": "record",
+      "claim": "Microsoft plans a personalised Copilot catch-up card in Viva Engage.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Catch up effortlessly on Home Feed or Community conversations since you last checked- this card will provide a personalized update",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 2,
+      "where": "What's changing",
+      "type": "record",
+      "claim": "The planned card covers Home Feed activity since the user last opened the Viva Engage homepage.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "what you missed since you last logged into the Viva Engage homepage",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 3,
+      "where": "What's changing",
+      "type": "record",
+      "claim": "The planned card covers community feed activity since the user's previous visit.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "since you last clicked into the Feed for a specific Community you follow",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 4,
+      "where": "front matter: status; What's changing; Scope; Open questions",
+      "type": "record",
+      "claim": "The roadmap record still lists the feature as In development.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"status\": \"In development\", \"statusKey\": \"in-development\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 5,
+      "where": "front matter: targetDate; What's changing; Scope; Governance guidance",
+      "type": "record",
+      "claim": "The roadmap target is July CY2025, which has passed at the run date.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"targetDate\": \"July CY2025\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 6,
+      "where": "front matter: releasePhase; What's changing; Scope",
+      "type": "record",
+      "claim": "The release phase is General Availability.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"releasePhase\": [\"General Availability\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 7,
+      "where": "front matter: platforms; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap lists Web as the platform.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"platforms\": [\"Web\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 8,
+      "where": "front matter: clouds; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap lists only Worldwide (Standard Multi-Tenant).",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 9,
+      "where": "front matter: previewDate",
+      "type": "record",
+      "claim": "The record provides no preview date.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"previewDate\": null",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 10,
+      "where": "front matter: roadmapModified",
+      "type": "record",
+      "claim": "The roadmap modification timestamp is 2025-04-25T22:15:45.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"modified\": \"2025-04-25T22:15:45\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 11,
+      "where": "What's changing",
+      "type": "absence",
+      "claim": "Microsoft Learn does not yet describe the catch-up card itself.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Viva Engage Copilot catch up catchup card home feed community default license pricing; \"Viva Engage\" \"catch-up\" card. Opened Engage Copilot configuration and setup pages; results describe the pane, Cowork and other features, not this card.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 12,
+      "where": "What's changing; Scope",
+      "type": "availability",
+      "claim": "Copilot in Viva Engage runs in the Viva Engage web experience.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/engage/setup",
+      "quote": "Microsoft Copilot in Viva Engage runs in the Viva Engage web experience.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 13,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "Copilot in Engage uses the current page, including a home feed or community, as context.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/engage/setup",
+      "quote": "Copilot uses the page you're on as context, such as the home feed, a community, a storyline, a campaign, or a conversation.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 14,
+      "where": "What's changing; Why it matters",
+      "type": "default",
+      "claim": "The documented Copilot in Engage experience appears automatically for licensed users with no further setup.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/engage/configure-microsoft-365-copilot-in-viva-engage",
+      "quote": "The experience is on by default. Once a user has a Microsoft Copilot license, Copilot appears in Viva Engage automatically. No further setup is needed.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 15,
+      "where": "front matter: defaultState; Why it matters; Governance guidance; rationale: impact",
+      "type": "default",
+      "claim": "The catch-up card itself is on by default and licensed users automatically get it when it ships.",
+      "status": "unsupported",
+      "source": null,
+      "quote": "Searched: Viva Engage Copilot catch up catchup card home feed community default license pricing; \"Viva Engage\" \"catchup\" license default card. Opened Copilot configuration and Engage setup: automatic appearance describes Copilot, not the roadmap card.",
+      "severity": "blocker",
+      "fix": "Set defaultState to \"unknown\". Replace the first sentence of the second paragraph of Why it matters with \"Microsoft has not stated whether the catch-up card appears automatically on arrival; the documented Copilot in Engage experience is on by default for licensed users.\" Replace \"since that list decides who sees the card\" with \"to identify users licensed for Copilot in Engage\". Replace the impact rationale with \"Medium. The planned card concerns people using Viva Engage on the web; Microsoft has not documented its arrival behaviour.\""
+    },
+    {
+      "n": 16,
+      "where": "front matter: licensing; summary; Cost and licensing; Scope",
+      "type": "licensing",
+      "claim": "Copilot in Viva Engage requires a Microsoft Copilot licence assigned to each user, supporting per-user licensing.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/engage/setup",
+      "quote": "To set up Copilot, an admin assigns the appropriate license to each user. To use the Microsoft Copilot experience in Viva Engage, users need the Microsoft Copilot license.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 17,
+      "where": "summary; controls[0].note; Cost and licensing; Governance guidance",
+      "type": "applicability",
+      "claim": "Removing the Microsoft Copilot licence turns off the documented Copilot experience in Engage for that user.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/engage/configure-microsoft-365-copilot-in-viva-engage",
+      "quote": "Access is controlled by license assignment. To turn the experience off for a user, remove their Microsoft Copilot license.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 18,
+      "where": "controls[0].ui; Governance controls table",
+      "type": "admin-path",
+      "claim": "User licences are managed at Microsoft 365 admin center > Users > Active users > user > Licenses and Apps > Licenses.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/admin/manage/assign-licenses-to-users",
+      "quote": "go to the Users > Active users page. ... Select the row of the user ... In the right pane, select Licenses and Apps. ... Expand the Licenses section",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 19,
+      "where": "controls[0].api; Governance controls table",
+      "type": "command",
+      "claim": "Set-MgUserLicense -UserId $userUPN -AddLicenses @{SkuId = \"<SkuId>\"} -RemoveLicenses @() assigns a user licence.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/enterprise/assign-licenses-to-user-accounts-with-microsoft-365-powershell",
+      "quote": "To assign a license to a user, use the following command in PowerShell. Set-MgUserLicense -UserId $userUPN -AddLicenses @{SkuId = \"<SkuId>\"} -RemoveLicenses @()",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 20,
+      "where": "controls[0].note; Scope; Governance controls",
+      "type": "role",
+      "claim": "Licence assignment requires at least License or User Administrator.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/admin/manage/assign-licenses-to-users",
+      "quote": "You must be at least a License or User Administrator to assign licenses.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 21,
+      "where": "controls[1]; Why it matters; Scope; Governance controls",
+      "type": "absence",
+      "claim": "No separate Engage switch or catch-up-card switch is documented on either the UI or automation surface.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Viva Engage Copilot catch up card disable admin setting Microsoft Graph PowerShell; \"Viva Engage\" \"catch-up\" \"Graph\" setting. Read configuration (\"There is no separate Engage setting\"), setup, and Graph Engage overview excerpts; no card switch.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 22,
+      "where": "Why it matters; Risk assessment: Data exposure; rationale: risk",
+      "type": "behaviour",
+      "claim": "Copilot in Engage uses only data the user already has permission to access.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/engage/configure-microsoft-365-copilot-in-viva-engage",
+      "quote": "Copilot only uses data the user already has access to. ... Copilot can't access information the user doesn't have permission to see.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 23,
+      "where": "Risk assessment: Security & identity",
+      "type": "behaviour",
+      "claim": "Authorization uses the user's existing Microsoft 365 role-based access controls.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/engage/configure-microsoft-365-copilot-in-viva-engage",
+      "quote": "Authorization is based on the user's existing Microsoft 365 role-based access controls.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 24,
+      "where": "Risk assessment: Data exposure",
+      "type": "behaviour",
+      "claim": "Grounded prompts are processed by a large language model hosted in Azure OpenAI Service.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/engage/configure-microsoft-365-copilot-in-viva-engage",
+      "quote": "The grounded prompt goes to a large language model hosted in Azure OpenAI Service, which generates a response.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 25,
+      "where": "Risk assessment: Data exposure",
+      "type": "behaviour",
+      "claim": "Copilot does not use prompts, responses or Microsoft Graph data to train foundation models.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/engage/configure-microsoft-365-copilot-in-viva-engage",
+      "quote": "Copilot doesn't use prompts, responses or Microsoft Graph data to train foundation models.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 26,
+      "where": "Risk assessment: Autonomy & actions; rationale: risk",
+      "type": "behaviour",
+      "claim": "Copilot in Engage can read content but cannot post, reply or react on the user's behalf.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/engage/configure-microsoft-365-copilot-in-viva-engage",
+      "quote": "Copilot in Engage can read Engage content but can't act in Engage for you. ... It can't post, reply, react, or take other actions in Engage on the user's behalf.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 27,
+      "where": "Risk assessment: Autonomy & actions",
+      "type": "behaviour",
+      "claim": "The described catch-up experience summarises content rather than posting or reacting for the user.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/engage/configure-microsoft-365-copilot-in-viva-engage",
+      "quote": "It can search, summarize and analyze conversations, communities, and storylines the user has access to ... It can't post, reply, react, or take other actions in Engage on the user's behalf.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 28,
+      "where": "Cost and licensing: Meter",
+      "type": "cost",
+      "claim": "Microsoft 365 agents used in Copilot in Engage follow Microsoft Copilot billing.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/engage/configure-microsoft-365-copilot-in-viva-engage",
+      "quote": "Users can use their Microsoft 365 agents directly in Copilot in Engage. Billing is the same as in Microsoft Copilot.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 29,
+      "where": "Cost and licensing: Meter",
+      "type": "cost",
+      "claim": "The documented agent billing does not apply to the catch-up card.",
+      "status": "unsupported",
+      "source": null,
+      "quote": "Searched: Viva Engage Copilot catch up catchup card home feed community default license pricing; \"Viva Engage\" \"catchup\" license default card. Read Engage configuration, setup and Copilot licence options; none states a billing exclusion for the card.",
+      "severity": "blocker",
+      "fix": "Delete \"; that applies to agents, not to this card\". The existing Not yet published bullet already states the narrower pricing gap."
+    },
+    {
+      "n": 30,
+      "where": "front matter: licensing.notes; Cost and licensing: Not yet published",
+      "type": "absence",
+      "claim": "Microsoft has not published licensing or pricing specific to the catch-up card.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Viva Engage Copilot catch up catchup card home feed community default license pricing; \"Viva Engage\" \"catchup\" license default card. Read Engage setup, Copilot configuration and Microsoft Copilot licence options; no card-specific entitlement or price.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 31,
+      "where": "controls[0].note; Governance controls",
+      "type": "applicability",
+      "claim": "Removing a user's Microsoft 365 Copilot licence removes Copilot from every app for that user.",
+      "status": "contradicted",
+      "source": "https://learn.microsoft.com/copilot/plan/copilot-overview",
+      "quote": "Microsoft 365 Copilot (Basic) refers to users without the Copilot add-on license, but who have access to Copilot capabilities inside apps (for example, Word or Excel).",
+      "severity": "blocker",
+      "fix": "Replace \"and removes Copilot elsewhere too\" in the row note with \"and also removes that licence entitlement outside Engage\". Replace \"so the licence row is all-or-nothing: removing it removes Copilot from every app for that user, not just the catch-up card\" with \"so removing the licence changes the user's licence entitlement beyond Engage\"."
+    },
+    {
+      "n": 32,
+      "where": "Governance controls",
+      "type": "behaviour",
+      "claim": "Viva Engage has a separate AI summarization service.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/engage/engage-ai-summarization",
+      "quote": "AI summarization is a Viva Engage service that processes and stores conversation threads in the background.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 33,
+      "where": "Governance controls",
+      "type": "behaviour",
+      "claim": "AI summarization supplies network, conversation and audience analytics.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/engage/engage-ai-summarization",
+      "quote": "Analytics for networks, conversations, and audiences use AI summarization.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 34,
+      "where": "Governance controls",
+      "type": "applicability",
+      "claim": "Engage admins can disable AI summarization for the network, groups or individuals through PowerShell access policies.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/engage/engage-ai-summarization",
+      "quote": "Engage admins can create access policies in PowerShell to turn off AI summarization for the entire network, or for select groups and individuals.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 35,
+      "where": "Governance controls; Open questions",
+      "type": "absence",
+      "claim": "Microsoft does not state whether AI summarization access policies affect the catch-up card.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Viva Engage AI summarization policy catch up Copilot card. Read AI summarization and Engage Copilot configuration; analytics and feature-access search excerpts do not identify the catch-up card as a consumer of that service.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 36,
+      "where": "rationale: cost",
+      "type": "licensing",
+      "claim": "The catch-up card comes with Copilot in Engage rather than being a separate purchase.",
+      "status": "unsupported",
+      "source": null,
+      "quote": "Searched: Viva Engage Copilot catch up catchup card home feed community default license pricing; \"Viva Engage\" \"catchup\" license default card. Read Engage setup, Copilot configuration and Copilot licence options; none confirms the card is included without a separate purchase.",
+      "severity": "blocker",
+      "fix": "Replace the cost rationale with \"Medium. Copilot in Viva Engage requires a Microsoft Copilot licence assigned to each user; licensing or pricing specific to the planned catch-up card is not yet published.\""
+    },
+    {
+      "n": 37,
+      "where": "Governance guidance: Before rollout",
+      "type": "consistency",
+      "claim": "The checklist's instruction to review private-community membership has a corresponding controls-table row.",
+      "status": "contradicted",
+      "source": "page",
+      "quote": "Checklist: \"Review membership of private communities\". The table contains only user Copilot licence assignment and the absence of an Engage-specific switch.",
+      "severity": "minor",
+      "fix": "Remove the checklist bullet beginning \"Review membership of private communities\" because that control has no corresponding table row."
+    }
+  ],
+  "precheck": {
+    "at": "2026-12-02T20:10:19.033Z",
+    "summary": {
+      "links": 6,
+      "unreachable": 0,
+      "uiPaths": 1,
+      "uiPathsWithMissingWords": 0,
+      "apiCalls": 1,
+      "apiCallsNotOnPage": 0,
+      "roadmapDrift": 0
+    },
+    "linkChecks": [
+      {
+        "url": "https://www.microsoft.com/microsoft-365/roadmap?id=481283",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/viva/engage/configure-microsoft-365-copilot-in-viva-engage",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/viva/engage/setup#copilot-experience",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/viva/engage/engage-ai-summarization",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoft-365/admin/manage/assign-licenses-to-users",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoft-365/enterprise/assign-licenses-to-user-accounts-with-microsoft-365-powershell",
+        "ok": true,
+        "status": 200
+      }
+    ],
+    "controlChecks": [
+      {
+        "index": 0,
+        "side": "ui",
+        "governs": "Which users hold a Microsoft 365 Copilot licence, and so get Copilot in Viva Engage",
+        "docs": "https://learn.microsoft.com/microsoft-365/admin/manage/assign-licenses-to-users",
+        "reachable": true,
+        "segments": [
+          "Users",
+          "Active users",
+          "Licenses and Apps",
+          "Licenses"
+        ],
+        "missing": []
+      },
+      {
+        "index": 0,
+        "side": "api",
+        "governs": "Which users hold a Microsoft 365 Copilot licence, and so get Copilot in Viva Engage",
+        "docs": "https://learn.microsoft.com/microsoft-365/enterprise/assign-licenses-to-user-accounts-with-microsoft-365-powershell",
+        "reachable": true,
+        "token": "Set-MgUserLicense",
+        "found": true
+      }
+    ],
+    "roadmapDrift": []
+  },
+  "history": []
+}

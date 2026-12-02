@@ -3,7 +3,7 @@
   "roadmapId": 503571,
   "title": "Microsoft 365 Copilot connectors: space and CQL filters for what the Confluence connectors index",
   "status": "verified-with-gaps",
-  "date": "2026-11-27",
+  "date": "2026-12-02",
   "version": 1,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
@@ -15,14 +15,14 @@
   "hold": null,
   "counts": {
     "claims": 55,
-    "confirmed": 54,
-    "unconfirmed": 0,
+    "confirmed": 52,
+    "unconfirmed": 2,
     "contradicted": 1,
     "blocker": 0,
-    "major": 0,
-    "minor": 3
+    "major": 2,
+    "minor": 4
   },
-  "summary": "The briefing passes: the roadmap facts, filtering behaviour, prerequisites and licensing statements are supported. Minor corrections should complete the navigation paths and acknowledge that the checklist also names access permissions and limited-audience rollout controls that are absent from the table.",
+  "summary": "The filter controls, agent prerequisite, licensing and roadmap details are supported. Two descriptive assertions about unchanged identity behavior and reduced crawl processing lack explicit evidence. Minor corrections should complete the control paths, acknowledge conflicting permission-sync documentation and align the checklist with the controls table.",
   "claims": [
     {
       "n": 1,
@@ -83,7 +83,7 @@
       "n": 6,
       "where": "front matter: platforms; Scope",
       "type": "record",
-      "claim": "The roadmap lists Web.",
+      "claim": "The roadmap platform is Web.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"platforms\": [\"Web\"]",
@@ -92,28 +92,6 @@
     },
     {
       "n": 7,
-      "where": "front matter: products",
-      "type": "record",
-      "claim": "The roadmap product is Microsoft Copilot (Microsoft 365).",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"products\": [\"Microsoft Copilot (Microsoft 365)\"]",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 8,
-      "where": "front matter: roadmapModified",
-      "type": "record",
-      "claim": "The roadmap modification timestamp is 2026-11-04T00:02:09.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"modified\": \"2026-11-04T00:02:09\"",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 9,
       "where": "What's changing: Status and differences between sources; Open questions",
       "type": "record",
       "claim": "The roadmap describes simplified Cloud filters for page ID, creation date/time and last update date/time.",
@@ -124,10 +102,10 @@
       "fix": null
     },
     {
-      "n": 10,
+      "n": 8,
       "where": "What's changing: Status and differences between sources",
       "type": "record",
-      "claim": "The roadmap describes advanced CQL filtering for the On-premises connector.",
+      "claim": "The roadmap describes advanced CQL-based filtering for Confluence On-premises.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "For Confluence On-premises connector, it adds support for advanced CQL-based filtering, enabling more complex and flexible filtering scenarios.",
@@ -135,10 +113,10 @@
       "fix": null
     },
     {
-      "n": 11,
-      "where": "What's changing: opening; title; Scope",
+      "n": 9,
+      "where": "title; summary; What's changing; Scope",
       "type": "behaviour",
-      "claim": "The Confluence Cloud connector brings indexed Confluence pages and blogs into Copilot and Microsoft Search.",
+      "claim": "The Microsoft-built Confluence connectors index external Confluence content into Microsoft 365 for Copilot and Microsoft Search.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/confluence-cloud-deployment",
       "quote": "The Confluence Cloud Microsoft 365 Copilot connector integrates Confluence content into Microsoft 365, enabling Copilot, Copilot Search, and Microsoft Search to surface relevant wiki pages and blogs",
@@ -146,18 +124,18 @@
       "fix": null
     },
     {
-      "n": 12,
-      "where": "What's changing: Confluence On-premises; Scope",
+      "n": 10,
+      "where": "What's changing: Confluence On-premises",
       "type": "behaviour",
-      "claim": "The On-premises connector indexes self-hosted Confluence Data Center or Server content for Microsoft Search and Copilot.",
+      "claim": "The On-premises connector supports self-hosted Confluence Data Center or Server instances.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/confluence-onpremises-deployment",
-      "quote": "The Confluence On-premises connector enables Microsoft 365 to index and retrieve content from self-hosted Confluence Data Center or Server instances. It brings enterprise wiki content into Microsoft Search and Copilot",
+      "quote": "The Confluence On-premises connector enables Microsoft 365 to index and retrieve content from self-hosted Confluence Data Center or Server instances.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 13,
+      "n": 11,
       "where": "What's changing: Confluence Cloud; Why it matters; rationale: risk",
       "type": "default",
       "claim": "The Cloud connector indexes all blogs and pages by default.",
@@ -168,8 +146,8 @@
       "fix": null
     },
     {
-      "n": 14,
-      "where": "What's changing: Confluence Cloud; summary; controls[0].governs",
+      "n": 12,
+      "where": "summary; What's changing: Confluence Cloud; controls[0].governs",
       "type": "behaviour",
       "claim": "Admins can include or exclude Cloud spaces from indexing.",
       "status": "supported",
@@ -179,21 +157,21 @@
       "fix": null
     },
     {
-      "n": 15,
-      "where": "What's changing: Confluence Cloud; summary; Why it matters; controls[0].governs",
+      "n": 13,
+      "where": "summary; What's changing: Confluence Cloud; controls[0].governs; Governance controls",
       "type": "behaviour",
-      "claim": "A Cloud CQL string restricts which pages sync, including by modification date.",
+      "claim": "A Cloud CQL string specifies conditions for which pages sync.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/confluence-cloud-deployment",
-      "quote": "For advanced scenarios, use a Confluence Query Language (CQL) string to specify conditions for syncing pages. For example, you can choose to index only the pages that were modified in the last two years.",
+      "quote": "For advanced scenarios, use a Confluence Query Language (CQL) string to specify conditions for syncing pages.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 16,
-      "where": "What's changing: Confluence Cloud",
+      "n": 14,
+      "where": "What's changing: Confluence Cloud; Why it matters",
       "type": "behaviour",
-      "claim": "Microsoft documents lastModified >= \"2024/12/31\" as an example CQL date filter.",
+      "claim": "A CQL date condition such as lastModified >= \"2024/12/31\" can restrict indexed content by modification date.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/confluence-cloud-deployment",
       "quote": "You can use the CQL filter to index content modified after a certain time by using, for example, `lastModified >= \"2024/12/31\"`.",
@@ -201,10 +179,10 @@
       "fix": null
     },
     {
-      "n": 17,
-      "where": "What's changing; Risk assessment; Governance guidance; controls[0].note",
+      "n": 15,
+      "where": "What's changing; Risk assessment; controls[0].note; Governance guidance: At rollout",
       "type": "behaviour",
-      "claim": "Cloud Preview results checks sample values of selected properties and the CQL string during setup.",
+      "claim": "Cloud Preview results checks sample values of the selected properties and CQL string during setup.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/confluence-cloud-deployment",
       "quote": "Choose **Preview results** to verify the sample values of the selected properties and CQL string.",
@@ -212,8 +190,8 @@
       "fix": null
     },
     {
-      "n": 18,
-      "where": "What's changing: Confluence On-premises; controls[1].note",
+      "n": 16,
+      "where": "What's changing: Confluence On-premises; controls[1].governs and note",
       "type": "behaviour",
       "claim": "On-premises connections can include or exclude spaces by space key.",
       "status": "supported",
@@ -223,10 +201,10 @@
       "fix": null
     },
     {
-      "n": 19,
-      "where": "What's changing: Confluence On-premises; summary; controls[1].note",
+      "n": 17,
+      "where": "summary; What's changing: Confluence On-premises; controls[1].note",
       "type": "behaviour",
-      "claim": "On-premises connections can filter pages by Last Created Date or Last Modified Date ranges.",
+      "claim": "On-premises indexing can be filtered by Last Created Date or Last Modified Date ranges.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/confluence-onpremises-deployment",
       "quote": "Specify a date range for document indexing. You can filter pages by **Last Created Date** or **Last Modified Date**.",
@@ -234,10 +212,10 @@
       "fix": null
     },
     {
-      "n": 20,
-      "where": "What's changing: Confluence On-premises; controls[1].governs",
+      "n": 18,
+      "where": "What's changing: Confluence On-premises; controls[1].governs and note",
       "type": "behaviour",
-      "claim": "On-premises connections support CQL conditions for syncing pages.",
+      "claim": "On-premises content settings accept a CQL string to select pages for synchronization.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/confluence-onpremises-deployment",
       "quote": "For advanced scenarios, use a Confluence Query Language (CQL) string to specify conditions for syncing pages.",
@@ -245,10 +223,10 @@
       "fix": null
     },
     {
-      "n": 21,
-      "where": "summary; What's changing; Risk assessment; Scope; Governance guidance; controls[1].note",
+      "n": 19,
+      "where": "summary; What's changing; Risk assessment; Scope; controls[1].note; Governance guidance",
       "type": "behaviour",
-      "claim": "On-premises CQL requires Microsoft Graph Connector Agent version 3.1.22 or later.",
+      "claim": "On-premises CQL requires Microsoft Graph Connector Agent 3.1.22 or later.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/confluence-onpremises-deployment",
       "quote": "You need Microsoft Graph Connector Agent version 3.1.22 or later to use this feature.",
@@ -256,8 +234,52 @@
       "fix": null
     },
     {
+      "n": 20,
+      "where": "What's changing: Status and differences between sources",
+      "type": "date",
+      "claim": "The November 17, 2026 Copilot release notes associate roadmap item 503571 with Cloud space and CQL filters.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/release-notes#november-17,-2026",
+      "quote": "The Confluence Cloud connector now supports two kinds of filters. You can include or exclude spaces, and you can use CQL strings to sync only the pages that meet your conditions.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 21,
+      "where": "controls[0].note; Governance controls table",
+      "type": "behaviour",
+      "claim": "The November 17 release notes use the Include or exclude data label.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/release-notes#november-17,-2026",
+      "quote": "Under Include or exclude data, select the spaces you want to include or exclude.",
+      "severity": null,
+      "fix": null
+    },
+    {
       "n": 22,
-      "where": "Why it matters: default behaviour",
+      "where": "What's changing: Status and differences between sources",
+      "type": "absence",
+      "claim": "The Cloud deployment page documents no separate page-ID or date filter fields.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Confluence Cloud connector \"page ID\" \"date\" filter. Read Cloud deployment, including all content settings: space inclusion/exclusion and a CQL string are documented, not separate page-ID or date fields.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 23,
+      "where": "front matter: defaultState; summary; Why it matters; rationale: risk",
+      "type": "default",
+      "claim": "The filters are admin-opt-in: they do not restrict the documented default content scope until configured.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/confluence-cloud-deployment",
+      "quote": "By default, the Confluence Cloud connector indexes all blogs and pages. You can include or exclude spaces that you want to index.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 24,
+      "where": "Why it matters",
       "type": "default",
       "claim": "On-premises connections include all spaces by default.",
       "status": "supported",
@@ -267,98 +289,21 @@
       "fix": null
     },
     {
-      "n": 23,
-      "where": "front matter: defaultState; summary; Why it matters; rationale: risk",
+      "n": 25,
+      "where": "Why it matters; Governance controls",
       "type": "default",
-      "claim": "The filtering control is admin-opt-in: the documented unrestricted scope remains until an admin configures filters.",
+      "claim": "By default, indexed results respect users' source-content access rather than the filter granting access.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/confluence-cloud-deployment",
-      "quote": "By default, the Confluence Cloud connector indexes all blogs and pages. You can include or exclude spaces that you want to index.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 24,
-      "where": "What's changing: Status and differences between sources; controls[0].note",
-      "type": "date",
-      "claim": "The November 17, 2026 release notes associate roadmap 503571 with Cloud space and CQL filters and use Include or exclude data.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/release-notes#november-17,-2026",
-      "quote": "**Roadmap ID:**[503571](https://www.microsoft.com/microsoft-365/roadmap?filters=&searchterms=503571)",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 25,
-      "where": "What's changing: Status and differences between sources; Open questions",
-      "type": "absence",
-      "claim": "The Cloud deployment page does not document separate page ID or date filter fields as of November 2026.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: 'Confluence Cloud connector simplified page ID creation date last update date filter'; read Cloud deployment content settings and Cloud service setup search excerpts. They document space selection and CQL, not separate page ID or date filter fields.",
+      "quote": "Only people with access to this data source (default)\n\nIf you choose **Only people with access to this data source**, search results respect the same permission setup as the data source.",
       "severity": null,
       "fix": null
     },
     {
       "n": 26,
-      "where": "controls[0].ui; Governance controls table",
-      "type": "admin-path",
-      "claim": "The Cloud filter is at Microsoft 365 admin center > Copilot > Connectors > Connectors > Gallery > Confluence Cloud > Custom setup > Include or exclude data.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/confluence-cloud-deployment",
-      "quote": "Choose the **Connectors** tab, and in the left pane, choose **Gallery**.",
-      "severity": "minor",
-      "fix": "Include the intervening content-settings heading: 'Copilot > Connectors > Connectors > Gallery > Confluence Cloud > Custom setup > Customize content settings > Include or exclude data', as documented at https://learn.microsoft.com/microsoft-365/copilot/connectors/confluence-cloud-deployment."
-    },
-    {
-      "n": 27,
-      "where": "controls[0].api; Governance controls table; Open questions",
-      "type": "absence",
-      "claim": "Microsoft has not documented automation for setting the Microsoft-built Confluence Cloud connector's space or CQL filters.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: 'Confluence Cloud On-premises connector configure CQL space filters Microsoft Graph API PowerShell'; read Cloud deployment, service-setup excerpts and Graph externalConnection reference. Source-side search APIs do not configure the Microsoft-built connector; no filter-setting call found.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 28,
-      "where": "controls[1].ui; Governance controls table",
-      "type": "admin-path",
-      "claim": "On-premises filter setup is at Microsoft 365 admin center > Copilot > Connectors > Gallery > Confluence On-premises > Custom setup.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/confluence-onpremises-deployment",
-      "quote": "To customize settings, on the connector page in the admin center, select **Custom setup**.",
-      "severity": "minor",
-      "fix": "Complete the path to the documented filter section: 'Copilot > Connectors > Gallery > Confluence On-premises > Custom setup > Customize content settings', at https://learn.microsoft.com/microsoft-365/copilot/connectors/confluence-onpremises-deployment."
-    },
-    {
-      "n": 29,
-      "where": "controls[1].api; Governance controls table; Open questions",
-      "type": "absence",
-      "claim": "Microsoft has not documented automation for setting the Microsoft-built On-premises connector's space, date or CQL filters.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: 'Confluence Cloud On-premises connector configure CQL space filters Microsoft Graph API PowerShell'; read On-premises deployment and overview, source-setup search excerpts, and Graph externalConnection reference. No operation configuring these connector filters was found.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 30,
-      "where": "Why it matters; Risk assessment; Governance controls",
-      "type": "default",
-      "claim": "By default, indexed results respect users' existing access in Confluence rather than making content visible to everyone.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/confluence-cloud-deployment",
-      "quote": "Only people with access to this data source (default)",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 31,
       "where": "Risk assessment: Data exposure; Governance controls",
-      "type": "applicability",
-      "claim": "The Everyone access setting exposes the connection's indexed data in search results to all users.",
+      "type": "behaviour",
+      "claim": "Choosing Everyone makes indexed data visible to all users; narrowing indexing does not change that access setting.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/confluence-cloud-deployment",
       "quote": "If you choose **Everyone**, indexed data appears in the search results for all users.",
@@ -366,21 +311,32 @@
       "fix": null
     },
     {
-      "n": 32,
+      "n": 27,
       "where": "Risk assessment: Security & identity",
       "type": "behaviour",
-      "claim": "Permission updates synchronize only during full crawls.",
+      "claim": "Identity mapping and the permission model stay as they are.",
+      "status": "unsupported",
+      "source": null,
+      "quote": "Searched: Confluence connector CQL filtering crawl performance identity mapping unchanged actions. Read both deployment pages, On-premises overview and agent release history; they describe current mapping and permissions but do not state this historical comparison.",
+      "severity": "major",
+      "fix": "Remove 'No change. Identity mapping and the permission model stay as they are.' The remaining discussion can describe the documented permission synchronization behavior without claiming an unchanged implementation."
+    },
+    {
+      "n": 28,
+      "where": "Risk assessment: Security & identity",
+      "type": "behaviour",
+      "claim": "Permission changes sync only during full crawls.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/confluence-onpremises-deployment",
       "quote": "Updates to permissions sync only during full crawls.",
-      "severity": null,
-      "fix": null
+      "severity": "minor",
+      "fix": "Replace the permission-sync sentence with: 'The Cloud and On-premises deployment pages say permission changes sync only during full crawls, daily by default. However, the agent release history says version 4.0.7.0 added incremental identity crawling for Confluence On-Premises user and group changes between full crawls.' Add https://learn.microsoft.com/microsoft-365/copilot/connectors/connector-agent-releases to sources; its November 17, 2026 entry states that difference."
     },
     {
-      "n": 33,
+      "n": 29,
       "where": "Risk assessment: Security & identity",
       "type": "default",
-      "claim": "Full crawls run daily, every 24 hours, by default.",
+      "claim": "Full crawls run every 24 hours by default.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/confluence-cloud-deployment",
       "quote": "By default, full crawls run every 24 hours.",
@@ -388,32 +344,32 @@
       "fix": null
     },
     {
-      "n": 34,
-      "where": "Risk assessment: Security & identity",
-      "type": "behaviour",
-      "claim": "Content filters coexist with the connectors' identity mapping and permission settings rather than replacing them.",
+      "n": 30,
+      "where": "Risk assessment: Autonomy & actions",
+      "type": "absence",
+      "claim": "The indexing filters introduce no documented actions against Confluence content.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/confluence-cloud-deployment",
-      "quote": "If you choose **Only people with access to this data source**, search results respect the same permission setup as the data source.",
+      "source": null,
+      "quote": "Searched: Confluence connector CQL filtering crawl performance identity mapping unchanged actions. Read both deployment pages and the November 17 release-note passage: the filters select pages for indexing, with no source-content actions described.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 35,
+      "n": 31,
       "where": "Risk assessment: Change & support; Governance controls; Open questions",
       "type": "behaviour",
-      "claim": "The manage-connections page lists published-connection query string editing specifically for ServiceNow, not Confluence.",
+      "claim": "The manage-connections page lists published-connection query-string editing for ServiceNow only.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-connector",
-      "quote": "Query string (ServiceNow)",
+      "quote": "Query string (ServiceNow) ✔️ Advanced criteria (ServiceNow) ✔️ User mapping (ServiceNow)",
       "severity": null,
       "fix": null
     },
     {
-      "n": 36,
+      "n": 32,
       "where": "Risk assessment: Change & support; Governance controls",
       "type": "behaviour",
-      "claim": "Microsoft's manage-connections guidance says to delete and recreate a connection with an exclusion filter to stop indexing unwanted items.",
+      "claim": "The manage-connections page instructs admins to delete and recreate a connection with an exclusion filter to stop indexing unwanted items.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-connector",
       "quote": "To update this connection, first delete the existing connection and create a new one with a data source exclusion filter that excludes the items you no longer want to index.",
@@ -421,10 +377,10 @@
       "fix": null
     },
     {
-      "n": 37,
+      "n": 33,
       "where": "front matter: licensing.model and notes",
       "type": "licensing",
-      "claim": "The filters are included under the connector's existing Microsoft 365 licensing rather than a separately documented filter entitlement.",
+      "claim": "The filters are included options within the documented synced-connector licensing rather than separately licensed features.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/prerequisites",
       "quote": "Indexing of synced connector data incurs no extra cost for tenants with Microsoft 365 licenses.",
@@ -432,8 +388,19 @@
       "fix": null
     },
     {
-      "n": 38,
-      "where": "front matter: licensing.notes; Cost and licensing",
+      "n": 34,
+      "where": "Cost and licensing: Licence; rationale: cost",
+      "type": "cost",
+      "claim": "Indexing synced connector data incurs no extra cost for tenants with Microsoft 365 licences.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/prerequisites",
+      "quote": "Indexing of synced connector data incurs no extra cost for tenants with Microsoft 365 licenses.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 35,
+      "where": "front matter: licensing.notes; Cost and licensing: Licence",
       "type": "licensing",
       "claim": "Any Microsoft 365 plan covers synced connectors in Microsoft Search.",
       "status": "supported",
@@ -443,21 +410,10 @@
       "fix": null
     },
     {
-      "n": 39,
-      "where": "Cost and licensing: Licence; rationale: cost",
-      "type": "cost",
-      "claim": "The prerequisites page says indexing synced connector data costs nothing extra for tenants with Microsoft 365 licences.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/prerequisites",
-      "quote": "Indexing of synced connector data incurs no extra cost for tenants with Microsoft 365 licenses.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 40,
-      "where": "front matter: licensing.notes; Cost and licensing",
+      "n": 36,
+      "where": "front matter: licensing.notes; Cost and licensing: Licence",
       "type": "licensing",
-      "claim": "The licensing table supports synced connector Copilot grounding with the Microsoft 365 Copilot add-on or Microsoft 365 E7.",
+      "claim": "Synced-connector Copilot grounding requires the Microsoft 365 Copilot add-on or Microsoft 365 E7.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/prerequisites",
       "quote": "| Microsoft 365 + Microsoft 365 Copilot add-on | ✅ | ✅ | ✅ |\n| Microsoft 365 E7 | ✅ | ✅ | ✅ |",
@@ -465,10 +421,10 @@
       "fix": null
     },
     {
-      "n": 41,
+      "n": 37,
       "where": "Cost and licensing: Licence",
       "type": "cost",
-      "claim": "For organizations with Microsoft 365 Copilot licences, connector grounding is included without extra charges.",
+      "claim": "Connector grounding is included without extra charges for organizations with Microsoft 365 Copilot licences.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/prerequisites",
       "quote": "If your organization has Microsoft 365 Copilot licenses, connector grounding in Copilot is included, and no extra charges apply.",
@@ -476,10 +432,10 @@
       "fix": null
     },
     {
-      "n": 42,
+      "n": 38,
       "where": "Cost and licensing: Conflicting statement",
       "type": "licensing",
-      "claim": "The Copilot Search FAQ separately says connectors may require E5, Viva or capacity units depending on indexed data volume and type.",
+      "claim": "The Copilot Search FAQ instead says connectors are licensed separately and may require E5, Viva or capacity units.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/manage/copilot-search-faq",
       "quote": "Microsoft 365 Copilot connectors are licensed separately and may require Microsoft 365 E5, Microsoft Viva, or additional capacity units depending on the volume and type of data being indexed.",
@@ -487,32 +443,32 @@
       "fix": null
     },
     {
-      "n": 43,
+      "n": 39,
+      "where": "Cost and licensing: Meter",
+      "type": "absence",
+      "claim": "Microsoft publishes no meter or separate price specifically for the Confluence indexing filters.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Confluence Copilot connector query filters license price meter CQL; site:learn.microsoft.com/microsoft-365/copilot/connectors \"Confluence\" \"filters\" \"cost\". Read prerequisites, Copilot Search FAQ and both deployment pages; no filter-specific meter or price found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 40,
       "where": "front matter: licensing.notes",
       "type": "absence",
-      "claim": "Microsoft publishes no licence specific to these filters.",
+      "claim": "Microsoft publishes no separate licence specifically for the filters.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: 'Confluence Copilot connector query filters licensing price meter CQL'; read connector prerequisites, both Confluence deployment pages and Copilot Search FAQ. Product-level licences are stated; no filter-specific licence was found.",
+      "quote": "Searched: Confluence Copilot connector query filters license price meter CQL. Read connector prerequisites, its licensing matrix, Copilot Search FAQ and both deployment pages; no separate filter licence found.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 44,
-      "where": "Cost and licensing: Meter; rationale: cost",
-      "type": "absence",
-      "claim": "Microsoft publishes no meter or separate price for the filters themselves.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: 'Confluence Copilot connector query filters licensing price meter CQL'; read prerequisites licensing and cost passages, Copilot Search FAQ and both deployment pages. No filter-specific meter or price was found.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 45,
-      "where": "Scope: Roles; Governance controls",
+      "n": 41,
+      "where": "Scope: Roles; Governance controls; rationale: impact",
       "type": "role",
-      "claim": "The connector prerequisites specify the AI administrator role to configure and deploy Copilot connectors.",
+      "claim": "The prerequisites page requires an AI administrator to configure and deploy connectors.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/prerequisites",
       "quote": "To configure and deploy Copilot connectors, you must be an AI administrator in the Microsoft 365 admin center.",
@@ -520,10 +476,10 @@
       "fix": null
     },
     {
-      "n": 46,
+      "n": 42,
       "where": "Scope: Roles",
       "type": "role",
-      "claim": "The deployment prerequisites name Confluence admins for source-side setup.",
+      "claim": "The Confluence deployment guides identify a Confluence admin for source-side configuration.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/prerequisites",
       "quote": "for prebuilt synced connectors (such as Google Drive, Confluence, ServiceNow), you must have admin access to the external service (Google Workspace Super Admin, Confluence Admin).",
@@ -531,10 +487,10 @@
       "fix": null
     },
     {
-      "n": 47,
+      "n": 43,
       "where": "Scope: On-premises prerequisites",
       "type": "behaviour",
-      "claim": "The On-premises connector requires Confluence version 8.0 or higher.",
+      "claim": "The On-premises connector requires Confluence 8.0 or higher.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/confluence-onpremises-deployment",
       "quote": "Confirm that your Confluence version is 8.0 or higher.",
@@ -542,21 +498,21 @@
       "fix": null
     },
     {
-      "n": 48,
+      "n": 44,
       "where": "Scope: On-premises prerequisites; Risk assessment: Change & support",
       "type": "behaviour",
-      "claim": "The On-premises connector uses a Graph connector agent installed on a Windows computer on the Confluence server's network.",
+      "claim": "The Microsoft Graph connector agent runs on a Windows computer on the same network as the Confluence server.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/confluence-onpremises-deployment",
-      "quote": "Install the [Microsoft Graph connector agent](connector-agent) on a Windows computer on the same network as the Confluence server.",
+      "quote": "Install the Microsoft Graph connector agent on a Windows computer on the same network as the Confluence server.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 49,
+      "n": 45,
       "where": "Governance guidance: Before rollout",
       "type": "admin-path",
-      "claim": "Connections can be listed under Microsoft 365 admin center > Copilot > Connectors > Your Connections.",
+      "claim": "Existing connections can be found under Microsoft 365 admin center > Copilot > Connectors > Your Connections.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-connector",
       "quote": "Go to **Copilot** > **Connectors** > **Your Connections**.",
@@ -564,10 +520,10 @@
       "fix": null
     },
     {
-      "n": 50,
+      "n": 46,
       "where": "Governance guidance: At rollout",
-      "type": "admin-path",
-      "claim": "Rollout to limited audience allows testing a connector with selected users and groups before broader rollout.",
+      "type": "behaviour",
+      "claim": "Rollout to limited audience lets admins specify users and groups for a limited connector deployment.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/confluence-cloud-deployment",
       "quote": "To roll out to a limited audience, choose the toggle next to **Rollout to limited audience** and specify the users and groups to roll the connector out to.",
@@ -575,32 +531,65 @@
       "fix": null
     },
     {
-      "n": 51,
+      "n": 47,
       "where": "Governance guidance: After rollout",
       "type": "behaviour",
-      "claim": "Your Connections displays connection state.",
+      "claim": "Your Connections displays connection state and last successful sync time.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-connector",
-      "quote": "You can view the connection state for your deployed connectors on the **Your Connections** tab in the admin center.",
+      "quote": "You can view the connection state for your deployed connectors on the **Your Connections** tab in the admin center.\n\n**Last sync time** indicates when the last successful crawl happened.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 48,
+      "where": "controls[0].ui; Governance controls table",
+      "type": "admin-path",
+      "claim": "Cloud filters are at Copilot > Connectors > Connectors > Gallery > Confluence Cloud > Custom setup > Include or exclude data.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/confluence-cloud-deployment",
+      "quote": "Choose the **Connectors** tab, and in the left pane, choose **Gallery**.\n\n### Customize content settings\n\n#### Include or exclude data",
+      "severity": "minor",
+      "fix": "Insert the documented content-settings heading in both copies of the path: 'Copilot > Connectors > Connectors > Gallery > Confluence Cloud > Custom setup > Customize content settings > Include or exclude data'."
+    },
+    {
+      "n": 49,
+      "where": "controls[0].api; Governance controls table; Open questions",
+      "type": "absence",
+      "claim": "No API or PowerShell operation is documented for setting the Microsoft-built Confluence Cloud connection's indexing filters.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Confluence Cloud On-premises Copilot connector CQL space filters Microsoft Graph API PowerShell configure; \"Confluence Cloud\" \"filter\" \"PowerShell\" \"Graph\". Read Cloud deployment, externalConnection and Cloud source-setup excerpts; source-query APIs do not set connector filters.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 50,
+      "where": "controls[1].ui; Governance controls table",
+      "type": "admin-path",
+      "claim": "On-premises filters are reached through Copilot > Connectors > Gallery > Confluence On-premises > Custom setup.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/confluence-onpremises-deployment",
+      "quote": "Select the **Gallery** tab.\n\nTo customize settings, on the connector page in the admin center, select **Custom setup**.\n\n### Customize content settings",
+      "severity": "minor",
+      "fix": "Complete both copies of the path with the documented filter section: 'Copilot > Connectors > Gallery > Confluence On-premises > Custom setup > Customize content settings'."
+    },
+    {
+      "n": 51,
+      "where": "controls[1].api; Governance controls table; Open questions",
+      "type": "absence",
+      "claim": "No API or PowerShell operation is documented for setting the Microsoft-built Confluence On-premises connection's indexing filters.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Confluence Cloud On-premises Copilot connector CQL space filters Microsoft Graph API PowerShell configure; \"Confluence On-premises\" \"CQL\" \"API\" configure. Read On-premises deployment and externalConnection; listed crawl endpoints read source content, not configure filters.",
       "severity": null,
       "fix": null
     },
     {
       "n": 52,
-      "where": "Governance guidance: After rollout",
+      "where": "controls[].note; Governance controls; Governance guidance: At rollout",
       "type": "behaviour",
-      "claim": "Last sync time reports the last successful crawl.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-connector",
-      "quote": "**Last sync time** indicates when the last successful crawl happened.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 53,
-      "where": "controls[0].note; controls[1].note; Governance controls",
-      "type": "applicability",
-      "claim": "Filters govern the content indexed by an individual connection and are configured in that connector's Custom setup.",
+      "claim": "The filters are configured per connection inside Custom setup.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/confluence-cloud-deployment",
       "quote": "You can customize the default values for the Confluence Cloud connector settings. To customize settings, on the connector page in the admin center, choose **Custom setup**.",
@@ -608,30 +597,41 @@
       "fix": null
     },
     {
-      "n": 54,
-      "where": "Governance controls: externalConnection",
+      "n": 53,
+      "where": "Governance controls",
       "type": "absence",
-      "claim": "The Graph externalConnection resource has no property for configuring these Confluence connector filters.",
+      "claim": "The Microsoft Graph externalConnection resource documents no property for these Confluence indexing filters.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: 'Confluence Cloud On-premises connector configure CQL space filters Microsoft Graph API PowerShell'; read externalConnection v1.0 properties and JSON. activitySettings, configuration, connectorId, contentCategory, description, id, name, searchSettings and state contain no Confluence filter.",
+      "quote": "Searched: Confluence Cloud On-premises Copilot connector CQL space filters Microsoft Graph API PowerShell configure. Read the full externalConnection v1.0 properties and JSON representation: no Confluence, CQL, space-filter or date-filter property.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 55,
+      "n": 54,
       "where": "Governance guidance: Before rollout and At rollout; Governance controls table",
       "type": "consistency",
-      "claim": "The checklist names access permissions and limited-audience rollout controls that have no corresponding controls-table rows.",
+      "claim": "Every control the governance checklist asks administrators to review or use is represented in the controls table.",
       "status": "contradicted",
       "source": "page",
-      "quote": "note each one's access permission setting; Use Rollout to limited audience; the table contains only Cloud and On-premises indexing-filter controls.",
+      "quote": "Checklist: 'note each one's access permission setting' and 'Use Rollout to limited audience'. The controls table has only Cloud and On-premises indexing-filter rows.",
       "severity": "minor",
-      "fix": "The checklist's access-permission review and Rollout to limited audience steps have no corresponding table rows. Remove those two checklist instructions to make the checklist match the existing table."
+      "fix": "Remove 'and note each one's access permission setting' from the first Before rollout bullet and remove the Rollout to limited audience bullet under At rollout. Those checklist controls have no corresponding table rows."
+    },
+    {
+      "n": 55,
+      "where": "Why it matters",
+      "type": "behaviour",
+      "claim": "Narrowing the index cuts what each crawl has to process.",
+      "status": "unsupported",
+      "source": null,
+      "quote": "Searched: Confluence connector CQL filtering crawl performance identity mapping unchanged actions. Read both deployment guides, November 17 release-note excerpts and agent release history; none states that narrowing the index reduces processing in each crawl.",
+      "severity": "major",
+      "fix": "Remove 'Narrowing the index also cuts what each crawl has to process.' The sources establish indexing scope, not reduced processing for every crawl."
     }
   ],
   "precheck": {
-    "at": "2026-11-27T08:23:05.257Z",
+    "at": "2026-12-02T20:10:36.382Z",
     "summary": {
       "links": 9,
       "unreachable": 0,
@@ -724,5 +724,12 @@
     ],
     "roadmapDrift": []
   },
-  "history": []
+  "history": [
+    {
+      "date": "2026-11-27",
+      "status": "verified-with-gaps",
+      "version": 1,
+      "model": "gpt-6.1-sol"
+    }
+  ]
 }

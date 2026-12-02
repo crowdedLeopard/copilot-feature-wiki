@@ -83,15 +83,17 @@ changes:
     note: "New briefing: Capture in Copilot Notebooks on OneNote for iPhone, with the mobile Capture Cloud Policy setting, licence terms and consent rules."
   - date: "2026-11-28"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 68 statements not yet confirmed"
+  - date: "2026-12-02"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 73 statements not yet confirmed"
 version: 1
 verification:
   status: "verified-with-gaps"
-  date: "2026-11-28"
+  date: "2026-12-02"
   version: 1
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 68
-  confirmed: 68
+  claims: 73
+  confirmed: 73
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -199,8 +201,8 @@ cost: Low. Microsoft's Capture article requires a Microsoft Copilot license for 
 impact: Medium. Copilot Notebooks users on OneNote for iPhone and iPad notice it, and so do the colleagues and visitors whose conversations they transcribe.
 -->
 
-<!-- verifier-findings (2026-11-28, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-02, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[1].note; Governance controls; Open questions / applicability: Learn does not explicitly say the general Pages and Notebooks policy governs Capture. | Found: Copilot Pages and Copilot Notebooks check the following Cloud Policy settings: Create and view Copilot Pages and Copilot Notebooks | Fix: Replace 'Learn does not say this setting governs Capture' in controls[1].note and its rendered counterpart with 'Copilot Pages and Copilot Notebooks check this Cloud Policy setting.' The admin page documents that general reach; keep the narrower question about whether disabling it removes the OneNote Capture button. | Source: https://learn.microsoft.com/microsoft-365/loop/cpcn-admin-configuration
+- [supported, minor] controls[1].note; Governance controls / applicability / applicability: The general Pages and Notebooks policy is documented, but the row says Learn does not say it governs Capture. | Found: Copilot Pages and Copilot Notebooks check the following Cloud Policy settings: - Create and view Copilot Pages and Copilot Notebooks | Fix: Replace 'Learn does not say this setting governs Capture' in controls[1].note and the rendered note with 'Copilot Pages and Copilot Notebooks check this Cloud Policy setting.' Keep the narrower statement that the admin page does not mention Capture and the question about whether disabling this policy removes the OneNote Capture button. | Source: https://learn.microsoft.com/microsoft-365/loop/cpcn-admin-configuration
 -->

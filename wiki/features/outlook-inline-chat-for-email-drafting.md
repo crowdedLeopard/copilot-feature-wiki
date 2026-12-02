@@ -109,15 +109,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 67 statements not yet confirmed"
   - date: "2026-12-01"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 63 statements not yet confirmed"
+  - date: "2026-12-02"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 61 statements not yet confirmed"
 version: 3
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-01"
+  date: "2026-12-02"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 63
-  confirmed: 63
+  claims: 61
+  confirmed: 61
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -223,8 +225,9 @@ cost: Low. Microsoft's Copilot overview lists Outlook email drafting among Micro
 impact: Medium. Users who draft email with Copilot in Outlook on the web notice a new inline chat in compose; other users and other Outlook clients are not named in the roadmap item.
 -->
 
-<!-- verifier-findings (2026-12-01, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-02, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Governance controls: first paragraph / applicability: Manage Copilot Chat says the Integrated Apps block affects the Microsoft Copilot app, Teams, Outlook and Copilot Chat on the web. | Found: This setting blocks Copilot in the Microsoft Copilot app, Teams, Outlook, and Copilot Chat on the web for all users. | Fix: Append: 'Microsoft guidance differs on Teams: the Integrated Apps article says the app is blocked only in the Microsoft Copilot application and Outlook, while Teams continues to honor its Teams admin center settings (https://learn.microsoft.com/microsoft-365/admin/manage/teams-apps-work-on-outlook-and-m365#how-to-block-an-app).' | Source: https://learn.microsoft.com/copilot/manage/manage-copilot-chat
+- [supported, minor] Risk assessment: Data exposure / behaviour: The overview says the two Basic experiences cannot use organisational data through Microsoft Graph. | Found: Copilot Chat (Basic) and Microsoft 365 Copilot (Basic) can't use organizational data via Microsoft Graph when interacting with Copilot Chat. | Fix: After the overview's Basic/Premium comparison, add: 'Microsoft documentation differs on Outlook work-data access: the July 1, 2026 Copilot release notes say affected Outlook users gain reasoning over their inbox, calendar, meetings and other enterprise data without requiring a Microsoft 365 Copilot licence (https://learn.microsoft.com/microsoft-365/copilot/release-notes#july-01,-2026). Neither source identifies the data scope of this new inline chat.' | Source: https://learn.microsoft.com/copilot/plan/copilot-overview
+- [supported, minor] Governance controls: first paragraph after table / applicability: Manage Copilot Chat says the block covers the Microsoft Copilot app, Teams, Outlook and Copilot Chat on the web. | Found: This setting blocks Copilot in the Microsoft Copilot app, Teams, Outlook, and Copilot Chat on the web for all users. | Fix: Append: 'Microsoft guidance differs on Teams: the Integrated Apps article says the app is blocked only in the Microsoft Copilot application and Outlook, while Teams continues to honor its Teams admin center settings (https://learn.microsoft.com/microsoft-365/admin/manage/teams-apps-work-on-outlook-and-m365#how-to-block-an-app).' | Source: https://learn.microsoft.com/copilot/manage/manage-copilot-chat
 -->

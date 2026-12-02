@@ -83,15 +83,17 @@ changes:
     note: "Corrected three unsupported statements: removed the claim that Copilot chooses attendees, and reworded the data-exposure bullets on whose calendars are read and who receives drafted agendas."
   - date: "2026-11-27"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 57 statements not yet confirmed"
+  - date: "2026-12-02"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 56 statements not yet confirmed"
 version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-11-27"
+  date: "2026-12-02"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 57
-  confirmed: 57
+  claims: 56
+  confirmed: 56
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -192,9 +194,9 @@ cost: Low. The only cost the sources show is admin and help desk time; which lic
 impact: Medium. Meeting organisers who use Copilot Chat notice it, and so do the colleagues and room mailboxes that receive the invitations it sends.
 -->
 
-<!-- verifier-findings (2026-11-27, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-02, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Why it matters / behaviour: Microsoft's government-cloud overview says Copilot operates entirely within the customer's US government cloud tenant. | Found: Microsoft Copilot is available in GCC, GCC High, and DoD, and operates entirely within the customer's U.S. government cloud tenant. | Fix: Attribute this assurance explicitly to the government-cloud overview and add: 'Microsoft separately documents an optional exception for non-federal GCC customers: enabling Anthropic models processes Customer Data outside the government cloud.' Cite https://learn.microsoft.com/copilot/implement/anthropic-non-federal-gcc, which says: 'When enabled, these Anthropic AI models process Customer Data outside Microsoft’s FedRAMP-authorized U.S. Government cloud.' | Source: https://learn.microsoft.com/copilot/plan/gov-overview
-- [supported, minor] Why it matters / behaviour: Microsoft's government-cloud overview says prompts, responses and generated content stay in the government cloud. | Found: Prompts, responses, and generated content stay in the government cloud. | Fix: Keep this statement attributed to the overview, alongside the optional non-federal GCC Anthropic exception, rather than as an unconditional guarantee. Cite https://learn.microsoft.com/copilot/implement/anthropic-non-federal-gcc, which states: 'If you choose to enable Anthropic models, Customer Data will be processed in commercial environments.' | Source: https://learn.microsoft.com/copilot/plan/gov-overview
+- [supported, minor] Why it matters / behaviour: Microsoft's government-cloud overview says Copilot operates entirely within the customer's US government cloud tenant. | Found: Microsoft Copilot is available in GCC, GCC High, and DoD, and operates entirely within the customer's U.S. government cloud tenant. | Fix: Attribute the assurance explicitly to the government-cloud overview and add: 'Microsoft separately documents an optional exception for non-federal GCC customers: enabling Anthropic models processes Customer Data outside the government cloud.' Cite https://learn.microsoft.com/copilot/implement/anthropic-non-federal-gcc, which says: 'When enabled, these Anthropic AI models process Customer Data outside Microsoft’s FedRAMP-authorized U.S. Government cloud.' | Source: https://learn.microsoft.com/copilot/plan/gov-overview
+- [supported, minor] Why it matters / behaviour: Microsoft's government-cloud overview says prompts, responses and generated content stay in the government cloud. | Found: Prompts, responses, and generated content stay in the government cloud. | Fix: Keep this statement attributed to the government-cloud overview alongside the optional non-federal GCC Anthropic exception, rather than as an unconditional guarantee. Cite https://learn.microsoft.com/copilot/implement/anthropic-non-federal-gcc, which states: 'If you choose to enable Anthropic models, Customer Data will be processed in commercial environments.' | Source: https://learn.microsoft.com/copilot/plan/gov-overview
 -->

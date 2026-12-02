@@ -101,15 +101,17 @@ changes:
     note: "Corrected licensing: Copilot Search is included with the Microsoft Copilot licence and not with Copilot Chat; narrowed the undocumented-sources statement and reworded who governs transcript access."
   - date: "2026-11-27"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 57 statements not yet confirmed"
+  - date: "2026-12-02"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 55 statements not yet confirmed"
 version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-11-27"
+  date: "2026-12-02"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 57
-  confirmed: 57
+  claims: 55
+  confirmed: 55
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -202,9 +204,9 @@ cost: Low. The feature is listed in the Microsoft 365 Copilot release notes with
 impact: Medium. Copilot users notice that meeting searches now match chat and transcript text; administrators and other users see no change.
 -->
 
-<!-- verifier-findings (2026-11-27, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-02, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Governance guidance: Before rollout, transcription checklist / admin-path: The transcription-policy checklist sends administrators to Teams admin center > Meetings > Meeting policies. | Found: In the left navigation of the Teams admin center, go to Meetings > Meeting policies. Select the policy that you want to edit or create a new one. Toggle Transcription On or Off. | Fix: Complete the parenthetical checklist route as 'Teams admin center > Meetings > Meeting policies > policy > Transcription', matching controls[1].ui and https://learn.microsoft.com/microsoftteams/meeting-transcription-captions. | Source: https://learn.microsoft.com/microsoftteams/meeting-transcription-captions
-- [supported, minor] Governance guidance: Before rollout, licence checklist / admin-path: The licence-assignment checklist sends administrators to Microsoft 365 admin center > Billing > Licenses. | Found: In the admin center, go to the Billing > Licenses page. Select a product. On the product details page, select Assign licenses. | Fix: Complete the licence-inspection checklist route as 'Microsoft 365 admin center > Billing > Licenses > product', reaching the product's assignments as documented at https://learn.microsoft.com/microsoft-365/admin/manage/assign-licenses-to-users. | Source: https://learn.microsoft.com/microsoft-365/admin/manage/assign-licenses-to-users
+- [supported, minor] Governance guidance: Before rollout, transcription checklist / admin-path: The transcription checklist directs administrators to Teams admin center > Meetings > Meeting policies. | Found: Select the policy that you want to edit or create a new one. | Fix: Complete the checklist parenthetical as 'Teams admin center > Meetings > Meeting policies > policy > Transcription', matching controls[1].ui and https://learn.microsoft.com/microsoftteams/meeting-transcription-captions. | Source: https://learn.microsoft.com/microsoftteams/meeting-transcription-captions
+- [supported, minor] Governance guidance: Before rollout, licence checklist / admin-path: The licence-inspection checklist directs administrators to Microsoft 365 admin center > Billing > Licenses. | Found: On the **Licenses** page, assignments are displayed based on how the license was applied: | Fix: Complete the checklist parenthetical as 'Microsoft 365 admin center > Billing > Licenses > product', reaching that product's assignments as documented at https://learn.microsoft.com/microsoft-365/admin/manage/assign-licenses-to-users. | Source: https://learn.microsoft.com/microsoft-365/admin/manage/assign-licenses-to-users
 -->

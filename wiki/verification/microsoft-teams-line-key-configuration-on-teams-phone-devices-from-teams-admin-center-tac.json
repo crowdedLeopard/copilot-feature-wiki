@@ -1,0 +1,721 @@
+{
+  "slug": "microsoft-teams-line-key-configuration-on-teams-phone-devices-from-teams-admin-center-tac",
+  "roadmapId": 493320,
+  "title": "Microsoft Teams: configure line keys on Teams phones from the Teams admin center",
+  "status": "verified-with-gaps",
+  "date": "2026-12-02",
+  "version": 1,
+  "model": "gpt-6.1-sol",
+  "engine": "copilot",
+  "attempts": 0,
+  "standard": "8d9ea11d6387",
+  "writerStandard": "09a7e0bf2292",
+  "verifierVerdict": "pass",
+  "notes": [],
+  "hold": null,
+  "counts": {
+    "claims": 55,
+    "confirmed": 53,
+    "unconfirmed": 1,
+    "contradicted": 1,
+    "blocker": 0,
+    "major": 1,
+    "minor": 5
+  },
+  "summary": "The briefing passes: Microsoft documentation supports the configuration paths, licences, software requirement and dependency on Allow admin override. Remove the unsupported assurance about sign-in, narrow the summary to admin-assigned keys, and make the small citation and checklist corrections identified below.",
+  "claims": [
+    {
+      "n": 1,
+      "where": "summary; What's changing; Governance controls",
+      "type": "behaviour",
+      "claim": "Administrators can centrally configure line keys on personal and common area Teams-certified phones through Teams admin center configuration profiles.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/phones/configuring-line-keys-tac",
+      "quote": "Admins can centrally configure these keys via TAC for both Common Area Phones (CAP) and personal Teams phones.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 2,
+      "where": "front matter: defaultState; summary; Why it matters; rationale: risk and impact",
+      "type": "default",
+      "claim": "The admin-configured layout is admin-opt-in and appears after a profile is applied, expressed in the summary as 'Nothing appears on a phone until a profile with line keys is applied.'",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/phones/configuring-line-keys-tac",
+      "quote": "After the configuration profile is applied to the chosen devices, assigned and configured line keys should appear on the device.",
+      "severity": "minor",
+      "fix": "Keep defaultState as admin-opt-in, but replace the summary's second sentence with 'Admin-assigned line keys appear after a profile with line keys is applied.' The troubleshooting page also documents automatically synced and locally configured keys."
+    },
+    {
+      "n": 3,
+      "where": "front matter: licensing.notes; Cost and licensing",
+      "type": "licensing",
+      "claim": "The configuration is available for common area phones with a Teams Shared Device License.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/phones/configuring-line-keys-tac",
+      "quote": "The configuration is available for both common area phones, with a Teams Shared Device License and personal phones, with a Teams Phone License",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 4,
+      "where": "front matter: licensing.notes; Cost and licensing",
+      "type": "licensing",
+      "claim": "The configuration is available for personal phones with a Teams Phone License.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/phones/configuring-line-keys-tac",
+      "quote": "The configuration is available for both common area phones, with a Teams Shared Device License and personal phones, with a Teams Phone License",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 5,
+      "where": "front matter: licensing.model",
+      "type": "licensing",
+      "claim": "The feature's entitlement model is included in the named phone licences.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/phones/configuring-line-keys-tac",
+      "quote": "The configuration is available for both common area phones, with a Teams Shared Device License and personal phones, with a Teams Phone License",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 6,
+      "where": "Cost and licensing: Meter",
+      "type": "absence",
+      "claim": "The feature's Learn page documents no meter for line key configuration.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Teams phones line key configuration pricing meter license Teams Phone Shared Device'; opened Configuring Line Keys from Teams Admin Center (TAC) in full. It names licences but no meter.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 7,
+      "where": "front matter: licensing.notes; Cost and licensing",
+      "type": "absence",
+      "claim": "No separate price for line key configuration is published.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Teams phones line key configuration pricing meter license Teams Phone Shared Device'; opened Configuring Line Keys from Teams Admin Center (TAC) and Plan your deployment for Teams Phones. No separate configuration price was found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 8,
+      "where": "What's changing; Scope: Devices",
+      "type": "availability",
+      "claim": "Both touch and non-touch Teams phones support line key configuration through TAC.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/phones/configuring-line-keys-tac",
+      "quote": "Line key configuration is supported on: ... Touch and non-touch Teams phone devices",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 9,
+      "where": "What's changing; Scope: Devices",
+      "type": "availability",
+      "claim": "Sidecars support line key configuration through TAC.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/phones/configuring-line-keys-tac",
+      "quote": "Which devices support line key configuration through TAC? ... Sidecars",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 10,
+      "where": "Cost and licensing; Scope: Software; Governance guidance: Before rollout",
+      "type": "availability",
+      "claim": "TAC line key configuration requires Teams Phone App 1449/1.0.94.2025443703 or later.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/phones/configuring-line-keys-tac",
+      "quote": "App version requirements ... Teams Phone App: 1449/1.0.94.2025443703 or later",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 11,
+      "where": "What's changing; Governance guidance: At rollout",
+      "type": "behaviour",
+      "claim": "Device Profile Template supports configuration by phone or sidecar model.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/phones/configuring-line-keys-tac",
+      "quote": "If you enable Device Profile Template, use the Phones tab to configure line keys on touch and non-touch devices and Sidecar tab for connected sidecar devices. ... Using the drop-down choose the device or sidecar model",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 12,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "For a selected touch-device model, assignable keys include directory contacts or PSTN numbers, shared lines and call queues.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/phones/configuring-line-keys-tac",
+      "quote": "If the model chosen is a touch device, contact (directory contact or a PSTN number), shared line, and call queues are available to be assigned.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 13,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "For a selected non-touch-device model, only contacts, including directory contacts or PSTN numbers, can be assigned.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/phones/configuring-line-keys-tac",
+      "quote": "If the model chosen is a nontouch device, only contact (directory contact or a PSTN number) are available to be assigned.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 14,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "Sidecars connected to touch devices accept contact, shared-line and call-queue assignments.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/phones/configuring-line-keys-tac",
+      "quote": "For sidecars connected to touch devices, contact (directory contact or a PSTN number), shared line, and call queues are available to be assigned.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 15,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "Assigning a contact to a line key does not save it as a speed dial in the user's contacts.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/phones/configuring-line-keys-tac",
+      "quote": "Assigning a contact to a line key does not save it as a speed dial in the user contact directory",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 16,
+      "where": "controls[0].note; What's changing; Governance controls",
+      "type": "applicability",
+      "claim": "Allow admin override must be enabled for admin-configured line keys to apply.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/phones/configuring-line-keys-tac",
+      "quote": "For Line keys to be assigned or configured via Teams Admin Center (TAC), the Allow admin override must be enabled.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 17,
+      "where": "controls[2].note; What's changing",
+      "type": "default",
+      "claim": "Learn describes Allow admin override as on by default for the personal and common area phones covered by the configuration instructions.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/phones/configuring-line-keys-tac",
+      "quote": "For common area phones, verify if Allow admin override and Hide unassigned line keys are enabled and ON by default. ... For personal phones, verify if Allow admin override is enabled and ON by default.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 18,
+      "where": "What's changing; Why it matters; Risk assessment: Change & support",
+      "type": "behaviour",
+      "claim": "Admin configurations take precedence over user-configured keys when Allow admin override is on.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/phones/configuring-line-keys-tac",
+      "quote": "if the Allow admin override toggle is OFF, users can configure line keys directly on the device. If ON, admin configurations take precedence.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 19,
+      "where": "controls[0].ui; Governance controls table",
+      "type": "admin-path",
+      "claim": "The configuration path is Teams admin center > Teams Devices > Phones > Configuration Profile > Add Profile > Line Keys > Configure line keys.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/phones/configuring-line-keys-tac",
+      "quote": "Go to Teams Devices > Phones > Configuration Profile > Add Profile. ... Scroll to the Line Keys section. ... Toggle Configure line keys to ON.",
+      "severity": "minor",
+      "fix": "Keep the cited feature-specific path. Add this note: 'The Manage Teams phones page instead labels profile creation Teams Devices > Phone > Configuration profiles > Add.' That differing path is documented at https://learn.microsoft.com/microsoftteams/phones/manage-teams-phones."
+    },
+    {
+      "n": 20,
+      "where": "controls[0].api; Governance controls",
+      "type": "absence",
+      "claim": "Microsoft documents no PowerShell or Graph operation that sets these line key assignments.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'site:learn.microsoft.com/powershell/module/microsoftteams line keys phone configuration profile' and 'Microsoft Graph Teams device assign configuration profile update line keys Allow admin override API'; opened New-CsTeamsIPPhonePolicy and teamworkDeviceConfiguration.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 21,
+      "where": "controls[1].ui; Governance controls table; Governance guidance: At rollout",
+      "type": "admin-path",
+      "claim": "A phone configuration profile is assigned using Teams admin center > Teams Devices > Phones > device > Assign configuration.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/phones/manage-teams-phones",
+      "quote": "In the left navigation, go to Teams Devices > Phones. ... Select one or more devices, and then Select Assign configuration.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 22,
+      "where": "controls[1].api; Governance controls",
+      "type": "absence",
+      "claim": "Microsoft documents no PowerShell or Graph operation that assigns TAC phone configuration profiles.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Teams phones line keys configuration profile PowerShell Microsoft Graph assign configuration Allow admin override'; 'Microsoft Graph Teams device assign configuration profile update line keys Allow admin override API'. Read Manage Teams phones and teamworkDeviceConfiguration.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 23,
+      "where": "controls[2].ui; Governance controls table; Governance guidance: At rollout",
+      "type": "admin-path",
+      "claim": "The phone setting is Device Settings > Admin Settings > Calling > Line Keys settings > Allow admin override.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/troubleshoot/microsoftteams/teams-rooms-and-devices/line-keys-issues-teams-phones",
+      "quote": "On the phone, open Device Settings. ... Open Admin Settings. ... Open Calling > Line Keys settings. ... Turn on Allow admin override.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 24,
+      "where": "controls[2].api",
+      "type": "absence",
+      "claim": "No automation operation for Allow admin override is documented.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'site:learn.microsoft.com \"Allow admin override\" \"PowerShell\"'; 'Microsoft Graph Teams device assign configuration profile update line keys Allow admin override API'. Read the line-key troubleshooting page, New-CsTeamsIPPhonePolicy and teamworkDeviceConfiguration.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 25,
+      "where": "controls[0].note; Risk assessment: Security & identity; Scope: Roles; Governance controls",
+      "type": "role",
+      "claim": "Teams Service admin is a documented role for changing phone device configuration.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/phones/manage-teams-phones",
+      "quote": "To manage your phones, such as change device configuration ... you need to be assigned one of the following Microsoft 365 admin roles: ... Teams Service admin",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 26,
+      "where": "controls[0].note; Risk assessment: Security & identity; Scope: Roles; Governance controls",
+      "type": "role",
+      "claim": "Teams Device admin is a documented role for changing phone device configuration.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/phones/manage-teams-phones",
+      "quote": "To manage your phones, such as change device configuration ... you need to be assigned one of the following Microsoft 365 admin roles: ... Teams Device admin",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 27,
+      "where": "front matter: status; What's changing",
+      "type": "record",
+      "claim": "The roadmap status is Launched.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"status\": \"Launched\", \"statusKey\": \"launched\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 28,
+      "where": "front matter: targetDate; What's changing",
+      "type": "record",
+      "claim": "The roadmap target is January CY2026.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"targetDate\": \"January CY2026\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 29,
+      "where": "front matter: releasePhase",
+      "type": "record",
+      "claim": "The release phase is General Availability.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"releasePhase\": [\"General Availability\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 30,
+      "where": "front matter: clouds; Scope: Clouds; Open questions",
+      "type": "record",
+      "claim": "The roadmap lists Worldwide (Standard Multi-Tenant), GCC High and DoD.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\", \"GCC High\", \"DoD\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 31,
+      "where": "front matter: platforms; Scope: Platforms",
+      "type": "record",
+      "claim": "The roadmap platform is Teams and Surface Devices.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"platforms\": [\"Teams and Surface Devices\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 32,
+      "where": "front matter: previewDate",
+      "type": "record",
+      "claim": "The record provides no preview date.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"previewDate\": null",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 33,
+      "where": "What's changing; Open questions",
+      "type": "record",
+      "claim": "The roadmap lists speed dial, shared line, collaborative call delegation and call transfers as supported scenarios.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Scenarios supported include speed dial, shared line, collaborative call delegation, and call transfers.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 34,
+      "where": "What's changing",
+      "type": "record",
+      "claim": "The roadmap description says rollout was paused and would begin in 2026.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "This item's rollout was paused and will begin in 2026.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 35,
+      "where": "What's changing; Open questions",
+      "type": "behaviour",
+      "claim": "The troubleshooting page says supported options vary by model and can include circular delegation, blind transfer and consult transfer.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/troubleshoot/microsoftteams/teams-rooms-and-devices/line-keys-issues-teams-phones",
+      "quote": "Supported line key assignments vary by phone model. Supported options can include speed dial, shared line, circular delegation, call queue, blind transfer, and consult transfer.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 36,
+      "where": "Why it matters; Governance guidance: After rollout",
+      "type": "behaviour",
+      "claim": "Line keys configured only on the device do not persist after sign-out, sign-in or a factory reset.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/troubleshoot/microsoftteams/teams-rooms-and-devices/line-keys-issues-teams-phones",
+      "quote": "Line keys that you configure only on the device don't persist after sign-out, sign-in, or a factory reset.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 37,
+      "where": "Why it matters",
+      "type": "behaviour",
+      "claim": "Microsoft recommends TAC configuration to preserve assignments across sign-out and sign-in cycles.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/troubleshoot/microsoftteams/teams-rooms-and-devices/line-keys-issues-teams-phones",
+      "quote": "To keep line key assignments across sign-out and sign-in cycles, configure line keys from Teams admin center instead of configuring them only on the device.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 38,
+      "where": "Why it matters; Risk assessment: Change & support",
+      "type": "behaviour",
+      "claim": "Admin-defined keys take precedence over auto-synced speed dials in admin-configured positions.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/troubleshoot/microsoftteams/teams-rooms-and-devices/line-keys-issues-teams-phones",
+      "quote": "the admin-defined line key configuration takes precedence over auto-synced speed dials in the positions that the admin configures.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 39,
+      "where": "Risk assessment: Change & support",
+      "type": "behaviour",
+      "claim": "Microsoft advises leaving positions unassigned to retain auto-synced speed dials alongside admin-defined keys.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/troubleshoot/microsoftteams/teams-rooms-and-devices/line-keys-issues-teams-phones",
+      "quote": "If you want auto-synced speed dials and admin-defined line keys on the same device, configure only the positions that you want to control in Teams admin center and leave the remaining positions unassigned.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 40,
+      "where": "Risk assessment: Data exposure; Governance guidance: Before rollout; rationale: risk",
+      "type": "applicability",
+      "claim": "Shared-line keys apply only to phones signed in with boss or delegate accounts associated with that shared line.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/phones/configuring-line-keys-tac",
+      "quote": "Line key configuration for a shared line is only applicable to phone devices signed in with boss or delegate accounts associated with that specific shared line.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 41,
+      "where": "Risk assessment: Data exposure; Governance guidance: Before rollout; rationale: risk",
+      "type": "applicability",
+      "claim": "Call-queue key configuration applies only to phones signed in with accounts possessing the required queue permissions.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/phones/configuring-line-keys-tac",
+      "quote": "line key configuration for a call queue can only be applied to devices signed in with accounts possessing the required permissions for the call queue.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 42,
+      "where": "Risk assessment: Security & identity",
+      "type": "behaviour",
+      "claim": "The feature makes no change to sign-in.",
+      "status": "unsupported",
+      "source": null,
+      "quote": "Searched: 'Teams phone line keys sign in authentication change contacts pressing key calling'; 'site:learn.microsoft.com \"line keys\" \"sign-in\" authentication'. Read the configuration, troubleshooting and general line-key pages; none states that sign-in is unchanged.",
+      "severity": "major",
+      "fix": "Remove 'No change to sign-in.' Keep the following documented sentence about device-management roles."
+    },
+    {
+      "n": 43,
+      "where": "What's changing: definition; Risk assessment: Autonomy & actions",
+      "type": "behaviour",
+      "claim": "Line keys provide user-initiated access to contacts and calling actions, with a contact key starting an outgoing call when pressed.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/phones/configuring-line-keys-tac",
+      "quote": "Line keys allow users to quickly access contacts or perform call-related actions. ... pressing the line key will start an outgoing call.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 44,
+      "where": "controls[2].note; Risk assessment: Change & support; Open questions",
+      "type": "behaviour",
+      "claim": "The feature configuration page says administrators can allow or restrict user overrides in a configuration profile.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/phones/configuring-line-keys-tac",
+      "quote": "Admins can choose to allow or restrict user overrides in the configuration profile.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 45,
+      "where": "controls[2].note; Risk assessment: Change & support; Open questions",
+      "type": "behaviour",
+      "claim": "The troubleshooting page instead says Allow admin override is device-based and its absence from configuration profiles is by design.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/troubleshoot/microsoftteams/teams-rooms-and-devices/line-keys-issues-teams-phones",
+      "quote": "If you can't set Allow admin override in a configuration profile, that's by design. This setting is device-based.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 46,
+      "where": "Risk assessment: Change & support; Scope: Devices",
+      "type": "availability",
+      "claim": "Line keys are not supported in the meeting room interface.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/troubleshoot/microsoftteams/teams-rooms-and-devices/line-keys-issues-teams-phones",
+      "quote": "Line keys aren't supported in these interfaces: ... Meeting room interface",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 47,
+      "where": "Risk assessment: Change & support; Scope: Devices",
+      "type": "availability",
+      "claim": "Line keys are not supported in the hotline interface.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/troubleshoot/microsoftteams/teams-rooms-and-devices/line-keys-issues-teams-phones",
+      "quote": "Line keys aren't supported in these interfaces: ... Hotline interface",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 48,
+      "where": "Risk assessment: Change & support; Scope: Devices",
+      "type": "availability",
+      "claim": "Line keys are not supported in the basic common area phone interface unless a sidecar is used.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/troubleshoot/microsoftteams/teams-rooms-and-devices/line-keys-issues-teams-phones",
+      "quote": "Line keys aren't supported in these interfaces: ... Basic common area phone interface, unless a sidecar is used",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 49,
+      "where": "Governance guidance: After rollout",
+      "type": "behaviour",
+      "claim": "The Configuration profile column displays the assigned profile name.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/phones/manage-teams-phones",
+      "quote": "For the devices to which you applied the configuration policy, the Action column displays Config Update and the Configuration profile column displays the configuration profile name.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 50,
+      "where": "Governance controls",
+      "type": "behaviour",
+      "claim": "The Graph beta teamworkDeviceConfiguration resource lists only a Get method.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/api/resources/teamworkdeviceconfiguration?view=graph-rest-beta",
+      "quote": "Methods ... Get ... Read the properties and relationships of a teamworkDeviceConfiguration object.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 51,
+      "where": "Governance controls",
+      "type": "behaviour",
+      "claim": "The Graph beta device-management APIs under teamworkDevice carry a deprecation notice.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/api/resources/teamworkdeviceconfiguration?view=graph-rest-beta",
+      "quote": "The Microsoft Graph beta APIs related to device management under the teamworkDevice resource type will be deprecated by November 2025 and will no longer be supported after that date.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 52,
+      "where": "Governance guidance: Before rollout",
+      "type": "admin-path",
+      "claim": "Teams admin center > Teams Devices > Phones is the place to check the Teams app version on target phones.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/phones/line-keys",
+      "quote": "Go to Teams devices > Phones > then select the phone you want to look at. ... Then in the table under Software type look for Teams and in the Current version column you can see the version.",
+      "severity": "minor",
+      "fix": "Replace the first Before rollout bullet with 'Check Teams admin center > Teams Devices > Phones > phone, then Software type > Teams > Current version, for Teams Phone App 1449/1.0.94.2025443703 or later; plan updates for phones below that version.' Cite https://learn.microsoft.com/microsoftteams/phones/line-keys."
+    },
+    {
+      "n": 53,
+      "where": "Governance guidance: Before rollout",
+      "type": "admin-path",
+      "claim": "Administrators can manage phone software updates from the Phones device list in Teams admin center.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/phones/manage-teams-phones",
+      "quote": "Manage software updates ... Select a device > Update. You can view the list of software and firmware updates available for the device and choose the updates to install.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 54,
+      "where": "Governance guidance: Before rollout; controls",
+      "type": "consistency",
+      "claim": "The checklist instructs administrators to update phones, but the controls table has no software-update control.",
+      "status": "contradicted",
+      "source": "page",
+      "quote": "'Check which phones run ... and update those that do not.' The three control rows cover line key configuration, profile assignment and Allow admin override, not software updates.",
+      "severity": "minor",
+      "fix": "In the first Before rollout bullet replace the imperative 'update those that do not' with the advisory 'plan updates for phones below that version'. Do not add a control row."
+    },
+    {
+      "n": 55,
+      "where": "rationale: cost",
+      "type": "licensing",
+      "claim": "Teams Shared Device License and Teams Phone License are licences the respective shared and personal phones already need.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/phones/plan-device-deployment",
+      "quote": "If the phone device is used at a user's desk, you can use the same Teams Phone License used on Teams desktop or Teams mobile app ... If you're using the phone device in a shared space ... you'll need a Shared Device license",
+      "severity": "minor",
+      "fix": "Add 'Plan your deployment for Teams Phones' at https://learn.microsoft.com/microsoftteams/phones/plan-device-deployment to sources to support the cost rationale's statement about existing phone licensing."
+    }
+  ],
+  "precheck": {
+    "at": "2026-12-02T20:10:23.211Z",
+    "summary": {
+      "links": 5,
+      "unreachable": 0,
+      "uiPaths": 3,
+      "uiPathsWithMissingWords": 0,
+      "apiCalls": 0,
+      "apiCallsNotOnPage": 0,
+      "roadmapDrift": 0
+    },
+    "linkChecks": [
+      {
+        "url": "https://www.microsoft.com/microsoft-365/roadmap?id=493320",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoftteams/phones/configuring-line-keys-tac",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/troubleshoot/microsoftteams/teams-rooms-and-devices/line-keys-issues-teams-phones",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoftteams/phones/manage-teams-phones",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/graph/api/resources/teamworkdeviceconfiguration?view=graph-rest-beta",
+        "ok": true,
+        "status": 200
+      }
+    ],
+    "controlChecks": [
+      {
+        "index": 0,
+        "side": "ui",
+        "governs": "Which line keys a phone configuration profile assigns, per position and device model",
+        "docs": "https://learn.microsoft.com/microsoftteams/phones/configuring-line-keys-tac",
+        "reachable": true,
+        "segments": [
+          "Teams Devices",
+          "Phones",
+          "Configuration Profile",
+          "Add Profile",
+          "Line Keys",
+          "Configure line keys"
+        ],
+        "missing": []
+      },
+      {
+        "index": 1,
+        "side": "ui",
+        "governs": "Which phones receive a configuration profile",
+        "docs": "https://learn.microsoft.com/microsoftteams/phones/manage-teams-phones",
+        "reachable": true,
+        "segments": [
+          "Teams Devices",
+          "Phones",
+          "device",
+          "Assign configuration"
+        ],
+        "missing": []
+      },
+      {
+        "index": 2,
+        "side": "ui",
+        "governs": "Whether a phone accepts admin-configured line keys over user-set keys",
+        "docs": "https://learn.microsoft.com/troubleshoot/microsoftteams/teams-rooms-and-devices/line-keys-issues-teams-phones",
+        "reachable": true,
+        "segments": [
+          "Device Settings",
+          "Admin Settings",
+          "Calling",
+          "Line Keys settings",
+          "Allow admin override"
+        ],
+        "missing": []
+      }
+    ],
+    "roadmapDrift": []
+  },
+  "history": []
+}

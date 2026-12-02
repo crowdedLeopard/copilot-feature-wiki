@@ -103,14 +103,16 @@ changes:
     note: "Corrected: the DLP Content contains condition now says confidence level and instance count are chosen for each SIT, not for labels; added the Purview permissions and retention auto-apply pages as sources."
   - date: "2026-11-28"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 121 statements not yet confirmed"
+  - date: "2026-12-02"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 101 statements not yet confirmed"
 verification:
   status: "verified-with-gaps"
-  date: "2026-11-28"
+  date: "2026-12-02"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 121
-  confirmed: 121
+  claims: 101
+  confirmed: 101
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -182,9 +184,9 @@ Removing a custom SIT through PowerShell means editing and re-importing its rule
 - Is a supported Microsoft Graph operation for creating or editing SITs planned? The Graph reference describes a `sensitiveType` resource under `/beta/`.
 - Which licence does each solution that uses SITs require beyond the E5 requirement for credential scanning SITs?
 
-<!-- verifier-findings (2026-11-28, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-02, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[1].ui / admin-path: The printed Purview DLP policy creation route reaches a rule's Content contains > Add > Sensitive info types control. | Found: Under Conditions, select Add condition > Content contains > Add > Sensitive info types. | Fix: Set controls[1].ui.path and the matching table path to 'Data loss prevention > Policies > Create policy > Enterprise applications & devices > Categories > Custom > Regulations > Custom policy > Admin units > locations > Define policy settings > Create or customize advanced DLP rules > + Create rule > Conditions > Add condition > Content contains > Add > Sensitive info types'. Here 'locations' is the policy-scope selection step. These omitted headings and scope choices are on https://learn.microsoft.com/purview/dlp-create-policy-spo-odb-quarantine; the existing selectable labels are correct and in order. | Source: https://learn.microsoft.com/purview/dlp-create-policy-spo-odb-quarantine
-- [supported, minor] Why it matters; Cost and licensing: supporting sources / behaviour: Microsoft documents SIT-conditioned sensitivity labeling and solution-specific licensing, but the page omits those supporting pages from its sources. | Found: When you select the Sensitive info types option, you see the same list of sensitive information types as when you create a data loss prevention (DLP) policy. | Fix: Add these two supporting pages to sources: https://learn.microsoft.com/purview/apply-sensitivity-label-automatically and https://learn.microsoft.com/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description. They support the labeling-action and solution-licensing statements; no additional product or licensing detail is needed. | Source: https://learn.microsoft.com/purview/apply-sensitivity-label-automatically
+- [supported, minor] controls[1].ui / admin-path: The printed Purview DLP creation path reaches Content contains > Add > Sensitive info types. | Found: Select Custom from the Categories list. Select Custom policy from the Regulations list. Under Conditions, select Add condition > Content contains > Add > Sensitive info types. | Fix: Set controls[1].ui.path and the matching table path to 'Data loss prevention > Policies > Create policy > Enterprise applications & devices > Categories > Custom > Regulations > Custom policy > Admin units > locations > Define policy settings > Create or customize advanced DLP rules > + Create rule > Conditions > Add condition > Content contains > Add > Sensitive info types'. The omitted steps are headings and policy-scope selections, not incorrect selectable labels. Source: https://learn.microsoft.com/purview/dlp-create-policy-spo-odb-quarantine. | Source: https://learn.microsoft.com/purview/dlp-create-policy-spo-odb-quarantine
+- [supported, minor] Why it matters; Cost and licensing: supporting sources / behaviour: A sensitivity-labeling policy can use SIT conditions to apply a label. | Found: you can, for example, automatically apply a Highly Confidential label to any content that contains customers' personal information, such as credit card numbers, social security numbers, or passport numbers | Fix: Add the two supporting pages used for the labeling-action and solution-licensing statements to sources: https://learn.microsoft.com/purview/apply-sensitivity-label-automatically and https://learn.microsoft.com/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description. No additional behavior or licensing detail is required. | Source: https://learn.microsoft.com/purview/apply-sensitivity-label-automatically
 -->

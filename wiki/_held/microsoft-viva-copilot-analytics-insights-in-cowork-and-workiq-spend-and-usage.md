@@ -120,18 +120,20 @@ changes:
     note: "Corrected: licensing now cites Copilot plans' inclusion of Viva Insights manager and advanced analysis; removed unsupported statements about dashboard charges and actions; fixed the spending-limit admin path; added the cmdlet reference."
   - date: "2026-11-27"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 72 statements not yet confirmed"
+  - date: "2026-12-02"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 79 statements contradicted, 0 unconfirmed; taken offline until corrected"
 version: 2
 verification:
-  status: "verified-with-gaps"
-  date: "2026-11-27"
+  status: "held"
+  date: "2026-12-02"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 72
-  confirmed: 72
+  claims: 79
+  confirmed: 78
   unconfirmed: 0
-  contradicted: 0
-  attempts: 0
+  contradicted: 1
+  attempts: 1
   hash: "ea470387b18866929f1a5660714dc530"
 ---
 
@@ -233,8 +235,8 @@ cost: Low. Microsoft has not published a separate licence specific to the dashbo
 impact: Medium. Managers, Insights analysts and Global Administrators get a new dashboard; Microsoft's page says consumption insights are currently available only to those roles.
 -->
 
-<!-- verifier-findings (2026-11-27, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-02, held; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Why it matters; Governance guidance: At rollout and After rollout / cost: Microsoft directs readers to the Microsoft 365 admin center for official charges, so finance should reconcile against Cost Management. | Found: For official billing and detailed charges, visit the Microsoft 365 admin center for Copilot Credits or GitHub.com for GitHub AI credits. | Fix: Keep the dashboard-page attribution, but replace the finance advice with 'Use Cost Management for operational credit usage; reconcile financial totals against the monthly billing record, not usage dashboards.' In the checklist replace 'official charges are in Cost Management' with 'Cost Management shows operational credit usage, not an invoice', and replace reconciliation against Cost Management with reconciliation against the monthly billing record. The already-cited https://learn.microsoft.com/copilot/implement/usage-based-billing-compare-dashboard-views says 'Everything in this view is expressed in Copilot Credits, not currency' and 'Use the monthly billing record for reconciliation, not the usage dashboards.' | Source: https://learn.microsoft.com/viva/insights/org-team-insights/ai-cost-dashboard
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [contradicted, blocker] Governance guidance: At rollout; Why it matters; Governance guidance: After rollout / cost: Official charges are in Microsoft 365 Copilot Cost Management, making that usage dashboard the financial reconciliation reference. | Found: Everything in this view is expressed in Copilot Credits, not currency. ... Use the monthly billing record for reconciliation, not the usage dashboards. | Fix: In At rollout, replace 'official charges are in Cost Management' with 'Cost Management shows operational credit usage, not an invoice'. In Why it matters, replace the advice after 'so' with 'finance teams should reconcile financial totals against the monthly billing record, not usage dashboards'. In After rollout, replace 'Reconcile dashboard totals with Cost Management before using them in budget reports' with 'Reconcile financial totals against the monthly billing record before using them in budget reports'. Retain the dashboard-page attribution and cite the already-listed https://learn.microsoft.com/copilot/implement/usage-based-billing-compare-dashboard-views for the distinction. | Source: https://learn.microsoft.com/copilot/implement/usage-based-billing-compare-dashboard-views
 -->

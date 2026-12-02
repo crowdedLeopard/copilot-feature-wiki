@@ -144,14 +144,16 @@ changes:
     note: "Corrected: the auto-labeling row now says service-side auto-labeling needs a licence listed for client and service-side automatic labeling; Copilot DLP path extended, Purview 24-hour replication guidance added and posture reports marked as preview."
   - date: "2026-11-28"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 126 statements confirmed"
+  - date: "2026-12-02"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 129 statements confirmed"
 verification:
   status: "verified"
-  date: "2026-11-28"
+  date: "2026-12-02"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 126
-  confirmed: 126
+  claims: 129
+  confirmed: 129
   unconfirmed: 0
   contradicted: 0
   attempts: 0

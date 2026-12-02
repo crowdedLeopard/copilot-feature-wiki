@@ -40,6 +40,9 @@ sources:
   - title: "Microsoft Teams: New controls for quick views in the chat list"
     url: "https://www.microsoft.com/microsoft-365/roadmap?id=555856"
     kind: "roadmap"
+  - title: "Microsoft Teams: New controls for quick views in the chat list"
+    url: "https://www.microsoft.com/microsoft-365/roadmap?id=567301"
+    kind: "roadmap"
 videos: []
 related: ["microsoft-teams-new-controls-for-quick-views-in-the-chat-list","microsoft-teams-improved-organization-for-muted-and-meeting-chats","microsoft-teams-granular-channel-notification-controls"]
 controls:
@@ -57,19 +60,23 @@ changes:
     note: "New briefing for roadmap item 555856 (Worldwide, GCC, GCC High and DoD; desktop, Mac, Android and iOS); no admin control for quick views is documented."
   - date: "2026-12-02"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 0 of 36 statements contradicted, 1 unconfirmed; taken offline until corrected"
-version: 1
+  - date: "2026-12-02"
+    note: "Corrected the controls notes and impact rationale to say an admin setting for quick view display is not yet documented, rather than that none exists; added roadmap item 567301 to sources."
+  - date: "2026-12-02"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 41 statements confirmed"
+version: 2
 verification:
-  status: "held"
+  status: "verified"
   date: "2026-12-02"
-  version: 1
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 36
-  confirmed: 35
-  unconfirmed: 1
+  claims: 41
+  confirmed: 41
+  unconfirmed: 0
   contradicted: 0
-  attempts: 1
-  hash: "c268bfa7b86a3a10b14a5db7876a9a83"
+  attempts: 0
+  hash: "a189cacb05a72c330b181f8e5d77e027"
 ---
 
 ## What's changing
@@ -152,7 +159,7 @@ The service description publishes no separate licence, price or meter for quick 
 </tbody>
 </table>
 
-Microsoft documents quick view controls only as user choices. The messaging policy settings in the Teams admin center and the Set-CsTeamsMessagingPolicy and Set-CsTeamsMessagingConfiguration cmdlet references list no setting for quick views at the time of writing (December 2026), so there is no tenant or policy setting to set or to report on. The nearest messaging policy setting, **On mobile devices, display favorite channels above recent chats**, governs favourite channels on mobile, not quick views.
+Microsoft documents quick view controls only as user choices. The messaging policy settings in the Teams admin center and the Set-CsTeamsMessagingPolicy and Set-CsTeamsMessagingConfiguration cmdlet references list no setting for quick views at the time of writing (December 2026), so a tenant or policy setting for configuring or reporting quick view display is not yet documented. The nearest messaging policy setting, **On mobile devices, display favorite channels above recent chats**, governs favourite channels on mobile, not quick views.
 
 ## Open questions
 
@@ -164,13 +171,5 @@ Microsoft documents quick view controls only as user choices. The messaging poli
 <!-- rationale
 risk: Low. The roadmap describes a per-user display choice for views users already have, with no new data access, sharing or identity change.
 cost: Low. Quick views sit in Teams chat, which comes with the Teams licence already held; the only cost the sources show is user communication and service desk time.
-impact: Medium. Users of the new chats and channels experience see new display options, and those who hide quick views may miss mentions; administrators have nothing to configure.
--->
-
-<!-- verifier-findings (2026-12-02, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, blocker] Governance controls, final paragraph; rationale: impact / applicability: There is no tenant or policy setting to set or report on, and administrators have nothing to configure. | Found: Searched: "Teams" "quick views" "admin"; "quick views" "Set-CsTeams". Read messaging-policies-in-teams, Set-CsTeamsMessagingPolicy and Set-CsTeamsMessagingConfiguration. These document no quick views setting but do not state that no such setting exists. | Fix: Replace 'so there is no tenant or policy setting to set or to report on' with 'so a tenant or policy setting for configuring or reporting quick view display is not yet documented'. In the impact rationale, replace 'administrators have nothing to configure' with 'Microsoft documents no admin setting for quick view display at the time of writing (December 2026)'.
-These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] What's changing, third paragraph / record: Microsoft lists the same quick view controls under roadmap item 567301. | Found: "id": 567301, "title": "Microsoft Teams: New controls for quick views in the chat list" | Fix: Add https://www.microsoft.com/microsoft-365/roadmap?id=567301 to sources as kind roadmap, titled 'Microsoft Teams: New controls for quick views in the chat list', to cite the second item's scope and rollout facts.
+impact: Medium. Users of the new chats and channels experience see new display options, and those who hide quick views may miss mentions; Microsoft documents no admin setting for quick view display at the time of writing (December 2026).
 -->

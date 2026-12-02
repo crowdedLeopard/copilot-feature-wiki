@@ -43,6 +43,9 @@ sources:
   - title: "Microsoft Copilot overview"
     url: "https://learn.microsoft.com/copilot/plan/copilot-overview"
     kind: "learn"
+  - title: "Whether Copilot features, this summary included, are available in Word for Mac (Cloud Policy) (Microsoft 365 Apps admin center)"
+    url: "https://learn.microsoft.com/microsoft-365-apps/privacy/mac-privacy-preferences#setting-preferences"
+    kind: "learn"
 videos: []
 related: ["m365-copilot-see-a-summary-from-copilot-of-the-latest-changes-and-comments-in-the-word-exc","m365-copilot-overview-of-recent-comments-and-changes-in-word","cloud-policy","m365-copilot-easier-access-to-researcher-in-microsoft-word"]
 controls:
@@ -51,7 +54,7 @@ controls:
     ui:
       surface: "Microsoft 365 Apps admin center"
       path: "Customization > Policy Management > policy configuration > Choose the scope > Configure Settings > Allow the use of connected experiences in Office that analyze content"
-      docs: "https://learn.microsoft.com/microsoft-365-apps/admin-center/overview-cloud-policy"
+      docs: "https://learn.microsoft.com/microsoft-365-apps/privacy/mac-privacy-preferences#setting-preferences"
     api: null
     note: "Turning it off makes Copilot features unavailable in Excel, OneNote, Outlook, PowerPoint and Word, not only this summary. Office Apps Administrator is the recommended role."
   - governs: "Whether Copilot features are available in Word on a managed Mac (device preference)"
@@ -76,19 +79,23 @@ changes:
     note: "New briefing for the Mac roadmap item: key statistics summary in Word, with the Cloud Policy and Mac preference that govern Copilot in Word."
   - date: "2026-12-02"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 0 of 46 statements contradicted, 1 unconfirmed; taken offline until corrected"
-version: 1
+  - date: "2026-12-02"
+    note: "Corrected the Cloud Policy row's documentation link to the Office for Mac privacy preferences page that lists the setting, and noted that the Copilot effect applies to the most current app versions."
+  - date: "2026-12-02"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 43 statements confirmed"
+version: 2
 verification:
-  status: "held"
+  status: "verified"
   date: "2026-12-02"
-  version: 1
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 46
-  confirmed: 45
-  unconfirmed: 1
+  claims: 43
+  confirmed: 43
+  unconfirmed: 0
   contradicted: 0
-  attempts: 1
-  hash: "2b2dc9b145bcfa999743f10332664cfc"
+  attempts: 0
+  hash: "ec94f14b58e50d296487884ee0ce04c0"
 ---
 
 ## What's changing
@@ -160,13 +167,13 @@ Microsoft has not stated whether the key statistics appear automatically on arri
 <table class="controls">
 <thead><tr><th>Control</th><th>Admin UI</th><th>API and automation</th></tr></thead>
 <tbody>
-<tr><td data-label="Control"><strong>Whether Copilot features, this summary included, are available in Word for Mac (Cloud Policy)</strong><br><small>Group</small><br><small class="controls__note">Turning it off makes Copilot features unavailable in Excel, OneNote, Outlook, PowerPoint and Word, not only this summary. Office Apps Administrator is the recommended role.</small></td><td data-label="Admin UI"><strong>Microsoft 365 Apps admin center</strong><br>Customization › Policy Management › policy configuration › Choose the scope › Configure Settings › Allow the use of connected experiences in Office that analyze content <a href="https://learn.microsoft.com/microsoft-365-apps/admin-center/overview-cloud-policy" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
+<tr><td data-label="Control"><strong>Whether Copilot features, this summary included, are available in Word for Mac (Cloud Policy)</strong><br><small>Group</small><br><small class="controls__note">Turning it off makes Copilot features unavailable in Excel, OneNote, Outlook, PowerPoint and Word, not only this summary. Office Apps Administrator is the recommended role.</small></td><td data-label="Admin UI"><strong>Microsoft 365 Apps admin center</strong><br>Customization › Policy Management › policy configuration › Choose the scope › Configure Settings › Allow the use of connected experiences in Office that analyze content <a href="https://learn.microsoft.com/microsoft-365-apps/privacy/mac-privacy-preferences#setting-preferences" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
 <tr><td data-label="Control"><strong>Whether Copilot features are available in Word on a managed Mac (device preference)</strong><br><small>User</small><br><small class="controls__note">Set with the defaults command, a Configuration Profile or an MDM server; version 16.28 and later. If unset, connected experiences that analyze content are available.</small></td><td data-label="Admin UI"><em class="controls__gap">Not yet documented</em></td><td data-label="API and automation"><strong>API</strong><br><code>Preference domain com.microsoft.office, key OfficeExperiencesAnalyzingContentPreference set to FALSE</code> <a href="https://learn.microsoft.com/microsoft-365-apps/privacy/mac-privacy-preferences" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Switch for the key statistics summary in Word for Mac on its own</strong><br><small>Tenant</small><br><small class="controls__note">Not yet documented at the time of writing (December 2026); the controls above act on all Copilot features in the app.</small></td><td data-label="Admin UI"><em class="controls__gap">Not yet documented</em></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
 </tbody>
 </table>
 
-Both documented controls work at the level of connected experiences that analyze content, not this summary. Turning that experience off makes Copilot features unavailable in Excel, OneNote, Outlook, PowerPoint and Word on Mac as well as Windows, iOS and Android, so it is a decision about Copilot in Office, not about key statistics.
+Both documented controls work at the level of connected experiences that analyze content, not this summary. Turning that experience off makes Copilot features unavailable in the most current versions of Excel, OneNote, Outlook, PowerPoint and Word on Mac as well as Windows, iOS and Android, so it is a decision about Copilot in Office, not about key statistics.
 
 Where both are set, Microsoft says policy settings implemented by using Cloud Policy take precedence over preference settings. Users signed in with a work or school account cannot turn off connected experiences that analyze content themselves. Cloud Policy changes are recorded in Microsoft Purview Audit when auditing is enabled. The recommended role is Office Apps Administrator.
 
@@ -181,12 +188,4 @@ Where both are set, Microsoft says policy settings implemented by using Cloud Po
 risk: Low. The roadmap describes statistics taken from the Word document the user already has open, so no new data source or action is described.
 cost: Low. Copilot in Word comes with Microsoft 365 Copilot (Basic) or the Microsoft 365 Copilot add-on; no licence or meter specific to this feature is published, so the known cost is user communication.
 impact: Medium. Word for Mac users who use Copilot see a new element at the top of their documents; Windows and web users are covered by other roadmap items or release notes.
--->
-
-<!-- verifier-findings (2026-12-02, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, blocker] controls[0].ui; Governance controls: Cloud Policy row / admin-path: The linked Cloud Policy overview documents the control-specific end of the printed path for Allow the use of connected experiences in Office that analyze content. | Found: Searched: Microsoft 365 Apps cloud policy service API automation configuration Office policy. Read overview-cloud-policy in full: it ends at generic policy selection on Configure Settings, not this setting. mac-privacy-preferences names the setting and explicitly permits Cloud Policy. | Fix: Change controls[0].ui.docs and the corresponding rendered table link to https://learn.microsoft.com/microsoft-365-apps/privacy/mac-privacy-preferences#setting-preferences, which explicitly lists this Cloud Policy setting. Retain the Cloud Policy overview in sources for the route into policy configuration.
-These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Governance controls: paragraph beginning Both documented controls / availability: The Copilot-disabling effect of the analyze-content privacy control applies on Mac, Windows, iOS and Android. | Found: This applies to when you're running the most current version of these apps on Windows, Mac, iOS, or Android devices. | Fix: Qualify the sentence as: 'Turning that experience off makes Copilot features unavailable in the most current versions of Excel, OneNote, Outlook, PowerPoint and Word on Mac as well as Windows, iOS and Android.' | Source: https://learn.microsoft.com/copilot/microsoft-365/microsoft-365-copilot-privacy
 -->

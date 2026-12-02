@@ -56,7 +56,7 @@ sources:
     url: "https://learn.microsoft.com/microsoft-365/enterprise/assign-licenses-to-user-accounts-with-microsoft-365-powershell"
     kind: "learn"
 videos: []
-related: ["m365-copilot-see-a-summary-from-copilot-of-the-latest-changes-and-comments-in-the-word-exc","microsoft-purview-data-loss-prevention-to-prevent-m365-copilot-processing-content-with-sen","m365-copilot-access-copilot-chat-in-your-m365-apps","sensitivity-labels","licensing"]
+related: ["microsoft-purview-data-loss-prevention-to-prevent-m365-copilot-processing-content-with-sen","sensitivity-labels","licensing"]
 controls:
   - governs: "Tenant or user switch for the Copilot summary's Suggestions tab in Word on the web"
     scope: "tenant"
@@ -67,7 +67,7 @@ controls:
     scope: "tenant"
     ui:
       surface: "Microsoft Purview portal"
-      path: "Data Loss Prevention > Policies > + Create policy > Custom > Custom policy > Microsoft Copilot, Copilot Chat, and Copilot Cowork"
+      path: "Data Loss Prevention > Policies > + Create policy > Custom > Custom policy > Locations > Microsoft Copilot, Copilot Chat, and Copilot Cowork"
       docs: "https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about"
     api:
       kind: "powershell"
@@ -78,7 +78,7 @@ controls:
     scope: "user"
     ui:
       surface: "Microsoft 365 admin center"
-      path: "Users > Active users > Licenses and Apps > Licenses"
+      path: "Users > Active users > user > Licenses and Apps > Licenses"
       docs: "https://learn.microsoft.com/microsoft-365/admin/manage/assign-licenses-to-users"
     api:
       kind: "powershell"
@@ -94,26 +94,30 @@ changes:
     note: "New briefing for the Suggestions tab in the Copilot summary in Word on the web."
   - date: "2026-12-02"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 35 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 1
+  - date: "2026-12-02"
+    note: "Corrected: Microsoft documents that users can hide the Copilot summary; narrowed the missing control and open question to the Suggestions tab, and completed two admin paths."
+  - date: "2026-12-02"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 36 statements confirmed"
+version: 2
 verification:
-  status: "held"
+  status: "verified"
   date: "2026-12-02"
-  version: 1
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 35
-  confirmed: 34
+  claims: 36
+  confirmed: 36
   unconfirmed: 0
-  contradicted: 1
-  attempts: 1
-  hash: "9d86938ddb6ee4690f62d9a9023aff11"
+  contradicted: 0
+  attempts: 0
+  hash: "4a52536fa3f959b28988d4507a096b8f"
 ---
 
 ## What's changing
 
 Word on the web is getting a **Suggestions** tab in the Copilot summary that appears at the top of a document. According to the roadmap item, selecting the tab gives suggestions on how to improve the document's content.
 
-The tab extends the automatic document summary. Microsoft's 2025 release notes describe Copilot generating a summary when a user opens a document in Word, and later entries added key statistics in an **Understanding** tab and an audio overview from the **Summary** tab. Microsoft Learn does not yet have a page for the Suggestions tab itself, so details beyond the roadmap description (what kinds of suggestions it gives and whether users can apply them directly) are not published.
+The tab extends the automatic document summary. Microsoft's 2025 release notes describe Copilot generating a summary when a user opens a document in Word, and other entries describe key statistics in an **Understanding** tab and an audio overview from the **Summary** tab. Microsoft Learn does not yet have a page for the Suggestions tab itself, so details beyond the roadmap description (what kinds of suggestions it gives and whether users can apply them directly) are not published.
 
 The roadmap lists the item as in development for general availability on the web, in the Worldwide (Standard Multi-Tenant) cloud, with a July CY2025 target. That date has passed and the status has not been updated.
 
@@ -175,17 +179,17 @@ The DLP control that stops Copilot processing labelled files is included in Micr
 <thead><tr><th>Control</th><th>Admin UI</th><th>API and automation</th></tr></thead>
 <tbody>
 <tr><td data-label="Control"><strong>Tenant or user switch for the Copilot summary's Suggestions tab in Word on the web</strong><br><small>Tenant</small><br><small class="controls__note">No setting found on the Copilot settings page or in the Copilot policy documentation.</small></td><td data-label="Admin UI"><em class="controls__gap">Not yet documented</em></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
-<tr><td data-label="Control"><strong>Whether Copilot can process files with specified sensitivity labels</strong><br><small>Tenant</small><br><small class="controls__note">Use the Content contains &gt; Sensitivity labels condition. Evaluated at file open in Word. Requires Purview DLP licensing.</small></td><td data-label="Admin UI"><strong>Microsoft Purview portal</strong><br>Data Loss Prevention › Policies › + Create policy › Custom › Custom policy › Microsoft Copilot, Copilot Chat, and Copilot Cowork <a href="https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>New-DlpComplianceRule -RestrictAccess @(@{setting=&quot;ExcludeContentProcessing&quot;;value=&quot;Block&quot;})</code> <a href="https://learn.microsoft.com/powershell/module/exchangepowershell/new-dlpcompliancepolicy" rel="noopener" class="controls__docs">Learn</a></td></tr>
-<tr><td data-label="Control"><strong>Which users have the Microsoft 365 Copilot add-on licence</strong><br><small>User</small><br><small class="controls__note">Governs the add-on licence; Basic users can use Copilot in Word without it.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Users › Active users › Licenses and Apps › Licenses <a href="https://learn.microsoft.com/microsoft-365/admin/manage/assign-licenses-to-users" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-MgUserLicense -UserId $userUPN -AddLicenses @{SkuId = &quot;&lt;SkuId&gt;&quot;} -RemoveLicenses @()</code> <a href="https://learn.microsoft.com/microsoft-365/enterprise/assign-licenses-to-user-accounts-with-microsoft-365-powershell" rel="noopener" class="controls__docs">Learn</a></td></tr>
+<tr><td data-label="Control"><strong>Whether Copilot can process files with specified sensitivity labels</strong><br><small>Tenant</small><br><small class="controls__note">Use the Content contains &gt; Sensitivity labels condition. Evaluated at file open in Word. Requires Purview DLP licensing.</small></td><td data-label="Admin UI"><strong>Microsoft Purview portal</strong><br>Data Loss Prevention › Policies › + Create policy › Custom › Custom policy › Locations › Microsoft Copilot, Copilot Chat, and Copilot Cowork <a href="https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>New-DlpComplianceRule -RestrictAccess @(@{setting=&quot;ExcludeContentProcessing&quot;;value=&quot;Block&quot;})</code> <a href="https://learn.microsoft.com/powershell/module/exchangepowershell/new-dlpcompliancepolicy" rel="noopener" class="controls__docs">Learn</a></td></tr>
+<tr><td data-label="Control"><strong>Which users have the Microsoft 365 Copilot add-on licence</strong><br><small>User</small><br><small class="controls__note">Governs the add-on licence; Basic users can use Copilot in Word without it.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Users › Active users › user › Licenses and Apps › Licenses <a href="https://learn.microsoft.com/microsoft-365/admin/manage/assign-licenses-to-users" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-MgUserLicense -UserId $userUPN -AddLicenses @{SkuId = &quot;&lt;SkuId&gt;&quot;} -RemoveLicenses @()</code> <a href="https://learn.microsoft.com/microsoft-365/enterprise/assign-licenses-to-user-accounts-with-microsoft-365-powershell" rel="noopener" class="controls__docs">Learn</a></td></tr>
 </tbody>
 </table>
 
-No tenant or user setting for the Copilot summary or its Suggestions tab is documented, and the Copilot settings page in the Microsoft 365 admin center does not list one. Assigning the add-on licence decides who gets the full Copilot experience in Word, but Basic users can use some Copilot features in Word without it. The DLP policy needs Purview DLP licensing and applies to labelled files at file open. The sensitivity-label setting `BlockContentAnalysisServices` is listed as not available for the web, so it does not cover this feature.
+No tenant or user setting specifically for the Suggestions tab is documented, and the Copilot settings page in the Microsoft 365 admin center does not list one. Microsoft documents that users can hide the existing summary. Assigning the add-on licence decides who gets the full Copilot experience in Word, but Basic users can use some Copilot features in Word without it. The DLP policy needs Purview DLP licensing and applies to labelled files at file open. The sensitivity-label setting `BlockContentAnalysisServices` is listed as not available for the web, so it does not cover this feature.
 
 ## Open questions
 
 - Is the Suggestions tab available to Microsoft 365 Copilot (Basic) users, or to add-on licence holders alone?
-- Is the tab on by default, and will there be an admin or user setting to hide the Copilot summary or the tab?
+- Is the Suggestions tab on by default, and will there be an admin or user setting specifically for that tab?
 - Can users apply a suggestion directly to the document, or just read it?
 - When will the item reach general availability, given the July CY2025 target has passed?
 - Will the tab come to Word for Windows and Mac?
@@ -194,14 +198,4 @@ No tenant or user setting for the Copilot summary or its Suggestions tab is docu
 risk: Low. The tab works on the document the user already has open and only proposes changes; Purview DLP can stop Copilot processing labelled files in Word.
 cost: Low. Copilot in Word is offered to users without the Microsoft 365 Copilot add-on and in full with it; which tier includes the Suggestions tab is not published.
 impact: Medium. Word on the web users who see the Copilot summary at the top of a document will notice a new tab, but they have to select it to see suggestions.
--->
-
-<!-- verifier-findings (2026-12-02, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] Governance controls; Open questions / absence: Microsoft documents no user control for hiding the Copilot summary. | Found: When users open a document, Copilot generates a summary in the Word window. You can hide the summary or open the Copilot chat pane to ask specific questions about the document. | Fix: Replace the first Governance controls sentence with 'No tenant or user setting specifically for the Suggestions tab is documented, and the Copilot settings page in the Microsoft 365 admin center does not list one. Microsoft documents that users can hide the existing summary.' In Open questions, replace the second bullet with 'Is the Suggestions tab on by default, and will there be an admin or user setting specifically for that tab?' | Source: https://learn.microsoft.com/microsoft-365/copilot/previous-year-release-notes
-These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] What's changing / behaviour: The release notes describe key statistics in an Understanding tab. | Found: Instantly see critical numbers-totals, dates, percentages, and more-in the Understanding tab, so you can grasp a document's quantitative story in seconds. | Fix: Replace 'and later entries added key statistics' with 'and other entries describe key statistics'. The statistics entry is dated May 13, 2025, before the July 8 automatic-summary entry; the audio entry is dated August 5. | Source: https://learn.microsoft.com/microsoft-365/copilot/previous-year-release-notes
-- [supported, minor] controls[1].ui; Governance controls table / admin-path: The Purview path Data Loss Prevention > Policies > + Create policy > Custom > Custom policy reaches the Microsoft Copilot, Copilot Chat, and Copilot Cowork location. | Found: Go to Data Loss Prevention > Policies and select + Create policy. Select the Custom template, then Custom policy. On the Locations page, set the Microsoft Copilot, Copilot Chat, and Copilot Cowork location to on. | Fix: Insert the documented Locations page heading: 'Data Loss Prevention > Policies > + Create policy > Custom > Custom policy > Locations > Microsoft Copilot, Copilot Chat, and Copilot Cowork'. Keep the existing note identifying the sensitivity-label condition. | Source: https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about
-- [supported, minor] controls[2].ui; Governance controls table / admin-path: The Microsoft 365 admin center path Users > Active users > Licenses and Apps > Licenses reaches user licence assignment. | Found: Select the row of the user that you want to assign a license to. In the right pane, select Licenses and Apps. Expand the Licenses section, select the boxes for the licenses that you want to assign, then select Save changes. | Fix: Include the user-selection step: 'Users > Active users > user > Licenses and Apps > Licenses'. | Source: https://learn.microsoft.com/microsoft-365/admin/manage/assign-licenses-to-users
 -->

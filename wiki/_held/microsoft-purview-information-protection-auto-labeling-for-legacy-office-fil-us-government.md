@@ -87,18 +87,20 @@ changes:
     note: "Corrected the Worldwide item's dates (December CY2026 target, November CY2026 preview), replaced the licence SKU list with the Purview service-description entitlement, narrowed the admin-switch absence and removed the throughput-monitoring checklist item."
   - date: "2026-11-27"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 62 statements not yet confirmed"
+  - date: "2026-12-02"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 5 of 67 statements contradicted, 0 unconfirmed; taken offline until corrected"
 version: 3
 verification:
-  status: "verified-with-gaps"
-  date: "2026-11-27"
+  status: "held"
+  date: "2026-12-02"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 62
+  claims: 67
   confirmed: 62
   unconfirmed: 0
-  contradicted: 0
-  attempts: 0
+  contradicted: 5
+  attempts: 1
   hash: "3d7a058529dac56d7e9ce4a758077c87"
 ---
 
@@ -197,9 +199,15 @@ cost: Low. The service-description matrix lists service-side automatic sensitivi
 impact: Medium. Owners of older Office files in the SharePoint sites and OneDrive accounts a policy covers may see labels appear; people outside those locations are not affected by the roadmap description.
 -->
 
-<!-- verifier-findings (2026-11-27, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-02, held; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [contradicted, blocker] What's changing: third paragraph; Risk assessment: Change & support; Governance guidance: After rollout / absence: Microsoft Learn does not yet describe legacy-format support or mention .doc, .xls and .ppt. | Found: Office files for Word (.doc, .docx), PowerPoint (.ppt, .pptx), and Excel (.xls, .xlsx) are supported by Microsoft Purview auto-labeling policies. | Fix: Replace the documentation-absence statements with: 'Microsoft Learn now documents .doc, .xls and .ppt support for SharePoint and OneDrive auto-labeling. The government roadmap record still says In development and targets December CY2026; the general Learn article does not establish a government-cloud rollout date.' Replace the After rollout bullet's reason with 'to confirm government-cloud availability'. | Source: https://learn.microsoft.com/purview/apply-sensitivity-label-automatically
+- [contradicted, blocker] What's changing: third paragraph; Why it matters: first paragraph / behaviour: Today's documented SharePoint and OneDrive auto-labeling support is limited to Open XML Office formats and PDF. | Found: Office files for Word (.doc, .docx), PowerPoint (.ppt, .pptx), and Excel (.xls, .xlsx) are supported by Microsoft Purview auto-labeling policies. | Fix: Replace the current-format restriction with: 'Learn lists PDF and Word (.doc, .docx), PowerPoint (.ppt, .pptx), and Excel (.xls, .xlsx) as supported for auto-labeling in SharePoint and OneDrive.' Keep the government roadmap target distinct from this general documentation. | Source: https://learn.microsoft.com/purview/apply-sensitivity-label-automatically
+- [contradicted, blocker] What's changing: third paragraph; Why it matters: second paragraph; Open questions: first bullet / absence: Microsoft has not stated how existing policies treat legacy files or whether administrators must change them. | Found: To label existing legacy files that the policy previously skipped, you must edit and save the policy to trigger a new scan of existing files. | Fix: Replace the existing-policy uncertainty and first open question with: 'Learn says policies created before legacy-format support automatically label matching new and modified legacy files. To label previously skipped existing legacy files, administrators must edit and save the policy to trigger a new scan.' In Why it matters, replace the premise that no source says existing behavior changes with this distinction. | Source: https://learn.microsoft.com/purview/apply-sensitivity-label-automatically
+- [contradicted, blocker] front matter: defaultState; Why it matters; rationale: risk / default: What legacy-format support does on arrival is unknown. | Found: Auto-labeling policies created before support for legacy Office files (.doc, .ppt, and .xls) was added automatically label new and modified legacy files that match the policy conditions. | Fix: Set defaultState to 'on'. State: 'When support reaches the tenant, existing policies automatically label matching new and modified legacy files; previously skipped existing files need an edit and save of the policy to trigger a new scan.' Apply that qualification to the default discussion and risk rationale; do not imply that the government rollout has already completed. | Source: https://learn.microsoft.com/purview/apply-sensitivity-label-automatically
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] What's changing: second paragraph / record: Roadmap item 574363 describes the same legacy-format feature. | Found: 574363: Microsoft Purview server-side auto-labeling will support legacy Microsoft Office file formats, including Word (.doc), Excel (.xls), and PowerPoint (.ppt). | Fix: Add Microsoft 365 Roadmap 574363 to sources at https://www.microsoft.com/microsoft-365/roadmap?id=574363.
-- [supported, minor] Risk assessment: Autonomy & actions; Cost and licensing: Indirect cost / behaviour: Learn gives a maximum throughput of 500,000 automatically labeled SharePoint and OneDrive files per tenant per day. | Found: The absolute maximum throughput is 500,000 automatically labeled SharePoint and OneDrive files per tenant per day | Fix: After the throughput statement, add: 'Microsoft's Australian Government guidance still describes up to 25,000 Office documents per day; this briefing uses the 500,000-file tenant ceiling in the auto-labeling reference.' Cite https://learn.microsoft.com/compliance/anz/pspf-service-based-auto#labeling-existing-items-at-rest, which says 'up to 25,000 office documents per day'. | Source: https://learn.microsoft.com/purview/apply-sensitivity-label-automatically
+- [supported, minor] What's changing: second paragraph / record: Roadmap item 574363 describes the same legacy-format feature. | Found: 574363: Microsoft Purview server-side auto-labeling will support legacy Microsoft Office file formats, including Word (.doc), Excel (.xls), and PowerPoint (.ppt). | Fix: Add Microsoft 365 Roadmap 574363 to sources at https://www.microsoft.com/microsoft-365/roadmap?id=574363 for the second paragraph's related-item facts.
+- [supported, minor] Risk assessment: Autonomy & actions; Cost and licensing: Indirect cost / behaviour: The reference gives an absolute maximum of 500,000 automatically labeled SharePoint and OneDrive files per tenant per day. | Found: The absolute maximum throughput is 500,000 automatically labeled SharePoint and OneDrive files per tenant per day | Fix: After the throughput statement add: 'Microsoft's Australian Government guidance still describes up to 25,000 Office documents per day; this briefing uses the 500,000-file tenant ceiling in the auto-labeling reference.' Cite https://learn.microsoft.com/compliance/anz/pspf-service-based-auto#labeling-existing-items-at-rest, which says 'up to 25,000 office documents per day'. | Source: https://learn.microsoft.com/purview/apply-sensitivity-label-automatically
+- [contradicted, minor] front matter: action; Why it matters / consistency: Review fits because no source says existing behavior changes without administrator action. | Found: Auto-labeling policies created before support for legacy Office files (.doc, .ppt, and .xls) was added automatically label new and modified legacy files that match the policy conditions. | Fix: Set action to 'act-now': the government roadmap targets December CY2026, the run is December 2, risk is medium, and Learn documents automatic processing of matching new and modified legacy files under existing policies. Replace the review rationale with: 'Review existing policy scope and simulation results before support reaches the tenant, because matching new and modified legacy files will be labeled automatically.' | Source: https://learn.microsoft.com/purview/apply-sensitivity-label-automatically
 -->

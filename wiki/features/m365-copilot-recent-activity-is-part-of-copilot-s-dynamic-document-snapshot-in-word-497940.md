@@ -40,6 +40,9 @@ sources:
   - title: "Overview of Cloud Policy service for Microsoft 365"
     url: "https://learn.microsoft.com/microsoft-365-apps/admin-center/overview-cloud-policy"
     kind: "learn"
+  - title: "Deploy preferences for Office for Mac"
+    url: "https://learn.microsoft.com/microsoft-365-apps/mac/deploy-preferences-for-office-for-mac"
+    kind: "learn"
   - title: "Manage sensitivity labels in Office apps"
     url: "https://learn.microsoft.com/purview/sensitivity-labels-office-apps"
     kind: "learn"
@@ -54,12 +57,12 @@ controls:
     ui:
       surface: "Microsoft 365 Apps admin center"
       path: "Customization > Policy Management > policy configuration > Choose the scope > Configure Settings > Allow the use of connected experiences in Office that analyze content"
-      docs: "https://learn.microsoft.com/microsoft-365-apps/admin-center/overview-cloud-policy"
+      docs: "https://learn.microsoft.com/microsoft-365-apps/privacy/mac-privacy-preferences"
     api:
       kind: "other"
-      call: "Preference domain com.microsoft.office, key OfficeExperiencesAnalyzingContentPreference = FALSE"
+      call: "defaults write com.microsoft.office OfficeExperiencesAnalyzingContentPreference -bool false"
       docs: "https://learn.microsoft.com/microsoft-365-apps/privacy/mac-privacy-preferences"
-    note: "Turns off every connected experience that analyses content, so all Copilot features in Word, not this tab alone. If not set, these experiences are available."
+    note: "Turns off every connected experience that analyses content, so all Copilot features in Word, not this tab alone. If not set, these experiences are available. The defaults command runs in the user's context."
   - governs: "Whether documents with a given sensitivity label are excluded from Copilot in Word"
     scope: "other"
     ui: null
@@ -82,19 +85,23 @@ changes:
     note: "New briefing for the Word for Mac roadmap item: Activity tab in Copilot's document summary, with the Mac connected-experiences preference and label controls."
   - date: "2026-12-02"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 0 of 48 statements contradicted, 8 unconfirmed; taken offline until corrected"
-version: 1
+  - date: "2026-12-02"
+    note: "Corrected after the independent check: the Mac preference row now gives the defaults write command and links the page naming the Cloud Policy setting; unsupported statements about sign-in, connections, sharing, editing and tab visibility were narrowed."
+  - date: "2026-12-02"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 53 statements not yet confirmed"
+version: 2
 verification:
-  status: "held"
+  status: "verified-with-gaps"
   date: "2026-12-02"
-  version: 1
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 48
-  confirmed: 40
-  unconfirmed: 8
+  claims: 53
+  confirmed: 53
+  unconfirmed: 0
   contradicted: 0
-  attempts: 1
-  hash: "e7246d2fd308062f3b5fe5b1b8842951"
+  attempts: 0
+  hash: "fc7903f9033b97458318cb081b0ae29e"
 ---
 
 ## What's changing
@@ -109,7 +116,7 @@ The roadmap record lists the item as **In development**, targeted for **August C
 
 The tab turns a document's review trail into a short Copilot-written recap, so co-authors on Mac can catch up without reading every comment. For a service owner the questions are support and accuracy: users may rely on the recap instead of reading comments themselves, and the Copilot privacy page reminds users that generative AI responses "aren't guaranteed to be 100% factual".
 
-Microsoft has not stated whether the tab appears automatically or what happens on arrival. No source says existing Copilot behaviour in Word changes, and the tab only shows a recap once a user selects it, so there is nothing to configure in advance beyond deciding whether your existing Copilot settings for Word on Mac still fit.
+Microsoft has not stated whether the tab appears automatically or what happens on arrival. No source says existing Copilot behaviour in Word changes, and the roadmap describes selecting the tab to view a recap, so there is nothing to configure in advance beyond deciding whether your existing Copilot settings for Word on Mac still fit.
 
 ## Risk assessment
 
@@ -117,10 +124,10 @@ Microsoft has not stated whether the tab appears automatically or what happens o
 - The recap is drawn from comments and changes in the open document, per the roadmap. Microsoft has not described which change history it reads. Content under a sensitivity label set with *BlockContentAnalysisServices* is excluded from Microsoft 365 Copilot in Word, which covers this tab as a Copilot feature in Word.
 
 **Security & identity**
-- No change documented: the feature adds no new sign-in, connection or sharing.
+- Microsoft has not documented a change to sign-in for this tab. Microsoft has not documented a change to connections for this tab. Microsoft has not documented a change to sharing for this tab.
 
 **Autonomy & actions**
-- No change: the roadmap describes a read-only summary; it does not edit the document or resolve comments.
+- The roadmap describes a summary of recent comments and changes; it does not describe document editing or comment resolution.
 
 **Change & support**
 - A recap can omit or misstate a comment or change. Expect questions from document owners who rely on it in place of reviewing comments, and brief them before the tab appears.
@@ -164,7 +171,7 @@ Microsoft has not stated whether the tab appears automatically or what happens o
 <table class="controls">
 <thead><tr><th>Control</th><th>Admin UI</th><th>API and automation</th></tr></thead>
 <tbody>
-<tr><td data-label="Control"><strong>Whether Copilot features, this tab included, are available in Word for Mac</strong><br><small>User</small><br><small class="controls__note">Turns off every connected experience that analyses content, so all Copilot features in Word, not this tab alone. If not set, these experiences are available.</small></td><td data-label="Admin UI"><strong>Microsoft 365 Apps admin center</strong><br>Customization › Policy Management › policy configuration › Choose the scope › Configure Settings › Allow the use of connected experiences in Office that analyze content <a href="https://learn.microsoft.com/microsoft-365-apps/admin-center/overview-cloud-policy" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>API</strong><br><code>Preference domain com.microsoft.office, key OfficeExperiencesAnalyzingContentPreference = FALSE</code> <a href="https://learn.microsoft.com/microsoft-365-apps/privacy/mac-privacy-preferences" rel="noopener" class="controls__docs">Learn</a></td></tr>
+<tr><td data-label="Control"><strong>Whether Copilot features, this tab included, are available in Word for Mac</strong><br><small>User</small><br><small class="controls__note">Turns off every connected experience that analyses content, so all Copilot features in Word, not this tab alone. If not set, these experiences are available. The defaults command runs in the user's context.</small></td><td data-label="Admin UI"><strong>Microsoft 365 Apps admin center</strong><br>Customization › Policy Management › policy configuration › Choose the scope › Configure Settings › Allow the use of connected experiences in Office that analyze content <a href="https://learn.microsoft.com/microsoft-365-apps/privacy/mac-privacy-preferences" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>API</strong><br><code>defaults write com.microsoft.office OfficeExperiencesAnalyzingContentPreference -bool false</code> <a href="https://learn.microsoft.com/microsoft-365-apps/privacy/mac-privacy-preferences" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Whether documents with a given sensitivity label are excluded from Copilot in Word</strong><br><small class="controls__note">Security &amp; Compliance PowerShell. Also stops other content-analysis services for the label. Labelled content stays available to Copilot in Teams and Copilot Chat.</small></td><td data-label="Admin UI"><em class="controls__gap">Not yet documented</em></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-Label -Identity &lt;label GUID&gt; -AdvancedSettings @{BlockContentAnalysisServices=&quot;True&quot;}</code> <a href="https://learn.microsoft.com/purview/sensitivity-labels-office-apps" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Switch for the Activity tab alone</strong><br><small>Tenant</small><br><small class="controls__note">Microsoft Learn documents no setting specific to the Activity tab at the time of writing (December 2026).</small></td><td data-label="Admin UI"><em class="controls__gap">Not yet documented</em></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
 </tbody>
@@ -180,20 +187,14 @@ Microsoft Learn documents no setting that turns off the Activity tab on its own 
 - With the August CY2025 target passed, when will the Mac release ship, and will it arrive before or after the web (497936) and desktop (497941) items?
 
 <!-- rationale
-risk: Low. The tab summarises comments and changes in the document the user already has open; it adds no new sharing or action, and the Mac connected-experiences preference and sensitivity labels already govern Copilot in Word.
+risk: Low. The tab summarises comments and changes in the document the user already has open, and the Mac connected-experiences preference and sensitivity labels already govern Copilot in Word.
 cost: Low. Copilot in Word comes with Microsoft 365 Copilot (Basic) or the Microsoft 365 Copilot add-on licence; which tier includes this tab is not yet published. The known cost is communication time.
-impact: Low. Only Word for Mac users with Copilot in Word who open the summary and select the Activity tab will notice it.
+impact: Low. The roadmap describes a recap accessed by selecting the Activity tab in Word for Mac; Microsoft has not stated whether the tab appears automatically.
 -->
 
-<!-- verifier-findings (2026-12-02, held; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-02, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, blocker] controls[0].ui; Governance controls / admin-path: The Cloud Policy row supplies a documented route to the analyze-content setting and a docs link showing that control. | Found: Searched: read overview-cloud-policy's creation and management steps; it names Configure Settings, but not the analyze-content setting. Read mac-privacy-preferences, which explicitly lists that Cloud Policy setting. | Fix: Change controls[0].ui.docs and the corresponding rendered Learn link to https://learn.microsoft.com/microsoft-365-apps/privacy/mac-privacy-preferences, which names the control itself. The already-cited overview-cloud-policy supplies the route to policy configuration.
-- [unsupported, blocker] controls[0].api; Governance controls / command: The automation entry 'Preference domain com.microsoft.office, key OfficeExperiencesAnalyzingContentPreference = FALSE' is an operation that sets the preference. | Found: Searched: "OfficeExperiencesAnalyzingContentPreference" "defaults write". Read mac-privacy-preferences: the domain, Boolean key and FALSE value are real, but the printed text is not a call. Read deploy-preferences-for-office-for-mac for defaults write. | Fix: Replace controls[0].api.call and the rendered automation text with 'defaults write com.microsoft.office OfficeExperiencesAnalyzingContentPreference -bool false'. Keep the Mac privacy reference and state in the note that the command runs in the user's context, as documented at https://learn.microsoft.com/microsoft-365-apps/mac/deploy-preferences-for-office-for-mac. Boolean defaults syntax is also shown at https://learn.microsoft.com/office/dev/add-ins/testing/debug-office-add-ins-on-ipad-and-mac.
-- [unsupported, major] Why it matters; rationale: impact / behaviour: The tab only shows a recap once a user selects it, and only users who open the summary and select the tab will notice it. | Found: Searched: "Activity tab" "Copilot" policy disable default. Read roadmap and searched both release notes. The roadmap says to select the tab, but does not state selection is the only way it becomes visible. | Fix: Replace 'the tab only shows a recap once a user selects it' with 'the roadmap describes selecting the tab to view a recap'. Replace the impact rationale with 'Low. The roadmap describes a recap accessed by selecting the Activity tab in Word for Mac; Microsoft has not stated whether the tab appears automatically.'
-- [unsupported, major] Risk assessment: Security & identity / behaviour: The feature adds no new sign-in. | Found: Searched: Copilot Word Activity tab document snapshot tracked changes version history sign-in sharing. Read roadmap and privacy page; searched both release notes for Activity tab and its roadmap IDs. None states the tab's sign-in behavior. | Fix: Replace the sign-in assurance with 'Microsoft has not documented a change to sign-in for this tab.'
-- [unsupported, major] Risk assessment: Security & identity / behaviour: The feature adds no new connection. | Found: Searched: Copilot Word Activity tab document snapshot tracked changes version history sign-in sharing. Read roadmap and privacy page; searched both release notes for Activity tab and its roadmap IDs. None states whether the tab introduces a connection. | Fix: Replace the connection assurance with 'Microsoft has not documented a change to connections for this tab.'
-- [unsupported, major] Risk assessment: Security & identity; rationale: risk / behaviour: The feature adds no new sharing. | Found: Searched: Copilot Word Activity tab document snapshot tracked changes version history sign-in sharing. Read roadmap and privacy page; searched both release notes for Activity tab and its roadmap IDs. None states that the tab adds no sharing. | Fix: Replace the sharing assurance with 'Microsoft has not documented a change to sharing for this tab.' Remove 'it adds no new sharing or action' from the risk rationale; retain its supported statements about document summaries and existing controls.
-- [unsupported, major] Risk assessment: Autonomy & actions; rationale: risk / behaviour: The Activity summary is read-only and does not edit the document. | Found: Searched: Word Copilot "Activity tab"; Copilot Word Activity tab document snapshot tracked changes version history sign-in sharing. The roadmap describes a summary, not an explicit read-only restriction; no matching release-note entry supplies that restriction. | Fix: Replace 'the roadmap describes a read-only summary; it does not edit the document or resolve comments' with 'the roadmap describes a summary of recent comments and changes; it does not describe document editing or comment resolution.' Remove the unsupported no-new-action assurance from the risk rationale.
-- [unsupported, major] Risk assessment: Autonomy & actions / behaviour: The Activity tab does not resolve comments. | Found: Searched: Word Copilot "Activity tab"; Copilot Word Activity tab document snapshot tracked changes version history sign-in sharing. Read roadmap and searched both release notes; none states that comment resolution is unavailable in the tab. | Fix: Use the narrowed sentence 'The roadmap describes a summary of recent comments and changes; it does not describe document editing or comment resolution.'
+These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
+- [supported, minor] controls[0].ui; Governance controls table / admin-path: The Apps admin center route selects a policy configuration under Customization > Policy Management, then Choose the scope > Configure Settings and the named content-analysis policy. | Found: Select **Policy Management**. 6. Create a new policy configuration or edit an existing one. 7. From the **Choose the scope** dropdown list, choose either **All users** or select the group for which you want to apply the policy. | Fix: Add https://learn.microsoft.com/microsoft-365/loop/cpcn-admin-configuration?view=o365-worldwide to sources for the existing-configuration route through Choose the scope and Configure Settings. Retain the current path: overview-cloud-policy supplies the navigation and mac-privacy-preferences supplies its exact final policy label. | Source: https://learn.microsoft.com/microsoft-365/loop/cpcn-admin-configuration?view=o365-worldwide#settings-management-in-cloud-policy
+- [supported, minor] controls[0].api; Governance controls table / command: defaults write com.microsoft.office OfficeExperiencesAnalyzingContentPreference -bool false sets the documented Mac content-analysis preference to disabled. | Found: | **Preference Domain** | `com.microsoft.office` | | **Key** | `OfficeExperiencesAnalyzingContentPreference` | | **Data Type** | Boolean | | **Possible values** | `TRUE`*(enabled)*`FALSE`*(disabled)* | | Fix: Add https://learn.microsoft.com/office/dev/add-ins/testing/debug-office-add-ins-on-ipad-and-mac to sources for the documented defaults write ... -bool syntax already identified in the writer's evidence. Keep the command unchanged: mac-privacy-preferences documents this domain, key, Boolean type and disabled value; deploy-preferences-for-office-for-mac documents defaults write. | Source: https://learn.microsoft.com/microsoft-365-apps/privacy/mac-privacy-preferences
 -->

@@ -1,0 +1,479 @@
+{
+  "slug": "microsoft-viva-search-skill-copilot-in-engage",
+  "roadmapId": 489220,
+  "title": "Viva Engage: Copilot searches and summarises Engage posts, with citations and links",
+  "status": "held",
+  "date": "2026-12-02",
+  "version": 1,
+  "model": "gpt-6.1-sol",
+  "engine": "copilot",
+  "attempts": 1,
+  "standard": "8d9ea11d6387",
+  "writerStandard": "09a7e0bf2292",
+  "verifierVerdict": "hold",
+  "notes": [],
+  "hold": {
+    "reason": "failed",
+    "since": "2026-12-02",
+    "reasons": [
+      "1 blocking finding (claim 34)"
+    ]
+  },
+  "counts": {
+    "claims": 34,
+    "confirmed": 33,
+    "unconfirmed": 0,
+    "contradicted": 1,
+    "blocker": 1,
+    "major": 0,
+    "minor": 1
+  },
+  "summary": "The licensing control, default state and roadmap details are supported. However, the briefing treats audit coverage as unpublished even though Microsoft documents CopilotInteraction records and explicitly includes Copilot in Viva Engage.",
+  "claims": [
+    {
+      "n": 1,
+      "where": "title; summary; What's changing",
+      "type": "record",
+      "claim": "The roadmap describes a search skill that finds relevant Engage posts.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Engage Copilot now uses search skills to find and summarize relevant posts, with citations and direct links.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 2,
+      "where": "title; summary; What's changing",
+      "type": "record",
+      "claim": "The search skill summarises relevant posts.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Engage Copilot now uses search skills to find and summarize relevant posts, with citations and direct links.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 3,
+      "where": "title; summary; What's changing; Governance guidance",
+      "type": "record",
+      "claim": "The search results provide citations and direct links to source posts.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Engage Copilot now uses search skills to find and summarize relevant posts, with citations and direct links.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 4,
+      "where": "front matter: status; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap status is In development.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"status\": \"In development\", \"statusKey\": \"in-development\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 5,
+      "where": "front matter: releasePhase; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap release phase is General Availability.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"releasePhase\": [\"General Availability\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 6,
+      "where": "front matter: targetDate; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap target is July CY2025.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"targetDate\": \"July CY2025\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 7,
+      "where": "front matter: platforms; What's changing; Scope",
+      "type": "record",
+      "claim": "Web is the platform listed in the roadmap record.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"platforms\": [\"Web\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 8,
+      "where": "front matter: clouds; What's changing; Scope; Open questions",
+      "type": "record",
+      "claim": "Worldwide (Standard Multi-Tenant) is the only cloud listed in the roadmap record.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 9,
+      "where": "front matter: previewDate",
+      "type": "record",
+      "claim": "The roadmap record supplies no preview date.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"previewDate\": null",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 10,
+      "where": "front matter: roadmapModified; What's changing",
+      "type": "record",
+      "claim": "The roadmap record was last modified in April 2025.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"modified\": \"2025-04-25T22:15:45\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 11,
+      "where": "What's changing; Open questions",
+      "type": "absence",
+      "claim": "Learn does not identify this roadmap capability by the exact name search skill.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Viva Engage\" \"search skill\". Opened the enhanced Copilot setup and Cowork pages; results describe Engage tools and optional Cowork skills, not a feature identified as this roadmap's search skill.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 12,
+      "where": "What's changing; Risk assessment: Data exposure; Scope",
+      "type": "behaviour",
+      "claim": "The current enhanced Copilot experience searches, reads and analyses Engage conversations, communities and storylines the user can access.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/engage/configure-microsoft-365-copilot-in-viva-engage",
+      "quote": "When Engage content is needed, Copilot calls Engage tools to search, read and analyze conversations, communities and storylines the user can access.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 13,
+      "where": "What's changing; Why it matters",
+      "type": "behaviour",
+      "claim": "The current enhanced experience returns answers with source references, despite the roadmap still reporting development.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/engage/configure-microsoft-365-copilot-in-viva-engage",
+      "quote": "Copilot sends the response back to the user in Engage, with references to the source content.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 14,
+      "where": "front matter: defaultState; What's changing; Why it matters",
+      "type": "default",
+      "claim": "Copilot in Engage is on by default for users assigned a Microsoft Copilot licence, without further setup.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/engage/configure-microsoft-365-copilot-in-viva-engage",
+      "quote": "The experience is on by default. Once a user has a Microsoft Copilot license, Copilot appears in Viva Engage automatically. No further setup is needed.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 15,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "Existing Copilot in Engage users automatically receive the enhanced experience.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/engage/configure-microsoft-365-copilot-in-viva-engage",
+      "quote": "This version is an enhancement on top of the Copilot experience in Viva Engage. Existing users get the new experience automatically.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 16,
+      "where": "front matter: licensing.model and notes; summary; Cost and licensing; Scope",
+      "type": "licensing",
+      "claim": "Copilot in Engage, including the documented search experience, is included with the Microsoft Copilot licence.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/engage/configure-microsoft-365-copilot-in-viva-engage",
+      "quote": "Setup only requires that the right license is assigned to each user.\n\n- Users need a Microsoft Copilot license.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 17,
+      "where": "controls[0].note; Why it matters; Cost and licensing; Governance controls",
+      "type": "applicability",
+      "claim": "Assigning the Microsoft Copilot licence controls a user's access to Copilot in Engage.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/engage/configure-microsoft-365-copilot-in-viva-engage",
+      "quote": "Access is controlled by license assignment.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 18,
+      "where": "Governance guidance: At rollout; Governance controls",
+      "type": "applicability",
+      "claim": "Microsoft directs administrators to remove a user's Microsoft Copilot licence to turn off Copilot in Engage for that user.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/engage/configure-microsoft-365-copilot-in-viva-engage",
+      "quote": "To turn the experience off for a user, remove their Microsoft Copilot license.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 19,
+      "where": "front matter: licensing.notes; Cost and licensing: Agents",
+      "type": "licensing",
+      "claim": "Microsoft 365 agents used in Engage follow their availability and billing in Microsoft Copilot.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/engage/configure-microsoft-365-copilot-in-viva-engage",
+      "quote": "Microsoft 365 agents in Engage follow the same availability and billing in Microsoft Copilot",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 20,
+      "where": "Why it matters; Risk assessment: Data exposure; Governance controls; rationale: risk",
+      "type": "applicability",
+      "claim": "Existing user access permissions constrain which Engage content Copilot can use.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/engage/configure-microsoft-365-copilot-in-viva-engage",
+      "quote": "Copilot only uses data the user already has access to. Authorization is based on the user's existing Microsoft 365 role-based access controls. Copilot can't access information the user doesn't have permission to see.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 21,
+      "where": "Risk assessment: Security & identity",
+      "type": "behaviour",
+      "claim": "Authorisation is based on the user's existing Microsoft 365 role-based access controls.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/engage/configure-microsoft-365-copilot-in-viva-engage",
+      "quote": "Authorization is based on the user's existing Microsoft 365 role-based access controls.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 22,
+      "where": "Risk assessment: Security & identity",
+      "type": "behaviour",
+      "claim": "The search does not introduce an identity or permission granting additional content access.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/engage/configure-microsoft-365-copilot-in-viva-engage",
+      "quote": "Authorization is based on the user's existing Microsoft 365 role-based access controls. Copilot can't access information the user doesn't have permission to see.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 23,
+      "where": "Risk assessment: Data exposure",
+      "type": "behaviour",
+      "claim": "User data and interactions remain within the Microsoft 365 service boundary.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/engage/configure-microsoft-365-copilot-in-viva-engage",
+      "quote": "All user data and interactions stay within the Microsoft 365 service boundary and are protected by encryption, access controls and compliance commitments.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 24,
+      "where": "Risk assessment: Data exposure",
+      "type": "behaviour",
+      "claim": "Prompts, responses and Microsoft Graph data are not used to train foundation models.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/engage/configure-microsoft-365-copilot-in-viva-engage",
+      "quote": "Copilot doesn't use prompts, responses or Microsoft Graph data to train foundation models.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 25,
+      "where": "Risk assessment: Autonomy & actions",
+      "type": "behaviour",
+      "claim": "Copilot in Engage can draft posts for users to review and publish themselves.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/engage/configure-microsoft-365-copilot-in-viva-engage",
+      "quote": "It can search, summarize and analyze conversations, communities, and storylines the user has access to, and it can draft posts and replies for the user to review and post.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 26,
+      "where": "Risk assessment: Autonomy & actions; rationale: risk",
+      "type": "behaviour",
+      "claim": "Copilot in Engage itself cannot post, reply or react on the user's behalf.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/engage/configure-microsoft-365-copilot-in-viva-engage",
+      "quote": "It can't post, reply, react, or take other actions in Engage on the user's behalf.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 27,
+      "where": "Risk assessment: Autonomy & actions; Governance controls",
+      "type": "behaviour",
+      "claim": "Users can switch to Cowork to take actions in Engage after setting up its Engage plugin.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/engage/configure-microsoft-365-copilot-in-viva-engage",
+      "quote": "The Engage plugin must be set up in Cowork first, for Cowork to be able to understand and act on Engage content. Once set up, Cowork can then take actions in Engage, such as posting or replying, as part of a task.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 28,
+      "where": "Scope: Users",
+      "type": "availability",
+      "claim": "Microsoft's setup requirements describe Copilot in Engage as running in the Viva Engage web experience.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/engage/setup",
+      "quote": "Microsoft Copilot in Viva Engage runs in the Viva Engage web experience.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 29,
+      "where": "controls[0].ui; Governance controls table; Governance guidance: Before rollout",
+      "type": "admin-path",
+      "claim": "The licence control is at Microsoft 365 admin center > Users > Active users > user > Licenses and Apps > Licenses.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/admin/manage/assign-licenses-to-users",
+      "quote": "In the admin center, go to the Users > Active users page.\n2. Select the row of the user that you want to assign a license to.\n3. In the right pane, select Licenses and Apps.\n4. Expand the Licenses section",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 30,
+      "where": "controls[0].api; Governance controls table",
+      "type": "command",
+      "claim": "Set-MgUserLicense with UserId, AddLicenses containing SkuId, and empty RemoveLicenses assigns a licence.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/enterprise/assign-licenses-to-user-accounts-with-microsoft-365-powershell",
+      "quote": "To assign a license to a user, use the following command in PowerShell.\n\nSet-MgUserLicense -UserId $userUPN -AddLicenses @{SkuId = \"<SkuId>\"} -RemoveLicenses @()",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 31,
+      "where": "controls[1] (ui and api); Governance controls; Open questions",
+      "type": "absence",
+      "claim": "No separate Engage-specific UI or API switch is documented for this Copilot experience.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Viva Engage Copilot disable PowerShell Graph separate setting AI summarization. Opened Copilot setup, Engage setup and feature-access-management; Copilot setup says 'There is no separate Engage setting.' Other results concern analytics AI summarization.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 32,
+      "where": "Why it matters; Risk assessment: Data exposure; Governance controls",
+      "type": "applicability",
+      "claim": "Public community content is visible across the network, so existing permission boundaries allow licensed Copilot users to discover it.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/administration/viva-engage-networks-groups-and-users-overview",
+      "quote": "By using public groups, anyone in the network can view content and participate in the group activity.",
+      "severity": "minor",
+      "fix": "Add https://learn.microsoft.com/sharepoint/administration/viva-engage-networks-groups-and-users-overview to sources for the statement that public community content is visible to anyone in the network."
+    },
+    {
+      "n": 33,
+      "where": "front matter: cost; rationale: cost",
+      "type": "cost",
+      "claim": "The search experience is included for existing Microsoft Copilot licence holders, supporting a cost rating of none for this change.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/engage/configure-microsoft-365-copilot-in-viva-engage",
+      "quote": "Setup only requires that the right license is assigned to each user.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 34,
+      "where": "Open questions: Which audit records capture Copilot searches",
+      "type": "absence",
+      "claim": "Which audit records capture Copilot searches of Engage content remains unpublished.",
+      "status": "contradicted",
+      "source": "https://learn.microsoft.com/purview/audit-copilot",
+      "quote": "For user interactions with Copilot or Cowork, this property contains CopilotInteraction. ... VivaEngage ... This scenario covers any AI assistance inside Viva Engage, such as helping craft announcements or answers.",
+      "severity": "blocker",
+      "fix": "Remove the open question 'Which audit records capture Copilot searches of Engage content? Watch the Microsoft Purview audit documentation for Copilot.' Microsoft documents CopilotInteraction records and the VivaEngage AppHost at https://learn.microsoft.com/purview/audit-copilot."
+    }
+  ],
+  "precheck": {
+    "at": "2026-12-02T20:10:31.223Z",
+    "summary": {
+      "links": 6,
+      "unreachable": 0,
+      "uiPaths": 1,
+      "uiPathsWithMissingWords": 0,
+      "apiCalls": 1,
+      "apiCallsNotOnPage": 0,
+      "roadmapDrift": 0
+    },
+    "linkChecks": [
+      {
+        "url": "https://learn.microsoft.com/viva/engage/configure-microsoft-365-copilot-in-viva-engage",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/viva/engage/setup",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/viva/engage/integrate-viva-engage-with-other-apps/use-viva-engage-microsoft-365-copilot-cowork",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://www.microsoft.com/microsoft-365/roadmap?id=489220",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoft-365/admin/manage/assign-licenses-to-users",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoft-365/enterprise/assign-licenses-to-user-accounts-with-microsoft-365-powershell",
+        "ok": true,
+        "status": 200
+      }
+    ],
+    "controlChecks": [
+      {
+        "index": 0,
+        "side": "ui",
+        "governs": "Which users get Copilot in Viva Engage, and with it the post search (Microsoft Copilot licence)",
+        "docs": "https://learn.microsoft.com/microsoft-365/admin/manage/assign-licenses-to-users",
+        "reachable": true,
+        "segments": [
+          "Users",
+          "Active users",
+          "Licenses and Apps",
+          "Licenses"
+        ],
+        "missing": []
+      },
+      {
+        "index": 0,
+        "side": "api",
+        "governs": "Which users get Copilot in Viva Engage, and with it the post search (Microsoft Copilot licence)",
+        "docs": "https://learn.microsoft.com/microsoft-365/enterprise/assign-licenses-to-user-accounts-with-microsoft-365-powershell",
+        "reachable": true,
+        "token": "Set-MgUserLicense",
+        "found": true
+      }
+    ],
+    "roadmapDrift": []
+  },
+  "history": []
+}

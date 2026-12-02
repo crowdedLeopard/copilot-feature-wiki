@@ -77,16 +77,18 @@ changes:
     note: "New briefing: space, date and CQL filters for the Confluence Cloud and On-premises connectors, with the agent version needed for On-premises CQL."
   - date: "2026-11-27"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 55 statements not yet confirmed"
+  - date: "2026-12-02"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 2 of 55 statements not yet confirmed"
 version: 1
 verification:
   status: "verified-with-gaps"
-  date: "2026-11-27"
+  date: "2026-12-02"
   version: 1
   model: "gpt-6.1-sol"
   engine: "copilot"
   claims: 55
-  confirmed: 54
-  unconfirmed: 0
+  confirmed: 52
+  unconfirmed: 2
   contradicted: 1
   attempts: 0
   hash: "7d813fd86b772d2e5e05af08b8c3741c"
@@ -180,10 +182,14 @@ cost: Low. Microsoft Learn says indexing synced connector data costs nothing ext
 impact: Low. Only connector admins see the new options. Users notice only that Copilot and Microsoft Search return fewer, more current Confluence pages once a filter is applied.
 -->
 
-<!-- verifier-findings (2026-11-27, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-02, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [unsupported, major] Risk assessment: Security & identity / behaviour: Identity mapping and the permission model stay as they are. | Found: Searched: Confluence connector CQL filtering crawl performance identity mapping unchanged actions. Read both deployment pages, On-premises overview and agent release history; they describe current mapping and permissions but do not state this historical comparison. | Fix: Remove 'No change. Identity mapping and the permission model stay as they are.' The remaining discussion can describe the documented permission synchronization behavior without claiming an unchanged implementation.
+- [unsupported, major] Why it matters / behaviour: Narrowing the index cuts what each crawl has to process. | Found: Searched: Confluence connector CQL filtering crawl performance identity mapping unchanged actions. Read both deployment guides, November 17 release-note excerpts and agent release history; none states that narrowing the index reduces processing in each crawl. | Fix: Remove 'Narrowing the index also cuts what each crawl has to process.' The sources establish indexing scope, not reduced processing for every crawl.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[0].ui; Governance controls table / admin-path: The Cloud filter is at Microsoft 365 admin center > Copilot > Connectors > Connectors > Gallery > Confluence Cloud > Custom setup > Include or exclude data. | Found: Choose the **Connectors** tab, and in the left pane, choose **Gallery**. | Fix: Include the intervening content-settings heading: 'Copilot > Connectors > Connectors > Gallery > Confluence Cloud > Custom setup > Customize content settings > Include or exclude data', as documented at https://learn.microsoft.com/microsoft-365/copilot/connectors/confluence-cloud-deployment. | Source: https://learn.microsoft.com/microsoft-365/copilot/connectors/confluence-cloud-deployment
-- [supported, minor] controls[1].ui; Governance controls table / admin-path: On-premises filter setup is at Microsoft 365 admin center > Copilot > Connectors > Gallery > Confluence On-premises > Custom setup. | Found: To customize settings, on the connector page in the admin center, select **Custom setup**. | Fix: Complete the path to the documented filter section: 'Copilot > Connectors > Gallery > Confluence On-premises > Custom setup > Customize content settings', at https://learn.microsoft.com/microsoft-365/copilot/connectors/confluence-onpremises-deployment. | Source: https://learn.microsoft.com/microsoft-365/copilot/connectors/confluence-onpremises-deployment
-- [contradicted, minor] Governance guidance: Before rollout and At rollout; Governance controls table / consistency: The checklist names access permissions and limited-audience rollout controls that have no corresponding controls-table rows. | Found: note each one's access permission setting; Use Rollout to limited audience; the table contains only Cloud and On-premises indexing-filter controls. | Fix: The checklist's access-permission review and Rollout to limited audience steps have no corresponding table rows. Remove those two checklist instructions to make the checklist match the existing table.
+- [supported, minor] Risk assessment: Security & identity / behaviour: Permission changes sync only during full crawls. | Found: Updates to permissions sync only during full crawls. | Fix: Replace the permission-sync sentence with: 'The Cloud and On-premises deployment pages say permission changes sync only during full crawls, daily by default. However, the agent release history says version 4.0.7.0 added incremental identity crawling for Confluence On-Premises user and group changes between full crawls.' Add https://learn.microsoft.com/microsoft-365/copilot/connectors/connector-agent-releases to sources; its November 17, 2026 entry states that difference. | Source: https://learn.microsoft.com/microsoft-365/copilot/connectors/confluence-onpremises-deployment
+- [supported, minor] controls[0].ui; Governance controls table / admin-path: Cloud filters are at Copilot > Connectors > Connectors > Gallery > Confluence Cloud > Custom setup > Include or exclude data. | Found: Choose the **Connectors** tab, and in the left pane, choose **Gallery**. ### Customize content settings #### Include or exclude data | Fix: Insert the documented content-settings heading in both copies of the path: 'Copilot > Connectors > Connectors > Gallery > Confluence Cloud > Custom setup > Customize content settings > Include or exclude data'. | Source: https://learn.microsoft.com/microsoft-365/copilot/connectors/confluence-cloud-deployment
+- [supported, minor] controls[1].ui; Governance controls table / admin-path: On-premises filters are reached through Copilot > Connectors > Gallery > Confluence On-premises > Custom setup. | Found: Select the **Gallery** tab. To customize settings, on the connector page in the admin center, select **Custom setup**. ### Customize content settings | Fix: Complete both copies of the path with the documented filter section: 'Copilot > Connectors > Gallery > Confluence On-premises > Custom setup > Customize content settings'. | Source: https://learn.microsoft.com/microsoft-365/copilot/connectors/confluence-onpremises-deployment
+- [contradicted, minor] Governance guidance: Before rollout and At rollout; Governance controls table / consistency: Every control the governance checklist asks administrators to review or use is represented in the controls table. | Found: Checklist: 'note each one's access permission setting' and 'Use Rollout to limited audience'. The controls table has only Cloud and On-premises indexing-filter rows. | Fix: Remove 'and note each one's access permission setting' from the first Before rollout bullet and remove the Rollout to limited audience bullet under At rollout. Those checklist controls have no corresponding table rows.
 -->

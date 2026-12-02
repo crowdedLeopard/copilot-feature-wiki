@@ -87,15 +87,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 42 statements not yet confirmed"
   - date: "2026-12-01"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 44 statements not yet confirmed"
+  - date: "2026-12-02"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 43 statements not yet confirmed"
 version: 3
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-01"
+  date: "2026-12-02"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 44
-  confirmed: 44
+  claims: 43
+  confirmed: 43
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -194,8 +196,8 @@ cost: Low. The feature belongs to Microsoft Copilot (Microsoft 365) and Microsof
 impact: Medium. Copilot users who check citations to Word and PowerPoint files will notice; Microsoft has not stated whether it reaches every Copilot user by default.
 -->
 
-<!-- verifier-findings (2026-12-01, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-02, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[1].governs and note; Risk assessment: Data exposure; Governance controls / applicability: Restricted Content Discovery limits site-content discovery in organization-wide search and Copilot discovery scenarios. | Found: Restricted Content Discovery affects organization-wide search experiences (SharePoint home, Office.com, Bing) and Microsoft Copilot discovery scenarios, including experiences that rely on tenant-wide content discovery. | Fix: Add to the existing control note: 'Microsoft guidance differs on recently interacted files: the Restricted Content Discovery page explicitly includes them, while the Copilot Search FAQ describes an exception for recent interaction.' Both pages are already cited: https://learn.microsoft.com/sharepoint/restricted-content-discovery and https://learn.microsoft.com/copilot/manage/copilot-search-faq. | Source: https://learn.microsoft.com/sharepoint/restricted-content-discovery
+- [supported, minor] controls[1].governs and note; Risk assessment: Data exposure; Governance controls / applicability: Restricted Content Discovery limits site-content discovery in organisation-wide search and Copilot discovery scenarios. | Found: Restricted Content Discovery affects organization-wide search experiences (SharePoint home, Office.com, Bing) and Microsoft Copilot discovery scenarios, including experiences that rely on tenant-wide content discovery. | Fix: Add to the existing control note: 'Microsoft guidance differs on recently interacted files: the Restricted Content Discovery page explicitly includes them, while the Copilot Search FAQ describes an exception for recent interaction.' Both pages are already cited: https://learn.microsoft.com/sharepoint/restricted-content-discovery and https://learn.microsoft.com/copilot/manage/copilot-search-faq. | Source: https://learn.microsoft.com/sharepoint/restricted-content-discovery
 -->

@@ -115,15 +115,17 @@ changes:
     note: "Correction: licensing now follows the Purview service description's service-side auto-labeling matrix (Microsoft 365 E5, Microsoft 365 E5 Information Protection and Governance); removed the unsupported Azure Information Protection Premium P2 and E5 Compliance entitlements."
   - date: "2026-11-27"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 82 statements not yet confirmed"
+  - date: "2026-12-02"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 93 statements not yet confirmed"
 version: 3
 verification:
   status: "verified-with-gaps"
-  date: "2026-11-27"
+  date: "2026-12-02"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 82
-  confirmed: 80
+  claims: 93
+  confirmed: 91
   unconfirmed: 1
   contradicted: 1
   attempts: 0
@@ -224,10 +226,10 @@ cost: Low. Auto-labeling policies are listed as included with E5-tier licences, 
 impact: Low. Only tenants with active auto-labeling policies for SharePoint or OneDrive are affected, and Microsoft's notice MC1461154 says no end-user experience changes are expected. Compliance admins will see faster labeling.
 -->
 
-<!-- verifier-findings (2026-11-27, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-02, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, major] Risk assessment: Autonomy & actions / behaviour: Simulation is the only documented checkpoint before the service acts. | Found: Searched: Purview auto-labeling simulation only checkpoint before policy actions prerequisites validation; read apply-sensitivity-label-automatically, auto-label-simulation-results and troubleshooting excerpts. They require simulation but do not state this exclusive description. | Fix: Remove 'Simulation is the only documented checkpoint before the service acts.' Keep the preceding, supported statement that the policy must run at least one simulation.
+- [unsupported, major] Risk assessment: Autonomy & actions / behaviour: Simulation is the only documented checkpoint before the service acts. | Found: Searched: Purview auto labeling simulation only checkpoint before policy actions prerequisites validation; site:learn.microsoft.com/purview/apply-sensitivity-label-automatically simulation only checkpoint. Read main guidance and simulation/troubleshooting excerpts; no exclusive statement found. | Fix: Remove 'Simulation is the only documented checkpoint before the service acts.' Retain the preceding statement that the policy must run at least one simulation.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [contradicted, minor] Governance guidance: Before rollout / consistency: Every control that the governance checklist tells administrators to check is represented in the controls table. | Found: Checklist: Check every label ... Assign permissions now ... User access to content expires ... Never. Table rows: policy locations; policy mode; labeling monitoring; unified audit logging. No label-encryption settings row. | Fix: The Before rollout step checking Assign permissions now and User access to content expires has no controls-table row. Remove that checklist bullet; retain the supported encryption prerequisites in Risk assessment. Do not add a new row as part of this correction.
+- [contradicted, minor] Governance guidance: Before rollout; Governance controls / consistency: The checklist's instruction to check label encryption settings is represented in the controls table. | Found: Checklist: 'Check every label ... Assign permissions now ... User access to content expires ... Never.' The controls table lists policy locations, policy mode, policy monitoring and auditing, but not label encryption settings. | Fix: Remove the Before rollout bullet beginning 'Check every label used by a SharePoint or OneDrive policy'. Retain the supported encryption prerequisites in Risk assessment; do not add a control row as part of this correction.
 -->

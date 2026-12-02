@@ -17,8 +17,8 @@ impact: "low"
 defaultState: "admin-opt-in"
 action: "review"
 licensing:
-  model: "unknown"
-  notes: "The OneDrive sync reports page lists sync app version, update ring, admin roles and network access as requirements and names no licence. No licence specific to sync admin reports is published at the time of writing (December 2026)."
+  model: "included"
+  notes: "OneDrive is included in Microsoft 365 and Office 365 plans and SharePoint plans, and is also available as a standalone plan. No licence specific to sync admin reports is published at the time of writing (December 2026)."
 audiences: ["m365-admin","service-owner"]
 tags: ["onedrive","sync-app","telemetry","microsoft-365-apps","group-policy","intune","settings-catalog","gcc-high","dod"]
 sources:
@@ -39,6 +39,15 @@ sources:
     kind: "learn"
   - title: "OneDrive for US government environments"
     url: "https://learn.microsoft.com/office365/servicedescriptions/office-365-platform-service-description/office-365-us-government/onedrive"
+    kind: "learn"
+  - title: "Overview of Cloud Policy service for Microsoft 365"
+    url: "https://learn.microsoft.com/microsoft-365-apps/admin-center/overview-cloud-policy"
+    kind: "learn"
+  - title: "Microsoft Graph national cloud deployments"
+    url: "https://learn.microsoft.com/graph/deployments"
+    kind: "learn"
+  - title: "OneDrive service description"
+    url: "https://learn.microsoft.com/office365/servicedescriptions/onedrive-for-business-service-description"
     kind: "learn"
 videos: []
 related: []
@@ -85,19 +94,23 @@ changes:
     note: "New briefing: sync health reports for GCC High and DoD, with the device setting by Group Policy, Intune and Mac .plist, the viewing roles and the differing endpoint guidance."
   - date: "2026-12-02"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 3 of 81 statements contradicted, 1 unconfirmed; taken offline until corrected"
-version: 1
+  - date: "2026-12-02"
+    note: "Corrected: added the GCC High and DoD Apps admin center addresses, noted that Microsoft Graph Data Connect export is not supported in these clouds, set licensing to included with OneDrive, changed 'error history' to 'error status' and removed the role-review checklist step."
+  - date: "2026-12-02"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 78 statements confirmed"
+version: 2
 verification:
-  status: "held"
+  status: "verified"
   date: "2026-12-02"
-  version: 1
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 81
-  confirmed: 77
-  unconfirmed: 1
-  contradicted: 3
-  attempts: 1
-  hash: "432ededba0f98a11dacf8431839bbbe9"
+  claims: 78
+  confirmed: 78
+  unconfirmed: 0
+  contradicted: 0
+  attempts: 0
+  hash: "e1e793f7cbfa0b274bde19212a4f5395"
 ---
 
 ## What's changing
@@ -114,13 +127,13 @@ The roadmap item lists the feature as Launched (General Availability) for GCC Hi
 
 For GCC High and DoD tenants, this gives the help desk and the OneDrive service owner a per-device view of sync failures and Known Folder Move progress without asking users for screenshots of error messages. It is most useful during a Known Folder Move rollout or a sync app upgrade, where the **Known folders** and **Sync app version** cards show progress across the estate.
 
-If nobody acts, devices do not send sync health data to the dashboard, because the setting must be enabled on each device you want reports from. Enabling it creates a new view of user and device information (names, email addresses, device names, error history) that several admin roles can browse, so decide who should see it before turning it on widely.
+If nobody acts, devices do not send sync health data to the dashboard, because the setting must be enabled on each device you want reports from. Enabling it creates a new view of user and device information (names, email addresses, device names, error status) that several admin roles can browse, so decide who should see it before turning it on widely.
 
 ## Risk assessment
 
 **Data exposure**
 - Enabled devices report user name, email address, device name, known folders, error status and app and operating system versions to the dashboard. Device records are kept for 30 days by default before they expire from the report.
-- Exporting the data through Microsoft Graph Data Connect copies it to Azure storage you manage; Microsoft's page advises planning access restrictions and retention before exporting.
+- Microsoft Graph Data Connect does not support national cloud deployments, including GCC High and DoD.
 
 **Security & identity**
 - Setup needs Office Apps Administrator or Microsoft 365 Administrator; after setup, Global Reader, Security Administrator, Office Apps Administrator and Reports Reader can view the dashboard. Review who holds Reports Reader and Global Reader, since they gain sight of per-user device data.
@@ -134,9 +147,9 @@ If nobody acts, devices do not send sync health data to the dashboard, because t
 
 ## Cost and licensing
 
-**Licence.** The OneDrive sync reports page lists its requirements as sync app version 22.232 or later for Windows and macOS, a sync app on the Insiders, Production or Deferred ring, admin roles and network access, and names no licence. No licence specific to sync admin reports is published at the time of writing (December 2026).
+**Licence.** OneDrive is included in Microsoft 365 and Office 365 plans and SharePoint plans, and is also available as a standalone plan. No licence specific to sync admin reports is published at the time of writing (December 2026).
 
-**Meter.** The sync reports page names no charge for the dashboard. Exporting sync health data is a separate step: the page states that Microsoft Graph Data Connect and the Azure services used by your pipeline can incur charges.
+**Meter.** The sync reports page names no charge for the dashboard. The general sync reports page describes chargeable Microsoft Graph Data Connect exports, but Microsoft Graph Data Connect does not support GCC High or DoD.
 
 **Indirect costs.** Admin time to deploy the device setting by Group Policy, Intune or a Mac .plist, and to stage the rollout at the pace Microsoft recommends.
 
@@ -151,7 +164,7 @@ If nobody acts, devices do not send sync health data to the dashboard, because t
 ## Governance guidance
 
 ### Before rollout
-- Decide which admins may view per-user sync data, and review who holds Reports Reader, Global Reader and Security Administrator, since these roles can open the dashboard once it is set up.
+- Decide which admins may view per-user sync data.
 - Confirm with the network team which endpoints GCC High or DoD devices must reach for sync reporting, given that the sync reports page and the Apps admin center overview list different addresses.
 - Check that pilot devices run OneDrive sync app 22.232 or later, and note whether any Macs use the Mac App Store edition, which uses a different .plist location.
 
@@ -183,23 +196,12 @@ Each row sets the same device value, EnableSyncAdminReports, by a different rout
 ## Open questions
 
 - Which endpoint must GCC High and DoD devices reach to send sync health data: https://clients.config.office.net, as the sync reports page says, or the `*.office365.us` and `*.apps.mil` addresses the Microsoft 365 Apps admin center overview lists for those clouds? Watch the sync reports page on Learn.
-- At what address do GCC High and DoD administrators sign in to the Microsoft 365 Apps admin center to open Health > OneDrive Sync, given that the setup steps link https://config.office.com?
-- Can GCC High and DoD tenants export the OneDriveSyncHealth and OneDriveSyncErrors datasets through Microsoft Graph Data Connect?
+- Microsoft documents https://config.office365.us for GCC High and https://config.apps.mil for DoD access to the Microsoft 365 Apps admin center; the sync-health setup page links https://config.office.com.
+- Microsoft Graph Data Connect does not support national cloud deployments, including GCC High and DoD.
 - In the Intune settings catalog, should GCC High and DoD tenants leave the **Sync Admin Reports** key setting unticked, or tick it with an empty key?
 
 <!-- rationale
 risk: Low. Devices send no sync health data until an administrator enables the EnableSyncAdminReports setting on them; once enabled, the dashboard shows user names, email addresses and device names to admin roles.
-cost: Low. The sync reports page names no licence for the dashboard; the known cost is admin time to deploy the device policy, plus possible Azure and Microsoft Graph Data Connect charges if you export the data.
+cost: Low. The sync reports page names no licence for the dashboard; the known cost is admin time to deploy the device policy.
 impact: Low. Only administrators see the dashboard; Microsoft's setup steps say the setting does not affect users.
--->
-
-<!-- verifier-findings (2026-12-02, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, major] Why it matters: second paragraph / behaviour: Administrators can browse error history in the dashboard. | Found: Searched: 'OneDrive sync health error history' and 'sync health error history dashboard'; read sync-health Devices, Issues, export and limitations sections. Dashboard text describes current errors; historical extraction is described separately. | Fix: Replace 'error history' with 'error status' in Why it matters, matching the Devices tab description at https://learn.microsoft.com/sharepoint/sync-health.
-- [contradicted, blocker] Open questions: admin-center sign-in address / absence: The GCC High and DoD Microsoft 365 Apps admin center sign-in addresses remain an open question. | Found: US Government Community (GCC) High customers can access the Microsoft 365 Apps admin center at https://config.office365.us Department of Defense (DoD) customers can access the Microsoft 365 Apps admin center at https://config.apps.mil | Fix: Replace the sign-in-address Open questions bullet with: 'Microsoft documents https://config.office365.us for GCC High and https://config.apps.mil for DoD access to the Microsoft 365 Apps admin center; the sync-health setup page links https://config.office.com.' Cite https://learn.microsoft.com/microsoft-365-apps/admin-center/overview-cloud-policy. Do not claim that the cloud-policy page independently documents the OneDrive navigation. | Source: https://learn.microsoft.com/microsoft-365-apps/admin-center/overview-cloud-policy
-- [contradicted, blocker] Open questions: Graph Data Connect; Risk assessment; Cost and licensing; rationale: cost / absence: Whether GCC High and DoD can export the OneDrive sync datasets through Graph Data Connect is undocumented. | Found: Microsoft Graph Data Connect does not support any of the national cloud deployments. Microsoft Graph for US Government L4 (GCC High) Microsoft Graph for US Government L5 (DOD) | Fix: Replace the Graph Data Connect Open questions bullet with: 'Microsoft Graph Data Connect does not support national cloud deployments, including GCC High and DoD.' Cite https://learn.microsoft.com/graph/deployments. Replace the Data exposure export bullet with that same sentence. In Meter, replace the export discussion with: 'The general sync reports page describes chargeable Microsoft Graph Data Connect exports, but Microsoft Graph Data Connect does not support GCC High or DoD.' Remove 'plus possible Azure and Microsoft Graph Data Connect charges if you export the data' from the cost rationale. | Source: https://learn.microsoft.com/graph/deployments
-These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] front matter: licensing.model / licensing: The licensing model is unknown. | Found: OneDrive is included in Microsoft 365 and Office 365 plans, in SharePoint plans, and can also be purchased as a standalone plan. | Fix: Set licensing.model to 'included'. Replace licensing.notes and the Licence paragraph with: 'OneDrive is included in Microsoft 365 and Office 365 plans and SharePoint plans, and is also available as a standalone plan. No licence specific to sync admin reports is published at the time of writing (December 2026).' Cite https://learn.microsoft.com/office365/servicedescriptions/onedrive-for-business-service-description. This is the standard's product-level licensing understatement, not a feature-specific entitlement contradiction. | Source: https://learn.microsoft.com/office365/servicedescriptions/onedrive-for-business-service-description
-- [contradicted, minor] Governance guidance: Before rollout; Governance controls / consistency: The checklist instructs administrators to review role assignments, but the controls table contains only device-reporting settings. | Found: review who holds Reports Reader, Global Reader and Security Administrator Control rows: Which domain-joined Windows devices ...; Which Intune-managed Windows devices ...; Which Mac devices send sync health data to the dashboard | Fix: The Before rollout instruction to review who holds Reports Reader, Global Reader and Security Administrator has no corresponding controls-table row. Remove that checklist instruction; retain the documented role information under Scope and the advice to decide who should see the data.
 -->

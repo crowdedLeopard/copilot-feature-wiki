@@ -3,7 +3,7 @@
   "roadmapId": 501201,
   "title": "Microsoft Teams: Copilot automatically summarises new messages in a chat",
   "status": "verified-with-gaps",
-  "date": "2026-12-01",
+  "date": "2026-12-02",
   "version": 1,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
@@ -22,24 +22,57 @@
     "major": 0,
     "minor": 2
   },
-  "summary": "The briefing passes: the planned automatic summaries, roadmap scope, licensing prerequisites and licence-management controls are supported. Minor corrections should cite the existing prompt-driven experience and acknowledge Microsoft's bundled Copilot licensing option alongside the add-on description.",
+  "summary": "The briefing passes: its rollout facts, licence-assignment path and PowerShell command are supported. The changed Teams AI policy reference still documents no Copilot chat-summary parameter. Minor corrections should cite the existing prompt-driven summary experience and acknowledge that Microsoft also offers Copilot with Microsoft 365 E7.",
   "claims": [
     {
       "n": 1,
-      "where": "front matter: products",
+      "where": "What's changing; title; summary; Why it matters; Autonomy & actions; rationale: impact",
       "type": "record",
-      "claim": "The roadmap associates this enhancement with Microsoft Teams and Microsoft Copilot (Microsoft 365).",
+      "claim": "Microsoft plans for Copilot to generate a chat summary automatically, without the user requesting it.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"products\": [\"Microsoft Teams\", \"Microsoft Copilot (Microsoft 365)\"]",
+      "quote": "Copilot will automatically generate a summary of the new messages in a chat conversation",
       "severity": null,
       "fix": null
     },
     {
       "n": 2,
+      "where": "What's changing; summary; Data exposure; rationale: risk",
+      "type": "record",
+      "claim": "The planned summary covers new messages in a chat conversation.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "a summary of the new messages in a chat conversation",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 3,
+      "where": "What's changing; summary",
+      "type": "record",
+      "claim": "The roadmap describes catching up without reading every message.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "so you can catch up quickly without reading every message.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 4,
+      "where": "What's changing",
+      "type": "record",
+      "claim": "The roadmap description mentions no administrator or user step to enable the enhancement.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Missed many messages? Copilot will automatically generate a summary of the new messages in a chat conversation, so you can catch up quickly without reading every message.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 5,
       "where": "front matter: status; What's changing",
       "type": "record",
-      "claim": "The roadmap status is In development.",
+      "claim": "The roadmap item is In development.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"status\": \"In development\", \"statusKey\": \"in-development\"",
@@ -47,10 +80,10 @@
       "fix": null
     },
     {
-      "n": 3,
-      "where": "front matter: targetDate; summary; What's changing; Scope; changes",
+      "n": 6,
+      "where": "front matter: targetDate; summary; What's changing; Scope",
       "type": "record",
-      "claim": "February CY2027 is the roadmap target, not a committed availability date.",
+      "claim": "The roadmap target is February CY2027.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"targetDate\": \"February CY2027\"",
@@ -58,18 +91,7 @@
       "fix": null
     },
     {
-      "n": 4,
-      "where": "front matter: previewDate",
-      "type": "record",
-      "claim": "The roadmap supplies no preview date.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"previewDate\": null",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 5,
+      "n": 7,
       "where": "front matter: releasePhase; What's changing; Scope",
       "type": "record",
       "claim": "The listed release phases are General Availability and Targeted Release.",
@@ -80,18 +102,7 @@
       "fix": null
     },
     {
-      "n": 6,
-      "where": "front matter: clouds; What's changing; Scope",
-      "type": "record",
-      "claim": "The record lists only Worldwide (Standard Multi-Tenant), without listing GCC, GCC High or DoD.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\"]",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 7,
+      "n": 8,
       "where": "front matter: platforms; What's changing; Scope",
       "type": "record",
       "claim": "The listed platforms are Android, Desktop, iOS, Mac and Web.",
@@ -102,85 +113,63 @@
       "fix": null
     },
     {
-      "n": 8,
-      "where": "front matter: roadmapModified",
-      "type": "record",
-      "claim": "The roadmap modification timestamp is 2026-08-18T23:05:00.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"modified\": \"2026-08-18T23:05:00\"",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 9,
-      "where": "title; summary; What's changing; Why it matters; Risk assessment; rationale: impact",
+      "where": "front matter: clouds; What's changing; Scope",
       "type": "record",
-      "claim": "Microsoft plans for Copilot to generate a summary of new chat messages automatically without the user requesting it.",
+      "claim": "Worldwide (Standard Multi-Tenant) is the only cloud listed on the record.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "Copilot will automatically generate a summary of the new messages in a chat conversation",
+      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\"]",
       "severity": null,
       "fix": null
     },
     {
       "n": 10,
-      "where": "summary; What's changing",
+      "where": "Scope / Clouds",
       "type": "record",
-      "claim": "The planned summary lets users catch up without reading every missed message.",
+      "claim": "GCC, GCC High and DoD are not listed on the roadmap record.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "so you can catch up quickly without reading every message.",
+      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\"]",
       "severity": null,
       "fix": null
     },
     {
       "n": 11,
-      "where": "What's changing",
+      "where": "front matter: previewDate",
       "type": "record",
-      "claim": "The roadmap description names no admin or user step to turn the enhancement on.",
+      "claim": "The roadmap record supplies no preview date.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "Missed many messages? Copilot will automatically generate a summary of the new messages in a chat conversation, so you can catch up quickly without reading every message.",
+      "quote": "\"previewDate\": null",
       "severity": null,
       "fix": null
     },
     {
       "n": 12,
-      "where": "front matter: defaultState; Why it matters; Governance guidance",
-      "type": "default",
-      "claim": "The default state is on, based on the roadmap's description of automatic generation.",
+      "where": "What's changing",
+      "type": "absence",
+      "claim": "Microsoft Learn does not yet describe this automatic new-message chat-summary enhancement.",
       "status": "supported",
-      "source": "roadmap record",
-      "quote": "Copilot will automatically generate a summary of the new messages in a chat conversation",
+      "source": null,
+      "quote": "Searched: \"Teams\" \"Enhanced Copilot chat summary\"; \"Teams\" \"automatically generate a summary\". Read Teams AI overview and returned Copilot release-note excerpts; none describes this enhancement.",
       "severity": null,
       "fix": null
     },
     {
       "n": 13,
       "where": "What's changing",
-      "type": "absence",
-      "claim": "Microsoft Learn does not yet describe this specific automatic chat-summary enhancement.",
+      "type": "behaviour",
+      "claim": "Existing Copilot in Teams chats and channels helps users catch up on conversations.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: Teams automatic enhanced Copilot chat summary admin policy default license 501201; \"Teams\" \"Copilot\" \"automatic chat summaries\". Read Teams AI overview and returned 2025, archived and October 2026 release-note excerpts; none described this enhancement.",
+      "source": "https://learn.microsoft.com/microsoftteams/copilot-ai-agents-overview",
+      "quote": "Copilot in your users' chats and channels helps them catch up on conversations quickly and help contribute intelligently.",
       "severity": null,
       "fix": null
     },
     {
       "n": 14,
-      "where": "What's changing",
-      "type": "behaviour",
-      "claim": "Existing Copilot in Teams chats and channels helps users catch up on conversations and contribute intelligently.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/copilot-ai-agents-overview",
-      "quote": "Copilot in your users’ chats and channels helps them catch up on conversations quickly and help contribute intelligently.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 15,
-      "where": "Why it matters",
+      "where": "Why it matters / comparison with existing behaviour",
       "type": "behaviour",
       "claim": "The existing chat-summary experience is something the user asks Copilot for.",
       "status": "supported",
@@ -190,76 +179,76 @@
       "fix": "Add https://learn.microsoft.com/microsoft-365/admin/activity-reports/microsoft-365-copilot-usage to sources to support the comparison with the existing prompt-driven chat-summary experience."
     },
     {
-      "n": 16,
-      "where": "Risk assessment: Data exposure; rationale: risk",
-      "type": "behaviour",
-      "claim": "Microsoft states that Copilot prompts, files and responses never leave the organisation's Microsoft 365 service boundary.",
+      "n": 15,
+      "where": "front matter: defaultState; Why it matters / If nobody acts; Governance guidance / Before rollout",
+      "type": "default",
+      "claim": "The planned default is on: summaries are generated automatically rather than requiring users to invoke Copilot.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/copilot-ai-agents-overview",
-      "quote": "All prompts, files, and responses using Microsoft Copilot, including the Microsoft Copilot Chat app and the Microsoft Copilot app, never leave your organization’s Microsoft 365 service boundary.",
+      "source": "roadmap record",
+      "quote": "Copilot will automatically generate a summary of the new messages in a chat conversation",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 16,
+      "where": "controls[0].ui; controls[0].api; summary; Why it matters; Governance controls",
+      "type": "absence",
+      "claim": "No tenant or per-user UI switch or API for automatic Copilot chat summaries is documented.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Teams\" \"automatic\" \"chat summaries\" \"admin\"; Teams automatic new messages chat summary admin setting policy Set-CsTeamsMessagingPolicy Copilot. Read Teams AI overview, Set-CsTeamsMessagingPolicy and Set-CsTeamsAIPolicy; no such switch found.",
       "severity": null,
       "fix": null
     },
     {
       "n": 17,
-      "where": "Risk assessment: Data exposure",
+      "where": "controls[0].note; Governance controls / first row",
       "type": "absence",
-      "claim": "No source describes this enhancement reaching content outside the chat being summarised.",
+      "claim": "The Teams messaging policy reference contains no Copilot chat parameter.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Teams automatic enhanced Copilot chat summary admin policy default license 501201; \"Teams\" \"enhanced\" \"chat summary\" licensing permissions. Read roadmap, Teams AI overview and returned release-note excerpts; no additional content scope was described.",
+      "quote": "Searched: Teams automatic new messages chat summary admin setting policy Set-CsTeamsMessagingPolicy Copilot. Fetched Set-CsTeamsMessagingPolicy and searched its text for Copilot, summarization and parameter names; no Copilot chat parameter found.",
       "severity": null,
       "fix": null
     },
     {
       "n": 18,
-      "where": "Risk assessment: Security & identity",
+      "where": "controls[0].note; Governance controls / first row",
       "type": "absence",
-      "claim": "Microsoft has not described a new identity, connection or permission for this enhancement.",
+      "claim": "The changed Teams AI policy reference contains no Copilot chat parameter.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: \"Teams\" \"enhanced\" \"chat summary\" licensing permissions; \"Teams\" \"automatic chat\" \"permissions\". Read roadmap, Teams AI overview and Copilot overview; no new identity, connection or permission for this enhancement was stated.",
+      "quote": "Searched: Teams automatic new messages chat summary admin setting policy Set-CsTeamsMessagingPolicy Copilot. Read Set-CsTeamsAIPolicy in full: EnrollFace, EnrollVoice, PassiveVoiceEnrollment and SpeakerAttributionForBYOD govern enrollment and attribution, not chat.",
       "severity": null,
       "fix": null
     },
     {
       "n": 19,
-      "where": "Risk assessment: Autonomy & actions",
-      "type": "record",
-      "claim": "The roadmap describes a summary, without describing further actions.",
+      "where": "Change & support; Governance controls",
+      "type": "behaviour",
+      "claim": "The Teams AI overview lists no administrator article for Copilot in Teams chats and channels.",
       "status": "supported",
-      "source": "roadmap record",
-      "quote": "Missed many messages? Copilot will automatically generate a summary of the new messages in a chat conversation, so you can catch up quickly without reading every message.",
+      "source": "https://learn.microsoft.com/microsoftteams/copilot-ai-agents-overview",
+      "quote": "| Copilot in Teams chats and channels | None |",
       "severity": null,
       "fix": null
     },
     {
       "n": 20,
-      "where": "Risk assessment: Change & support; Governance controls",
-      "type": "absence",
-      "claim": "The Teams AI overview lists no admin article for Copilot in Teams chats and channels.",
+      "where": "Change & support; Governance controls",
+      "type": "applicability",
+      "claim": "The cited Copilot meeting-policy settings govern Teams meetings and events, not standalone chats.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: \"Teams\" \"Copilot\" \"chat\" \"policy\" disable summaries. Opened copilot-ai-agents-overview: its feature table has 'Copilot in Teams chats and channels | None' under Admin articles; meeting and calling documentation covers those separate scenarios.",
+      "source": "https://learn.microsoft.com/microsoftteams/copilot-teams-transcription",
+      "quote": "You can use the Teams admin center or PowerShell to manage how users in your org use Copilot in Teams meetings and events.",
       "severity": null,
       "fix": null
     },
     {
       "n": 21,
-      "where": "Risk assessment: Change & support; Governance controls",
+      "where": "Change & support; Governance controls",
       "type": "applicability",
-      "claim": "The cited meeting-policy Copilot settings govern meetings and events rather than standalone chats.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/copilot-teams-transcription",
-      "quote": "As an admin, you can manage how users in your organization use Copilot for Teams meetings and events.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 22,
-      "where": "Risk assessment: Change & support; Governance controls",
-      "type": "applicability",
-      "claim": "The cited calling-policy Copilot settings govern calls rather than standalone chats.",
+      "claim": "The cited Copilot calling-policy settings govern Teams calls, not standalone chats.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/copilot-teams-calling-transcription",
       "quote": "Teams calling policies control Copilot in one-to-one and group calls. Teams meeting policies control Copilot in scheduled meetings and Meet now.",
@@ -267,21 +256,65 @@
       "fix": null
     },
     {
+      "n": 22,
+      "where": "Data exposure",
+      "type": "absence",
+      "claim": "No source examined describes this enhancement accessing content outside the chat being summarised.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Teams\" \"enhanced Copilot chat summary\" permissions identity connections licensing Basic. Read roadmap, Teams AI overview and Copilot overview; no enhancement-specific cross-chat access described.",
+      "severity": null,
+      "fix": null
+    },
+    {
       "n": 23,
-      "where": "Cost and licensing; Scope: Users",
-      "type": "licensing",
-      "claim": "The Teams AI overview lists a Microsoft Business or Microsoft 365 plan among the required licences for Copilot features in Teams.",
+      "where": "Data exposure; rationale: risk",
+      "type": "behaviour",
+      "claim": "Microsoft states that Copilot prompts, files and responses never leave the organisation's Microsoft 365 service boundary.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/copilot-ai-agents-overview",
-      "quote": "Required licenses:\n- Microsoft Business (Basic, Standard, and Premium) or Microsoft 365 (E3/E5/F1/F3/A3/A5/G3/G5)",
+      "quote": "All prompts, files, and responses using Microsoft Copilot, including the Microsoft Copilot Chat app and the Microsoft Copilot app, never leave your organization's Microsoft 365 service boundary.",
       "severity": null,
       "fix": null
     },
     {
       "n": 24,
-      "where": "Cost and licensing; Scope: Users",
+      "where": "Security & identity",
+      "type": "absence",
+      "claim": "Microsoft has not described a new identity, connection or permission for this enhancement.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Teams\" \"enhanced Copilot chat summary\" permissions identity connections licensing Basic. Read roadmap, Teams AI overview and Copilot overview; no new enhancement-specific identity, connection or permission found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 25,
+      "where": "Autonomy & actions",
+      "type": "record",
+      "claim": "The roadmap description mentions no action beyond generating the chat summary.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Missed many messages? Copilot will automatically generate a summary of the new messages in a chat conversation, so you can catch up quickly without reading every message.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 26,
+      "where": "Cost and licensing; Scope / Users",
       "type": "licensing",
-      "claim": "The Teams AI overview lists Teams Enterprise or Teams Enterprise (EEA) among the required licences for Copilot features in Teams.",
+      "claim": "The Teams AI overview lists a Microsoft Business or Microsoft 365 plan among the required licences for Copilot features in Teams.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/copilot-ai-agents-overview",
+      "quote": "Required licenses: Microsoft Business (Basic, Standard, and Premium) or Microsoft 365 (E3/E5/F1/F3/A3/A5/G3/G5)",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 27,
+      "where": "Cost and licensing; Scope / Users",
+      "type": "licensing",
+      "claim": "The Teams AI overview also requires Teams Enterprise or Teams Enterprise (EEA) for Copilot features in Teams.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/copilot-ai-agents-overview",
       "quote": "Teams Enterprise or Teams Enterprise (EEA)",
@@ -289,10 +322,10 @@
       "fix": null
     },
     {
-      "n": 25,
+      "n": 28,
       "where": "front matter: licensing.notes; Cost and licensing; Scope; controls[1].governs; rationale: cost",
       "type": "licensing",
-      "claim": "Microsoft Copilot is a required licence for the Copilot in Teams features that include chats and channels.",
+      "claim": "The Teams AI overview lists Microsoft Copilot as required for Copilot features in Teams, including chats and channels.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/copilot-ai-agents-overview",
       "quote": "The Microsoft Copilot license is the foundation for many AI tool sets in Teams, like Copilot in Teams, Facilitator, and Channel Agent.",
@@ -300,7 +333,7 @@
       "fix": null
     },
     {
-      "n": 26,
+      "n": 29,
       "where": "front matter: licensing.model; licensing.notes; Cost and licensing",
       "type": "licensing",
       "claim": "Microsoft 365 Copilot (Premium) is the add-on licensed experience.",
@@ -308,68 +341,57 @@
       "source": "https://learn.microsoft.com/copilot/plan/copilot-overview",
       "quote": "Microsoft 365 Copilot (Premium) is the full add-on licensed experience",
       "severity": "minor",
-      "fix": "Keep the cited add-on description, but append to licensing notes and Cost and licensing: 'Microsoft's licence-options page also says Microsoft Copilot is available with Microsoft 365 E7.' Cite https://learn.microsoft.com/copilot/plan/copilot-license-options, which states 'Microsoft Copilot is available with Microsoft 365 E7 or as an add-on'."
-    },
-    {
-      "n": 27,
-      "where": "front matter: licensing.notes; Cost and licensing",
-      "type": "absence",
-      "claim": "A licence requirement specific to this enhancement has not been published.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: \"Teams\" \"enhanced\" \"chat summary\" licensing permissions; Teams automatic enhanced Copilot chat summary admin policy default license 501201. Opened Teams AI overview, Copilot overview and licence options; found general Copilot requirements, not an enhancement-specific licence.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 28,
-      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
-      "type": "absence",
-      "claim": "No price specific to the enhanced chat summary has been published.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: \"Teams\" \"Copilot\" \"chat summary\" \"price\" \"meter\". Read Teams AI overview, Copilot overview, licence options and pay-as-you-go meters; none names a separate price for this enhancement.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 29,
-      "where": "Cost and licensing",
-      "type": "absence",
-      "claim": "No meter is documented for this automatic Teams chat-summary feature.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: \"Teams\" \"Copilot\" \"chat summary\" \"price\" \"meter\". Opened pay-as-you-go meters and Copilot overview: meters describe agents, Cowork, Code, Autopilot and Work IQ API, not automatic Teams chat summaries.",
-      "severity": null,
-      "fix": null
+      "fix": "Keep the cited add-on description, but append to licensing.notes and Cost and licensing: 'Microsoft's licence-options page also says Microsoft Copilot is available with Microsoft 365 E7.' Add https://learn.microsoft.com/copilot/plan/copilot-license-options to sources; it states 'Microsoft Copilot is available with Microsoft 365 E7 or as an add-on'."
     },
     {
       "n": 30,
-      "where": "Scope: Users",
-      "type": "behaviour",
-      "claim": "Copilot Chat (Basic) can work with content the user has open in Teams.",
+      "where": "front matter: licensing.notes; Cost and licensing",
+      "type": "absence",
+      "claim": "No licence specific to the enhanced automatic chat summary has been published.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/copilot/plan/copilot-overview",
-      "quote": "Use Copilot Chat in select Microsoft 365 apps like Teams and Outlook with content you have open. In this context, Copilot Chat is aware of your open content and can use it instead of requiring you to copy and paste information or upload a file.",
+      "source": null,
+      "quote": "Searched: Teams enhanced Copilot chat summary automatic licensing price meter. Read Teams AI overview, Copilot overview and License options for Microsoft Copilot; no separate licence for this enhancement found.",
       "severity": null,
       "fix": null
     },
     {
       "n": 31,
-      "where": "Scope: Users; Open questions",
+      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
       "type": "absence",
-      "claim": "Microsoft has not stated whether users with only Copilot Chat (Basic) receive any form of this automatic chat summary.",
+      "claim": "No price specific to the enhanced automatic chat summary has been published.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: \"Teams\" \"chat summary\" \"Copilot Chat\" \"Basic\"; Teams automatic enhanced Copilot chat summary admin policy default license 501201. Opened Copilot overview, Teams AI overview and licence options; none specifies Basic entitlement to this enhancement.",
+      "quote": "Searched: Teams enhanced Copilot chat summary automatic licensing price meter. Read Teams AI overview, Copilot overview, License options for Microsoft Copilot and Copilot pay-as-you-go meters; no enhancement-specific price found.",
       "severity": null,
       "fix": null
     },
     {
       "n": 32,
-      "where": "Scope: Roles; controls[1].note; Governance controls",
+      "where": "Cost and licensing",
+      "type": "absence",
+      "claim": "No meter is documented specifically for this chat-summary feature.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Teams enhanced Copilot chat summary automatic licensing price meter. Read Copilot pay-as-you-go meters, Copilot overview and Teams AI overview; agent meters are documented, but no meter for this automatic chat summary is named.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 33,
+      "where": "Scope / Users",
+      "type": "behaviour",
+      "claim": "Copilot Chat (Basic) can work with content open in Teams.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/plan/copilot-overview",
+      "quote": "Use Copilot Chat in select Microsoft 365 apps like Teams and Outlook with content you have open. In this context, Copilot Chat is aware of your open content and can use it",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 34,
+      "where": "controls[1].note; Scope / Roles; Governance controls",
       "type": "role",
-      "claim": "Assigning or removing the Microsoft Copilot licence needs at least License Administrator or User Administrator.",
+      "claim": "Assigning or removing product licences requires at least a License Administrator or User Administrator.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/admin/manage/assign-licenses-to-users",
       "quote": "You must be at least a License or User Administrator to assign licenses.",
@@ -377,77 +399,55 @@
       "fix": null
     },
     {
-      "n": 33,
-      "where": "controls[1].ui; Governance controls; Governance guidance: Before rollout",
-      "type": "admin-path",
-      "claim": "User licences are managed in Microsoft 365 admin center at Users > Active users > user > Licenses and Apps > Licenses.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/admin/manage/assign-licenses-to-users",
-      "quote": "go to the Users > Active users page.\n2. Select the row of the user that you want to assign a license to.\n3. In the right pane, select Licenses and Apps.\n4. Expand the Licenses section",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 34,
-      "where": "controls[1].api; Governance controls",
-      "type": "command",
-      "claim": "Set-MgUserLicense -UserId $userUPN -AddLicenses @{SkuId = \"<SkuId>\"} -RemoveLicenses @() assigns a product licence to a user.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/enterprise/assign-licenses-to-user-accounts-with-microsoft-365-powershell",
-      "quote": "To assign a license to a user, use the following command in PowerShell.\nSet-MgUserLicense -UserId $userUPN -AddLicenses @{SkuId = \"<SkuId>\"} -RemoveLicenses @()",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 35,
-      "where": "controls[1].note; Governance controls",
-      "type": "applicability",
-      "claim": "The listed licence-assignment control acts on the whole product licence rather than the chat-summary enhancement alone.",
+      "where": "controls[1].ui; Governance controls; Governance guidance / Before rollout",
+      "type": "admin-path",
+      "claim": "A user's product licences are managed in Microsoft 365 admin center > Users > Active users > user > Licenses and Apps > Licenses.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/admin/manage/assign-licenses-to-users",
-      "quote": "When you use the Active users page to assign or unassign licenses, you assign or unassign users licenses to products.",
+      "quote": "go to the **Users** > Active users page. Select the row of the user ... select **Licenses and Apps**. Expand the **Licenses** section, select the boxes for the licenses that you want to assign",
       "severity": null,
       "fix": null
     },
     {
       "n": 36,
-      "where": "controls[0]; summary; Why it matters; Risk assessment; Governance guidance; Governance controls",
-      "type": "absence",
-      "claim": "No tenant or per-user UI or API setting for automatic Copilot summaries in Teams chats is documented.",
+      "where": "controls[1].api; Governance controls",
+      "type": "command",
+      "claim": "Set-MgUserLicense with UserId, AddLicenses containing SkuId and empty RemoveLicenses assigns the product licence.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: \"Teams\" \"Copilot\" \"chat\" \"policy\" disable summaries; Teams automatic enhanced Copilot chat summary admin policy default license 501201. Opened Teams AI overview, messaging and AI policy references, meeting and calling Copilot pages; no chat-summary switch found.",
+      "source": "https://learn.microsoft.com/microsoft-365/enterprise/assign-licenses-to-user-accounts-with-microsoft-365-powershell",
+      "quote": "To assign a license to a user, use the following command in PowerShell. Set-MgUserLicense -UserId $userUPN -AddLicenses @{SkuId = \"<SkuId>\"} -RemoveLicenses @()",
       "severity": null,
       "fix": null
     },
     {
       "n": 37,
-      "where": "controls[0].note; Governance controls",
-      "type": "absence",
-      "claim": "The Teams messaging-policy reference has no Copilot chat parameter.",
+      "where": "controls[1].note; Governance controls",
+      "type": "applicability",
+      "claim": "Changing the Microsoft Copilot product licence acts on the whole licence, not just this summary.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: \"Teams\" \"Copilot\" \"chat\" \"policy\" disable summaries. Opened Set-CsTeamsMessagingPolicy and searched its full reference text for Copilot, summarisation and parameter headings; no Copilot or chat-summary parameter appeared.",
+      "source": "https://learn.microsoft.com/microsoft-365/admin/manage/assign-licenses-to-users",
+      "quote": "When you use the **Active users** page to assign or unassign licenses, you assign or unassign users licenses to products.",
       "severity": null,
       "fix": null
     },
     {
       "n": 38,
-      "where": "controls[0].note; Governance controls",
+      "where": "Scope / Users; Open questions",
       "type": "absence",
-      "claim": "The Teams AI-policy reference has no Copilot chat parameter.",
+      "claim": "Whether users with only Copilot Chat (Basic) receive automatic chat summaries is not stated.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: \"Teams\" \"Copilot\" \"chat\" \"policy\" disable summaries. Opened Set-CsTeamsAIPolicy; its documented controls are EnrollFace, EnrollVoice, PassiveVoiceEnrollment and SpeakerAttributionBYOD, with no Copilot chat-summary parameter.",
+      "quote": "Searched: \"Teams\" \"enhanced Copilot chat summary\" permissions identity connections licensing Basic. Read Teams AI overview and Copilot overview; neither states whether this automatic summary is available to Copilot Chat (Basic) users.",
       "severity": null,
       "fix": null
     }
   ],
   "precheck": {
-    "at": "2026-12-01T05:53:41.674Z",
+    "at": "2026-12-02T20:10:39.928Z",
     "summary": {
       "links": 9,
-      "unreachable": 5,
+      "unreachable": 0,
       "uiPaths": 1,
       "uiPathsWithMissingWords": 0,
       "apiCalls": 1,
@@ -462,18 +462,18 @@
       },
       {
         "url": "https://learn.microsoft.com/microsoftteams/copilot-ai-agents-overview",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/copilot/plan/copilot-overview",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmessagingpolicy",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsaipolicy",
@@ -482,13 +482,13 @@
       },
       {
         "url": "https://learn.microsoft.com/microsoftteams/copilot-teams-transcription",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/microsoftteams/copilot-teams-calling-transcription",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/microsoft-365/admin/manage/assign-licenses-to-users",
@@ -531,6 +531,12 @@
   "history": [
     {
       "date": "2026-11-27",
+      "status": "verified-with-gaps",
+      "version": 1,
+      "model": "gpt-6.1-sol"
+    },
+    {
+      "date": "2026-12-01",
       "status": "verified-with-gaps",
       "version": 1,
       "model": "gpt-6.1-sol"

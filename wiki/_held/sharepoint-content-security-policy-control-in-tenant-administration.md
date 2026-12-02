@@ -37,6 +37,9 @@ sources:
   - title: "SharePoint service description"
     url: "https://learn.microsoft.com/office365/servicedescriptions/sharepoint-online-service-description/sharepoint-online-service-description"
     kind: "learn"
+  - title: "SharePoint Framework enterprise guidance"
+    url: "https://learn.microsoft.com/sharepoint/dev/spfx/enterprise-guidance"
+    kind: "learn"
   - title: "Microsoft 365 Roadmap: SharePoint: Content Security Policy Control in Tenant Administration"
     url: "https://www.microsoft.com/microsoft-365/roadmap?id=485797"
     kind: "roadmap"
@@ -90,19 +93,23 @@ changes:
     note: "New briefing: CSP for modern SharePoint pages, the trusted script sources list, enforcement cmdlets and audit of violations."
   - date: "2026-12-02"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 3 of 63 statements contradicted, 1 unconfirmed; taken offline until corrected"
-version: 1
+  - date: "2026-12-02"
+    note: "Corrected the breakage and data-exposure statements to match Microsoft's CSP page, narrowed the impact rationale, removed the csp=enforce checklist step and added the SPFx enterprise guidance source."
+  - date: "2026-12-02"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 71 statements contradicted, 0 unconfirmed; taken offline until corrected"
+version: 2
 verification:
   status: "held"
   date: "2026-12-02"
-  version: 1
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 63
-  confirmed: 59
-  unconfirmed: 1
-  contradicted: 3
-  attempts: 1
-  hash: "b0151f562ef9eff5c0f57a8f3f472371"
+  claims: 71
+  confirmed: 70
+  unconfirmed: 0
+  contradicted: 1
+  attempts: 2
+  hash: "0452394e1fba3ad1e3e08e83ab0d8859"
 ---
 
 ## What's changing
@@ -115,14 +122,14 @@ The roadmap item is **Launched** (General Availability and Targeted Release, tar
 
 ## Why it matters
 
-This is a security hardening that arrives on its own: per Microsoft's page, reporting started without admin action and enforcement was scheduled by date, not by an administrator's choice. The exposure it closes is script injection on modern pages. The exposure it creates is breakage: any custom solution that loads script through `SPComponentLoader.loadScript`, uses inline script, or relies on the community Script Editor web part stops running that script once enforcement applies.
+This is a security hardening that arrives on its own: per Microsoft's page, reporting started without admin action and enforcement was scheduled by date, not by an administrator's choice. The exposure it closes is script injection on modern pages. The exposure it creates is breakage: under enforcement, dynamically loaded scripts are blocked if their locations are not allowed by CSP; inline scripts, including those added through the community Script Editor web part, are blocked.
 
 The support load falls on whoever owns custom SharePoint code. Pages may look intact while a web part’s script does not run, so the first sign is often a user report. The audit records show which page and which script URL violated the policy, which is the evidence needed to decide whether to trust a source or fix the solution.
 
 ## Risk assessment
 
 **Data exposure**
-- No new data access. CSP limits which scripts a modern page may load; it reads no content. An overly broad trusted source would let any script from that location run on every modern page in the tenant, so entries are worth reviewing; the page lists `*` and `'unsafe-inline'` among expressions that are not allowed.
+- CSP instructs the browser which script locations it may load. An overly broad trusted source would let any script from that location run on every modern page in the tenant, so entries are worth reviewing; the page lists `*` and `'unsafe-inline'` among expressions that are not allowed.
 
 **Security & identity**
 - Blocking inline and unlisted script reduces the room for cross-site scripting on modern pages. Browser extensions that inject inline script into SharePoint pages are blocked too and generate audit entries, which the page notes can break those extensions.
@@ -131,7 +138,7 @@ The support load falls on whoever owns custom SharePoint code. Pages may look in
 - SharePoint adds trusted sources itself when an SPFx solution that declares a `cdnBasePath` or `externals` is installed. Whoever installs such a solution therefore widens the tenant's script policy; the **Status** column shows these as **Imported from app catalog**.
 
 **Change & support**
-- Solutions using inline script or dynamic script loading break under enforcement. Script added through the Script Editor web part will not execute, though its HTML still renders.
+- Inline scripts and dynamically loaded scripts from locations not allowed by CSP break under enforcement. Script added through the Script Editor web part will not execute, though its HTML still renders.
 - The trusted list holds at most 300 entries, and the page warns that reaching it can affect uploading new solutions to the app catalog, a risk for pipelines that publish a unique script location per build.
 - Entries added automatically from a `cdnBasePath` without a trailing slash need the slash added by hand.
 
@@ -157,7 +164,6 @@ The support load falls on whoever owns custom SharePoint code. Pages may look in
 - Search the Microsoft Purview audit log for **Violated Content Security Policy** events and list each **DocumentUrl** and **BlockedUrl**, to find the pages and scripts affected.
 - Review **Trusted script sources** in the SharePoint admin center and remove entries that are broader than the solutions need.
 - Ask owners of SPFx solutions that load script dynamically or inline to move that script into files in the package or onto a trusted location.
-- Test key pages with the `csp=enforce` URL parameter before relying on them under enforcement.
 
 ### At rollout
 - Check whether enforcement is active in your tenant, since Microsoft's scheduled dates have passed while the page still describes reporting mode.
@@ -195,16 +201,11 @@ Enforcement and the resync are set only through SharePoint Online Management She
 <!-- rationale
 risk: Medium. Microsoft's page schedules enforcement without admin action, and inline script and unlisted external scripts in custom SharePoint Framework solutions are then blocked; the trusted sources list and audit log cover it but need attention.
 cost: Low. The setting sits in the SharePoint admin center and SharePoint Online Management Shell, which the SharePoint service description lists across plans that include SharePoint; the cost is admin and developer time to fix affected solutions.
-impact: Medium. Owners and developers of custom SharePoint Framework solutions and Script Editor web parts notice, as do users of the modern pages those solutions run on; pages without such code are not affected.
+impact: Medium. Owners and developers of custom SharePoint Framework solutions and Script Editor web parts notice, as do users of the modern pages those solutions run on.
 -->
 
 <!-- verifier-findings (2026-12-02, held; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] Why it matters; Risk assessment: Change & support / behaviour: Any custom solution using SPComponentLoader.loadScript or dynamic script loading stops running that script under enforcement. | Found: If your SPFx solution loads scripts any other way, you'll need to manually add an entry to the Trusted script sources. | Fix: In Why it matters replace the breakage sentence with 'Under enforcement, dynamically loaded scripts are blocked if their locations are not allowed by CSP; inline scripts, including those added through the community Script Editor web part, are blocked.' In Change & support replace the first sentence with 'Inline scripts and dynamically loaded scripts from locations not allowed by CSP break under enforcement.' See https://learn.microsoft.com/sharepoint/dev/spfx/content-securty-policy-trusted-script-sources. | Source: https://learn.microsoft.com/sharepoint/dev/spfx/content-securty-policy-trusted-script-sources
-- [unsupported, major] Risk assessment: Data exposure / behaviour: CSP reads no content and introduces no new data access. | Found: Searched: 'SharePoint Content Security Policy reads content data SPComponentLoader loadScript trusted sources'; read the CSP feature page. It describes browser script-location checks, not an explicit guarantee about reading no content or all data access. | Fix: Replace 'No new data access. CSP limits which scripts a modern page may load; it reads no content.' with 'CSP instructs the browser which script locations it may load.'
-These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] What's changing: SPFx definition / behaviour: SharePoint Framework is the model for custom web parts and extensions. | Found: The SharePoint Framework extends the SharePoint user interface with client-side web parts and extensions. | Fix: Add https://learn.microsoft.com/sharepoint/dev/spfx/enterprise-guidance to sources for the SPFx definition. | Source: https://learn.microsoft.com/sharepoint/dev/spfx/enterprise-guidance
-- [contradicted, minor] rationale: impact / behaviour: Pages without custom SPFx or Script Editor code are not affected. | Found: If you've confirmed there are no SharePoint SPFx solutions loaded on the page ... If a browser extension rewrites the page HTML by adding CSP incompliant script then that will get blocked | Fix: Remove '; pages without such code are not affected' from the impact rationale. The documented browser-extension exception is already covered in Risk assessment. | Source: https://learn.microsoft.com/sharepoint/dev/spfx/content-securty-policy-trusted-script-sources
-- [contradicted, minor] Governance guidance: Before rollout / consistency: Every control the governance checklist tells readers to configure or check appears in the controls table. | Found: Test key pages with the csp=enforce URL parameter before relying on them under enforcement. ... Table rows: tenant enforcement, trusted script sources, source resync, violation audit. | Fix: The checklist's page-level csp=enforce testing control has no corresponding table row. Remove that checklist bullet; the documented testing explanation can remain in Scope.
+- [contradicted, blocker] summary / default: SharePoint Online currently applies CSP so scripts load only from trusted sources. | Found: Content Security Policy (CSP) is currently rolling out in SharePoint Online; no scripts are currently being blocked. CSP violations are only being logged at this time. | Fix: Replace the summary with: "SharePoint's Content Security Policy blocks untrusted and inline scripts under enforcement. Microsoft scheduled enforcement for 2026 but still describes reporting mode; administrators should check their tenant, trusted sources and violation logs." | Source: https://learn.microsoft.com/sharepoint/dev/spfx/content-securty-policy-trusted-script-sources
 -->

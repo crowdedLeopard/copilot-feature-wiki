@@ -53,8 +53,8 @@ controls:
     scope: "user"
     ui:
       surface: "Microsoft 365 Apps admin center"
-      path: "Customization > Policy Management > policy configuration > Choose the scope > Configure Settings > Allow the use of connected experiences in Office that analyze content"
-      docs: "https://learn.microsoft.com/microsoft-365-apps/admin-center/overview-cloud-policy"
+      path: "Customization > Policy Management > Policy configurations > Create > Choose the scope > Configure Settings > Allow the use of connected experiences in Office that analyze content"
+      docs: "https://learn.microsoft.com/microsoft-365-apps/privacy/mac-privacy-preferences"
     api:
       kind: "other"
       call: "Preference domain com.microsoft.office, key OfficeExperiencesAnalyzingContentPreference set to FALSE (defaults command, Configuration Profile or MDM)"
@@ -85,19 +85,23 @@ changes:
     note: "New briefing: Microsoft's plan for Copilot in Word for Mac to update document sections from other files, with the existing Copilot controls for Word on Mac."
   - date: "2026-12-02"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 3 of 41 statements contradicted, 1 unconfirmed; taken offline until corrected"
-version: 1
+  - date: "2026-12-02"
+    note: "Corrected the Cloud Policy path to the documented creation route, qualified when Cloud Policy settings apply, and removed an unsupported checklist step and rationale clause."
+  - date: "2026-12-02"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 39 statements not yet confirmed"
+version: 2
 verification:
-  status: "held"
+  status: "verified-with-gaps"
   date: "2026-12-02"
-  version: 1
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 41
-  confirmed: 37
-  unconfirmed: 1
-  contradicted: 3
-  attempts: 1
-  hash: "7a04eb4b3dad4d42d088fc673a398b22"
+  claims: 39
+  confirmed: 39
+  unconfirmed: 0
+  contradicted: 0
+  attempts: 0
+  hash: "90e4236824a501e8ee871eb0705de7ed"
 ---
 
 ## What's changing
@@ -148,7 +152,6 @@ Which tier includes updating sections from other files is not yet published. No 
 ### Before rollout
 - Check which Mac users hold a Copilot licence (Microsoft 365 admin center > Users > Active users > user > Licenses and Apps > Licenses).
 - Confirm the value of the connected-experiences-that-analyze-content control for Mac users, through Cloud Policy or the OfficeExperiencesAnalyzingContentPreference preference, since turning it off removes Copilot features from Word.
-- Review permissions on the shared libraries Mac users are likely to draw content from, so Copilot cannot carry overshared material into new documents.
 
 ### At rollout
 - Tell Mac users to compare each refreshed section with its source before sharing the document.
@@ -165,7 +168,7 @@ Which tier includes updating sections from other files is not yet published. No 
 <table class="controls">
 <thead><tr><th>Control</th><th>Admin UI</th><th>API and automation</th></tr></thead>
 <tbody>
-<tr><td data-label="Control"><strong>Whether Copilot features are available in Word and other Office apps on Mac (connected experiences that analyse content)</strong><br><small>User</small><br><small class="controls__note">Turns off all Copilot features in Word, Excel, OneNote, Outlook and PowerPoint, not this feature alone. Office Apps Administrator is the recommended Cloud Policy role.</small></td><td data-label="Admin UI"><strong>Microsoft 365 Apps admin center</strong><br>Customization › Policy Management › policy configuration › Choose the scope › Configure Settings › Allow the use of connected experiences in Office that analyze content <a href="https://learn.microsoft.com/microsoft-365-apps/admin-center/overview-cloud-policy" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>API</strong><br><code>Preference domain com.microsoft.office, key OfficeExperiencesAnalyzingContentPreference set to FALSE (defaults command, Configuration Profile or MDM)</code> <a href="https://learn.microsoft.com/microsoft-365-apps/privacy/mac-privacy-preferences" rel="noopener" class="controls__docs">Learn</a></td></tr>
+<tr><td data-label="Control"><strong>Whether Copilot features are available in Word and other Office apps on Mac (connected experiences that analyse content)</strong><br><small>User</small><br><small class="controls__note">Turns off all Copilot features in Word, Excel, OneNote, Outlook and PowerPoint, not this feature alone. Office Apps Administrator is the recommended Cloud Policy role.</small></td><td data-label="Admin UI"><strong>Microsoft 365 Apps admin center</strong><br>Customization › Policy Management › Policy configurations › Create › Choose the scope › Configure Settings › Allow the use of connected experiences in Office that analyze content <a href="https://learn.microsoft.com/microsoft-365-apps/privacy/mac-privacy-preferences" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>API</strong><br><code>Preference domain com.microsoft.office, key OfficeExperiencesAnalyzingContentPreference set to FALSE (defaults command, Configuration Profile or MDM)</code> <a href="https://learn.microsoft.com/microsoft-365-apps/privacy/mac-privacy-preferences" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Which users hold a licence for Microsoft 365 Copilot (direct assignment)</strong><br><small>User</small><br><small class="controls__note">Decides the full (Premium) Copilot experience in Word; whether this feature needs the add-on is not yet published.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Users › Active users › user › Licenses and Apps › Licenses <a href="https://learn.microsoft.com/microsoft-365/admin/manage/assign-licenses-to-users" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-MgUserLicense -UserId $userUPN -AddLicenses @{SkuId = &quot;&lt;SkuId&gt;&quot;} -RemoveLicenses @()</code> <a href="https://learn.microsoft.com/microsoft-365/enterprise/assign-licenses-to-user-accounts-with-microsoft-365-powershell" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Tenant-wide switch for updating document sections from other files</strong><br><small>Tenant</small><br><small class="controls__note">Microsoft Learn documents no setting for this feature at the time of writing (December 2026).</small></td><td data-label="Admin UI"><em class="controls__gap">Not yet documented</em></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
 </tbody>
@@ -173,7 +176,7 @@ Which tier includes updating sections from other files is not yet published. No 
 
 No setting specific to this feature is documented at the time of writing (December 2026). The two rows that exist govern Copilot in Word on Mac as a whole, not this feature alone.
 
-The connected-experiences control is broad: when it is turned off, Microsoft Copilot features are not available in Word, Excel, OneNote, Outlook and PowerPoint. If the preference is not set, connected experiences that analyse content are available, and when it is enforced through a Configuration Profile or MDM, users cannot change it. Cloud Policy needs the Office Apps Administrator role (recommended), Security Administrator or Global Administrator, and applies only after the Office app restarts.
+The connected-experiences control is broad: when it is turned off, Microsoft Copilot features are not available in Word, Excel, OneNote, Outlook and PowerPoint. If the preference is not set, connected experiences that analyse content are available, and when it is enforced through a Configuration Profile or MDM, users cannot change it. Cloud Policy needs the Office Apps Administrator role (recommended), Security Administrator or Global Administrator. Microsoft generally documents Cloud Policy application after an Office app restart, but notes that some privacy-control policies apply without restarting Office apps.
 
 ## Open questions
 
@@ -186,15 +189,12 @@ The connected-experiences control is broad: when it is turned off, Microsoft Cop
 <!-- rationale
 risk: Low. Copilot only surfaces organisational data a user can already view and honours encryption usage rights, so the feature works inside existing permission boundaries.
 cost: Low. Copilot in Word comes with Microsoft 365 Copilot (Basic) and, in full, with the Microsoft 365 Copilot add-on; which of the two includes this feature is not yet published, so the only known cost is admin and training time.
-impact: Medium. Only people using Copilot in Word on Mac would notice, and they choose when to use it.
+impact: Medium. Only people using Copilot in Word on Mac would notice.
 -->
 
-<!-- verifier-findings (2026-12-02, held; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-02, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] controls[0].ui; Governance controls: first row / admin-path: The printed Cloud Policy route through an existing policy configuration and Choose the scope reaches the named privacy setting on its cited page. | Found: On the Policy configurations page, select Create. ... On the Choose the scope page ... On the Configure Settings page, select the policies that you want to include in the policy configuration. | Fix: Use the documented creation route: 'Customization > Policy Management > Policy configurations > Create > Choose the scope > Configure Settings > Allow the use of connected experiences in Office that analyze content'. Set this side's docs to https://learn.microsoft.com/microsoft-365-apps/privacy/mac-privacy-preferences, which names the setting and links to the already-cited Cloud Policy overview for the wizard route. The existing docs page does not contain the named setting; the current route omits Create while mixing editing with creation-wizard steps. | Source: https://learn.microsoft.com/microsoft-365-apps/admin-center/overview-cloud-policy
-- [contradicted, blocker] Governance controls: final sentence / behaviour: Cloud Policy applies only after the Office app restarts. | Found: Policies from Cloud Policy are applied only when the Office app is restarted. ... Some policies related to privacy controls will apply without restarting any Office apps. | Fix: Replace 'and applies only after the Office app restarts' with '. Microsoft generally documents Cloud Policy application after an Office app restart, but notes that some privacy-control policies apply without restarting Office apps.' | Source: https://learn.microsoft.com/microsoft-365-apps/admin-center/overview-cloud-policy
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [unsupported, minor] rationale: impact / behaviour: Users choose when to use this feature. | Found: Searched: "Copilot" "update document sections" default sources review rollout; Copilot Word Mac "update document sections" "new sources" licensing sources review. Read roadmap and current/2025 release notes; no passage specifies how users invoke this feature. | Fix: Remove 'and they choose when to use it' from the impact rationale; retain 'Medium. Only people using Copilot in Word on Mac would notice.'
-- [contradicted, minor] Governance guidance: Before rollout; Governance controls / consistency: The governance checklist's source-library permissions check is represented in the controls table. | Found: Review permissions on the shared libraries Mac users are likely to draw content from ... [The table contains only connected experiences, direct licence assignment and an undocumented feature-specific switch.] | Fix: The Before rollout step 'Review permissions on the shared libraries Mac users are likely to draw content from' has no corresponding permissions-control row. Remove this checklist bullet to align the checklist with the existing table without adding an unverified control.
+- [supported, minor] controls[0].ui; Governance controls table / admin-path: The printed Cloud Policy creation route reaches Allow the use of connected experiences in Office that analyze content. | Found: You can also use Cloud Policy and these five policy settings: ... Allow the use of connected experiences in Office that analyze content | Fix: Insert 'Start with the basics' after 'Create' in controls[0].ui.path and the rendered table. Full route: Customization > Policy Management > Policy configurations > Create > Start with the basics > Choose the scope > Configure Settings > Allow the use of connected experiences in Office that analyze content. The cited overview-cloud-policy page documents the route; the existing Mac privacy docs link correctly documents the final control. | Source: https://learn.microsoft.com/microsoft-365-apps/privacy/mac-privacy-preferences
+- [supported, minor] summary; controls[2]; Governance controls / absence: Microsoft does not document a feature-specific tenant UI switch or automation operation for updating document sections from other files. | Found: Searched: Copilot Word update document sections other files feature admin switch Graph policy; "Word" "sections" "Copilot" "Graph" policy refresh. Opened Configure Microsoft Copilot settings, Mac privacy preferences and Cloud Policy overview; no feature-specific UI or API. | Fix: In the summary, replace 'No Learn page or admin switch for it exists yet' with 'Microsoft Learn does not yet document the feature or a feature-specific admin switch'. Keep controls[2] null: the search confirms a documentation gap, not proof that no switch exists.
 -->

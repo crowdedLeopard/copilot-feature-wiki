@@ -90,15 +90,17 @@ changes:
     note: "Corrected the SharePoint admin center route: the site-selection navigation (Sites > Active sites) is documented, so the path now reads Sites > Active sites > site > Mark as authoritative site."
   - date: "2026-11-26"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 59 statements not yet confirmed"
+  - date: "2026-12-02"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 55 statements not yet confirmed"
 version: 3
 verification:
   status: "verified-with-gaps"
-  date: "2026-11-26"
+  date: "2026-12-02"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 59
-  confirmed: 59
+  claims: 55
+  confirmed: 55
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -203,8 +205,8 @@ cost: Low. The SharePoint page for this feature names a Microsoft Copilot licenc
 impact: Low. Admins configure it, and users see an effect only for sites an admin designates, such as a 'From your organization' label and, per the roadmap, better ranking in Copilot Search.
 -->
 
-<!-- verifier-findings (2026-11-26, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-02, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Cost and licensing; Scope; Governance guidance / licensing: The prerequisites grant Copilot-supporting SharePoint Advanced Management capabilities when at least one organisation user has a Microsoft Copilot licence. | Found: At least one user in your organization is assigned a Microsoft Copilot license. (The user doesn't need to be a SharePoint administrator.) | Fix: After the tenant-level licensing statement, add: "The Set-SPOSite reference instead describes marking a site as an operation by 'an admin with a Copilot license', while the SharePoint Advanced Management prerequisites say the licensed user need not be a SharePoint administrator." Link that sentence to https://learn.microsoft.com/powershell/module/microsoft.online.sharepoint.powershell/set-sposite?view=sharepoint-ps#-isauthoritative. The two cited Microsoft pages differ on who holds the licence; retain both accounts rather than silently choosing one. | Source: https://learn.microsoft.com/sharepoint/sharepoint-advanced-management-prerequisites
+- [supported, minor] Cost and licensing; Scope; Governance guidance / licensing: SharePoint Advanced Management prerequisites grant Copilot-supporting capabilities when at least one organisation user is assigned a Microsoft Copilot licence. | Found: At least one user in your organization is assigned a Microsoft Copilot license. (The user doesn't need to be a SharePoint administrator.) | Fix: After the tenant-level licensing statement, add: "The Set-SPOSite reference instead describes marking a site as an operation by 'an admin with a Copilot license', while the SharePoint Advanced Management prerequisites say the licensed user need not be a SharePoint administrator." Link this sentence to https://learn.microsoft.com/powershell/module/microsoft.online.sharepoint.powershell/set-sposite?view=sharepoint-ps#-isauthoritative and retain both accounts. | Source: https://learn.microsoft.com/sharepoint/sharepoint-advanced-management-prerequisites
 -->

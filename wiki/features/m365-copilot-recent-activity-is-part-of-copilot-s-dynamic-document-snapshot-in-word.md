@@ -79,19 +79,23 @@ changes:
     note: "New briefing: Activity tab in Copilot's document summary in Word for Windows desktop recaps recent comments and changes; in development."
   - date: "2026-12-02"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 50 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 1
+  - date: "2026-12-02"
+    note: "Corrected the first sentence of Why it matters: the recap is described for Copilot in Word users who select the Activity tab, not for anyone who opens a shared document."
+  - date: "2026-12-02"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 50 statements confirmed"
+version: 2
 verification:
-  status: "held"
+  status: "verified"
   date: "2026-12-02"
-  version: 1
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
   claims: 50
-  confirmed: 49
+  confirmed: 50
   unconfirmed: 0
-  contradicted: 1
-  attempts: 1
-  hash: "731d3156ac8656377e45d8e7e59d98dd"
+  contradicted: 0
+  attempts: 0
+  hash: "6b50db1e2bde5383ff447297edadad33"
 ---
 
 ## What's changing
@@ -104,7 +108,7 @@ Roadmap item 497941 covers **Desktop** and is **In development**, with a target 
 
 ## Why it matters
 
-This puts a recap of other people's recent comments and edits in front of anyone who opens a shared document, rather than leaving them to scroll through comments or version history. Expect it to change how reviewers catch up: a short AI summary of a fortnight of edits will be read in place of the edits themselves, and Microsoft's own privacy page says generative AI responses aren't guaranteed to be 100% factual.
+This would give Copilot in Word users who select the Activity tab a recap of recent comments and changes, rather than leaving them to scroll through comments or version history. Expect it to change how reviewers catch up: a short AI summary of a fortnight of edits will be read in place of the edits themselves, and Microsoft's own privacy page says generative AI responses aren't guaranteed to be 100% factual.
 
 Microsoft has not stated whether the tab is on by default or which licence tier gets it. No source says existing behaviour changes for users who do not open the summary. Administrators who already remove Copilot from Word through the connected-experiences policy or a label setting have their existing controls; there is no documented switch for this tab alone.
 
@@ -183,10 +187,4 @@ Microsoft Learn documents no setting that turns off the Activity tab or the docu
 risk: Low. The roadmap describes a summary of comments and changes already in the document, shown to someone who has it open; no new data source, sharing or action is described.
 cost: Low. Copilot in Word comes with Microsoft 365 Copilot (Basic) and the Microsoft 365 Copilot add-on licence; no meter is documented for this tab, and which tier includes it is not yet published. The known cost is communication and help desk time.
 impact: Medium. Copilot in Word users on Windows desktop who work on shared, commented documents will see a new tab; administrators see no new setting.
--->
-
-<!-- verifier-findings (2026-12-02, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] Why it matters: first paragraph / consistency: The recap is put in front of anyone opening a shared document, although the page elsewhere says its arrival behaviour and eligible tier are unstated. | Found: "This puts a recap ... in front of anyone who opens a shared document"; "Microsoft has not stated whether the tab appears for every user who sees the summary or what happens on arrival." | Fix: Replace the first sentence of Why it matters with: "This would give Copilot in Word users who select the Activity tab a recap of recent comments and changes, rather than leaving them to scroll through comments or version history." Retain defaultState: unknown and the existing licence-tier caveat.
 -->

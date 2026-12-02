@@ -90,15 +90,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 49 statements not yet confirmed"
   - date: "2026-12-01"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 53 statements not yet confirmed"
+  - date: "2026-12-02"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 52 statements not yet confirmed"
 version: 1
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-01"
+  date: "2026-12-02"
   version: 1
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 53
-  confirmed: 51
+  claims: 52
+  confirmed: 50
   unconfirmed: 1
   contradicted: 1
   attempts: 0
@@ -192,10 +194,10 @@ cost: Low. Copilot Chat in Edge is part of Copilot Chat (Basic), which Microsoft
 impact: Medium. Edge for Business users who have the Copilot icon in their toolbar would see the nudges; Microsoft has not stated whether they are on by default.
 -->
 
-<!-- verifier-findings (2026-12-01, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-02, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, major] Risk assessment: Data exposure / behaviour: A nudge that leads to a page action relies on Copilot reading page content. | Found: Searched: '"Edge" "contextual nudges" "page content" before' and 'Microsoft Edge contextual nudges toolbar icon hidden page context content action 537284'; read the page-context policy and release notes. They do not establish this for all unspecified actions in this item. | Fix: Remove 'A nudge that leads to a page action relies on Copilot reading page content.' Retain the following documented policy description and the uncertainty about pre-selection evaluation.
+- [unsupported, major] Risk assessment: Data exposure / behaviour: A nudge that leads to a page action relies on Copilot reading page content. | Found: Searched: '"Edge" "contextual nudges" "actions" "page content"'; read roadmap, EdgeEntraCopilotPageContext, page-summary documentation and Copilot release notes. They support content access for contextual queries and summaries, not every unspecified action in this item. | Fix: Remove 'A nudge that leads to a page action relies on Copilot reading page content.' Retain the following documented policy description and the uncertainty about pre-selection evaluation.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [contradicted, minor] Governance guidance: Before rollout; Governance controls / consistency: The checklist instructs readers to check DLP coverage, but the controls table contains no DLP row. | Found: Confirm that sites holding sensitive content are covered by the DLP policies that block Copilot's page-content access in Edge. controls: Microsoft365CopilotChatIconEnabled; EdgeEntraCopilotPageContext; Whether contextual nudges on the Copilot icon are shown. | Fix: Remove the checklist bullet 'Confirm that sites holding sensitive content are covered by the DLP policies that block Copilot's page-content access in Edge.' Retain the documented DLP limitation elsewhere.
+- [contradicted, minor] Governance guidance: Before rollout; Governance controls / consistency: The checklist tells administrators to check DLP coverage, but the controls table has no DLP row. | Found: Confirm that sites holding sensitive content are covered by the DLP policies that block Copilot's page-content access in Edge. ... Controls: icon visibility; browser context; contextual nudges. | Fix: Remove the checklist bullet 'Confirm that sites holding sensitive content are covered by the DLP policies that block Copilot's page-content access in Edge.' Retain the documented DLP limitation elsewhere.
 -->

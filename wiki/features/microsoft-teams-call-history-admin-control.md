@@ -43,6 +43,9 @@ sources:
   - title: "Release notes for Microsoft Teams admin features"
     url: "https://learn.microsoft.com/officeupdates/teams-admin"
     kind: "learn"
+  - title: "Use Microsoft Teams administrator roles to manage Teams"
+    url: "https://learn.microsoft.com/microsoftteams/using-admin-roles"
+    kind: "learn"
 videos: []
 related: ["microsoft-teams-upgraded-call-history-in-teams-calls-app","microsoft-purview-data-lifecycle-management-dlm-retention-support-microsoft-teams-call-log"]
 controls:
@@ -60,19 +63,23 @@ changes:
     note: "New briefing: roadmap control for Teams entries in iPhone call logs, marked Launched; Microsoft Learn documents no path, cmdlet or default yet."
   - date: "2026-12-02"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 37 statements contradicted, 2 unconfirmed; taken offline until corrected"
-version: 1
+  - date: "2026-12-02"
+    note: "Corrected: removed the claim that the iPhone call log belongs to the Phone app, named the Teams Administrator role from Microsoft's Teams admin roles page, and reworded the risk and impact rationales."
+  - date: "2026-12-02"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 34 statements confirmed"
+version: 2
 verification:
-  status: "held"
+  status: "verified"
   date: "2026-12-02"
-  version: 1
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 37
+  claims: 34
   confirmed: 34
-  unconfirmed: 2
-  contradicted: 1
-  attempts: 1
-  hash: "f79bff961d7785547f7d0247c6bb4781"
+  unconfirmed: 0
+  contradicted: 0
+  attempts: 0
+  hash: "534cf7b706bb4bea6620c9022a3a54d8"
 ---
 
 ## What's changing
@@ -85,7 +92,7 @@ The roadmap item is marked **Launched**, in General Availability, with a target 
 
 ## Why it matters
 
-An iPhone's call log belongs to the phone's own Phone app rather than to Teams. For organisations that treat who-called-whom as sensitive, or that let people use personal iPhones for work calls, a switch that keeps Teams calls and meetings out of that log is a privacy and records decision, and the roadmap says admins now have one.
+For organisations that treat who-called-whom as sensitive, or that let people use personal iPhones for work calls, a switch that keeps Teams calls and meetings out of users' iPhone call logs is a privacy and records decision, and the roadmap says admins now have one.
 
 Microsoft has not stated what happens on arrival, and no source says existing behaviour on iPhones changes. The practical problem is that an item marked Launched has no documented location, so an administrator who wants to use the control cannot yet do so from Microsoft Learn alone.
 
@@ -115,7 +122,7 @@ Microsoft has not stated what happens on arrival, and no source says existing be
 ## Scope
 
 - **Users:** Teams users on iPhone, per the roadmap's iOS platform listing. The roadmap names iPhone call logs and does not mention iPad or Android.
-- **Who configures it:** the roadmap says Teams admins; Microsoft has not documented the role or the admin centre page.
+- **Who configures it:** the roadmap says Teams admins. Microsoft documents that the Teams Administrator role can access everything in the Microsoft Teams admin center and associated PowerShell controls ([Use Microsoft Teams administrator roles to manage Teams](https://learn.microsoft.com/microsoftteams/using-admin-roles)). Microsoft has not documented the admin centre page for this control.
 - **Clouds:** Worldwide (Standard Multi-Tenant), GCC, GCC High and DoD, as the roadmap record lists them.
 - **Status:** Launched, General Availability, target October CY2025.
 - **Prerequisites:** not stated.
@@ -144,7 +151,7 @@ Microsoft has not stated what happens on arrival, and no source says existing be
 </tbody>
 </table>
 
-Microsoft Learn documents no admin centre path or PowerShell parameter for this control at the time of writing (December 2026). The Teams admin center's Calling policies and Mobility policies, as the settings reference lists them, have no setting for iPhone call logs, and neither `Set-CsTeamsCallingPolicy` nor `Set-CsTeamsMobilityPolicy` lists such a parameter. Microsoft's Intune guidance for Teams on iOS documents app configuration keys for accounts, sign-in and notifications, none for call logs. The role needed to set the control is not documented.
+Microsoft Learn documents no admin centre path or PowerShell parameter for this control at the time of writing (December 2026). The Teams admin center's Calling policies and Mobility policies, as the settings reference lists them, have no setting for iPhone call logs, and neither `Set-CsTeamsCallingPolicy` nor `Set-CsTeamsMobilityPolicy` lists such a parameter. Microsoft's Intune guidance for Teams on iOS documents app configuration keys for accounts, sign-in and notifications, none for call logs. Microsoft documents that the Teams Administrator role can access everything in the Microsoft Teams admin center and associated PowerShell controls ([Use Microsoft Teams administrator roles to manage Teams](https://learn.microsoft.com/microsoftteams/using-admin-roles)).
 
 ## Open questions
 
@@ -155,16 +162,7 @@ Microsoft Learn documents no admin centre path or PowerShell parameter for this 
 - Does it apply to iPad, or only to iPhone as the roadmap describes?
 
 <!-- rationale
-risk: Low. This is a new control and no source says existing behaviour on iPhones changes; the exposure it addresses is Teams call and meeting entries in the iPhone's own call log, outside Teams.
+risk: Low. This is a new control and no source says existing behaviour on iPhones changes; the exposure it addresses is Teams call and meeting entries in users' iPhone call logs.
 cost: Low. The only cost the sources show is admin time to find and decide on the setting; Teams calling comes with a Teams licence, and nothing specific to this control is published.
-impact: Low. Administrators decide on the setting; iPhone users of Teams notice only if the organisation changes what appears in their call log.
--->
-
-<!-- verifier-findings (2026-12-02, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, major] Why it matters: first sentence; rationale: risk / behaviour: The iPhone call log in question belongs to the phone's own Phone app rather than Teams. | Found: Searched: 'Teams iPhone Phone app history'; 'iPhone Phone app call history'; 'Teams CallKit history'; 'iPhone call Recents Teams'. Read cited calling, Intune and policy pages and search excerpts; none identifies this control's log as the Phone app's log. | Fix: Remove the first sentence of Why it matters. In the risk rationale replace "the iPhone's own call log, outside Teams" with "users' iPhone call logs", matching the roadmap without adding an undocumented application or storage boundary.
-- [contradicted, blocker] Scope: Who configures it; Governance controls: final sentence / absence: Microsoft has not documented the administrator role needed to set the control. | Found: Teams Administrator | Manage the Teams service, and manage and create Microsoft 365 Groups. | Everything in the Microsoft Teams admin center and associated PowerShell controls, including: | Fix: Replace the role-absence wording in Scope and Governance controls with: "Microsoft documents Teams Administrator access to everything in the Teams admin center and associated PowerShell controls; the administrator account must have a valid Teams license." Cite https://learn.microsoft.com/microsoftteams/using-admin-roles. Retain the separate statement that this control's admin path is not documented. | Source: https://learn.microsoft.com/microsoftteams/using-admin-roles
-These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [unsupported, minor] rationale: impact / default: iPhone users of Teams notice a change only if the organisation changes what appears in their call log. | Found: Searched: 'Teams iPhone call logs default policy'; 'Teams iPhone call logs admin control 503106 policy default CallKit'. Read roadmap, settings-policies-reference, calling and mobility references, Intune guidance and release notes; none promises no automatic change. | Fix: Replace the impact rationale with: "Low. The roadmap describes an administrator control for iPhone call logs; Microsoft has not stated its default or whether existing behaviour changes." Keep defaultState as unknown.
+impact: Low. The roadmap describes an administrator control for iPhone call logs; Microsoft has not stated its default or whether existing behaviour changes.
 -->

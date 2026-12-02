@@ -105,15 +105,17 @@ changes:
     note: "New briefing: the roadmap marks Edit with Copilot in Excel as Launched for GCC, GCC High and DoD while the service description still lists it as not currently available."
   - date: "2026-11-27"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 49 statements not yet confirmed"
+  - date: "2026-12-02"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 50 statements not yet confirmed"
 version: 1
 verification:
   status: "verified-with-gaps"
-  date: "2026-11-27"
+  date: "2026-12-02"
   version: 1
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 49
-  confirmed: 49
+  claims: 50
+  confirmed: 50
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -223,8 +225,8 @@ cost: Medium. The service description requires the Microsoft 365 Copilot add-on 
 impact: Medium. Analysts and finance staff with a Copilot licence notice it in Excel; no source documents a change for other users.
 -->
 
-<!-- verifier-findings (2026-11-27, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-02, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[1].ui / admin-path: The printed Microsoft 365 admin center path reaches Anthropic user access configuration for non-federal GCC. | Found: Review the information in the Terms and conditions section, and if they’re acceptable, select the I acknowledge and agree to the above terms checkbox. ... Under Choose which users can access Anthropic models | Fix: Set the path to 'Copilot > Settings > View all > AI providers operating as Microsoft subprocessors > Available subprocessors for your organization > Anthropic > Terms and conditions > I acknowledge and agree to the above terms > Choose which users can access Anthropic models', adding the omitted section heading documented at https://learn.microsoft.com/copilot/implement/anthropic-non-federal-gcc. | Source: https://learn.microsoft.com/copilot/implement/anthropic-non-federal-gcc
+- [supported, minor] controls[1].ui; rendered controls table / admin-path: The printed Copilot > Settings > View all > AI providers operating as Microsoft subprocessors > Anthropic route reaches non-federal GCC Anthropic user access configuration. | Found: Review the information in the Terms and conditions section, and if they’re acceptable, select the I acknowledge and agree to the above terms checkbox. ... Under Choose which users can access Anthropic models | Fix: Set controls[1].ui.path and the rendered path to 'Copilot > Settings > View all > AI providers operating as Microsoft subprocessors > Available subprocessors for your organization > Anthropic > Terms and conditions > I acknowledge and agree to the above terms > Choose which users can access Anthropic models', adding the omitted section heading from https://learn.microsoft.com/copilot/implement/anthropic-non-federal-gcc. | Source: https://learn.microsoft.com/copilot/implement/anthropic-non-federal-gcc
 -->
