@@ -91,15 +91,17 @@ changes:
     note: "First briefing for this roadmap item: plans only, with no Microsoft Learn page for the feature yet."
   - date: "2026-12-01"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 43 statements confirmed"
+  - date: "2026-12-02"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 52 statements confirmed"
 version: 1
 verification:
   status: "verified"
-  date: "2026-12-01"
+  date: "2026-12-02"
   version: 1
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 43
-  confirmed: 43
+  claims: 52
+  confirmed: 52
   unconfirmed: 0
   contradicted: 0
   attempts: 0

@@ -5,7 +5,7 @@ slug: "information-barriers"
 summary: "Information Barriers are Purview policies that stop defined segments of users from finding, chatting, calling and sharing with each other in Teams, SharePoint and OneDrive. Administrators use them to build ethical walls inside one tenant."
 created: "2026-12-02"
 updated: "2026-12-02"
-version: 1
+version: 2
 tags: ["information-barriers","purview","teams","sharepoint","onedrive","exchange","powershell"]
 covers: []
 sources:
@@ -56,13 +56,13 @@ controls:
     scope: "group"
     ui:
       surface: "Microsoft Purview portal"
-      path: "Information Barriers > Policies > Create policy > Communication and collaboration"
+      path: "Information Barriers > Policies > Create policy > Communication and collaboration > Blocked > Choose segment"
       docs: "https://learn.microsoft.com/purview/information-barriers-policies"
     api:
       kind: "powershell"
       call: "New-InformationBarrierPolicy -Name <policy name> -AssignedSegment <segment name> -SegmentsBlocked <segment names>"
       docs: "https://learn.microsoft.com/purview/information-barriers-policies"
-    note: "Use -SegmentsAllowed for an Allow policy. The Block or Allow type can't be changed after creation. One policy per segment, one direction per policy."
+    note: "For an Allow policy, select Allowed instead of Blocked, or use -SegmentsAllowed. The Block or Allow type can't be changed after creation. One policy per segment, one direction per policy."
   - governs: "Whether active policies are put into effect for users"
     scope: "tenant"
     ui:
@@ -73,7 +73,7 @@ controls:
       kind: "powershell"
       call: "Start-InformationBarrierPoliciesApplication"
       docs: "https://learn.microsoft.com/purview/information-barriers-policies"
-    note: "Applies policies set to active (Set-InformationBarrierPolicy -Identity <GUID> -State Active). Starts after about 30 minutes; about 5,000 user accounts per hour."
+    note: "Applies policies set to active. Starts after about 30 minutes; about 5,000 user accounts per hour. The moderated meetings guide instead gives Information Barriers > Policies > Policy applications > Apply all policies."
   - governs: "Whether Teams scopes directory search, a prerequisite before the first IB policy"
     scope: "tenant"
     ui:
@@ -143,18 +143,22 @@ changes:
     note: "New concept page: how Information Barriers segments, policies and modes work, the licence statement, and the Purview, SharePoint and PowerShell controls."
   - date: "2026-12-02"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 3 of 107 statements contradicted, 0 unconfirmed; taken offline until corrected"
+  - date: "2026-12-02"
+    note: "Corrected: Planner honours IB only for basic plans in named apps; stopping a policy application does not undo applied policies. Policy wizard path extended, moderated meetings path noted, and a duplicate status check removed."
+  - date: "2026-12-02"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 130 statements not yet confirmed"
 verification:
-  status: "held"
+  status: "verified-with-gaps"
   date: "2026-12-02"
-  version: 1
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 107
-  confirmed: 104
+  claims: 130
+  confirmed: 130
   unconfirmed: 0
-  contradicted: 3
-  attempts: 1
-  hash: "74aa6a38095fa9fde47d72d14b9684f1"
+  contradicted: 0
+  attempts: 0
+  hash: "c9fcf8284bc39e6180f5460afca0bdbc"
 ---
 
 ## What it is
@@ -167,7 +171,7 @@ Microsoft Purview Information Barriers (IB) are policies that stop defined group
 - **Policies** are assigned to one segment. A *Block* policy prevents that segment from communicating with the segments listed; an *Allow* policy lets it communicate only with the segments listed. Each policy works in one direction, so a barrier between two segments needs two policies.
 - **Policy application** puts active policies into effect. Defining or editing a policy changes nothing for users until it is set to active and applied.
 
-In Teams, an applied policy prevents searching for a user, adding a member to a team, starting a chat or group chat, inviting someone to a meeting, sharing a screen, placing a call and sharing a file. In SharePoint and OneDrive it governs adding members, access, sharing and searching a site. Planner and Agent Builder honour IB policies in the people picker.
+In Teams, an applied policy prevents searching for a user, adding a member to a team, starting a chat or group chat, inviting someone to a meeting, sharing a screen, placing a call and sharing a file. In SharePoint and OneDrive it governs adding members, access, sharing and searching a site. Planner honours IB policies in the people picker for basic plans in Planner Web and Planner in Teams web, desktop and mobile. Agent Builder also honours IB policies in the people picker.
 
 ### Organisation modes
 
@@ -213,8 +217,8 @@ The service description names no meter for Information Barriers. The indirect co
 <thead><tr><th>Control</th><th>Admin UI</th><th>API and automation</th></tr></thead>
 <tbody>
 <tr><td data-label="Control"><strong>Which users belong to each segment</strong><br><small>Tenant</small><br><small class="controls__note">Security &amp; Compliance PowerShell. A segment can't be renamed after it is created.</small></td><td data-label="Admin UI"><strong>Microsoft Purview portal</strong><br>Information Barriers › Segments › New segment › User group filter › Add <a href="https://learn.microsoft.com/purview/information-barriers-policies" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>New-OrganizationSegment -Name &lt;segment name&gt; -UserGroupFilter &lt;attribute filter&gt;</code> <a href="https://learn.microsoft.com/purview/information-barriers-policies" rel="noopener" class="controls__docs">Learn</a></td></tr>
-<tr><td data-label="Control"><strong>Which segments a segment is blocked from, or limited to, communicating with</strong><br><small>Group</small><br><small class="controls__note">Use -SegmentsAllowed for an Allow policy. The Block or Allow type can't be changed after creation. One policy per segment, one direction per policy.</small></td><td data-label="Admin UI"><strong>Microsoft Purview portal</strong><br>Information Barriers › Policies › Create policy › Communication and collaboration <a href="https://learn.microsoft.com/purview/information-barriers-policies" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>New-InformationBarrierPolicy -Name &lt;policy name&gt; -AssignedSegment &lt;segment name&gt; -SegmentsBlocked &lt;segment names&gt;</code> <a href="https://learn.microsoft.com/purview/information-barriers-policies" rel="noopener" class="controls__docs">Learn</a></td></tr>
-<tr><td data-label="Control"><strong>Whether active policies are put into effect for users</strong><br><small>Tenant</small><br><small class="controls__note">Applies policies set to active (Set-InformationBarrierPolicy -Identity &lt;GUID&gt; -State Active). Starts after about 30 minutes; about 5,000 user accounts per hour.</small></td><td data-label="Admin UI"><strong>Microsoft Purview portal</strong><br>Information Barriers › Policy application › Apply all policies <a href="https://learn.microsoft.com/purview/information-barriers-policies" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Start-InformationBarrierPoliciesApplication</code> <a href="https://learn.microsoft.com/purview/information-barriers-policies" rel="noopener" class="controls__docs">Learn</a></td></tr>
+<tr><td data-label="Control"><strong>Which segments a segment is blocked from, or limited to, communicating with</strong><br><small>Group</small><br><small class="controls__note">For an Allow policy, select Allowed instead of Blocked, or use -SegmentsAllowed. The Block or Allow type can't be changed after creation. One policy per segment, one direction per policy.</small></td><td data-label="Admin UI"><strong>Microsoft Purview portal</strong><br>Information Barriers › Policies › Create policy › Communication and collaboration › Blocked › Choose segment <a href="https://learn.microsoft.com/purview/information-barriers-policies" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>New-InformationBarrierPolicy -Name &lt;policy name&gt; -AssignedSegment &lt;segment name&gt; -SegmentsBlocked &lt;segment names&gt;</code> <a href="https://learn.microsoft.com/purview/information-barriers-policies" rel="noopener" class="controls__docs">Learn</a></td></tr>
+<tr><td data-label="Control"><strong>Whether active policies are put into effect for users</strong><br><small>Tenant</small><br><small class="controls__note">Applies policies set to active. Starts after about 30 minutes; about 5,000 user accounts per hour. The moderated meetings guide instead gives Information Barriers &gt; Policies &gt; Policy applications &gt; Apply all policies.</small></td><td data-label="Admin UI"><strong>Microsoft Purview portal</strong><br>Information Barriers › Policy application › Apply all policies <a href="https://learn.microsoft.com/purview/information-barriers-policies" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Start-InformationBarrierPoliciesApplication</code> <a href="https://learn.microsoft.com/purview/information-barriers-policies" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Whether Teams scopes directory search, a prerequisite before the first IB policy</strong><br><small>Tenant</small><br><small class="controls__note">The reference describes the parameter as using the Exchange address book policy for each user's view of the address book. The change may take a few hours.</small></td><td data-label="Admin UI"><strong>Teams admin center</strong><br>Teams › Teams settings › Search by name › Scope directory search using an Exchange address book policy <a href="https://learn.microsoft.com/microsoftteams/teams-scoped-directory-search" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-CsTeamsClientConfiguration -Identity Global -AllowScopedPeopleSearchandAccess $true</code> <a href="https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsclientconfiguration?view=teams-ps" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Organisation IB mode: one segment or up to 10 segments per user</strong><br><small>Tenant</small><br><small class="controls__note">Only from SingleSegment mode with no segments or policies defined. Not supported in Legacy mode. Do not revert once IB is configured.</small></td><td data-label="Admin UI"><em class="controls__gap">Not yet documented</em></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-PolicyConfig -InformationBarrierMode MultiSegment</code> <a href="https://learn.microsoft.com/purview/information-barriers-multi-segment" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Whether IB hides restricted users in the people picker</strong><br><small>Tenant</small><br><small class="controls__note">Enabled by default for IB policies. Accepted values Enabled and Disabled. Not available in Legacy mode.</small></td><td data-label="Admin UI"><em class="controls__gap">Not yet documented</em></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-PolicyConfig -InformationBarrierPeopleSearchRestriction Disabled</code> <a href="https://learn.microsoft.com/purview/information-barriers-edit-segments-policies" rel="noopener" class="controls__docs">Learn</a></td></tr>
@@ -227,14 +231,13 @@ The service description names no meter for Information Barriers. The indirect co
 
 Managing IB segments and policies needs one of these roles: Microsoft 365 global administrator, Office 365 global administrator, Compliance administrator or IB Compliance Management (see [Purview role groups](/concepts/role-groups/)). Enabling IB in SharePoint and OneDrive, and managing segments on sites, is done by a SharePoint Administrator or Global Administrator.
 
-The controls run in sequence: segments, then policies (kept inactive until ready), then policy application, then SharePoint and OneDrive. Microsoft's Get started page says scoped directory search in Teams must be enabled, and at least 24 hours allowed, before the first policy is defined. To undo, stop an application in progress with `Stop-InformationBarrierPoliciesApplication -Identity <GUID>`, or set a policy inactive with `Set-InformationBarrierPolicy -Identity <GUID> -State Inactive`.
+The controls run in sequence: segments, then policies (kept inactive until ready), then policy application, then SharePoint and OneDrive. Microsoft's Get started page says scoped directory search in Teams must be enabled, and at least 24 hours allowed, before the first policy is defined. To stop an application in progress, use `Stop-InformationBarrierPoliciesApplication -Identity <GUID>`; stopping is not instant and does not undo policies already applied. To deactivate a policy, run `Set-InformationBarrierPolicy -Identity <GUID> -State Inactive`, then `Start-InformationBarrierPoliciesApplication` to apply the change.
 
 **Monitoring.** Audit logging must be on to look up the status of a policy application; `Get-InformationBarrierPoliciesApplicationStatus` shows whether it completed, failed or is in progress. `Get-ExoInformationBarrierRelationship` shows the IB policies applied between two users. SharePoint records audit events for enabling or disabling IB, segment changes on a site and site IB mode changes, viewable in the Microsoft Purview portal ([Audit](/concepts/auditing/)).
 
 ## What to check
 
 - Run `Get-PolicyConfig | fl "Information*"` in Security & Compliance PowerShell to see your IB mode and people search restriction.
-- Run `Get-InformationBarrierPoliciesApplicationStatus -All` to confirm the last policy application completed.
 - Check with `Get-InformationBarrierPolicy` that each barrier has a policy in both directions and that no segment has two policies.
 - Confirm the directory attribute each segment filters on is populated for every user meant to be in it.
 - Confirm IB is enabled for SharePoint and OneDrive if Teams is in scope, and review the Segments column on Active sites in the SharePoint admin center.
@@ -248,13 +251,10 @@ The controls run in sequence: segments, then policies (kept inactive until ready
 - When and how will Legacy-mode tenants move to the current version, and what happens to the ABPs IB created? Watch the IB roadmap entries and Message center.
 - Will the organisation mode and people picker restriction get a setting in the Microsoft Purview portal, or stay PowerShell only?
 
-<!-- verifier-findings (2026-12-02, held; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-02, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] What it is: Planner and Agent Builder / applicability: Planner honours IB policies in the people picker without a qualification about plan type. | Found: IB support in Microsoft Planner is available only for basic plans in the following applications: Planner Web; Planner in Teams web; Planner in Teams desktop; Planner in Teams mobile app | Fix: Replace 'Planner and Agent Builder honour IB policies in the people picker.' with 'Planner honours IB policies in the people picker for basic plans in Planner Web and Planner in Teams web, desktop and mobile. Agent Builder also honours IB policies in the people picker.' | Source: https://learn.microsoft.com/purview/information-barriers
-- [contradicted, blocker] Governance controls: To undo / behaviour: Stopping a policy application is presented as an option to undo enforcement. | Found: Stopping a policy application isn't instant, and it doesn't undo policies that are already applied to users. | Fix: Replace the sentence beginning 'To undo' with 'To stop an application in progress, use Stop-InformationBarrierPoliciesApplication -Identity <GUID>; stopping is not instant and does not undo policies already applied. To deactivate a policy, run Set-InformationBarrierPolicy -Identity <GUID> -State Inactive, then Start-InformationBarrierPoliciesApplication to apply the change.' | Source: https://learn.microsoft.com/purview/information-barriers-edit-segments-policies
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[1].ui / admin-path: Policy communication restrictions are configured through Information Barriers > Policies > Create policy > Communication and collaboration. | Found: On Communication and collaboration, select the policy type in the Communication and collaboration field. The policy options are either Allowed or Blocked. | Fix: The path reaches the correct wizard page but stops before choosing the restriction and its targets. Extend it to 'Information Barriers > Policies > Create policy > Communication and collaboration > Blocked > Choose segment', with a note to use Allowed instead of Blocked for an Allow policy. | Source: https://learn.microsoft.com/purview/information-barriers-policies
-- [supported, minor] controls[2].ui / admin-path: All policies are applied through Information Barriers > Policy application > Apply all policies. | Found: Select Policy application. On the Policies application page, select Apply all policies to apply all IB policies in your organization. | Fix: Keep the cited path, but add this qualification to the row note: 'Microsoft's moderated meetings guide instead gives Information Barriers > Policies > Policy applications > Apply all policies (https://learn.microsoft.com/purview/information-barriers-teams-moderated-meetings).' | Source: https://learn.microsoft.com/purview/information-barriers-policies
-- [contradicted, minor] What to check: policy application status; Governance controls table / consistency: The checklist instructs readers to review policy application status, but the table has no monitoring control row. | Found: Run `Get-InformationBarrierPoliciesApplicationStatus -All` to confirm the last policy application completed. / The policy application row governs whether active policies are put into effect, not application-status monitoring. | Fix: The policy application status checklist step has no corresponding monitoring row. Remove that checklist bullet; the existing Monitoring paragraph already documents the status command.
+- [supported, minor] Why it matters: search and Copilot / behaviour: The IB denial for previously accessible Implicit and Owner Moderated content occurs when opening it rather than by hiding the search or Copilot result. | Found: However, when attempting to open the content, they're denied access if they don't comply with the site's IB policy. | Fix: Replace 'and is denied only on opening the content' with 'and is denied access on opening the content if they do not comply with the site's IB policy'. This preserves the supported warning about search visibility while making the access condition explicit. | Source: https://learn.microsoft.com/purview/information-barriers-sharepoint
+- [supported, minor] controls[0].note / behaviour: A segment cannot be renamed after it is created. | Found: You can't rename a segment after you create it. | Fix: Replace the rename sentence with: 'Get started says a segment cannot be renamed after creation; Manage Information Barriers policies instead describes editing a segment name.' The latter page, https://learn.microsoft.com/purview/information-barriers-edit-segments-policies, says: 'you might change the name of a segment or the filter that determines who is included in the segment'. Both pages are already cited. | Source: https://learn.microsoft.com/purview/information-barriers-policies
+- [supported, minor] controls[1].ui / admin-path: The policy wizard route is Information Barriers > Policies > Create policy > Communication and collaboration > Blocked > Choose segment. | Found: On Assigned segment, select Choose segment. ... On Communication and collaboration, select the policy type in the Communication and collaboration field. ... select Blocked for the first policy. ... Select Choose segment | Fix: Include the omitted assignment step: 'Information Barriers > Policies > Create policy > Assigned segment > Choose segment > segment > Add > Communication and collaboration > Blocked > Choose segment'. The existing printed steps are supported; selecting the assigned segment is an allowed minor omission under the path-checking standard. | Source: https://learn.microsoft.com/purview/information-barriers-policies
 -->

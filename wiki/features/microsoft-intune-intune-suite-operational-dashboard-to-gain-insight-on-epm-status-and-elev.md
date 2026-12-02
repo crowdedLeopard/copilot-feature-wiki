@@ -18,7 +18,7 @@ defaultState: "unknown"
 action: "review"
 licensing:
   model: "add-on"
-  notes: "Microsoft Learn says EPM reports require a subscription in addition to Intune Plan 1 or Plan 2. Microsoft also documents EPM through the Intune Suite and Microsoft 365 E5 (rolling out). No dashboard-specific price is published."
+  notes: "Microsoft Learn says EPM reports require a subscription in addition to Intune Plan 1 or Plan 2. Microsoft also documents EPM through the Intune Suite and commercial Microsoft 365 E5 (rolling out). No dashboard-specific price is published."
 audiences: ["m365-admin","security"]
 tags: ["endpoint-privilege-management","intune","intune-suite","least-privilege","intune-rbac","monitoring","scope-tags","gcc","gcc-high","dod"]
 sources:
@@ -45,6 +45,9 @@ sources:
     kind: "learn"
   - title: "Creating elevation rules with Endpoint Privilege Management"
     url: "https://learn.microsoft.com/intune/epm/create-elevation-rules"
+    kind: "learn"
+  - title: "Manage endpoint security in Microsoft Intune"
+    url: "https://learn.microsoft.com/intune/device-security/endpoint-security-policies#endpoint-security-features"
     kind: "learn"
   - title: "Which administrators can view EPM reports and the Overview dashboard (custom role permission) (Microsoft Intune admin center)"
     url: "https://learn.microsoft.com/intune/fundamentals/role-based-access-control/create-custom-role"
@@ -101,19 +104,23 @@ changes:
     note: "Corrected: removed claims that the planned dashboard is read-only and changes nothing on devices; fixed the Intune Plan 2 licensing statement; extended the custom-role path to View Reports."
   - date: "2026-12-02"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 2 of 74 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 2
+  - date: "2026-12-02"
+    note: "Corrected: the Microsoft 365 E5 licensing route is now limited to commercial E5, with Education, frontline and Government plans noted; removed the unmatched elevation-rule checklist step; added the endpoint security licensing source."
+  - date: "2026-12-02"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 77 statements not yet confirmed"
+version: 3
 verification:
-  status: "held"
+  status: "verified-with-gaps"
   date: "2026-12-02"
-  version: 2
+  version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 74
-  confirmed: 72
+  claims: 77
+  confirmed: 77
   unconfirmed: 0
-  contradicted: 2
-  attempts: 2
-  hash: "8e8e1af8457d04f32c9e956a93f7d57c"
+  contradicted: 0
+  attempts: 0
+  hash: "cb7306a9d6f99587312a9bc77006d55d"
 ---
 
 ## What's changing
@@ -149,7 +156,7 @@ Microsoft has not stated whether the planned dashboard appears automatically for
 
 ## Cost and licensing
 
-The **Reports for Endpoint Privilege Management** Learn page says the feature "requires a subscription in addition to Microsoft Intune Plan 1 or Plan 2". The advanced-capabilities page lists several licensing routes for the collection of capabilities; it does not say that Intune Plan 2 includes EPM. Microsoft's What's new for the week of June 29, 2026 says Microsoft 365 E5 includes Endpoint Privilege Management, rolling out gradually with eligible tenants provisioned automatically.
+The **Reports for Endpoint Privilege Management** Learn page says the feature "requires a subscription in addition to Microsoft Intune Plan 1 or Plan 2". The advanced-capabilities page lists several licensing routes for the collection of capabilities; it does not say that Intune Plan 2 includes EPM. Microsoft's What's new for the week of June 29, 2026 says commercial Microsoft 365 E5 includes Endpoint Privilege Management, rolling out gradually with eligible tenants provisioned automatically. This update does not change Education or frontline worker plans; for Government plans, Intune Suite packaging is planned to align with equivalent enterprise plans, subject to compliance and regulatory requirements.
 
 A trial of an advanced capability runs 90 days for up to 250 users per tenant. Microsoft has published no separate price for the dashboard; the indirect cost is administrator time reviewing tiles and writing rules.
 
@@ -172,7 +179,7 @@ A trial of an advanced capability runs 90 days for up to 250 users per tenant. M
 - Compare the new dashboard with the current Overview tab and note which tiles cover rollout status and rule suggestions.
 
 ### After rollout
-- Review the frequently denied and frequently unmanaged tiles weekly and turn recurring files into elevation rules where justified.
+- Review the frequently denied and frequently unmanaged tiles weekly.
 - Export elevation data through the Microsoft Graph list operation if you need it beyond the 30-day retention.
 - Watch Message center and the Learn EPM reports page for changes to roles or data shown.
 
@@ -205,11 +212,8 @@ cost: Low. The dashboard belongs to Endpoint Privilege Management, which Microso
 impact: Low. Only Intune administrators with EPM report access see the dashboard. No source says existing EPM behaviour or elevation prompts change when the planned dashboard arrives.
 -->
 
-<!-- verifier-findings (2026-12-02, held; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-02, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] front matter: licensing.notes; Cost and licensing / licensing: Microsoft's June 29, 2026 update says Microsoft 365 E5 includes EPM, without limiting this statement to commercial plans. | Found: This update applies to commercial Microsoft 365 E3 and E5. There are no changes to the Education (EDU) or frontline worker (FLW) plans at this time. For Government plans, Intune Suite packaging is planned to align with the equivalent enterprise plans | Fix: In licensing.notes and Cost and licensing, qualify the E5 statement as 'commercial Microsoft 365 E5'. Add to the cost paragraph: 'This update does not change Education or frontline worker plans; for Government plans, Intune Suite packaging is planned to align with equivalent enterprise plans, subject to compliance and regulatory requirements.' Source: https://learn.microsoft.com/intune/whats-new/ under Week of June 29, 2026. | Source: https://learn.microsoft.com/intune/whats-new/
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] What's changing; front matter: licensing.notes / licensing: EPM is available through the Microsoft Intune Suite. | Found: You can license EPM as a standalone add-on or as part of the Microsoft Intune Suite. | Fix: Add https://learn.microsoft.com/intune/device-security/endpoint-security-policies#endpoint-security-features to sources for the explicit EPM licensing routes; the cited advanced-capabilities page lists routes for the collection rather than mapping EPM to a plan. | Source: https://learn.microsoft.com/intune/device-security/endpoint-security-policies#endpoint-security-features
-- [contradicted, minor] Governance guidance: After rollout / consistency: The checklist tells administrators to create elevation rules, but no controls-table row covers that control. | Found: turn recurring files into elevation rules where justified. ... Table controls cover custom-role report permission, Reporting scope, and viewing/exporting elevation data, not elevation-rule creation. | Fix: Replace the first After rollout bullet with 'Review the frequently denied and frequently unmanaged tiles weekly.' This removes the unmatched configuration instruction without adding an unverified control row.
+- [supported, minor] controls[1].ui; Governance controls table / admin-path: Reporting scope is reached through Endpoint security > Endpoint Privilege Management > Policies > Create Policy > Windows > Windows elevation settings policy > Create > Basics > Configuration settings > Reporting scope. | Found: Set the Platform to Windows, Profile to Windows elevation settings policy, and then select Create. On Basics On Configuration settings Reporting scope: Choose what type of information a device reports to Intune | Fix: Add this note to controls[1]: 'The EPM policy guide uses Windows and Windows elevation settings policy; the Dev Box walkthrough instead uses Windows 10 and later and Elevation settings policy (https://learn.microsoft.com/azure/dev-box/how-to-elevate-privilege-dev-box#deploy-an-elevation-settings-policy).' Keep the path supported by the EPM policy guide. | Source: https://learn.microsoft.com/intune/epm/manage-elevation-settings
 -->

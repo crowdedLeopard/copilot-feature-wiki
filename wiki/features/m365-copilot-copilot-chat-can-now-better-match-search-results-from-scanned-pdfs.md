@@ -99,10 +99,12 @@ changes:
     note: "Corrected the held page: removed the claim that usage-based billing capabilities also require the Premium licence, and reworded how Basic users supply content (copy and paste, upload or select a file)."
   - date: "2026-12-01"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 50 statements confirmed"
+  - date: "2026-12-02"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 50 statements confirmed"
 version: 4
 verification:
   status: "verified"
-  date: "2026-12-01"
+  date: "2026-12-02"
   version: 4
   model: "gpt-6.1-sol"
   engine: "copilot"

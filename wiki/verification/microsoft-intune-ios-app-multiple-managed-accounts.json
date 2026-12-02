@@ -1,0 +1,774 @@
+{
+  "slug": "microsoft-intune-ios-app-multiple-managed-accounts",
+  "roadmapId": 109560,
+  "title": "Microsoft Intune: multiple managed work accounts in Teams and Outlook for iOS",
+  "status": "held",
+  "date": "2026-12-02",
+  "version": 1,
+  "model": "gpt-6.1-sol",
+  "engine": "copilot",
+  "attempts": 1,
+  "standard": "8d9ea11d6387",
+  "writerStandard": "09a7e0bf2292",
+  "verifierVerdict": "hold",
+  "notes": [],
+  "hold": {
+    "reason": "failed",
+    "since": "2026-12-02",
+    "reasons": [
+      "1 blocking finding (claim 40)"
+    ]
+  },
+  "counts": {
+    "claims": 54,
+    "confirmed": 52,
+    "unconfirmed": 2,
+    "contradicted": 0,
+    "blocker": 1,
+    "major": 1,
+    "minor": 4
+  },
+  "summary": "Hold: the statement that no meter applies is not established by Microsoft's documentation; it should say no feature-specific meter is documented. The account isolation, supported versions and selective-wipe API are supported, but some control instructions need minor clarification.",
+  "claims": [
+    {
+      "n": 1,
+      "where": "front matter: status; What's changing; Scope; Open questions",
+      "type": "record",
+      "claim": "The roadmap status is In development.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"status\": \"In development\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 2,
+      "where": "front matter: targetDate; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap general availability target is March CY2026.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"targetDate\": \"March CY2026\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 3,
+      "where": "front matter: previewDate; What's changing",
+      "type": "record",
+      "claim": "The roadmap preview target is November CY2025.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"previewDate\": \"November CY2025\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 4,
+      "where": "front matter: releasePhase",
+      "type": "record",
+      "claim": "The roadmap release phase is General Availability.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"releasePhase\": [\n    \"General Availability\"\n  ]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 5,
+      "where": "front matter: clouds; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap lists Worldwide (Standard Multi-Tenant).",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"clouds\": [\n    \"Worldwide (Standard Multi-Tenant)\"\n  ]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 6,
+      "where": "front matter: platforms; What's changing",
+      "type": "record",
+      "claim": "The roadmap platform is iOS.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"platforms\": [\n    \"iOS\"\n  ]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 7,
+      "where": "summary; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap names Teams for iOS first, with Outlook to follow.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Allows people to use a single device with multiple managed accounts to access company information through Teams iOS app, with Outlook to follow.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 8,
+      "where": "front matter: roadmapId, products, roadmapModified",
+      "type": "record",
+      "claim": "Microsoft Intune roadmap item 109560 was modified at 2025-07-23T23:00:18.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"id\": 109560; \"modified\": \"2025-07-23T23:00:18\"; \"products\": [\"Microsoft Intune\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 9,
+      "where": "title; summary; What's changing; Risk assessment: Autonomy & actions",
+      "type": "behaviour",
+      "claim": "MMA enables users to add more than one managed work or school account within a supported app.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/intune/app-management/configuration/configure-teams-mobile",
+      "quote": "MMA enables users to add and manage more than one work or school account within Teams while maintaining independent app protection policy enforcement for each account.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 10,
+      "where": "summary; What's changing; Risk assessment: Data exposure; controls[2].note; Governance controls",
+      "type": "applicability",
+      "claim": "Each managed account is governed independently by the app protection policy targeted to its user.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/intune/app-management/configuration/configure-teams-mobile",
+      "quote": "Each managed account in Teams is subject to the app protection policy targeted to that account's user, as defined in the Microsoft Intune admin center.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 11,
+      "where": "What's changing; controls[2].governs",
+      "type": "behaviour",
+      "claim": "Each managed account in Teams has its own independently enforced PIN requirement.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/intune/app-management/configuration/configure-teams-mobile",
+      "quote": "Each managed account has its own PIN, conditional launch, and data transfer restrictions enforced independently.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 12,
+      "where": "What's changing; controls[3].note; Governance guidance",
+      "type": "applicability",
+      "claim": "Administrators can selectively wipe one managed account without affecting the others.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/intune/app-management/configuration/configure-teams-mobile",
+      "quote": "Admins can selectively wipe one managed account without affecting other accounts.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 13,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "Personal accounts remain unmanaged.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/intune/app-management/configuration/configure-teams-mobile",
+      "quote": "Personal account behavior is unchanged - personal accounts remain unmanaged.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 14,
+      "where": "What's changing; Scope",
+      "type": "availability",
+      "claim": "MMA applies to enrolled and unenrolled device scenarios.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/intune/app-management/configuration/configure-teams-mobile",
+      "quote": "MMA applies to both enrolled and unenrolled device scenarios.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 15,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "Teams is a segmented-view app showing one account at a time, with the active account's policy applying.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/intune/app-management/configuration/configure-teams-mobile",
+      "quote": "Teams is a segmented view app, meaning it shows data for one account at a time. Users switch between accounts within the app, and the app protection policy for the active account applies.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 16,
+      "where": "What's changing; Why it matters",
+      "type": "behaviour",
+      "claim": "Outlook supports mixed views, such as a combined inbox or calendar displaying data from multiple accounts.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/intune/app-management/protection/multiple-managed-accounts",
+      "quote": "The app displays data from multiple accounts in a shared view, such as a combined inbox or calendar.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 17,
+      "where": "What's changing; Why it matters; Risk assessment; Governance guidance; controls[2].note; rationale: impact",
+      "type": "behaviour",
+      "claim": "Mixed views enforce full lockdown and block cut, copy and paste regardless of individual account policies.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/intune/app-management/protection/multiple-managed-accounts",
+      "quote": "Mixed views always enforce a full lockdown (most restrictive behavior), regardless of individual account policies. In a mixed view, cut, copy, and paste are fully blocked (including within the app view)",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 18,
+      "where": "What's changing; Why it matters",
+      "type": "behaviour",
+      "claim": "Mixed-view lockdown also affects a single managed account alongside unmanaged accounts.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/intune/app-management/protection/multiple-managed-accounts",
+      "quote": "This behavior change also affects scenarios when there's a single managed account with unmanaged accounts in a mixed view (for example, an Outlook inbox or calendar).",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 19,
+      "where": "What's changing; Scope",
+      "type": "behaviour",
+      "claim": "One account can be MDM+MAM managed, with additional accounts MAM-only.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/intune/app-management/protection/multiple-managed-accounts",
+      "quote": "One account can be MDM+MAM managed; additional accounts are MAM-only.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 20,
+      "where": "Scope: Accounts",
+      "type": "behaviour",
+      "claim": "All accounts can instead be MAM-only.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/intune/app-management/protection/multiple-managed-accounts",
+      "quote": "All accounts can be MAM-only.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 21,
+      "where": "Scope: Out of scope",
+      "type": "availability",
+      "claim": "Apps without multiple-identity support, including PowerApps, are out of scope.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/intune/app-management/protection/multiple-managed-accounts",
+      "quote": "Only apps that support multiple identities are in scope. For example, PowerApps is out of scope.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 22,
+      "where": "What's changing; Scope",
+      "type": "availability",
+      "claim": "Intune-wrapped apps are not supported.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/intune/app-management/protection/multiple-managed-accounts",
+      "quote": "No. MMA isn't supported for wrapped apps. Only apps integrated with the Intune SDK are in scope.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 23,
+      "where": "What's changing; Scope; Governance guidance",
+      "type": "availability",
+      "claim": "Teams for iOS/iPadOS v8.10.0 or later supports MMA.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/intune/app-management/protection/multiple-managed-accounts",
+      "quote": "| Microsoft Teams | iOS/iPadOS | v8.10.0 or later |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 24,
+      "where": "What's changing; Scope; Governance guidance",
+      "type": "availability",
+      "claim": "Outlook for iOS/iPadOS v5.2626.0 or later supports MMA.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/intune/app-management/protection/multiple-managed-accounts",
+      "quote": "| Microsoft Outlook | iOS/iPadOS | v5.2626.0 or later |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 25,
+      "where": "What's changing; Scope; Open questions",
+      "type": "availability",
+      "claim": "Learn describes a gradual rollout that may not yet have reached every tenant, unlike the roadmap's In development status.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/intune/app-management/protection/multiple-managed-accounts",
+      "quote": "This feature is rolling out gradually and may not yet be available in your tenant.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 26,
+      "where": "Why it matters; Risk assessment: Security & identity; rationale: risk",
+      "type": "behaviour",
+      "claim": "On MDM-enrolled devices, MMA-enabled apps can sign in with accounts that do not match the enrollment account.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/intune/app-management/protection/multiple-managed-accounts",
+      "quote": "On MDM-enrolled devices, MMA-enabled apps can sign in with managed accounts that don't match the MDM enrollment account.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 27,
+      "where": "Why it matters; Risk assessment: Data exposure; Scope; Governance controls; rationale: impact",
+      "type": "applicability",
+      "claim": "Accounts may belong to one or several tenants, and an account from another organization retains that organization's app protection policy.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/intune/app-management/protection/multiple-managed-accounts",
+      "quote": "A consultant with managed accounts in two organizations can access both within the same app, with each account governed by its own app protection policy.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 28,
+      "where": "controls[0]; summary; Why it matters; Governance controls; rationale: risk",
+      "type": "absence",
+      "claim": "No dedicated first-class tenant-wide UI or API control to enable or disable MMA is documented.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Intune multiple managed accounts enable disable admin control Microsoft Graph policy'. Opened multiple-managed-accounts and Graph configuration references; Learn explicitly says MMA has no first-class enable/disable control and describes only an indirect iOS restriction.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 29,
+      "where": "front matter: defaultState; Why it matters",
+      "type": "default",
+      "claim": "MMA is user-opt-in: users of supported apps can choose to add another account without a dedicated administrator enablement switch.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/intune/app-management/protection/multiple-managed-accounts",
+      "quote": "The Multiple Managed Accounts (MMA) feature in Intune mobile application management (MAM) enables users to add and manage more than one MAM-enabled account within a single app.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 30,
+      "where": "controls[1].note; Why it matters; Risk assessment; Governance guidance; Governance controls",
+      "type": "applicability",
+      "claim": "Enabling IntuneMAMAllowedAccountsOnly on managed iOS devices restricts the app to one managed account and indirectly disables MMA.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/intune/app-management/protection/multiple-managed-accounts",
+      "quote": "Enabling IntuneMAMAllowedAccountsOnly restricts an app to a single managed account on managed devices. While this setting wasn't designed for MMA, its effect is that MMA is effectively disabled",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 31,
+      "where": "Governance controls; controls[1].note",
+      "type": "applicability",
+      "claim": "IntuneMAMAllowedAccountsOnly = Enabled permits only the managed account defined by IntuneMAMUPN.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/intune/app-management/configuration/configure-managed-ios",
+      "quote": "Enabled: The only account allowed is the managed user account defined by the IntuneMAMUPN key.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 32,
+      "where": "Governance guidance: Before rollout",
+      "type": "applicability",
+      "claim": "The allowed-accounts configuration can be deployed to both Teams and Outlook for iOS.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/intune/app-management/configuration/configure-managed-ios",
+      "quote": "The following apps process the above app configuration and only allow organization accounts:\nOutlook for iOS (2.99.0 and later)\nTeams for iOS (2.0.15 and later)",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 33,
+      "where": "Risk assessment: Security & identity",
+      "type": "behaviour",
+      "claim": "MTD threat level is evaluated per device rather than per managed account.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/intune/app-management/protection/multiple-managed-accounts",
+      "quote": "MTD device threat level is evaluated at the device level, not per managed account.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 34,
+      "where": "Risk assessment: Security & identity",
+      "type": "behaviour",
+      "claim": "Managed accounts from the same tenant may report the same MTD threat level.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/intune/app-management/protection/multiple-managed-accounts",
+      "quote": "If multiple managed accounts from the same tenant use the same MTD provider, they share the same device record.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 35,
+      "where": "Risk assessment: Security & identity; Governance guidance",
+      "type": "behaviour",
+      "claim": "Microsoft advises validating MMA scenarios and security handling with the MTD vendor before relying on enforcement.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/intune/app-management/protection/multiple-managed-accounts",
+      "quote": "Admins should validate supported MMA scenarios and security requirement handling with their MTD vendor before relying on MTD enforcement for multiple managed accounts.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 36,
+      "where": "Risk assessment: Change & support; Governance guidance",
+      "type": "behaviour",
+      "claim": "Managed-device support tickets must be logged from the tenant managing the device.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/intune/app-management/protection/multiple-managed-accounts",
+      "quote": "For issues occurring on a managed device, support tickets must be logged from the tenant that manages the device.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 37,
+      "where": "Risk assessment: Autonomy & actions",
+      "type": "behaviour",
+      "claim": "The feature takes no action on its own.",
+      "status": "unsupported",
+      "source": null,
+      "quote": "Searched: 'Intune multiple managed accounts automatic actions sign in user adds accounts' and '\"multiple managed accounts\" \"autonomous\"'. Opened the MMA and Teams configuration pages; neither states the blanket absence of autonomous actions.",
+      "severity": "major",
+      "fix": "Replace the bullet with 'The feature enables users to add and manage more than one managed account within a supported app.'"
+    },
+    {
+      "n": 38,
+      "where": "front matter: licensing.model and notes; Cost and licensing; rationale: cost",
+      "type": "licensing",
+      "claim": "The licensing model is included under the existing Intune license requirement.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/intune/fundamentals/licensing",
+      "quote": "An Intune license is required for any user or device that benefits directly or indirectly from the Microsoft Intune service, including access through a Microsoft API.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 39,
+      "where": "front matter: licensing.notes; Cost and licensing",
+      "type": "licensing",
+      "claim": "Most organizations get Intune through a Microsoft 365 bundle such as E3, E5 or E7.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/intune/fundamentals/licensing",
+      "quote": "Most organizations get Intune as part of a Microsoft 365 bundle (such as Microsoft 365 E3, E5, or E7) rather than buying these plans directly.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 40,
+      "where": "Cost and licensing",
+      "type": "cost",
+      "claim": "No meter applies.",
+      "status": "unsupported",
+      "source": null,
+      "quote": "Searched: 'Intune multiple managed accounts licensing price meter billing' and '\"multiple managed accounts\" \"meter\" Intune'. Opened MMA, Intune licensing and Microsoft Intune pricing; none explicitly states that no meter applies to MMA.",
+      "severity": "blocker",
+      "fix": "Replace 'No meter applies.' with 'Microsoft documents no feature-specific meter for multiple managed accounts at the time of writing (December 2026).'"
+    },
+    {
+      "n": 41,
+      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
+      "type": "absence",
+      "claim": "No separate license or price specific to multiple managed accounts is published.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Intune multiple managed accounts licensing price meter billing' and '\"multiple managed accounts\" \"license\" \"price\" Intune'. Opened MMA, Intune licensing, Assign licenses and Microsoft Intune pricing; none names a separate MMA license or feature-specific price.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 42,
+      "where": "controls[1].ui",
+      "type": "admin-path",
+      "claim": "The printed Intune configuration-policy path reaches the configuration designer for the single-account restriction.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/intune/app-management/configuration/configure-managed-ios",
+      "quote": "Select Apps > Configuration > Create > Managed devices.",
+      "severity": "minor",
+      "fix": "Keep the path and extend its ending to 'Use configuration designer > Configuration key > Value type > Configuration value'. In the note, specify 'Configuration key IntuneMAMAllowedAccountsOnly; Configuration value Enabled' and explicitly say to select iOS/iPadOS for Platform and the target app at Targeted app, as documented at https://learn.microsoft.com/intune/app-management/configuration/configure-managed-ios."
+    },
+    {
+      "n": 43,
+      "where": "controls[1].api",
+      "type": "command",
+      "claim": "POST /v1.0/deviceAppManagement/mobileAppConfigurations creates an iOS app configuration with its configuration items in settings.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/api/intune-apps-iosmobileappconfiguration-create?view=graph-rest-1.0",
+      "quote": "POST https://graph.microsoft.com/v1.0/deviceAppManagement/mobileAppConfigurations\nsettings | appConfigurationSettingItem collection | app configuration setting items.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 44,
+      "where": "controls[2].ui",
+      "type": "admin-path",
+      "claim": "The printed Intune app-protection path reaches the policy's Data Protection page.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/intune/app-management/configuration/configure-teams-mobile",
+      "quote": "On the Apps page, click Select public apps, then find and select the Microsoft Teams apps. Click Next.\nOn the Data Protection page, find the Org data notifications setting",
+      "severity": "minor",
+      "fix": "Keep the cited route to Data Protection, but add to the note: 'Data protection settings are on Data protection; PIN requirements are on Access requirements; sign-in security requirements are on Conditional launch.' Cite https://learn.microsoft.com/intune/app-management/protection/create-policy for those later pages. That page also specifies selecting Selected apps in Target policy to before Select public apps; report this difference from the Teams instructions rather than silently choosing one."
+    },
+    {
+      "n": 45,
+      "where": "controls[2].api",
+      "type": "command",
+      "claim": "POST /v1.0/deviceAppManagement/iosManagedAppProtections can create a policy containing PIN, conditional-access checks and data-transfer restrictions.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/api/intune-mam-iosmanagedappprotection-create?view=graph-rest-1.0",
+      "quote": "POST https://graph.microsoft.com/v1.0/deviceAppManagement/iosManagedAppProtections\npinRequired | Boolean | Indicates whether an app-level pin is required.",
+      "severity": "minor",
+      "fix": "Add to controls[2].note: 'The request body sets pinRequired, minimumRequiredOsVersion and allowedOutboundDataTransferDestinations for PIN, minimum-OS access and outbound data-transfer rules respectively.' These properties are documented at https://learn.microsoft.com/graph/api/intune-mam-iosmanagedappprotection-create?view=graph-rest-1.0."
+    },
+    {
+      "n": 46,
+      "where": "controls[3].ui; Governance guidance: After rollout",
+      "type": "admin-path",
+      "claim": "Apps > App selective wipe > Create wipe request reaches the selective-wipe request pane.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/intune/app-management/protection/wipe-corporate-data",
+      "quote": "Select Apps > App selective wipe > Create wipe request.\nThe Create wipe request pane is displayed.",
+      "severity": "minor",
+      "fix": "Keep the path and add to the note: 'In the request pane, use Select user to choose the account and Select the device to choose the device, then select Create.' The cited page documents these target-selection steps."
+    },
+    {
+      "n": 47,
+      "where": "controls[3].api",
+      "type": "command",
+      "claim": "POST /v1.0/users/{usersId}/wipeManagedAppRegistrationsByDeviceTag issues the user's app-registration wipe using deviceTag in the request body.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/api/intune-mam-user-wipemanagedappregistrationsbydevicetag?view=graph-rest-1.0",
+      "quote": "POST https://graph.microsoft.com/v1.0/users/{usersId}/wipeManagedAppRegistrationsByDeviceTag\n\"deviceTag\": \"Device Tag value\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 48,
+      "where": "Governance controls",
+      "type": "behaviour",
+      "claim": "Selective wipe removes company data when the app next runs after the request is finished.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/intune/app-management/protection/wipe-corporate-data",
+      "quote": "After the request is finished, the next time the app runs on the device, company data is removed from the app.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 49,
+      "where": "front matter: licensing.notes; Cost and licensing",
+      "type": "licensing",
+      "claim": "Users assigned app protection policies without enrolling their devices require an Intune license to receive the policy.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/intune/fundamentals/licensing/assign-licenses",
+      "quote": "Users assigned Intune app protection policy and not enrolling their devices into Microsoft Intune will also require an Intune license to receive the policy.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 50,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "More than one MDM account is not supported.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/intune/app-management/protection/multiple-managed-accounts",
+      "quote": "Multiple MDM isn't supported.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 51,
+      "where": "Governance controls",
+      "type": "applicability",
+      "claim": "The allowed-accounts configuration also blocks personal accounts in supporting apps on enrolled devices.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/intune/app-management/configuration/configure-managed-ios",
+      "quote": "You can limit access to only allowed organization user accounts and block personal accounts in the apps, if supported, on enrolled devices.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 52,
+      "where": "What's changing; controls[2].governs",
+      "type": "behaviour",
+      "claim": "Each managed account in Teams has its conditional-launch requirements independently enforced.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/intune/app-management/configuration/configure-teams-mobile",
+      "quote": "Each managed account has its own PIN, conditional launch, and data transfer restrictions enforced independently.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 53,
+      "where": "What's changing; Risk assessment: Data exposure; controls[2].governs",
+      "type": "applicability",
+      "claim": "Each managed account's data-transfer restrictions remain independently enforced.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/intune/app-management/configuration/configure-teams-mobile",
+      "quote": "Each managed account has its own PIN, conditional launch, and data transfer restrictions enforced independently.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 54,
+      "where": "What's changing; Why it matters; Risk assessment; Governance guidance; rationale: impact",
+      "type": "behaviour",
+      "claim": "Mixed views block screen capture and screenshots.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/intune/app-management/protection/multiple-managed-accounts",
+      "quote": "screen capture and screenshots are blocked, and other data protection controls default to the most restrictive behavior.",
+      "severity": null,
+      "fix": null
+    }
+  ],
+  "precheck": {
+    "at": "2026-12-02T04:08:45.853Z",
+    "summary": {
+      "links": 10,
+      "unreachable": 0,
+      "uiPaths": 3,
+      "uiPathsWithMissingWords": 0,
+      "apiCalls": 3,
+      "apiCallsNotOnPage": 1,
+      "roadmapDrift": 0
+    },
+    "linkChecks": [
+      {
+        "url": "https://learn.microsoft.com/intune/app-management/protection/multiple-managed-accounts",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/intune/app-management/configuration/configure-teams-mobile",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/intune/app-management/configuration/configure-managed-ios",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/intune/app-management/protection/wipe-corporate-data",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/intune/fundamentals/licensing",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/intune/fundamentals/licensing/assign-licenses",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://www.microsoft.com/microsoft-365/roadmap?id=109560",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/graph/api/intune-apps-iosmobileappconfiguration-create?view=graph-rest-1.0",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/graph/api/intune-mam-iosmanagedappprotection-create?view=graph-rest-1.0",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/graph/api/intune-mam-user-wipemanagedappregistrationsbydevicetag?view=graph-rest-1.0",
+        "ok": true,
+        "status": 200
+      }
+    ],
+    "controlChecks": [
+      {
+        "index": 1,
+        "side": "ui",
+        "governs": "Whether an iOS app on an enrolled device accepts only one managed account",
+        "docs": "https://learn.microsoft.com/intune/app-management/configuration/configure-managed-ios",
+        "reachable": true,
+        "segments": [
+          "Apps",
+          "Configuration",
+          "Create",
+          "Managed devices",
+          "Basics",
+          "Platform",
+          "Targeted app",
+          "Settings",
+          "Configuration settings format",
+          "Use configuration designer"
+        ],
+        "missing": []
+      },
+      {
+        "index": 1,
+        "side": "api",
+        "governs": "Whether an iOS app on an enrolled device accepts only one managed account",
+        "docs": "https://learn.microsoft.com/graph/api/intune-apps-iosmobileappconfiguration-create?view=graph-rest-1.0",
+        "reachable": true,
+        "token": "/v1.0/deviceAppManagement/mobileAppConfigurations",
+        "found": true
+      },
+      {
+        "index": 2,
+        "side": "ui",
+        "governs": "PIN, conditional launch and data transfer rules for each managed account in Teams for iOS",
+        "docs": "https://learn.microsoft.com/intune/app-management/configuration/configure-teams-mobile",
+        "reachable": true,
+        "segments": [
+          "Apps",
+          "Protection",
+          "Create Policy",
+          "iOS/iPadOS",
+          "Basics",
+          "Apps",
+          "Select public apps",
+          "Data Protection"
+        ],
+        "missing": []
+      },
+      {
+        "index": 2,
+        "side": "api",
+        "governs": "PIN, conditional launch and data transfer rules for each managed account in Teams for iOS",
+        "docs": "https://learn.microsoft.com/graph/api/intune-mam-iosmanagedappprotection-create?view=graph-rest-1.0",
+        "reachable": true,
+        "token": "/v1.0/deviceAppManagement/iosManagedAppProtections",
+        "found": true
+      },
+      {
+        "index": 3,
+        "side": "ui",
+        "governs": "Removal of one user's organisational data from protected apps",
+        "docs": "https://learn.microsoft.com/intune/app-management/protection/wipe-corporate-data",
+        "reachable": true,
+        "segments": [
+          "Apps",
+          "App selective wipe",
+          "Create wipe request"
+        ],
+        "missing": []
+      },
+      {
+        "index": 3,
+        "side": "api",
+        "governs": "Removal of one user's organisational data from protected apps",
+        "docs": "https://learn.microsoft.com/graph/api/intune-mam-user-wipemanagedappregistrationsbydevicetag?view=graph-rest-1.0",
+        "reachable": true,
+        "token": "/v1.0/users/wipeManagedAppRegistrationsByDeviceTag",
+        "found": false
+      }
+    ],
+    "roadmapDrift": []
+  },
+  "history": []
+}

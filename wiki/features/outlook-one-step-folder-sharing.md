@@ -25,6 +25,9 @@ sources:
   - title: "Microsoft 365 Roadmap 557680"
     url: "https://www.microsoft.com/microsoft-365/roadmap?id=557680"
     kind: "roadmap"
+  - title: "Share and access another person's mailbox or folder in Outlook"
+    url: "https://support.microsoft.com/office/a909ad30-e413-40b5-a487-0ea70b763081"
+    kind: "docs"
   - title: "Unable to open default folders-you do not have permissions to logon error when accessing another user's mailbox folder"
     url: "https://learn.microsoft.com/troubleshoot/exchange/outlook-issues/cannot-access-another-mailbox-folder"
     kind: "learn"
@@ -65,13 +68,16 @@ controls:
     scope: "user"
     ui:
       surface: "Microsoft 365 Apps admin center"
-      path: "Customization > Policy Management"
+      path: "Customization > Policy Management > Create > Choose the scope > Configure Settings"
       docs: "https://learn.microsoft.com/microsoft-365-apps/outlook/configuration/restrict-users-from-modifying-folder-permissions"
     api: null
     note: "Create a policy configuration scoped to the users, enable Do not allow users to change permissions on folders, Turn off sharing recommendation and Control Calendar Sharing. Not documented as covering the one-step flow."
   - governs: "Removing a user's access to one mailbox folder, including a parent folder opened by a share"
     scope: "user"
-    ui: null
+    ui:
+      surface: "Outlook (new Outlook or Outlook on the web)"
+      path: "folder > Sharing and permissions > person > Delete"
+      docs: "https://support.microsoft.com/office/a909ad30-e413-40b5-a487-0ea70b763081"
     api:
       kind: "powershell"
       call: "Remove-MailboxFolderPermission -Identity <mailbox>:\\<folder> -User <user>"
@@ -79,7 +85,10 @@ controls:
     note: "Removes all permissions the user holds on the specified folder; run once per folder."
   - governs: "Removing a user's access to a mailbox folder through REST"
     scope: "user"
-    ui: null
+    ui:
+      surface: "Outlook (new Outlook or Outlook on the web)"
+      path: "folder > Sharing and permissions > person > Delete"
+      docs: "https://support.microsoft.com/office/a909ad30-e413-40b5-a487-0ea70b763081"
     api:
       kind: "rest"
       call: "POST https://outlook.office365.com/adminapi/v2.0/<TenantID>/MailboxFolderPermission"
@@ -92,7 +101,7 @@ controls:
     note: "Microsoft Learn documents no switch specific to this feature at the time of writing (December 2026)."
 confidence: "medium"
 created: "2026-12-01"
-updated: "2026-12-01"
+updated: "2026-12-02"
 roadmapModified: "2026-04-14T23:00:25"
 changes:
   - date: "2026-12-01"
@@ -103,19 +112,23 @@ changes:
     note: "Corrected the REST removal row to give the Admin API base URLs for GCC High and DoD; licensing now cites the Exchange Online subscription plan requirement; removed the audit-review checklist step."
   - date: "2026-12-02"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 4 of 59 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 2
+  - date: "2026-12-02"
+    note: "Corrected from Microsoft Support: parent folders get Folder visible (existing permissions kept) in new Outlook and Outlook on the web, removing a share leaves those grants, and removal has an Outlook UI path."
+  - date: "2026-12-02"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 62 statements not yet confirmed"
+version: 3
 verification:
-  status: "held"
+  status: "verified-with-gaps"
   date: "2026-12-02"
-  version: 2
+  version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 59
-  confirmed: 55
+  claims: 62
+  confirmed: 62
   unconfirmed: 0
-  contradicted: 4
-  attempts: 1
-  hash: "8424a7f3a84c6464f4b9ca5e9b715080"
+  contradicted: 0
+  attempts: 0
+  hash: "7d08c806e53299bc8313d0b1c6d08b83"
 ---
 
 ## What's changing
@@ -124,13 +137,13 @@ Outlook is to let users share a mail folder in a single step. The roadmap item s
 
 Microsoft's troubleshooting article on the "Unable to open default folders" error describes the requirement this removes. A user who gives someone access to one of their mailbox folders has to grant access to that folder and to all other parent folders in the folder hierarchy; granting only the folder itself is not enough. The article's example is an Invoices subfolder of the Inbox, which needs permissions on Invoices, the Inbox and the parent Mailbox folder, and it notes that the root Mailbox folder must be assigned at least **Folder visible** permissions for the default role.
 
-Microsoft Learn does not describe the one-step flow yet, so what is said here about its behaviour is the roadmap's description. Microsoft has not stated which permission level Outlook applies to the parent folders, whether stopping a share removes those permissions, or what happens on arrival.
+In new Outlook and Outlook on the web, Outlook preserves existing parent-folder permissions; otherwise it automatically adds **Folder visible**, which permits navigation but not access to parent-folder contents. In new Outlook and Outlook on the web, removing a subfolder's sharing permissions does not automatically remove **Folder visible** permissions added to its parents; parent permissions may need separate removal ([Microsoft Support](https://support.microsoft.com/office/a909ad30-e413-40b5-a487-0ea70b763081)). Microsoft has not stated what happens on arrival.
 
 The roadmap lists the item as Launched, with a target date of April CY2026 and a preview date of May CY2026, for General Availability and Preview, on Desktop and Web.
 
 ## Why it matters
 
-Folder sharing gets easier, so expect more of it, and each share now changes permissions on folders the user did not pick. The parent-folder grants are what the manual process already needed, but they now come as part of one action rather than as separate, deliberate steps. Whether a parent grant lets the recipient see only the folder structure, or also the items in a parent such as the whole Inbox, depends on the permission level Outlook applies, which Microsoft has not stated. Settle that with a test before users rely on the feature for sensitive mailboxes.
+Folder sharing gets easier, so expect more of it, and each share now changes permissions on folders the user did not pick. The parent-folder grants are what the manual process already needed, but they now come as part of one action rather than as separate, deliberate steps. In new Outlook and Outlook on the web, Outlook preserves existing parent-folder permissions; otherwise it automatically adds **Folder visible**, which permits navigation but not access to parent-folder contents ([Microsoft Support](https://support.microsoft.com/office/a909ad30-e413-40b5-a487-0ea70b763081)).
 
 Microsoft has not stated whether the change reaches users without admin action. The roadmap status is Launched, so check now whether users in your tenant already see the new flow, and whether the folder-permission restrictions you rely on are in place for the people who should not share.
 
@@ -138,7 +151,7 @@ Microsoft has not stated whether the change reaches users without admin action. 
 
 **Data exposure**
 
-- Sharing one folder adds permissions on each parent folder, according to the roadmap item. If the level applied is more than visibility of the folder, a recipient could read items in a parent such as the Inbox. Microsoft has not stated the level, so test it on a pilot mailbox.
+- Sharing one folder adds permissions on its parent folders. In new Outlook and Outlook on the web, Outlook preserves existing parent-folder permissions; otherwise it automatically adds **Folder visible**, which permits navigation but not access to parent-folder contents ([Microsoft Support](https://support.microsoft.com/office/a909ad30-e413-40b5-a487-0ea70b763081)).
 - The roadmap says users see which folders will be shared before they confirm. That screen is the main safeguard, and it depends on the user reading it.
 
 **Security & identity**
@@ -153,7 +166,7 @@ Microsoft has not stated whether the change reaches users without admin action. 
 **Change & support**
 
 - The troubleshooting article attributes the "Unable to open default folders" error to missing permissions, so expect fewer of those tickets for new shares.
-- Users who stop sharing a folder may assume the parent-folder access goes with it. Microsoft has not said whether it does.
+- Users who stop sharing a folder may assume the parent-folder access goes with it. In new Outlook and Outlook on the web, removing a subfolder's sharing permissions does not automatically remove **Folder visible** permissions added to its parents; parent permissions may need separate removal ([Microsoft Support](https://support.microsoft.com/office/a909ad30-e413-40b5-a487-0ea70b763081)).
 
 ## Cost and licensing
 
@@ -165,7 +178,7 @@ The cost the sources support is admin time: testing the parent-folder permission
 
 ## Scope
 
-- **Product and platforms:** Outlook, on Desktop and Web, as the roadmap record lists them. Which Outlook clients are included (classic Outlook for Windows, new Outlook for Windows, Outlook on the web) is not stated.
+- **Product and platforms:** Outlook, on Desktop and Web, as the roadmap record lists them. Microsoft Support documents automatic parent-folder permissions for new Outlook and Outlook on the web; its classic Outlook instructions still describe manual permission steps ([Microsoft Support](https://support.microsoft.com/office/a909ad30-e413-40b5-a487-0ea70b763081)).
 - **Clouds:** the record lists GCC, GCC High and DoD.
 - **Release phase:** General Availability and Preview, status Launched.
 - **Who can share:** the folder-permissions page says users who have owner permissions on a mailbox folder can change those permissions to grant access to other users.
@@ -196,9 +209,9 @@ The cost the sources support is admin time: testing the parent-folder permission
 <table class="controls">
 <thead><tr><th>Control</th><th>Admin UI</th><th>API and automation</th></tr></thead>
 <tbody>
-<tr><td data-label="Control"><strong>Whether users can change folder permissions in classic Outlook, new Outlook and Outlook on the web</strong><br><small>User</small><br><small class="controls__note">Create a policy configuration scoped to the users, enable Do not allow users to change permissions on folders, Turn off sharing recommendation and Control Calendar Sharing. Not documented as covering the one-step flow.</small></td><td data-label="Admin UI"><strong>Microsoft 365 Apps admin center</strong><br>Customization › Policy Management <a href="https://learn.microsoft.com/microsoft-365-apps/outlook/configuration/restrict-users-from-modifying-folder-permissions" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
-<tr><td data-label="Control"><strong>Removing a user's access to one mailbox folder, including a parent folder opened by a share</strong><br><small>User</small><br><small class="controls__note">Removes all permissions the user holds on the specified folder; run once per folder.</small></td><td data-label="Admin UI"><em class="controls__gap">Not yet documented</em></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Remove-MailboxFolderPermission -Identity &lt;mailbox&gt;:\&lt;folder&gt; -User &lt;user&gt;</code> <a href="https://learn.microsoft.com/powershell/module/exchangepowershell/remove-mailboxfolderpermission?view=exchange-ps" rel="noopener" class="controls__docs">Learn</a></td></tr>
-<tr><td data-label="Control"><strong>Removing a user's access to a mailbox folder through REST</strong><br><small>User</small><br><small class="controls__note">Preview. URL shown is for Microsoft 365 and GCC; GCC High uses https://outlook.office365.us, DoD https://outlook-dod.office365.us. Body sets CmdletInput.CmdletName to Remove-MailboxFolderPermission with Identity and User.</small></td><td data-label="Admin UI"><em class="controls__gap">Not yet documented</em></td><td data-label="API and automation"><strong>REST API</strong><br><code>POST https://outlook.office365.com/adminapi/v2.0/&lt;TenantID&gt;/MailboxFolderPermission</code> <a href="https://learn.microsoft.com/exchange/reference/admin-api-endpoints-mailbox-folder-permission" rel="noopener" class="controls__docs">Learn</a></td></tr>
+<tr><td data-label="Control"><strong>Whether users can change folder permissions in classic Outlook, new Outlook and Outlook on the web</strong><br><small>User</small><br><small class="controls__note">Create a policy configuration scoped to the users, enable Do not allow users to change permissions on folders, Turn off sharing recommendation and Control Calendar Sharing. Not documented as covering the one-step flow.</small></td><td data-label="Admin UI"><strong>Microsoft 365 Apps admin center</strong><br>Customization › Policy Management › Create › Choose the scope › Configure Settings <a href="https://learn.microsoft.com/microsoft-365-apps/outlook/configuration/restrict-users-from-modifying-folder-permissions" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
+<tr><td data-label="Control"><strong>Removing a user's access to one mailbox folder, including a parent folder opened by a share</strong><br><small>User</small><br><small class="controls__note">Removes all permissions the user holds on the specified folder; run once per folder.</small></td><td data-label="Admin UI"><strong>Outlook (new Outlook or Outlook on the web)</strong><br>folder › Sharing and permissions › person › Delete <a href="https://support.microsoft.com/office/a909ad30-e413-40b5-a487-0ea70b763081" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Remove-MailboxFolderPermission -Identity &lt;mailbox&gt;:\&lt;folder&gt; -User &lt;user&gt;</code> <a href="https://learn.microsoft.com/powershell/module/exchangepowershell/remove-mailboxfolderpermission?view=exchange-ps" rel="noopener" class="controls__docs">Learn</a></td></tr>
+<tr><td data-label="Control"><strong>Removing a user's access to a mailbox folder through REST</strong><br><small>User</small><br><small class="controls__note">Preview. URL shown is for Microsoft 365 and GCC; GCC High uses https://outlook.office365.us, DoD https://outlook-dod.office365.us. Body sets CmdletInput.CmdletName to Remove-MailboxFolderPermission with Identity and User.</small></td><td data-label="Admin UI"><strong>Outlook (new Outlook or Outlook on the web)</strong><br>folder › Sharing and permissions › person › Delete <a href="https://support.microsoft.com/office/a909ad30-e413-40b5-a487-0ea70b763081" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>REST API</strong><br><code>POST https://outlook.office365.com/adminapi/v2.0/&lt;TenantID&gt;/MailboxFolderPermission</code> <a href="https://learn.microsoft.com/exchange/reference/admin-api-endpoints-mailbox-folder-permission" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Tenant-wide switch for one-step sharing or for the automatic parent-folder permissions</strong><br><small>Tenant</small><br><small class="controls__note">Microsoft Learn documents no switch specific to this feature at the time of writing (December 2026).</small></td><td data-label="Admin UI"><em class="controls__gap">Not yet documented</em></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
 </tbody>
 </table>
@@ -211,25 +224,18 @@ Remove-MailboxFolderPermission removes all of a user's permissions on one folder
 
 ## Open questions
 
-- What permission level does Outlook apply to the parent folders: Folder visible only, or a role that exposes their items? Watch the roadmap item and Outlook documentation.
-- When a user stops sharing a folder, does Outlook also remove the permissions it added to the parent folders?
 - Does the Cloud Policy setting **Do not allow users to change permissions on folders** also block the one-step flow in new Outlook for Windows and Outlook on the web?
-- Which Outlook clients get the feature, and does it reach Worldwide tenants, given that the record lists only GCC, GCC High and DoD?
+- Does the feature reach Worldwide tenants, given that the record lists only GCC, GCC High and DoD?
 - Is the flow on for all users on arrival, or can an administrator turn it off separately? Watch Message center.
 
 <!-- rationale
-risk: Medium. Sharing one folder now also grants permissions on its parent folders automatically, and Microsoft has not stated what permission level those parent folders receive.
+risk: Medium. Sharing automatically adds Folder visible on parent folders without existing permissions in new Outlook and Outlook on the web; existing parent permissions are preserved.
 cost: Low. The only cost the sources show is admin time to brief users and review folder-permission policies; no licensing requirement specific to this feature is published.
 impact: Medium. Users who share mail folders with colleagues, and the colleagues they share with, meet a changed sharing flow.
 -->
 
-<!-- verifier-findings (2026-12-02, held; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-02, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] controls[1].ui; controls[2].ui; Governance controls table / absence: A UI for removing a user's access to one mailbox folder is not documented. | Found: In new Outlook, navigate to the folder you're sharing. Right-click the folder and choose Sharing and permissions. Select the person you're sharing with, and then select Delete icon. | Fix: Replace the null UI in both existing removal rows with surface 'Outlook (new Outlook or Outlook on the web)', path 'folder > Sharing and permissions > person > Delete', and docs 'https://support.microsoft.com/office/a909ad30-e413-40b5-a487-0ea70b763081'. The folder and person are selections; Sharing and permissions is on the folder's context menu. Update the rendered cells accordingly and cite the Support article. | Source: https://support.microsoft.com/office/a909ad30-e413-40b5-a487-0ea70b763081
-- [contradicted, blocker] What's changing; Why it matters; Risk assessment: Data exposure; Open questions; rationale: risk / absence: Microsoft has not stated which permissions Outlook automatically applies to parent folders. | Found: If these parent folders already have permissions assigned, Outlook preserves them. If not, it automatically assigns the minimum required permission ("Folder visible"). | Fix: Replace the unknown-permission assertions and their open question with: 'In new Outlook and Outlook on the web, Outlook preserves existing parent-folder permissions; otherwise it automatically adds Folder visible, which permits navigation but not access to parent-folder contents.' Cite https://support.microsoft.com/office/a909ad30-e413-40b5-a487-0ea70b763081. Replace the risk rationale with: 'Medium. Sharing automatically adds Folder visible on parent folders without existing permissions in new Outlook and Outlook on the web; existing parent permissions are preserved.' Remove the premise that Microsoft's unstated automatic grant might expose the whole Inbox. | Source: https://support.microsoft.com/office/a909ad30-e413-40b5-a487-0ea70b763081
-- [contradicted, blocker] What's changing; Risk assessment: Change & support; Open questions / absence: Microsoft has not said whether stopping a subfolder share removes its parent-folder permissions. | Found: Removing permissions from a shared subfolder does not automatically remove the Folder visible permissions that may have been added to its parent folders. | Fix: Replace this unknown in What's changing, Change & support and Open questions with: 'In new Outlook and Outlook on the web, removing a subfolder's sharing permissions does not automatically remove Folder visible permissions added to its parents; parent permissions may need separate removal.' Cite https://support.microsoft.com/office/a909ad30-e413-40b5-a487-0ea70b763081. | Source: https://support.microsoft.com/office/a909ad30-e413-40b5-a487-0ea70b763081
-- [contradicted, blocker] Scope: Product and platforms; Open questions: Outlook clients / absence: Microsoft has not stated which Outlook clients have the automatic parent-folder sharing behaviour. | Found: Share and access a folder or mailbox in new Outlook How parent folder permissions work Share and access a folder or mailbox in Outlook on the web How parent folder permissions work | Fix: Replace the client-availability unknown in Scope with: 'Microsoft Support documents automatic parent-folder permissions for new Outlook and Outlook on the web; its classic Outlook instructions still describe manual permission steps.' Cite https://support.microsoft.com/office/a909ad30-e413-40b5-a487-0ea70b763081. Remove the client portion of the open question, retaining the separate question about Worldwide tenants. | Source: https://support.microsoft.com/office/a909ad30-e413-40b5-a487-0ea70b763081
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[0].ui; Governance controls table / admin-path: The folder-permission restriction is configured in Microsoft 365 Apps admin center under Customization > Policy Management. | Found: To view a list of policy configurations, select Customization > Policy Management. | Fix: The path stops on the policy list. Extend it to 'Customization > Policy Management > Create > Choose the scope > Configure Settings', and retain the note naming the three policies enabled there. The wizard labels are documented at https://learn.microsoft.com/microsoft-365-apps/admin-center/overview-cloud-policy. | Source: https://learn.microsoft.com/microsoft-365-apps/outlook/configuration/restrict-users-from-modifying-folder-permissions
+- [supported, minor] controls[0].ui; Governance controls table / admin-path: The Cloud Policy route is Customization > Policy Management > Create > Choose the scope > Configure Settings. | Found: Under Customization, select Policy Management. ... select Create. ... On the Choose the scope page ... On the Configure Settings page, select the policies that you want to include in the policy configuration. | Fix: The route correctly reaches the settings page but stops before the policies named in the note. Use 'Customization > Policy Management > Create > Choose the scope > Configure Settings > Turn off sharing recommendation / Do not allow users to change permissions on folders / Control Calendar Sharing', enabling each policy. The final policy names are documented at https://learn.microsoft.com/microsoft-365-apps/outlook/configuration/restrict-users-from-modifying-folder-permissions. | Source: https://learn.microsoft.com/microsoft-365-apps/admin-center/overview-cloud-policy
 -->

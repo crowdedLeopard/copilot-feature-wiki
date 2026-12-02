@@ -133,14 +133,16 @@ changes:
     note: "Corrected: Graph APIs now listed for Scoped permissions and unlicensed admin access; the scope tag API row narrowed to tag creation; Graph permissions stated per operation; Default scope tag and licensing dates qualified."
   - date: "2026-12-01"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 110 statements not yet confirmed"
+  - date: "2026-12-02"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 116 statements not yet confirmed"
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-01"
+  date: "2026-12-02"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 110
-  confirmed: 109
+  claims: 116
+  confirmed: 115
   unconfirmed: 0
   contradicted: 1
   attempts: 0
@@ -229,9 +231,10 @@ Permissions from several groups add up and there is no deny permission. By defau
 - The custom role page asks for the Entra Intune Service Administrator role to create or assign roles, while the assignment page names Intune Role Administrator. Which applies to custom role creation?
 - When will Scoped permissions become the default?
 
-<!-- verifier-findings (2026-12-01, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-02, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Why it matters; Governance controls: Watching it / behaviour: The attestation, granular endpoint-security, file-elevation, Purview and Dataverse statements rely on Microsoft pages missing from sources. | Found: Intune is transitioning from using the unified *Security baselines* permission for all endpoint security workloads to granular permissions for individual policy types. | Fix: Add these supporting URLs to sources: https://learn.microsoft.com/intune/device-enrollment/windows/attestation ; https://learn.microsoft.com/intune/device-configuration/endpoint-security/manage-policies ; https://learn.microsoft.com/intune/epm/manage-support-approvals ; https://learn.microsoft.com/purview/purview-permissions ; https://learn.microsoft.com/power-platform/admin/security-roles-privileges . | Source: https://learn.microsoft.com/intune/device-configuration/endpoint-security/manage-policies
-- [contradicted, minor] What to check: Entra role holders and Multi Admin Approval app exclusions / consistency: Every control the checklist asks readers to review has a corresponding control in the table. | Found: List who holds Intune Administrator or Global Administrator ... review its app exclusions. The table covers Intune role definitions and assignments and approval policies, not Entra role membership or application exclusions. | Fix: The first checklist bullet's review of Entra Intune Administrator and Global Administrator holders has no matching control row. The sixth bullet's review of app exclusions also has no matching control row. Remove those review instructions from What to check; retain 'Move routine work to Intune roles' and 'Decide whether role changes should need Multi Admin Approval'.
+- [supported, minor] Risks and limits: Nested groups; Open questions: unlicensed-admin limit / licensing: The Unlicensed admins page states a different limit of 350 unlicensed administrators per security group. | Found: Intune supports up to 350 unlicensed admins per security group, and only applies to direct members. Admins above this limit experience unpredictable behavior. | Fix: The Learn search excerpt still states 350, but opening this URL now returns the consolidated licensing page stating 1,000. Replace '350 on the Unlicensed admins page' with '350 in the enableUnlicensedAdminstrators Graph action reference'. In Open questions replace 'Microsoft's two pages differ' with 'The licensing page and the Graph action reference differ'. The cited Graph reference is https://learn.microsoft.com/graph/api/intune-deviceconfig-devicemanagement-enableunlicensedadminstrators?view=graph-rest-beta. | Source: https://learn.microsoft.com/intune/fundamentals/licensing/unlicensed-admins
+- [supported, minor] Why it matters; Governance controls: Watching it / behaviour: The attestation, granular endpoint-security, file-elevation, Purview and Dataverse facts have Microsoft support not listed in sources. | Found: Managing endpoint security policies requires appropriate Intune Role-based access control (RBAC) permissions. | Fix: Add these supporting URLs to sources: https://learn.microsoft.com/intune/device-enrollment/windows/attestation ; https://learn.microsoft.com/intune/device-configuration/endpoint-security/manage-policies ; https://learn.microsoft.com/intune/epm/manage-support-approvals ; https://learn.microsoft.com/purview/purview-permissions ; https://learn.microsoft.com/power-platform/admin/security-roles-privileges . | Source: https://learn.microsoft.com/intune/device-configuration/endpoint-security/manage-policies#role-based-access-control-for-endpoint-security
+- [contradicted, minor] What to check: Entra role holders and Multi Admin Approval app exclusions / consistency: Every control the checklist asks readers to review has a corresponding controls-table row. | Found: List who holds Intune Administrator or Global Administrator ... review its app exclusions. The table covers Intune role definitions and assignments and approval policies, not Entra role membership or application exclusions. | Fix: The first checklist bullet's Entra role-membership review and the sixth bullet's app-exclusions review have no matching control rows. Replace the first bullet with 'Move routine work to Intune roles.' Replace the sixth bullet with 'Decide whether role changes should need Multi Admin Approval.'
 -->

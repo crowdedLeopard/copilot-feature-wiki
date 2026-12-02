@@ -106,19 +106,23 @@ changes:
     note: "Roadmap target moved from January to February CY2027; Learn pages re-checked; licensing now cites the service description only; the open question on Set-SupervisoryReviewPolicyV2 now also names -RetentionPeriodInDays."
   - date: "2026-12-02"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 63 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 4
+  - date: "2026-12-02"
+    note: "Correction: the controls notes and open questions now say the cmdlet reference documents -RetentionPeriodInDays as the number of days messages are retained for review; -PreservationPeriodInDays is still undescribed."
+  - date: "2026-12-02"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 68 statements confirmed"
+version: 5
 verification:
-  status: "held"
+  status: "verified"
   date: "2026-12-02"
-  version: 4
+  version: 5
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 63
-  confirmed: 62
+  claims: 68
+  confirmed: 68
   unconfirmed: 0
-  contradicted: 1
-  attempts: 1
-  hash: "5b6b1960f72a23725f4bb0f9ded311b6"
+  contradicted: 0
+  attempts: 0
+  hash: "b0fce09cd8073125c662fb282aed9192"
 ---
 
 ## What's changing
@@ -200,7 +204,7 @@ Microsoft has not stated what item 68688 does on arrival, so no source says exis
 </tbody>
 </table>
 
-Learn documents the global setting and the per-policy option as portal controls. The Learn policies page says PowerShell isn't supported for creating and managing Communication Compliance policies, while the Set-SupervisoryReviewPolicyV2 reference lists -PreservationPeriodInDays and -RetentionPeriodInDays without describing what they set, so the table gives no API for the per-policy control.
+Learn documents the global setting and the per-policy option as portal controls. The Learn policies page says PowerShell isn't supported for creating and managing Communication Compliance policies. The Set-SupervisoryReviewPolicyV2 reference leaves -PreservationPeriodInDays undescribed, but says -RetentionPeriodInDays specifies the number of days messages are retained for review. It does not explicitly establish which parameter corresponds to the portal control, so the table gives no API for that control.
 
 A period set in a policy takes precedence over the global setting, and a policy left on **Global Setting** follows it. Learn says a change to the global time period applies going forward.
 
@@ -211,17 +215,11 @@ The audit log records policy creation, update and deletion as SupervisionPolicyC
 - Is roadmap item 68688 the Policy Match Preservation setting that Learn already documents, or a further change such as new period options? Watch the roadmap record and the Learn Investigate and remediate page.
 - What happens to existing policies on arrival, and does the 1-year default that Learn documents for the global setting stay the same? Microsoft has not stated either for this item.
 - Which dates does Learn intend for the global setting, given that its page gives both April 1, 2025 and June 1, 2025?
-- What do the -PreservationPeriodInDays and -RetentionPeriodInDays parameters of Set-SupervisoryReviewPolicyV2 set, and is any API documented for the global setting? Watch the cmdlet reference.
+- How does -RetentionPeriodInDays, documented as the number of days messages are retained for review, relate to -PreservationPeriodInDays and the portal preservation setting, and is any API documented for the global setting? Watch the cmdlet reference.
 - Does the audit log record a change to the global Policy Match Preservation setting? Watch the Audit log activities page.
 
 <!-- rationale
 risk: Medium. Learn says the system automatically and permanently deletes Communication Compliance policy matches older than the chosen period, and the global default is 1 year. Whether this roadmap item changes that is not stated.
 cost: Low. Communication Compliance is listed as included in Microsoft 365 E5/A5/G5 and Office 365 E5/A5/G5, and no licence or meter specific to this setting is published, so the cost is admin time.
 impact: Low. Communication Compliance administrators configure it, and it decides how long the stored copies of matched messages that reviewers work from remain available.
--->
-
-<!-- verifier-findings (2026-12-02, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] Governance controls: paragraph after table; Open questions: fourth bullet / command: The Set-SupervisoryReviewPolicyV2 reference does not describe what -RetentionPeriodInDays sets. | Found: The RetentionPeriodInDays parameter specifies the number of days that the messages are retained for review. | Fix: In the paragraph after the controls table, replace the clause about both undescribed parameters with: 'The Set-SupervisoryReviewPolicyV2 reference leaves -PreservationPeriodInDays undescribed, but says -RetentionPeriodInDays specifies the number of days messages are retained for review. It does not explicitly establish which parameter corresponds to the portal control, so the table gives no API for that control.' Replace the fourth open question with: 'How does -RetentionPeriodInDays, documented as the number of days messages are retained for review, relate to -PreservationPeriodInDays and the portal preservation setting, and is any API documented for the global setting? Watch the cmdlet reference.' Keep the cited reference URL. | Source: https://learn.microsoft.com/powershell/module/exchangepowershell/set-supervisoryreviewpolicyv2
 -->

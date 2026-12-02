@@ -82,15 +82,17 @@ changes:
     note: "New briefing: today's data source names and icons in Copilot Search, the Graph rename call, the Copilot Visibility toggle, and the undocumented customisation setting."
   - date: "2026-12-01"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 52 statements not yet confirmed"
+  - date: "2026-12-02"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 49 statements not yet confirmed"
 version: 1
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-01"
+  date: "2026-12-02"
   version: 1
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 52
-  confirmed: 51
+  claims: 49
+  confirmed: 48
   unconfirmed: 1
   contradicted: 0
   attempts: 0
@@ -188,10 +190,10 @@ cost: Low. No licence or charge specific to this feature is published; the known
 impact: Low. Users of Copilot Search and chat notice only when a data source's name or icon is changed; connector owners and AI administrators do the work.
 -->
 
-<!-- verifier-findings (2026-12-01, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-02, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, major] Why it matters / behaviour: Several API-built custom connectors share the same default name and icon today. | Found: Searched: 'Copilot connectors API built custom connections identical same default display name data source filter'; read connectors FAQ. It says 'a default connection name and icon', not that separate connectors have identical names. | Fix: Replace 'Several API-built custom connectors share a default name and icon today, which makes them hard to tell apart.' with 'The connectors FAQ says API-built custom connectors display a default connection name and icon in the data source filter.'
+- [unsupported, major] Why it matters / behaviour: Several API-built custom connectors share the same default name and icon today. | Found: Searched: 'Copilot connectors API built connections identical same default name icon'; read connectors FAQ. It says 'a default connection name and icon', but does not state that separate connectors have identical names. | Fix: Replace 'Several API-built custom connectors share a default name and icon today, which makes them hard to tell apart.' with 'The connectors FAQ says API-built custom connectors display a default connection name and icon in the data source filter.'
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Cost and licensing / licensing: Any Microsoft 365 plan covers synced connectors in Microsoft Search. | Found: Microsoft 365 (any plan) | ✅ | ❌ | ❌ | Fix: After the prerequisites licensing paragraph, add: 'The Copilot Search FAQ separately says connectors are licensed separately and may require Microsoft 365 E5, Microsoft Viva or additional capacity units.' Link that sentence to https://learn.microsoft.com/copilot/manage/copilot-search-faq, whose licensing answer differs from the prerequisites table. | Source: https://learn.microsoft.com/microsoft-365/copilot/connectors/prerequisites
+- [supported, minor] Cost and licensing / licensing: The prerequisites table says any Microsoft 365 plan covers synced connectors in Microsoft Search. | Found: Microsoft 365 (any plan) | ✅ | ❌ | ❌ | Fix: After the prerequisites paragraph add: 'The Copilot Search FAQ separately says connectors are licensed separately and may require Microsoft 365 E5, Microsoft Viva or additional capacity units.' Cite https://learn.microsoft.com/copilot/manage/copilot-search-faq; its licensing answer differs from the prerequisites table. | Source: https://learn.microsoft.com/microsoft-365/copilot/connectors/prerequisites
 -->

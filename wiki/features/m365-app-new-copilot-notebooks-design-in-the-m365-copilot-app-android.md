@@ -101,15 +101,17 @@ changes:
     note: "Corrected: added the Graph beta Tenant Configuration Management call for the Notebooks Cloud Policy setting, removed the unsupported OneDrive retention and all-platforms statements, and noted Microsoft's inconsistent licence wording."
   - date: "2026-12-01"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 63 statements not yet confirmed"
+  - date: "2026-12-02"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 71 statements not yet confirmed"
 version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-01"
+  date: "2026-12-02"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 63
-  confirmed: 62
+  claims: 71
+  confirmed: 70
   unconfirmed: 0
   contradicted: 1
   attempts: 0
@@ -209,10 +211,11 @@ cost: Low. The requirements page says Copilot Notebooks need the Microsoft Copil
 impact: Medium. Users who open Copilot Notebooks in the Copilot app on Android see a changed layout; other platforms and users without Notebooks are not touched by this item.
 -->
 
-<!-- verifier-findings (2026-12-01, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-02, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[0].api; controls[0].note; Governance controls / command: POST /beta/admin/configurationManagement/configurationMonitors can apply the Notebooks policy using the described applyOnce baseline. | Found: POST /admin/configurationManagement/configurationMonitors mode ... monitorOnly, applyOnce, unknownFutureValue ... applies a desired-state baseline once in applyOnce mode. | Fix: Keep the call and append to controls[0].note and its rendered counterpart: 'Request body: mode applyOnce; baseline.resources uses resourceType microsoft.copilot.copilotpagesnotebooks, resourceVersion 1, and properties.value "0" to disable or "1" to enable.' These properties are currently explained only below the table. | Source: https://learn.microsoft.com/graph/api/configurationmanagement-post-configurationmonitors?view=graph-rest-beta
 - [supported, minor] Risk assessment: Data exposure; Autonomy & actions; rationale: risk / behaviour: Notebooks ground responses in references the user adds and has permission to access. | Found: Copilot only uses content from the sites, folders, or files that you add as references and have permission to access. It doesn't use other organizational content unless you add those locations to your notebook. | Fix: Add https://support.microsoft.com/topic/73048ee1-fd1d-4f7b-b850-b011029e09f2 to sources as 'Add references to your Microsoft Copilot Notebook' and cite it for the reference-permissions statement. | Source: https://support.microsoft.com/topic/73048ee1-fd1d-4f7b-b850-b011029e09f2
-- [contradicted, minor] Governance guidance: After rollout; Governance controls table / consistency: The checklist asks the reader to review Cloud Policy audit records, but the controls table has no corresponding monitoring row. | Found: Review Purview audit records for changes to Cloud Policy configurations ... Table rows cover Notebooks creation, direct licence assignment and a separate design switch only. | Fix: Remove the checklist bullet 'Review Purview audit records for changes to Cloud Policy configurations if Notebooks access is changed after rollout.' It names a monitoring control with no table row; the explanatory audit statement below the table can remain.
+- [supported, minor] licensing.notes; controls[1].note; Cost and licensing; Scope; Governance guidance; rationale: cost / licensing: The requirements page says Notebooks users need the Microsoft Copilot or Copilot Chat licence. | Found: ### Copilot Notebooks Users need the Microsoft Copilot or Copilot Chat license. | Fix: Keep the requirements-page attribution. Add to Cost and licensing: 'The Add references to your Microsoft Copilot Notebook support page also says accounts must have a SharePoint or OneDrive license (service plan) to create notebooks.' Cite https://support.microsoft.com/topic/73048ee1-fd1d-4f7b-b850-b011029e09f2, whose note states that prerequisite. | Source: https://learn.microsoft.com/microsoft-365/loop/cpcn-requirements
+- [supported, minor] controls[0].api; controls[0].note; Governance controls table and notes / command: POST /beta/admin/configurationManagement/configurationMonitors can apply the Notebooks policy through the described applyOnce baseline. | Found: POST /admin/configurationManagement/configurationMonitors ... applies a desired-state baseline once in applyOnce mode. ... baseline ... The desired-state baseline. | Fix: Keep the call and append to controls[0].note and the rendered note: 'Request body: mode applyOnce; baseline.resources uses resourceType microsoft.copilot.copilotpagesnotebooks, resourceVersion 1, and properties.value "0" to disable or "1" to enable.' The prose already documents these properties, but the row's note does not name the deciding property. | Source: https://learn.microsoft.com/graph/api/configurationmanagement-post-configurationmonitors?view=graph-rest-beta
+- [contradicted, minor] Governance guidance: After rollout; Governance controls table / consistency: The checklist's instruction to review Cloud Policy audit records has a corresponding control row. | Found: Review Purview audit records for changes to Cloud Policy configurations ... Table rows cover Notebooks creation, direct licence assignment and a separate design switch only. | Fix: Remove the checklist bullet 'Review Purview audit records for changes to Cloud Policy configurations if Notebooks access is changed after rollout.' It names a monitoring control with no table row; the explanatory audit statement below the table can remain.
 -->

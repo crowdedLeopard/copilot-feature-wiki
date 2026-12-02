@@ -82,15 +82,17 @@ changes:
     note: "Corrected licensing: Agent Mode is now Edit with Copilot, which the Microsoft Copilot service description lists as a Microsoft 365 Copilot (Premium) feature needing a Microsoft 365 Copilot licence; fixed the checklist admin path."
   - date: "2026-12-01"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 46 statements not yet confirmed"
+  - date: "2026-12-02"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 45 statements not yet confirmed"
 version: 3
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-01"
+  date: "2026-12-02"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 46
-  confirmed: 46
+  claims: 45
+  confirmed: 45
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -190,8 +192,8 @@ cost: Low. The Microsoft Copilot service description lists Edit with Copilot in 
 impact: Low. People who build decks with Copilot in PowerPoint on the web notice it; the roadmap item names no change for other users and no administrator step.
 -->
 
-<!-- verifier-findings (2026-12-01, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-02, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] summary; front matter: licensing.notes; Cost and licensing / behaviour: Agent Mode is now editing with Copilot, including for PowerPoint. | Found: In previous releases, this was marketed as "Agent Mode" but is now integrated into the regular Copilot experience. | Fix: Add https://support.microsoft.com/office/copilot-frontier/get-started-editing-with-copilot-in-office to sources and cite it for the former Agent Mode name; retain the service description as the evidence for organisational licensing. | Source: https://support.microsoft.com/office/copilot-frontier/get-started-editing-with-copilot-in-office
+- [supported, minor] summary; front matter: licensing.notes; Cost and licensing / behaviour: Agent Mode is now editing with Copilot, including for PowerPoint. | Found: In previous releases, this was marketed as "Agent Mode" but is now integrated into the regular Copilot experience. | Fix: Add https://support.microsoft.com/office/copilot-frontier/get-started-editing-with-copilot-in-office to sources and cite it for the former Agent Mode name. Retain the service description as the source for organisational licensing. | Source: https://support.microsoft.com/office/copilot-frontier/get-started-editing-with-copilot-in-office
 -->

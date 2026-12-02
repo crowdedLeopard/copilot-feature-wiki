@@ -96,15 +96,17 @@ changes:
     note: "Corrected: in-app Copilot without the add-on licence is now limited to Microsoft 365 Copilot (Basic), not Copilot Chat (Basic); replaced the 'new file' claim with the release-note wording; removed a checklist item with no control row; added the Web and Desktop roadmap items to sources."
   - date: "2026-12-01"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 50 statements confirmed"
+  - date: "2026-12-02"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 51 statements confirmed"
 version: 3
 verification:
   status: "verified"
-  date: "2026-12-01"
+  date: "2026-12-02"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 50
-  confirmed: 50
+  claims: 51
+  confirmed: 51
   unconfirmed: 0
   contradicted: 0
   attempts: 0

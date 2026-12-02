@@ -113,15 +113,17 @@ changes:
     note: "Corrected after the independent check: the checklist no longer says the schema call sets connection metadata; it asks builders about property descriptions and semantic label mappings. The inline results route now gives the full path."
   - date: "2026-12-01"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 68 statements confirmed"
+  - date: "2026-12-02"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 69 statements confirmed"
 version: 5
 verification:
   status: "verified"
-  date: "2026-12-01"
+  date: "2026-12-02"
   version: 5
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 68
-  confirmed: 68
+  claims: 69
+  confirmed: 69
   unconfirmed: 0
   contradicted: 0
   attempts: 0

@@ -4,8 +4,8 @@ slug: "microsoft-teams-copilot-chat-for-chats-channels-calls-and-meetings-in-gcc
 roadmapId: 569214
 topic: "m365-copilot"
 products: ["Microsoft Teams","Microsoft Copilot (Microsoft 365)"]
-summary: "Copilot Chat is rolling out to Teams chats, channels, calls and meetings in the US Government clouds. Teams admins should decide who gets the Copilot app in Teams before users find it there."
-status: "rolling-out"
+summary: "Copilot Chat in Teams chats, channels, calls and meetings is listed as launched for the US Government clouds. Teams admins should decide who gets the Copilot app in Teams before users find it there."
+status: "launched"
 releasePhase: ["General Availability"]
 clouds: ["GCC","GCC High","DoD"]
 platforms: ["Android","Desktop","iOS","Mac","Web"]
@@ -82,7 +82,7 @@ controls:
     scope: "user"
     ui:
       surface: "Teams admin center"
-      path: "Teams apps > Permission policies > policy > Edit > Microsoft apps > Block specific apps or copilot agents and allow all others"
+      path: "Teams apps > Permission policies > policy > Edit > Microsoft apps > Block specific apps or copilot agents and allow all others > app > Block"
       docs: "https://learn.microsoft.com/microsoftteams/teams-app-permission-policies"
     api:
       kind: "powershell"
@@ -91,8 +91,8 @@ controls:
     note: "Teams Administrator or higher. Deprecated in favour of app centric management; the cmdlet reference says to make policy changes in the Teams admin center."
 confidence: "medium"
 created: "2026-11-29"
-updated: "2026-11-29"
-roadmapModified: "2026-10-27T23:05:02"
+updated: "2026-12-02"
+roadmapModified: "2026-12-01T23:59:32"
 changes:
   - date: "2026-11-29"
     note: "New briefing: Copilot Chat in Teams chats, channels, calls and meetings for GCC, GCC High and DoD, with the Teams admin center controls for the Copilot app."
@@ -104,19 +104,23 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 54 statements not yet confirmed"
   - date: "2026-12-01"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 50 statements not yet confirmed"
-version: 2
+  - date: "2026-12-02"
+    note: "Status updated to Launched, as the roadmap record now gives it; the app permission policy path now ends at choosing the app and selecting Block."
+  - date: "2026-12-02"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 49 statements confirmed"
+version: 3
 verification:
-  status: "verified-with-gaps"
-  date: "2026-12-01"
-  version: 2
+  status: "verified"
+  date: "2026-12-02"
+  version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 50
-  confirmed: 50
+  claims: 49
+  confirmed: 49
   unconfirmed: 0
   contradicted: 0
   attempts: 0
-  hash: "b07b28e4e4998a388ae4a48bd4510573"
+  hash: "5786df789510bafb5c4d7cb30b0d6953"
 ---
 
 ## What's changing
@@ -125,7 +129,7 @@ Microsoft plans to make Copilot Chat available across Teams chats, channels, cal
 
 The Microsoft 365 Copilot release notes previously described this expansion: the release notes for April 7, 2026 (roadmap 501107) say Copilot Chat "is now accessible across Teams chats, channels, calling, and meetings". Microsoft's Copilot overview says Copilot Chat (Basic) users, who have no Copilot licence, cannot use organisational data through Microsoft Graph, but can upload content with a prompt or "work with open content (Teams and Outlook)". The Teams AI overview describes the Copilot Chat app's unlicensed responses as grounded only in public web data; the Copilot overview also documents open-content grounding in Teams and Outlook.
 
-The roadmap item is **Rolling out**, release phase General Availability, with a target of October CY2026, on Android, desktop, iOS, Mac and web. Microsoft has not stated whether it arrives on by default.
+The roadmap item is **Launched**, release phase General Availability, with a target of October CY2026, on Android, desktop, iOS, Mac and web. Microsoft has not stated whether it arrives on by default.
 
 Sources disagree on GCC High: the roadmap lists it, while the Microsoft Copilot service description's availability table shows "Copilot in Teams (Chat, Channel, Meetings)" as "Not currently available" in GCC High and available in GCC and DoD.
 
@@ -191,7 +195,7 @@ Microsoft has not stated what happens on arrival. If your tenant already allows 
 <thead><tr><th>Control</th><th>Admin UI</th><th>API and automation</th></tr></thead>
 <tbody>
 <tr><td data-label="Control"><strong>Whether the Copilot app, which provides Copilot Chat in Teams, is allowed or blocked for the organisation</strong><br><small>Tenant</small><br><small class="controls__note">A single Copilot app is managed for all users, regardless of licence (Manage Copilot Chat).</small></td><td data-label="Admin UI"><strong>Teams admin center</strong><br>Teams apps › Manage apps › app › Allow or Block <a href="https://learn.microsoft.com/microsoftteams/manage-apps" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Update-M365TeamsApp -Id &lt;app-id&gt; -IsBlocked &lt;Boolean&gt;</code> <a href="https://learn.microsoft.com/powershell/module/microsoftteams/update-m365teamsapp" rel="noopener" class="controls__docs">Learn</a></td></tr>
-<tr><td data-label="Control"><strong>Which users can use the Copilot app in Teams (app permission policies)</strong><br><small>User</small><br><small class="controls__note">Teams Administrator or higher. Deprecated in favour of app centric management; the cmdlet reference says to make policy changes in the Teams admin center.</small></td><td data-label="Admin UI"><strong>Teams admin center</strong><br>Teams apps › Permission policies › policy › Edit › Microsoft apps › Block specific apps or copilot agents and allow all others <a href="https://learn.microsoft.com/microsoftteams/teams-app-permission-policies" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-CsTeamsAppPermissionPolicy -Identity &lt;policy name&gt; -DefaultCatalogAppsType BlockedAppList -DefaultCatalogApps &lt;DefaultCatalogApp[]&gt;</code> <a href="https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsapppermissionpolicy" rel="noopener" class="controls__docs">Learn</a></td></tr>
+<tr><td data-label="Control"><strong>Which users can use the Copilot app in Teams (app permission policies)</strong><br><small>User</small><br><small class="controls__note">Teams Administrator or higher. Deprecated in favour of app centric management; the cmdlet reference says to make policy changes in the Teams admin center.</small></td><td data-label="Admin UI"><strong>Teams admin center</strong><br>Teams apps › Permission policies › policy › Edit › Microsoft apps › Block specific apps or copilot agents and allow all others › app › Block <a href="https://learn.microsoft.com/microsoftteams/teams-app-permission-policies" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-CsTeamsAppPermissionPolicy -Identity &lt;policy name&gt; -DefaultCatalogAppsType BlockedAppList -DefaultCatalogApps &lt;DefaultCatalogApp[]&gt;</code> <a href="https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsapppermissionpolicy" rel="noopener" class="controls__docs">Learn</a></td></tr>
 </tbody>
 </table>
 
@@ -211,10 +215,4 @@ Microsoft has not stated what happens on arrival. If your tenant already allows 
 risk: Medium. Copilot Chat users without a Copilot licence can work with the Teams content they have open, and the existing Copilot app controls in the Teams admin center cover who can use it.
 cost: Low. Microsoft says Copilot Chat is available to users with an eligible Microsoft 365 subscription; the cost the sources show is admin time and user communication.
 impact: High. It puts Copilot Chat into the Teams surfaces most users work in every day: chats, channels, calls and meetings, on desktop, web and mobile.
--->
-
-<!-- verifier-findings (2026-12-01, verified-with-gaps; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[1].ui; Governance controls table / admin-path: Teams apps > Permission policies > policy > Edit > Microsoft apps > Block specific apps or copilot agents and allow all others is the route to a Microsoft-app block list. | Found: Select the policy by clicking to the left of the policy name, and then select Edit. ... Under Microsoft apps ... Block specific apps or copilot agents and allow all others ... search and choose the apps that you want to block, and then select Block. | Fix: Complete controls[1].ui.path and the matching table path as 'Teams apps > Permission policies > policy > Edit > Microsoft apps > Block specific apps or copilot agents and allow all others > app > Block', following https://learn.microsoft.com/microsoftteams/teams-app-permission-policies. | Source: https://learn.microsoft.com/microsoftteams/teams-app-permission-policies
 -->

@@ -1,0 +1,682 @@
+{
+  "slug": "microsoft-power-platform-governance-and-administration-operational-health-metrics-for-powe",
+  "roadmapId": 581786,
+  "title": "Power Platform admin center: Power Pages site health metrics in Monitor",
+  "status": "verified-with-gaps",
+  "date": "2026-12-02",
+  "version": 1,
+  "model": "gpt-6.1-sol",
+  "engine": "copilot",
+  "attempts": 0,
+  "standard": "8d9ea11d6387",
+  "writerStandard": "09a7e0bf2292",
+  "verifierVerdict": "hold",
+  "notes": [
+    "claim 51: severity blocker on a rationale: impact rating lowered to minor; ratings are judgements and cannot hold a page",
+    "the verifier wrote \"hold\" but listed no blocker and fewer than three majors; the claims decide, so the page is not held"
+  ],
+  "hold": null,
+  "counts": {
+    "claims": 54,
+    "confirmed": 52,
+    "unconfirmed": 2,
+    "contradicted": 0,
+    "blocker": 0,
+    "major": 1,
+    "minor": 4
+  },
+  "summary": "The roadmap dates, planned metrics and tenant-level analytics control are supported. The impact rationale overstates the documented access rules as an exclusive list of administrators, and the description of the feature as read-only goes beyond the published text.",
+  "claims": [
+    {
+      "n": 1,
+      "where": "title; summary; What's changing",
+      "type": "record",
+      "claim": "Microsoft plans to add Power Pages sites to Monitor in the Power Platform admin center.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "What's changing: Power Pages sites now appear in Monitor in the Power Platform admin center.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 2,
+      "where": "What's changing; Why it matters",
+      "type": "record",
+      "claim": "Administrators already monitor apps, flows and agents in Monitor.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Admins can track site health in the same place they already monitor apps, flows and agents.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 3,
+      "where": "What's changing; summary",
+      "type": "record",
+      "claim": "The planned site metrics include session count.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "- Session count",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 4,
+      "where": "What's changing",
+      "type": "record",
+      "claim": "The planned site metrics include average session duration.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "- Average session duration",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 5,
+      "where": "What's changing; summary; Governance guidance",
+      "type": "record",
+      "claim": "The planned site metrics include page load time (P75).",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "- Page load time (P75)",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 6,
+      "where": "What's changing; summary; Risk assessment; rationale: risk",
+      "type": "record",
+      "claim": "The roadmap specifies three daily site metrics.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Each site shows three daily metrics with 30 days of history:",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 7,
+      "where": "What's changing; Open questions",
+      "type": "record",
+      "claim": "The roadmap specifies 30 days of site metric history.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Each site shows three daily metrics with 30 days of history:",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 8,
+      "where": "What's changing",
+      "type": "record",
+      "claim": "The planned list displays site type alongside the three metrics.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "one list, showing site type, environment, the three metrics and when the data was last refreshed.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 9,
+      "where": "What's changing",
+      "type": "record",
+      "claim": "The planned list displays each site's environment.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "one list, showing site type, environment, the three metrics and when the data was last refreshed.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 10,
+      "where": "What's changing",
+      "type": "record",
+      "claim": "The planned list displays when data was last refreshed.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "one list, showing site type, environment, the three metrics and when the data was last refreshed.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 11,
+      "where": "What's changing",
+      "type": "record",
+      "claim": "Selecting a site is planned to open 30-day charts for each metric.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Selecting a site shows 30-day charts for each metric.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 12,
+      "where": "What's changing; Risk assessment; Governance guidance",
+      "type": "record",
+      "claim": "Power Pages alerts are planned for a later release.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Alerts and recommendations for Power Pages are planned for a later release.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 13,
+      "where": "What's changing; Risk assessment; Cost and licensing; Open questions",
+      "type": "record",
+      "claim": "Power Pages recommendations are planned for a later release.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Alerts and recommendations for Power Pages are planned for a later release.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 14,
+      "where": "summary; What's changing; Scope; Governance controls",
+      "type": "record",
+      "claim": "The roadmap names enabling tenant-level analytics as the only action required to turn on this feature.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Nothing is required to turn this on other than enabling tenant level analytics.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 15,
+      "where": "front matter: defaultState; What's changing; Why it matters",
+      "type": "default",
+      "claim": "The new view arrives without further admin action in tenants where tenant-level analytics is already enabled.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Nothing is required to turn this on other than enabling tenant level analytics.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 16,
+      "where": "front matter: status; What's changing",
+      "type": "record",
+      "claim": "The roadmap status is In development.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"status\": \"In development\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 17,
+      "where": "front matter: previewDate; What's changing; Scope",
+      "type": "record",
+      "claim": "Preview is targeted for December CY2026.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"previewDate\": \"December CY2026\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 18,
+      "where": "front matter: targetDate; What's changing; Scope",
+      "type": "record",
+      "claim": "General availability is targeted for January CY2027.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"targetDate\": \"January CY2027\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 19,
+      "where": "front matter: releasePhase",
+      "type": "record",
+      "claim": "The roadmap lists General Availability and Preview release phases.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"releasePhase\": [\n    \"General Availability\",\n    \"Preview\"\n  ]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 20,
+      "where": "front matter: clouds; Scope",
+      "type": "record",
+      "claim": "The roadmap lists Worldwide (Standard Multi-Tenant).",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"clouds\": [\n    \"Worldwide (Standard Multi-Tenant)\"\n  ]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 21,
+      "where": "front matter: platforms; Scope",
+      "type": "record",
+      "claim": "The roadmap platform is Web.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"platforms\": [\n    \"Web\"\n  ]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 22,
+      "where": "What's changing",
+      "type": "absence",
+      "claim": "Learn does not yet describe the planned Power Pages Monitor experience, and the Monitor resource table has no Power Pages row.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: '\"Power Pages\" \"Monitor\" \"session count\"'; opened monitoring-overview and read its resource table; results described capacity monitoring, Copilot hub and existing traffic analytics, not this planned view.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 23,
+      "where": "What's changing; Risk assessment",
+      "type": "behaviour",
+      "claim": "Monitor calculates metrics from aggregated daily runtime event logs rather than real-time data.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/monitoring/monitoring-overview",
+      "quote": "Metrics are calculated by aggregating daily event logs from runtime activity; they're not real-time.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 24,
+      "where": "What's changing; Risk assessment; Governance guidance",
+      "type": "behaviour",
+      "claim": "Unused resources with no runtime activity do not appear in Monitor.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/monitoring/monitoring-overview",
+      "quote": "To produce health metrics and generate recommendations, Power Platform Monitor experiences require runtime activity. Unused resources don't appear in Monitor experiences.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 25,
+      "where": "What's changing; Open questions",
+      "type": "behaviour",
+      "claim": "The general Monitor documentation gives up to 28 days of metric history, unlike the roadmap's 30 days.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/monitoring/monitoring-overview",
+      "quote": "Metrics are available for only up to 28 days.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 26,
+      "where": "Why it matters",
+      "type": "admin-path",
+      "claim": "Existing Power Pages traffic analytics are at Power Platform admin center > Manage > Products > Power Pages > Analytics (preview).",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-pages/admin/admin-center-analytics",
+      "quote": "In the left navigation, select Manage.\nUnder Products, select Power Pages and then select Analytics (preview).",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 27,
+      "where": "Why it matters",
+      "type": "behaviour",
+      "claim": "Existing Power Pages traffic analytics show daily, weekly and monthly active users.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-pages/admin/admin-center-analytics",
+      "quote": "From here you can view the traffic that your websites are receiving: DAU (Daily Active Users), WAU (Weekly Active Users), and MAU (Monthly Active Users).",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 28,
+      "where": "Why it matters; Open questions",
+      "type": "behaviour",
+      "claim": "Existing Power Pages traffic reports cover public sites only.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-pages/admin/admin-center-analytics",
+      "quote": "Traffic reports are available only for public sites. Private sites aren't included in these reports.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 29,
+      "where": "Why it matters; Risk assessment; Governance guidance; rationale: risk",
+      "type": "behaviour",
+      "claim": "Tenant-level analytics aggregates data across all tenant regions and copies it into the default environment region.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/tenant-level-analytics",
+      "quote": "Once enabled, this feature aggregates data from environments across all regions in your tenant and copies it into the default environment region for tenant-level reporting.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 30,
+      "where": "controls[0].note; Why it matters; Governance controls",
+      "type": "behaviour",
+      "claim": "Turning tenant-level analytics off permanently deletes aggregated metrics, user object IDs and resource names.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/tenant-level-analytics",
+      "quote": "All the tenant-level aggregation of data from different environments (aggregating metrics, user object IDs, and resource names like app and flow names) are permanently deleted.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 31,
+      "where": "controls[0].note; Scope",
+      "type": "role",
+      "claim": "Power Platform admin, Microsoft 365 Global admin or Delegated admin can enable tenant-level analytics.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/tenant-level-analytics",
+      "quote": "A member of one of the following admin roles is required to turn on tenant-level analytics:\n\n- Power Platform admin\n- Microsoft 365 Global admin\n- Delegated admin",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 32,
+      "where": "Risk assessment; Cost and licensing; Scope; Governance controls",
+      "type": "role",
+      "claim": "Viewing resource names in Monitor requires the environment's System Administrator role.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/monitoring/monitoring-overview",
+      "quote": "You must be assigned to the system administrator role of the environment to view the name of resources that belong to the environment.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 33,
+      "where": "Scope",
+      "type": "role",
+      "claim": "Monitor admin experiences are available to Power Platform service and Dynamics 365 admins with tenant-wide data visibility.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/monitoring/monitoring-overview",
+      "quote": "Admin experiences are available to Power Platform service and Dynamics 365 admins, who can view Monitor data across the tenant.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 34,
+      "where": "Risk assessment",
+      "type": "absence",
+      "claim": "Whether Power Pages Monitor metrics include visitor identifiers is not documented.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: '\"Power Pages\" \"Monitor\" \"visitor\" \"enable\" metrics'; opened monitoring-overview and monitor-power-apps. Power Apps documents maker access to identifiers, but no returned passage defines Power Pages Monitor visitor identifiers.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 35,
+      "where": "Risk assessment: Security & identity; rationale: risk",
+      "type": "behaviour",
+      "claim": "The feature is read-only.",
+      "status": "unsupported",
+      "source": null,
+      "quote": "Searched: '\"Power Platform\" \"Monitor\" \"read-only\"'; opened monitoring-overview and read the roadmap. They describe viewing metrics, but do not expressly establish read-only behavior for the planned Power Pages experience.",
+      "severity": "major",
+      "fix": "Replace 'the feature is a read-only admin view' with 'the roadmap describes an admin metrics view'. Replace 'Read-only daily metrics shown to administrators' in the risk rationale with 'Daily metrics shown to administrators'."
+    },
+    {
+      "n": 36,
+      "where": "Risk assessment: Security & identity",
+      "type": "record",
+      "claim": "The roadmap describes no new site sign-in, connection or permission requirement.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Nothing is required to turn this on other than enabling tenant level analytics.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 37,
+      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
+      "type": "cost",
+      "claim": "Using tenant-level analytics is free and has no additional cost.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/tenant-level-analytics",
+      "quote": "Using tenant-level analytics is free and comes with no additional cost.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 38,
+      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
+      "type": "cost",
+      "claim": "Power Platform Monitor requires no Azure subscription.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/monitoring/monitoring-overview",
+      "quote": "Power Platform Monitor doesn't require Azure subscriptions.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 39,
+      "where": "front matter: licensing.notes; Cost and licensing",
+      "type": "licensing",
+      "claim": "The Monitor prerequisites name tenant-level analytics, a role for viewing resource names and optional managed environments, but no licence.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/monitoring/monitoring-overview",
+      "quote": "Tenant-level analytics must be turned on to make data available for Monitor experiences.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 40,
+      "where": "front matter: licensing.model; licensing.notes; Cost and licensing",
+      "type": "absence",
+      "claim": "Licensing specific to Power Pages in Monitor is not yet published, so the model is unknown.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: '\"Power Pages\" \"Monitor\" \"licensing\" \"metrics\"' and '\"Power Platform admin center\" \"license\" administrator no license'; opened monitoring-overview and pricing-billing-skus; read Power Pages capacity/licensing results. No Monitor-specific entitlement found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 41,
+      "where": "Cost and licensing; Open questions",
+      "type": "licensing",
+      "claim": "Monitor recommendations currently require a managed environment.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/monitoring/monitoring-overview",
+      "quote": "Optional: A managed environment is required to view Monitor recommendations.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 42,
+      "where": "Cost and licensing",
+      "type": "behaviour",
+      "claim": "Managed Environments provide premium governance capabilities for Power Platform environments.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/managed-environment-overview",
+      "quote": "Managed environments are a suite of premium capabilities that allow admins to manage Power Platform at scale with more control, less effort, and more insights.",
+      "severity": "minor",
+      "fix": "Add https://learn.microsoft.com/power-platform/admin/managed-environment-overview to sources for the premium-capabilities description; the linked wiki concept is not Microsoft evidence."
+    },
+    {
+      "n": 43,
+      "where": "controls[0].ui; Governance controls table",
+      "type": "admin-path",
+      "claim": "The tenant-level analytics control is at Power Platform admin center > Manage > Tenant settings > Analytics > Tenant-level analytics.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/tenant-level-analytics",
+      "quote": "In the navigation pane, select Manage.\nIn the Manage pane, select Tenant settings.\nOn the Tenant settings page, select Analytics.\nIn the Analytics pane, turn the Tenant-level analytics option to Enable.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 44,
+      "where": "controls[0].api; Governance controls table",
+      "type": "absence",
+      "claim": "No documented automation operation sets the tenant-level analytics control.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: '\"tenant-level analytics\" \"PowerShell\" \"API\" enable settings', '\"tenant-level analytics\" \"pac admin\" \"Set-TenantSettings\"', and '\"tenant-level analytics\" \"enable\" \"Power Platform API\"'; read list-tenantsettings, Set-TenantSettings and pac admin references: no deciding property.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 45,
+      "where": "controls[0].governs; Governance controls",
+      "type": "applicability",
+      "claim": "Tenant-level analytics governs availability of Monitor data across products, including the planned Power Pages metrics.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/monitoring/monitoring-overview",
+      "quote": "Tenant-level analytics must be turned on to make data available for Monitor experiences.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 46,
+      "where": "Governance controls",
+      "type": "role",
+      "claim": "Environment admins cannot turn off tenant-level analytics.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/tenant-level-analytics",
+      "quote": "Environment admins aren't able to turn off tenant-level analytics.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 47,
+      "where": "Governance controls",
+      "type": "absence",
+      "claim": "No separate Power Pages Monitor switch is documented as of December 2026.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: '\"Power Pages\" \"Monitor\" \"switch\"' and '\"Power Pages\" \"Monitor\" \"visitor\" \"enable\" metrics'; opened monitoring-overview and tenant-level-analytics. No returned passage documents a separate Power Pages Monitor control.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 48,
+      "where": "Governance guidance: Before rollout",
+      "type": "admin-path",
+      "claim": "Manage > Tenant settings > Analytics reaches the pane where tenant-level analytics can be checked.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/tenant-level-analytics",
+      "quote": "On the Tenant settings page, select Analytics.\nIn the Analytics pane, turn the Tenant-level analytics option to Enable.",
+      "severity": "minor",
+      "fix": "Complete the checklist path as 'Manage > Tenant settings > Analytics > Tenant-level analytics', matching controls[0].ui."
+    },
+    {
+      "n": 49,
+      "where": "Governance guidance: At rollout",
+      "type": "record",
+      "claim": "The roadmap instructs admins to open Monitor and select Power Pages to review tenant site health.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "In the Power Platform admin center, open Monitor and select Power Pages to review site health across your tenant.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 50,
+      "where": "Open questions",
+      "type": "behaviour",
+      "claim": "Power Apps makers can view monitoring metrics for resources they have edit privileges for.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/monitoring/monitor-power-apps",
+      "quote": "When tenant-level analytics are turned on, metrics and logs are available to makers. Makers can view only metrics and logs for which they have edit privileges.",
+      "severity": "minor",
+      "fix": "Add https://learn.microsoft.com/power-platform/admin/monitoring/monitor-power-apps to sources for the Power Apps maker-monitoring comparison."
+    },
+    {
+      "n": 51,
+      "where": "rationale: impact",
+      "type": "role",
+      "claim": "Only Power Platform and Dynamics 365 administrators can see the new view.",
+      "status": "unsupported",
+      "source": null,
+      "quote": "Searched: '\"Power Pages\" \"Monitor\" \"session count\"'; opened monitoring-overview and monitor-power-apps. The overview says admin experiences are available to the two roles; it does not state that this is an exclusive access list for the planned Power Pages view.",
+      "severity": "minor",
+      "fix": "Replace the impact rationale with 'Low. The roadmap describes a new admin metrics view. Monitor admin experiences are available to Power Platform service and Dynamics 365 admins; maker access for Power Pages remains an open question.' Do not state that these are the only roles with access."
+    },
+    {
+      "n": 52,
+      "where": "Why it matters",
+      "type": "behaviour",
+      "claim": "Tenants without tenant-level analytics do not receive Monitor metrics.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/monitoring/monitoring-overview",
+      "quote": "Tenant-level analytics must be turned on to make data available for Monitor experiences.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 53,
+      "where": "Scope",
+      "type": "availability",
+      "claim": "The tenant-level analytics documentation says availability in Government and Sovereign clouds is pending.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/tenant-level-analytics",
+      "quote": "This feature is pending availability in Government and Sovereign clouds.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 54,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "P75 page load time denotes the 75th-percentile time metric.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/monitoring/monitoring-overview",
+      "quote": "Time-based metrics report out only the 75th percentile.",
+      "severity": null,
+      "fix": null
+    }
+  ],
+  "precheck": {
+    "at": "2026-12-02T04:08:42.143Z",
+    "summary": {
+      "links": 5,
+      "unreachable": 0,
+      "uiPaths": 1,
+      "uiPathsWithMissingWords": 0,
+      "apiCalls": 0,
+      "apiCallsNotOnPage": 0,
+      "roadmapDrift": 0
+    },
+    "linkChecks": [
+      {
+        "url": "https://learn.microsoft.com/power-platform/admin/monitoring/monitoring-overview",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/power-platform/admin/tenant-level-analytics",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/power-pages/admin/admin-center-analytics",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/power-platform/admin/list-tenantsettings",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://www.microsoft.com/microsoft-365/roadmap?id=581786",
+        "ok": true,
+        "status": 200
+      }
+    ],
+    "controlChecks": [
+      {
+        "index": 0,
+        "side": "ui",
+        "governs": "Whether tenant-level analytics, and so Monitor data including Power Pages metrics, is available",
+        "docs": "https://learn.microsoft.com/power-platform/admin/tenant-level-analytics",
+        "reachable": true,
+        "segments": [
+          "Manage",
+          "Tenant settings",
+          "Analytics",
+          "Tenant-level analytics"
+        ],
+        "missing": []
+      }
+    ],
+    "roadmapDrift": []
+  },
+  "history": []
+}

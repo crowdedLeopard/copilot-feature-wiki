@@ -79,15 +79,17 @@ changes:
     note: "New briefing for roadmap item 489826: Copilot summary of recent changes and comments in the Word, Excel and PowerPoint backstage view."
   - date: "2026-12-01"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 46 statements not yet confirmed"
+  - date: "2026-12-02"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 48 statements not yet confirmed"
 version: 1
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-01"
+  date: "2026-12-02"
   version: 1
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 46
-  confirmed: 46
+  claims: 48
+  confirmed: 48
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -183,10 +185,10 @@ cost: Low. Copilot in Word, Excel and PowerPoint comes with Microsoft 365 Copilo
 impact: Medium. Users who open files from the backstage view in Word, Excel or PowerPoint on Windows or Mac may see a new Copilot summary there; administrators see no new setting.
 -->
 
-<!-- verifier-findings (2026-12-01, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-02, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] What's changing: backstage parenthesis / behaviour: The backstage view is the screen opened from File. | Found: In Office applications, clicking the File tab opens the Backstage view. | Fix: Add https://learn.microsoft.com/visualstudio/vsto/office-ui-customization?view=visualstudio#backstage-view to sources for the File-screen explanation. | Source: https://learn.microsoft.com/visualstudio/vsto/office-ui-customization?view=visualstudio#backstage-view
+- [supported, minor] What's changing: backstage parenthesis / behaviour: The backstage view is the File screen. | Found: In Office applications, clicking the File tab opens the Backstage view. | Fix: Add https://learn.microsoft.com/visualstudio/vsto/office-ui-customization?view=visualstudio#backstage-view to sources for the File-screen explanation. | Source: https://learn.microsoft.com/visualstudio/vsto/office-ui-customization?view=visualstudio#backstage-view
 - [supported, minor] What's changing: backstage parenthesis / behaviour: The File screen lists files. | Found: The items in the RecentFiles collection are displayed at the bottom of the File menu. | Fix: Add https://learn.microsoft.com/office/vba/api/word.recentfiles to sources for the statement that the File screen lists files. | Source: https://learn.microsoft.com/office/vba/api/word.recentfiles
-- [supported, minor] What's changing: related Word item / record: The related Word item describes summarising recent comments and changes through the Copilot chat pane. | Found: Item 489825: Use Copilot to see a summary of the latest comments and changes made to your Word files using the Copilot chat pane. | Fix: Add https://www.microsoft.com/microsoft-365/roadmap?id=489825 to sources for the factual description of the related Word item.
+- [supported, minor] What's changing: related Word item / record: The related Word roadmap item describes summaries of recent comments and changes through the Copilot chat pane. | Found: Item 489825: Use Copilot to see a summary of the latest comments and changes made to your Word files using the Copilot chat pane. | Fix: Add https://www.microsoft.com/microsoft-365/roadmap?id=489825 to sources for the description of the related Word item.
 -->

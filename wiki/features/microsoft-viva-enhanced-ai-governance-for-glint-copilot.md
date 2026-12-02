@@ -102,15 +102,17 @@ changes:
     note: "Corrected: removed the open question on whether the Copilot in Viva Glint policy governs Survey Taking, which Microsoft documents as managed by its own setting; the org-wide path now ends at On or Off."
   - date: "2026-12-01"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 63 statements confirmed"
+  - date: "2026-12-02"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 66 statements confirmed"
 version: 3
 verification:
   status: "verified"
-  date: "2026-12-01"
+  date: "2026-12-02"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 63
-  confirmed: 63
+  claims: 66
+  confirmed: 66
   unconfirmed: 0
   contradicted: 0
   attempts: 0

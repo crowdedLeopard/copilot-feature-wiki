@@ -31,6 +31,9 @@ sources:
   - title: "Learn about retention policies and retention labels"
     url: "https://learn.microsoft.com/purview/retention"
     kind: "learn"
+  - title: "Common settings for retention policies and retention label policies"
+    url: "https://learn.microsoft.com/purview/retention-settings"
+    kind: "learn"
   - title: "Manage inactive files policy with SharePoint Advanced Management (preview)"
     url: "https://learn.microsoft.com/microsoft-365/archive/manage-inactive-files"
     kind: "learn"
@@ -49,6 +52,9 @@ sources:
   - title: "New-RetentionCompliancePolicy"
     url: "https://learn.microsoft.com/powershell/module/exchangepowershell/new-retentioncompliancepolicy?view=exchange-ps"
     kind: "learn"
+  - title: "Set-RetentionComplianceRule"
+    url: "https://learn.microsoft.com/powershell/module/exchangepowershell/set-retentioncompliancerule?view=exchange-ps"
+    kind: "learn"
   - title: "New-SPOFileArchivePolicy"
     url: "https://learn.microsoft.com/powershell/module/microsoft.online.sharepoint.powershell/new-spofilearchivepolicy"
     kind: "learn"
@@ -66,9 +72,9 @@ controls:
       docs: "https://learn.microsoft.com/purview/create-retention-policies#create-and-configure-a-retention-policy"
     api:
       kind: "powershell"
-      call: "New-RetentionCompliancePolicy -Name <policy-name> -SharePointLocation <site-url> -OneDriveLocation <onedrive-url>"
-      docs: "https://learn.microsoft.com/powershell/module/exchangepowershell/new-retentioncompliancepolicy?view=exchange-ps"
-    note: "Creates the policy object; creating a policy also requires New-RetentionComplianceRule."
+      call: "Set-RetentionComplianceRule -Identity <rule-name> -RetentionComplianceAction <action> -RetentionDuration <days>"
+      docs: "https://learn.microsoft.com/powershell/module/exchangepowershell/set-retentioncompliancerule?view=exchange-ps"
+    note: "Sets action and duration on an existing retention rule. Action is Delete, Keep, or KeepAndDelete; duration is in days. Policy and rule creation are separate prerequisites. This does not set the announced last-accessed option."
   - governs: "Archiving files by last access date (SharePoint Advanced Management)"
     scope: "tenant"
     ui: null
@@ -113,19 +119,23 @@ changes:
     note: "Corrected after the check: the retention policy admin path now runs through the wizard to the retain-or-delete page; General Availability target updated to March CY2027 to match the roadmap record."
   - date: "2026-12-02"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 68 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 6
+  - date: "2026-12-02"
+    note: "Corrected after the check: the retention policy row's automation is now Set-RetentionComplianceRule, which sets a rule's action and duration; added the retention settings page as a source."
+  - date: "2026-12-02"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 74 statements not yet confirmed"
+version: 7
 verification:
-  status: "held"
+  status: "verified-with-gaps"
   date: "2026-12-02"
-  version: 6
+  version: 7
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 68
-  confirmed: 67
+  claims: 74
+  confirmed: 74
   unconfirmed: 0
-  contradicted: 1
-  attempts: 1
-  hash: "2da73f21a2415c5cdb0e490733fff069"
+  contradicted: 0
+  attempts: 0
+  hash: "552db8e11f9c1089975968ac84d0fbfc"
 ---
 
 ## What's changing
@@ -200,7 +210,7 @@ Microsoft 365 Archive is a separate storage option. Its [pricing page](https://l
 <table class="controls">
 <thead><tr><th>Control</th><th>Admin UI</th><th>API and automation</th></tr></thead>
 <tbody>
-<tr><td data-label="Control"><strong>Retention policies for SharePoint and OneDrive</strong><br><small>Tenant</small><br><small class="controls__note">Creates the policy object; creating a policy also requires New-RetentionComplianceRule.</small></td><td data-label="Admin UI"><strong>Microsoft Purview portal</strong><br>Solutions › Data Lifecycle Management › Policies › Retention policies › New retention policy › Choose the type of retention policy to create › Static › Choose locations › Decide if you want to retain content, delete it, or both <a href="https://learn.microsoft.com/purview/create-retention-policies#create-and-configure-a-retention-policy" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>New-RetentionCompliancePolicy -Name &lt;policy-name&gt; -SharePointLocation &lt;site-url&gt; -OneDriveLocation &lt;onedrive-url&gt;</code> <a href="https://learn.microsoft.com/powershell/module/exchangepowershell/new-retentioncompliancepolicy?view=exchange-ps" rel="noopener" class="controls__docs">Learn</a></td></tr>
+<tr><td data-label="Control"><strong>Retention policies for SharePoint and OneDrive</strong><br><small>Tenant</small><br><small class="controls__note">Sets action and duration on an existing retention rule. Action is Delete, Keep, or KeepAndDelete; duration is in days. Policy and rule creation are separate prerequisites. This does not set the announced last-accessed option.</small></td><td data-label="Admin UI"><strong>Microsoft Purview portal</strong><br>Solutions › Data Lifecycle Management › Policies › Retention policies › New retention policy › Choose the type of retention policy to create › Static › Choose locations › Decide if you want to retain content, delete it, or both <a href="https://learn.microsoft.com/purview/create-retention-policies#create-and-configure-a-retention-policy" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-RetentionComplianceRule -Identity &lt;rule-name&gt; -RetentionComplianceAction &lt;action&gt; -RetentionDuration &lt;days&gt;</code> <a href="https://learn.microsoft.com/powershell/module/exchangepowershell/set-retentioncompliancerule?view=exchange-ps" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Archiving files by last access date (SharePoint Advanced Management)</strong><br><small>Tenant</small><br><small class="controls__note">Preview. Archives rather than deletes; needs SharePoint Advanced Management.</small></td><td data-label="Admin UI"><em class="controls__gap">Not yet documented</em></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>New-SPOFileArchivePolicy -Name &lt;n&gt; -PolicyType &lt;t&gt; -LastAccessDateCriteria &lt;months&gt; -IsWhatIfMode $true</code> <a href="https://learn.microsoft.com/powershell/module/microsoft.online.sharepoint.powershell/new-spofilearchivepolicy" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Last-accessed start option in the retention policy wizard</strong><br><small>Tenant</small><br><small class="controls__note">Announced in MC999442; not in Learn's retention guidance at the time of writing.</small></td><td data-label="Admin UI"><em class="controls__gap">Not yet documented</em></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
 </tbody>
@@ -224,10 +234,8 @@ cost: Low. The only cost the sources show is administrator and records-managemen
 impact: Medium. Site owners and users whose Office files are deleted would notice; compliance teams gain a new retention rule.
 -->
 
-<!-- verifier-findings (2026-12-02, held; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-02, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] controls[0].api; Governance controls table / command: New-RetentionCompliancePolicy with SharePointLocation and OneDriveLocation is the automation counterpart of the row's retain-or-delete control. | Found: Creating a new policy also requires use of the New-RetentionComplianceRule cmdlet. | Fix: The printed command and URL only create and scope the policy object, not the retention action reached by the UI. Replace controls[0].api.call with 'Set-RetentionComplianceRule -Identity <rule-name> -RetentionComplianceAction <action> -RetentionDuration <days>' and its docs with https://learn.microsoft.com/powershell/module/exchangepowershell/set-retentioncompliancerule?view=exchange-ps. Replace the note with 'Sets action and duration on an existing retention rule. Action is Delete, Keep, or KeepAndDelete; duration is in days. Policy and rule creation are separate prerequisites. This does not set the announced last-accessed option.' Apply the same correction to the rendered row. | Source: https://learn.microsoft.com/powershell/module/exchangepowershell/new-retentioncompliancepolicy?view=exchange-ps
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Risk assessment: Autonomy & actions / behaviour: The announced delete policies ultimately perform permanent deletion rather than archiving. | Found: At the end of the retention period, you choose whether you want the content to be permanently deleted. | Fix: Add https://learn.microsoft.com/purview/retention-settings to sources for the general retention deletion behavior; the notice itself announces delete policies but does not state the permanent-deletion mechanism. | Source: https://learn.microsoft.com/purview/retention-settings
+- [supported, minor] controls[0].ui; Governance controls table / admin-path: The printed Microsoft Purview portal route reaches the static retention-policy wizard's retain-or-delete page. | Found: For the Assign admin units page, keep the default of Full directory. ... If you chose Static: On the Choose locations page ... For Decide if you want to retain content, delete it, or both page | Fix: Use 'Solutions > Data Lifecycle Management > Policies > Retention policies > New retention policy > Assign admin units > Full directory > Choose the type of retention policy to create > Static > Choose locations > Decide if you want to retain content, delete it, or both'. The omitted page keeps its default rather than requiring a different policy choice. | Source: https://learn.microsoft.com/purview/create-retention-policies#create-and-configure-a-retention-policy
 -->

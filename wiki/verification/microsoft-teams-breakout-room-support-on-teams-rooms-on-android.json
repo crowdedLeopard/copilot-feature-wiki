@@ -2,86 +2,56 @@
   "slug": "microsoft-teams-breakout-room-support-on-teams-rooms-on-android",
   "roadmapId": 569447,
   "title": "Microsoft Teams Rooms on Android: breakout room support",
-  "status": "verified",
-  "date": "2026-12-01",
-  "version": 5,
+  "status": "verified-with-gaps",
+  "date": "2026-12-02",
+  "version": 6,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
   "attempts": 0,
   "standard": "8d9ea11d6387",
   "writerStandard": "09a7e0bf2292",
-  "verifierVerdict": "pass",
-  "notes": [],
+  "verifierVerdict": "hold",
+  "notes": [
+    "claim 52: severity blocker on a rationale: risk rating lowered to minor; ratings are judgements and cannot hold a page",
+    "the verifier wrote \"hold\" but listed no blocker and fewer than three majors; the claims decide, so the page is not held"
+  ],
   "hold": null,
   "counts": {
-    "claims": 52,
+    "claims": 53,
     "confirmed": 52,
-    "unconfirmed": 0,
+    "unconfirmed": 1,
     "contradicted": 0,
     "blocker": 0,
     "major": 0,
-    "minor": 0
+    "minor": 1
   },
-  "summary": "The briefing agrees with the roadmap and supplied Microsoft notice, and distinguishes their December rollout targets from the November release notes. The cited reference still documents AllowBreakoutRooms as PowerShell-only, with a default of True; no corrections were identified.",
+  "summary": "The rollout, licensing evidence and PowerShell control check out. The risk rationale goes further than Microsoft's notice by saying only meeting organisers can move the device; that exclusive role restriction is not established by the sources and should be removed.",
   "claims": [
     {
       "n": 1,
-      "where": "title; front matter: products; What's changing",
+      "where": "front matter: title, products; What's changing",
       "type": "record",
-      "claim": "Roadmap item 569447 concerns Microsoft Teams breakout room support on Teams Rooms on Android.",
+      "claim": "This Microsoft Teams change adds breakout room support on Teams Rooms on Android.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"id\": 569447, \"title\": \"Microsoft Teams: Breakout room support on Teams Rooms on Android\"",
+      "quote": "Microsoft Teams: Breakout room support on Teams Rooms on Android",
       "severity": null,
       "fix": null
     },
     {
       "n": 2,
-      "where": "summary; What's changing; Why it matters",
+      "where": "front matter: status; summary; What's changing; Why it matters",
       "type": "record",
-      "claim": "Meeting organisers will be able to assign Teams Rooms on Android devices to breakout rooms.",
+      "claim": "The roadmap status is Rolling out.",
       "status": "supported",
-      "source": "Message Center post MC1488847",
-      "quote": "Meeting organizers will be able to assign Microsoft Teams Rooms on Android devices to breakout rooms.",
+      "source": "roadmap record",
+      "quote": "\"status\": \"Rolling out\", \"statusKey\": \"rolling-out\"",
       "severity": null,
       "fix": null
     },
     {
       "n": 3,
-      "where": "What's changing; Risk assessment: Autonomy & actions",
-      "type": "record",
-      "claim": "Meeting organisers can move the devices between breakout rooms and the main meeting room.",
-      "status": "supported",
-      "source": "Message Center post MC1488847",
-      "quote": "This update allows Teams Rooms on Android devices to be assigned to breakout rooms and moved between breakout rooms and the main meeting room by meeting organizers.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 4,
-      "where": "What's changing",
-      "type": "record",
-      "claim": "The roadmap describes moving devices into and out of the main room to ease breakout session coordination.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "With breakout room support, Teams Rooms on Android can be added to a breakout room and moved in and out of the main room making it easy for breakout session coordination.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 5,
-      "where": "front matter: status; What's changing",
-      "type": "record",
-      "claim": "The roadmap status remains In development.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"status\": \"In development\", \"statusKey\": \"in-development\"",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 6,
-      "where": "front matter: targetDate; summary; What's changing",
+      "where": "front matter: targetDate; What's changing",
       "type": "record",
       "claim": "The roadmap target is December CY2026.",
       "status": "supported",
@@ -91,32 +61,10 @@
       "fix": null
     },
     {
-      "n": 7,
-      "where": "front matter: previewDate",
-      "type": "record",
-      "claim": "The roadmap supplies no preview date.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"previewDate\": null",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 8,
-      "where": "front matter: clouds; What's changing; Scope",
-      "type": "record",
-      "claim": "The roadmap lists Worldwide (Standard Multi-Tenant).",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\", \"GCC\"]",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 9,
+      "n": 4,
       "where": "front matter: clouds; What's changing; Scope; Open questions",
       "type": "record",
-      "claim": "The roadmap lists GCC.",
+      "claim": "The roadmap lists Worldwide (Standard Multi-Tenant) and GCC.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\", \"GCC\"]",
@@ -124,7 +72,7 @@
       "fix": null
     },
     {
-      "n": 10,
+      "n": 5,
       "where": "front matter: platforms; What's changing; Scope",
       "type": "record",
       "claim": "The roadmap platform is Android.",
@@ -135,7 +83,7 @@
       "fix": null
     },
     {
-      "n": 11,
+      "n": 6,
       "where": "front matter: releasePhase; Scope",
       "type": "record",
       "claim": "The roadmap release phase is General Availability.",
@@ -146,21 +94,65 @@
       "fix": null
     },
     {
-      "n": 12,
-      "where": "front matter: roadmapModified",
+      "n": 7,
+      "where": "front matter: previewDate",
       "type": "record",
-      "claim": "The roadmap modification timestamp is 2026-11-04T00:02:09.",
+      "claim": "The roadmap gives no preview date.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"modified\": \"2026-11-04T00:02:09\"",
+      "quote": "\"previewDate\": null",
       "severity": null,
       "fix": null
     },
     {
-      "n": 13,
+      "n": 8,
+      "where": "front matter: roadmapModified",
+      "type": "record",
+      "claim": "The roadmap modification timestamp is 2026-12-01T23:59:32.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"modified\": \"2026-12-01T23:59:32\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 9,
+      "where": "summary; What's changing; Why it matters; Risk assessment: Autonomy & actions",
+      "type": "record",
+      "claim": "Meeting organisers can assign Teams Rooms on Android devices to breakout rooms.",
+      "status": "supported",
+      "source": "Message Center post MC1488847",
+      "quote": "This update allows Teams Rooms on Android devices to be assigned to breakout rooms and moved between breakout rooms and the main meeting room by meeting organizers.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 10,
+      "where": "What's changing; Risk assessment: Data exposure; Risk assessment: Autonomy & actions",
+      "type": "record",
+      "claim": "Organisers can move the device between breakout rooms and the main meeting room.",
+      "status": "supported",
+      "source": "Message Center post MC1488847",
+      "quote": "This update allows Teams Rooms on Android devices to be assigned to breakout rooms and moved between breakout rooms and the main meeting room by meeting organizers.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 11,
+      "where": "What's changing",
+      "type": "record",
+      "claim": "The roadmap describes moving the device in and out of the main room to ease breakout session coordination.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "With breakout room support, Teams Rooms on Android can be added to a breakout room and moved in and out of the main room making it easy for breakout session coordination.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 12,
       "where": "front matter: defaultState; summary; What's changing; Why it matters; rationale: impact",
       "type": "default",
-      "claim": "The feature is on by default when rollout completes.",
+      "claim": "The feature is available by default when rollout completes, without an administrator enabling it.",
       "status": "supported",
       "source": "Message Center post MC1488847",
       "quote": "The feature will be available by default when rollout is complete.",
@@ -168,7 +160,7 @@
       "fix": null
     },
     {
-      "n": 14,
+      "n": 13,
       "where": "summary; What's changing; Why it matters",
       "type": "record",
       "claim": "Microsoft says no action is required.",
@@ -179,10 +171,10 @@
       "fix": null
     },
     {
-      "n": 15,
+      "n": 14,
       "where": "What's changing",
       "type": "record",
-      "claim": "Microsoft says the change brings Android closer to feature parity with Teams Rooms on Windows.",
+      "claim": "Microsoft says this brings Teams Rooms on Android closer to feature parity with Teams Rooms on Windows.",
       "status": "supported",
       "source": "Message Center post MC1488847",
       "quote": "This feature improves coordination during breakout sessions and brings Microsoft Teams Rooms on Android closer to feature parity with Microsoft Teams Rooms on Windows.",
@@ -190,10 +182,54 @@
       "fix": null
     },
     {
+      "n": 15,
+      "where": "What's changing",
+      "type": "availability",
+      "claim": "Learn's device comparison lists breakout room participation as Available on Teams Rooms on Windows.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/teams-devices-feature-comparison",
+      "quote": "|  | Features | Windows | Android |\n|  | Participate in breakout rooms | Available | Available |",
+      "severity": null,
+      "fix": null
+    },
+    {
       "n": 16,
       "where": "What's changing",
+      "type": "availability",
+      "claim": "Learn's device comparison lists breakout room participation as Available on Teams Rooms on Android.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/teams-devices-feature-comparison",
+      "quote": "|  | Features | Windows | Android |\n|  | Participate in breakout rooms | Available | Available |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 17,
+      "where": "What's changing; Scope; Governance guidance: After rollout; Open questions",
+      "type": "date",
+      "claim": "The release notes introduce Android breakout room support in app update 1449/1.0.96.2026344105, dated November 2026.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/rooms-release-note",
+      "quote": "### 1449/1.0.96.2026344105 (November 2026)\n\nIntroduced in this update:\n- **Breakout rooms support:** Teams Rooms on Android devices can join a breakout room, allowing in-room participants to stay with their group.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 18,
+      "where": "What's changing; Why it matters; Risk assessment: Data exposure",
+      "type": "behaviour",
+      "claim": "An Android room device can join a breakout room so its in-room participants stay with their group.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/rooms-release-note",
+      "quote": "**Breakout rooms support:** Teams Rooms on Android devices can join a breakout room, allowing in-room participants to stay with their group.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 19,
+      "where": "What's changing",
       "type": "record",
-      "claim": "The notice was updated on 2 November 2026 with a revised timeline.",
+      "claim": "MC1488847 was updated on 2 November 2026.",
       "status": "supported",
       "source": "Message Center post MC1488847",
       "quote": "Updated November 2, 2026: We have updated the timeline.",
@@ -201,10 +237,10 @@
       "fix": null
     },
     {
-      "n": 17,
-      "where": "What's changing",
+      "n": 20,
+      "where": "What's changing; Risk assessment: Change & support",
       "type": "record",
-      "claim": "The notice targets Worldwide general availability beginning in early December 2026.",
+      "claim": "Worldwide general availability begins in early December 2026, previously mid-November.",
       "status": "supported",
       "source": "Message Center post MC1488847",
       "quote": "General Availability (Worldwide): Beginning in early December 2026 (previously mid-November)",
@@ -212,43 +248,21 @@
       "fix": null
     },
     {
-      "n": 18,
-      "where": "What's changing",
-      "type": "record",
-      "claim": "Worldwide rollout is expected to complete by mid-December 2026.",
-      "status": "supported",
-      "source": "Message Center post MC1488847",
-      "quote": "expected to be complete by mid-December 2026 (previously late November)",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 19,
-      "where": "What's changing; Risk assessment: Change & support",
-      "type": "record",
-      "claim": "The previous rollout start target was mid-November.",
-      "status": "supported",
-      "source": "Message Center post MC1488847",
-      "quote": "Beginning in early December 2026 (previously mid-November)",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 20,
-      "where": "What's changing; Risk assessment: Change & support",
-      "type": "record",
-      "claim": "The previous rollout completion target was late November.",
-      "status": "supported",
-      "source": "Message Center post MC1488847",
-      "quote": "expected to be complete by mid-December 2026 (previously late November)",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 21,
+      "where": "What's changing; Risk assessment: Change & support",
+      "type": "record",
+      "claim": "Worldwide rollout is expected to complete by mid-December 2026, previously late November.",
+      "status": "supported",
+      "source": "Message Center post MC1488847",
+      "quote": "expected to be complete by mid-December 2026 (previously late November)",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 22,
       "where": "What's changing; Scope; Open questions",
       "type": "record",
-      "claim": "The supplied notice gives a Worldwide schedule but no GCC schedule.",
+      "claim": "MC1488847 gives a Worldwide rollout schedule but no GCC schedule.",
       "status": "supported",
       "source": "Message Center post MC1488847",
       "quote": "[Rollout schedule]\n- General Availability (Worldwide): Beginning in early December 2026 (previously mid-November) and expected to be complete by mid-December 2026 (previously late November)",
@@ -256,8 +270,19 @@
       "fix": null
     },
     {
-      "n": 22,
-      "where": "Scope",
+      "n": 23,
+      "where": "What's changing",
+      "type": "record",
+      "claim": "The notice sets no act-by date.",
+      "status": "supported",
+      "source": "Message Center post MC1488847",
+      "quote": "Act by: none\n[Action required and recommendations]\nNo action is required.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 24,
+      "where": "Scope; rationale: impact",
       "type": "record",
       "claim": "The notice identifies organisations using Teams Rooms on Android as affected.",
       "status": "supported",
@@ -267,7 +292,7 @@
       "fix": null
     },
     {
-      "n": 23,
+      "n": 25,
       "where": "Scope; rationale: impact",
       "type": "record",
       "claim": "The notice identifies meeting organisers who use breakout rooms as affected.",
@@ -278,10 +303,10 @@
       "fix": null
     },
     {
-      "n": 24,
+      "n": 26,
       "where": "Why it matters; Governance guidance: Before rollout",
       "type": "record",
-      "claim": "Microsoft recommends informing meeting organisers about the capability.",
+      "claim": "Microsoft recommends informing meeting organisers and room administrators about the capability.",
       "status": "supported",
       "source": "Message Center post MC1488847",
       "quote": "We recommend that you:\n- Inform meeting organizers and room administrators about this new capability.",
@@ -289,18 +314,7 @@
       "fix": null
     },
     {
-      "n": 25,
-      "where": "Why it matters; Governance guidance: Before rollout",
-      "type": "record",
-      "claim": "Microsoft recommends informing room administrators about the capability.",
-      "status": "supported",
-      "source": "Message Center post MC1488847",
-      "quote": "Inform meeting organizers and room administrators about this new capability.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 26,
+      "n": 27,
       "where": "Risk assessment: Change & support; Governance guidance: Before rollout",
       "type": "record",
       "claim": "Microsoft recommends updating internal documentation or training that references breakout rooms for Teams Rooms devices.",
@@ -311,120 +325,43 @@
       "fix": null
     },
     {
-      "n": 27,
-      "where": "What's changing",
-      "type": "availability",
-      "claim": "Learn lists participation in breakout rooms as Available on Teams Rooms on Windows.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/rooms/teams-devices-feature-comparison",
-      "quote": "|  | Features | Windows | Android |\n|  | Participate in breakout rooms | Available | Available |",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 28,
-      "where": "What's changing",
-      "type": "availability",
-      "claim": "Learn lists participation in breakout rooms as Available on Teams Rooms on Android.",
+      "where": "Risk assessment: Data exposure",
+      "type": "absence",
+      "claim": "Neither the roadmap record nor MC1488847 names a new data source.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/rooms/teams-devices-feature-comparison",
-      "quote": "|  | Features | Windows | Android |\n|  | Participate in breakout rooms | Available | Available |",
+      "source": null,
+      "quote": "Searched: read the complete roadmap description and supplied MC1488847 for new data sources; both describe room participation and movement, not a new data source.",
       "severity": null,
       "fix": null
     },
     {
       "n": 29,
-      "where": "What's changing; Scope; Governance guidance: After rollout",
-      "type": "date",
-      "claim": "Learn introduces Android breakout room support in app update 1449/1.0.96.2026344105, dated November 2026.",
+      "where": "Risk assessment: Security & identity",
+      "type": "absence",
+      "claim": "No change to sign-in is announced for this feature.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/rooms/rooms-release-note",
-      "quote": "### 1449/1.0.96.2026344105 (November 2026)\nIntroduced in this update:\n- **Breakout rooms support:** Teams Rooms on Android devices can join a breakout room, allowing in-room participants to stay with their group.",
+      "source": null,
+      "quote": "Searched: complete roadmap record, MC1488847 and rooms-release-note November 2026 Android entry for sign-in changes; none announced in the breakout room material.",
       "severity": null,
       "fix": null
     },
     {
       "n": 30,
-      "where": "What's changing; Risk assessment: Data exposure; rationale: impact",
-      "type": "behaviour",
-      "claim": "Android room devices can join breakout rooms so in-room participants can stay with their group.",
+      "where": "Risk assessment: Autonomy & actions",
+      "type": "absence",
+      "claim": "MC1488847 does not describe an automatic action by the device itself.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/rooms/rooms-release-note",
-      "quote": "Teams Rooms on Android devices can join a breakout room, allowing in-room participants to stay with their group.",
+      "source": null,
+      "quote": "Searched: read complete MC1488847 for automatic device actions; it describes assignment and movement by meeting organizers, not autonomous device action.",
       "severity": null,
       "fix": null
     },
     {
       "n": 31,
-      "where": "Scope",
-      "type": "availability",
-      "claim": "Availability on a particular device make and model may lag Microsoft's release.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/rooms/rooms-release-note",
-      "quote": "There can be a delay between when features are released by Microsoft and when they become available on a device make and model.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 32,
-      "where": "Risk assessment: Data exposure",
-      "type": "absence",
-      "claim": "Neither the roadmap nor the supplied notice names a new data source.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: read the complete roadmap record and supplied MC1488847 for new data sources; both describe assigning and moving Android room devices, without naming a new data source.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 33,
-      "where": "Risk assessment: Security & identity",
-      "type": "absence",
-      "claim": "The announcement makes no change to sign-in.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: read the complete roadmap record and MC1488847 for sign-in and authentication changes; neither announces one.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 34,
-      "where": "Risk assessment: Security & identity",
-      "type": "absence",
-      "claim": "The announcement makes no licensing change.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: read the complete roadmap record and MC1488847 for licensing changes; neither names a licence or announces a licensing change.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 35,
-      "where": "Risk assessment: Autonomy & actions",
-      "type": "absence",
-      "claim": "The notice does not describe an automatic action by the device itself.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: read the complete supplied MC1488847 for automatic device actions; it attributes assignment and movement to meeting organizers and describes no autonomous device action.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 36,
-      "where": "front matter: licensing.model",
+      "where": "Risk assessment: Security & identity; Cost and licensing; rationale: cost",
       "type": "licensing",
-      "claim": "The included licensing model describes an option inside the already licensed Teams Rooms product.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/rooms/rooms-licensing",
-      "quote": "Teams Rooms devices should only be assigned Teams Rooms Basic or Teams Rooms Pro licenses (Teams Rooms legacy licenses are also valid).",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 37,
-      "where": "Risk assessment: Security & identity",
-      "type": "licensing",
-      "claim": "Teams Rooms devices require a Teams Rooms licence.",
+      "claim": "A Teams Rooms shared meeting device requires a Teams Rooms licence.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/rooms/rooms-licensing",
       "quote": "A device used as a shared meeting device requires a Teams Rooms license whether it participates by signing in to a Microsoft Teams client, by anonymous join, or by authenticating a Microsoft 365 identity",
@@ -432,8 +369,8 @@
       "fix": null
     },
     {
-      "n": 38,
-      "where": "front matter: licensing.notes; Cost and licensing",
+      "n": 32,
+      "where": "front matter: licensing.notes; Risk assessment: Security & identity; Cost and licensing; rationale: cost",
       "type": "licensing",
       "claim": "Learn says centrally managed Teams Rooms devices should be assigned Teams Rooms Pro or Teams Rooms Basic licences.",
       "status": "supported",
@@ -443,32 +380,21 @@
       "fix": null
     },
     {
-      "n": 39,
+      "n": 33,
       "where": "Cost and licensing",
       "type": "licensing",
-      "claim": "Additional calling licences may be required where needed.",
+      "claim": "Additional licences may be required for calling or enhanced security.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/rooms/rooms-licensing",
-      "quote": "any additional licenses required for calling (such as calling plans) or enhanced security.",
+      "quote": "and any additional licenses required for calling (such as calling plans) or enhanced security.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 40,
+      "n": 34,
       "where": "Cost and licensing",
       "type": "licensing",
-      "claim": "Additional security licences may be required where needed.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/rooms/rooms-licensing",
-      "quote": "any additional licenses required for calling (such as calling plans) or enhanced security.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 41,
-      "where": "Cost and licensing",
-      "type": "licensing",
-      "claim": "Learn lists an Android device with its connected touch console as a Teams Rooms system.",
+      "claim": "The licensing page lists a Teams Rooms on Android device as a Teams Rooms system.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/rooms/rooms-licensing",
       "quote": "A Teams Rooms system can be one of the following:\n- A Teams Rooms on Android device and touch console connected via either an IP-based or USB connection",
@@ -476,35 +402,112 @@
       "fix": null
     },
     {
-      "n": 42,
+      "n": 35,
+      "where": "front matter: licensing.notes; Cost and licensing",
+      "type": "licensing",
+      "claim": "The Android release notes identify Pro-only features with an icon.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/rooms-release-note",
+      "quote": "Features with ![](../media/mtr-pro-icon.png) are only available with Teams Rooms Pro license.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 36,
+      "where": "front matter: licensing.notes; Risk assessment: Security & identity; Cost and licensing; rationale: cost",
+      "type": "licensing",
+      "claim": "The November Android breakout room support entry has no Pro-only icon.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/rooms-release-note",
+      "quote": "- **Breakout rooms support:** Teams Rooms on Android devices can join a breakout room, allowing in-room participants to stay with their group.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 37,
+      "where": "front matter: licensing.model",
+      "type": "licensing",
+      "claim": "Breakout room support is included under the existing Teams Rooms licensing model rather than documented as a separate add-on.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/rooms-release-note",
+      "quote": "Features with ![](../media/mtr-pro-icon.png) are only available with Teams Rooms Pro license.\n- **Breakout rooms support:** Teams Rooms on Android devices can join a breakout room, allowing in-room participants to stay with their group.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 38,
       "where": "front matter: licensing.notes; Cost and licensing",
       "type": "absence",
-      "claim": "The Teams Rooms Basic and Pro feature tables do not list breakout rooms.",
+      "claim": "Microsoft publishes no price specific to Android breakout room support.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: read the complete Teams Rooms licenses page, including its service-plan and Basic/Pro feature comparison tables; none contains breakout rooms.",
+      "quote": "Searched: 'Teams Rooms Android breakout rooms prerequisites administrator role disable setting pricing Basic Pro'; '\"Teams Rooms\" \"breakout rooms\" \"price\"'. Read rooms-licensing and rooms-release-note; no feature-specific price found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 39,
+      "where": "Cost and licensing",
+      "type": "absence",
+      "claim": "The roadmap record and MC1488847 name no licence for this feature.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: complete roadmap record and MC1488847 for licence requirements; neither names a licence.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 40,
+      "where": "Cost and licensing",
+      "type": "absence",
+      "claim": "The roadmap record and MC1488847 name no meter for this feature.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: complete roadmap record and MC1488847 for metering; neither names a meter.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 41,
+      "where": "Cost and licensing",
+      "type": "absence",
+      "claim": "The roadmap record and MC1488847 name no charge for this feature.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: complete roadmap record and MC1488847 for charges; neither names a charge.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 42,
+      "where": "Scope; Open questions",
+      "type": "availability",
+      "claim": "Availability on a particular device make and model can lag Microsoft's feature release.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/rooms-release-note",
+      "quote": "There can be a delay between when features are released by Microsoft and when they become available on a device make and model.",
       "severity": null,
       "fix": null
     },
     {
       "n": 43,
-      "where": "front matter: licensing.notes; Risk assessment: Security & identity; Cost and licensing; Open questions",
-      "type": "absence",
-      "claim": "No separate feature licence or explicit Basic-versus-Pro entitlement for Android breakout participation is published.",
+      "where": "Open questions",
+      "type": "availability",
+      "claim": "Microsoft directs readers to their device manufacturer for an unavailable update's timing.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: Teams Rooms Android breakout rooms prerequisites license Basic Pro admin disable setting AllowBreakoutRooms; read rooms-licensing, rooms-release-note and teams-devices-feature-comparison; no feature-specific licence or explicit Basic/Pro entitlement found.",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/rooms-release-note",
+      "quote": "If an update isn't available on your device, check with your device manufacturer for information on when it might become available.",
       "severity": null,
       "fix": null
     },
     {
       "n": 44,
-      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
+      "where": "Scope",
       "type": "absence",
-      "claim": "No feature-specific price, charge or meter is published, and the roadmap and notice name none.",
+      "claim": "Microsoft has not documented additional prerequisites specific to Android breakout room participation as of December 2026.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Teams Rooms Android breakout room participation prerequisites administrator role disable device setting license price; read rooms-licensing, Android release notes, roadmap and MC1488847; no breakout-specific price, charge or meter found.",
+      "quote": "Searched: 'Teams Rooms Android breakout rooms prerequisites administrator role disable setting pricing Basic Pro'; 'Teams Rooms Android breakout rooms additional prerequisites admin role turn off participation price'. Read release notes, device comparison and licensing; no extra prerequisite found.",
       "severity": null,
       "fix": null
     },
@@ -512,65 +515,65 @@
       "n": 45,
       "where": "Scope",
       "type": "absence",
-      "claim": "Microsoft has not documented additional prerequisites specific to Android breakout-room participation beyond the stated update.",
+      "claim": "Microsoft has not documented an administrative role specific to Android breakout room participation as of December 2026.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Teams Rooms Android breakout room participation prerequisites administrator role disable device setting license price; read Android release notes, device feature comparison and Rooms licensing; no additional Android-breakout prerequisite found.",
+      "quote": "Searched: 'Teams Rooms Android breakout rooms additional prerequisites admin role turn off participation price'. Read rooms-release-note, rooms-licensing, device comparison and mtr-home-refresh; no Android breakout-specific administrative role found.",
       "severity": null,
       "fix": null
     },
     {
       "n": 46,
-      "where": "Scope",
-      "type": "absence",
-      "claim": "No administrative role specific to Android breakout-room participation is documented.",
+      "where": "controls[0]: governs, scope; Governance controls; rationale: risk",
+      "type": "applicability",
+      "claim": "The meeting policy controls breakout room availability for users assigned the policy.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: Teams Rooms Android breakout room participation prerequisites administrator role disable device setting license price; read Rooms release notes, device feature comparison and licensing; no Android-breakout-specific administrative role found.",
+      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmeetingpolicy?view=teams-ps",
+      "quote": "The Set-CsTeamsMeetingPolicy cmdlet allows administrators to update existing meeting policies that can be assigned to particular users to control Teams features related to meetings.\nSet to true to enable Breakout Rooms, set to false to disable the Breakout Rooms functionality.",
       "severity": null,
       "fix": null
     },
     {
       "n": 47,
-      "where": "controls[0].ui; Governance controls",
-      "type": "absence",
-      "claim": "No Teams admin center UI setting is documented for AllowBreakoutRooms.",
+      "where": "controls[0].api; Governance controls table",
+      "type": "command",
+      "claim": "MicrosoftTeams PowerShell supports Set-CsTeamsMeetingPolicy -Identity <policy name> -AllowBreakoutRooms $false to disable breakout rooms in that policy.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: \"AllowBreakoutRooms\" \"admin center\"; read settings-policies-reference, Set-CsTeamsMeetingPolicy and plan-meetings. The reference places AllowBreakoutRooms under PowerShell-only audio & video meeting policies; no UI path found.",
+      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmeetingpolicy?view=teams-ps",
+      "quote": "Module: MicrosoftTeams PowerShell module\nSet-CsTeamsMeetingPolicy\n[[-Identity] <XdsIdentity>]\n[-AllowBreakoutRooms <Boolean>]\nSet to true to enable Breakout Rooms, set to false to disable the Breakout Rooms functionality.",
       "severity": null,
       "fix": null
     },
     {
       "n": 48,
-      "where": "controls[0].api; Governance controls; rationale: risk",
-      "type": "command",
-      "claim": "MicrosoftTeams PowerShell supports Set-CsTeamsMeetingPolicy -Identity <policy name> -AllowBreakoutRooms $false to disable breakout rooms.",
+      "where": "controls[0].note; Governance guidance: Before rollout; Governance controls",
+      "type": "default",
+      "claim": "AllowBreakoutRooms has a default value of True.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmeetingpolicy?view=teams-ps",
-      "quote": "Set-CsTeamsMeetingPolicy\n[[-Identity] <XdsIdentity>]\n[-AllowBreakoutRooms <Boolean>]\nSet to true to enable Breakout Rooms, set to false to disable the Breakout Rooms functionality.",
+      "source": "https://learn.microsoft.com/microsoftteams/settings-policies-reference",
+      "quote": "| Parameter | Default | Description |\n| AllowBreakoutRooms | True | This setting enables the Breakout Rooms functionality. |",
       "severity": null,
       "fix": null
     },
     {
       "n": 49,
-      "where": "controls[0].scope; Governance guidance: Before rollout",
-      "type": "applicability",
-      "claim": "The meeting policy controls meeting features for the users to whom it is assigned.",
+      "where": "controls[0].note; Governance controls",
+      "type": "behaviour",
+      "claim": "Learn describes AllowBreakoutRooms as enabling the Breakout Rooms functionality.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmeetingpolicy?view=teams-ps",
-      "quote": "The Set-CsTeamsMeetingPolicy cmdlet allows administrators to update existing meeting policies that can be assigned to particular users to control Teams features related to meetings.",
+      "source": "https://learn.microsoft.com/microsoftteams/settings-policies-reference",
+      "quote": "| AllowBreakoutRooms | True | This setting enables the Breakout Rooms functionality. |",
       "severity": null,
       "fix": null
     },
     {
       "n": 50,
-      "where": "controls[0].note; Governance guidance: Before rollout; Governance controls",
-      "type": "default",
-      "claim": "AllowBreakoutRooms defaults to True and enables or disables Breakout Rooms functionality.",
+      "where": "controls[0].ui; controls[0].note; Governance controls",
+      "type": "absence",
+      "claim": "No Teams admin center UI setting is documented for AllowBreakoutRooms, which Learn lists as PowerShell-only.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmeetingpolicy?view=teams-ps",
-      "quote": "### -AllowBreakoutRooms\nSet to true to enable Breakout Rooms, set to false to disable the Breakout Rooms functionality.\n| Default value: | True |",
+      "source": null,
+      "quote": "Searched: 'AllowBreakoutRooms PowerShell-only Teams admin center breakout rooms policy'. Read settings-policies-reference: 'PowerShell-only audio & video meeting policies' includes AllowBreakoutRooms; checked Set-CsTeamsMeetingPolicy and plan-meetings. No UI control found.",
       "severity": null,
       "fix": null
     },
@@ -578,34 +581,45 @@
       "n": 51,
       "where": "Governance controls",
       "type": "behaviour",
-      "claim": "The settings reference lists AllowBreakoutRooms under PowerShell-only audio and video meeting policies.",
+      "claim": "Plan for Teams meetings lists breakout rooms as having No control for admins, unlike the documented PowerShell parameter.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/settings-policies-reference",
-      "quote": "**PowerShell-only audio & video meeting policies**\n| Parameter | Default | Description |\n| AllowBreakoutRooms | True | This setting enables the Breakout Rooms functionality. |",
+      "source": "https://learn.microsoft.com/microsoftteams/plan-meetings",
+      "quote": "| [Breakout rooms](https://support.microsoft.com/office/use-breakout-rooms-in-microsoft-teams-meetings-7de1f48a-da07-466c-a5ab-4ebace28e461) | No control | Can create and manage breakout rooms. |",
       "severity": null,
       "fix": null
     },
     {
       "n": 52,
-      "where": "Governance controls",
+      "where": "rationale: risk",
+      "type": "role",
+      "claim": "Teams Rooms on Android devices are moved only by meeting organisers.",
+      "status": "unsupported",
+      "source": null,
+      "quote": "Searched: 'Teams Rooms Android breakout room only organizers breakout room managers move participants'; '\"Teams Rooms\" \"breakout\" \"manager\"'. Read MC1488847, release notes and Learn breakoutrooms excerpts: organiser movement is stated, but exclusive organiser authority is not.",
+      "severity": "minor",
+      "fix": "In the risk rationale, replace 'moved only by meeting organisers' with 'moved by meeting organisers'. MC1488847 establishes that organisers can move the devices, not that no other meeting role can do so."
+    },
+    {
+      "n": 53,
+      "where": "rationale: risk",
       "type": "behaviour",
-      "claim": "The Plan for Teams meetings comparison says admins have No control over breakout rooms, unlike the cited PowerShell reference.",
+      "claim": "Breakout rooms are an existing Teams meeting feature being extended to Teams Rooms on Android.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/plan-meetings",
-      "quote": "| Feature | Admins | Organizers |\n| [Breakout rooms](https://support.microsoft.com/office/use-breakout-rooms-in-microsoft-teams-meetings-7de1f48a-da07-466c-a5ab-4ebace28e461) | No control | Can create and manage breakout rooms. |",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/rooms-release-note",
+      "quote": "**Breakout rooms support:** With breakout room support, Teams Rooms on Windows can be added to a breakout room as an attendee and moved in and out of the main room making it easy for breakout session coordination.",
       "severity": null,
       "fix": null
     }
   ],
   "precheck": {
-    "at": "2026-12-01T05:53:40.857Z",
+    "at": "2026-12-02T04:08:37.646Z",
     "summary": {
       "links": 8,
-      "unreachable": 4,
+      "unreachable": 0,
       "uiPaths": 0,
       "uiPathsWithMissingWords": 0,
       "apiCalls": 1,
-      "apiCallsNotOnPage": 1,
+      "apiCallsNotOnPage": 0,
       "roadmapDrift": 0
     },
     "linkChecks": [
@@ -621,8 +635,8 @@
       },
       {
         "url": "https://learn.microsoft.com/microsoftteams/rooms/teams-devices-feature-comparison",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/microsoftteams/rooms/rooms-release-note",
@@ -636,29 +650,29 @@
       },
       {
         "url": "https://learn.microsoft.com/microsoftteams/settings-policies-reference",
-        "ok": false,
-        "status": 429
-      },
-      {
-        "url": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmeetingpolicy?view=teams-ps",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/microsoftteams/plan-meetings",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmeetingpolicy?view=teams-ps",
+        "ok": true,
+        "status": 200
       }
     ],
     "controlChecks": [
       {
         "index": 0,
         "side": "api",
-        "governs": "Whether meeting organisers can use breakout rooms",
+        "governs": "Whether breakout rooms are available to users assigned the meeting policy",
         "docs": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmeetingpolicy?view=teams-ps",
-        "reachable": false,
+        "reachable": true,
         "token": "Set-CsTeamsMeetingPolicy",
-        "found": false
+        "found": true
       }
     ],
     "roadmapDrift": []
@@ -702,6 +716,12 @@
     },
     {
       "date": "2026-11-28",
+      "status": "verified",
+      "version": 5,
+      "model": "gpt-6.1-sol"
+    },
+    {
+      "date": "2026-12-01",
       "status": "verified",
       "version": 5,
       "model": "gpt-6.1-sol"

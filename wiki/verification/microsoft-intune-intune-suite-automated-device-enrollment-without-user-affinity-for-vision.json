@@ -1,0 +1,997 @@
+{
+  "slug": "microsoft-intune-intune-suite-automated-device-enrollment-without-user-affinity-for-vision",
+  "roadmapId": 468887,
+  "title": "Microsoft Intune: automated device enrollment without user affinity for Apple Vision Pro (visionOS) and Apple TV (tvOS)",
+  "status": "held",
+  "date": "2026-12-02",
+  "version": 1,
+  "model": "gpt-6.1-sol",
+  "engine": "copilot",
+  "attempts": 1,
+  "standard": "8d9ea11d6387",
+  "writerStandard": "09a7e0bf2292",
+  "verifierVerdict": "hold",
+  "notes": [],
+  "hold": {
+    "reason": "failed",
+    "since": "2026-12-02",
+    "reasons": [
+      "1 blocking finding (claim 49)"
+    ]
+  },
+  "counts": {
+    "claims": 71,
+    "confirmed": 68,
+    "unconfirmed": 2,
+    "contradicted": 1,
+    "blocker": 1,
+    "major": 1,
+    "minor": 1
+  },
+  "summary": "Hold: the briefing extends a documented tvOS configuration limit to visionOS without explicit supporting text. The licensing, enrollment paths and roadmap facts are supported, but the visionOS restriction needs narrowing and the blanket statement about automated actions should be removed.",
+  "claims": [
+    {
+      "n": 1,
+      "where": "front matter: status; What's changing; Open questions",
+      "type": "record",
+      "claim": "The roadmap status is In development.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"status\": \"In development\", \"statusKey\": \"in-development\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 2,
+      "where": "front matter: targetDate; What's changing; Open questions",
+      "type": "record",
+      "claim": "The roadmap target is February CY2026, which has passed by the run date.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"targetDate\": \"February CY2026\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 3,
+      "where": "front matter: previewDate",
+      "type": "record",
+      "claim": "The roadmap supplies no preview date.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"previewDate\": null",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 4,
+      "where": "front matter: releasePhase; What's changing",
+      "type": "record",
+      "claim": "The roadmap release phase is General Availability.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"releasePhase\": [\"General Availability\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 5,
+      "where": "front matter: clouds; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap lists Worldwide (Standard Multi-Tenant), GCC, GCC High and DoD.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\", \"GCC\", \"GCC High\", \"DoD\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 6,
+      "where": "front matter: platforms",
+      "type": "record",
+      "claim": "The roadmap platform field is iOS.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"platforms\": [\"iOS\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 7,
+      "where": "front matter: roadmapModified",
+      "type": "record",
+      "claim": "The roadmap record was modified on 2025-09-09T23:15:14.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"modified\": \"2025-09-09T23:15:14\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 8,
+      "where": "title; front matter: products; What's changing",
+      "type": "record",
+      "claim": "This Intune roadmap item concerns userless automated device enrollment for visionOS and tvOS with Intune Suite including Plan 2.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Support for visionOS and tvOS through automated device enrollment for userless enrollment with Microsoft Intune Suite including Intune Plan 2",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 9,
+      "where": "summary; What's changing; Why it matters",
+      "type": "behaviour",
+      "claim": "ADE is zero-touch enrollment for corporate-owned Apple devices purchased through Apple Business or Apple School Manager.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/intune/device-enrollment/apple/overview-automated-enrollment-apple",
+      "quote": "Automated device enrollment (ADE) is an Apple enrollment method for corporate-owned devices purchased through Apple Business or Apple School Manager.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 10,
+      "where": "title; summary; What's changing",
+      "type": "behaviour",
+      "claim": "The supported device families are Apple Vision Pro running visionOS and Apple TV running tvOS.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/intune/whats-new/in-development",
+      "quote": "Microsoft Intune will be adding support for userless automated device enrollment (ADE) for visionOS and tvOS devices, enabling you to enroll and manage Apple Vision Pro and Apple TV",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 11,
+      "where": "summary; What's changing; Risk assessment; Scope",
+      "type": "behaviour",
+      "claim": "tvOS and visionOS ADE support only userless enrollment without user affinity.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/intune/device-enrollment/apple/overview-automated-enrollment-apple",
+      "quote": "tvOS and visionOS support automated device enrollment without user affinity only. These platforms enroll using a userless provisioning model",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 12,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "Apple Setup Assistant completes device setup for these enrollments.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/intune/device-enrollment/apple/overview-automated-enrollment-apple",
+      "quote": "Device setup is completed through Apple Setup Assistant",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 13,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "Device-targeted management policies apply after enrollment.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/intune/device-enrollment/apple/overview-automated-enrollment-apple",
+      "quote": "device-targeted policies are applied after enrollment.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 14,
+      "where": "front matter: defaultState; summary; Why it matters; rationale: risk",
+      "type": "default",
+      "claim": "Enrollment is admin-opt-in because an administrator must configure and assign an enrollment policy first.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/intune/device-enrollment/apple/setup-automated-tv-os",
+      "quote": "You must assign an enrollment policy to your devices before the devices become active.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 15,
+      "where": "summary; licensing.notes; Cost and licensing; Scope; rationale: cost",
+      "type": "licensing",
+      "claim": "Microsoft Intune Plan 2 is required for tvOS and visionOS device management.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/intune/device-enrollment/apple/overview-automated-enrollment-apple",
+      "quote": "Microsoft Intune Plan 2 is required for tvOS and visionOS device management.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 16,
+      "where": "Cost and licensing",
+      "type": "licensing",
+      "claim": "Microsoft Intune Plan 1 is the minimum for iOS/iPadOS device management.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/intune/device-enrollment/apple/overview-automated-enrollment-apple",
+      "quote": "Microsoft Intune Plan 1 is the minimum requirement for iOS/iPadOS device management.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 17,
+      "where": "licensing.notes; Cost and licensing; rationale: cost",
+      "type": "licensing",
+      "claim": "Microsoft Intune Plan 2 is additive to Plan 1.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/intune/fundamentals/licensing",
+      "quote": "Microsoft Intune Plan 2: additive to Plan 1.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 18,
+      "where": "licensing.notes; Cost and licensing; Scope; Governance guidance; rationale: cost",
+      "type": "licensing",
+      "claim": "Microsoft Intune Suite includes Plan 2.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/intune/fundamentals/licensing",
+      "quote": "Microsoft Intune Suite: additive to Plan 1. Unifies advanced endpoint management and security capabilities. Includes Plan 2.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 19,
+      "where": "licensing.notes; Cost and licensing; Governance guidance",
+      "type": "licensing",
+      "claim": "The specialty device management page requires assigning a required license to Apple Vision Pro users.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/intune/device-management/specialty-devices",
+      "quote": "For specialty devices such as headsets and AR/VR devices, for example Apple Vision Pro, RealWear, and HTC devices, organizations must assign a required license to the users of these devices.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 20,
+      "where": "Cost and licensing; Open questions",
+      "type": "absence",
+      "claim": "The specialty device management page does not name Apple TV or settle its user-license assignment question.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Intune tvOS visionOS automated device enrollment Plan 2 user affinity. Opened specialty-devices and licensing in full and the ADE overview; specialty-devices names Vision Pro, RealWear, HTC, Teams Rooms and HoloLens, not Apple TV.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 21,
+      "where": "front matter: licensing.model; cost; rationale: cost",
+      "type": "licensing",
+      "claim": "The add-on licensing model and medium direct-cost rating reflect the additional Plan 2 entitlement.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/intune/fundamentals/licensing",
+      "quote": "Microsoft Intune Plan 2: additive to Plan 1.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 22,
+      "where": "controls[0].ui; Governance controls",
+      "type": "admin-path",
+      "claim": "The printed Intune admin center path reaches the tvOS restriction wizard's MDM enrollment control.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/intune/device-enrollment/create-platform-restrictions",
+      "quote": "Under Enrollment options, select Device platform restriction. ... tvOS restrictions ... Select Create restriction. ... On the Platform settings page ... MDM (Windows, macOS, iOS/iPadOS, tvOS, and visionOS)",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 23,
+      "where": "controls[0].note; Governance guidance",
+      "type": "admin-path",
+      "claim": "Use the visionOS restrictions tab for Apple Vision Pro and MDM Allow or Block to permit or prevent enrollment.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/intune/device-enrollment/create-platform-restrictions",
+      "quote": "visionOS restrictions ... MDM (Windows, macOS, iOS/iPadOS, tvOS, and visionOS): Select Allow to permit a platform to enroll, and Block to restrict it.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 24,
+      "where": "controls[0].api",
+      "type": "absence",
+      "claim": "No API operation for the tvOS or visionOS platform enrollment restriction was found.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Microsoft Graph tvOS visionOS enrollment platform restriction API platformBlocked. Read deviceEnrollmentPlatformRestrictionConfiguration and enrollmentRestrictionPlatformType beta references; neither documents a tvOS or visionOS restriction platform value.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 25,
+      "where": "controls[0].note; Scope; Governance controls",
+      "type": "role",
+      "claim": "The Intune Administrator role can create, edit, delete and reprioritize platform restrictions.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/intune/device-enrollment/create-platform-restrictions",
+      "quote": "To create device platform restrictions, you must be signed in as Intune Administrator ... This role can create, edit, delete, and reprioritize device platform restrictions.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 26,
+      "where": "Scope",
+      "type": "role",
+      "claim": "Other built-in Intune roles have read-only access to platform restrictions.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/intune/device-enrollment/create-platform-restrictions",
+      "quote": "All other built-in Intune roles have read-only access to device platform restrictions.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 27,
+      "where": "controls[0].note",
+      "type": "applicability",
+      "claim": "The default device platform restriction applies to all user and userless enrollments until a higher-priority policy is assigned.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/intune/device-enrollment/create-platform-restrictions",
+      "quote": "Intune applies the default policy to all user and userless enrollments until you assign a higher-priority policy.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 28,
+      "where": "controls[1].ui; Governance controls",
+      "type": "admin-path",
+      "claim": "The printed Intune admin center path reaches Locked enrollment in the new tvOS Enrollment policies wizard.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/intune/device-enrollment/apple/setup-automated-tv-os",
+      "quote": "Choose a token, and then select Enrollment policies. ... Select Create policy > tvOS. ... On the Device group tab ... On the Configuration settings tab, for Locked enrollment, select Yes or No.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 29,
+      "where": "controls[1].note; Governance controls",
+      "type": "admin-path",
+      "claim": "The visionOS wizard uses Create policies > visionOS rather than Create policy > tvOS.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/intune/device-enrollment/apple/setup-automated-vision-os",
+      "quote": "Select Create policies > visionOS.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 30,
+      "where": "What's changing; controls[1]; Governance guidance",
+      "type": "behaviour",
+      "claim": "Enabling Locked enrollment prevents users from removing the management profile and unenrolling the device.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/intune/device-enrollment/apple/setup-automated-vision-os",
+      "quote": "Locked enrollment disables visionOS settings that allow the management profile to be removed. If you enable locked enrollment, users won't be able to unenroll their device.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 31,
+      "where": "Risk assessment: Security & identity",
+      "type": "behaviour",
+      "claim": "Choosing No for Locked enrollment leaves profile-removal settings available.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/intune/device-enrollment/apple/setup-automated-tv-os",
+      "quote": "for Locked enrollment, select Yes or No. Locked enrollment disables tvOS settings that allow the management profile to be removed.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 32,
+      "where": "controls[1].api; Open questions",
+      "type": "absence",
+      "claim": "No documented API setting for Locked enrollment in the new tvOS or visionOS enrollment policies was found.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Microsoft Graph tvOS visionOS locked enrollment DCV2 configuration policy; site:learn.microsoft.com/graph tvOS lockedEnrollment; visionOS lockedEnrollment. Read depTvOSEnrollmentProfile, depVisionOSEnrollmentProfile and visionOS create references; no locking property is documented.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 33,
+      "where": "controls[1].note; Why it matters; Risk assessment",
+      "type": "behaviour",
+      "claim": "Changes to an existing enrollment policy take effect on assigned devices only after factory reset and reactivation.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/intune/device-enrollment/apple/setup-automated-tv-os",
+      "quote": "If you make changes to an existing enrollment policy, the new settings won't take effect on assigned devices until devices are reset back to factory settings and reactivated.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 34,
+      "where": "summary; controls[1].note; What's changing",
+      "type": "applicability",
+      "claim": "An administrator creates a platform enrollment policy within an enrollment program token.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/intune/device-enrollment/apple/setup-automated-tv-os",
+      "quote": "Choose Enrollment program tokens. ... Choose a token, and then select Enrollment policies. ... Select Create policy > tvOS.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 35,
+      "where": "controls[2].ui; controls[2].note; Governance guidance",
+      "type": "admin-path",
+      "claim": "The printed path reaches Set Default Policy for the selected token, whose default applies to devices enrolling with that token.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/intune/device-enrollment/apple/setup-automated-vision-os",
+      "quote": "Select an enrollment token. ... Select Set Default Policy. ... From here, Intune applies the policy to all devices that enroll with the selected enrollment token.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 36,
+      "where": "controls[2].api",
+      "type": "command",
+      "claim": "The beta enrollmentProfile reference documents the printed POST setDefaultProfile action, as qualified in the row note.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/api/intune-enrollment-enrollmentprofile-setdefaultprofile?view=graph-rest-beta",
+      "quote": "POST https://graph.microsoft.com/beta/deviceManagement/depOnboardingSettings/{depOnboardingSettingId}/enrollmentProfiles/{enrollmentProfileId}/setDefaultProfile",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 37,
+      "where": "controls[2].note; Governance controls",
+      "type": "behaviour",
+      "claim": "The tvOS enrollment profile reference explicitly says that the type will not support operations, explaining the caveat on the generic Graph action.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/api/resources/intune-enrollment-deptvosenrollmentprofile?view=graph-rest-beta",
+      "quote": "This entity type will only be used as a navigation property to fetch the display name of the profile while getting the exitsing depOnboardingSetting entity, it won't support any operations",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 38,
+      "where": "controls[3].ui",
+      "type": "admin-path",
+      "claim": "Tenant administration > Roles > All roles > Create > Basics > Permissions is the custom-role permissions path in the Intune admin center.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/intune/fundamentals/role-based-access-control/create-custom-role",
+      "quote": "choose Tenant administration > Roles > All roles > Create. ... On the Basics page ... On the Permissions page, choose the permissions you want to use with this role.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 39,
+      "where": "controls[3].api; controls[3].note",
+      "type": "command",
+      "claim": "POST /v1.0/deviceManagement/roleDefinitions creates an Intune role with the rolePermissions property setting its allowed permissions.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/api/intune-rbac-roledefinition-create?view=graph-rest-1.0",
+      "quote": "POST https://graph.microsoft.com/v1.0/deviceManagement/roleDefinitions ... rolePermissions ... List of Role Permissions this role is allowed to perform.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 40,
+      "where": "controls[3].governs; Scope; Governance guidance",
+      "type": "role",
+      "claim": "Enrollment programs permissions control ADE profile creation, updates and assignment, and Apple enrollment-token tasks.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/intune/fundamentals/role-based-access-control/create-custom-role",
+      "quote": "Enrollment programs | Assign profile | Assign profiles for Automated Device Enrollment, Apple School Manager, Apple Business Manager, Apple Configurator, or Windows Autopilot.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 41,
+      "where": "controls[3].note",
+      "type": "role",
+      "claim": "Selecting an enrollment-time device group requires the enrollment time device membership assignment permission in a custom RBAC role under Enrollment programs.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/intune/device-enrollment/apple/setup-automated-vision-os",
+      "quote": "To configure this setting, you must have the enrollment time device membership assignment permission in a custom RBAC role (under Enrollment programs).",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 42,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "The enrollment policy optionally selects a static Microsoft Entra security group for enrollment-time grouping.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/intune/device-enrollment/apple/setup-automated-vision-os",
+      "quote": "On the Device group tab, optionally select a Microsoft Entra security group to use for enrollment time grouping. ... Only static Microsoft Entra security groups are available for selection.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 43,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "Await final configuration can pause the device at the end of Setup Assistant while device configuration policies start installing.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/intune/device-enrollment/apple/setup-automated-tv-os",
+      "quote": "Just before the home screen loads, Setup Assistant pauses and lets Intune check in with the device. ... Only device configuration policies start installing during the awaiting final configuration screen.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 44,
+      "where": "What's changing",
+      "type": "default",
+      "claim": "Yes is the default Await final configuration setting for new enrollment policies.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/intune/device-enrollment/apple/setup-automated-tv-os",
+      "quote": "Yes is the default setting for new enrollment policies.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 45,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "The enrollment policy configures the department name displayed during activation.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/intune/device-enrollment/apple/setup-automated-vision-os",
+      "quote": "Department | Appears when users tap About Configuration during activation.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 46,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "The enrollment policy configures the department phone displayed during activation.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/intune/device-enrollment/apple/setup-automated-vision-os",
+      "quote": "Department Phone | Appears when users tap the Need Help button during activation.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 47,
+      "where": "What's changing; Why it matters; Risk assessment; Scope; Governance guidance; rationale: risk",
+      "type": "behaviour",
+      "claim": "Intune compliance policies are not supported for these ADE enrollments.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/intune/device-enrollment/apple/setup-automated-vision-os",
+      "quote": "Compliance policies aren't supported.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 48,
+      "where": "What's changing; Why it matters; Scope; Governance guidance",
+      "type": "behaviour",
+      "claim": "Only custom configuration profiles uploaded through the settings catalog are supported for tvOS.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/intune/device-enrollment/apple/setup-automated-tv-os",
+      "quote": "Only custom configuration profiles uploaded through the settings catalog are supported for tvOS.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 49,
+      "where": "What's changing; Why it matters; Scope: Out of scope; Governance guidance: Before rollout",
+      "type": "behaviour",
+      "claim": "visionOS configuration is limited to custom profiles uploaded through the settings catalog.",
+      "status": "unsupported",
+      "source": null,
+      "quote": "Searched: Intune visionOS custom configuration profiles settings catalog supported; visionOS Only custom profiles. Read both setup pages and settings-catalog. The visionOS article's limitation explicitly says tvOS; the catalog confirms visionOS file import, not exclusivity.",
+      "severity": "blocker",
+      "fix": "Qualify the exclusive configuration limit as tvOS-only wherever it appears. Use 'For tvOS, only custom configuration profiles uploaded through the settings catalog are supported.' Remove the assertion that other visionOS configuration is out of scope and do not apply the tvOS-only premise to both fleets."
+    },
+    {
+      "n": 50,
+      "where": "What's changing; Risk assessment: Change & support",
+      "type": "behaviour",
+      "claim": "Hardware inventory currently reports storage capacity as 0 for ADE-enrolled tvOS devices.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/intune/device-enrollment/apple/setup-automated-tv-os",
+      "quote": "In the admin center, hardware inventory for tvOS devices enrolled through ADE currently shows the storage capacity value as 0.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 51,
+      "where": "What's changing; Risk assessment: Change & support",
+      "type": "behaviour",
+      "claim": "Hardware inventory currently reports storage capacity as 0 for ADE-enrolled visionOS devices.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/intune/device-enrollment/apple/setup-automated-vision-os",
+      "quote": "In the admin center, hardware inventory for visionOS devices enrolled through ADE currently shows the storage capacity value as 0.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 52,
+      "where": "What's changing; Scope",
+      "type": "availability",
+      "claim": "The in-development note says support will require tvOS 26 and later or visionOS 26 and later.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/intune/whats-new/in-development",
+      "quote": "Support will require tvOS 26 and later or visionOS 26 and later.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 53,
+      "where": "What's changing; Governance guidance",
+      "type": "admin-path",
+      "claim": "The in-development note places enrolled tvOS and visionOS devices under Apple mobile alongside iOS and iPadOS devices.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/intune/whats-new/in-development",
+      "quote": "Enrolled visionOS and tvOS devices will appear alongside iOS and iPadOS devices in the Intune admin center within Apple mobile and can be filtered.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 54,
+      "where": "What's changing; Open questions",
+      "type": "behaviour",
+      "claim": "Learn already publishes setup instructions while its in-development note still says Intune will be adding the capability.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/intune/whats-new/in-development",
+      "quote": "Microsoft Intune will be adding support for userless automated device enrollment (ADE) for visionOS and tvOS devices",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 55,
+      "where": "What's changing",
+      "type": "date",
+      "claim": "The Setup Assistant screen announcement is under the week of July 27, 2026, service release 2607.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/intune/whats-new/",
+      "quote": "Week of July 27, 2026 (Service release 2607) ... Device enrollment ... Skip Setup Assistant screens for tvOS and visionOS enrollment",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 56,
+      "where": "What's changing; Open questions",
+      "type": "behaviour",
+      "claim": "The 2607 announcement documents showing or hiding tvOS and visionOS ADE Setup Assistant screens.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/intune/whats-new/",
+      "quote": "Microsoft Intune now supports hiding or showing new Setup Assistant screens during automated device enrollment (ADE) for tvOS and visionOS devices.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 57,
+      "where": "Risk assessment: Data exposure",
+      "type": "default",
+      "claim": "The announced Setup Assistant screens are shown by default.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/intune/whats-new/",
+      "quote": "you can choose which screens, such as Apple ID, Diagnostics Data, and Location Services, appear during setup. By default, these screens are shown.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 58,
+      "where": "Risk assessment: Data exposure",
+      "type": "behaviour",
+      "claim": "The visionOS Apple ID Setup Assistant screen lets users sign in with an Apple ID and use iCloud.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/intune/device-enrollment/apple/setup-automated-vision-os",
+      "quote": "Shows the Apple ID setup pane, which gives users the option to sign in with their Apple ID and use iCloud. For visionOS 26 and later.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 59,
+      "where": "Scope: Devices",
+      "type": "behaviour",
+      "claim": "Enrollment prerequisites call for new or wiped devices added to Apple Business or Apple School Manager.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/intune/device-enrollment/apple/overview-automated-enrollment-apple",
+      "quote": "New or wiped corporate-owned devices added to Apple Business or Apple School Manager.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 60,
+      "where": "Scope: Tenant prerequisites; Cost and licensing",
+      "type": "behaviour",
+      "claim": "Administrators need access to Apple Business or Apple School Manager.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/intune/device-enrollment/apple/setup-automated-tv-os",
+      "quote": "Access to Apple Business portal or Apple School Manager portal.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 61,
+      "where": "Scope: Tenant prerequisites; Cost and licensing",
+      "type": "behaviour",
+      "claim": "An active Apple ADE token, a .p7m file, is required.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/intune/device-enrollment/apple/setup-automated-tv-os",
+      "quote": "An active Apple token (.p7m file).",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 62,
+      "where": "Scope: Tenant prerequisites; Cost and licensing",
+      "type": "behaviour",
+      "claim": "An Apple MDM push certificate in Intune is required.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/intune/device-enrollment/apple/setup-automated-vision-os",
+      "quote": "An Apple MDM push certificate in Intune.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 63,
+      "where": "Why it matters; Governance guidance",
+      "type": "behaviour",
+      "claim": "Microsoft advises wiping devices before enrollment to restore their out-of-box state.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/intune/device-enrollment/apple/setup-automated-tv-os",
+      "quote": "Wipe all devices prior to enrollment to return them to an out-of-box state.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 64,
+      "where": "summary; Why it matters; Governance guidance",
+      "type": "behaviour",
+      "claim": "A device synced from Apple without an assigned enrollment policy fails enrollment when turned on for setup.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/intune/device-enrollment/apple/setup-automated-vision-os",
+      "quote": "If a device you synced from Apple isn't assigned an enrollment policy and someone turns it on to set it up, enrollment fails.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 65,
+      "where": "Risk assessment; Governance guidance; Governance controls",
+      "type": "behaviour",
+      "claim": "Blocking tvOS or visionOS in the default All Users platform restriction causes ADE to fail with Invalid Profile.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/intune/device-enrollment/apple/setup-automated-vision-os",
+      "quote": "doesn't have the default All Users policy set to block the visionOS platform. This setting causes automated enrollment to fail and your device shows as Invalid Profile, regardless of user attestation.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 66,
+      "where": "Governance controls",
+      "type": "applicability",
+      "claim": "Microsoft recommends blocking only personally owned devices to permit company-managed devices to enroll.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/intune/device-enrollment/apple/setup-automated-tv-os",
+      "quote": "To permit enrollment only by company-managed devices, block only personally owned devices, which permits corporate devices to enroll.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 67,
+      "where": "Governance controls; Open questions",
+      "type": "absence",
+      "claim": "The beta platform restriction reference lists no tvOS or visionOS platform type, and the UI article lists no OS-version ranges for those platforms.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Microsoft Graph tvOS visionOS enrollment platform restriction API platformBlocked. Read the beta restriction resource and enum, and create-platform-restrictions: enum omits both platforms; Allow min/max range is listed only for Android, Windows and iOS/iPadOS.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 68,
+      "where": "Governance controls; Open questions",
+      "type": "behaviour",
+      "claim": "The tvOS profile reference points to DCV2 Graph calls without identifying the calls for the new enrollment policy settings.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/api/resources/intune-enrollment-deptvosenrollmentprofile?view=graph-rest-beta",
+      "quote": "it won't support any operations, as the new entity is supported in device configuration(DCV2) graph calls",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 69,
+      "where": "Open questions: Setup Assistant screens",
+      "type": "behaviour",
+      "claim": "The setup articles state that Setup Assistant screens cannot be configured while their screen references say they can be shown or hidden.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/intune/device-enrollment/apple/setup-automated-vision-os",
+      "quote": "Setup Assistant screens can't be configured in enrollment policies. ... You can show or hide these screens on supported devices during enrollment.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 70,
+      "where": "Risk assessment: Autonomy & actions",
+      "type": "behaviour",
+      "claim": "No automated action runs on these devices beyond administrator-assigned policies.",
+      "status": "unsupported",
+      "source": null,
+      "quote": "Searched: Intune tvOS visionOS enrollment automated actions policies assigns; tvOS visionOS no automated actions Intune. Read ADE overview, setup articles and in-development enrollment excerpt; they describe provisioning and remote actions, not this exhaustive exclusion.",
+      "severity": "major",
+      "fix": "Replace the bullet with 'The feature adds an enrollment route.' Remove the unsupported exclusion of all other automated actions."
+    },
+    {
+      "n": 71,
+      "where": "Governance guidance: Before rollout",
+      "type": "consistency",
+      "claim": "The checklist tells administrators to decide which settings catalog configuration profiles devices receive, but the controls table has no configuration-profile row.",
+      "status": "contradicted",
+      "source": "page",
+      "quote": "Decide which custom configuration profiles each device type gets through the settings catalog ... Table rows cover platform restriction, Locked enrollment, default enrollment policy and custom-role permissions.",
+      "severity": "minor",
+      "fix": "The Before rollout configuration-profile step has no matching controls row. Remove this checklist bullet; the configuration discussion can remain in the body, narrowed as specified for tvOS."
+    }
+  ],
+  "precheck": {
+    "at": "2026-12-02T04:08:39.101Z",
+    "summary": {
+      "links": 14,
+      "unreachable": 0,
+      "uiPaths": 4,
+      "uiPathsWithMissingWords": 0,
+      "apiCalls": 2,
+      "apiCallsNotOnPage": 0,
+      "roadmapDrift": 0
+    },
+    "linkChecks": [
+      {
+        "url": "https://www.microsoft.com/microsoft-365/roadmap?id=468887",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/intune/device-enrollment/apple/overview-automated-enrollment-apple",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/intune/device-enrollment/apple/setup-automated-tv-os",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/intune/device-enrollment/apple/setup-automated-vision-os",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/intune/device-enrollment/create-platform-restrictions",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/intune/fundamentals/licensing",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/intune/device-management/specialty-devices",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/intune/whats-new/in-development",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/intune/whats-new/",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/graph/api/resources/intune-enrollment-deptvosenrollmentprofile?view=graph-rest-beta",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/graph/api/resources/intune-onboarding-deviceenrollmentplatformrestrictionconfiguration?view=graph-rest-beta",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/graph/api/intune-enrollment-enrollmentprofile-setdefaultprofile?view=graph-rest-beta",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/intune/fundamentals/role-based-access-control/create-custom-role",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/graph/api/intune-rbac-roledefinition-create?view=graph-rest-1.0",
+        "ok": true,
+        "status": 200
+      }
+    ],
+    "controlChecks": [
+      {
+        "index": 0,
+        "side": "ui",
+        "governs": "Whether tvOS or visionOS devices may enrol in Intune at all",
+        "docs": "https://learn.microsoft.com/intune/device-enrollment/create-platform-restrictions",
+        "reachable": true,
+        "segments": [
+          "Devices",
+          "Device onboarding",
+          "Enrollment",
+          "Enrollment options",
+          "Device platform restriction",
+          "tvOS restrictions",
+          "Create restriction",
+          "Basics",
+          "Platform settings",
+          "MDM"
+        ],
+        "missing": []
+      },
+      {
+        "index": 1,
+        "side": "ui",
+        "governs": "Whether device users can remove the management profile (Locked enrollment) in a tvOS or visionOS enrollment policy",
+        "docs": "https://learn.microsoft.com/intune/device-enrollment/apple/setup-automated-tv-os",
+        "reachable": true,
+        "segments": [
+          "Devices",
+          "Device onboarding",
+          "Enrollment",
+          "Apple mobile",
+          "Enrollment program tokens",
+          "token",
+          "Enrollment policies",
+          "Create policy",
+          "tvOS",
+          "Basics",
+          "Device group",
+          "Configuration settings",
+          "Locked enrollment"
+        ],
+        "missing": []
+      },
+      {
+        "index": 2,
+        "side": "ui",
+        "governs": "Which enrollment policy a token applies by default to devices synced from Apple",
+        "docs": "https://learn.microsoft.com/intune/device-enrollment/apple/setup-automated-vision-os",
+        "reachable": true,
+        "segments": [
+          "Devices",
+          "Device onboarding",
+          "Enrollment",
+          "Apple mobile",
+          "Enrollment program tokens",
+          "token",
+          "Set Default Policy"
+        ],
+        "missing": []
+      },
+      {
+        "index": 2,
+        "side": "api",
+        "governs": "Which enrollment policy a token applies by default to devices synced from Apple",
+        "docs": "https://learn.microsoft.com/graph/api/intune-enrollment-enrollmentprofile-setdefaultprofile?view=graph-rest-beta",
+        "reachable": true,
+        "token": "/beta/deviceManagement/depOnboardingSettings",
+        "found": true
+      },
+      {
+        "index": 3,
+        "side": "ui",
+        "governs": "Which enrolment permissions a custom Intune role grants, such as Enrollment programs create, update and assign profile",
+        "docs": "https://learn.microsoft.com/intune/fundamentals/role-based-access-control/create-custom-role",
+        "reachable": true,
+        "segments": [
+          "Tenant administration",
+          "Roles",
+          "All roles",
+          "Create",
+          "Basics",
+          "Permissions"
+        ],
+        "missing": []
+      },
+      {
+        "index": 3,
+        "side": "api",
+        "governs": "Which enrolment permissions a custom Intune role grants, such as Enrollment programs create, update and assign profile",
+        "docs": "https://learn.microsoft.com/graph/api/intune-rbac-roledefinition-create?view=graph-rest-1.0",
+        "reachable": true,
+        "token": "/v1.0/deviceManagement/roleDefinitions",
+        "found": true
+      }
+    ],
+    "roadmapDrift": []
+  },
+  "history": []
+}

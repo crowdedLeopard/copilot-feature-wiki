@@ -79,7 +79,7 @@ controls:
     note: "AI Administrator or Viva Insights Administrator. Default is 10 and the value must be at least five. Tenants with a Viva Insights licence use the Viva Insights privacy settings instead."
 confidence: "medium"
 created: "2026-11-23"
-updated: "2026-11-23"
+updated: "2026-12-02"
 roadmapModified: "2026-09-01T22:59:38"
 changes:
   - date: "2026-11-23"
@@ -94,26 +94,30 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 79 statements confirmed"
   - date: "2026-12-02"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 2 of 73 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 2
+  - date: "2026-12-02"
+    note: "Corrected after verification: Learn's GCC-H table now lists Copilot Chat metrics as supported, and the after-rollout review step is narrowed to web app access."
+  - date: "2026-12-02"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 86 statements confirmed"
+version: 3
 verification:
-  status: "held"
+  status: "verified"
   date: "2026-12-02"
-  version: 2
+  version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 73
-  confirmed: 71
+  claims: 86
+  confirmed: 86
   unconfirmed: 0
-  contradicted: 2
-  attempts: 1
-  hash: "42f43e2da2523b419588c7c3aface6ae"
+  contradicted: 0
+  attempts: 0
+  hash: "314b69d1d17aef1f8b26f95a23c2db4b"
 ---
 
 ## What's changing
 
 The roadmap item states that Microsoft Viva Insights and Copilot Analytics are coming to Microsoft 365 Government Community Cloud High (GCC High). It describes privacy-protected, role-based analytics on Microsoft 365 Copilot adoption, usage and impact, and behavioural insights on how employees collaborate. The record lists the release phase as General Availability, the platform as Web, the status as In development and the target as September CY2026. That month has passed at the time of writing (23 November 2026) and the status is still In development.
 
-Microsoft Learn already has a feature table for GCC High, which it abbreviates GCC-H. It lists the Copilot Dashboard Adoption, Impact and Learning pages as available, with partial support for some adoption metrics and Copilot Chat metrics. It lists the Agent Dashboard, the Consumption Dashboard and metric exports as not supported in GCC-H. The advanced analysis features (Create analysis, Reports page, Data hub) are listed as supported, and Publish reports as partial. The page says it reflects availability known at the time of publication.
+Microsoft Learn already has a feature table for GCC High, which it abbreviates GCC-H. It lists the Copilot Dashboard Adoption, Impact and Learning pages as available, with partial support for some adoption metrics; Copilot Chat metrics are listed as supported. It lists the Agent Dashboard, the Consumption Dashboard and metric exports as not supported in GCC-H. The advanced analysis features (Create analysis, Reports page, Data hub) are listed as supported, and Publish reports as partial. The page says it reflects availability known at the time of publication.
 
 Two Microsoft pages disagree. The Learn overview of Copilot in Viva says the Microsoft Copilot Dashboard is currently not available for Microsoft's U.S. Government clouds, while the environments table lists its Adoption and Impact pages as available in GCC-H. This briefing reports both; the roadmap item is still In development, so check your tenant before telling leaders the dashboards are live.
 
@@ -168,7 +172,7 @@ What is available differs by feature: see the GCC-H column of Learn's supported 
 - Tell leaders which pages Learn lists as not supported in GCC-H, such as the Agent Dashboard.
 
 ### After rollout
-- Review who holds access to the web app and who holds the Viva Insights Administrator role.
+- Review who holds access to the web app.
 - Re-read the supported environments page and Message center after each change, because Microsoft says recently released capabilities might not yet be reflected there.
 - Reconfirm licences once Microsoft's G5 requirement lapses in mid-November to early December 2026.
 
@@ -200,12 +204,4 @@ The settings page also describes a unified exclusion list managed with VFAM or P
 risk: Medium. The dashboards analyse employee collaboration and Copilot usage data, but VFAM access and exclusion-list policies are documented as unavailable in GCC High; Microsoft has not stated how the features arrive in GCC High.
 cost: Medium. Learn says GCC High tenants need a Microsoft 365 G5 licence plus a Microsoft 365 Copilot licence for Copilot Analytics, with the G5 requirement due to end mid-November to early December 2026; no price is published on the pages read.
 impact: Medium. Leaders, analysts and admins use the dashboards, while Copilot-licensed employees become part of the measured population; most other users do not see a change.
--->
-
-<!-- verifier-findings (2026-12-02, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] What's changing, second paragraph / availability: The environments table lists partial GCC-H support for Copilot Chat metrics. | Found: | Copilot Chat metrics | Yes | Yes | Yes | | Fix: Replace 'with partial support for some adoption metrics and Copilot Chat metrics' with 'with partial support for some adoption metrics; Copilot Chat metrics are listed as supported'. The GCC-H column at https://learn.microsoft.com/viva/insights/advanced/setup-maint/supported-environments now says Yes for Copilot Chat metrics. | Source: https://learn.microsoft.com/viva/insights/advanced/setup-maint/supported-environments
-These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [contradicted, minor] Governance guidance: After rollout, first bullet / consistency: The checklist tells readers to review Viva Insights Administrator role holders, but the controls table has no role-assignment row. | Found: Review who holds access to the web app and who holds the Viva Insights Administrator role. The table contains only web-app access and minimum group size controls. | Fix: Narrow the checklist bullet to 'Review who holds access to the web app.' This removes the unmatched role-control directive without adding a control row.
 -->

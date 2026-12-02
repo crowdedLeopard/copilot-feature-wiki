@@ -1,0 +1,981 @@
+{
+  "slug": "microsoft-power-platform-governance-and-administration-export-monitor-metrics-via-api-or-p",
+  "roadmapId": 581784,
+  "title": "Power Platform Monitor: export daily metrics in OpenTelemetry format through the Power Platform API",
+  "status": "verified",
+  "date": "2026-12-02",
+  "version": 1,
+  "model": "gpt-6.1-sol",
+  "engine": "copilot",
+  "attempts": 0,
+  "standard": "8d9ea11d6387",
+  "writerStandard": "09a7e0bf2292",
+  "verifierVerdict": "pass",
+  "notes": [],
+  "hold": null,
+  "counts": {
+    "claims": 78,
+    "confirmed": 78,
+    "unconfirmed": 0,
+    "contradicted": 0,
+    "blocker": 0,
+    "major": 0,
+    "minor": 0
+  },
+  "summary": "The briefing is supported by the roadmap record and Microsoft documentation. The control paths and role-assignment API are documented, and the page appropriately distinguishes the preview from roadmap targets and reports the conflicting retention windows.",
+  "claims": [
+    {
+      "n": 1,
+      "where": "front matter: status; What's changing",
+      "type": "record",
+      "claim": "The roadmap status is In development.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"status\": \"In development\", \"statusKey\": \"in-development\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 2,
+      "where": "front matter: targetDate; What's changing; Governance guidance",
+      "type": "record",
+      "claim": "General availability is targeted for February CY2027.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"targetDate\": \"February CY2027\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 3,
+      "where": "front matter: previewDate; What's changing",
+      "type": "record",
+      "claim": "Preview is targeted for November CY2026.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"previewDate\": \"November CY2026\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 4,
+      "where": "front matter: releasePhase",
+      "type": "record",
+      "claim": "The record lists General Availability and Preview release phases.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"releasePhase\": [\"General Availability\", \"Preview\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 5,
+      "where": "front matter: clouds; Scope",
+      "type": "record",
+      "claim": "The roadmap lists Worldwide (Standard Multi-Tenant).",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 6,
+      "where": "front matter: platforms; Scope",
+      "type": "record",
+      "claim": "The roadmap platform is Web.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"platforms\": [\"Web\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 7,
+      "where": "front matter: products",
+      "type": "record",
+      "claim": "The record associates the feature with Microsoft Power Platform governance and administration and Microsoft 365 admin center.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"products\": [\"Microsoft Power Platform governance and administration\", \"Microsoft 365 admin center\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 8,
+      "where": "title; summary; What's changing",
+      "type": "behaviour",
+      "claim": "The Power Platform API export returns Monitor daily metric aggregates in OpenTelemetry Protocol JSON.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/monitoring/monitor-data-export",
+      "quote": "Use this endpoint to retrieve daily metric aggregates for Power Platform resources in OpenTelemetry Protocol JSON (OTLP JSON) format.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 9,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "Monitor is the operational-health area of the Power Platform admin center for apps, flows and agents.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/monitoring/monitoring-overview",
+      "quote": "Your organization can use the Monitor area of the Power Platform admin center to measure and improve operational health metrics of resources that are built or deployed. Those resources include apps, flows, and agents.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 10,
+      "where": "summary; What's changing; Risk assessment",
+      "type": "availability",
+      "claim": "Learn documents the export API as preview in prerelease documentation.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/monitoring/monitor-data-export",
+      "quote": "[This article is prerelease documentation and is subject to change.]\n\nThe Monitor metrics export API (preview) is a REST endpoint in the Power Platform API.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 11,
+      "where": "What's changing",
+      "type": "command",
+      "claim": "The documented export call is POST https://api.powerplatform.com/monitoringhub/environments/{environmentId}/resourceType/{resourceType}/resourceSubType/{resourceSubType}/exports/metrics?api-version=1.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/monitoring/monitor-data-export",
+      "quote": "POST https://api.powerplatform.com/monitoringhub/environments/{environmentId}/resourceType/{resourceType}/resourceSubType/{resourceSubType}/exports/metrics?api-version=1",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 12,
+      "where": "What's changing; Risk assessment",
+      "type": "behaviour",
+      "claim": "Microsoft describes the printed route template as draft.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/monitoring/monitor-data-export",
+      "quote": "The current draft route template is:",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 13,
+      "where": "What's changing; Risk assessment; Governance guidance",
+      "type": "behaviour",
+      "claim": "The draft pagination contract uses the x-ms-continuation HTTP header.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/monitoring/monitor-data-export",
+      "quote": "The draft paging contract uses the x-ms-continuation HTTP header. Keep the route and JSON body unchanged throughout a paging sequence.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 14,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "Each request covers one environment.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/monitoring/monitor-data-export",
+      "quote": "One environment per request. Copy the ID, not the display name.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 15,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "Each request covers one product/type pair.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/monitoring/monitor-data-export",
+      "quote": "Each request requires one environment, one product/type pair, and 1–10 explicit resource IDs.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 16,
+      "where": "What's changing; Governance guidance",
+      "type": "behaviour",
+      "claim": "Each request accepts 1 to 10 explicit resource IDs.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/monitoring/monitor-data-export",
+      "quote": "Supply 1–10 distinct IDs. Every resource must belong to the selected environment and product/type.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 17,
+      "where": "What's changing; Governance guidance",
+      "type": "behaviour",
+      "claim": "Microsoft says to split larger resource lists into batches of at most 10.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/monitoring/monitor-data-export",
+      "quote": "For more than 10 resources, divide the explicit resource list into batches of at most 10.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 18,
+      "where": "What's changing; Scope",
+      "type": "availability",
+      "claim": "Supported Power Apps resources include canvas, model-driven and code apps.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/monitoring/monitor-data-export",
+      "quote": "| Power Apps | Canvas apps, model-driven apps, and code apps | `PowerApp` | `CanvasApp`, `ModelApp`, `CodeApp` |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 19,
+      "where": "What's changing; Scope",
+      "type": "availability",
+      "claim": "Supported Power Automate resources include cloud and desktop flows.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/monitoring/monitor-data-export",
+      "quote": "| Power Automate | Cloud flows and desktop flows | `PowerAutomate` | `CloudFlow` and `DesktopFlow` |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 20,
+      "where": "What's changing; Scope",
+      "type": "availability",
+      "claim": "Copilot Studio agents are supported resources.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/monitoring/monitor-data-export",
+      "quote": "| Microsoft Copilot Studio | Agents | `CopilotStudio` | `Agent` |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 21,
+      "where": "What's changing; Scope",
+      "type": "availability",
+      "claim": "The Microsoft 365 admin page documents metrics export for Copilot Managed Runtime apps.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/admin/manage/apps/monitor-export-metrics",
+      "quote": "Use this endpoint to retrieve daily metric aggregates for Copilot Managed Runtime apps in OpenTelemetry Protocol JSON (OTLP JSON) format.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 22,
+      "where": "What's changing",
+      "type": "command",
+      "claim": "The Copilot Managed Runtime documentation uses the same export endpoint with the MicrosoftApp/App product/type pair.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/admin/manage/apps/monitor-export-metrics",
+      "quote": "POST https://api.powerplatform.com/monitoringhub/environments/{environmentId}/resourceType/MicrosoftApp/resourceSubType/App/exports/metrics?api-version=1",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 23,
+      "where": "What's changing; Risk assessment; rationale: risk",
+      "type": "behaviour",
+      "claim": "The exported measurements are aggregates rather than individual sessions, runs or raw events.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/monitoring/monitor-data-export",
+      "quote": "Contains aggregate measurements, not individual app sessions, flow runs, or raw events.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 24,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "App open success rate is an exportable metric.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/monitoring/monitor-data-export",
+      "quote": "| Canvas app | App open success rate | `powerapps.app_launch` |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 25,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "Cloud flow run count is an exportable metric.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/monitoring/monitor-data-export",
+      "quote": "| Cloud flow | Cloud flow run count | `cloudflow.runCount` |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 26,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "The API does not export logs.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/monitoring/monitor-data-export",
+      "quote": "This metrics API doesn't export logs, recommendation text, or triggered-alert records.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 27,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "The API does not export recommendation text.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/monitoring/monitor-data-export",
+      "quote": "This metrics API doesn't export logs, recommendation text, or triggered-alert records.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 28,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "The API does not export triggered-alert records.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/monitoring/monitor-data-export",
+      "quote": "This metrics API doesn't export logs, recommendation text, or triggered-alert records.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 29,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "The export has no hourly data.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/monitoring/monitor-data-export",
+      "quote": "Exports contain daily metric aggregates only. They don't contain real-time, hourly, or current-day data.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 30,
+      "where": "What's changing; Scope",
+      "type": "behaviour",
+      "claim": "The export has no current-day data.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/monitoring/monitor-data-export",
+      "quote": "Only daily aggregates that are at least one day old are eligible; current-day data isn't available.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 31,
+      "where": "What's changing; Risk assessment",
+      "type": "behaviour",
+      "claim": "The export is a historical pull rather than a real-time feed.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/monitoring/monitor-data-export",
+      "quote": "This is a historical pull workflow; it isn't a real-time feed or a replacement for a live telemetry service.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 32,
+      "where": "front matter: defaultState; summary; What's changing; Why it matters",
+      "type": "default",
+      "claim": "The admin-opt-in default means nothing is exported until an administrator makes the pull request.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/monitoring/monitor-data-export",
+      "quote": "Only tenant admins can export. Environment admins aren't currently supported.\nExport doesn't create a datastore, schedule recurring calls, ingest data into a destination, or extend Monitor's own retention.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 33,
+      "where": "What's changing; Risk assessment",
+      "type": "behaviour",
+      "claim": "The export does not schedule recurring calls.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/monitoring/monitor-data-export",
+      "quote": "Export doesn't create a datastore, schedule recurring calls, ingest data into a destination, or extend Monitor's own retention.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 34,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "The export does not create a datastore.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/monitoring/monitor-data-export",
+      "quote": "Export doesn't create a datastore, schedule recurring calls, ingest data into a destination, or extend Monitor's own retention.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 35,
+      "where": "What's changing; Risk assessment",
+      "type": "behaviour",
+      "claim": "The export does not ingest or continuously deliver data into a destination.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/monitoring/monitor-data-export",
+      "quote": "Monitor returns the data; it doesn't provision your destination or continuously deliver exports to it.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 36,
+      "where": "What's changing; Open questions",
+      "type": "record",
+      "claim": "The roadmap item names the PAC CLI as an export route.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Tenant admins can now export Monitor metrics out of the Power Platform admin center or the Microsoft admin center through a new Power Platform API endpoint or the Power Platform CLI (PAC CLI).",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 37,
+      "where": "What's changing; Open questions",
+      "type": "absence",
+      "claim": "At the time of writing, the PAC CLI reference lists no dedicated Monitor metrics export command.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Power Platform PAC CLI Monitor metrics export command monitoringhub permission'; '\"pac\" \"monitor\" \"export\" \"metrics\"'. Read CLI Command Groups, pac admin command list and pac analytics; no Monitor metrics export command.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 38,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "The Learn sample script uses a PAC authentication profile to obtain the bearer token for the REST call.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/monitoring/monitor-data-export",
+      "quote": "& pac auth select --name $ProfileName *> $null\n$authOutput = & pac auth token | Out-String",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 39,
+      "where": "Why it matters; Risk assessment",
+      "type": "behaviour",
+      "claim": "The export page says Monitor retains daily metric aggregates for 30 days.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/monitoring/monitor-data-export",
+      "quote": "Monitor retains daily metric aggregates for 30 days.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 40,
+      "where": "Why it matters; Cost and licensing",
+      "type": "behaviour",
+      "claim": "Exported OTLP data can be used with Datadog, Splunk and compatible pipelines, but destination ingestion may require a receiver, exporter or transformation.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/monitoring/monitor-data-export",
+      "quote": "OpenTelemetry supports interoperability with platforms such as Datadog and Splunk, but it doesn't guarantee automatic ingestion, universal native file import, or a configuration-free integration.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 41,
+      "where": "Why it matters",
+      "type": "behaviour",
+      "claim": "Authorized colleagues can view exported copies without access to Monitor.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/monitoring/monitor-data-export",
+      "quote": "Yes, if your organization authorizes access to the exported copy or report in your destination. That permission doesn't allow the colleague to call the export API or open Monitor in Power Platform admin center.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 42,
+      "where": "Why it matters",
+      "type": "behaviour",
+      "claim": "Sharing exported copies does not grant Monitor or export API access.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/monitoring/monitor-data-export",
+      "quote": "Sharing an exported copy doesn't grant access to the Power Platform admin center, Monitor, or the export API.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 43,
+      "where": "Why it matters; Risk assessment; Governance guidance; Governance controls",
+      "type": "applicability",
+      "claim": "Destination access and retention are managed independently of Power Platform roles.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/monitoring/monitor-data-export",
+      "quote": "Grant authorized colleagues access in your destination system. Sharing an exported copy doesn't grant access to the Power Platform admin center, Monitor, or the export API. Review destination access and retention independently of Power Platform roles",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 44,
+      "where": "Risk assessment; Scope; controls[1].note; rationale: risk; rationale: impact",
+      "type": "role",
+      "claim": "The Power Platform export page restricts export to tenant administrators.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/monitoring/monitor-data-export",
+      "quote": "Export is currently available to tenant admins only. Environment administrator support is planned but isn't currently available.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 45,
+      "where": "Risk assessment; Scope; controls[1].note",
+      "type": "role",
+      "claim": "The Microsoft 365 page permits Power Platform, Global and AI admins to export Copilot Managed Runtime metrics.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/admin/manage/apps/monitor-export-metrics",
+      "quote": "Only Power Platform, Global, and AI admins can export.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 46,
+      "where": "Risk assessment",
+      "type": "role",
+      "claim": "Global Reader and AI Reader cannot use the Copilot Managed Runtime export API.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/admin/manage/apps/monitor-export-metrics",
+      "quote": "Global Reader and AI Reader roles can't access this export API.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 47,
+      "where": "Risk assessment; Open questions",
+      "type": "absence",
+      "claim": "The Power Platform permission reference lists no Monitor permission, leaving a narrower application permission for unattended export undocumented.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: '\"monitoringhub\" \"permission\" \"export\"'; 'Power Platform PAC CLI Monitor metrics export command monitoringhub permission'. Read Permission reference in full and both export authentication sections; no Monitor permission or export-specific application permission.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 48,
+      "where": "Scope; Governance controls; controls[0].governs",
+      "type": "applicability",
+      "claim": "Tenant-level analytics must be enabled for Power Platform Monitor metrics to be available.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/monitoring/monitoring-overview",
+      "quote": "Tenant-level analytics must be turned on to make data available for Monitor experiences.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 49,
+      "where": "Risk assessment; Governance guidance",
+      "type": "behaviour",
+      "claim": "Tenant-level analytics aggregates data across all tenant regions and copies it into the default environment region.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/tenant-level-analytics",
+      "quote": "Once turned on, this feature aggregates data from environments across all regions in your tenant and copies it into the default environment region for tenant-level reporting.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 50,
+      "where": "Risk assessment; controls[0].note; Governance controls",
+      "type": "behaviour",
+      "claim": "Turning off tenant-level analytics permanently deletes the tenant-level aggregated data.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/tenant-level-analytics",
+      "quote": "All the tenant-level aggregation of data from different environments (aggregating metrics, user object IDs, and resource names like app and flow names) are permanently deleted.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 51,
+      "where": "Risk assessment",
+      "type": "behaviour",
+      "claim": "Microsoft says preview features are not intended for production use.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/monitoring/monitor-data-export",
+      "quote": "Preview features aren't meant for production use and might have restricted functionality.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 52,
+      "where": "front matter: licensing.model; Cost and licensing; rationale: cost",
+      "type": "absence",
+      "claim": "An export-specific licensing requirement has not been published, so the licensing model is unknown.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Monitor metrics export API licensing pricing billing meter Power Platform'; '\"Monitor\" \"export\" \"licensing\" \"metrics\"'. Read both export prerequisites, Licensing overview, tenant-level analytics and Pay-as-you-go meters; none states a licence for this export.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 53,
+      "where": "front matter: licensing.notes; Cost and licensing",
+      "type": "licensing",
+      "claim": "The export page lists admin access, analytics, IDs, historical dates, an authenticated client and protected storage as prerequisites, without naming a licence.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/monitoring/monitor-data-export",
+      "quote": "A tenant administrator account authorized to use the export API.\nTenant-level analytics turned on so that Monitor metrics are available.\nA protected storage location and a plan for scheduling, retrying, ingesting, retaining, and controlling access to the exports.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 54,
+      "where": "Cost and licensing; rationale: cost",
+      "type": "absence",
+      "claim": "Microsoft documents no meter for this export at the time of writing.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Monitor metrics export API licensing pricing billing meter Power Platform'; '\"Monitor metrics\" \"billing\" price'. Read both export pages, Licensing overview and Pay-as-you-go meters; no meter for Power Platform Monitor metrics export.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 55,
+      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
+      "type": "cost",
+      "claim": "Tenant-level analytics is free with no additional cost.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/tenant-level-analytics",
+      "quote": "Using tenant-level analytics is free and comes with no additional cost.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 56,
+      "where": "Cost and licensing; rationale: cost",
+      "type": "cost",
+      "claim": "The organisation owns the storage, scheduler, retries, ingestion, permissions and retention that drive the described indirect costs.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/monitoring/monitor-data-export",
+      "quote": "You own the storage, scheduler, retry policy, ingestion pipeline, downstream permissions, and retention policy.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 57,
+      "where": "Cost and licensing",
+      "type": "cost",
+      "claim": "Power Platform Monitor does not require Azure subscriptions.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/monitoring/monitoring-overview",
+      "quote": "Power Platform Monitor doesn't require Azure subscriptions.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 58,
+      "where": "Scope",
+      "type": "record",
+      "claim": "Environment-admin export support is planned for a future release rather than the tenant-admin-only preview.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Who can export: Only tenant admins during the preview. Environment admins will be supported in a future release",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 59,
+      "where": "Scope",
+      "type": "date",
+      "claim": "Eligible export data must be at least one day old.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/monitoring/monitor-data-export",
+      "quote": "Data must be at least one day old and within the last 30 days of the export date.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 60,
+      "where": "Scope; Open questions",
+      "type": "date",
+      "claim": "The export page restricts historical data to the last 30 days.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/monitoring/monitor-data-export",
+      "quote": "Data must be at least one day old and within the last 30 days of the export date.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 61,
+      "where": "Scope; Open questions",
+      "type": "behaviour",
+      "claim": "The Monitor overview separately states that metrics are available for up to 28 days.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/monitoring/monitoring-overview",
+      "quote": "Metrics are available for only up to 28 days.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 62,
+      "where": "Scope",
+      "type": "availability",
+      "claim": "The tenant-level analytics page says availability in Government and Sovereign clouds is pending.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/tenant-level-analytics",
+      "quote": "This feature is pending availability in Government and Sovereign clouds.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 63,
+      "where": "controls[0].ui",
+      "type": "admin-path",
+      "claim": "Tenant-level analytics is controlled in Power Platform admin center at Manage > Tenant settings > Analytics > Tenant-level analytics.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/tenant-level-analytics",
+      "quote": "In the navigation pane, select Manage.\nIn the Manage pane, select Tenant settings.\nOn the Tenant settings page, select Analytics.\nIn the Analytics pane, turn the Tenant-level analytics option to Enable.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 64,
+      "where": "controls[0].api",
+      "type": "absence",
+      "claim": "An automation operation for the tenant-level analytics toggle is not yet documented.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'tenant-level analytics enable PowerShell Set-TenantSettings Power Platform API analytics setting'; '\"tenant-level analytics\" \"pac\" enable'. Read List tenant settings definitions, Set-TenantSettings results, pac admin and pac analytics; no property for this toggle.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 65,
+      "where": "controls[1].ui",
+      "type": "admin-path",
+      "claim": "Tenant-scope Entra roles can be assigned at Microsoft Entra admin center > Identity > Roles & admins > role > Add assignments.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/entra/identity/role-based-access-control/manage-roles-portal",
+      "quote": "Browse to Identity > Roles & admins.\nSelect a role name to open the role. Don't add a check mark next to the role.\nSelect Add assignments and then select the users, groups, or agent identities you want to assign to this role.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 66,
+      "where": "controls[1].api; controls[1].note",
+      "type": "command",
+      "claim": "POST /v1.0/roleManagement/directory/roleAssignments assigns a directory role, with principalId and roleDefinitionId identifying the principal and role.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/entra/identity/role-based-access-control/manage-roles-portal",
+      "quote": "POST https://graph.microsoft.com/v1.0/roleManagement/directory/roleAssignments\n{\n    \"@odata.type\": \"#microsoft.graph.unifiedRoleAssignment\",\n    \"principalId\": \"<Object ID of user or group>\",\n    \"roleDefinitionId\": \"<ID of role definition>\",\n    \"directoryScopeId\": \"/\"\n}",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 67,
+      "where": "controls[0].note; Governance controls",
+      "type": "role",
+      "claim": "Power Platform admin, Microsoft 365 Global admin or Delegated admin is required to enable tenant-level analytics.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/tenant-level-analytics",
+      "quote": "A member of one of the following admin roles is required to turn on tenant-level analytics:\nPower Platform admin\nMicrosoft 365 Global admin\nDelegated admin",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 68,
+      "where": "Governance controls",
+      "type": "role",
+      "claim": "Assigning Entra roles through the documented admin-center procedure requires at least Privileged Role Administrator.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/entra/identity/role-based-access-control/manage-roles-portal",
+      "quote": "Sign in to the Microsoft Entra admin center as at least a Privileged Role Administrator.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 69,
+      "where": "Governance guidance: At rollout",
+      "type": "behaviour",
+      "claim": "Microsoft advises exporting at most once per day for a given day.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/monitoring/monitor-data-export",
+      "quote": "Design your implementation such that you're exporting data at most once per day, for a given day.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 70,
+      "where": "Governance guidance: At rollout",
+      "type": "behaviour",
+      "claim": "Repeated exports for the same resources in the same day return the same metric data.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/monitoring/monitor-data-export",
+      "quote": "If you export data for the same resource(s) in the same day, you get the same metric data.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 71,
+      "where": "Governance guidance: At rollout",
+      "type": "behaviour",
+      "claim": "Retrieving all continuation pages is necessary before page retrieval is complete.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/monitoring/monitor-data-export",
+      "quote": "Read the response's x-ms-continuation header. If it contains a nonempty value, send that value in the same header on the next POST request.\nRepeat until the response header is absent or empty. Only then mark page retrieval complete.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 72,
+      "where": "Governance guidance: At rollout",
+      "type": "behaviour",
+      "claim": "Microsoft says to verify that the destination accepts historical timestamps, units and dimensions.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/monitoring/monitor-data-export",
+      "quote": "ensure the destination accepts historical timestamps, metric types, units, and dimensions. Check its retention and backfill limits before a large import.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 73,
+      "where": "Governance guidance: After rollout",
+      "type": "behaviour",
+      "claim": "Missing metric points must not be interpreted as zero, and returned coverage should be reconciled.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/monitoring/monitor-data-export",
+      "quote": "Finish pagination, reconcile scope and returned coverage, and check whether those resources have Monitor data for the selected dates. Don't interpret absent points as zero.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 74,
+      "where": "Risk assessment: Data exposure",
+      "type": "behaviour",
+      "claim": "Exported metrics are grouped by resource with resource identity preserved.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/monitoring/monitor-data-export",
+      "quote": "| `resourceMetrics` | Groups metrics by resource. Preserve the resource identity and attributes. |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 75,
+      "where": "Risk assessment: Security & identity",
+      "type": "role",
+      "claim": "The export request needs a bearer token for an authorized administrator.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/admin/manage/apps/monitor-export-metrics",
+      "quote": "Obtain a bearer token by using the supported Power Platform API authentication flow for an authorized Power Platform, Global, or AI admin. Supply the token securely to your REST client.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 76,
+      "where": "Cost and licensing",
+      "type": "behaviour",
+      "claim": "OTLP output is not itself a configured ingestion pipeline and may need a receiver, exporter or transformation.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/monitoring/monitor-data-export",
+      "quote": "A receiver, exporter, or transformation might be required for your chosen destination. An export endpoint that returns an OTLP payload isn't itself a configured ingestion pipeline.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 77,
+      "where": "Scope",
+      "type": "behaviour",
+      "claim": "Exports return completed daily intervals rather than partial current-day measurements.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/monitoring/monitor-data-export",
+      "quote": "Only the metrics from a completed day are returned during export. Allow for processing time and verify the latest complete interval before scheduling production exports.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 78,
+      "where": "Why it matters; Risk assessment: Change & support",
+      "type": "behaviour",
+      "claim": "Keeping the exported aggregates in the organisation's storage preserves history beyond Monitor's retention window.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/monitoring/monitor-data-export",
+      "quote": "Retain a historical record beyond Monitor's 30-day retention window in your own storage.",
+      "severity": null,
+      "fix": null
+    }
+  ],
+  "precheck": {
+    "at": "2026-12-02T04:08:36.477Z",
+    "summary": {
+      "links": 8,
+      "unreachable": 0,
+      "uiPaths": 2,
+      "uiPathsWithMissingWords": 0,
+      "apiCalls": 1,
+      "apiCallsNotOnPage": 0,
+      "roadmapDrift": 0
+    },
+    "linkChecks": [
+      {
+        "url": "https://learn.microsoft.com/power-platform/admin/monitoring/monitor-data-export",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoft-365/admin/manage/apps/monitor-export-metrics",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/power-platform/admin/monitoring/monitoring-overview",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/power-platform/admin/tenant-level-analytics",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/power-platform/admin/programmability-permission-reference",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/power-platform/developer/cli/reference/",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://www.microsoft.com/microsoft-365/roadmap?id=581784",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/entra/identity/role-based-access-control/manage-roles-portal",
+        "ok": true,
+        "status": 200
+      }
+    ],
+    "controlChecks": [
+      {
+        "index": 0,
+        "side": "ui",
+        "governs": "Whether Monitor collects the metrics the export returns (tenant-level analytics)",
+        "docs": "https://learn.microsoft.com/power-platform/admin/tenant-level-analytics",
+        "reachable": true,
+        "segments": [
+          "Manage",
+          "Tenant settings",
+          "Analytics",
+          "Tenant-level analytics"
+        ],
+        "missing": []
+      },
+      {
+        "index": 1,
+        "side": "ui",
+        "governs": "Which accounts hold an admin role that can call the export",
+        "docs": "https://learn.microsoft.com/entra/identity/role-based-access-control/manage-roles-portal",
+        "reachable": true,
+        "segments": [
+          "Identity",
+          "Roles & admins",
+          "role",
+          "Add assignments"
+        ],
+        "missing": []
+      },
+      {
+        "index": 1,
+        "side": "api",
+        "governs": "Which accounts hold an admin role that can call the export",
+        "docs": "https://learn.microsoft.com/entra/identity/role-based-access-control/manage-roles-portal",
+        "reachable": true,
+        "token": "/v1.0/roleManagement/directory",
+        "found": true
+      }
+    ],
+    "roadmapDrift": []
+  },
+  "history": []
+}

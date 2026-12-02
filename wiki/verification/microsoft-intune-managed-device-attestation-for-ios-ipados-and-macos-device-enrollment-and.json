@@ -1,0 +1,617 @@
+{
+  "slug": "microsoft-intune-managed-device-attestation-for-ios-ipados-and-macos-device-enrollment-and",
+  "roadmapId": 389857,
+  "title": "Microsoft Intune: ACME enrolment certificates and managed device attestation for new iOS/iPadOS and macOS enrolments",
+  "status": "verified",
+  "date": "2026-12-02",
+  "version": 1,
+  "model": "gpt-6.1-sol",
+  "engine": "copilot",
+  "attempts": 0,
+  "standard": "8d9ea11d6387",
+  "writerStandard": "09a7e0bf2292",
+  "verifierVerdict": "pass",
+  "notes": [],
+  "hold": null,
+  "counts": {
+    "claims": 47,
+    "confirmed": 47,
+    "unconfirmed": 0,
+    "contradicted": 0,
+    "blocker": 0,
+    "major": 0,
+    "minor": 0
+  },
+  "summary": "The briefing accurately separates the roadmap's planned attestation capability from the ACME behavior already documented on Microsoft Learn. Its licensing statement, enrollment requirements, export path and warnings about Apple Configurator profiles are supported; searches did not establish the missing attestation controls or defaults.",
+  "claims": [
+    {
+      "n": 1,
+      "where": "title; front matter: products; What's changing; summary",
+      "type": "record",
+      "claim": "Microsoft Intune plans general availability of ACME and managed device attestation for eligible Apple devices.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Intune is bringing ACME and managed device attestation support for eligible Apple devices to GA.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 2,
+      "where": "What's changing; summary; Scope",
+      "type": "record",
+      "claim": "The roadmap scope is new device enrollment (BYOD), ADE and Apple Configurator enrollments, including AC2.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "This includes device enrollment and ADE enrollments, including AC2. This applies to new enrollments with device enrollment (BYOD) and new enrollments with ADE or Apple Configurator tool.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 3,
+      "where": "front matter: platforms; title; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap lists iOS and Mac and names iOS/iPadOS and macOS in its title.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"title\": \"Microsoft Intune: Managed device attestation for iOS/iPadOS and macOS device enrollment and ADE\"; \"platforms\": [\"iOS\", \"Mac\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 4,
+      "where": "front matter: clouds; Scope",
+      "type": "record",
+      "claim": "The roadmap lists Worldwide (Standard Multi-Tenant), GCC, GCC High and DoD.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\", \"GCC\", \"GCC High\", \"DoD\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 5,
+      "where": "front matter: status; What's changing",
+      "type": "record",
+      "claim": "The roadmap status is In development.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"status\": \"In development\", \"statusKey\": \"in-development\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 6,
+      "where": "front matter: targetDate; What's changing",
+      "type": "record",
+      "claim": "The target is March CY2026, which is past as of the December 2, 2026 run without the record showing Launched.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"status\": \"In development\"; \"targetDate\": \"March CY2026\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 7,
+      "where": "front matter: releasePhase",
+      "type": "record",
+      "claim": "The roadmap release phase is General Availability.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"releasePhase\": [\"General Availability\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 8,
+      "where": "front matter: previewDate",
+      "type": "record",
+      "claim": "The roadmap supplies no preview date.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"previewDate\": null",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 9,
+      "where": "front matter: roadmapModified",
+      "type": "record",
+      "claim": "The roadmap modification timestamp is 2025-09-09T23:15:14.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"modified\": \"2025-09-09T23:15:14\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 10,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "Microsoft expands ACME as Automated Certificate Management Environment.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/intune/device-enrollment/apple/overview-automated-enrollment-apple",
+      "quote": "This enrollment type supports the Automated Certificate Management Environment (ACME) protocol.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 11,
+      "where": "What's changing; Risk assessment; Governance controls",
+      "type": "behaviour",
+      "claim": "New Apple mobile ADE enrollments receive an ACME certificate in the Intune management profile.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/intune/device-enrollment/apple/overview-automated-enrollment-apple",
+      "quote": "When new devices enroll, the management profile from Intune receives an ACME certificate.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 12,
+      "where": "What's changing; Risk assessment; Governance controls",
+      "type": "behaviour",
+      "claim": "New macOS ADE enrollments receive an ACME certificate in the Intune management profile.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/intune/device-enrollment/apple/overview-automated-enrollment-macos",
+      "quote": "ADE supports the Automated Certificate Management Environment (ACME) protocol. When new devices enroll, the management profile from Intune receives an ACME certificate.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 13,
+      "where": "What's changing; Risk assessment; Governance controls",
+      "type": "behaviour",
+      "claim": "Apple Configurator enrollment supports ACME certificates in new devices' management profiles, subject to the separately reported profile problems.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/intune/device-enrollment/apple/setup-configurator-ios",
+      "quote": "Apple Configurator enrollment supports the Automated Certificate Management Environment (ACME) protocol. When new devices enroll, the management profile on the device receives an ACME certificate.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 14,
+      "where": "What's changing; Risk assessment; Governance controls",
+      "type": "behaviour",
+      "claim": "New Apple device enrollments receive an ACME certificate in the Intune management profile.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/intune/device-enrollment/apple/personal-device-options-ios",
+      "quote": "This enrollment type supports the Automated Certificate Management Environment (ACME) protocol. When new devices enroll, the management profile from Intune receives an ACME certificate.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 15,
+      "where": "What's changing; Why it matters; Risk assessment; rationale: risk",
+      "type": "behaviour",
+      "claim": "Microsoft says ACME provides better protection than SCEP against unauthorized certificate issuance.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/intune/device-enrollment/apple/overview-automated-enrollment-apple",
+      "quote": "ACME provides better protection than the SCEP protocol against unauthorized certificate issuance through robust validation mechanisms and automated processes, which helps reduce errors in certificate management.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 16,
+      "where": "summary; What's changing; Why it matters; Risk assessment; Scope; Governance guidance; rationale: risk",
+      "type": "behaviour",
+      "claim": "Already-enrolled devices receive an ACME certificate only if they re-enroll.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/intune/device-enrollment/apple/overview-automated-enrollment-macos",
+      "quote": "Devices that are already enrolled don't receive an ACME certificate unless they re-enroll into Microsoft Intune.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 17,
+      "where": "Why it matters; Risk assessment; Scope; Governance guidance",
+      "type": "availability",
+      "claim": "The documented ACME minimum for iOS on ADE, Apple Configurator and device enrollment is iOS 16.0.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/intune/device-enrollment/apple/setup-configurator-ios",
+      "quote": "ACME is supported on devices running:\n- iOS 16.0 or later\n- iPadOS 16.1 or later",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 18,
+      "where": "Why it matters; Risk assessment; Scope; Governance guidance",
+      "type": "availability",
+      "claim": "The documented ACME minimum for iPadOS on ADE, Apple Configurator and device enrollment is iPadOS 16.1.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/intune/device-enrollment/apple/personal-device-options-ios",
+      "quote": "Acme is supported on devices running:\n- iOS 16.0 or later\n- iPadOS 16.1 or later",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 19,
+      "where": "Why it matters; Risk assessment; Scope; Governance guidance",
+      "type": "availability",
+      "claim": "The documented ACME minimum for macOS ADE is macOS 13.1.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/intune/device-enrollment/apple/overview-automated-enrollment-macos",
+      "quote": "ACME is supported on macOS 13.1 or later.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 20,
+      "where": "Scope",
+      "type": "availability",
+      "claim": "The Apple mobile ADE page additionally lists ACME support on tvOS 26.0 or later, a platform not named in this roadmap record.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/intune/device-enrollment/apple/overview-automated-enrollment-apple",
+      "quote": "ACME is supported on:\n- iOS 16.0 or later\n- iPadOS 16.1 or later\n- tvOS 26.0 or later\n- visionOS 26.0 or later",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 21,
+      "where": "Scope",
+      "type": "availability",
+      "claim": "The Apple mobile ADE page additionally lists ACME support on visionOS 26.0 or later, a platform not named in this roadmap record.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/intune/device-enrollment/apple/overview-automated-enrollment-apple",
+      "quote": "ACME is supported on:\n- iOS 16.0 or later\n- iPadOS 16.1 or later\n- tvOS 26.0 or later\n- visionOS 26.0 or later",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 22,
+      "where": "Scope",
+      "type": "availability",
+      "claim": "The Apple device enrollment page states that its ACME capability is also supported in GCC High tenants.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/intune/device-enrollment/apple/personal-device-options-ios",
+      "quote": "This capability is also supported in GCC High tenants.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 23,
+      "where": "controls[0].note; Why it matters; Risk assessment; Governance guidance",
+      "type": "behaviour",
+      "claim": "The userless Apple Configurator page warns that downloading the ACME profile is currently unsupported and results in an error.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/intune/device-enrollment/apple/setup-corporate-userless",
+      "quote": "Downloading the ACME profile is not supported at this time and will result in an error.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 24,
+      "where": "Risk assessment",
+      "type": "behaviour",
+      "claim": "The userless Apple Configurator page documents occasional ACME profile installation failures on iOS/iPadOS 16 or later.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/intune/device-enrollment/apple/setup-corporate-userless",
+      "quote": "The ACME profile can sometimes fail to install on iOS/iPadOS 16 or later even though this is correct operating system.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 25,
+      "where": "Risk assessment; Governance guidance",
+      "type": "behaviour",
+      "claim": "Microsoft advises using the SCEP profile while the documented Apple Configurator ACME download problem persists.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/intune/device-enrollment/apple/setup-corporate-userless",
+      "quote": "Download the SCEP profile for all devices only until we fix this problem and restore support.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 26,
+      "where": "Risk assessment; Governance guidance",
+      "type": "behaviour",
+      "claim": "Device serial numbers must be preloaded into Intune before exporting the ACME certificate for Apple Configurator enrollment.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/intune/device-enrollment/apple/setup-configurator-ios",
+      "quote": "Before you export the ACME certificate for Apple Configurator enrollment, preload the device serial numbers into Intune, and then assign them to the enrollment policy.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 27,
+      "where": "Risk assessment; Governance guidance",
+      "type": "behaviour",
+      "claim": "Those serial numbers must also be assigned to the enrollment policy before the ACME export.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/intune/device-enrollment/apple/setup-configurator-ios",
+      "quote": "Before you export the ACME certificate for Apple Configurator enrollment, preload the device serial numbers into Intune, and then assign them to the enrollment policy.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 28,
+      "where": "Risk assessment",
+      "type": "behaviour",
+      "claim": "Microsoft warns that the direct enrollment policy fails otherwise.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/intune/device-enrollment/apple/setup-configurator-ios",
+      "quote": "Before you export the ACME certificate for Apple Configurator enrollment, preload the device serial numbers into Intune, and then assign them to the enrollment policy. Otherwise, the direct enrollment policy fails.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 29,
+      "where": "controls[0].ui; Governance controls",
+      "type": "admin-path",
+      "claim": "The Intune admin center export path is Devices > Device onboarding > Enrollment > Apple > Bulk Enrollment Methods > Apple Configurator > Profiles > profile > Export Profile.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/intune/device-enrollment/apple/setup-corporate-userless",
+      "quote": "Expand Device onboarding, and then select Enrollment. Select the Apple tab. Under Bulk Enrollment Methods, select Apple Configurator. Go to Profiles. Choose a profile to export. Choose either the SCEP or the ACME profile based on your operating system. Select Export Profile.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 30,
+      "where": "controls[0].governs; controls[0].note; Why it matters; Governance controls",
+      "type": "behaviour",
+      "claim": "The documented Apple Configurator export procedure lets the administrator choose a SCEP or ACME profile.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/intune/device-enrollment/apple/setup-corporate-userless",
+      "quote": "Go to Profiles. Choose a profile to export.\n- Choose either the SCEP or the ACME profile based on your operating system.\nSelect Export Profile.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 31,
+      "where": "controls[0].api; Governance controls",
+      "type": "absence",
+      "claim": "No API operation for choosing SCEP versus ACME on Apple Configurator profile export is documented.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Microsoft Graph Apple Configurator ACME exportMobileConfig; site:learn.microsoft.com/graph/api ACME enrollment. Read exportMobileConfig and the Configurator setup pages; no selector or corresponding operation was documented.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 32,
+      "where": "controls[1].ui; controls[1].api; controls[1].note; Why it matters; Governance controls",
+      "type": "absence",
+      "claim": "No tenant-wide UI or API switch for ACME or managed device attestation on Apple enrollments is documented.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Intune ACME disable enable setting; Intune Apple managed device attestation enable default failure; Microsoft Graph Apple Configurator ACME exportMobileConfig. Read both ADE overviews, device enrollment, both Configurator pages and exportMobileConfig; no tenant switch was found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 33,
+      "where": "front matter: defaultState; Why it matters; Open questions",
+      "type": "default",
+      "claim": "The default state of the planned Apple managed device attestation capability is not stated.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Intune Apple managed device attestation enable default failure; site:learn.microsoft.com/intune managed device attestation Apple. Read the roadmap, both ADE overviews and Apple device enrollment; ACME issuance is described but no Apple managed-attestation default was found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 34,
+      "where": "front matter: licensing.model; Cost and licensing; rationale: cost",
+      "type": "licensing",
+      "claim": "The included licensing model is grounded in ACME being documented as part of enrollment under the product's existing Plan 1 requirement.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/intune/device-enrollment/apple/overview-automated-enrollment-apple",
+      "quote": "This enrollment type supports the Automated Certificate Management Environment (ACME) protocol.\nMicrosoft Intune Plan 1 is the minimum requirement for iOS/iPadOS device management.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 35,
+      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
+      "type": "licensing",
+      "claim": "The Apple mobile ADE overview names Microsoft Intune Plan 1 as the minimum requirement for iOS/iPadOS device management.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/intune/device-enrollment/apple/overview-automated-enrollment-apple",
+      "quote": "Microsoft Intune Plan 1 is the minimum requirement for iOS/iPadOS device management.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 36,
+      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
+      "type": "absence",
+      "claim": "No license specific to Apple managed device attestation is published.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Intune ACME managed device attestation pricing licensing Plan 1 add-on meter; Intune ACME license pricing attestation. Read Intune licensing, advanced capabilities and Apple mobile ADE prerequisites; none names a separate Apple managed-attestation license.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 37,
+      "where": "Cost and licensing",
+      "type": "absence",
+      "claim": "No ACME or Apple managed device attestation meter is documented at the time of writing.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Intune ACME managed device attestation pricing licensing Plan 1 add-on meter; Intune ACME license pricing attestation. Read Intune licensing, advanced capabilities and Apple enrollment certificate sections; no ACME or Apple attestation meter was found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 38,
+      "where": "Scope",
+      "type": "behaviour",
+      "claim": "ADE requires an Apple MDM push certificate.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/intune/device-enrollment/apple/overview-automated-enrollment-apple",
+      "quote": "Before setting up ADE in Intune, make sure you have the following in place across all platforms:\nAn Apple MDM push certificate in Intune.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 39,
+      "where": "Scope",
+      "type": "behaviour",
+      "claim": "ADE requires an enrollment program token linking Apple Business or Apple School Manager to Intune.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/intune/device-enrollment/apple/overview-automated-enrollment-apple",
+      "quote": "An active ADE token (.p7m file) linking your Apple Business or Apple School Manager account to Intune.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 40,
+      "where": "Scope",
+      "type": "behaviour",
+      "claim": "macOS ADE prerequisites include setting the tenant's MDM authority to Intune.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/intune/device-enrollment/apple/overview-automated-enrollment-macos",
+      "quote": "The mobile device management authority set to Intune in your tenant.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 41,
+      "where": "Governance controls",
+      "type": "behaviour",
+      "claim": "Microsoft Graph's exportMobileConfig function exports the mobile configuration of an enrollment profile.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/api/intune-enrollment-enrollmentprofile-exportmobileconfig?view=graph-rest-beta",
+      "quote": "Exports the mobile configuration\nGET /deviceManagement/depOnboardingSettings/{depOnboardingSettingId}/enrollmentProfiles/{enrollmentProfileId}/exportMobileConfig",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 42,
+      "where": "Governance controls",
+      "type": "behaviour",
+      "claim": "The documented exportMobileConfig function takes no request body.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/api/intune-enrollment-enrollmentprofile-exportmobileconfig?view=graph-rest-beta",
+      "quote": "Do not supply a request body for this method.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 43,
+      "where": "What's changing",
+      "type": "absence",
+      "claim": "Learn does not yet describe the planned Apple managed device attestation capability's operation, beyond the documented ACME enrollment behavior.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Intune Apple managed device attestation enable default failure; site:learn.microsoft.com/intune managed device attestation Apple. Read Apple enrollment overviews and Configurator pages. Device enrollment mentions a recommended attestation enrollment method, not the planned capability's operation.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 44,
+      "where": "Risk assessment; Open questions",
+      "type": "absence",
+      "claim": "Learn does not describe what Intune does when Apple managed device attestation fails.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Intune Apple managed device attestation enable default failure; Intune iOS macOS Apple managed device attestation failed compliance Conditional Access OS requirements. Read Apple enrollment pages and the Windows attestation search excerpt; the latter concerns Windows, not Apple failure handling.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 45,
+      "where": "Risk assessment: Data exposure; rationale: risk",
+      "type": "absence",
+      "claim": "The ACME documentation describes no new data access for this change.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Intune Apple ACME certificate attestation data collected autonomous actions. Read the Apple enrollment certificate sections and Data Apple sends to Intune; no new ACME-specific data access is described.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 46,
+      "where": "What's changing",
+      "type": "date",
+      "claim": "Neither the roadmap nor the cited Learn pages gives a confirmed shipment date for attestation itself, as distinct from the roadmap target.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Intune Apple managed device attestation enable default failure; site:learn.microsoft.com/intune managed device attestation Apple. Read the roadmap's March CY2026 target and Apple enrollment pages; no confirmed attestation shipment date was found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 47,
+      "where": "Risk assessment: Autonomy & actions",
+      "type": "absence",
+      "claim": "As described on Learn, ACME changes the certificate issued at enrollment rather than introducing new autonomous actions.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Intune Apple ACME certificate attestation data collected autonomous actions. Read both ADE overviews, Apple device enrollment and both Configurator pages; they describe management-profile certificate issuance and document no additional autonomous actions for ACME.",
+      "severity": null,
+      "fix": null
+    }
+  ],
+  "precheck": {
+    "at": "2026-12-02T04:08:46.978Z",
+    "summary": {
+      "links": 7,
+      "unreachable": 0,
+      "uiPaths": 1,
+      "uiPathsWithMissingWords": 0,
+      "apiCalls": 0,
+      "apiCallsNotOnPage": 0,
+      "roadmapDrift": 0
+    },
+    "linkChecks": [
+      {
+        "url": "https://www.microsoft.com/microsoft-365/roadmap?id=389857",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/intune/device-enrollment/apple/overview-automated-enrollment-apple",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/intune/device-enrollment/apple/overview-automated-enrollment-macos",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/intune/device-enrollment/apple/setup-configurator-ios",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/intune/device-enrollment/apple/setup-corporate-userless",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/intune/device-enrollment/apple/personal-device-options-ios",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/graph/api/intune-enrollment-enrollmentprofile-exportmobileconfig?view=graph-rest-beta",
+        "ok": true,
+        "status": 200
+      }
+    ],
+    "controlChecks": [
+      {
+        "index": 0,
+        "side": "ui",
+        "governs": "Whether an Apple Configurator enrolment profile is exported as the SCEP or the ACME profile",
+        "docs": "https://learn.microsoft.com/intune/device-enrollment/apple/setup-corporate-userless",
+        "reachable": true,
+        "segments": [
+          "Devices",
+          "Device onboarding",
+          "Enrollment",
+          "Apple",
+          "Bulk Enrollment Methods",
+          "Apple Configurator",
+          "Profiles",
+          "profile",
+          "Export Profile"
+        ],
+        "missing": []
+      }
+    ],
+    "roadmapDrift": []
+  },
+  "history": []
+}

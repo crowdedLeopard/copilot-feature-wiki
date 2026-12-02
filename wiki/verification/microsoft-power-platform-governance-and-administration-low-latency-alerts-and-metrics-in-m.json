@@ -1,0 +1,970 @@
+{
+  "slug": "microsoft-power-platform-governance-and-administration-low-latency-alerts-and-metrics-in-m",
+  "roadmapId": 581785,
+  "title": "Power Platform and Microsoft 365 admin centres: hourly low-latency alert rules and metrics in Monitor",
+  "status": "held",
+  "date": "2026-12-02",
+  "version": 1,
+  "model": "gpt-6.1-sol",
+  "engine": "copilot",
+  "attempts": 1,
+  "standard": "8d9ea11d6387",
+  "writerStandard": "09a7e0bf2292",
+  "verifierVerdict": "hold",
+  "notes": [],
+  "hold": {
+    "reason": "failed",
+    "since": "2026-12-02",
+    "reasons": [
+      "3 blocking findings (claims 12, 66, 70)"
+    ]
+  },
+  "counts": {
+    "claims": 72,
+    "confirmed": 68,
+    "unconfirmed": 2,
+    "contradicted": 2,
+    "blocker": 3,
+    "major": 1,
+    "minor": 5
+  },
+  "summary": "Hold for narrow corrections to licensing, rule limits and the statement about retained hourly history. Qualifying pay-as-you-go meters are an alternative to standalone licences, disabled daily rules do not consume the daily-rule allowance, and the documented chart window does not establish a storage-retention policy.",
+  "claims": [
+    {
+      "n": 1,
+      "where": "front matter: status; What's changing",
+      "type": "record",
+      "claim": "The roadmap status is In development.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"status\": \"In development\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 2,
+      "where": "front matter: targetDate; What's changing; Scope; Open questions",
+      "type": "record",
+      "claim": "General availability is targeted for March CY2027.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"targetDate\": \"March CY2027\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 3,
+      "where": "front matter: previewDate; What's changing",
+      "type": "record",
+      "claim": "Preview is targeted for November CY2026.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"previewDate\": \"November CY2026\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 4,
+      "where": "front matter: clouds; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap lists Worldwide (Standard Multi-Tenant).",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 5,
+      "where": "front matter: platforms; Scope",
+      "type": "record",
+      "claim": "The roadmap platform is Web.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"platforms\": [\"Web\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 6,
+      "where": "front matter: releasePhase",
+      "type": "record",
+      "claim": "The roadmap lists General Availability and Preview release phases.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"releasePhase\": [\"General Availability\", \"Preview\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 7,
+      "where": "title; front matter: products; What's changing",
+      "type": "record",
+      "claim": "The change concerns Monitor alerts and metrics in the Power Platform and Microsoft 365 admin centres.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"products\": [\"Microsoft Power Platform governance and administration\", \"Microsoft 365 admin center\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 8,
+      "where": "front matter: defaultState; summary; Why it matters; Governance controls; rationale: risk",
+      "type": "default",
+      "claim": "Hourly evaluation is admin-opt-in through creation of a rule with a 1 hour Data review period.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/monitoring/alerts",
+      "quote": "When you create a low-latency alert with Data review period set to 1 Hour, Monitor enables hourly aggregation for the selected metric on the selected resource.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 9,
+      "where": "front matter: licensing.model and licensing.notes",
+      "type": "licensing",
+      "claim": "The Power Platform prerequisite is included in the named Managed Environments licence entitlements.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/managed-environment-licensing",
+      "quote": "Managed environments are included as an entitlement in the following licenses: Power Apps Premium, Power Automate Premium, Microsoft Copilot Studio",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 10,
+      "where": "Cost and licensing: Licence; front matter: licensing.notes",
+      "type": "licensing",
+      "claim": "Managed Environments entitlements include the Power Apps, Power Automate, Copilot Studio, Power Pages and Dynamics 365 licences listed in the briefing.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/managed-environment-licensing",
+      "quote": "Copilot Studio for Microsoft 365 Copilot (only for features related to Copilot Studio), Power Pages, Dynamics 365 Premium, Enterprise, Team Members, and Dynamics 365 Customer Insights.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 11,
+      "where": "Cost and licensing: Licence; Governance guidance: Before rollout; rationale: cost",
+      "type": "licensing",
+      "claim": "Enabling Managed Environments requires qualifying coverage for all active usage, through standalone licences or qualifying pay-as-you-go meters.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/managed-environment-licensing",
+      "quote": "When you activate managed environments in an environment, all active usage requires one of these standalone licenses or pay-as-you-go meters.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 12,
+      "where": "controls[4].note; Governance controls table",
+      "type": "licensing",
+      "claim": "All active usage in a managed environment needs a qualifying licence, without the meter alternative stated in the body.",
+      "status": "contradicted",
+      "source": "https://learn.microsoft.com/power-platform/admin/managed-environment-licensing",
+      "quote": "Pay-as-you-go meters for Power Apps per app, Power Pages, and Copilot Studio also qualify. When you activate managed environments in an environment, all active usage requires one of these standalone licenses or pay-as-you-go meters.",
+      "severity": "blocker",
+      "fix": "Replace the final sentence of controls[4].note and its rendered counterpart with: 'All active usage in a managed environment then needs a qualifying standalone licence or pay-as-you-go meter.'"
+    },
+    {
+      "n": 13,
+      "where": "front matter: licensing.notes; rationale: cost",
+      "type": "absence",
+      "claim": "No separate licence specific to hourly alert rules is published at the time of writing.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Power Platform Monitor low latency alerts licensing pricing meter Copilot Managed Runtime alerts'; opened both alerts pages, Managed Environments licensing and Copilot Managed Runtime licensing FAQ; no separate hourly-alert licence found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 14,
+      "where": "Cost and licensing: Meter; front matter: licensing.notes; rationale: cost",
+      "type": "absence",
+      "claim": "Microsoft publishes no separate meter or charge for low-latency alerts on either alerts page.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Power Platform Monitor low latency alerts licensing pricing meter Copilot Managed Runtime alerts'; read both alerts pages, Managed Environments licensing and Copilot Managed Runtime licensing FAQ; no hourly-alert meter or charge found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 15,
+      "where": "Cost and licensing: Meter; Open questions",
+      "type": "absence",
+      "claim": "Neither the Microsoft 365 monitoring page nor its alerts page names a licence requirement for Monitor alerts.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Power Platform Monitor low latency alerts licensing pricing meter Copilot Managed Runtime alerts'; read Microsoft 365 visibility-monitoring and alerts in full, plus the runtime licensing FAQ; neither cited page names an alert licence.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 16,
+      "where": "Cost and licensing: Meter",
+      "type": "cost",
+      "claim": "Monitor in the Microsoft 365 admin center does not require Azure subscriptions.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/admin/manage/apps/visibility-monitoring",
+      "quote": "Monitor in the Microsoft 365 admin center doesn't require Azure subscriptions.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 17,
+      "where": "controls[0].ui; Governance controls table; Governance guidance: At rollout",
+      "type": "admin-path",
+      "claim": "The Power Platform hourly-rule path is Monitor > product > resource > + New alert rule > Data review period.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/monitoring/alerts#create-a-low-latency-alert",
+      "quote": "Go to Monitor, select the relevant product, and select the resource to open its resource pane. In the upper-right corner of the resource pane, select + New alert rule. ... In Data review period, select 1 Hour.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 18,
+      "where": "controls[0].api; Governance controls: automation absence; Open questions",
+      "type": "absence",
+      "claim": "No documented automation creates a Power Platform Monitor hourly alert rule.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Power Platform Monitor alert rules create update delete API PowerShell pac admin monitoringhub hourly'; read Monitoring Hub operations and searched pac admin reference for alert/monitor; no creation command found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 19,
+      "where": "controls[1].ui; Governance controls table",
+      "type": "admin-path",
+      "claim": "The Microsoft 365 hourly-rule path is Apps > Monitor > + New alert > Data review period.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/admin/manage/apps/alerts",
+      "quote": "Select + New alert to open the alert configuration panel. In the Alert rule name, enter a name for the alert. Select Select resource, and then select the app that you want to monitor.",
+      "severity": "minor",
+      "fix": "Expand controls[1].ui.path and the rendered path to 'Apps > Monitor > + New alert > Select resource > app > Data review period'. The omitted step selects the resource; the existing route is otherwise correct."
+    },
+    {
+      "n": 20,
+      "where": "controls[1].api; Governance controls: automation absence; Open questions",
+      "type": "absence",
+      "claim": "No documented Microsoft Graph operation creates a Copilot Managed Runtime Monitor alert rule.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Microsoft Graph Copilot Managed Runtime Monitor alert rules create update delete API'; read Microsoft 365 alerts and Graph deviceManagement alertRule; that API supports Windows 365/Cloud PC, not runtime apps. No applicable operation found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 21,
+      "where": "controls[2].ui; Governance controls table; Governance guidance: After rollout",
+      "type": "admin-path",
+      "claim": "Power Platform rules are managed under Monitor > Alerts > Alert rules.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/monitoring/alerts#where-do-i-manage-my-created-alerts",
+      "quote": "Manage your existing alert rules in the Alert rules tab. Use the More user actions icon to see options for editing or deleting your alert rule. Turn your alert rule on or off by using the toggle in the Status column.",
+      "severity": "minor",
+      "fix": "Retain the route and append to controls[2].note and its rendered counterpart: 'On Alert rules, use the rule's Status toggle to turn it on or off, or More user actions to edit or delete it.'"
+    },
+    {
+      "n": 22,
+      "where": "controls[2].api; Governance controls: automation absence",
+      "type": "absence",
+      "claim": "No documented automation edits, disables or deletes Power Platform Monitor hourly alert rules.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Power Platform Monitor alert rules create update delete API PowerShell pac admin monitoringhub hourly' and 'Monitor alert rule Power Apps administration PowerShell create update delete hourly alerts'; opened Monitoring Hub and pac admin; no applicable operation found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 23,
+      "where": "controls[3].ui; Governance controls table; Governance guidance: After rollout",
+      "type": "admin-path",
+      "claim": "Microsoft 365 rules are managed under Apps > Monitor > Alert rules.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/admin/manage/apps/alerts#how-to-manage-alert-rules",
+      "quote": "You can manage your alert rules by going to Monitor under Apps and then selecting the Alert rules tab. You can turn your alert rules on or off and edit and delete them. To edit or delete, select the menu option and select the desired action.",
+      "severity": "minor",
+      "fix": "Retain the route and append to controls[3].note and its rendered counterpart: 'On Alert rules, turn rules on or off; to edit or delete a rule, open its menu and select the desired action.'"
+    },
+    {
+      "n": 24,
+      "where": "controls[3].api; Governance controls: automation absence",
+      "type": "absence",
+      "claim": "No documented automation edits, disables or deletes Copilot Managed Runtime Monitor alert rules.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Microsoft Graph Copilot Managed Runtime Monitor alert rules create update delete API'; read Microsoft 365 alerts and Graph deviceManagement alertRule, which covers only Windows 365/Cloud PC scenarios; no applicable management operation found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 25,
+      "where": "controls[4].ui; Governance controls table",
+      "type": "admin-path",
+      "claim": "Managed Environments is enabled through Manage > Environments > environment > Enable Managed Environments.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/managed-environment-enable",
+      "quote": "In the navigation pane, select Manage, and then in the Manage pane, select Environments. Select the ellipsis next to an environment, and then in the menu, select Enable Managed Environments.",
+      "severity": "minor",
+      "fix": "Replace controls[4].ui.path and its rendered counterpart with 'Manage > Environments > environment ellipsis > Enable Managed Environments'. The omitted ellipsis is not a blocker."
+    },
+    {
+      "n": 26,
+      "where": "controls[4].api; Governance controls table",
+      "type": "command",
+      "claim": "Set-AdminPowerAppEnvironmentGovernanceConfiguration with EnvironmentName and UpdatedGovernanceConfiguration sets the managed-environment configuration.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/managed-environment-enable",
+      "quote": "Set-AdminPowerAppEnvironmentGovernanceConfiguration -EnvironmentName <EnvironmentID> -UpdatedGovernanceConfiguration $GovernanceConfiguration",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 27,
+      "where": "controls[4].note; Governance controls table",
+      "type": "role",
+      "claim": "Enabling or editing Managed Environments requires Power Platform Administrator or Dynamics 365 Administrator.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/managed-environment-enable",
+      "quote": "To enable or edit managed environments, you need the Power Platform Administrator or Dynamics 365 Administrator role in Microsoft Entra ID.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 28,
+      "where": "controls[0].note; Risk assessment: Security & identity; Scope; Governance guidance; Governance controls",
+      "type": "role",
+      "claim": "Tenant and environment administrators can create and manage Power Platform alerts.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/monitoring/alerts",
+      "quote": "You must be a Tenant administrator or an Environment administrator to create and manage alerts.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 29,
+      "where": "controls[1].note; Risk assessment: Security & identity; Scope; Governance controls",
+      "type": "role",
+      "claim": "Global and Power Platform admins can create and manage Microsoft 365 Monitor alerts.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/admin/manage/apps/alerts",
+      "quote": "You must be a Global or Power Platform admin to create, read, update, or delete alerts.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 30,
+      "where": "controls[1].note; Risk assessment: Security & identity; Governance controls",
+      "type": "role",
+      "claim": "AI Admins, Global Reader and AI reader have view-only access to Microsoft 365 alert rules and triggered details.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/admin/manage/apps/alerts",
+      "quote": "AI Admins, Global Reader, and AI reader can view alert rules and triggered alert details, but they cannot create, update, or delete alert rules.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 31,
+      "where": "controls[0].note; Why it matters; Cost and licensing; Scope; Governance controls",
+      "type": "applicability",
+      "claim": "Power Platform alerts require managed environments, and + New alert rule appears only for resources in them.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/monitoring/alerts",
+      "quote": "In the upper-right corner of the pane, you see a link labeled + New alert rule if the resource is in a managed environment.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 32,
+      "where": "Cost and licensing: Licence",
+      "type": "behaviour",
+      "claim": "The Power Platform alerts prerequisites require the new Power Platform admin center.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/monitoring/alerts",
+      "quote": "You must be using the new and improved Power Platform admin center.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 33,
+      "where": "controls[0].note; What's changing; Scope",
+      "type": "applicability",
+      "claim": "Low-latency Power Platform alerts require Resource scope and cannot be environment-scoped.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/monitoring/alerts",
+      "quote": "Use Resource scope. Low-latency alerts aren't available for environment-scoped rules.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 34,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "Monitor defaults to 24-hour metric aggregates, with daily rules evaluated after new daily aggregates.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/monitoring/alerts",
+      "quote": "By default, Monitor metrics refresh every 24 hours, and alerts evaluate those metrics after the new 24-hour aggregates are produced.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 35,
+      "where": "summary; What's changing; Risk assessment: Data exposure; rationale: risk",
+      "type": "behaviour",
+      "claim": "A 1 Hour Data review period enables hourly aggregation for the selected existing metric on the selected resource.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/monitoring/alerts",
+      "quote": "When you create a low-latency alert with Data review period set to 1 Hour, Monitor enables hourly aggregation for the selected metric on the selected resource.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 36,
+      "where": "What's changing; Why it matters",
+      "type": "behaviour",
+      "claim": "Hourly rules evaluate after new hourly metrics are produced and can fire every hour their condition is met.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/monitoring/alerts",
+      "quote": "The rule evaluates after new hourly metrics are produced and can fire each hour if its condition is met.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 37,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "Low-latency alerts are not real-time alerts.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/monitoring/alerts",
+      "quote": "Low-latency alerts use an hourly refresh and evaluation schedule. They aren't real-time alerts.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 38,
+      "where": "What's changing; Scope",
+      "type": "applicability",
+      "claim": "Canvas apps support hourly time to interactive, app open success rate, data request success rate and data request latency.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/monitoring/alerts",
+      "quote": "| Canvas apps | Time to interactive, App open success rate, Data request success rate, Data request latency |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 39,
+      "where": "What's changing; Scope",
+      "type": "applicability",
+      "claim": "Code apps support the same four hourly metrics listed for canvas apps.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/monitoring/alerts",
+      "quote": "| Code apps | Time to interactive, App open success rate, Data request success rate, Data request latency |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 40,
+      "where": "What's changing; Scope",
+      "type": "applicability",
+      "claim": "Model-driven apps support hourly app open success rate.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/monitoring/alerts",
+      "quote": "| Model-driven apps | App open success rate |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 41,
+      "where": "What's changing; Scope",
+      "type": "applicability",
+      "claim": "Cloud flows support hourly success rate.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/monitoring/alerts",
+      "quote": "| Cloud flows | Success rate |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 42,
+      "where": "What's changing; Scope",
+      "type": "applicability",
+      "claim": "Agents support hourly agent session success rate.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/monitoring/alerts",
+      "quote": "| Agents | Agent session success rate |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 43,
+      "where": "What's changing; Scope",
+      "type": "applicability",
+      "claim": "Low-latency alerts support all Monitor metrics for Copilot Managed Runtime apps.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/admin/manage/apps/alerts",
+      "quote": "Low-latency alerts support all metrics that Monitor supports for Copilot Managed Runtime apps.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 44,
+      "where": "What's changing",
+      "type": "record",
+      "claim": "The Copilot Managed Runtime metrics are app open success rate, time to interactive, app session count, data request success rate and data request latency.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Copilot Managed Runtime apps: time to interactive, app open success rate, data request latency, data request success rate and app session count",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 45,
+      "where": "What's changing",
+      "type": "admin-path",
+      "claim": "The resource chart's Review period selector offers 1 hour after an hourly alert is created.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/monitoring/alerts",
+      "quote": "In Monitor, open the relevant product and select the resource. In the resource pane, select the metric or chart associated with the low-latency alert. Set Review period to 1 hour to view the metric's hourly time series.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 46,
+      "where": "What's changing; Risk assessment: Change & support; Governance guidance: After rollout",
+      "type": "behaviour",
+      "claim": "The hourly chart displays only the last 24 hours.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/monitoring/alerts",
+      "quote": "The only available chart time range for this review period is 24 hours.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 47,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "Product list pages and metric summaries continue to show 24-hour aggregates.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/monitoring/alerts",
+      "quote": "The product list page and the metric summary on the left side of the resource pane continue to show 24-hour aggregates.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 48,
+      "where": "summary; What's changing; Why it matters; Scope; Governance guidance; Open questions",
+      "type": "behaviour",
+      "claim": "Each tenant has a limit of 10 hourly rules in each admin-centre experience.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "In each experience, every tenant has up to 10 hourly rules.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 49,
+      "where": "What's changing; Why it matters; Scope",
+      "type": "behaviour",
+      "claim": "Only one hourly rule per resource per metric is allowed.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/monitoring/alerts",
+      "quote": "You can configure only one low-latency alert per resource per metric.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 50,
+      "where": "controls[2].note; controls[3].note; What's changing; Why it matters; Governance guidance; Governance controls",
+      "type": "behaviour",
+      "claim": "Disabled hourly rules still consume slots, so deleting rather than disabling unused hourly rules frees slots.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/monitoring/alerts",
+      "quote": "Hourly alert rules that are turned off still count towards the limit of 10, so delete hourly alert rules that you aren't using.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 51,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "Hourly rules do not run an on-demand evaluation when created.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/monitoring/alerts",
+      "quote": "Hourly alert rules do not perform an on-demand evaluation when it's created since new hourly data isn't available.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 52,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "The first hourly evaluation runs after the first full hour with at least one data point.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/monitoring/alerts",
+      "quote": "The first check runs after the first full hour, once there's at least one data point.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 53,
+      "where": "controls[0].note; controls[1].note; What's changing; Scope",
+      "type": "availability",
+      "claim": "Learn documents low-latency alerts as preview despite the roadmap's In development status.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/monitoring/alerts",
+      "quote": "Monitor critical resources with low-latency alerts (preview)",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 54,
+      "where": "What's changing",
+      "type": "availability",
+      "claim": "The Microsoft 365 alerts page is prerelease documentation subject to change.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/admin/manage/apps/alerts",
+      "quote": "[This article is prerelease documentation and is subject to change.]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 55,
+      "where": "Why it matters; Risk assessment: Autonomy & actions; Governance guidance; Open questions",
+      "type": "applicability",
+      "claim": "Hourly alerts cannot currently use the When an alert fires trigger on Power Platform for Admins V2.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/monitoring/alerts",
+      "quote": "Predefined alert rules and alerts configured with a 1-hour data review period can't be opted into the When an alert fires trigger at this time.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 56,
+      "where": "Governance guidance: After rollout; Open questions",
+      "type": "date",
+      "claim": "Microsoft expects hourly connector-trigger support by January 2027.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/monitoring/alerts",
+      "quote": "At the moment, no, only alerts that have a 24-hour data review period can be opted in. We expect to support this functionality for hourly alerts by January 2027.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 57,
+      "where": "Risk assessment: Data exposure; rationale: impact",
+      "type": "behaviour",
+      "claim": "Power Platform alert email recipients can include the creator and up to four others.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/monitoring/alerts",
+      "quote": "If you select Email, you and up to four other recipients—that you specify in the Recipient(s) field—get an email when the alert is triggered.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 58,
+      "where": "Risk assessment: Data exposure; rationale: impact",
+      "type": "behaviour",
+      "claim": "Microsoft 365 alert email notifications can target up to five users or security groups.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/admin/manage/apps/alerts",
+      "quote": "You can specify up to 5 users (including security groups) to receive an email when the alert triggers.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 59,
+      "where": "Governance guidance: Before rollout",
+      "type": "behaviour",
+      "claim": "Microsoft lists PowerPlat-noreply@microsoft.com as a Power Platform alert email sender.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/monitoring/alerts",
+      "quote": "The email comes from PowerPlat-noreply@microsoft.com.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 60,
+      "where": "Governance guidance: Before rollout",
+      "type": "behaviour",
+      "claim": "Microsoft lists microsoft-noreply@microsoft.com as an alert email sender.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/admin/manage/apps/alerts",
+      "quote": "The email comes from microsoft-noreply@microsoft.com for alerts with a 24 hour review period",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 61,
+      "where": "Risk assessment: Change & support; Governance guidance: Before rollout",
+      "type": "behaviour",
+      "claim": "The documented hourly Microsoft 365 alert sender is azure-noreply@microsoft.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/admin/manage/apps/alerts",
+      "quote": "azure-noreply@microsoft for alerts with a 1 hour review period. ... Ensure recipients can receive emails from azure-noreply@microsoft.com and microsoft-noreply@microsoft.com.",
+      "severity": "minor",
+      "fix": "Keep the quoted sender wording, but add: 'The same Microsoft 365 alerts page lists azure-noreply@microsoft.com in its Validate email routing guidance.' Include that complete address in the Before rollout mail-routing check."
+    },
+    {
+      "n": 62,
+      "where": "Risk assessment: Change & support",
+      "type": "behaviour",
+      "claim": "Low-latency alert email notifications are sent when the alert fires.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/monitoring/alerts",
+      "quote": "You get an email as soon as a low-latency alert fires",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 63,
+      "where": "Risk assessment: Change & support; Cost and licensing: Indirect costs",
+      "type": "behaviour",
+      "claim": "Ongoing low-latency alert email reminders arrive every four hours.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/monitoring/alerts",
+      "quote": "then a reminder every 4 hours while the issue continues.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 64,
+      "where": "Risk assessment: Change & support",
+      "type": "behaviour",
+      "claim": "Reminders stop on resolution or after seven days.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/monitoring/alerts",
+      "quote": "Reminders stop when the issue resolves or after 7 days, whichever comes first.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 65,
+      "where": "Risk assessment: Change & support; Governance guidance: After rollout",
+      "type": "behaviour",
+      "claim": "Monitor export supports daily aggregates, not hourly metric data.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/monitoring/alerts",
+      "quote": "No, the hourly chart covers the last 24 hours only and Monitor's data export feature only covers daily metric aggregates.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 66,
+      "where": "Risk assessment: Change & support",
+      "type": "behaviour",
+      "claim": "Hourly history is not kept for later review.",
+      "status": "unsupported",
+      "source": null,
+      "quote": "Searched: '\"Power Platform\" \"hourly\" \"alert\" \"retention\"'; read both alerts pages and Monitor export/overview search excerpts. Found chart and export limits, but no statement that hourly history is not retained.",
+      "severity": "blocker",
+      "fix": "Remove ', so hourly history is not kept for later review'. Keep the supported statement that the hourly chart covers only the last 24 hours and export covers daily aggregates only; do not infer storage retention from those limits."
+    },
+    {
+      "n": 67,
+      "where": "Risk assessment: Autonomy & actions; rationale: risk",
+      "type": "behaviour",
+      "claim": "The hourly alert mechanism monitors thresholds and notifies rather than changing, stopping or restarting the monitored resource.",
+      "status": "unsupported",
+      "source": null,
+      "quote": "Searched: '\"Power Platform\" \"alerts\" \"restart\" \"Monitor\"'; read both alerts pages and monitoring search excerpts. They describe thresholds and notifications, not an explicit guarantee that resource state cannot change.",
+      "severity": "major",
+      "fix": "Replace 'No change: an alert rule notifies; it does not change, stop or restart the resource' with 'Alert rules notify administrators when monitored metrics pass configured thresholds.' Remove 'and changes no app, flow or agent' from the risk rationale."
+    },
+    {
+      "n": 68,
+      "where": "Scope: Environments",
+      "type": "applicability",
+      "claim": "All environment types support Power Platform alerts when managed.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/monitoring/alerts",
+      "quote": "All environment types, such as production, sandbox, trial, and developer environment types are supported, but they must be a managed environment.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 69,
+      "where": "Scope: Environments",
+      "type": "applicability",
+      "claim": "The default environment supports alerts if it is managed.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/monitoring/alerts",
+      "quote": "Do alerts work on the default environment? Yes, if your default environment is a managed environment.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 70,
+      "where": "Cost and licensing: Caps",
+      "type": "behaviour",
+      "claim": "The 10-hourly and 50-daily allowance bounds how many rules exist to 60 in total.",
+      "status": "contradicted",
+      "source": "https://learn.microsoft.com/microsoft-365/admin/manage/apps/alerts",
+      "quote": "Hourly alert rules that are turned off count towards the limit of 10. 24 hour alert rules that are turned off do not count towards the limit of 50.",
+      "severity": "blocker",
+      "fix": "Replace the Caps sentence with: 'The allowance is up to 10 hourly rules, including turned-off hourly rules, and up to 50 turned-on daily rules per tenant in each experience; turned-off daily rules do not count. This is a rule allowance, not a spending control.'"
+    },
+    {
+      "n": 71,
+      "where": "Governance controls: final paragraph",
+      "type": "behaviour",
+      "claim": "Turned-off 24-hour rules do not consume the daily-rule allowance.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/monitoring/alerts",
+      "quote": "Alert rules with a 24-hour data review period that are turned off don't count towards the alert rule limit.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 72,
+      "where": "Governance controls: final paragraph",
+      "type": "behaviour",
+      "claim": "The Power Platform API Monitoring Hub group documents an On Alert Triggered operation, not an alert-rule creation operation.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/rest/api/power-platform/monitoringhub/monitoring-hub",
+      "quote": "API Version: 2024-10-01. Operations: On Alert Triggered | When an alert triggers (preview)",
+      "severity": null,
+      "fix": null
+    }
+  ],
+  "precheck": {
+    "at": "2026-12-02T04:08:38.615Z",
+    "summary": {
+      "links": 10,
+      "unreachable": 0,
+      "uiPaths": 5,
+      "uiPathsWithMissingWords": 0,
+      "apiCalls": 1,
+      "apiCallsNotOnPage": 0,
+      "roadmapDrift": 0
+    },
+    "linkChecks": [
+      {
+        "url": "https://www.microsoft.com/microsoft-365/roadmap?id=581785",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/power-platform/admin/monitoring/alerts",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoft-365/admin/manage/apps/alerts",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoft-365/admin/manage/apps/visibility-monitoring",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/power-platform/admin/managed-environment-licensing",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/power-platform/admin/managed-environment-enable",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/rest/api/power-platform/monitoringhub/monitoring-hub",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/power-platform/admin/monitoring/alerts#create-a-low-latency-alert",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/power-platform/admin/monitoring/alerts#where-do-i-manage-my-created-alerts",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoft-365/admin/manage/apps/alerts#how-to-manage-alert-rules",
+        "ok": true,
+        "status": 200
+      }
+    ],
+    "controlChecks": [
+      {
+        "index": 0,
+        "side": "ui",
+        "governs": "Hourly (low-latency) alert rule on a Power Platform app, flow or agent",
+        "docs": "https://learn.microsoft.com/power-platform/admin/monitoring/alerts#create-a-low-latency-alert",
+        "reachable": true,
+        "segments": [
+          "Monitor",
+          "product",
+          "+ New alert rule",
+          "Data review period"
+        ],
+        "missing": []
+      },
+      {
+        "index": 1,
+        "side": "ui",
+        "governs": "Hourly (low-latency) alert rule on a Copilot Managed Runtime app",
+        "docs": "https://learn.microsoft.com/microsoft-365/admin/manage/apps/alerts",
+        "reachable": true,
+        "segments": [
+          "Apps",
+          "Monitor",
+          "+ New alert",
+          "Data review period"
+        ],
+        "missing": []
+      },
+      {
+        "index": 2,
+        "side": "ui",
+        "governs": "Turning off, editing or deleting Power Platform alert rules (frees hourly slots only when deleted)",
+        "docs": "https://learn.microsoft.com/power-platform/admin/monitoring/alerts#where-do-i-manage-my-created-alerts",
+        "reachable": true,
+        "segments": [
+          "Monitor",
+          "Alerts",
+          "Alert rules"
+        ],
+        "missing": []
+      },
+      {
+        "index": 3,
+        "side": "ui",
+        "governs": "Turning off, editing or deleting Copilot Managed Runtime app alert rules",
+        "docs": "https://learn.microsoft.com/microsoft-365/admin/manage/apps/alerts#how-to-manage-alert-rules",
+        "reachable": true,
+        "segments": [
+          "Apps",
+          "Monitor",
+          "Alert rules"
+        ],
+        "missing": []
+      },
+      {
+        "index": 4,
+        "side": "ui",
+        "governs": "Whether an environment is a managed environment (prerequisite for Power Platform alerts)",
+        "docs": "https://learn.microsoft.com/power-platform/admin/managed-environment-enable",
+        "reachable": true,
+        "segments": [
+          "Manage",
+          "Environments",
+          "Enable Managed Environments"
+        ],
+        "missing": []
+      },
+      {
+        "index": 4,
+        "side": "api",
+        "governs": "Whether an environment is a managed environment (prerequisite for Power Platform alerts)",
+        "docs": "https://learn.microsoft.com/power-platform/admin/managed-environment-enable",
+        "reachable": true,
+        "token": "Set-AdminPowerAppEnvironmentGovernanceConfiguration",
+        "found": true
+      }
+    ],
+    "roadmapDrift": []
+  },
+  "history": []
+}

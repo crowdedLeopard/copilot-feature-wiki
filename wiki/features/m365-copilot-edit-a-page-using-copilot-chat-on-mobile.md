@@ -84,15 +84,17 @@ changes:
     note: "Corrected: replaced the no-API statement with Tenant Configuration Management's tenant-level preview support for the Pages setting; qualified storage, quota and audit statements with the storage page; removed two unsupported after-rollout steps."
   - date: "2026-12-01"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 56 statements confirmed"
+  - date: "2026-12-02"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 61 statements confirmed"
 version: 2
 verification:
   status: "verified"
-  date: "2026-12-01"
+  date: "2026-12-02"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 56
-  confirmed: 56
+  claims: 61
+  confirmed: 61
   unconfirmed: 0
   contradicted: 0
   attempts: 0

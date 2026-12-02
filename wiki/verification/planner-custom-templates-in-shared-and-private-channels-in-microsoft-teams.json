@@ -1,0 +1,680 @@
+{
+  "slug": "planner-custom-templates-in-shared-and-private-channels-in-microsoft-teams",
+  "roadmapId": 582255,
+  "title": "Planner: custom templates in Teams shared and private channels",
+  "status": "held",
+  "date": "2026-12-02",
+  "version": 1,
+  "model": "gpt-6.1-sol",
+  "engine": "copilot",
+  "attempts": 1,
+  "standard": "8d9ea11d6387",
+  "writerStandard": "09a7e0bf2292",
+  "verifierVerdict": "hold",
+  "notes": [],
+  "hold": {
+    "reason": "failed",
+    "since": "2026-12-02",
+    "reasons": [
+      "2 blocking findings (claims 32, 35)"
+    ]
+  },
+  "counts": {
+    "claims": 51,
+    "confirmed": 48,
+    "unconfirmed": 2,
+    "contradicted": 1,
+    "blocker": 2,
+    "major": 1,
+    "minor": 3
+  },
+  "summary": "Hold: the proposed Teams app blocking command is described as unblocking the app in its cited reference, so it cannot safely be recommended as written. The checklist also treats the channel-plan setting as proof that channel templates are available, although that feature's rollout and interaction with the setting remain undocumented.",
+  "claims": [
+    {
+      "n": 1,
+      "where": "summary; What's changing; Scope",
+      "type": "record",
+      "claim": "Microsoft plans to let Planner users create and publish custom templates through Teams shared and private channels.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "You can now use custom templates in Planner through shared and private channels in Microsoft Teams. This will let you create and publish a new template",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 2,
+      "where": "summary; What's changing; Scope; rationale: impact",
+      "type": "record",
+      "claim": "Users will be able to reuse an existing template published to the channel.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "reuse an existing template published to the channel.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 3,
+      "where": "front matter: status; What's changing",
+      "type": "record",
+      "claim": "The roadmap status is In development.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"status\": \"In development\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 4,
+      "where": "front matter: targetDate; What's changing; Scope",
+      "type": "record",
+      "claim": "General availability is targeted for February CY2027.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"targetDate\": \"February CY2027\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 5,
+      "where": "front matter: previewDate; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap preview date is January CY2026, already past on the run date despite the In development status.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"previewDate\": \"January CY2026\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 6,
+      "where": "front matter: releasePhase; Scope",
+      "type": "record",
+      "claim": "The record lists General Availability and Preview release phases.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"releasePhase\": [\"General Availability\", \"Preview\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 7,
+      "where": "front matter: clouds; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap lists Worldwide (Standard Multi-Tenant).",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 8,
+      "where": "front matter: platforms; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap platform is Web.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"platforms\": [\"Web\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 9,
+      "where": "front matter: roadmapModified",
+      "type": "record",
+      "claim": "The roadmap record was modified on 2026-12-01T23:59:32.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"modified\": \"2026-12-01T23:59:32\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 10,
+      "where": "front matter: defaultState; What's changing; Why it matters; Open questions",
+      "type": "default",
+      "claim": "Microsoft has not stated the channel-template capability's default state on arrival.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: '\"Planner\" \"custom templates\" \"default\" \"enabled\"'; read the roadmap record, export-manage-custom-template, disable-planner-tab-shared-private-channels and manage-planner-app. Their stated defaults concern group external access or Planner availability, not channel-template rollout.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 11,
+      "where": "What's changing",
+      "type": "absence",
+      "claim": "The roadmap is the available source for channel custom templates; the custom-template Learn article describes the group case.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Planner custom templates shared private channels storage permissions external members default rollout'; opened export-manage-custom-template and the channel Planner-tab article. No channel-specific custom-template instructions were found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 12,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "The documented publishing action on an existing plan is named Publish as template.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/planner/export-manage-custom-template",
+      "quote": "When a user selects Publish as template from an existing Planner plan:",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 13,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "Publishing creates a serialized definition of the plan.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/planner/export-manage-custom-template",
+      "quote": "Planner creates a serialized template definition of the plan.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 14,
+      "where": "What's changing; Why it matters; Risk assessment; Governance guidance; rationale: risk",
+      "type": "behaviour",
+      "claim": "The selected template content can include goals, buckets, task notes, task labels, task attachments and task checklists.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/planner/export-manage-custom-template",
+      "quote": "This template includes the supported plan content selected during publishing, such as:\nGoals\nBuckets\nTask notes\nTask labels\nTask attachments\nTask checklists",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 15,
+      "where": "What's changing; Risk assessment; Scope; Governance guidance",
+      "type": "behaviour",
+      "claim": "The custom-template article says premium plans are not currently supported.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/planner/export-manage-custom-template",
+      "quote": "Premium plans are not currently supported.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 16,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "The documented templates can be shared with a specific Microsoft 365 group.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/planner/export-manage-custom-template",
+      "quote": "Templates can be created from plans and shared with a specific Microsoft 365 group.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 17,
+      "where": "What's changing; Governance controls",
+      "type": "behaviour",
+      "claim": "Each published template is stored as a .plat file.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/planner/export-manage-custom-template",
+      "quote": "Each published template is stored as a file with the .plat extension, which contains the serialized definition of the template used to create new plans.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 18,
+      "where": "What's changing; Governance controls",
+      "type": "behaviour",
+      "claim": "For the documented group case, the template is stored in the group's SharePoint site associated with the source plan.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/planner/export-manage-custom-template",
+      "quote": "Custom templates are stored in the group’s SharePoint site associated with the plan used to create the template.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 19,
+      "where": "What's changing; Risk assessment; Governance controls",
+      "type": "applicability",
+      "claim": "The documented template files inherit the permissions of their SharePoint site collection.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/planner/export-manage-custom-template",
+      "quote": "Custom template files and the folders that contain them inherit the permissions of the SharePoint site collection where they are stored and follow the same permissions and lifecycle as that site collection.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 20,
+      "where": "What's changing; rationale: risk",
+      "type": "behaviour",
+      "claim": "Access to the documented group template is restricted to members of that group.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/planner/export-manage-custom-template",
+      "quote": "Access to the template is restricted to members of the group.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 21,
+      "where": "What's changing; Risk assessment; Open questions",
+      "type": "default",
+      "claim": "External users cannot access or use the documented group template by default.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/planner/export-manage-custom-template",
+      "quote": "By default, external users cannot access or use the template.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 22,
+      "where": "Why it matters",
+      "type": "behaviour",
+      "claim": "Deleting the originating plan does not delete the template, which can outlive that plan.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/planner/export-manage-custom-template",
+      "quote": "Deleting the originating plan does not delete the template, and the template remains available as long as its SharePoint location exists.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 23,
+      "where": "What's changing; Risk assessment; Open questions",
+      "type": "absence",
+      "claim": "Microsoft has not documented the storage location or permissions specifically for templates published from shared and private channels.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Planner custom templates shared private channels storage permissions external members default rollout'; opened export-manage-custom-template and shared-channels. Group-template storage and channel file storage are documented, but no text identifies where channel templates are saved.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 24,
+      "where": "What's changing; Risk assessment; Open questions",
+      "type": "absence",
+      "claim": "Microsoft has not stated how cross-tenant shared-channel members can use or publish channel templates.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Planner custom templates shared private channels storage permissions external members default rollout'; read export-manage-custom-template and shared-channels. The former gives group-template rules, and the latter does not explain Planner custom-template access.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 25,
+      "where": "controls[0].ui; Governance controls",
+      "type": "absence",
+      "claim": "No admin UI is documented for the tenant's channel Planner-tab setting.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Planner AllowTeamsChannelContainerAccess admin center UI Get-PlannerConfiguration'; read disable-planner-tab-shared-private-channels and manage-planner-app. The channel setting is documented in PowerShell; the app-wide UI is a different control.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 26,
+      "where": "controls[0].api; Scope; Governance guidance; Governance controls",
+      "type": "command",
+      "claim": "Set-PlannerConfiguration -AllowTeamsChannelContainerAccess $false disables the Planner tab in shared and private channels tenant-wide.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/planner/disable-planner-tab-shared-private-channels",
+      "quote": "Open PowerShell and run the following command to disable the Planner tab for shared and private channels in your tenant.\nSet-PlannerConfiguration -AllowTeamsChannelContainerAccess $false",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 27,
+      "where": "controls[0].note; Scope",
+      "type": "default",
+      "claim": "The channel Planner tab is enabled by default.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/planner/disable-planner-tab-shared-private-channels",
+      "quote": "The Planner tab is enabled by default.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 28,
+      "where": "controls[0].note; Why it matters; Governance guidance; Governance controls",
+      "type": "behaviour",
+      "claim": "Disabling the channel Planner tab blocks access to existing channel plans, not templates alone.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/planner/disable-planner-tab-shared-private-channels",
+      "quote": "Disabling this tab blocks users from accessing existing plans created in shared and private channels",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 29,
+      "where": "controls[0].note; Why it matters; Governance controls",
+      "type": "behaviour",
+      "claim": "Disabling the channel Planner tab prevents creation of new channel plans.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/planner/disable-planner-tab-shared-private-channels",
+      "quote": "prevents them from creating new plans in those channels.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 30,
+      "where": "controls[1]; summary; Governance controls; Open questions",
+      "type": "absence",
+      "claim": "No separate tenant-wide custom-template switch is documented on either the UI or automation surface for groups or channels.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Planner custom templates disable tenant admin Set-PlannerConfiguration template switch'; read export-manage-custom-template, the channel-tab article and Planner configuration search excerpts. Results document other Planner switches, not a template-specific switch.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 31,
+      "where": "controls[2].ui; Governance controls",
+      "type": "admin-path",
+      "claim": "Teams admin center > Teams apps > Manage apps > Planner > Block turns off Planner for the organization.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/manage-planner-app",
+      "quote": "In the left pane of the Teams admin center, go to Teams apps > Manage apps.\nTo turn off Planner for your organization, search for the Planner app, select it, and then select Block.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 32,
+      "where": "controls[2].api",
+      "type": "command",
+      "claim": "Update-M365TeamsApp -Id <app id> -IsBlocked $true is a documented command for blocking the Planner app.",
+      "status": "contradicted",
+      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/update-m365teamsapp",
+      "quote": "Update-M365TeamsApp -Id 4c4ec2e8-4a2c-4bce-8d8f-00fc664a4e5b -IsBlocked $true\nUnblocks Bookings app (App ID 4c4ec2e8-4a2c-4bce-8d8f-00fc664a4e5b).",
+      "severity": "blocker",
+      "fix": "Remove controls[2].api and its rendered command rather than guess another Boolean value. Add to that row's note: 'The Update-M365TeamsApp reference describes its -IsBlocked $true example as unblocking the app; use the documented Teams admin center Block action until the command's behavior is clarified.' Reference: https://learn.microsoft.com/powershell/module/microsoftteams/update-m365teamsapp. Do not label automation absent: the reference exists but is ambiguous."
+    },
+    {
+      "n": 33,
+      "where": "controls[2].note; Governance controls",
+      "type": "applicability",
+      "claim": "Blocking Planner in Teams is organization-wide rather than specific to channel templates.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/manage-planner-app",
+      "quote": "You can turn off or turn on the app at the org level on the Manage apps page in the Teams admin center.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 34,
+      "where": "Governance guidance: Before rollout",
+      "type": "command",
+      "claim": "Get-PlannerConfiguration is the documented command for verifying Planner configuration settings.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/planner/disable-planner-tab-shared-private-channels",
+      "quote": "To verify your settings, run the following command in PowerShell:\nGet-PlannerConfiguration",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 35,
+      "where": "Governance guidance: Before rollout",
+      "type": "applicability",
+      "claim": "Checking AllowTeamsChannelContainerAccess establishes whether channel templates are available in the tenant.",
+      "status": "unsupported",
+      "source": null,
+      "quote": "Searched: '\"Get-PlannerConfiguration\" \"AllowTeamsChannelContainerAccess\"' and 'Planner custom templates disable tenant admin Set-PlannerConfiguration template switch'; read the channel-tab and custom-template articles. Neither says the setting establishes channel-template availability.",
+      "severity": "blocker",
+      "fix": "Replace the first Before rollout bullet with: 'Check the current value of AllowTeamsChannelContainerAccess with Get-PlannerConfiguration to know whether channel plans are enabled in your tenant.' Do not extend that check to establishing whether the new template capability has arrived."
+    },
+    {
+      "n": 36,
+      "where": "Governance controls",
+      "type": "role",
+      "claim": "The channel-tab instructions require signing in with Microsoft Entra admin credentials.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/planner/disable-planner-tab-shared-private-channels",
+      "quote": "You need to sign in by using your Microsoft Entra admin credentials",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 37,
+      "where": "Governance controls",
+      "type": "behaviour",
+      "claim": "The channel-tab instructions require a local PowerShell window rather than Azure Cloud Shell.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/planner/disable-planner-tab-shared-private-channels",
+      "quote": "use a local PowerShell window, not Azure Cloud Shell.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 38,
+      "where": "Risk assessment; Governance guidance; Open questions",
+      "type": "applicability",
+      "claim": "The Planner Purview article lists shared and private channel plans as unsupported for eDiscovery content search and legal hold.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/planner/planner-in-purview",
+      "quote": "eDiscovery content search and legal hold.\nUnsupported: Personal (roster) plans, plans in Loop components, premium plans (formerly projects), Shared and Private channel Plans (LWG backed Plans).",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 39,
+      "where": "Risk assessment: Data exposure",
+      "type": "applicability",
+      "claim": "A plan created from a template inside a shared or private channel falls within the documented unsupported channel-plan category.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/planner/planner-in-purview",
+      "quote": "Unsupported: Personal (roster) plans, plans in Loop components, premium plans (formerly projects), Shared and Private channel Plans (LWG backed Plans).",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 40,
+      "where": "Risk assessment: Security & identity; Governance guidance",
+      "type": "behaviour",
+      "claim": "Shared channels can include people from other organizations.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/shared-channels",
+      "quote": "you can invite people outside your organization to participate in a shared channel by using Microsoft Entra B2B direct connect.",
+      "severity": "minor",
+      "fix": "Add https://learn.microsoft.com/microsoftteams/shared-channels to sources for the statement that shared channels can include people from other organizations."
+    },
+    {
+      "n": 41,
+      "where": "Risk assessment: Autonomy & actions",
+      "type": "record",
+      "claim": "Creating and reusing channel templates are user actions.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "This will let you create and publish a new template or reuse an existing template published to the channel.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 42,
+      "where": "Risk assessment: Autonomy & actions",
+      "type": "behaviour",
+      "claim": "Nothing runs on its own.",
+      "status": "unsupported",
+      "source": null,
+      "quote": "Searched: '\"Planner\" \"custom templates\" \"automatically\"'; read the roadmap record and export-manage-custom-template. They describe user-initiated publishing and reuse, but do not state the absolute absence of autonomous activity.",
+      "severity": "major",
+      "fix": "Replace the Autonomy & actions bullet with: 'The roadmap describes users creating, publishing and reusing templates.'"
+    },
+    {
+      "n": 43,
+      "where": "front matter: licensing.model and notes; Cost and licensing; rationale: cost",
+      "type": "licensing",
+      "claim": "Templates and duplicate plan is included with Microsoft 365, Planner Plan 1, Planner and Project Plan 3 and Microsoft 365 Copilot.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/office365/servicedescriptions/microsoft-planner-service-description",
+      "quote": "| Capability | Feature name | Microsoft Planner Included in Microsoft 365 | Planner Plan 1 | Planner and Project Plan 3 | Microsoft 365 Copilot |\n|  | Templates and duplicate plan^3^ | Yes | Yes | Yes | Yes |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 44,
+      "where": "front matter: licensing.notes; Cost and licensing",
+      "type": "licensing",
+      "claim": "The Templates and duplicate plan entitlement carries a currently-only-in-unified-plans qualification.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/office365/servicedescriptions/microsoft-planner-service-description",
+      "quote": "Currently available only in unified plans. All users with Microsoft 365, Planner Plan 1, Planner and Project Plan 3, or Microsoft 365 Copilot can use unified plans.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 45,
+      "where": "front matter: licensing.notes; Cost and licensing",
+      "type": "licensing",
+      "claim": "Teams integration requires a Microsoft Teams license.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/office365/servicedescriptions/microsoft-planner-service-description",
+      "quote": "Teams integration requires a Microsoft Teams license.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 46,
+      "where": "Cost and licensing",
+      "type": "absence",
+      "claim": "The Planner service description publishes no template meter.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Planner custom templates channels licensing price meter'; read the full Microsoft Planner service description. It lists Templates and duplicate plan across licenses and mentions metered Graph APIs, but supplies no meter for templates.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 47,
+      "where": "front matter: licensing.notes; Cost and licensing",
+      "type": "absence",
+      "claim": "No licensing or price specific to channel custom templates is published.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Planner custom templates channels licensing price meter' and '\"Planner\" \"custom templates\" \"channels\" \"license\"'; read the service description, custom-template article and Planner app licensing section. No channel-template-specific entitlement or price was found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 48,
+      "where": "Governance guidance: At rollout",
+      "type": "behaviour",
+      "claim": "SharePoint search for *.plat can locate saved templates.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/planner/export-manage-custom-template",
+      "quote": "Users can locate Planner custom templates by using SharePoint search to find .plat files in the sites they have access to.\nTemplates become searchable after SharePoint indexing completes.",
+      "severity": "minor",
+      "fix": "Replace the SharePoint search bullet with: 'Search SharePoint for *.plat files in sites you have access to after SharePoint indexing completes; Microsoft documents this discovery method for existing custom templates.'"
+    },
+    {
+      "n": 49,
+      "where": "Why it matters",
+      "type": "absence",
+      "claim": "No source states that this rollout changes existing plans or channel behavior.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Planner custom templates shared private channels storage permissions external members default rollout' and '\"Planner\" \"custom templates\" \"default\" \"enabled\"'; read the roadmap and custom-template article. Neither describes automatic changes to existing plans or channels.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 50,
+      "where": "rationale: risk",
+      "type": "behaviour",
+      "claim": "Channel membership defines access to the source plan content that a template can copy.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/planner/planner-security-privacy-compliance",
+      "quote": "Within Planner, each Plan is inside a container, and access to the plan is defined by the container.\nPlans can be inside other types of containers, like a Meeting or a Channel, and will use the membership defined by those containers.",
+      "severity": "minor",
+      "fix": "Add https://learn.microsoft.com/planner/planner-security-privacy-compliance to sources for the rationale's premise that channel members can already see the source plan content."
+    },
+    {
+      "n": 51,
+      "where": "front matter: cost; rationale: cost",
+      "type": "cost",
+      "claim": "The none cost rating rests on templates being included in existing Planner entitlements rather than requiring a separately documented template purchase.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/office365/servicedescriptions/microsoft-planner-service-description",
+      "quote": "|  | Templates and duplicate plan^3^ | Yes | Yes | Yes | Yes |\nCurrently available only in unified plans.",
+      "severity": null,
+      "fix": null
+    }
+  ],
+  "precheck": {
+    "at": "2026-12-02T04:08:49.506Z",
+    "summary": {
+      "links": 7,
+      "unreachable": 0,
+      "uiPaths": 1,
+      "uiPathsWithMissingWords": 0,
+      "apiCalls": 2,
+      "apiCallsNotOnPage": 0,
+      "roadmapDrift": 0
+    },
+    "linkChecks": [
+      {
+        "url": "https://www.microsoft.com/microsoft-365/roadmap?id=582255",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/planner/export-manage-custom-template",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/planner/disable-planner-tab-shared-private-channels",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/planner/planner-in-purview",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/office365/servicedescriptions/microsoft-planner-service-description",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoftteams/manage-planner-app",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/powershell/module/microsoftteams/update-m365teamsapp",
+        "ok": true,
+        "status": 200
+      }
+    ],
+    "controlChecks": [
+      {
+        "index": 0,
+        "side": "api",
+        "governs": "Whether Planner plans can be used in Teams shared and private channels",
+        "docs": "https://learn.microsoft.com/planner/disable-planner-tab-shared-private-channels",
+        "reachable": true,
+        "token": "Set-PlannerConfiguration",
+        "found": true
+      },
+      {
+        "index": 2,
+        "side": "ui",
+        "governs": "Whether the Planner app is available in Teams (coarse alternative)",
+        "docs": "https://learn.microsoft.com/microsoftteams/manage-planner-app",
+        "reachable": true,
+        "segments": [
+          "Teams apps",
+          "Manage apps",
+          "Planner",
+          "Block"
+        ],
+        "missing": []
+      },
+      {
+        "index": 2,
+        "side": "api",
+        "governs": "Whether the Planner app is available in Teams (coarse alternative)",
+        "docs": "https://learn.microsoft.com/powershell/module/microsoftteams/update-m365teamsapp",
+        "reachable": true,
+        "token": "Update-M365TeamsApp",
+        "found": true
+      }
+    ],
+    "roadmapDrift": []
+  },
+  "history": []
+}

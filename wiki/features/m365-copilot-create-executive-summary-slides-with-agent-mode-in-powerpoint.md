@@ -79,10 +79,12 @@ changes:
     note: "Corrected after the independent check: licensing now cites the service description, which lists Edit with Copilot in PowerPoint as a Microsoft 365 Copilot (Premium) feature, and prerequisites now give Microsoft's general desktop Copilot requirements."
   - date: "2026-12-01"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 57 statements confirmed"
+  - date: "2026-12-02"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 57 statements confirmed"
 version: 3
 verification:
   status: "verified"
-  date: "2026-12-01"
+  date: "2026-12-02"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"

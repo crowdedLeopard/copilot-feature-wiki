@@ -74,15 +74,17 @@ changes:
     note: "New briefing on Copilot suggested rename in OneDrive on the web, based on the roadmap item."
   - date: "2026-12-01"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 33 statements not yet confirmed"
+  - date: "2026-12-02"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 30 statements not yet confirmed"
 version: 1
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-01"
+  date: "2026-12-02"
   version: 1
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 33
-  confirmed: 33
+  claims: 30
+  confirmed: 30
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -177,8 +179,8 @@ cost: Low. The only cost the sources show is communication and support time. Mic
 impact: Medium. OneDrive web users who rename files or upload a single supported file will see suggestions; how many depends on licensing Microsoft has not published.
 -->
 
-<!-- verifier-findings (2026-12-01, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-02, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] front matter: licensing.notes; Cost and licensing / licensing: The cited licensing page says Microsoft Copilot is available with Microsoft 365 E7 or as an add-on for eligible commercial, US Government and education plans. | Found: Microsoft Copilot is available with Microsoft 365 E7 or as an add-on for eligible commercial, US Government, and education subscription plans. | Fix: Add this qualification and cite https://learn.microsoft.com/partner-center/announcements/2026-october#copilot-offers-and-name-updates: 'Microsoft's October partner announcement also says new Copilot offers can be purchased without a qualifying Microsoft 365 base subscription beginning December 1, 2026; existing add-on subscriptions can continue to renew.' | Source: https://learn.microsoft.com/copilot/plan/copilot-license-options
+- [supported, minor] front matter: licensing.notes; Cost and licensing / licensing: The cited licensing page says Microsoft Copilot is available with Microsoft 365 E7 or as an add-on for eligible commercial, US Government and education plans. | Found: Microsoft Copilot is available with Microsoft 365 E7 or as an add-on for eligible commercial, US Government, and education subscription plans. | Fix: Add this qualification to the licensing notes and paragraph, and cite https://learn.microsoft.com/partner-center/announcements/2026-october#copilot-offers-and-name-updates: 'Microsoft's October partner announcement also says new Microsoft 365 Copilot and Microsoft 365 Copilot Business offers can be purchased without a qualifying Microsoft 365 base subscription beginning December 1, 2026; existing add-on subscriptions can continue to renew.' | Source: https://learn.microsoft.com/copilot/plan/copilot-license-options
 -->

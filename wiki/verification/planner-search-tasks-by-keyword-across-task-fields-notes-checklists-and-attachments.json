@@ -1,0 +1,468 @@
+{
+  "slug": "planner-search-tasks-by-keyword-across-task-fields-notes-checklists-and-attachments",
+  "roadmapId": 582252,
+  "title": "Planner: keyword filter searches task fields, notes, checklists and attachments",
+  "status": "verified",
+  "date": "2026-12-02",
+  "version": 1,
+  "model": "gpt-6.1-sol",
+  "engine": "copilot",
+  "attempts": 0,
+  "standard": "8d9ea11d6387",
+  "writerStandard": "09a7e0bf2292",
+  "verifierVerdict": "pass",
+  "notes": [],
+  "hold": null,
+  "counts": {
+    "claims": 34,
+    "confirmed": 34,
+    "unconfirmed": 0,
+    "contradicted": 0,
+    "blocker": 0,
+    "major": 0,
+    "minor": 0
+  },
+  "summary": "The briefing passes: its planned search behaviour and release scope match the roadmap, and Microsoft documentation supports the Planner availability controls and product licensing. The default, feature-specific controls, attachment matching details and search-specific pricing remain explicitly undocumented.",
+  "claims": [
+    {
+      "n": 1,
+      "where": "What's changing; title; summary; rationale: impact",
+      "type": "record",
+      "claim": "Microsoft plans to expand Planner keyword filtering beyond task titles.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Filter by keyword in Planner now searches beyond task titles.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 2,
+      "where": "What's changing; summary; Governance guidance",
+      "type": "record",
+      "claim": "The planned keyword matches include labels, bucket, dates, priority, custom fields, notes, checklists and attachments.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Find tasks by task fields such as Labels, Bucket, Dates, Priority and custom fields, plus Notes, Checklists and Attachments.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 3,
+      "where": "What's changing; Governance guidance; rationale: impact",
+      "type": "record",
+      "claim": "Matches will be highlighted.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Matches are highlighted.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 4,
+      "where": "What's changing; Scope; summary; rationale: impact",
+      "type": "record",
+      "claim": "The roadmap includes the expanded search in My Day.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Also available in My Day and My Tasks.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 5,
+      "where": "What's changing; Scope; summary; rationale: impact",
+      "type": "record",
+      "claim": "The roadmap includes the expanded search in My Tasks.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Also available in My Day and My Tasks.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 6,
+      "where": "front matter: status; What's changing",
+      "type": "record",
+      "claim": "The roadmap status is In development.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"status\": \"In development\", \"statusKey\": \"in-development\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 7,
+      "where": "front matter: targetDate; What's changing; Scope",
+      "type": "record",
+      "claim": "The target is December CY2026, rather than a committed release date.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"targetDate\": \"December CY2026\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 8,
+      "where": "front matter: releasePhase; What's changing; Scope",
+      "type": "record",
+      "claim": "The listed release phase is General Availability.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"releasePhase\": [\"General Availability\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 9,
+      "where": "front matter: clouds; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap lists Worldwide (Standard Multi-Tenant), GCC and GCC High.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\", \"GCC\", \"GCC High\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 10,
+      "where": "front matter: platforms; What's changing; Scope; Open questions",
+      "type": "record",
+      "claim": "Desktop and Web are the listed platforms; mobile is not listed.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"platforms\": [\"Desktop\", \"Web\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 11,
+      "where": "controls[0]; summary; Why it matters; Governance controls; Open questions",
+      "type": "absence",
+      "claim": "No feature-specific admin UI or API control to enable, disable or restrict expanded keyword filtering to titles is documented.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Planner keyword filter notes checklists attachments search enable disable default Set-PlannerConfiguration'; '\"Planner\" \"keyword\" \"Set-PlannerConfiguration\"'. Opened disable-planner, manage-planner-app and planner-for-admins; results document other Planner switches, not keyword search.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 12,
+      "where": "front matter: defaultState; What's changing; Why it matters; Open questions",
+      "type": "default",
+      "claim": "The default state of the expanded search is unknown; automatic arrival versus user or administrator activation is not stated.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: '\"Planner\" \"keyword\" \"default\"'; 'Planner keyword filter notes checklists attachments search enable disable default Set-PlannerConfiguration'. Read roadmap, planner-for-admins, manage-planner-app and disable-planner; product defaults do not state this search feature's default.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 13,
+      "where": "What's changing; front matter: confidence",
+      "type": "absence",
+      "claim": "Microsoft Learn does not yet describe the expanded keyword filter itself.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: '\"Planner\" \"keyword\" \"filter\" \"attachments\"'; 'Planner keyword search notes checklists attachments plan types file contents permissions'. Opened planner-for-admins, manage-planner-app and microsoft-planner-service-description; no feature-specific description found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 14,
+      "where": "What's changing; Risk assessment; Open questions",
+      "type": "absence",
+      "claim": "Microsoft has not specified whether attachment matching searches names or file contents.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Planner keyword search notes checklists attachments plan types file contents permissions'; '\"Planner\" \"keyword\" \"filter\" \"attachments\"'. Read roadmap and manage-planner-app; the former says Attachments, while the latter describes storage, not matching semantics.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 15,
+      "where": "Scope; Open questions",
+      "type": "record",
+      "claim": "The roadmap does not distinguish search availability across basic, unified and premium plans.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Filter by keyword in Planner now searches beyond task titles. Find tasks by task fields such as Labels, Bucket, Dates, Priority and custom fields, plus Notes, Checklists and Attachments. Matches are highlighted. Also available in My Day and My Tasks.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 16,
+      "where": "Scope: Prerequisites",
+      "type": "absence",
+      "claim": "No additional prerequisites specific to expanded keyword filtering are stated.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Planner keyword search notes checklists attachments plan types file contents permissions'; 'Planner expanded keyword search task fields attachments licensing price meter'. Read roadmap, planner-for-admins and microsoft-planner-service-description; no search-specific prerequisites found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 17,
+      "where": "controls[1].ui; Governance controls table and prose",
+      "type": "admin-path",
+      "claim": "Teams admin center > Teams apps > Manage apps > Planner > Block turns off the Planner app for the organization in Teams.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/manage-planner-app",
+      "quote": "In the left pane of the Teams admin center, go to Teams apps > Manage apps. ... To turn off Planner for your organization, search for the Planner app, select it, and then select Block.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 18,
+      "where": "controls[1].api; Governance controls table and prose",
+      "type": "command",
+      "claim": "Set-PlannerConfiguration -IsPlannerAllowed $false is the documented PowerShell operation to turn off Planner.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/planner/disable-planner",
+      "quote": "Turn off Planner for your organization using PowerShell ... Set-PlannerConfiguration -IsPlannerAllowed $false ... To turn on Planner back: ... Set-PlannerConfiguration -IsPlannerAllowed $true",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 19,
+      "where": "controls[1].note; Governance controls table and prose",
+      "type": "role",
+      "claim": "The Planner disable command is documented for a global admin.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/planner/disable-planner",
+      "quote": "If you're a global admin and you want to turn off Microsoft Planner for your organization, you can use Windows PowerShell.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 20,
+      "where": "controls[1].note; Governance controls table and prose",
+      "type": "applicability",
+      "claim": "The disable-Planner article applies to basic plans in the Planner app in Teams and Web.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/planner/disable-planner",
+      "quote": "This article applies to: ... Basic plans in the Planner app in Teams and Web",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 21,
+      "where": "controls[1].note; Governance controls table and prose",
+      "type": "applicability",
+      "claim": "The disable-Planner article applies to all plans in other Planner endpoints.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/planner/disable-planner",
+      "quote": "All plans in other Planner endpoints (including Planner mobile, and Planner connectors).",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 22,
+      "where": "front matter: licensing.model; Cost and licensing; rationale: cost",
+      "type": "licensing",
+      "claim": "Included is the product-level licensing model for this new filtering option inside Planner, with no search-specific entitlement published.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/planner/planner-for-admins",
+      "quote": "Planner in Microsoft 365 is included with the following subscription plans:",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 23,
+      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
+      "type": "licensing",
+      "claim": "The admin page lists Business Basic, Business Standard with Copilot, Business Premium with Copilot, Office 365 E1, E3, E5 and Microsoft 365 A1 as including Planner.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/planner/planner-for-admins",
+      "quote": "Microsoft 365 Business Basic; Microsoft 365 Business Standard with Copilot; Microsoft 365 Business Premium with Copilot; Office 365 E1; Office 365 E3; Office 365 E5; Microsoft 365 A1",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 24,
+      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
+      "type": "absence",
+      "claim": "Microsoft has published no licence requirement specific to expanded keyword search.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Planner expanded keyword search task fields attachments licensing price meter'. Opened planner-for-admins and microsoft-planner-service-description; these give Planner licences and feature entitlements but no keyword-search-specific licence.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 25,
+      "where": "Cost and licensing; rationale: cost",
+      "type": "absence",
+      "claim": "No price specific to keyword search is published.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Planner expanded keyword search task fields attachments licensing price meter'. Opened microsoft-planner-service-description and planner-for-admins; no price specific to keyword search was found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 26,
+      "where": "Cost and licensing",
+      "type": "absence",
+      "claim": "No meter is documented for this keyword filtering feature.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Planner expanded keyword search task fields attachments licensing price meter'. Opened microsoft-planner-service-description: its metering qualification concerns some Planner APIs in Microsoft Graph, not the keyword filtering feature; no search-specific meter found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 27,
+      "where": "Cost and licensing",
+      "type": "licensing",
+      "claim": "My Day and My Tasks are listed for Microsoft 365, Planner Plan 1, Planner and Project Plan 3 and Microsoft 365 Copilot.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/office365/servicedescriptions/microsoft-planner-service-description",
+      "quote": "| Feature name | Microsoft Planner Included in Microsoft 365 | Planner Plan 1 | Planner and Project Plan 3 | Microsoft 365 Copilot | ... | My Day and My Tasks | Yes | Yes | Yes | Yes |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 28,
+      "where": "Cost and licensing",
+      "type": "licensing",
+      "claim": "Local custom fields are view only for Planner included in Microsoft 365.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/office365/servicedescriptions/microsoft-planner-service-description",
+      "quote": "| Local custom fields | View only | Yes | Yes | Yes |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 29,
+      "where": "Cost and licensing",
+      "type": "licensing",
+      "claim": "Local custom fields are marked Yes for Planner Plan 1, Planner and Project Plan 3 and Microsoft 365 Copilot.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/office365/servicedescriptions/microsoft-planner-service-description",
+      "quote": "| Feature name | Microsoft Planner Included in Microsoft 365 | Planner Plan 1 | Planner and Project Plan 3 | Microsoft 365 Copilot | ... | Local custom fields | View only | Yes | Yes | Yes |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 30,
+      "where": "Risk assessment: Data exposure",
+      "type": "behaviour",
+      "claim": "Attachments on tasks in basic plans are stored in the SharePoint location for the group.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/manage-planner-app",
+      "quote": "Basic plans and the tasks in them ... Attachments on these types of tasks are stored in the SharePoint location for the group.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 31,
+      "where": "Risk assessment: Data exposure",
+      "type": "behaviour",
+      "claim": "Private tasks and their attachments are stored in Microsoft Exchange.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/manage-planner-app",
+      "quote": "Private tasks and their attachments ... These are stored in Microsoft Exchange.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 32,
+      "where": "Risk assessment: Data exposure; rationale: risk",
+      "type": "absence",
+      "claim": "No feature-specific source describes access to previously inaccessible tasks or documents the expanded filter's membership-checking details.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Planner keyword search notes checklists attachments plan types file contents permissions'; '\"Planner\" \"keyword\" \"filter\" \"attachments\"'. Read roadmap, manage-planner-app and search excerpt for planner-security-privacy-compliance; no expanded-filter-specific access semantics found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 33,
+      "where": "Risk assessment: Security & identity",
+      "type": "record",
+      "claim": "The roadmap names no new sign-in, permission or connection.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Filter by keyword in Planner now searches beyond task titles. Find tasks by task fields such as Labels, Bucket, Dates, Priority and custom fields, plus Notes, Checklists and Attachments. Matches are highlighted. Also available in My Day and My Tasks.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 34,
+      "where": "Risk assessment: Autonomy & actions; rationale: risk",
+      "type": "record",
+      "claim": "As described by the roadmap, the feature filters and highlights tasks rather than performing task-changing actions.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Filter by keyword in Planner now searches beyond task titles. Find tasks by task fields such as Labels, Bucket, Dates, Priority and custom fields, plus Notes, Checklists and Attachments. Matches are highlighted.",
+      "severity": null,
+      "fix": null
+    }
+  ],
+  "precheck": {
+    "at": "2026-12-02T04:08:50.040Z",
+    "summary": {
+      "links": 5,
+      "unreachable": 0,
+      "uiPaths": 1,
+      "uiPathsWithMissingWords": 0,
+      "apiCalls": 1,
+      "apiCallsNotOnPage": 0,
+      "roadmapDrift": 0
+    },
+    "linkChecks": [
+      {
+        "url": "https://www.microsoft.com/microsoft-365/roadmap?id=582252",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/planner/planner-for-admins",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/office365/servicedescriptions/microsoft-planner-service-description",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoftteams/manage-planner-app",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/planner/disable-planner",
+        "ok": true,
+        "status": 200
+      }
+    ],
+    "controlChecks": [
+      {
+        "index": 1,
+        "side": "ui",
+        "governs": "Whether Planner is available at all (coarse alternative, not specific to keyword search)",
+        "docs": "https://learn.microsoft.com/microsoftteams/manage-planner-app",
+        "reachable": true,
+        "segments": [
+          "Teams apps",
+          "Manage apps",
+          "Planner",
+          "Block"
+        ],
+        "missing": []
+      },
+      {
+        "index": 1,
+        "side": "api",
+        "governs": "Whether Planner is available at all (coarse alternative, not specific to keyword search)",
+        "docs": "https://learn.microsoft.com/planner/disable-planner",
+        "reachable": true,
+        "token": "Set-PlannerConfiguration",
+        "found": true
+      }
+    ],
+    "roadmapDrift": []
+  },
+  "history": []
+}

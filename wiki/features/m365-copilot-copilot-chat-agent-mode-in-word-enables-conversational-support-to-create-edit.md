@@ -92,10 +92,12 @@ changes:
     note: "Corrected after the independent check: Microsoft Support says Copilot previews changes to shared documents in chat and adds nothing until the user approves; licensing notes and cost rationale now cite Microsoft 365 Copilot (Basic) for in-app Word use."
   - date: "2026-12-01"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 62 statements confirmed"
+  - date: "2026-12-02"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 62 statements confirmed"
 version: 5
 verification:
   status: "verified"
-  date: "2026-12-01"
+  date: "2026-12-02"
   version: 5
   model: "gpt-6.1-sol"
   engine: "copilot"
