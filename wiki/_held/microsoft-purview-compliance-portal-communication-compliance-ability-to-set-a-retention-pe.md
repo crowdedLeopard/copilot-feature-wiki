@@ -9,7 +9,7 @@ status: "in-development"
 releasePhase: ["General Availability","Preview"]
 clouds: ["Worldwide (Standard Multi-Tenant)"]
 platforms: ["Web"]
-targetDate: "January CY2027"
+targetDate: "February CY2027"
 previewDate: "January CY2027"
 risk: "medium"
 cost: "low"
@@ -37,9 +37,6 @@ sources:
   - title: "Get started with Communication Compliance"
     url: "https://learn.microsoft.com/purview/communication-compliance-configure"
     kind: "learn"
-  - title: "Plan for Communication Compliance"
-    url: "https://learn.microsoft.com/purview/communication-compliance-plan"
-    kind: "learn"
   - title: "Use Communication Compliance reports and audits"
     url: "https://learn.microsoft.com/purview/communication-compliance-reports-audits"
     kind: "learn"
@@ -59,7 +56,7 @@ sources:
     url: "https://learn.microsoft.com/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description"
     kind: "learn"
 videos: []
-related: ["microsoft-purview-compliance-portal-communication-compliance-alert-improvements","microsoft-purview-compliance-portal-communication-compliance-enhanced-policy-conditions","auditing"]
+related: ["microsoft-purview-compliance-portal-communication-compliance-alert-improvements","microsoft-purview-compliance-portal-communication-compliance-enhanced-policy-conditions","role-groups","administrative-units","auditing"]
 controls:
   - governs: "Global time period for preserving Communication Compliance policy matches"
     scope: "tenant"
@@ -85,13 +82,13 @@ controls:
       docs: "https://learn.microsoft.com/purview/communication-compliance-permissions"
     api:
       kind: "powershell"
-      call: "Add-RoleGroupMember -Identity <role group> -Member <user>"
+      call: "Add-RoleGroupMember -Identity \"<role-group>\" -Member \"<user-UPN>\""
       docs: "https://learn.microsoft.com/powershell/module/exchangepowershell/add-rolegroupmember"
     note: "Members scoped by administrative units can configure policies only within their assigned scope and cannot configure global settings. Use an unrestricted administrator for the global period."
 confidence: "medium"
 created: "2026-11-23"
-updated: "2026-12-01"
-roadmapModified: "2026-11-30T23:56:15"
+updated: "2026-12-02"
+roadmapModified: "2026-12-01T23:59:32"
 changes:
   - date: "2026-11-23"
     note: "First briefing on Communication Compliance policy retention, based on roadmap item 68688 and Learn's documentation of the Policy Match Preservation setting."
@@ -105,24 +102,28 @@ changes:
     note: "Correction: removed the unsupported statement that no reviewer approves deletion of expired policy matches; preview date and release phases now match the roadmap record (preview January CY2027)."
   - date: "2026-12-01"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 61 statements confirmed"
-version: 3
+  - date: "2026-12-02"
+    note: "Roadmap target moved from January to February CY2027; Learn pages re-checked; licensing now cites the service description only; the open question on Set-SupervisoryReviewPolicyV2 now also names -RetentionPeriodInDays."
+  - date: "2026-12-02"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 63 statements contradicted, 0 unconfirmed; taken offline until corrected"
+version: 4
 verification:
-  status: "verified"
-  date: "2026-12-01"
-  version: 3
+  status: "held"
+  date: "2026-12-02"
+  version: 4
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 61
-  confirmed: 61
+  claims: 63
+  confirmed: 62
   unconfirmed: 0
-  contradicted: 0
-  attempts: 0
-  hash: "6ca462aa46afddd5b4da0b4952ab5b1a"
+  contradicted: 1
+  attempts: 1
+  hash: "5b6b1960f72a23725f4bb0f9ded311b6"
 ---
 
 ## What's changing
 
-The roadmap item (68688) says Microsoft is "introducing the ability to define how long content captured by a Communication Compliance policy is retained". The record gives the status as In development, with a preview date of January CY2027 and a target date of January CY2027. It lists release phases General Availability and Preview, the Worldwide (Standard Multi-Tenant) cloud and the Web platform. These dates are Microsoft's targets, not commitments.
+The roadmap item (68688) says Microsoft is "introducing the ability to define how long content captured by a Communication Compliance policy is retained". The record gives the status as In development, with a preview date of January CY2027 and a target date of February CY2027. It lists release phases General Availability and Preview, the Worldwide (Standard Multi-Tenant) cloud and the Web platform. These dates are Microsoft's targets, not commitments.
 
 Microsoft Learn already documents a setting of this kind, called **Policy Match Preservation**. When a Communication Compliance policy finds a matching message, the solution stores a copy of the message, not the original. Learn says that starting June 1, 2025, you can use the setting to specify how long to save policy matches, with a choice of 1 month, 6 months, 1 year or 7 years, and a default of 1 year. A preservation period chosen in a policy takes precedence over the global setting. The system automatically deletes policy matches older than the selected period. Only the copies in Communication Compliance are deleted; Learn says original messages in user shards are not, and points to Microsoft Purview Data Lifecycle Management for a retention policy on the originals. The Learn channel-signals page still says Communication Compliance policies retain copies of messages used for analysis and investigation for as long as a policy is in place, which differs from the preservation-period behaviour documented on the investigate and remediate page.
 
@@ -132,7 +133,7 @@ The roadmap says In development while Learn describes the setting as available s
 
 Policy matches are the copies that reviewers read and that investigators escalate, so how long they last is a records decision for the compliance owner. The roadmap description names SEC and FINRA as examples of the regulations Communication Compliance helps detect violations of. Learn documents a default of 1 year for the global setting, with automatic deletion after that. If your obligations need matches kept longer, the default may not meet them, and the options Learn lists run to 7 years.
 
-Microsoft has not stated what item 68688 does on arrival, so no source says existing behaviour changes. Do not wait for the January CY2027 target: the Learn-documented setting can be checked in the portal now. Changes to the global period apply going forward; earlier matches keep their previously stamped period.
+Microsoft has not stated what item 68688 does on arrival, so no source says existing behaviour changes. Do not wait for the February CY2027 target: the Learn-documented setting can be checked in the portal now. Changes to the global period apply going forward; earlier matches keep their previously stamped period.
 
 ## Risk assessment
 
@@ -156,11 +157,11 @@ Microsoft has not stated what item 68688 does on arrival, so no source says exis
 
 ## Cost and licensing
 
-**Licence.** The Microsoft Purview service description lists Communication Compliance as Included for Microsoft 365 E5/A5/G5, Microsoft Purview Suite and Office 365 E5/A5/G5. The Communication Compliance planning page says users covered by policies need a Microsoft Purview Suite licence, an Office 365 Enterprise E3 licence with the Advanced Compliance add-on, or inclusion in an Office 365 Enterprise E5 subscription.
+**Licence.** The Microsoft Purview service description lists Communication Compliance as Included for Microsoft 365 E5/A5/G5, Microsoft Purview Suite and Office 365 E5/A5/G5.
 
-**Meter.** The Get started page says pay-as-you-go billing must be enabled to detect inappropriate or risky interactions for non-Microsoft 365 AI data, and that there are no pay-as-you-go billing requirements or charges for Microsoft 365 Copilot data. The pages describing Policy Match Preservation publish no separate licence or meter for the setting at the time of writing (November 2026).
+**Meter.** The Get started page says pay-as-you-go billing must be enabled to detect inappropriate or risky interactions for non-Microsoft 365 AI data, and that there are no pay-as-you-go billing requirements or charges for Microsoft 365 Copilot data. The pages describing Policy Match Preservation publish no separate licence or meter for the setting at the time of writing (December 2026).
 
-**Indirect cost.** Admin time to review each policy. Learn says policy matches are stored in a scoped mailbox for each policy, with a current 100-GB storage size and 1 million message limit, and that the system stops capturing matches if the limit is reached. Keeping matches for longer gives them longer to approach that limit.
+**Indirect cost.** Admin time to review each policy. Learn says policy matches are stored in a scoped mailbox for each policy, with a current 100-GB storage size and 1 million message limit, and that the system doesn't capture policy matches if the limit is reached. Keeping matches for longer gives them longer to approach that limit.
 
 ## Scope
 
@@ -168,7 +169,7 @@ Microsoft has not stated what item 68688 does on arrival, so no source says exis
 
 **Roles.** Learn's permissions page marks "Configure policies and settings" as available to the Communication Compliance and Communication Compliance Admins role groups. It says the Microsoft Entra Global Administrator and Compliance Administrator roles, and the Microsoft Purview portal Organization Management and Compliance Administrator role groups, have the same solution permissions as the Communication Compliance Admins role group. Members scoped by administrative units can configure policies only within their assigned scope and cannot configure global settings. Use an unrestricted administrator for the global period.
 
-**Rollout.** Not stated for item 68688. The roadmap gives a preview date of January CY2027 and a target of January CY2027.
+**Rollout.** Not stated for item 68688. The roadmap gives a preview date of January CY2027 and a target of February CY2027.
 
 ## Governance guidance
 
@@ -195,11 +196,11 @@ Microsoft has not stated what item 68688 does on arrival, so no source says exis
 <tbody>
 <tr><td data-label="Control"><strong>Global time period for preserving Communication Compliance policy matches</strong><br><small>Tenant</small><br><small class="controls__note">Options are 1 month, 6 months, 1 year or 7 years; the default is 1 year. Roadmap item 68688 is not confirmed to be this setting.</small></td><td data-label="Admin UI"><strong>Microsoft Purview portal</strong><br>Settings › Communication Compliance › Policy Match Preservation <a href="https://learn.microsoft.com/purview/communication-compliance-investigate-remediate" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
 <tr><td data-label="Control"><strong>Preservation period for the policy matches of one policy</strong><br><small class="controls__note">The Set-SupervisoryReviewPolicyV2 reference lists -PreservationPeriodInDays without describing what it sets; Learn says PowerShell is not supported for managing Communication Compliance policies.</small></td><td data-label="Admin UI"><strong>Microsoft Purview portal</strong><br>Communication Compliance › Policies › policy › More actions › Edit › Name and describe your policy › Preserve policy matches <a href="https://learn.microsoft.com/purview/communication-compliance-investigate-remediate" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
-<tr><td data-label="Control"><strong>Who can configure Communication Compliance policies and settings</strong><br><small>Tenant</small><br><small class="controls__note">Members scoped by administrative units can configure policies only within their assigned scope and cannot configure global settings. Use an unrestricted administrator for the global period.</small></td><td data-label="Admin UI"><strong>Microsoft Purview portal</strong><br>Settings › Roles and groups › Role groups › role group › Edit › Choose users <a href="https://learn.microsoft.com/purview/communication-compliance-permissions" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Add-RoleGroupMember -Identity &lt;role group&gt; -Member &lt;user&gt;</code> <a href="https://learn.microsoft.com/powershell/module/exchangepowershell/add-rolegroupmember" rel="noopener" class="controls__docs">Learn</a></td></tr>
+<tr><td data-label="Control"><strong>Who can configure Communication Compliance policies and settings</strong><br><small>Tenant</small><br><small class="controls__note">Members scoped by administrative units can configure policies only within their assigned scope and cannot configure global settings. Use an unrestricted administrator for the global period.</small></td><td data-label="Admin UI"><strong>Microsoft Purview portal</strong><br>Settings › Roles and groups › Role groups › role group › Edit › Choose users <a href="https://learn.microsoft.com/purview/communication-compliance-permissions" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Add-RoleGroupMember -Identity &quot;&lt;role-group&gt;&quot; -Member &quot;&lt;user-UPN&gt;&quot;</code> <a href="https://learn.microsoft.com/powershell/module/exchangepowershell/add-rolegroupmember" rel="noopener" class="controls__docs">Learn</a></td></tr>
 </tbody>
 </table>
 
-Learn documents the global setting and the per-policy option as portal controls. The Learn policies page says PowerShell isn't supported for creating and managing Communication Compliance policies, while the Set-SupervisoryReviewPolicyV2 reference lists -PreservationPeriodInDays without describing what it sets, so the table gives no API for the per-policy control.
+Learn documents the global setting and the per-policy option as portal controls. The Learn policies page says PowerShell isn't supported for creating and managing Communication Compliance policies, while the Set-SupervisoryReviewPolicyV2 reference lists -PreservationPeriodInDays and -RetentionPeriodInDays without describing what they set, so the table gives no API for the per-policy control.
 
 A period set in a policy takes precedence over the global setting, and a policy left on **Global Setting** follows it. Learn says a change to the global time period applies going forward.
 
@@ -210,11 +211,17 @@ The audit log records policy creation, update and deletion as SupervisionPolicyC
 - Is roadmap item 68688 the Policy Match Preservation setting that Learn already documents, or a further change such as new period options? Watch the roadmap record and the Learn Investigate and remediate page.
 - What happens to existing policies on arrival, and does the 1-year default that Learn documents for the global setting stay the same? Microsoft has not stated either for this item.
 - Which dates does Learn intend for the global setting, given that its page gives both April 1, 2025 and June 1, 2025?
-- What does the -PreservationPeriodInDays parameter of Set-SupervisoryReviewPolicyV2 set, and is any API documented for the global setting? Watch the cmdlet reference.
+- What do the -PreservationPeriodInDays and -RetentionPeriodInDays parameters of Set-SupervisoryReviewPolicyV2 set, and is any API documented for the global setting? Watch the cmdlet reference.
 - Does the audit log record a change to the global Policy Match Preservation setting? Watch the Audit log activities page.
 
 <!-- rationale
 risk: Medium. Learn says the system automatically and permanently deletes Communication Compliance policy matches older than the chosen period, and the global default is 1 year. Whether this roadmap item changes that is not stated.
 cost: Low. Communication Compliance is listed as included in Microsoft 365 E5/A5/G5 and Office 365 E5/A5/G5, and no licence or meter specific to this setting is published, so the cost is admin time.
 impact: Low. Communication Compliance administrators configure it, and it decides how long the stored copies of matched messages that reviewers work from remain available.
+-->
+
+<!-- verifier-findings (2026-12-02, held; checked by gpt-6.1-sol)
+The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [contradicted, blocker] Governance controls: paragraph after table; Open questions: fourth bullet / command: The Set-SupervisoryReviewPolicyV2 reference does not describe what -RetentionPeriodInDays sets. | Found: The RetentionPeriodInDays parameter specifies the number of days that the messages are retained for review. | Fix: In the paragraph after the controls table, replace the clause about both undescribed parameters with: 'The Set-SupervisoryReviewPolicyV2 reference leaves -PreservationPeriodInDays undescribed, but says -RetentionPeriodInDays specifies the number of days messages are retained for review. It does not explicitly establish which parameter corresponds to the portal control, so the table gives no API for that control.' Replace the fourth open question with: 'How does -RetentionPeriodInDays, documented as the number of days messages are retained for review, relate to -PreservationPeriodInDays and the portal preservation setting, and is any API documented for the global setting? Watch the cmdlet reference.' Keep the cited reference URL. | Source: https://learn.microsoft.com/powershell/module/exchangepowershell/set-supervisoryreviewpolicyv2
 -->

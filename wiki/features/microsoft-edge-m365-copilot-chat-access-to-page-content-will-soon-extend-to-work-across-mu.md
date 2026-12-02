@@ -87,17 +87,19 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 74 statements not yet confirmed"
   - date: "2026-12-01"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 68 statements not yet confirmed"
+  - date: "2026-12-02"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 64 statements not yet confirmed"
 version: 1
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-01"
+  date: "2026-12-02"
   version: 1
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 68
-  confirmed: 66
+  claims: 64
+  confirmed: 63
   unconfirmed: 1
-  contradicted: 1
+  contradicted: 0
   attempts: 0
   hash: "6b73c8efa5256202aef4dc0b6d96d2f3"
 ---
@@ -191,14 +193,12 @@ cost: None. Microsoft's Copilot overview says Copilot Chat (Basic) is included w
 impact: High. Every Edge for Business user with Copilot Chat in the side pane gets wider page context where the policy is left unconfigured outside the EU.
 -->
 
-<!-- verifier-findings (2026-12-01, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-02, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, major] Why it matters; Risk assessment: Data exposure / behaviour: One question can combine a SharePoint intranet page, an Outlook Web App message and a PDF from separate tabs into the same answer. | Found: Searched: "multiple open tabs" "single" "answer" "Copilot" SharePoint Outlook PDF. Read Edge 146 announcements, the page-content table and Zero Trust browser-summarization guidance; none states this mixed-content, single-answer scenario. | Fix: Replace the first sentence of Why it matters with 'Copilot Chat extends contextual questions from the open page to the user's open window.' In the first Data exposure bullet, replace 'including SharePoint intranet pages, Outlook Web App and PDFs' with 'where page access is permitted'.
+- [unsupported, major] Why it matters; Risk assessment: Data exposure / behaviour: One question can combine a SharePoint intranet page, an Outlook Web App message and a PDF from separate tabs into the same answer. | Found: Searched: Copilot Chat Edge multiple tabs context licensing price meter limits SharePoint Outlook PDF single answer. Read Edge 146 Beta and Stable announcements, the page-content table and Zero Trust browser-summarization guidance; none states this mixed-content, single-answer scenario. | Fix: Replace the first sentence of Why it matters with "Copilot Chat extends contextual questions from the open page to the user's open window." In the first Data exposure bullet, replace 'including SharePoint intranet pages, Outlook Web App and PDFs' with 'where page access is permitted'.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
 - [supported, minor] controls[1].note; Scope: Roles; Governance controls table / role: Access to the Edge management experience requires the Microsoft Edge Administrator role. | Found: You must be a Microsoft Edge Administrator to access the experience in Microsoft 365 Admin Center | Fix: Replace the role wording with 'Use an account with Microsoft Edge Administrator or Global Administrator privileges.' The also-cited https://learn.microsoft.com/deployedge/microsoft-edge-management-configure-the-copilot-new-tab-page says to sign in with 'Global admin or Edge admin privileges'. | Source: https://learn.microsoft.com/deployedge/microsoft-edge-management-service
 - [supported, minor] Risk assessment: Data exposure / behaviour: Sensitive internal web apps outside the described protection policies can remain readable. | Found: PDFs or sites for internal apps and services that are not protected by Microsoft Purview DLP policies, MAM policies, or MDM policies | Fix: Replace 'sensitive web apps outside those policies stay readable' with 'with page access enabled, internal app sites not protected by Microsoft Purview DLP, MAM or MDM policies can be summarized'. Add https://learn.microsoft.com/security/zero-trust/copilots/zero-trust-microsoft-copilot to sources. | Source: https://learn.microsoft.com/security/zero-trust/copilots/zero-trust-microsoft-copilot
-- [supported, minor] Scope: Rollout / availability: The feature is described as a controlled rollout from Edge 146. | Found: Note: This is a controlled feature rollout. If you don't see this feature, check back as we continue our rollout. | Fix: Replace the rollout bullet with 'The Edge 146 Stable release notes describe a controlled feature rollout.' The archived Beta notes at https://learn.microsoft.com/deployedge/microsoft-edge-relnote-archive-beta-channel already contain the same announcement under version 143.0.3650.7, November 6, 2025, so avoid implying a minimum version across channels. | Source: https://learn.microsoft.com/deployedge/microsoft-edge-relnote-archive-stable-channel
-- [supported, minor] Governance guidance: At rollout / admin-path: An administrator can inspect the applied EdgeEntraCopilotPageContext policy at edge://policy. | Found: On a target client device, open Microsoft Edge and go to edge://policy to see all policies that are applied. | Fix: Add https://learn.microsoft.com/deployedge/configure-microsoft-edge to sources for the general policy-verification instruction. | Source: https://learn.microsoft.com/deployedge/configure-microsoft-edge
-- [contradicted, minor] rationale: impact / default: Every Edge for Business user with Copilot Chat in the side pane gets wider page context when the policy is unconfigured outside the EU. | Found: If you don't configure this policy: - Access is enabled by default in non-EU regions. - Access is disabled by default in EU regions. - Users can turn this setting on or off in Microsoft Edge settings. | Fix: Replace the impact rationale with 'High. Edge for Business users with page access enabled get wider page context in Copilot Chat in the side pane; access is on by default outside the EU when the policy is unconfigured.' Existing user settings remain respected, so an unconfigured policy does not mean every user has access. | Source: https://learn.microsoft.com/deployedge/microsoft-edge-policies/edgeentracopilotpagecontext
+- [supported, minor] Governance guidance: At rollout / admin-path: An administrator can inspect deployed Edge policies on a pilot device at edge://policy. | Found: On a target client device, open Microsoft Edge and go to edge://policy to see all policies that are applied. | Fix: Add https://learn.microsoft.com/deployedge/configure-microsoft-edge to sources to support the edge://policy verification step. | Source: https://learn.microsoft.com/deployedge/configure-microsoft-edge
 -->

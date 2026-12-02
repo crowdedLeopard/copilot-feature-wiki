@@ -3,11 +3,11 @@
   "roadmapId": 502541,
   "title": "Microsoft 365 Copilot Chat: filter responses by content source",
   "status": "held",
-  "date": "2026-12-01",
-  "version": 1,
+  "date": "2026-12-02",
+  "version": 2,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
-  "attempts": 1,
+  "attempts": 2,
   "standard": "8d9ea11d6387",
   "writerStandard": "09a7e0bf2292",
   "verifierVerdict": "hold",
@@ -16,33 +16,44 @@
     "reason": "failed",
     "since": "2026-12-01",
     "reasons": [
-      "1 blocking finding (claim 55)"
+      "2 blocking findings (claims 39, 43)"
     ]
   },
   "counts": {
-    "claims": 64,
-    "confirmed": 61,
-    "unconfirmed": 1,
+    "claims": 57,
+    "confirmed": 55,
+    "unconfirmed": 0,
     "contradicted": 2,
-    "blocker": 1,
-    "major": 1,
-    "minor": 3
+    "blocker": 2,
+    "major": 0,
+    "minor": 0
   },
-  "summary": "The briefing needs a correction: Microsoft documents a preview Graph API for controlling access to connector packages, but the individual-connector row says automation is not documented. The notice supports the default and rollout information; user-visible connector health remains unsupported, and two paths and the checklist need small corrections.",
+  "summary": "The filter's rollout, default and licensing are supported. However, the controls table incorrectly says automation is undocumented for publisher-type access and tenant-wide user access: Microsoft documents both through the preview Tenant Configuration Management APIs.",
   "claims": [
     {
       "n": 1,
-      "where": "front matter: status; What's changing; Scope",
+      "where": "What's changing; Open questions",
       "type": "record",
-      "claim": "The roadmap status is Launched.",
+      "claim": "The roadmap describes improved discovery of connector sources through content source filters and includes the wording 'optionally add chat'.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"status\": \"Launched\", \"statusKey\": \"launched\"",
+      "quote": "Improved discovery of Copilot connector sources in Microsoft 365 Copilot (optionally add chat) with Content Source filter(s).",
       "severity": null,
       "fix": null
     },
     {
       "n": 2,
+      "where": "front matter: status; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap status is Launched.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"status\": \"Launched\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 3,
       "where": "front matter: targetDate; What's changing; Scope",
       "type": "record",
       "claim": "The roadmap target is September CY2026.",
@@ -53,24 +64,13 @@
       "fix": null
     },
     {
-      "n": 3,
-      "where": "front matter: previewDate",
-      "type": "record",
-      "claim": "The roadmap supplies no preview date.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"previewDate\": null",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 4,
-      "where": "front matter: products",
+      "where": "front matter: releasePhase; What's changing",
       "type": "record",
-      "claim": "The roadmap product is Microsoft Copilot (Microsoft 365).",
+      "claim": "The roadmap release phase is General Availability.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"products\": [\"Microsoft Copilot (Microsoft 365)\"]",
+      "quote": "\"releasePhase\": [\"General Availability\"]",
       "severity": null,
       "fix": null
     },
@@ -87,23 +87,23 @@
     },
     {
       "n": 6,
-      "where": "front matter: releasePhase; What's changing",
+      "where": "front matter: platforms; What's changing; Scope",
       "type": "record",
-      "claim": "The roadmap release phase is General Availability.",
+      "claim": "The roadmap platform is Web.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"releasePhase\": [\"General Availability\"]",
+      "quote": "\"platforms\": [\"Web\"]",
       "severity": null,
       "fix": null
     },
     {
       "n": 7,
-      "where": "front matter: platforms; What's changing; Scope",
+      "where": "front matter: previewDate",
       "type": "record",
-      "claim": "The roadmap lists Web as the platform.",
+      "claim": "The roadmap supplies no preview date.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"platforms\": [\"Web\"]",
+      "quote": "\"previewDate\": null",
       "severity": null,
       "fix": null
     },
@@ -120,61 +120,6 @@
     },
     {
       "n": 9,
-      "where": "What's changing; Open questions",
-      "type": "record",
-      "claim": "The roadmap describes improved discovery of connector sources with content source filters and includes the wording optionally add chat.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "Improved discovery of Copilot connector sources in Microsoft 365 Copilot (optionally add chat) with Content Source filter(s).",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 10,
-      "where": "title; What's changing",
-      "type": "record",
-      "claim": "Microsoft is introducing content source filters in Microsoft 365 Copilot Chat.",
-      "status": "supported",
-      "source": "Message Center post MC1548004",
-      "quote": "We're introducing content source filters in Microsoft 365 Copilot Chat.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 11,
-      "where": "summary; What's changing; Risk assessment",
-      "type": "record",
-      "claim": "The filter scopes retrieval and grounding for a specific prompt.",
-      "status": "supported",
-      "source": "Message Center post MC1548004",
-      "quote": "Users can select one or more available content sources to limit retrieval and grounding for a specific prompt to those sources.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 12,
-      "where": "What's changing",
-      "type": "record",
-      "claim": "Users can choose one or more content sources.",
-      "status": "supported",
-      "source": "Message Center post MC1548004",
-      "quote": "Users can select one or more available content sources",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 13,
-      "where": "What's changing; Risk assessment",
-      "type": "record",
-      "claim": "Copilot grounds the response only in the selected sources.",
-      "status": "supported",
-      "source": "Message Center post MC1548004",
-      "quote": "This feature allows users to scope a prompt to specific content sources so that Copilot grounds its response only in the sources they select.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 14,
       "where": "What's changing",
       "type": "record",
       "claim": "MC1548004 was published on 2026-11-10.",
@@ -185,98 +130,10 @@
       "fix": null
     },
     {
-      "n": 15,
-      "where": "What's changing; rationale: impact",
-      "type": "record",
-      "claim": "The source selection control appears in the Copilot Chat prompt area.",
-      "status": "supported",
-      "source": "Message Center post MC1548004",
-      "quote": "Users will see a source selection control in the Copilot Chat prompt area.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 16,
-      "where": "What's changing; Scope; Risk assessment",
-      "type": "record",
-      "claim": "Available sources reflect the content sources enabled in the tenant.",
-      "status": "supported",
-      "source": "Message Center post MC1548004",
-      "quote": "Available sources reflect the content sources enabled in your tenant",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 17,
+      "n": 10,
       "where": "What's changing; Scope",
       "type": "record",
-      "claim": "Graph connectors are among the available content sources.",
-      "status": "supported",
-      "source": "Message Center post MC1548004",
-      "quote": "including Graph connectors and federated connectors available to users.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 18,
-      "where": "summary; What's changing; Scope; Governance controls",
-      "type": "record",
-      "claim": "Federated connectors available to users are among the available content sources.",
-      "status": "supported",
-      "source": "Message Center post MC1548004",
-      "quote": "including Graph connectors and federated connectors available to users.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 19,
-      "where": "What's changing; Risk assessment; Governance guidance; rationale: risk",
-      "type": "record",
-      "claim": "With no source selected, behaviour is unchanged and Copilot uses default orchestration across available sources.",
-      "status": "supported",
-      "source": "Message Center post MC1548004",
-      "quote": "If no source is selected, Copilot Chat behavior remains unchanged and will use its default orchestration across available sources.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 20,
-      "where": "What's changing",
-      "type": "record",
-      "claim": "Responses continue to include citations reflecting the selected sources.",
-      "status": "supported",
-      "source": "Message Center post MC1548004",
-      "quote": "Responses will continue to include citations that reflect the selected sources.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 21,
-      "where": "What's changing; Risk assessment",
-      "type": "record",
-      "claim": "Source selection applies only to the current prompt.",
-      "status": "supported",
-      "source": "Message Center post MC1548004",
-      "quote": "Source selection applies only to the current prompt",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 22,
-      "where": "What's changing",
-      "type": "record",
-      "claim": "Source selection does not persist across sessions.",
-      "status": "supported",
-      "source": "Message Center post MC1548004",
-      "quote": "Source selection applies only to the current prompt and does not persist across sessions.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 23,
-      "where": "What's changing; Scope",
-      "type": "record",
-      "claim": "The notice gives mid-November 2026 as the start of Worldwide General Availability rollout.",
+      "claim": "The notice gives mid-November 2026 as the start of General Availability rollout Worldwide.",
       "status": "supported",
       "source": "Message Center post MC1548004",
       "quote": "General Availability (Worldwide): Rollout will begin in mid-November 2026",
@@ -284,10 +141,10 @@
       "fix": null
     },
     {
-      "n": 24,
+      "n": 11,
       "where": "What's changing; Scope",
       "type": "record",
-      "claim": "The notice expects rollout completion by mid-November 2026.",
+      "claim": "The notice expects rollout completion by mid-November 2026, later than the roadmap target.",
       "status": "supported",
       "source": "Message Center post MC1548004",
       "quote": "is expected to complete by mid-November 2026.",
@@ -295,7 +152,7 @@
       "fix": null
     },
     {
-      "n": 25,
+      "n": 12,
       "where": "What's changing",
       "type": "record",
       "claim": "The notice sets no act-by date.",
@@ -306,10 +163,10 @@
       "fix": null
     },
     {
-      "n": 26,
+      "n": 13,
       "where": "summary; What's changing; Why it matters",
       "type": "record",
-      "claim": "Microsoft says no action is required.",
+      "claim": "Microsoft says no administrator action is required.",
       "status": "supported",
       "source": "Message Center post MC1548004",
       "quote": "No action is required.",
@@ -317,10 +174,87 @@
       "fix": null
     },
     {
-      "n": 27,
-      "where": "front matter: defaultState; summary; controls[0].note; Why it matters; Cost and licensing; Governance controls",
+      "n": 14,
+      "where": "title; summary; What's changing; Risk assessment; rationale: risk",
+      "type": "record",
+      "claim": "Users can select one or more content sources to limit retrieval and grounding for a prompt to those sources.",
+      "status": "supported",
+      "source": "Message Center post MC1548004",
+      "quote": "Users can select one or more available content sources to limit retrieval and grounding for a specific prompt to those sources.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 15,
+      "where": "What's changing; Scope; rationale: impact; Open questions",
+      "type": "record",
+      "claim": "The notice concerns a source selection control in the Microsoft 365 Copilot Chat prompt area.",
+      "status": "supported",
+      "source": "Message Center post MC1548004",
+      "quote": "Users will see a source selection control in the Copilot Chat prompt area.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 16,
+      "where": "What's changing; Risk assessment; Scope; Governance controls",
+      "type": "record",
+      "claim": "The selector reflects enabled tenant sources, including Graph connectors and federated connectors available to users.",
+      "status": "supported",
+      "source": "Message Center post MC1548004",
+      "quote": "Available sources reflect the content sources enabled in your tenant, including Graph connectors and federated connectors available to users.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 17,
+      "where": "What's changing; Risk assessment; Governance guidance; rationale: risk",
+      "type": "record",
+      "claim": "Selecting no source leaves behaviour unchanged and uses default orchestration across available sources.",
+      "status": "supported",
+      "source": "Message Center post MC1548004",
+      "quote": "If no source is selected, Copilot Chat behavior remains unchanged and will use its default orchestration across available sources.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 18,
+      "where": "What's changing",
+      "type": "record",
+      "claim": "Responses continue to include citations reflecting the selected sources.",
+      "status": "supported",
+      "source": "Message Center post MC1548004",
+      "quote": "Responses will continue to include citations that reflect the selected sources.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 19,
+      "where": "What's changing; Risk assessment",
+      "type": "record",
+      "claim": "Source selection applies only to the current prompt.",
+      "status": "supported",
+      "source": "Message Center post MC1548004",
+      "quote": "Source selection applies only to the current prompt",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 20,
+      "where": "What's changing",
+      "type": "record",
+      "claim": "Source selection does not persist across sessions.",
+      "status": "supported",
+      "source": "Message Center post MC1548004",
+      "quote": "does not persist across sessions.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 21,
+      "where": "front matter: defaultState; summary; Why it matters; controls[0].note; Governance controls",
       "type": "default",
-      "claim": "The content source filter is enabled by default for users with a Microsoft 365 Copilot licence.",
+      "claim": "The feature is on by default for users licensed for Microsoft 365 Copilot.",
       "status": "supported",
       "source": "Message Center post MC1548004",
       "quote": "This feature is enabled by default for users with a Microsoft 365 Copilot license.",
@@ -328,95 +262,29 @@
       "fix": null
     },
     {
-      "n": 28,
-      "where": "front matter: licensing.notes; What's changing; Cost and licensing; Scope",
+      "n": 22,
+      "where": "front matter: licensing.model and notes; Cost and licensing; Scope",
       "type": "licensing",
-      "claim": "The notice identifies users licensed for Microsoft 365 Copilot as the affected audience.",
+      "claim": "The filter is included for Microsoft 365 Copilot-licensed users.",
       "status": "supported",
       "source": "Message Center post MC1548004",
-      "quote": "Who is affected\n\n- Users licensed for Microsoft 365 Copilot.",
+      "quote": "Who is affected - Users licensed for Microsoft 365 Copilot. ... This feature is enabled by default for users with a Microsoft 365 Copilot license.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 29,
-      "where": "front matter: licensing.model",
-      "type": "licensing",
-      "claim": "The filter is included within the Microsoft 365 Copilot entitlement.",
-      "status": "supported",
-      "source": "Message Center post MC1548004",
-      "quote": "This feature is enabled by default for users with a Microsoft 365 Copilot license.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 30,
-      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
-      "type": "licensing",
-      "claim": "Connector grounding in Copilot is included for organisations with Microsoft 365 Copilot licences.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/prerequisites",
-      "quote": "If your organization has Microsoft 365 Copilot licenses, connector grounding in Copilot is included, and no extra charges apply.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 31,
-      "where": "Cost and licensing",
-      "type": "cost",
-      "claim": "No extra charges apply to connector grounding in Copilot for organisations with Microsoft 365 Copilot licences.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/prerequisites",
-      "quote": "If your organization has Microsoft 365 Copilot licenses, connector grounding in Copilot is included, and no extra charges apply.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 32,
-      "where": "Cost and licensing",
-      "type": "licensing",
-      "claim": "Federated connectors are available only to tenants and users with a Microsoft 365 Copilot add-on licence or Microsoft 365 E7.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/prerequisites",
-      "quote": "Federated Copilot connectors are available only to tenants and users with a Microsoft 365 Copilot add-on license (or Microsoft 365 E7).",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 33,
-      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
-      "type": "absence",
-      "claim": "No price or meter specific to the content source filter is published at the time of writing.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Copilot Chat content source pricing license; Copilot content source filter selector admin pricing health. Read connector prerequisites, License options for Microsoft Copilot and MC1548004; none specifies a separate filter charge or meter.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 34,
-      "where": "What's changing; Governance guidance; Open questions",
-      "type": "absence",
-      "claim": "No Microsoft Learn page specifically describing the content source filter was found.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Copilot Chat content source filter; Copilot content source filter selector admin pricing health. Read federated overview, availability, connector prerequisites and Copilot admin settings; no Learn page specifically documenting this selector was found.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 35,
+      "n": 23,
       "where": "Why it matters; Risk assessment; rationale: risk",
       "type": "record",
-      "claim": "The filter does not change content permissions or data access.",
+      "claim": "The filter changes retrieval scope, not the content a user is permitted to access.",
       "status": "supported",
       "source": "Message Center post MC1548004",
-      "quote": "This feature changes where Copilot retrieves information for a prompt and does not change what content a user is permitted to access. Data access, compliance boundaries, and tenant data handling remain unchanged.",
+      "quote": "This feature changes where Copilot retrieves information for a prompt and does not change what content a user is permitted to access.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 36,
+      "n": 24,
       "where": "Why it matters",
       "type": "record",
       "claim": "Compliance boundaries remain unchanged.",
@@ -427,7 +295,7 @@
       "fix": null
     },
     {
-      "n": 37,
+      "n": 25,
       "where": "Why it matters",
       "type": "record",
       "claim": "Tenant data handling remains unchanged.",
@@ -438,8 +306,8 @@
       "fix": null
     },
     {
-      "n": 38,
-      "where": "Why it matters; Risk assessment; Governance guidance",
+      "n": 26,
+      "where": "summary; Why it matters; Risk assessment",
       "type": "record",
       "claim": "Published Graph connector display names appear in the source selection experience.",
       "status": "supported",
@@ -449,19 +317,8 @@
       "fix": null
     },
     {
-      "n": 39,
-      "where": "Why it matters",
-      "type": "behaviour",
-      "claim": "Connector health becomes visible to users in the selector.",
-      "status": "unsupported",
-      "source": null,
-      "quote": "Searched: Copilot Chat connector health selector; Copilot content source filter selector admin pricing health. Read MC1548004, federated overview and availability. These describe omitted unavailable connectors, not user-visible health information in the selector.",
-      "severity": "major",
-      "fix": "Replace 'The change for an administrator is that connector display names and connector health become visible to users in the selector.' with 'Published Graph connector display names appear in the selector; connectors in an error or unpublished state do not appear, per MC1548004.'"
-    },
-    {
-      "n": 40,
-      "where": "Why it matters; Risk assessment; Scope; Governance guidance",
+      "n": 27,
+      "where": "summary; Why it matters; Risk assessment; Scope",
       "type": "record",
       "claim": "Connectors in an error state do not appear in the selector.",
       "status": "supported",
@@ -471,8 +328,8 @@
       "fix": null
     },
     {
-      "n": 41,
-      "where": "Why it matters; Risk assessment; Scope; Governance guidance",
+      "n": 28,
+      "where": "Why it matters; Risk assessment; Scope",
       "type": "record",
       "claim": "Unpublished connectors do not appear in the selector.",
       "status": "supported",
@@ -482,32 +339,21 @@
       "fix": null
     },
     {
-      "n": 42,
-      "where": "Risk assessment; Governance guidance: Before rollout",
+      "n": 29,
+      "where": "Risk assessment: Change & support",
       "type": "record",
-      "claim": "Microsoft recommends reviewing published Graph connector display names for clarity.",
+      "claim": "Microsoft recommends reviewing connector display names.",
       "status": "supported",
       "source": "Message Center post MC1548004",
-      "quote": "We recommend that you:\n\n- Review the display names of published Graph connectors, ensuring that they are clear and recognizable",
+      "quote": "We recommend that you: - Review the display names of published Graph connectors, ensuring that they are clear and recognizable",
       "severity": null,
       "fix": null
     },
     {
-      "n": 43,
-      "where": "Governance guidance: Before rollout",
+      "n": 30,
+      "where": "Cost and licensing: indirect cost",
       "type": "record",
-      "claim": "Microsoft recommends verifying the health of connectors that should be available.",
-      "status": "supported",
-      "source": "Message Center post MC1548004",
-      "quote": "Verify the health and search permissions of connectors that should be available to users.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 44,
-      "where": "Governance guidance: Before rollout",
-      "type": "record",
-      "claim": "Microsoft recommends verifying search permissions for connectors that should be available.",
+      "claim": "Microsoft recommends verifying the health and search permissions of connectors intended to be available.",
       "status": "supported",
       "source": "Message Center post MC1548004",
       "quote": "Verify the health and search permissions of connectors that should be available to users.",
@@ -515,43 +361,10 @@
       "fix": null
     },
     {
-      "n": 45,
-      "where": "Risk assessment: Data exposure",
-      "type": "behaviour",
-      "claim": "Federated connectors fetch data from the external source at runtime.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/federated-connectors-overview",
-      "quote": "Federated Copilot connectors:\n\n- Use Model Context Protocol (MCP) to fetch data in real time.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 46,
-      "where": "Risk assessment: Data exposure",
-      "type": "behaviour",
-      "claim": "Federated connectors use the signed-in user's identity and permissions.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/federated-connectors-overview",
-      "quote": "Access data using the user's identity and permissions.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 47,
-      "where": "Risk assessment: Autonomy & actions",
-      "type": "record",
-      "claim": "The notice describes a prompt source selector, not a change to autonomous behaviour.",
-      "status": "supported",
-      "source": "Message Center post MC1548004",
-      "quote": "Users can select one or more available content sources to limit retrieval and grounding for a specific prompt to those sources.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 48,
+      "n": 31,
       "where": "Risk assessment: Security & identity",
       "type": "record",
-      "claim": "The notice describes no new identity or permission model for the filter.",
+      "claim": "The notice describes no new identity or permission model.",
       "status": "supported",
       "source": "Message Center post MC1548004",
       "quote": "while maintaining existing permission and access controls.",
@@ -559,98 +372,109 @@
       "fix": null
     },
     {
-      "n": 49,
-      "where": "controls[0].ui; controls[0].api; Governance controls; Open questions",
-      "type": "absence",
-      "claim": "No tenant switch or API for turning the content source selector itself on or off is documented.",
+      "n": 32,
+      "where": "Risk assessment: Autonomy & actions",
+      "type": "record",
+      "claim": "The notice describes prompt source selection rather than new autonomous behaviour.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: Copilot Chat source selection disable admin Microsoft Graph. Read MC1548004, Copilot admin settings, Update copilotPolicySetting and its supported-settings list; no selector switch or policy identifier was found.",
+      "source": "Message Center post MC1548004",
+      "quote": "Users can select one or more available content sources to limit retrieval and grounding for a specific prompt to those sources.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 50,
+      "n": 33,
+      "where": "Risk assessment: Data exposure",
+      "type": "behaviour",
+      "claim": "Federated connectors fetch from external sources at runtime.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/federated-connectors-overview",
+      "quote": "Federated connectors use MCP to access data in real time, so Copilot can retrieve up-to-date information directly from external systems.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 34,
+      "where": "Risk assessment: Data exposure",
+      "type": "behaviour",
+      "claim": "Federated connectors access data using the signed-in user's identity and permissions.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/federated-connectors-overview",
+      "quote": "Access data using the user's identity and permissions.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 35,
+      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
+      "type": "cost",
+      "claim": "Connector grounding in Copilot is included with Microsoft 365 Copilot licences without extra charges.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/prerequisites",
+      "quote": "If your organization has Microsoft 365 Copilot licenses, connector grounding in Copilot is included, and no extra charges apply.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 36,
+      "where": "Cost and licensing",
+      "type": "licensing",
+      "claim": "Federated connectors are available only to tenants and users with a Microsoft 365 Copilot add-on licence or Microsoft 365 E7.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/prerequisites",
+      "quote": "Federated Copilot connectors are available only to tenants and users with a Microsoft 365 Copilot add-on license (or Microsoft 365 E7).",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 37,
+      "where": "controls[0].ui and api; Governance controls; Open questions",
+      "type": "absence",
+      "claim": "No UI or API tenant switch specifically turning the content source selector on or off is documented.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Copilot Chat content source filter selector admin disable tenant settings licensing price; \"content source\" \"Copilot Chat\" \"disable\" Graph. Opened Configure Microsoft Copilot settings, Agent settings, and manage-federated-connectors; none documents a selector switch.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 38,
       "where": "controls[1].ui; Governance controls table",
       "type": "admin-path",
-      "claim": "Publisher-type availability is managed in Microsoft 365 admin center > Agents > Settings > Agent and plugin access.",
+      "claim": "Publisher types are controlled in Microsoft 365 admin center at Agents > Settings > Agent and plugin access > publisher type.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-federated-connectors",
-      "quote": "In the Microsoft 365 admin center, go to Agents > Settings > Agent and plugin access.\n2. Clear the publisher types you want to block:",
-      "severity": "minor",
-      "fix": "Set controls[1].ui.path and the corresponding rendered path to 'Agents > Settings > Agent and plugin access > publisher type'. The options are 'Allow agents and plugins built by Microsoft', 'Allow agents and plugins built by your organization', and 'Allow agents and plugins built by external publishers'."
+      "quote": "In the Microsoft 365 admin center, go to Agents > Settings > Agent and plugin access. ... Clear the publisher types you want to block:",
+      "severity": null,
+      "fix": null
     },
     {
-      "n": 51,
+      "n": 39,
       "where": "controls[1].api; Governance controls table",
       "type": "absence",
-      "claim": "No API for the bulk Agent and plugin access publisher-type setting is documented.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Microsoft Graph Agent and plugin access API; graph/api agent plugin access settings update. Read availability, Agent settings, Package Management API overview and copilotPolicySetting supported settings; no bulk publisher-type update operation was found.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 52,
-      "where": "controls[2].ui; Governance controls table",
-      "type": "admin-path",
-      "claim": "Tenant-wide user access is managed in Microsoft 365 admin center > Agents > Settings > User access.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-federated-connectors",
-      "quote": "User access | Agents > Settings > User access | Tenant-wide ceiling on who can use any agent or plugin, including MOS connector packages. Options: All users (default), Specific users or groups, No users.",
-      "severity": "minor",
-      "fix": "Set controls[2].ui.path and the corresponding rendered path to 'Agents > Settings > User access > All users / Specific users or groups / No users'."
-    },
-    {
-      "n": 53,
-      "where": "controls[2].api; Governance controls table",
-      "type": "absence",
-      "claim": "No API for the tenant-wide User access ceiling is documented.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Microsoft Graph User access federated connectors; graph/api agent plugin access settings update. Read Agent settings, connector availability, package update and copilotPolicySetting supported settings; package audiences are not the tenant-wide ceiling.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 54,
-      "where": "controls[3].ui; Governance controls table",
-      "type": "admin-path",
-      "claim": "An individual connector's staged rollout is reached through Microsoft 365 admin center > Copilot > Connectors > Your connections > connector > Staged rollout.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-federated-connectors",
-      "quote": "To make a specific connector available, open it in Your connections and set its staged rollout to the users or groups you want.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 55,
-      "where": "controls[3].api; Governance controls table",
-      "type": "absence",
-      "claim": "No API is documented for setting which users or groups can access an individual federated connector.",
+      "claim": "Automation for allowing or blocking federated connector publisher types is not documented.",
       "status": "contradicted",
-      "source": "https://learn.microsoft.com/microsoft-365-copilot/extensibility/api/admin-settings/package/copilotpackagedetail-update",
-      "quote": "PATCH https://graph.microsoft.com/beta/copilot/admin/catalog/packages/{id}\nallowedUsersAndGroups | packageAccessEntity collection | Users/groups for whom the package is available.",
+      "source": "https://learn.microsoft.com/graph/utcm-agent-resources#allowedagenttypes-resource-type",
+      "quote": "These resources also support remediation and applyOnce. ... areISVAppsAllowed ... areMicrosoftAppsAllowed ... areTenantScopedAppsAllowed",
       "severity": "blocker",
-      "fix": "Replace controls[3].api null and its rendered gap with kind 'graph', call 'PATCH /beta/copilot/admin/catalog/packages/{id}', and docs 'https://learn.microsoft.com/microsoft-365-copilot/extensibility/api/admin-settings/package/copilotpackagedetail-update'. Add to that row's note: 'For connector packages, the preview Package Management API sets availableTo and allowedUsersAndGroups; availableTo is required when updating allowedUsersAndGroups. Access requires a Microsoft Agent 365 licence; beta APIs are not supported for production use.' The API overview covers organization-catalog tool packages, including MCP servers; the connector availability page places federated connectors in Microsoft 365 app packages. Do not describe acquireUsersAndGroups as connector staging."
+      "fix": "Replace this null API with graph call 'POST /beta/admin/configurationManagement/configurationMonitors', docs https://learn.microsoft.com/graph/api/configurationmanagement-post-configurationmonitors?view=graph-rest-beta. Add to the note: 'Preview automation uses mode=applyOnce and an inline baseline resourceType=microsoft.agent.allowedagenttypes, resourceVersion=1; properties.valueObject sets areMicrosoftAppsAllowed, areTenantScopedAppsAllowed or areISVAppsAllowed. Delegated access requires ConfigurationMonitoring.ReadWrite.All for the caller, CopilotPolicySettings.ReadWrite for the TCM service principal, and AI Administrator for the signed-in user; beta is not supported in production.' Cite https://learn.microsoft.com/graph/utcm-agent-resources and https://learn.microsoft.com/graph/utcm-remediation-applyonce-resources."
     },
     {
-      "n": 56,
-      "where": "controls[1].note; Governance controls table; Governance controls",
+      "n": 40,
+      "where": "controls[1].note; Governance controls table",
       "type": "behaviour",
-      "claim": "Clearing a publisher type sets existing connectors of that type to staged rollout No users.",
+      "claim": "Clearing a publisher type sets existing connectors of that type to No users.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-federated-connectors",
-      "quote": "When you clear an option, existing connectors of that type remain visible to admins in Copilot connectors > Your connections, but their staged rollout is set to No users.",
+      "quote": "When you clear an option, existing connectors of that type remain visible to admins ... but their staged rollout is set to No users.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 57,
-      "where": "controls[1].note; Governance controls table; Governance controls",
+      "n": 41,
+      "where": "controls[1].note; Governance controls",
       "type": "behaviour",
-      "claim": "An individual connector setting takes precedence over the bulk Agent and plugin access setting.",
+      "claim": "An individual connector setting takes precedence over bulk Agent and plugin access.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-federated-connectors",
       "quote": "A setting you make on an individual connector takes precedence over the bulk Agent and plugin access setting.",
@@ -658,29 +482,62 @@
       "fix": null
     },
     {
-      "n": 58,
+      "n": 42,
+      "where": "controls[2].ui; Governance controls table",
+      "type": "admin-path",
+      "claim": "Tenant-wide user access is set at Microsoft 365 admin center > Agents > Settings > User access, with All users, Specific users or groups, or No users.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-federated-connectors",
+      "quote": "User access | Agents > Settings > User access | Tenant-wide ceiling on who can use any agent or plugin, including MOS connector packages. Options: All users (default), Specific users or groups, No users.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 43,
+      "where": "controls[2].api; Governance controls table",
+      "type": "absence",
+      "claim": "Automation for tenant-wide agent, plugin and federated connector user access is not documented.",
+      "status": "contradicted",
+      "source": "https://learn.microsoft.com/graph/utcm-agent-resources#useraccess-resource-type",
+      "quote": "userAssignmentCategory | Write | String | Specifies whether all users or no users can access agents and plugins. | everyone, noOne",
+      "severity": "blocker",
+      "fix": "Replace this null API with graph call 'POST /beta/admin/configurationManagement/configurationMonitors', docs https://learn.microsoft.com/graph/api/configurationmanagement-post-configurationmonitors?view=graph-rest-beta. Add to the note: 'Preview automation uses mode=applyOnce and an inline baseline resourceType=microsoft.agent.useraccess, resourceVersion=1; properties.valueObject.userAssignmentCategory accepts everyone or noOne, not specific-user assignments. Delegated access requires ConfigurationMonitoring.ReadWrite.All for the caller, CopilotPolicySettings.ReadWrite for the TCM service principal, and AI Administrator for the signed-in user; beta is not supported in production.' Cite https://learn.microsoft.com/graph/utcm-agent-resources and https://learn.microsoft.com/graph/utcm-remediation-applyonce-resources."
+    },
+    {
+      "n": 44,
+      "where": "controls[2].governs; Governance controls",
+      "type": "applicability",
+      "claim": "User access always limits the maximum population for agents and plugins, including federated connectors.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-federated-connectors",
+      "quote": "User access in Agents > Settings applies to all agents and plugins, including federated connectors delivered as Microsoft 365 app packages. ... User access always applies.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 45,
       "where": "controls[2].note; Governance controls table",
       "type": "default",
-      "claim": "User access offers All users, Specific users or groups, and No users, with All users the default.",
+      "claim": "All users is the default User access setting.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-federated-connectors",
-      "quote": "Options: All users (default), Specific users or groups, No users.",
+      "quote": "All users (default) | Connector-level staging decides who gets each connector. New connectors are available to all users.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 59,
-      "where": "controls[2].governs; Governance controls; Governance controls table",
-      "type": "applicability",
-      "claim": "User access always applies as the tenant-wide maximum population for agents, plugins and federated connectors.",
+      "n": 46,
+      "where": "controls[3].ui; Governance controls table",
+      "type": "admin-path",
+      "claim": "Individual connector user or group staging is managed at Microsoft 365 admin center > Copilot > Connectors > Your connections > connector > Staged rollout.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-federated-connectors",
-      "quote": "User access in Agents > Settings applies to all agents and plugins, including federated connectors delivered as Microsoft 365 app packages.",
+      "quote": "Staged rollout | Copilot > Connectors > Your connections > Staged rollout | Which users or groups get an individual connector, within the User access population.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 60,
+      "n": 47,
       "where": "controls[3].note; Governance controls table",
       "type": "behaviour",
       "claim": "Connector staging can narrow but cannot widen the User access population.",
@@ -691,21 +548,65 @@
       "fix": null
     },
     {
-      "n": 61,
-      "where": "Governance guidance: At rollout",
-      "type": "behaviour",
-      "claim": "Federated connector setting changes can take up to 10 minutes to take effect.",
+      "n": 48,
+      "where": "controls[3].api; Governance controls table",
+      "type": "command",
+      "claim": "PATCH /beta/copilot/admin/catalog/packages/{id} updates access to an individual federated connector package.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-federated-connectors",
-      "quote": "Changes can take up to 10 minutes to take effect across Microsoft 365 experiences.",
+      "source": "https://learn.microsoft.com/microsoft-365-copilot/extensibility/api/admin-settings/package/copilotpackagedetail-update",
+      "quote": "PATCH https://graph.microsoft.com/beta/copilot/admin/catalog/packages/{id} ... allowedUsersAndGroups ... Users/groups for whom the package is available.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 62,
+      "n": 49,
+      "where": "controls[3].note; Governance controls table",
+      "type": "command",
+      "claim": "The package update body uses allowedUsersAndGroups to specify users and groups to whom the package is available.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-copilot/extensibility/api/admin-settings/package/copilotpackagedetail-update",
+      "quote": "allowedUsersAndGroups | packageAccessEntity collection | Users/groups for whom the package is available.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 50,
+      "where": "controls[3].note; Governance controls table",
+      "type": "command",
+      "claim": "availableTo sets package access scope and is required when updating allowedUsersAndGroups.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-copilot/extensibility/api/admin-settings/package/copilotpackagedetail-update",
+      "quote": "availableTo ... Enum value specifying which users or groups within the tenant can access this package. Required if updating allowedUsersAndGroups.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 51,
+      "where": "controls[3].note; Governance controls table",
+      "type": "licensing",
+      "claim": "Access to the package management API requires a Microsoft Agent 365 licence.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-copilot/extensibility/api/admin-settings/package/copilotpackagedetail-update",
+      "quote": "Access to the Package Management API requires a Microsoft Agent 365 license.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 52,
+      "where": "controls[3].note; Governance controls table",
+      "type": "availability",
+      "claim": "The package update call uses beta and is not supported for production use.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-copilot/extensibility/api/admin-settings/package/copilotpackagedetail-update",
+      "quote": "APIs under the /beta version are subject to change. Use of these APIs in production applications is not supported.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 53,
       "where": "Governance guidance: At rollout",
       "type": "admin-path",
-      "claim": "Learn recommends signing in as a test user and checking Settings > Sources in Copilot Chat.",
+      "claim": "Learn recommends signing in as a test user and checking Settings > Sources in Copilot Chat to verify federated connector availability.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-federated-connectors",
       "quote": "then sign in as a test user and check Settings > Sources in Copilot Chat.",
@@ -713,36 +614,58 @@
       "fix": null
     },
     {
-      "n": 63,
-      "where": "Governance controls; Open questions",
-      "type": "absence",
-      "claim": "No filter-specific documentation describes how the federated availability controls affect this prompt selector.",
+      "n": 54,
+      "where": "Governance guidance: At rollout",
+      "type": "behaviour",
+      "claim": "Federated connector availability changes can take up to 10 minutes to take effect.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: Copilot Chat content source filter; Microsoft Graph federated connector Agent and plugin access User access staged rollout update API. Read current federated overview and availability: they govern Copilot sources generally, not this prompt filter specifically.",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-federated-connectors",
+      "quote": "Changes can take up to 10 minutes to take effect across Microsoft 365 experiences.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 64,
-      "where": "Governance guidance: Before rollout; After rollout",
-      "type": "consistency",
-      "claim": "Every checklist instruction to review or change a control is represented in the controls table.",
-      "status": "contradicted",
-      "source": "page",
-      "quote": "Checklist: 'Review the display names', 'Check the health and search permissions', 'Re-check connector health regularly', 'fix the connector name or state'. Table: selector switch, publisher-type access, User access, individual staged rollout.",
-      "severity": "minor",
-      "fix": "Remove the Before rollout bullets directing display-name review and health/search-permission checks, and the After rollout bullets directing health rechecks and name/state corrections: these controls have no table rows. Retain the verified Microsoft recommendations in the prose; do not add control rows."
+      "n": 55,
+      "where": "What's changing; Open questions",
+      "type": "absence",
+      "claim": "A Microsoft Learn page specifically describing the Copilot Chat content source filter has not been found.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Copilot Chat filter responses content sources selection current prompt; \"content source\" \"filter\" \"Copilot Chat\" \"selector\". Read returned excerpts and opened connector overview, management and Copilot settings pages; results concern other filters or connector availability.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 56,
+      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
+      "type": "absence",
+      "claim": "No price or meter specific to the content source filter is published.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Copilot\" \"content source filter\" pricing; Copilot Chat content source filter selector admin disable tenant settings licensing price. Opened connector prerequisites; read Copilot overview and billing-rate excerpts. No filter-specific price or meter found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 57,
+      "where": "Governance controls; Open questions",
+      "type": "absence",
+      "claim": "A page for the filter does not document how changing connector availability controls affects the selector.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"content source\" \"filter\" \"Copilot Chat\" \"selector\"; Microsoft Graph agent and plugin access publisher types User access tenant settings API. Opened manage-federated-connectors and federated-connectors-overview; neither is a filter-specific page.",
+      "severity": null,
+      "fix": null
     }
   ],
   "precheck": {
-    "at": "2026-12-01T20:08:07.876Z",
+    "at": "2026-12-02T02:09:51.069Z",
     "summary": {
-      "links": 6,
+      "links": 7,
       "unreachable": 0,
       "uiPaths": 3,
-      "uiPathsWithMissingWords": 0,
-      "apiCalls": 0,
+      "uiPathsWithMissingWords": 1,
+      "apiCalls": 1,
       "apiCallsNotOnPage": 0,
       "roadmapDrift": 0
     },
@@ -776,6 +699,11 @@
         "url": "https://learn.microsoft.com/microsoft-agent-365/admin/agent-settings",
         "ok": true,
         "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoft-365-copilot/extensibility/api/admin-settings/package/copilotpackagedetail-update",
+        "ok": true,
+        "status": 200
       }
     ],
     "controlChecks": [
@@ -788,7 +716,8 @@
         "segments": [
           "Agents",
           "Settings",
-          "Agent and plugin access"
+          "Agent and plugin access",
+          "publisher type"
         ],
         "missing": []
       },
@@ -801,9 +730,12 @@
         "segments": [
           "Agents",
           "Settings",
-          "User access"
+          "User access",
+          "All users / Specific users or groups / No users"
         ],
-        "missing": []
+        "missing": [
+          "All users / Specific users or groups / No users"
+        ]
       },
       {
         "index": 3,
@@ -818,6 +750,15 @@
           "Staged rollout"
         ],
         "missing": []
+      },
+      {
+        "index": 3,
+        "side": "api",
+        "governs": "Which users or groups get an individual federated connector",
+        "docs": "https://learn.microsoft.com/microsoft-365-copilot/extensibility/api/admin-settings/package/copilotpackagedetail-update",
+        "reachable": true,
+        "token": "/beta/copilot/admin",
+        "found": true
       }
     ],
     "roadmapDrift": []
@@ -832,6 +773,12 @@
     {
       "date": "2026-11-30",
       "status": "verified-with-gaps",
+      "version": 1,
+      "model": "gpt-6.1-sol"
+    },
+    {
+      "date": "2026-12-01",
+      "status": "held",
       "version": 1,
       "model": "gpt-6.1-sol"
     }

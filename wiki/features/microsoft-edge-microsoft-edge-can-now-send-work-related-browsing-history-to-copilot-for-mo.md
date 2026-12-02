@@ -69,10 +69,12 @@ changes:
     note: "Corrected: removed the claim that administrators cannot check which sites are in scope, and narrowed who has sharing on by default to users with an eligible Microsoft 365 Copilot licence."
   - date: "2026-11-28"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 45 statements confirmed"
+  - date: "2026-12-02"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 45 statements confirmed"
 version: 2
 verification:
   status: "verified"
-  date: "2026-11-28"
+  date: "2026-12-02"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"

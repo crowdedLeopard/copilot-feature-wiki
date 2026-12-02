@@ -18,7 +18,7 @@ defaultState: "admin-opt-in"
 action: "review"
 licensing:
   model: "mixed"
-  notes: "Remote Help licence for helpers and sharers. Microsoft 365 E3 (and E5, E7) include Remote Help from July 2026; other plans buy it as a standalone add-on or in the Intune Suite. Learn pages disagree on whether Intune Plan 2 includes it."
+  notes: "Remote Help licence for helpers and sharers. Microsoft 365 E3 (and E5, E7) include Remote Help from July 2026; it is also available as a standalone add-on or in the Intune Suite. Learn pages disagree on whether Intune Plan 2 includes it."
 audiences: ["m365-admin","security","service-owner","finops"]
 tags: ["intune","intune-suite","remote-help","intune-rbac","least-privilege","conditional-access","settings-catalog"]
 sources:
@@ -45,6 +45,12 @@ sources:
     kind: "learn"
   - title: "Use Microsoft Intune Suite add-on capabilities"
     url: "https://learn.microsoft.com/intune/fundamentals/add-ons"
+    kind: "learn"
+  - title: "Remote assistance for devices managed by Intune for Education"
+    url: "https://learn.microsoft.com/intune-education/remote-assist-mobile-devices"
+    kind: "learn"
+  - title: "Intune Reports and Properties Available Using Graph API"
+    url: "https://learn.microsoft.com/intune/device-management/reports/ref-graph-available-reports"
     kind: "learn"
   - title: "remoteAssistanceSettings resource type"
     url: "https://learn.microsoft.com/graph/api/resources/intune-remoteassistance-remoteassistancesettings?view=graph-rest-beta"
@@ -138,7 +144,7 @@ controls:
     note: "Records persist for 30 days on Microsoft servers. Only metadata is stored."
 confidence: "high"
 created: "2026-12-01"
-updated: "2026-12-01"
+updated: "2026-12-02"
 roadmapModified: "2026-06-24T23:15:55"
 changes:
   - date: "2026-12-01"
@@ -149,19 +155,23 @@ changes:
     note: "Corrected the permissions a custom role needs to assign roles; extended the custom-role path to the unattended permission; added that Remote Help Conditional Access does not apply to unattended access."
   - date: "2026-12-01"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 97 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 2
+  - date: "2026-12-02"
+    note: "Corrected the licensing note and cost rationale: Remote Help is also available as a standalone add-on or in the Intune Suite, rather than required for every plan outside Microsoft 365 E3, E5 and E7."
+  - date: "2026-12-02"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 107 statements not yet confirmed"
+version: 3
 verification:
-  status: "held"
-  date: "2026-12-01"
-  version: 2
+  status: "verified-with-gaps"
+  date: "2026-12-02"
+  version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 97
-  confirmed: 96
+  claims: 107
+  confirmed: 107
   unconfirmed: 0
-  contradicted: 1
-  attempts: 2
-  hash: "4c2988af30b43d77e71ebe0262ad98b6"
+  contradicted: 0
+  attempts: 0
+  hash: "7dcca0057c28be8f7eab2e8f9ce3ecb1"
 ---
 
 ## What's changing
@@ -263,14 +273,12 @@ Conditional Access for helpers is set in Microsoft Entra after creating the Remo
 
 <!-- rationale
 risk: Medium. Nothing happens until an admin grants the Windows unattended control remote sign-in permission, but once granted a helper's session starts automatically if the device's user does not respond within 30 seconds.
-cost: Medium. Helpers and sharers need a Remote Help licence: included in Microsoft 365 E3, E5 and E7 from July 2026, otherwise a standalone add-on or the Intune Suite.
+cost: Medium. Helpers and sharers need a Remote Help licence: included in Microsoft 365 E3, E5 and E7 from July 2026, also available as a standalone add-on or in the Intune Suite.
 impact: Low. Only helpers given the custom role and the users of the Windows devices scoped to it notice; users see a notification and a locked screen during a session.
 -->
 
-<!-- verifier-findings (2026-12-01, held; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-02, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] front matter: licensing.notes; rationale: cost / licensing: Plans other than Microsoft 365 E3, E5 and E7 must buy Remote Help as a standalone add-on or in the Intune Suite. | Found: Microsoft Intune and Remote Help are included in the following Microsoft 365 Education plans: ... Microsoft 365 A1 for devices ... Microsoft 365 Education A3 Faculty and Student Use Benefit ... Microsoft 365 Education A5 Faculty and Student Use Benefit | Fix: In licensing.notes replace 'other plans buy it as a standalone add-on or in the Intune Suite' with 'it is also available as a standalone add-on or in the Intune Suite'. In the cost rationale replace 'otherwise a standalone add-on or the Intune Suite' with 'also available as a standalone add-on or in the Intune Suite'. This removes the unsupported implication that every other plan requires an additional purchase without expanding the plan list. | Source: https://learn.microsoft.com/intune-education/remote-assist-mobile-devices#licensing-requirements
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Governance guidance: After rollout / behaviour: Remote Help session reporting data can be exported for keeping records beyond service retention. | Found: The following table contains the possible values for the reportName parameter and the corresponding reports you can export. ... RemoteAssistanceSessions | Fix: Add https://learn.microsoft.com/intune/device-management/reports/ref-graph-available-reports to sources to substantiate the export advice. | Source: https://learn.microsoft.com/intune/device-management/reports/ref-graph-available-reports
+- [supported, minor] title; summary; What's changing; Why it matters / behaviour: Learn documents Windows unattended remote sign-in without requiring an end user to be present or accept the connection. | Found: Allows an authorized helper to sign in to a corporate Windows device with their own credentials and troubleshoot without requiring an end user to be present or signed in. | Fix: Add: 'The Intune for Education comparison table still marks unattended access and file transfer as unsupported (https://learn.microsoft.com/intune-education/remote-assist-mobile-devices); the current Windows unattended procedure explicitly documents both (https://learn.microsoft.com/intune/remote-help/start-session#provide-help).' | Source: https://learn.microsoft.com/intune/remote-help/
 -->

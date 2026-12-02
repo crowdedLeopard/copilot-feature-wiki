@@ -7,8 +7,8 @@ products: ["Microsoft Teams"]
 summary: "With a label policy setting selected, a labelled Teams meeting stamps its label on the MP4 recording and Loop note. Targeted for January CY2027 including GCC, GCC High and DoD. Nothing changes until an admin enables it."
 status: "in-development"
 releasePhase: ["General Availability"]
-clouds: ["Worldwide (Standard Multi-Tenant)","GCC","GCC High","DoD"]
-platforms: ["Android","Desktop","iOS","Mac"]
+clouds: ["GCC","GCC High","DoD"]
+platforms: ["Android","Desktop","iOS","Mac","Web"]
 targetDate: "January CY2027"
 previewDate: null
 risk: "medium"
@@ -78,8 +78,8 @@ controls:
     note: "Prerequisite for labels on Loop content. Portal route needs a global administrator; Multi-Geo tenants must use PowerShell in each geo-location."
 confidence: "medium"
 created: "2026-12-01"
-updated: "2026-12-01"
-roadmapModified: "2026-11-30T23:56:15"
+updated: "2026-12-02"
+roadmapModified: "2026-12-01T23:59:32"
 changes:
   - date: "2026-12-01"
     note: "New briefing for roadmap item 582254: the preview label policy setting, its MP4 and Loop prerequisites, and the January CY2027 target across Worldwide and US Government clouds."
@@ -89,19 +89,23 @@ changes:
     note: "Corrected the first data exposure point and the risk rationale so they no longer say artifacts stay unlabelled without the setting, and removed an unsupported 'no other action' claim."
   - date: "2026-12-01"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 56 statements not yet confirmed"
-version: 2
+  - date: "2026-12-02"
+    note: "Removed the unsupported claim that non-encrypting labels protect the stored recording and the manual relabelling checklist step; clouds and platforms now match the updated roadmap record (GCC, GCC High, DoD; Web added)."
+  - date: "2026-12-02"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 57 statements confirmed"
+version: 3
 verification:
-  status: "verified-with-gaps"
-  date: "2026-12-01"
-  version: 2
+  status: "verified"
+  date: "2026-12-02"
+  version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 56
-  confirmed: 54
-  unconfirmed: 1
-  contradicted: 1
+  claims: 57
+  confirmed: 57
+  unconfirmed: 0
+  contradicted: 0
   attempts: 0
-  hash: "c977d80e46fbb949be88c02a8ab473ba"
+  hash: "ab0662bfca98c23cffaa5a3c2c2496c5"
 ---
 
 ## What's changing
@@ -110,7 +114,7 @@ Microsoft plans for a labelled Teams meeting to apply its sensitivity label to t
 
 Microsoft Learn already documents a label policy setting for this, **Apply meeting label to artifacts**, and marks it as preview. The page says it applies the meeting's label to recordings and their transcripts (.mp4 files) and to meeting notes (.loop files) at the time the artifact is saved to SharePoint or OneDrive. If the meeting label changes later, the inherited label does not change automatically. For MP4 files the setting needs MP4 label support turned on for SharePoint and OneDrive; without it, recordings are not labelled.
 
-The roadmap item is **In development**, targeted for **January CY2027**, with General Availability as the release phase. It lists Worldwide (Standard Multi-Tenant), GCC, GCC High and DoD, on Android, Desktop, iOS and Mac. The roadmap lists the item as in development, while Learn already documents the setting as preview.
+The roadmap item is **In development**, targeted for **January CY2027**, with General Availability as the release phase. It lists GCC, GCC High and DoD, on Android, Desktop, iOS, Mac and Web. The roadmap lists the item as in development, while Learn already documents the setting as preview.
 
 ## Why it matters
 
@@ -122,7 +126,7 @@ The roadmap describes inheritance as something administrators enable in the sens
 
 **Data exposure**
 - Selecting **Apply meeting label to artifacts** applies the meeting label to saved recordings and Loop notes; without it, this policy setting does not supply that inheritance.
-- Learn says a downloaded recording whose label does not encrypt loses its labelling information, so non-encrypting labels protect the stored file but not a downloaded copy.
+- Learn says a downloaded recording whose label does not encrypt loses its labelling information.
 - The inherited label is set when the file is saved. A later change to the meeting's label does not update it, so a meeting relabelled to a higher label leaves earlier artifacts at the old label until someone relabels them.
 
 **Security & identity**
@@ -144,8 +148,8 @@ Microsoft publishes no meter for this setting at the time of writing (December 2
 
 - **Who**: users in the label policy where **Apply meeting label to artifacts** is selected, for meetings that carry a sensitivity label. A meeting label needs the **Meetings** scope, which Learn says can't be selected unless **Files & other data assets** and **Emails** are also selected.
 - **What**: MP4 recordings and their transcripts, and .loop meeting notes, saved to SharePoint or OneDrive.
-- **Clouds**: Worldwide (Standard Multi-Tenant), GCC, GCC High and DoD, as the roadmap lists them.
-- **Platforms**: Android, Desktop, iOS and Mac, as the roadmap lists them.
+- **Clouds**: GCC, GCC High and DoD, as the roadmap lists them.
+- **Platforms**: Android, Desktop, iOS, Mac and Web, as the roadmap lists them.
 - **Prerequisites**: MP4 label support (`EnableSensitivityLabelForVideoFiles`), and sensitivity labels enabled for SharePoint and OneDrive, which Learn names as required for labels on Loop components and pages.
 - **Out of scope**: Learn says sensitivity labels can't be applied to live events.
 
@@ -163,7 +167,6 @@ Microsoft publishes no meter for this setting at the time of writing (December 2
 
 ### After rollout
 - Check recordings and Loop notes from pilot meetings in OneDrive or SharePoint to confirm the label is applied.
-- Relabel earlier artifacts by hand where a meeting's label was raised after they were saved, since the inherited label does not follow the change.
 - Extend the setting to the remaining label policies once the pilot shows no download or playback problems.
 
 ## Governance controls
@@ -186,18 +189,10 @@ The artifact setting is a label policy setting, so it is scoped like the rest of
 - Will the general release keep **Apply meeting label to artifacts** as one setting for recordings and Loop notes, or split them? Watch the Learn meetings page and Message center.
 - Will Microsoft publish a Security & Compliance PowerShell advanced setting for artifact inheritance in the `Set-LabelPolicy` reference?
 - Does inheritance need Teams Premium for the organiser, or only for labelling the meeting itself? The Purview service description does not say.
-- Will GCC, GCC High and DoD receive the setting at the same time as Worldwide, given the single January CY2027 target?
+- The roadmap record lists only GCC, GCC High and DoD for the January CY2027 target; how does that relate to the preview setting Learn already documents? Watch the roadmap item and Message center.
 
 <!-- rationale
 risk: Medium. Left at its default, this setting does not automatically carry the meeting label to recordings and Loop notes; once enabled, encrypting labels stop recordings being downloaded, which changes how people share them.
 cost: Low. The cost is admin time to configure label policies and MP4 support; labelling Teams online meetings is licensed with Microsoft 365 E5-level suites plus Teams Premium, and nothing specific to inheritance is published.
 impact: Medium. Meeting organisers and anyone who downloads or shares recordings of labelled meetings notice; meetings without a label are not affected.
--->
-
-<!-- verifier-findings (2026-12-01, verified-with-gaps; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, major] Risk assessment: Data exposure / behaviour: Non-encrypting labels protect the stored recording. | Found: Searched: non-encrypting sensitivity labels MP4 recordings stored file protection. Read meetings and SharePoint/OneDrive label pages, video-purview and sensitivity-labels excerpts; no passage specifies protection supplied by a non-encrypting label to a stored recording. | Fix: Replace the second Data exposure bullet with: 'Learn says a downloaded recording whose label does not encrypt loses its labelling information.' Remove the inference about protection of the stored file.
-These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [contradicted, minor] Governance guidance: After rollout / consistency: The checklist instructs readers to relabel earlier artifacts manually, but no controls row represents manual file relabelling. | Found: Relabel earlier artifacts by hand where a meeting's label was raised after they were saved; the controls table lists artifact inheritance, MP4 support and SharePoint/OneDrive label support, but not file relabelling. | Fix: Remove the After rollout bullet beginning 'Relabel earlier artifacts by hand'. The body already explains manual relabelling; no additional control row is requested.
 -->

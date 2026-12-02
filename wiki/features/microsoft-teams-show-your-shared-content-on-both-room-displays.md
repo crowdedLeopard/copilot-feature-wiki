@@ -50,7 +50,7 @@ controls:
       path: "Devices > Teams Rooms on Android > Configuration profiles > General > Dual display mode"
       docs: "https://learn.microsoft.com/microsoftteams/rooms/room-planning-guidance"
     api: null
-    note: "Prerequisite for any dual display behaviour. Release notes say it is disabled by default and set per configuration profile. Not confirmed to govern the new feature itself."
+    note: "Prerequisite for any dual display behaviour. Release notes say it is disabled by default and set per configuration profile. Enables Android dual display mode; it does not document the new HDMI duplication setting."
   - governs: "Whether HDMI content is shown on both displays in Teams Rooms on Android"
     scope: "other"
     ui: null
@@ -58,8 +58,8 @@ controls:
     note: "Not yet documented. The roadmap says admins will have settings; Learn names none for Android at the time of writing (November 2026)."
 confidence: "medium"
 created: "2026-11-25"
-updated: "2026-11-25"
-roadmapModified: "2026-11-25T00:10:31"
+updated: "2026-12-02"
+roadmapModified: "2026-12-01T23:59:32"
 changes:
   - date: "2026-11-25"
     note: "First briefing for roadmap item 582052: HDMI content on both displays in Teams Rooms on Android; no Android setting is documented yet."
@@ -69,19 +69,23 @@ changes:
     note: "Corrected after verification: full Teams admin center path to Dual display mode, HDMI wording, touch-console prerequisite, and the role and control-scope statements."
   - date: "2026-11-25"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 54 statements not yet confirmed"
-version: 2
+  - date: "2026-12-02"
+    note: "Corrected after verification: reworded the Dual display mode note, narrowed the impact rationale to the roadmap's description, and removed the licence-check step that had no matching control row."
+  - date: "2026-12-02"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 48 statements confirmed"
+version: 3
 verification:
-  status: "verified-with-gaps"
-  date: "2026-11-25"
-  version: 2
+  status: "verified"
+  date: "2026-12-02"
+  version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 54
-  confirmed: 52
-  unconfirmed: 1
-  contradicted: 1
+  claims: 48
+  confirmed: 48
+  unconfirmed: 0
+  contradicted: 0
   attempts: 0
-  hash: "15681bcab06fb78f9b2bd83c2d6c91a2"
+  hash: "24ce0112cc8854020d04a5cd8f45fa9d"
 ---
 
 ## What's changing
@@ -133,7 +137,6 @@ A licence requirement, price or meter specific to showing content on both displa
 ### Before rollout
 - Identify Teams Rooms on Android rooms that have two front-of-room displays, and confirm each room's configuration profile has Dual display mode on.
 - Keep a separate configuration profile for dual display rooms, as the release notes advise, so a single-display profile cannot switch dual display mode off.
-- Check which Teams Rooms licence each dual display room holds, because Microsoft's licence page lists dual screen support under Teams Rooms Pro.
 
 ### At rollout
 - Watch Message center and the roadmap item for the January CY2027 target and for the names of the admin settings the roadmap mentions.
@@ -151,7 +154,7 @@ A licence requirement, price or meter specific to showing content on both displa
 <table class="controls">
 <thead><tr><th>Control</th><th>Admin UI</th><th>API and automation</th></tr></thead>
 <tbody>
-<tr><td data-label="Control"><strong>Whether a Teams Rooms on Android device runs in dual display mode</strong><br><small class="controls__note">Prerequisite for any dual display behaviour. Release notes say it is disabled by default and set per configuration profile. Not confirmed to govern the new feature itself.</small></td><td data-label="Admin UI"><strong>Teams admin center</strong><br>Devices › Teams Rooms on Android › Configuration profiles › General › Dual display mode <a href="https://learn.microsoft.com/microsoftteams/rooms/room-planning-guidance" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
+<tr><td data-label="Control"><strong>Whether a Teams Rooms on Android device runs in dual display mode</strong><br><small class="controls__note">Prerequisite for any dual display behaviour. Release notes say it is disabled by default and set per configuration profile. Enables Android dual display mode; it does not document the new HDMI duplication setting.</small></td><td data-label="Admin UI"><strong>Teams admin center</strong><br>Devices › Teams Rooms on Android › Configuration profiles › General › Dual display mode <a href="https://learn.microsoft.com/microsoftteams/rooms/room-planning-guidance" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
 <tr><td data-label="Control"><strong>Whether HDMI content is shown on both displays in Teams Rooms on Android</strong><br><small class="controls__note">Not yet documented. The roadmap says admins will have settings; Learn names none for Android at the time of writing (November 2026).</small></td><td data-label="Admin UI"><em class="controls__gap">Not yet documented</em></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
 </tbody>
 </table>
@@ -170,13 +173,5 @@ The settings the roadmap says admins will get for this feature are not yet docum
 <!-- rationale
 risk: Low. The roadmap describes content appearing on the room's own displays, started and stopped from the room controls; it names no new data access, identity change or default that alters existing rooms.
 cost: Low. Rooms already need a Teams Rooms licence and no feature-specific charge is published; the cost known today is admin time to check configuration profiles and brief presenters.
-impact: Low. Only people who present from a laptop over HDMI in Teams Rooms on Android rooms with two displays will notice it, and the roadmap says it is controlled from the room.
--->
-
-<!-- verifier-findings (2026-11-25, verified-with-gaps; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[0].note; Governance controls table / applicability: The documented dual-display prerequisite control is not confirmed to govern the new feature itself. | Found: If you're deploying Teams Rooms on Android devices with dual displays, be aware that dual display mode must be explicitly enabled in the configuration profile. | Fix: Replace 'Not confirmed to govern the new feature itself.' in controls[0].note and the rendered table with 'Enables Android dual display mode; it does not document the new HDMI duplication setting.' The release notes cover Android dual-display rooms generally. | Source: https://learn.microsoft.com/microsoftteams/rooms/rooms-release-note
-- [unsupported, minor] rationale: impact / behaviour: Only people presenting from a laptop over HDMI in dual-display Android rooms will notice the change. | Found: Searched: Teams Rooms Android HDMI content both displays duplication settings default January 2027 582052 license. Read roadmap, release notes and room guidance; none restricts the people noticing the change to laptop presenters rather than other room occupants. | Fix: Replace the impact rationale with 'Low. The change concerns HDMI presentations in Teams Rooms on Android with two displays; the roadmap describes making presentations easier to see from anywhere in the room.' Keep the low rating.
-- [contradicted, minor] Governance guidance: Before rollout / consistency: The checklist tells administrators to check room licence assignments without a corresponding control row. | Found: Check which Teams Rooms licence each dual display room holds. Controls table: Whether a Teams Rooms on Android device runs in dual display mode; Whether HDMI content is shown on both displays in Teams Rooms on Android. | Fix: The Before rollout step 'Check which Teams Rooms licence each dual display room holds' has no corresponding licence-assignment control row. The existing two rows cover display configuration only.
+impact: Low. The change concerns HDMI presentations in Teams Rooms on Android with two displays; the roadmap describes making presentations easier to see from anywhere in the room.
 -->

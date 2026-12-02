@@ -7,7 +7,7 @@ products: ["Microsoft Teams"]
 summary: "Microsoft plans to reorganise the on-device admin settings on Teams Rooms on Android. It affects admins who configure rooms at the console. Microsoft has not stated a default or any admin action; target January CY2027."
 status: "in-development"
 releasePhase: ["General Availability"]
-clouds: ["Worldwide (Standard Multi-Tenant)"]
+clouds: ["Worldwide (Standard Multi-Tenant)","GCC","GCC High","DoD"]
 platforms: ["Android"]
 targetDate: "January CY2027"
 previewDate: null
@@ -20,7 +20,7 @@ licensing:
   model: "included"
   notes: "Learn says Teams Rooms devices should only be assigned Teams Rooms Basic or Teams Rooms Pro licences (Teams Rooms legacy licences are also valid). A licence, price or meter specific to this redesign is not yet published."
 audiences: ["m365-admin","service-owner"]
-tags: ["teams","teams-rooms","pro-management-portal","admin-controls"]
+tags: ["teams","teams-rooms","pro-management-portal","admin-controls","gcc","gcc-high","dod"]
 sources:
   - title: "Microsoft 365 Roadmap 581965"
     url: "https://www.microsoft.com/microsoft-365/roadmap?id=581965"
@@ -73,8 +73,8 @@ controls:
     note: "Path is as Learn documents it today; navigation will change. Set on the device. Licence comparison lists Show meeting names under Pro only. Historical documentation only: Graph beta APIs unsupported after November 2025."
 confidence: "medium"
 created: "2026-11-24"
-updated: "2026-11-24"
-roadmapModified: "2026-11-24T00:13:11"
+updated: "2026-12-02"
+roadmapModified: "2026-12-01T23:59:32"
 changes:
   - date: "2026-11-24"
     note: "New briefing on the planned redesign of the on-device admin settings for Teams Rooms on Android; Microsoft Learn does not describe the redesign yet."
@@ -88,19 +88,23 @@ changes:
     note: "Corrected the controls table: the deprecated Update-MgBetaTeamworkDeviceConfiguration cmdlet is now listed as historical API documentation, and the portal path now ends at category and setting."
   - date: "2026-11-24"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 49 statements not yet confirmed"
-version: 3
+  - date: "2026-12-02"
+    note: "Corrected the portal path in the risk assessment to end at category and setting, removed the licence stocktaking checklist step, and updated the cloud list to match the roadmap record, which now includes GCC, GCC High and DoD."
+  - date: "2026-12-02"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 47 statements not yet confirmed"
+version: 4
 verification:
   status: "verified-with-gaps"
-  date: "2026-11-24"
-  version: 3
+  date: "2026-12-02"
+  version: 4
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 49
-  confirmed: 48
+  claims: 47
+  confirmed: 47
   unconfirmed: 0
-  contradicted: 1
+  contradicted: 0
   attempts: 0
-  hash: "b5d589ae54e7dd6c21e6c8a37422bc34"
+  hash: "7cb5dd5a48c79cb51c0612a5d951eb49"
 ---
 
 ## What's changing
@@ -109,7 +113,7 @@ Microsoft plans to redesign the on-device admin settings on Teams Rooms on Andro
 
 Microsoft Learn does not describe this redesign yet, so what follows about its behaviour is the roadmap's description. Learn documents the current on-device settings as **Teams Admin Settings** on a Teams Rooms on Android device, with sections such as General (for example Bluetooth beaconing) and Meetings (for example Show meeting names).
 
-The roadmap item gives the status as In development and the target as January CY2027. The release phase is General Availability, the cloud is Worldwide (Standard Multi-Tenant) and the platform is Android. The target date is Microsoft's plan, not a commitment.
+The roadmap item gives the status as In development and the target as January CY2027. The release phase is General Availability, the clouds are Worldwide (Standard Multi-Tenant), GCC, GCC High and DoD, and the platform is Android. The target date is Microsoft's plan, not a commitment.
 
 ## Why it matters
 
@@ -133,7 +137,7 @@ Because settings changed on the device are synchronised to the Teams Rooms Pro M
 
 **Change & support**
 
-- Settings may move in the console, so room technicians following existing instructions may not find them. Learn documents the Teams Rooms Pro Management portal (Rooms > device > Settings) as a place to change settings for Teams Rooms on Android devices, which is a second route while staff learn the new layout.
+- Settings may move in the console, so room technicians following existing instructions may not find them. Learn documents the Teams Rooms Pro Management portal (Rooms > device > Settings > category > setting) as a place to change settings for Teams Rooms on Android devices, which is a second route while staff learn the new layout.
 
 ## Cost and licensing
 
@@ -145,7 +149,7 @@ Because settings changed on the device are synchronised to the Teams Rooms Pro M
 
 ## Scope
 
-The roadmap item is aimed at admins who configure Teams Rooms on Android devices at the console. It lists the platform as Android, the cloud as Worldwide (Standard Multi-Tenant) and the release phase as General Availability; no other cloud is listed on the record.
+The roadmap item is aimed at admins who configure Teams Rooms on Android devices at the console. It lists the platform as Android, the clouds as Worldwide (Standard Multi-Tenant), GCC, GCC High and DoD, and the release phase as General Availability.
 
 The roadmap names no prerequisite. Learn documents that changing settings from the Teams Rooms Pro Management portal needs role-based access control permissions for Rooms Management and a signed-in device. Rollout mechanics are not stated.
 
@@ -154,7 +158,6 @@ The roadmap names no prerequisite. Learn documents that changing settings from t
 ### Before rollout
 
 - Record the current value of Show meeting names in Teams Admin Settings on a representative Teams Rooms on Android device.
-- Check which rooms hold Teams Rooms Pro licences, since the Learn page ties Require passcode for all meetings to a Pro licence on the device account.
 - Tell room technicians that the roadmap targets the settings layout change for January CY2027.
 
 ### At rollout
@@ -196,9 +199,8 @@ cost: Low. The only cost the sources show is admin time to relearn the layout; t
 impact: Low. The roadmap item is about admins finding and changing device settings at the console, so the people who notice are those who configure Teams Rooms on Android devices.
 -->
 
-<!-- verifier-findings (2026-11-24, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-02, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Risk assessment: Change & support / admin-path: Rooms > device > Settings in the Teams Rooms Pro Management portal is a place to change device settings. | Found: Select the Settings tab in the device panel. Use the left navigation in the device panels to browse settings categories (About, Account, Meetings, Device, Network, etc.). Modify the desired settings using the form fields. | Fix: Replace the prose path 'Rooms > device > Settings' with 'Rooms > device > Settings > category > setting', matching controls[0].ui and https://learn.microsoft.com/microsoftteams/rooms/pro-portal-settings. | Source: https://learn.microsoft.com/microsoftteams/rooms/pro-portal-settings
-- [contradicted, minor] Governance guidance: Before rollout; Governance controls / consistency: The checklist asks administrators to take stock of room licences, but no controls-table row covers that check. | Found: Check which rooms hold Teams Rooms Pro licences, since the Learn page ties Require passcode for all meetings to a Pro licence on the device account. The controls table covers remote device settings and on-console meeting settings, not licence stocktaking. | Fix: Remove the Before rollout bullet 'Check which rooms hold Teams Rooms Pro licences, since the Learn page ties Require passcode for all meetings to a Pro licence on the device account.' Do not add a controls-table row.
+- [supported, minor] Governance controls; Open questions / applicability: Learn says some Android settings can also be updated through the Teams Rooms on Android configuration profile in Teams admin center. | Found: You can also update this setting using the Teams Rooms on Android configuration profile in the Teams admin center. | Fix: After this sentence add: 'Microsoft's transition guidance, however, schedules retirement of Teams Rooms on Android administration in Teams admin center by the end of November 2026 in public clouds, by December 15th in GCC-H and DoD, and by January 30th in GCC; existing configuration profiles can be imported as settings templates in the Teams Rooms Pro Management portal.' Cite https://learn.microsoft.com/microsoftteams/rooms/aboutunifieddevicemanagement-pmp1, which states 'SIP, MTR-A and Panels devices administration experience in TAC will start deprecating by Mid-November and will complete by end of November' and gives the government-cloud dates in its Migration Timeline. | Source: https://learn.microsoft.com/microsoftteams/rooms/mtr-home-refresh
 -->

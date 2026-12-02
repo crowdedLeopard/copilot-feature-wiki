@@ -56,15 +56,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 41 statements not yet confirmed"
   - date: "2026-11-30"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 52 statements not yet confirmed"
+  - date: "2026-12-02"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 44 statements not yet confirmed"
 version: 1
 verification:
   status: "verified-with-gaps"
-  date: "2026-11-30"
+  date: "2026-12-02"
   version: 1
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 52
-  confirmed: 52
+  claims: 44
+  confirmed: 44
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -166,8 +168,8 @@ cost: Low. The only cost the sources show is communication and service desk time
 impact: Medium. Users of the new chats and channels experience on desktop, Mac and web in GCC High and DoD see changed behaviour at the top of the chat list; Microsoft has not stated whether the default display changes.
 -->
 
-<!-- verifier-findings (2026-11-30, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-02, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] What's changing; Governance guidance: Before rollout / record: Microsoft lists the same quick-view controls under roadmap item 555856. | Found: "id": 555856, "title": "Microsoft Teams: New controls for quick views in the chat list" | Fix: Add https://www.microsoft.com/microsoft-365/roadmap?id=555856 to sources with title 'Microsoft Teams: New controls for quick views in the chat list' and kind 'roadmap'; this supplies the citation for the companion item's facts.
+- [supported, minor] What's changing; Governance guidance: Before rollout / record: Microsoft also lists these quick-view controls under roadmap item 555856. | Found: "id": 555856, "title": "Microsoft Teams: New controls for quick views in the chat list" | Fix: Add https://www.microsoft.com/microsoft-365/roadmap?id=555856 to sources with title 'Microsoft Teams: New controls for quick views in the chat list' and kind 'roadmap', citing the companion item's identity, clouds, platforms, status and target.
 -->

@@ -9,7 +9,7 @@ status: "in-development"
 releasePhase: ["General Availability","Preview"]
 clouds: ["Worldwide (Standard Multi-Tenant)"]
 platforms: ["Web"]
-targetDate: "December CY2026"
+targetDate: "January CY2027"
 previewDate: "August CY2026"
 risk: "low"
 cost: "medium"
@@ -40,17 +40,8 @@ sources:
   - title: "Microsoft Purview service description"
     url: "https://learn.microsoft.com/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description"
     kind: "learn"
-  - title: "Security A5 addon plans"
-    url: "https://learn.microsoft.com/microsoft-365/education/guide/4-advanced/security/advanced-security-compliance-a5-addons"
-    kind: "learn"
   - title: "New-ComplianceTag"
     url: "https://learn.microsoft.com/powershell/module/exchangepowershell/new-compliancetag"
-    kind: "learn"
-  - title: "Set-RetentionCompliancePolicy"
-    url: "https://learn.microsoft.com/powershell/module/exchangepowershell/set-retentioncompliancepolicy"
-    kind: "learn"
-  - title: "New-RetentionComplianceRule"
-    url: "https://learn.microsoft.com/powershell/module/exchangepowershell/new-retentioncompliancerule"
     kind: "learn"
   - title: "Search-UnifiedAuditLog"
     url: "https://learn.microsoft.com/powershell/module/exchangepowershell/search-unifiedauditlog"
@@ -59,7 +50,7 @@ sources:
     url: "https://admin.microsoft.com/Adminportal/Home#/MessageCenter/:/messages/MC1261587"
     kind: "message-center"
 videos: []
-related: ["microsoft-purview-data-lifecycle-management-hard-delete-capability-for-onedr-us-government","purview-retention-last-accessed-sharepoint-onedrive","microsoft-purview-ediscovery-in-product-diagnostics-to-troubleshoot-common-challenges","microsoft-purview-adaptive-scope-evaluation-control-with-recipient-and-site-owner-lifecycl"]
+related: ["microsoft-purview-data-lifecycle-management-hard-delete-capability-for-onedrive-and-557188","microsoft-purview-data-lifecycle-management-hard-delete-capability-for-onedr-us-government","microsoft-purview-compliance-portal-data-lifecycle-management-introduction-of-secure-workf","ediscovery","auditing"]
 controls:
   - governs: "Creating a Priority cleanup policy with the permanent deletion option"
     scope: "tenant"
@@ -76,7 +67,7 @@ controls:
       path: "Solutions > Data Lifecycle Management > Priority cleanup settings > Configuration > control for priority cleanup"
       docs: "https://learn.microsoft.com/purview/priority-cleanup-onedrive-sharepoint"
     api: null
-    note: "Turning the control off also applies to Exchange. Existing policies keep running and cannot be modified. Microsoft Learn documents no PowerShell or API for this switch at the time of writing (November 2026)."
+    note: "Turning the control off also applies to Exchange. Existing policies keep running and cannot be modified. Microsoft Learn documents no PowerShell or API for this switch at the time of writing (December 2026)."
   - governs: "Approval of items before permanent deletion"
     scope: "tenant"
     ui:
@@ -84,7 +75,7 @@ controls:
       path: "Data Lifecycle Management > Priority cleanup > Pending cleanups > cleanup > items > Approve disposal"
       docs: "https://learn.microsoft.com/purview/priority-cleanup-permanent-deletion"
     api: null
-    note: "Each approver sees only items assigned to them. Microsoft Learn documents no PowerShell or API for approving items at the time of writing (November 2026)."
+    note: "Each approver sees only items assigned to them. Microsoft Learn documents no PowerShell or API for approving items at the time of writing (December 2026)."
   - governs: "Monitoring permanent deletions by cleanup ID"
     scope: "tenant"
     ui:
@@ -98,8 +89,8 @@ controls:
     note: "Copy the cleanup ID from the policy details, search the audit log with it, and check for the PriorityCleanupFileDeleted operation. Auditing must be enabled at least one day beforehand."
 confidence: "medium"
 created: "2026-11-17"
-updated: "2026-12-01"
-roadmapModified: "2026-11-24T00:13:11"
+updated: "2026-12-02"
+roadmapModified: "2026-12-01T23:59:32"
 changes:
   - date: "2026-11-17"
     note: "New briefing: Priority cleanup gains a permanent deletion option for OneDrive and SharePoint, with approval, roles and audit controls."
@@ -127,19 +118,23 @@ changes:
     note: "Correction: approval and monitoring paths now include selecting the items and copying the cleanup ID; added sources for roadmap items 557188 and 561034; MC1261587 dates updated to its 1 December 2026 timeline."
   - date: "2026-12-01"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 99 statements confirmed"
-version: 6
+  - date: "2026-12-02"
+    note: "Roadmap target moved from December CY2026 to January CY2027 and item 561034 now targets March CY2027; added Learn's 90-day protected copy and best-effort recovery terms, and linked the 557188 briefing."
+  - date: "2026-12-02"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 109 statements not yet confirmed"
+version: 7
 verification:
-  status: "verified"
-  date: "2026-12-01"
-  version: 6
+  status: "verified-with-gaps"
+  date: "2026-12-02"
+  version: 7
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 99
-  confirmed: 99
+  claims: 109
+  confirmed: 109
   unconfirmed: 0
   contradicted: 0
   attempts: 0
-  hash: "a698726d4ed52068141f1dd9f646b369"
+  hash: "03774a53c7c62dc2b4911fc32869f62a"
 ---
 
 ## What's changing
@@ -148,9 +143,9 @@ Microsoft Purview Data Lifecycle Management is adding a **Delete data permanentl
 
 An administrator creates the policy in the Microsoft Purview portal, chooses an adaptive or static scope, writes a query for the targeted files, and chooses whether to delete matched items as soon as possible or after a set time. Required approvers are assigned, the policy runs in simulation mode, and a second Priority Cleanup admin reviews the samples and turns it on. Approvers then approve disposal under Pending cleanups. Learn lists two limits: items already copied to an eDiscovery review set are not deleted by Priority cleanup, and priority cleanup cannot be used on items marked as a record or regulatory record.
 
-The roadmap record gives status In development, a preview date of August CY2026 and a target of December CY2026, for Worldwide (Standard Multi-Tenant) on the web. Microsoft's notice MC1261587 (updated 1 December 2026) says public preview rollout begins mid-August 2026 (previously mid-July) and is expected to complete by end of December 2026 (previously early December), and that General Availability (Worldwide) rollout begins late January 2027 (previously early December 2026) and is expected to complete by late February 2027 (previously mid-January). The Learn page for the option says public preview rollout begins on August 24, 2026. The notice sets no act-by date. These are Microsoft's targets, not commitments.
+The roadmap record gives status In development, a preview date of August CY2026 and a target of January CY2027, for Worldwide (Standard Multi-Tenant) on the web. Microsoft's notice MC1261587 (updated 1 December 2026) says public preview rollout begins mid-August 2026 (previously mid-July) and is expected to complete by end of December 2026 (previously early December), and that General Availability (Worldwide) rollout begins late January 2027 (previously early December 2026) and is expected to complete by late February 2027 (previously mid-January). The Learn page for the option says public preview rollout begins on August 24, 2026. The notice sets no act-by date. These are Microsoft's targets, not commitments.
 
-Microsoft lists the feature under three roadmap ids. This page covers 558343. Item 557188 is also Worldwide (Standard Multi-Tenant) on the web and is listed as Launched with a target of April CY2026. Item 561034 covers GCC, GCC High and DoD, is In development and has a target of January CY2027; it has its own briefing at /features/microsoft-purview-data-lifecycle-management-hard-delete-capability-for-onedr-us-government/.
+Microsoft lists the feature under three roadmap ids. This page covers 558343. Item 557188 is also Worldwide (Standard Multi-Tenant) on the web and is listed as Launched with a target of April CY2026; it has its own briefing at /features/microsoft-purview-data-lifecycle-management-hard-delete-capability-for-onedrive-and-557188/. Item 561034 covers GCC, GCC High and DoD, is In development and has a target of March CY2027; it has its own briefing at /features/microsoft-purview-data-lifecycle-management-hard-delete-capability-for-onedr-us-government/.
 
 ## Why it matters
 
@@ -162,6 +157,7 @@ If nobody acts, Microsoft's notice says the capability is not enabled by default
 
 **Data exposure**
 - Deleted files bypass the recycle bins and are no longer discoverable in SharePoint search, Microsoft 365 Copilot or eDiscovery, so a query that matches too broadly cannot be undone from the recycle bin. Simulation mode, which must be run at least once for SharePoint and OneDrive, is the check on the query.
+- Learn says Microsoft can keep a protected copy for up to 90 days that customers cannot access, and that recovery through a support ticket is best-effort and not guaranteed. Treat approval as final.
 - Files already copied to an eDiscovery review set are not deleted by Priority cleanup. Learn says this data is deleted automatically when an eDiscovery admin deletes the whole case.
 
 **Security & identity**
@@ -180,7 +176,7 @@ If nobody acts, Microsoft's notice says the capability is not enabled by default
 
 The Microsoft Purview service description lists the licences that give user rights to use the Priority cleanup policy to apply labels that bypass existing retention or eDiscovery holds: Microsoft 365 E5/A5/G5, Microsoft Purview Suite/EDU/GOV/FLW, Microsoft Defender + Purview Suite FLW, Microsoft 365 E5/A5/F5/G5 Information Protection and Governance, and Office 365 E5/A5/G5. That statement is about Priority cleanup generally; a licence rule specific to the permanent deletion option is not yet published, and the permanent deletion Learn page lists roles, approvers, auditing and simulation as prerequisites and names no licence.
 
-No meter or per-deletion charge is documented for this feature at the time of writing (November 2026). Indirect costs are admin and approver time, and enabling auditing at least one day before the first policy.
+No meter or per-deletion charge is documented for this feature at the time of writing (December 2026). Indirect costs are admin and approver time, and enabling auditing at least one day before the first policy.
 
 ## Scope
 
@@ -214,20 +210,20 @@ The roadmap record lists Worldwide (Standard Multi-Tenant) and the Web platform;
 <thead><tr><th>Control</th><th>Admin UI</th><th>API and automation</th></tr></thead>
 <tbody>
 <tr><td data-label="Control"><strong>Creating a Priority cleanup policy with the permanent deletion option</strong><br><small>Tenant</small><br><small class="controls__note">Needs the Priority Cleanup Admin role. The cmdlet reference lists the PriorityCleanup parameter set but does not say it creates a permanent-deletion policy.</small></td><td data-label="Admin UI"><strong>Microsoft Purview portal</strong><br>Solutions › Data Lifecycle Management › Priority cleanup › + Create a priority cleanup › Choose the type of priority cleanup › Static › Policy for SharePoint/OneDrive › Choose what to do with the content › Delete data permanently <a href="https://learn.microsoft.com/purview/priority-cleanup-permanent-deletion" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
-<tr><td data-label="Control"><strong>Whether Priority cleanup policies can be created in the tenant</strong><br><small>Tenant</small><br><small class="controls__note">Turning the control off also applies to Exchange. Existing policies keep running and cannot be modified. Microsoft Learn documents no PowerShell or API for this switch at the time of writing (November 2026).</small></td><td data-label="Admin UI"><strong>Microsoft Purview portal</strong><br>Solutions › Data Lifecycle Management › Priority cleanup settings › Configuration › control for priority cleanup <a href="https://learn.microsoft.com/purview/priority-cleanup-onedrive-sharepoint" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
-<tr><td data-label="Control"><strong>Approval of items before permanent deletion</strong><br><small>Tenant</small><br><small class="controls__note">Each approver sees only items assigned to them. Microsoft Learn documents no PowerShell or API for approving items at the time of writing (November 2026).</small></td><td data-label="Admin UI"><strong>Microsoft Purview portal</strong><br>Data Lifecycle Management › Priority cleanup › Pending cleanups › cleanup › items › Approve disposal <a href="https://learn.microsoft.com/purview/priority-cleanup-permanent-deletion" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
+<tr><td data-label="Control"><strong>Whether Priority cleanup policies can be created in the tenant</strong><br><small>Tenant</small><br><small class="controls__note">Turning the control off also applies to Exchange. Existing policies keep running and cannot be modified. Microsoft Learn documents no PowerShell or API for this switch at the time of writing (December 2026).</small></td><td data-label="Admin UI"><strong>Microsoft Purview portal</strong><br>Solutions › Data Lifecycle Management › Priority cleanup settings › Configuration › control for priority cleanup <a href="https://learn.microsoft.com/purview/priority-cleanup-onedrive-sharepoint" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
+<tr><td data-label="Control"><strong>Approval of items before permanent deletion</strong><br><small>Tenant</small><br><small class="controls__note">Each approver sees only items assigned to them. Microsoft Learn documents no PowerShell or API for approving items at the time of writing (December 2026).</small></td><td data-label="Admin UI"><strong>Microsoft Purview portal</strong><br>Data Lifecycle Management › Priority cleanup › Pending cleanups › cleanup › items › Approve disposal <a href="https://learn.microsoft.com/purview/priority-cleanup-permanent-deletion" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
 <tr><td data-label="Control"><strong>Monitoring permanent deletions by cleanup ID</strong><br><small>Tenant</small><br><small class="controls__note">Copy the cleanup ID from the policy details, search the audit log with it, and check for the PriorityCleanupFileDeleted operation. Auditing must be enabled at least one day beforehand.</small></td><td data-label="Admin UI"><strong>Microsoft Purview portal</strong><br>Data Lifecycle Management › Priority cleanup › policy details › Copy the cleanup ID <a href="https://learn.microsoft.com/purview/priority-cleanup-permanent-deletion" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Search-UnifiedAuditLog -StartDate &lt;start&gt; -EndDate &lt;end&gt; -Operations PriorityCleanupFileDeleted -FreeText &lt;cleanup ID&gt;</code> <a href="https://learn.microsoft.com/powershell/module/exchangepowershell/search-unifiedauditlog" rel="noopener" class="controls__docs">Learn</a></td></tr>
 </tbody>
 </table>
 
 Priority cleanup is managed in the Microsoft Purview portal by users with the Priority Cleanup Admin role; the Priority Cleanup Viewer role gives visibility only. The tenant switch affects creating new policies for Exchange as well as SharePoint and OneDrive, and policies that already exist continue to run but cannot be modified.
 
-Learn documents no separate tenant switch for the permanent deletion option itself at the time of writing (November 2026). The Security & Compliance PowerShell reference lists a PriorityCleanup parameter on New-ComplianceTag but does not describe it as creating a permanent-deletion policy; confirm before scripting.
+Learn documents no separate tenant switch for the permanent deletion option itself at the time of writing (December 2026). The Security & Compliance PowerShell reference lists a PriorityCleanup parameter on New-ComplianceTag but does not describe it as creating a permanent-deletion policy; confirm before scripting.
 
 ## Open questions
 
 - Does the permanent deletion option carry a licence or price different from the Priority cleanup licences listed in the Purview service description? Watch the service description and the Learn page.
-- The roadmap record still says In development, while Learn and MC1261587 describe preview rollout from August 2026. When will General Availability reach tenants, given the notice's late January 2027 start and the roadmap's December CY2026 target?
+- The roadmap record now targets January CY2027 and MC1261587 gives a late January 2027 start for General Availability (Worldwide). Will the roadmap status move from In development as that rollout begins? Watch Message center and the roadmap item.
 - Can the Priority cleanup tenant switch turn off permanent deletion alone, while leaving the standard recycle-bin workflow available?
 - Does the PriorityCleanup parameter on New-ComplianceTag, Set-RetentionCompliancePolicy and New-RetentionComplianceRule support creating permanent-deletion policies?
 
@@ -235,4 +231,12 @@ Learn documents no separate tenant switch for the permanent deletion option itse
 risk: Low. Nothing changes until an admin creates a policy and a second admin turns it on; configured policies can permanently delete files despite retention settings and eDiscovery holds.
 cost: Medium. Learn lists licences that give user rights to the Priority cleanup policy, such as Microsoft 365 E5/A5/G5 and Microsoft Purview Suite; no separate price or meter is documented for the permanent deletion option.
 impact: Low. Microsoft's notice says user workflows do not change unless an admin configures and applies a priority cleanup policy, so the people who notice are Purview administrators and approvers.
+-->
+
+<!-- verifier-findings (2026-12-02, verified-with-gaps; checked by gpt-6.1-sol)
+The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
+- [supported, minor] front matter: licensing.model; licensing.notes; rationale: cost / licensing: The mixed licensing classification reflects eligible suite licences and an Information Protection and Governance add-on. | Found: Microsoft 365 A5 Information Protection and Governance – Students is an add-on license that extends advanced data protection and governance capabilities to student accounts. | Fix: Add https://learn.microsoft.com/microsoft-365/education/guide/1-addons/addons-m365a5 to sources for the A5 Information Protection and Governance add-on classification; retain the service description for Priority cleanup entitlements. | Source: https://learn.microsoft.com/microsoft-365/education/guide/1-addons/addons-students#microsoft-365-a5-info-protection-and-governance---students
+- [supported, minor] Open questions / command: Set-RetentionCompliancePolicy has a PriorityCleanup parameter. | Found: ### -PriorityCleanup #### Parameter properties |  |  | | --- | --- | | Type: | SwitchParameter | | Fix: Add https://learn.microsoft.com/powershell/module/exchangepowershell/set-retentioncompliancepolicy to sources for the PriorityCleanup parameter mentioned in Open questions. | Source: https://learn.microsoft.com/powershell/module/exchangepowershell/set-retentioncompliancepolicy?view=exchange-ps
+- [supported, minor] Open questions / command: New-RetentionComplianceRule has a PriorityCleanup parameter. | Found: ### -PriorityCleanup #### Parameter properties |  |  | | --- | --- | | Type: | SwitchParameter | | Fix: Add https://learn.microsoft.com/powershell/module/exchangepowershell/new-retentioncompliancerule to sources for the PriorityCleanup parameter mentioned in Open questions. | Source: https://learn.microsoft.com/powershell/module/exchangepowershell/new-retentioncompliancerule?view=exchange-ps
 -->

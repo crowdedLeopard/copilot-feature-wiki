@@ -9,7 +9,7 @@ status: "in-development"
 releasePhase: ["General Availability"]
 clouds: ["GCC","GCC High","DoD"]
 platforms: ["Web"]
-targetDate: "January CY2027"
+targetDate: "March CY2027"
 previewDate: null
 risk: "medium"
 cost: "medium"
@@ -72,10 +72,10 @@ controls:
     scope: "tenant"
     ui:
       surface: "Microsoft Purview portal"
-      path: "Solutions > Data Lifecycle Management > Priority cleanup > + Create a priority cleanup > Choose the type of priority cleanup > Static > Policy for SharePoint/OneDrive > Choose what to do with the content > Delete data permanently"
+      path: "Solutions > Data Lifecycle Management > Priority cleanup > + Create a priority cleanup > Choose the type of priority cleanup > Static > Policy for SharePoint/OneDrive > Tell us what you're looking for > Choose what to do with the content"
       docs: "https://learn.microsoft.com/purview/priority-cleanup-permanent-deletion"
     api: null
-    note: "Static-scope route. Public preview rollout begins on August 24, 2026 per the Learn page. A second Priority Cleanup admin must turn the policy on."
+    note: "Static-scope route; on the last page, select Delete data permanently. Public preview rollout begins on August 24, 2026 per the Learn page. A second Priority Cleanup admin must turn the policy on."
   - governs: "Monitoring permanent deletion by cleanup ID in the audit log"
     scope: "tenant"
     ui:
@@ -86,11 +86,11 @@ controls:
       kind: "powershell"
       call: "Search-UnifiedAuditLog"
       docs: "https://learn.microsoft.com/purview/audit-search"
-    note: "Use the cleanup ID as the keyword and look for PriorityCleanupFileDeleted. Needs the Audit Logs or View-Only Audit Logs role."
+    note: "Use the cleanup ID as the keyword and look for PriorityCleanupFileDeleted. Needs the Audit Logs or View-Only Audit Logs role in the Microsoft Purview portal for UI search, or in the Exchange admin center for PowerShell."
 confidence: "medium"
 created: "2026-11-22"
-updated: "2026-11-24"
-roadmapModified: "2026-11-24T00:13:11"
+updated: "2026-12-02"
+roadmapModified: "2026-12-01T23:59:32"
 changes:
   - date: "2026-11-22"
     note: "New briefing for the GCC, GCC High and DoD roadmap item for permanent deletion in Priority cleanup for OneDrive and SharePoint."
@@ -104,19 +104,23 @@ changes:
     note: "Corrected after the independent check: fuller static-scope path for permanent deletion, roadmap citations for items 557188 and 558343, a note that some checklist steps are prerequisites, and target dates aligned to the roadmap record."
   - date: "2026-11-24"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 106 statements not yet confirmed"
-version: 3
+  - date: "2026-12-02"
+    note: "Corrected after the independent check: the permanent-deletion path now includes the Tell us what you're looking for page, the audit note says where each role is assigned, the notes record checklist steps without table rows, and target dates match the roadmap records."
+  - date: "2026-12-02"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 85 statements not yet confirmed"
+version: 4
 verification:
   status: "verified-with-gaps"
-  date: "2026-11-24"
-  version: 3
+  date: "2026-12-02"
+  version: 4
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 106
-  confirmed: 105
+  claims: 85
+  confirmed: 84
   unconfirmed: 0
   contradicted: 1
   attempts: 0
-  hash: "64634d48c21142c39cdb48e085ada1d0"
+  hash: "40e0294617c1ce8354173e59968d09f3"
 ---
 
 ## What's changing
@@ -125,7 +129,7 @@ Microsoft is adding permanent deletion as an option on Priority cleanup policies
 
 According to the Learn page, an administrator with the Priority Cleanup Admin role creates the policy, chooses an adaptive or static scope and the SharePoint or OneDrive locations, writes a query for the files, and selects **Delete data permanently**. The policy must run in simulation mode, and a second Priority Cleanup admin reviews the results and turns it on. Required approvers then approve disposal of the identified items, and only after all required approvals do the items skip the recycle bins and get deleted. Records and regulatory records cannot be targeted, and items already copied to an eDiscovery review set are not deleted by Priority cleanup.
 
-This page covers roadmap item 561034, which lists GCC, GCC High and DoD, the Web platform and the General Availability phase. The roadmap status is In development with a target of January CY2027, and the record gives no preview date. The Learn page for permanent deletion names no cloud and says public preview rollout begins on August 24, 2026. Microsoft lists the feature under two other roadmap items: [557188](https://www.microsoft.com/microsoft-365/roadmap?id=557188) (Worldwide (Standard Multi-Tenant), Launched, April CY2026) and [558343](https://www.microsoft.com/microsoft-365/roadmap?id=558343) (Worldwide (Standard Multi-Tenant), In development, target December CY2026, preview August CY2026), which has its own briefing at [/features/microsoft-purview-data-lifecycle-management-hard-delete-capability-for-onedrive-and-sharep/](/features/microsoft-purview-data-lifecycle-management-hard-delete-capability-for-onedrive-and-sharep/).
+This page covers roadmap item 561034, which lists GCC, GCC High and DoD, the Web platform and the General Availability phase. The roadmap status is In development with a target of March CY2027, and the record gives no preview date. The Learn page for permanent deletion names no cloud and says public preview rollout begins on August 24, 2026. Microsoft lists the feature under two other roadmap items: [557188](https://www.microsoft.com/microsoft-365/roadmap?id=557188) (Worldwide (Standard Multi-Tenant), Launched, April CY2026) and [558343](https://www.microsoft.com/microsoft-365/roadmap?id=558343) (Worldwide (Standard Multi-Tenant), In development, target January CY2027, preview August CY2026), which has its own briefing at [/features/microsoft-purview-data-lifecycle-management-hard-delete-capability-for-onedrive-and-sharep/](/features/microsoft-purview-data-lifecycle-management-hard-delete-capability-for-onedrive-and-sharep/).
 
 ## Why it matters
 
@@ -192,14 +196,14 @@ Learn says you cannot create one cleanup policy covering Exchange, SharePoint an
 <tbody>
 <tr><td data-label="Control"><strong>Whether priority cleanup policies can be created in the tenant</strong><br><small>Tenant</small><br><small class="controls__note">Requires the Priority Cleanup Admin role. Also applies to Exchange. Existing policies keep working but cannot be modified.</small></td><td data-label="Admin UI"><strong>Microsoft Purview portal</strong><br>Solutions › Data Lifecycle Management › Priority cleanup settings › Configuration › control for priority cleanup <a href="https://learn.microsoft.com/purview/priority-cleanup-onedrive-sharepoint" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
 <tr><td data-label="Control"><strong>Creating a priority cleanup policy for SharePoint and OneDrive locations</strong><br><small>Tenant</small><br><small class="controls__note">Security &amp; Compliance PowerShell. The reference does not say whether this call selects permanent deletion.</small></td><td data-label="Admin UI"><strong>Microsoft Purview portal</strong><br>Solutions › Data Lifecycle Management › Priority cleanup › + Create a priority cleanup <a href="https://learn.microsoft.com/purview/priority-cleanup-permanent-deletion" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>New-RetentionCompliancePolicy -Name &lt;policy name&gt; -PriorityCleanup</code> <a href="https://learn.microsoft.com/powershell/module/exchangepowershell/new-retentioncompliancepolicy" rel="noopener" class="controls__docs">Learn</a></td></tr>
-<tr><td data-label="Control"><strong>Whether a policy deletes content permanently, skipping the recycle bins</strong><br><small>Tenant</small><br><small class="controls__note">Static-scope route. Public preview rollout begins on August 24, 2026 per the Learn page. A second Priority Cleanup admin must turn the policy on.</small></td><td data-label="Admin UI"><strong>Microsoft Purview portal</strong><br>Solutions › Data Lifecycle Management › Priority cleanup › + Create a priority cleanup › Choose the type of priority cleanup › Static › Policy for SharePoint/OneDrive › Choose what to do with the content › Delete data permanently <a href="https://learn.microsoft.com/purview/priority-cleanup-permanent-deletion" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
-<tr><td data-label="Control"><strong>Monitoring permanent deletion by cleanup ID in the audit log</strong><br><small>Tenant</small><br><small class="controls__note">Use the cleanup ID as the keyword and look for PriorityCleanupFileDeleted. Needs the Audit Logs or View-Only Audit Logs role.</small></td><td data-label="Admin UI"><strong>Microsoft Purview portal</strong><br>Audit › Search <a href="https://learn.microsoft.com/purview/audit-search" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Search-UnifiedAuditLog</code> <a href="https://learn.microsoft.com/purview/audit-search" rel="noopener" class="controls__docs">Learn</a></td></tr>
+<tr><td data-label="Control"><strong>Whether a policy deletes content permanently, skipping the recycle bins</strong><br><small>Tenant</small><br><small class="controls__note">Static-scope route; on the last page, select Delete data permanently. Public preview rollout begins on August 24, 2026 per the Learn page. A second Priority Cleanup admin must turn the policy on.</small></td><td data-label="Admin UI"><strong>Microsoft Purview portal</strong><br>Solutions › Data Lifecycle Management › Priority cleanup › + Create a priority cleanup › Choose the type of priority cleanup › Static › Policy for SharePoint/OneDrive › Tell us what you're looking for › Choose what to do with the content <a href="https://learn.microsoft.com/purview/priority-cleanup-permanent-deletion" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
+<tr><td data-label="Control"><strong>Monitoring permanent deletion by cleanup ID in the audit log</strong><br><small>Tenant</small><br><small class="controls__note">Use the cleanup ID as the keyword and look for PriorityCleanupFileDeleted. Needs the Audit Logs or View-Only Audit Logs role in the Microsoft Purview portal for UI search, or in the Exchange admin center for PowerShell.</small></td><td data-label="Admin UI"><strong>Microsoft Purview portal</strong><br>Audit › Search <a href="https://learn.microsoft.com/purview/audit-search" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Search-UnifiedAuditLog</code> <a href="https://learn.microsoft.com/purview/audit-search" rel="noopener" class="controls__docs">Learn</a></td></tr>
 </tbody>
 </table>
 
 Roles decide most of the control: the Priority Cleanup Admin role creates and manages policies and enables or disables the feature, and the Priority Cleanup Viewer role gives visibility without changes. Approval is per item and sits with individual users.
 
-The Before rollout checks on Organization Management membership, approver roles and auditing are prerequisite checks, and the table does not give routes for configuring them.
+This table does not yet have rows for four checklist steps: reviewing Organization Management membership, turning on auditing, assigning approver roles, and the simulation review before a policy is turned on. Their routes are not given on this page.
 
 Turning the tenant switch off stops new policies being created; existing policies continue to function, can be deleted and cannot be modified. The PowerShell reference describes -PriorityCleanup as creating a Priority cleanup policy and does not say how to select permanent deletion. New-RetentionCompliancePolicy runs in Security & Compliance PowerShell; Search-UnifiedAuditLog runs in Exchange Online PowerShell.
 
@@ -216,10 +220,9 @@ cost: Medium. Microsoft's service description lists Microsoft 365 E5/A5/G5, Micr
 impact: Low. Priority Cleanup admins and approvers work with it. End users see a retention label named after the policy on files it identifies.
 -->
 
-<!-- verifier-findings (2026-11-24, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-02, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[2].ui; rendered controls table / admin-path: The printed static-scope route reaches Delete data permanently. | Found: On the Choose what to do with the content page, select Delete data permanently. | Fix: The static-scope labels are confirmed on the already-cited https://learn.microsoft.com/purview/priority-cleanup-onedrive-sharepoint, so the pre-check's missing words are not wrong steps. Add the omitted query-entry page: 'Solutions > Data Lifecycle Management > Priority cleanup > + Create a priority cleanup > Choose the type of priority cleanup > Static > Policy for SharePoint/OneDrive > Tell us what you're looking for > Choose what to do with the content > Delete data permanently'. | Source: https://learn.microsoft.com/purview/priority-cleanup-permanent-deletion
-- [supported, minor] controls[3].note; rendered controls table / role: Audit search requires Audit Logs or View-Only Audit Logs. | Found: You must be assigned the Audit Logs or View-Only Audit Logs roles in the Microsoft Purview portal to search the audit log. ... To access audit cmdlets, you must be assigned the Audit Logs or View-Only Audit Logs roles in the Exchange admin center. | Fix: Replace the final sentence of controls[3].note with 'Needs the Audit Logs or View-Only Audit Logs role in the Microsoft Purview portal for UI search, or in the Exchange admin center for PowerShell.' | Source: https://learn.microsoft.com/purview/audit-search
-- [contradicted, minor] Governance guidance; Governance controls: prerequisite note / consistency: The checklist tells readers to check or configure controls that have no corresponding controls-table row. | Found: Review membership of the Organization Management role group ... Turn on auditing ... Assign approver roles ... Run simulation ... The Before rollout checks ... are prerequisite checks, and the table does not give routes for configuring them. | Fix: The Before rollout steps reviewing Organization Management membership, enabling auditing and assigning approver roles, and the At rollout simulation/review step have no matching control row. Calling them prerequisites does not exempt them from the checklist/table rule. Record this coverage gap; do not add rows in this correction.
+- [supported, minor] controls[2].ui / admin-path: The static route goes through Choose the type of priority cleanup > Static > Policy for SharePoint/OneDrive > Tell us what you're looking for > Choose what to do with the content. | Found: For Choose the type of priority cleanup, select Adaptive or Static then select Next. For Static scope, select Policy for SharePoint/OneDrive For the Tell us what you're looking for page, enter text into the KeyQL editor box | Fix: The intermediate steps are supported by the cited standard-workflow page, and the final page is supported by https://learn.microsoft.com/purview/priority-cleanup-permanent-deletion. Finish controls[2].ui.path at the documented option: 'Solutions > Data Lifecycle Management > Priority cleanup > + Create a priority cleanup > Choose the type of priority cleanup > Static > Policy for SharePoint/OneDrive > Tell us what you're looking for > Choose what to do with the content > Delete data permanently'. The existing note already names this option. | Source: https://learn.microsoft.com/purview/priority-cleanup-onedrive-sharepoint
+- [contradicted, minor] Governance guidance: Before rollout and At rollout; Governance controls / consistency: Four checklist controls have no corresponding controls-table row. | Found: This table does not yet have rows for four checklist steps: reviewing Organization Management membership, turning on auditing, assigning approver roles, and the simulation review before a policy is turned on. | Fix: The checklist steps for Organization Management membership, enabling auditing, assigning approver roles and reviewing simulation before policy activation have no table rows. Retain the existing explicit disclosure of these four gaps; do not add unverified paths or new rows in this correction.
 -->

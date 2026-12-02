@@ -4,13 +4,13 @@ slug: "microsoft-teams-new-sharing-panel-in-meetings-improved-content-discovery-
 roadmapId: 502520
 topic: "modern-work"
 products: ["Microsoft Teams"]
-summary: "Microsoft is redesigning the sharing panel in Teams meetings. Notice MC1317197 says it is on by default for all work and school users, with no tenant-level off switch; no immediate action is required, but communication is recommended."
+summary: "Microsoft is redesigning the sharing panel in Teams meetings. Notice MC1317197 says the new experience is on by default with no tenant-level off switch; no immediate action is required, but Microsoft recommends telling users and help desk."
 status: "in-development"
-releasePhase: ["General Availability","Targeted Release"]
+releasePhase: ["General Availability","Preview"]
 clouds: ["Worldwide (Standard Multi-Tenant)","GCC","GCC High","DoD"]
 platforms: ["Desktop","Mac"]
-targetDate: "January CY2027"
-previewDate: null
+targetDate: "February CY2027"
+previewDate: "January CY2027"
 risk: "low"
 cost: "low"
 impact: "high"
@@ -18,9 +18,9 @@ defaultState: "on"
 action: "prepare"
 licensing:
   model: "included"
-  notes: "A Microsoft Teams licence is required to use Teams, except when joining meetings anonymously. A licence requirement specific to the redesigned sharing panel is not yet published (November 2026)."
+  notes: "Except for joining meetings anonymously, each user must have a Teams licence before they can use Teams (Manage Teams licenses). A licence requirement specific to the redesigned sharing panel is not yet published (December 2026)."
 audiences: ["m365-admin","service-owner","change-adoption"]
-tags: ["teams","meeting-policy","sharing","user-experience","adoption","gcc","gcc-high","dod"]
+tags: ["teams","meeting-controls","screen-sharing","meeting-policy","adoption","user-experience","gcc","gcc-high","dod"]
 sources:
   - title: "MC1317197: (Updated) Microsoft Teams: A refreshed in-meeting experience with simpler controls and a smarter share panel"
     url: "https://admin.microsoft.com/Adminportal/Home#/MessageCenter/:/messages/MC1317197"
@@ -31,9 +31,6 @@ sources:
   - title: "Set-CsTeamsMeetingPolicy"
     url: "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmeetingpolicy?view=teams-ps"
     kind: "learn"
-  - title: "Manage meeting and events policies in Microsoft Teams"
-    url: "https://learn.microsoft.com/microsoftteams/meeting-policies-overview"
-    kind: "learn"
   - title: "Manage Teams licenses"
     url: "https://learn.microsoft.com/microsoftteams/user-access"
     kind: "learn"
@@ -41,14 +38,14 @@ sources:
     url: "https://www.microsoft.com/microsoft-365/roadmap?id=502520"
     kind: "roadmap"
 videos: []
-related: ["teams-intelligent-recap-without-saving-transcript","teams-ai-generated-meeting-memory"]
+related: ["meeting-policy","microsoft-teams-search-in-quick-sharing-experience","microsoft-teams-two-presenters-can-share-their-screens-or-windows-simultaneously-in-meetin","microsoft-teams-annotations-on-teams-single-window-sharing-on-windows-os"]
 controls:
   - governs: "A tenant-wide switch for the new sharing panel"
     scope: "tenant"
     ui: null
     api: null
-    note: "MC1317197 says the experience cannot be disabled at the tenant level. No such setting found in Microsoft Learn at the time of writing (November 2026)."
-  - governs: "Whether a user can share an entire screen, a single application, or neither in meetings"
+    note: "MC1317197 says the experience is enabled by default and cannot be disabled at the tenant level."
+  - governs: "Whether a user can share an entire screen, a single application, or neither in meetings (existing control)"
     scope: "user"
     ui:
       surface: "Teams admin center"
@@ -58,11 +55,11 @@ controls:
       kind: "powershell"
       call: "Set-CsTeamsMeetingPolicy -Identity <policy> -ScreenSharingMode <mode>"
       docs: "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmeetingpolicy?view=teams-ps"
-    note: "Screen sharing mode controls whether a user can share a desktop and window in a Teams meeting."
+    note: "Per-user policy that controls whether a user can share a desktop and window in a Teams meeting. It is not documented as a control over the new panel."
 confidence: "medium"
 created: "2026-11-16"
-updated: "2026-11-24"
-roadmapModified: "2026-11-12T01:50:56"
+updated: "2026-12-02"
+roadmapModified: "2026-12-01T23:59:32"
 changes:
   - date: "2026-11-16"
     note: "First briefing for this item: a roadmap-only description, with existing content sharing meeting policy settings listed as the nearest documented controls."
@@ -80,81 +77,86 @@ changes:
     note: "Corrected the screen sharing mode statements (Learn says it controls whether a user can share a desktop and window in a meeting), ended the admin path at Screen sharing mode, and added the Teams licence requirement."
   - date: "2026-11-24"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 83 statements confirmed"
-version: 4
+  - date: "2026-12-02"
+    note: "Roadmap now gives a January CY2027 preview and a February CY2027 target (was January CY2027), with Preview replacing Targeted Release; the page notes these disagree with MC1317197's 2026 schedule."
+  - date: "2026-12-02"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 71 statements confirmed"
+version: 5
 verification:
   status: "verified"
-  date: "2026-11-24"
-  version: 4
+  date: "2026-12-02"
+  version: 5
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 83
-  confirmed: 83
+  claims: 71
+  confirmed: 71
   unconfirmed: 0
   contradicted: 0
   attempts: 0
-  hash: "513f4065b008acd2c4c4048c04cf6d2e"
+  hash: "0106b57d804cfcf983b0682b607c5e0c"
 ---
 
 ## What's changing
 
-Microsoft plans a new sharing panel for Teams meetings. The roadmap item says the panel in today's meetings is the default place for content discoverability and sharing, and that the new interface is intended to modernise and simplify default tasks such as window sharing, and to make sharing options and file sharing easier to find.
+Microsoft plans a new sharing panel for Teams meetings. The roadmap item says the panel in today's meetings is the default place for content discoverability and sharing, and that the new interface is intended to modernise and simplify default tasks such as window sharing, and to make sharing options and file sharing easier to find. Microsoft Learn does not describe the new panel yet (December 2026), so what follows about its behaviour comes from the roadmap item and Microsoft's notice.
 
-Microsoft's notice MC1317197, which is associated with roadmap items 560321 and 502520, says the redesigned share panel may include live previews of screens and windows, a tabbed layout and a two-step share confirmation to reduce accidental sharing. The notice labels its share panel screenshot "not final UI". It says the new experience is enabled by default and cannot be disabled at the tenant level. During rollout, users may opt in early and can temporarily return to the previous experience from Teams settings. That opt-out is controlled by individual users, cannot be managed at the tenant level, and Microsoft says it will be retired in a future release, with advance notice in a separate Message Center post.
+Microsoft's notice MC1317197, which is associated with roadmap items 560321 and 502520, says the redesigned share panel may include live previews of screens and windows, a tabbed layout and a two-step share confirmation to reduce accidental sharing; it labels its share panel screenshot "not final UI". The notice says the new experience is enabled by default and cannot be disabled at the tenant level. During rollout, users may opt in early and can temporarily return to the previous experience from Teams settings. That opt-out is controlled by individual users and cannot be managed at the tenant level; Microsoft says it is a temporary adoption aid that will be retired in a future release, with advance notice in a separate Message Center post.
 
-The roadmap record lists Desktop and Mac as the platforms, and Worldwide (Standard Multi-Tenant), GCC, GCC High and DoD as the clouds. The release phases listed are General Availability and Targeted Release. MC1317197 says the change applies to Teams for Windows desktop, Teams for Mac desktop and Teams for the web, and lists Teams (consumer), iOS, Android, Teams Rooms and Linux as not in scope.
+The roadmap record lists the item as In development, with a preview date of January CY2027 and a target date of February CY2027. These are Microsoft's targets, not commitments. Release phases are Preview and General Availability; platforms are Desktop and Mac; clouds are Worldwide (Standard Multi-Tenant), GCC, GCC High and DoD.
 
-The roadmap status is In development and its target date is January CY2027. This is a Microsoft target, not a commitment, and no preview date is set. MC1317197 (updated 23 September 2026) gives a different schedule: Targeted Release of the redesigned meeting controls from late July to mid-August 2026, with the redesigned sharing controls beginning in September 2026; General Availability in Worldwide from mid-October to late October 2026; in GCC and GCC High from late October to mid-December 2026; and in DoD from mid-December 2026 to early January 2027. These are Microsoft's announced windows, not verified completion dates. At the time of writing (November 2026), a search of Microsoft Learn found no page that describes the new panel.
+MC1317197 (updated 23 September 2026) gives an earlier schedule: Targeted Release of the redesigned meeting controls from late July to mid-August 2026, with redesigned sharing controls beginning in September 2026; General Availability in Worldwide from mid-October to late October 2026; in GCC and GCC High from late October to mid-December 2026; and in DoD from mid-December 2026 to early January 2027. The roadmap record, modified on 1 December 2026, now places preview in January CY2027 and the target in February CY2027. The two disagree, and the notice has not been updated since September 2026. MC1317197 sets no act-by date.
 
 ## Why it matters
 
-This is a change to the screen everyone who presents in a meeting uses. If the roadmap's description holds, presenters will see a different layout for choosing a window or a file, and the help desk will get questions about where the old options went. Nothing in the sources suggests the change reaches new data or new people, so the main task is communication.
+This changes the screen every presenter uses to choose what to show in a meeting. Expect help desk questions about where window, screen and file options have moved, and about the new confirmation step before sharing starts. Because MC1317197 says the experience is on by default with no tenant-level switch, the work is communication, not configuration.
 
-MC1317197 says the experience is enabled by default and cannot be disabled at the tenant level, and that no immediate action is required. By the notice's schedule, Targeted Release comes before General Availability, and the redesigned sharing controls began rolling out in September 2026, so as of 16 November 2026 rollout may already have reached your tenant. Check the current Teams client now and communicate now, rather than assuming rollout is still ahead; January CY2027 is the roadmap target only. Microsoft recommends communicating the redesigned controls and share panel to users, help desk and internal support teams, and updating internal documentation and training; its coordinated meeting controls notice also recommends reviewing meeting app pinning policies against the two-app limit.
+The dates are unsettled: the notice's sharing controls rollout was due to begin in September 2026, while the roadmap now targets preview in January CY2027 and release in February CY2027. Check a current Teams desktop client in your tenant before assuming the change is still ahead. Microsoft recommends communicating the redesigned controls to users, help desk and internal support teams, and updating internal documentation and training to reflect the updated share panel experience.
 
 ## Risk assessment
 
 **Data exposure**
-- The roadmap describes a redesign of how users choose what to share, including more discoverable file sharing. It does not say what files the panel lists or where they come from. Existing sharing behaviour in meetings stays governed by the content sharing settings in the meeting policy, which Microsoft has not said the new panel changes.
-- Easier discovery of file sharing could lead presenters to share files they would previously not have thought to share. This is the wiki's analysis, not a Microsoft statement.
+- The roadmap describes more discoverable file sharing, but does not say which files the panel lists or where they come from. What a user may share in a meeting stays governed by the content sharing settings in their meeting policy, such as Screen sharing mode; Microsoft has not said the new panel changes them.
+- MC1317197 says the redesign is meant to reduce accidental shares of unintended content, including through a two-step share confirmation. In the wiki's view this lowers, rather than raises, the chance of a presenter showing the wrong window.
 
 **Security & identity**
-- No change documented: the roadmap item mentions no new permissions, identity or authentication.
+- No change documented: neither the roadmap item nor MC1317197 mentions new permissions, identity or authentication.
 
 **Autonomy & actions**
-- No change documented: the roadmap describes user-driven sharing only; no automated or agent behaviour is mentioned.
+- No change documented: the sources describe user-driven sharing only.
 
 **Change & support**
-- A different layout for sharing content in meetings will prompt support questions. Because MC1317197 says the experience cannot be disabled at the tenant level, plan communications rather than a configuration change.
-- Screen sharing mode, set per user in the meeting policy, decides whether a user can share an entire screen, a single application, or nothing. Check that your policy assignments match what you expect before the new panel makes those options more prominent.
+- A new layout, tabs and a confirmation step will prompt support questions from regular presenters. MC1317197 says the experience cannot be disabled at the tenant level, so plan communications rather than a configuration change.
+- The temporary opt-out back to the previous experience is set by each user in Teams settings and will be retired later, so expect users who opted out to meet the new panel a second time.
 
 ## Cost and licensing
 
-A Microsoft Teams licence is required to use Teams, except when joining meetings anonymously. A licence requirement specific to the redesigned sharing panel is not yet published (November 2026).
+Except for joining Teams meetings anonymously, each user in the organisation must have a Teams licence before they can use Teams, according to the Learn page Manage Teams licenses. A licence requirement specific to the redesigned sharing panel is not yet published (December 2026).
 
-The Learn page on meeting policies for content sharing (Manage meeting policies for content sharing) describes content sharing settings and lists no licence requirement for them. That page does not describe the new panel, so it should not be read as a licensing statement for it.
-
-The cost the sources show is indirect: admin time to check meeting policies, and communications and training time, which MC1317197 recommends.
+The cost the sources show is indirect: admin time to check meeting policies, and the communications and training work MC1317197 recommends.
 
 ## Scope
 
-The roadmap record lists Microsoft Teams on Desktop and Mac, in Worldwide (Standard Multi-Tenant), GCC, GCC High and DoD. Release phases are General Availability and Targeted Release. The record does not list web or mobile platforms; that is a record fact, and not a statement that the panel is unavailable there.
+The roadmap record lists Microsoft Teams on Desktop and Mac, in Worldwide (Standard Multi-Tenant), GCC, GCC High and DoD, with release phases Preview and General Availability.
 
-MC1317197 gives a wider scope: all Teams work and school users joining meetings, on Teams for Windows desktop, Teams for Mac desktop and Teams for the web. It lists Teams (consumer), iOS, Android, Teams Rooms and Linux as not in scope. Where a user is on Teams in a web browser and is assigned the **Single application** value of Screen sharing mode, Learn says that setting functions as **Not enabled**. A Teams licence is required to use Teams, except when joining meetings anonymously; a licence requirement specific to the redesigned sharing panel is not yet published (November 2026). Microsoft has not published which roles configure the experience, or any prerequisites. The content sharing settings on the Learn page are per-user policy settings. How the redesigned panel displays those restrictions is not yet documented (November 2026).
+MC1317197 gives a wider scope: all Teams work and school users joining meetings, on Teams for Windows desktop, Teams for Mac desktop and Teams for the web. It lists Teams (consumer), iOS, Android, Teams Rooms and Linux as not in scope. Where a user on Teams in a web browser is assigned the **Single application** value of Screen sharing mode, Learn says that setting functions as **Not enabled**.
+
+A Teams licence is needed to use Teams (see Cost and licensing). Microsoft has not published a role or prerequisite specific to the new panel; Screen sharing mode is a per-user meeting policy setting.
 
 ## Governance guidance
 
 ### Before rollout
-- Ask the Teams service owner to track roadmap item 502520 and MC1317197 in Message center for updates, and to record the January CY2027 roadmap target as a target only.
-- Review the **Screen sharing mode** value on each meeting policy in the Teams admin center (Meetings > Meeting policies > policy > Content sharing > Screen sharing mode) so you know who can share a screen, a single application or nothing.
-- Draft a short note for presenters and help desk staff that says the sharing panel layout is changing, and take any screenshots from a client where the new panel is visible.
+- Check a current Teams desktop client in your tenant for the new panel, since MC1317197's sharing rollout dates have passed while the roadmap now targets January CY2027 for preview and February CY2027 for release.
+- Review the **Screen sharing mode** value on each meeting policy in the Teams admin center (Meetings > Meeting policies > policy > Content sharing > Screen sharing mode) so you know who can share an entire screen, a single application or nothing.
+- Draft a short note for presenters and help desk staff on the new layout, the two-step share confirmation and the temporary user opt-out in Teams settings.
+- Track MC1317197 and roadmap item 502520 in Message center for updated dates.
 
 ### At rollout
-- Test the panel on Teams for desktop and Mac with a user assigned each Screen sharing mode value, and record what it shows for each.
-- Check how the panel presents options that a content sharing policy value restricts. How the redesigned panel displays those restrictions is not yet documented (November 2026).
+- Test the panel on Windows and Mac desktop with users assigned each Screen sharing mode value, and record what the panel shows for each.
+- Update internal guides and training material that show the old sharing panel, as MC1317197 recommends.
 
 ### After rollout
-- Compare support tickets about sharing before and after the change, and update guides that show the old panel.
-- Re-read the Learn page on content sharing meeting policies and the roadmap item for any new setting that governs the panel.
+- Compare help desk tickets about sharing in meetings before and after the change.
+- Watch Message center for the separate post Microsoft says will announce retirement of the user opt-out, and tell users who opted out before it is removed.
 
 ## Governance controls
 
@@ -163,24 +165,25 @@ MC1317197 gives a wider scope: all Teams work and school users joining meetings,
 <table class="controls">
 <thead><tr><th>Control</th><th>Admin UI</th><th>API and automation</th></tr></thead>
 <tbody>
-<tr><td data-label="Control"><strong>A tenant-wide switch for the new sharing panel</strong><br><small>Tenant</small><br><small class="controls__note">MC1317197 says the experience cannot be disabled at the tenant level. No such setting found in Microsoft Learn at the time of writing (November 2026).</small></td><td data-label="Admin UI"><em class="controls__gap">Not yet documented</em></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
-<tr><td data-label="Control"><strong>Whether a user can share an entire screen, a single application, or neither in meetings</strong><br><small>User</small><br><small class="controls__note">Screen sharing mode controls whether a user can share a desktop and window in a Teams meeting.</small></td><td data-label="Admin UI"><strong>Teams admin center</strong><br>Meetings › Meeting policies › policy › Content sharing › Screen sharing mode <a href="https://learn.microsoft.com/microsoftteams/meeting-policies-content-sharing" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-CsTeamsMeetingPolicy -Identity &lt;policy&gt; -ScreenSharingMode &lt;mode&gt;</code> <a href="https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmeetingpolicy?view=teams-ps" rel="noopener" class="controls__docs">Learn</a></td></tr>
+<tr><td data-label="Control"><strong>A tenant-wide switch for the new sharing panel</strong><br><small>Tenant</small><br><small class="controls__note">MC1317197 says the experience is enabled by default and cannot be disabled at the tenant level.</small></td><td data-label="Admin UI"><em class="controls__gap">Not yet documented</em></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
+<tr><td data-label="Control"><strong>Whether a user can share an entire screen, a single application, or neither in meetings (existing control)</strong><br><small>User</small><br><small class="controls__note">Per-user policy that controls whether a user can share a desktop and window in a Teams meeting. It is not documented as a control over the new panel.</small></td><td data-label="Admin UI"><strong>Teams admin center</strong><br>Meetings › Meeting policies › policy › Content sharing › Screen sharing mode <a href="https://learn.microsoft.com/microsoftteams/meeting-policies-content-sharing" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-CsTeamsMeetingPolicy -Identity &lt;policy&gt; -ScreenSharingMode &lt;mode&gt;</code> <a href="https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmeetingpolicy?view=teams-ps" rel="noopener" class="controls__docs">Learn</a></td></tr>
 </tbody>
 </table>
 
-No setting specific to the new sharing panel is documented at the time of writing (November 2026). MC1317197 says the experience cannot be disabled at the tenant level; the temporary opt-out it describes is set by individual users in Teams settings and cannot be managed by administrators at the tenant level. The second row is an existing control: Screen sharing mode controls whether a user can share a desktop and window in a Teams meeting. How the redesigned panel displays those restrictions is not yet documented (November 2026).
+Microsoft Learn documents no setting specific to the new sharing panel at the time of writing (December 2026), and the Set-CsTeamsMeetingPolicy reference lists no parameter for it. MC1317197 says the experience cannot be disabled at the tenant level; the temporary opt-out it describes is set by individual users in Teams settings and cannot be managed at the tenant level.
 
-Content sharing settings are per-user policy settings. Users receive the global policy automatically unless a custom policy is created and assigned to them; edits are made by selecting the policy and going to its Content sharing section.
+The second row is an existing control, not a control over the new panel: Screen sharing mode is a per-user policy that controls whether a user can share a desktop and window in a Teams meeting. How the redesigned panel presents an option that this setting turns off is not yet documented (December 2026).
 
 ## Open questions
 
-- When will Microsoft retire the temporary user-level toggle for returning to the previous experience? MC1317197 says advance notice will come in a separate Message Center post.
-- How will the new panel present the Screen sharing mode, PowerPoint Live, Whiteboard and Shared notes values in the meeting policy, and will it add any new setting?
-- What files does the panel list for file sharing, and does it draw on OneDrive or SharePoint content the presenter can reach?
-- Does the new panel carry a licence requirement beyond the Teams licence? A requirement specific to the panel is not yet published (November 2026).
+- When does the new sharing panel reach each cloud: on MC1317197's 2026 schedule, or the roadmap's January CY2027 preview and February CY2027 target? Watch for an update to MC1317197.
+- How will the new panel show options that a meeting policy turns off, such as Screen sharing mode set to **Not enabled** or **Single application**?
+- Which files does the panel offer for file sharing, and from which locations?
+- When will Microsoft retire the user-level toggle that returns to the previous experience? MC1317197 says a separate Message Center post will give advance notice.
+- Does the new panel carry a licence requirement beyond the Teams licence?
 
 <!-- rationale
-risk: Low. The roadmap describes a redesign of how presenters pick what to share; Microsoft has not said it adds data access, and existing meeting policy settings for content sharing remain the documented controls.
-cost: Low. The only cost the sources show is admin and communications time. A Teams licence is required to use Teams; a licence requirement specific to the new panel is not yet published (November 2026).
+risk: Low. The change redesigns how presenters choose what to share; Microsoft has not said it reaches new data, and the existing Screen sharing mode meeting policy setting still decides what each user may share.
+cost: Low. The cost the sources show is admin and communications time. Teams needs a Teams licence; a licence requirement specific to the new panel is not yet published.
 impact: High. MC1317197 says the redesigned experience is enabled by default for all Teams work and school users joining meetings on Windows desktop, Mac desktop and the web, and cannot be disabled at the tenant level.
 -->

@@ -4,7 +4,7 @@ slug: "microsoft-intune-intune-suite-operational-dashboard-to-gain-insight-on-ep
 roadmapId: 491027
 topic: "governance"
 products: ["Microsoft Intune"]
-summary: "Microsoft plans an Endpoint Privilege Management dashboard in Intune showing rollout status, elevations and suggested rules. It is a read-only admin view; check who holds the View Reports permission and what devices report."
+summary: "Microsoft plans an Endpoint Privilege Management dashboard in Intune showing rollout status, elevations and suggested rules. Check who holds the View Reports permission and what devices report."
 status: "in-development"
 releasePhase: ["General Availability"]
 clouds: ["Worldwide (Standard Multi-Tenant)","GCC","GCC High","DoD"]
@@ -18,7 +18,7 @@ defaultState: "unknown"
 action: "review"
 licensing:
   model: "add-on"
-  notes: "Microsoft Learn says EPM reports require a subscription in addition to Intune Plan 1 or Plan 2. Microsoft also lists EPM among advanced capabilities in Intune Plan 2, the Intune Suite and Microsoft 365 E5 (rolling out). No dashboard-specific price is published."
+  notes: "Microsoft Learn says EPM reports require a subscription in addition to Intune Plan 1 or Plan 2. Microsoft also documents EPM through the Intune Suite and Microsoft 365 E5 (rolling out). No dashboard-specific price is published."
 audiences: ["m365-admin","security"]
 tags: ["endpoint-privilege-management","intune","intune-suite","least-privilege","intune-rbac","monitoring","scope-tags","gcc","gcc-high","dod"]
 sources:
@@ -43,6 +43,9 @@ sources:
   - title: "Microsoft Intune advanced capabilities"
     url: "https://learn.microsoft.com/intune/fundamentals/advanced-capabilities"
     kind: "learn"
+  - title: "Creating elevation rules with Endpoint Privilege Management"
+    url: "https://learn.microsoft.com/intune/epm/create-elevation-rules"
+    kind: "learn"
   - title: "Which administrators can view EPM reports and the Overview dashboard (custom role permission) (Microsoft Intune admin center)"
     url: "https://learn.microsoft.com/intune/fundamentals/role-based-access-control/create-custom-role"
     kind: "learn"
@@ -59,7 +62,7 @@ controls:
     scope: "tenant"
     ui:
       surface: "Microsoft Intune admin center"
-      path: "Tenant administration > Roles > All roles > Create > Basics > Permissions"
+      path: "Tenant administration > Roles > All roles > Create > Basics > Permissions > Endpoint Privilege Management Policy Authoring > View Reports"
       docs: "https://learn.microsoft.com/intune/fundamentals/role-based-access-control/create-custom-role"
     api:
       kind: "graph"
@@ -87,26 +90,30 @@ controls:
     note: "Read-only monitoring. Beta API; least-privileged permission listed is DeviceManagementManagedDevices.Read.All. Report data is retained for 30 days."
 confidence: "medium"
 created: "2026-12-01"
-updated: "2026-12-01"
+updated: "2026-12-02"
 roadmapModified: "2025-09-09T23:15:14"
 changes:
   - date: "2026-12-01"
     note: "New briefing: planned EPM operational dashboard, with the current Overview tab, View Reports permission, Reporting scope and Graph export documented."
   - date: "2026-12-01"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 2 of 65 statements contradicted, 1 unconfirmed; taken offline until corrected"
-version: 1
+  - date: "2026-12-02"
+    note: "Corrected: removed claims that the planned dashboard is read-only and changes nothing on devices; fixed the Intune Plan 2 licensing statement; extended the custom-role path to View Reports."
+  - date: "2026-12-02"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 2 of 74 statements contradicted, 0 unconfirmed; taken offline until corrected"
+version: 2
 verification:
   status: "held"
-  date: "2026-12-01"
-  version: 1
+  date: "2026-12-02"
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 65
-  confirmed: 62
-  unconfirmed: 1
+  claims: 74
+  confirmed: 72
+  unconfirmed: 0
   contradicted: 2
-  attempts: 1
-  hash: "6de48084999d1f7dbf8538eb02f00aef"
+  attempts: 2
+  hash: "8e8e1af8457d04f32c9e956a93f7d57c"
 ---
 
 ## What's changing
@@ -121,7 +128,7 @@ The roadmap item is **In development**, targeted for **October CY2025**, for gen
 
 ## Why it matters
 
-For a service owner moving users off local administrator rights, this view is where the evidence for that move sits: which users still elevate outside EPM, which files keep being denied, and which support-approved files could move to a rule. It changes nothing on devices, but it shapes the elevation rules an administrator writes next, so the quality of what it shows depends on devices reporting all endpoint elevations rather than diagnostic data only.
+For a service owner moving users off local administrator rights, this view is where the evidence for that move sits: which users still elevate outside EPM, which files keep being denied, and which support-approved files could move to a rule. It shapes the elevation rules an administrator writes next, so the quality of what it shows depends on devices reporting all endpoint elevations rather than diagnostic data only.
 
 Microsoft has not stated whether the planned dashboard appears automatically for tenants with EPM. No source says existing EPM behaviour or reports change when it arrives. The main decision is who can see it: the data names users, devices and files.
 
@@ -135,14 +142,14 @@ Microsoft has not stated whether the planned dashboard appears automatically for
 - Built-in roles that include View Reports are Endpoint Privilege Manager, Endpoint Privilege Reader, Endpoint Security Manager and Read Only Operator. Holders of Read Only Operator therefore see EPM report data.
 
 **Autonomy & actions**
-- No change on devices: the roadmap describes the dashboard as showing insights and suggestions for new rules to create; elevation rules take effect through Windows elevation rules policies an administrator assigns.
+- No source says existing EPM behaviour or elevation prompts change when the planned dashboard arrives. The roadmap describes the dashboard as showing insights and suggestions for new rules to create; elevation rules take effect through Windows elevation rules policies an administrator assigns.
 
 **Change & support**
 - Rules created in response to the tiles carry the usual EPM risk: Microsoft recommends a required file path in every rule type, including rules created automatically from the Elevation report.
 
 ## Cost and licensing
 
-The **Reports for Endpoint Privilege Management** Learn page says the feature "requires a subscription in addition to Microsoft Intune Plan 1 or Plan 2". The **Microsoft Intune advanced capabilities** page says advanced capabilities, including least-privilege elevation, are available through Intune Plan 2, the Microsoft Intune Suite and select Microsoft 365 bundles; the two pages differ on Plan 2. Microsoft's What's new for the week of June 29, 2026 says Microsoft 365 E5 includes Endpoint Privilege Management, rolling out gradually with eligible tenants provisioned automatically.
+The **Reports for Endpoint Privilege Management** Learn page says the feature "requires a subscription in addition to Microsoft Intune Plan 1 or Plan 2". The advanced-capabilities page lists several licensing routes for the collection of capabilities; it does not say that Intune Plan 2 includes EPM. Microsoft's What's new for the week of June 29, 2026 says Microsoft 365 E5 includes Endpoint Privilege Management, rolling out gradually with eligible tenants provisioned automatically.
 
 A trial of an advanced capability runs 90 days for up to 250 users per tenant. Microsoft has published no separate price for the dashboard; the indirect cost is administrator time reviewing tiles and writing rules.
 
@@ -163,7 +170,6 @@ A trial of an advanced capability runs 90 days for up to 250 users per tenant. M
 
 ### At rollout
 - Compare the new dashboard with the current Overview tab and note which tiles cover rollout status and rule suggestions.
-- Brief the administrators who write elevation rules that suggestions still need a required file path, as Microsoft recommends for all rule types.
 
 ### After rollout
 - Review the frequently denied and frequently unmanaged tiles weekly and turn recurring files into elevation rules where justified.
@@ -177,7 +183,7 @@ A trial of an advanced capability runs 90 days for up to 250 users per tenant. M
 <table class="controls">
 <thead><tr><th>Control</th><th>Admin UI</th><th>API and automation</th></tr></thead>
 <tbody>
-<tr><td data-label="Control"><strong>Which administrators can view EPM reports and the Overview dashboard (custom role permission)</strong><br><small>Tenant</small><br><small class="controls__note">Enable Endpoint Privilege Management Policy Authoring &gt; View Reports. The request body sets rolePermissions. Built-in roles with View Reports also grant access.</small></td><td data-label="Admin UI"><strong>Microsoft Intune admin center</strong><br>Tenant administration › Roles › All roles › Create › Basics › Permissions <a href="https://learn.microsoft.com/intune/fundamentals/role-based-access-control/create-custom-role" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>Microsoft Graph</strong><br><code>POST /v1.0/deviceManagement/roleDefinitions</code> <a href="https://learn.microsoft.com/graph/api/intune-rbac-roledefinition-create?view=graph-rest-1.0" rel="noopener" class="controls__docs">Learn</a></td></tr>
+<tr><td data-label="Control"><strong>Which administrators can view EPM reports and the Overview dashboard (custom role permission)</strong><br><small>Tenant</small><br><small class="controls__note">Enable Endpoint Privilege Management Policy Authoring &gt; View Reports. The request body sets rolePermissions. Built-in roles with View Reports also grant access.</small></td><td data-label="Admin UI"><strong>Microsoft Intune admin center</strong><br>Tenant administration › Roles › All roles › Create › Basics › Permissions › Endpoint Privilege Management Policy Authoring › View Reports <a href="https://learn.microsoft.com/intune/fundamentals/role-based-access-control/create-custom-role" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>Microsoft Graph</strong><br><code>POST /v1.0/deviceManagement/roleDefinitions</code> <a href="https://learn.microsoft.com/graph/api/intune-rbac-roledefinition-create?view=graph-rest-1.0" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>How much elevation data devices report to Intune for the dashboard</strong><br><small>Group</small><br><small class="controls__note">Applies when Send elevation data for reporting is Yes. Default: Diagnostic data and all endpoint elevations. Device-scoped setting.</small></td><td data-label="Admin UI"><strong>Microsoft Intune admin center</strong><br>Endpoint security › Endpoint Privilege Management › Policies › Create Policy › Windows › Windows elevation settings policy › Create › Basics › Configuration settings › Reporting scope <a href="https://learn.microsoft.com/intune/epm/manage-elevation-settings" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
 <tr><td data-label="Control"><strong>Viewing and exporting EPM elevation data shown on the dashboard</strong><br><small>Tenant</small><br><small class="controls__note">Read-only monitoring. Beta API; least-privileged permission listed is DeviceManagementManagedDevices.Read.All. Report data is retained for 30 days.</small></td><td data-label="Admin UI"><strong>Microsoft Intune admin center</strong><br>Endpoint security › Endpoint Privilege Management › Overview <a href="https://learn.microsoft.com/intune/epm/monitor-reports" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>Microsoft Graph</strong><br><code>GET /beta/deviceManagement/privilegeManagementElevations</code> <a href="https://learn.microsoft.com/graph/api/intune-devices-privilegemanagementelevation-list?view=graph-rest-beta" rel="noopener" class="controls__docs">Learn</a></td></tr>
 </tbody>
@@ -196,16 +202,14 @@ Access to the dashboard follows the EPM **View Reports** permission. Learn notes
 <!-- rationale
 risk: Low. The dashboard is a reporting view for administrators; it shows elevation data devices already send under the elevation settings policy's Reporting scope, and access is gated by the EPM View Reports permission.
 cost: Low. The dashboard belongs to Endpoint Privilege Management, which Microsoft Learn says needs a subscription in addition to Intune Plan 1 or Plan 2; no separate charge for the dashboard is published. The known cost is admin time.
-impact: Low. Only Intune administrators with EPM report access see the dashboard; end users and their elevation prompts are not changed by it.
+impact: Low. Only Intune administrators with EPM report access see the dashboard. No source says existing EPM behaviour or elevation prompts change when the planned dashboard arrives.
 -->
 
-<!-- verifier-findings (2026-12-01, held; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-02, held; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, blocker] summary; Why it matters; Risk assessment: Autonomy & actions; rationale: impact / default: The planned dashboard is definitively read-only, changes nothing on devices and leaves end-user elevation prompts unchanged. | Found: Searched: 'Endpoint Privilege Management operational dashboard read-only'; 'Endpoint Privilege Management dashboard automatically'. Read roadmap, monitor-reports, whats-new and in-development; none states these guarantees for the planned dashboard. | Fix: Remove 'It is a read-only admin view' from the summary, 'It changes nothing on devices' from Why it matters, 'No change on devices' from Autonomy & actions, and 'end users and their elevation prompts are not changed by it' from the impact rationale. Where a replacement is needed, use: 'No source says existing EPM behaviour or elevation prompts change when the planned dashboard arrives.' Keep defaultState as unknown.
-- [contradicted, blocker] front matter: licensing.notes; Cost and licensing / licensing: Microsoft lists EPM as included in Intune Plan 2, creating a Plan 2 disagreement between the cited pages. | Found: | Capability | Standalone add-on | Intune Plan 2 | Intune Suite| | [Endpoint Privilege Management](https://learn.microsoft.com/intune/epm/overview) | ![](https://learn.microsoft.com/intune/media/icons/16/check.svg) |  | ![](https://learn.microsoft.com/intune/media/icons/16/check.svg) | | Fix: In licensing.notes, replace 'Microsoft also lists EPM among advanced capabilities in Intune Plan 2, the Intune Suite and Microsoft 365 E5 (rolling out).' with 'Microsoft also documents EPM through the Intune Suite and Microsoft 365 E5 (rolling out).' In Cost and licensing, replace the sentence ending 'the two pages differ on Plan 2' with 'The advanced-capabilities page lists several licensing routes for the collection of capabilities; it does not say that Intune Plan 2 includes EPM.' The EPM row in the Microsoft Learn add-ons search excerpt lists standalone and Suite, not Plan 2; the current add-ons URL redirects to the general advanced-capabilities page. | Source: https://learn.microsoft.com/intune/fundamentals/add-ons#available-add-ons
+- [contradicted, blocker] front matter: licensing.notes; Cost and licensing / licensing: Microsoft's June 29, 2026 update says Microsoft 365 E5 includes EPM, without limiting this statement to commercial plans. | Found: This update applies to commercial Microsoft 365 E3 and E5. There are no changes to the Education (EDU) or frontline worker (FLW) plans at this time. For Government plans, Intune Suite packaging is planned to align with the equivalent enterprise plans | Fix: In licensing.notes and Cost and licensing, qualify the E5 statement as 'commercial Microsoft 365 E5'. Add to the cost paragraph: 'This update does not change Education or frontline worker plans; for Government plans, Intune Suite packaging is planned to align with equivalent enterprise plans, subject to compliance and regulatory requirements.' Source: https://learn.microsoft.com/intune/whats-new/ under Week of June 29, 2026. | Source: https://learn.microsoft.com/intune/whats-new/
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Risk assessment: Autonomy & actions / behaviour: Administrators deploy elevation rules through elevation rules policies assigned to users or devices. | Found: Deploy an Elevation rules policy to users or devices to deploy one or more rules for files that are managed for elevation by Endpoint Privilege Management. | Fix: Add https://learn.microsoft.com/intune/epm/create-elevation-rules to sources for the statement about assigning elevation rules policies. | Source: https://learn.microsoft.com/intune/epm/create-elevation-rules
-- [supported, minor] controls[0].ui; Governance controls / admin-path: Custom-role permissions are configured at Tenant administration > Roles > All roles > Create > Basics > Permissions. | Found: choose Tenant administration > Roles > All roles > Create. ... On the Basics page ... On the Permissions page, choose the permissions you want to use with this role. | Fix: Extend controls[0].ui.path and the corresponding rendered table path to 'Tenant administration > Roles > All roles > Create > Basics > Permissions > Endpoint Privilege Management Policy Authoring > View Reports'. The existing path stops on the right page; its note already names the deciding permission. | Source: https://learn.microsoft.com/intune/fundamentals/role-based-access-control/create-custom-role
-- [contradicted, minor] Governance guidance: At rollout; Governance controls / consistency: The checklist recommends setting a required file path in elevation rules, but the controls table has no row for that control. | Found: Brief the administrators who write elevation rules that suggestions still need a required file path ... Table rows cover custom-role report permission, Reporting scope, and viewing/exporting elevation data. | Fix: Remove the At rollout checklist bullet beginning 'Brief the administrators who write elevation rules'. Keep the sourced file-path recommendation in Risk assessment; do not add a control row.
+- [supported, minor] What's changing; front matter: licensing.notes / licensing: EPM is available through the Microsoft Intune Suite. | Found: You can license EPM as a standalone add-on or as part of the Microsoft Intune Suite. | Fix: Add https://learn.microsoft.com/intune/device-security/endpoint-security-policies#endpoint-security-features to sources for the explicit EPM licensing routes; the cited advanced-capabilities page lists routes for the collection rather than mapping EPM to a plan. | Source: https://learn.microsoft.com/intune/device-security/endpoint-security-policies#endpoint-security-features
+- [contradicted, minor] Governance guidance: After rollout / consistency: The checklist tells administrators to create elevation rules, but no controls-table row covers that control. | Found: turn recurring files into elevation rules where justified. ... Table controls cover custom-role report permission, Reporting scope, and viewing/exporting elevation data, not elevation-rule creation. | Fix: Replace the first After rollout bullet with 'Review the frequently denied and frequently unmanaged tiles weekly.' This removes the unmatched configuration instruction without adding an unverified control row.
 -->

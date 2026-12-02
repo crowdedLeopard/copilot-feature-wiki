@@ -1,0 +1,1374 @@
+{
+  "slug": "user-reported-messages",
+  "kind": "concept",
+  "roadmapId": null,
+  "title": "User reported messages: where do users' reports of suspicious email and Teams items go, and who answers them?",
+  "status": "held",
+  "date": "2026-12-02",
+  "version": 1,
+  "model": "gpt-6.1-sol",
+  "engine": "copilot",
+  "attempts": 1,
+  "standard": "8d9ea11d6387",
+  "writerStandard": "09a7e0bf2292",
+  "verifierVerdict": "hold",
+  "notes": [],
+  "hold": {
+    "reason": "failed",
+    "since": "2026-12-02",
+    "reasons": [
+      "3 blocking findings (claims 6, 9, 33)"
+    ]
+  },
+  "counts": {
+    "claims": 95,
+    "confirmed": 91,
+    "unconfirmed": 0,
+    "contradicted": 4,
+    "blocker": 3,
+    "major": 0,
+    "minor": 7
+  },
+  "summary": "Hold: the Outlook PowerShell calls omit settings required to disable reporting or change its destination reliably. Most routing, licensing and privacy claims are supported, but the Teams parameter documentation and several qualifications also need updating.",
+  "claims": [
+    {
+      "n": 1,
+      "where": "summary; What it is",
+      "type": "behaviour",
+      "claim": "User reported email includes messages users identify as suspicious or wrongly blocked.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/defender-office-365/submissions-outlook-report-messages",
+      "quote": "Users can report false positives (good email that was blocked or sent to their Junk Email folder) and false negatives (unwanted email or phishing that was delivered to their Inbox)",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 2,
+      "where": "What it is, opening paragraph",
+      "type": "behaviour",
+      "claim": "User reporting in Teams includes messages, calls and meetings.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/defender-office-365/submissions-teams",
+      "quote": "admins can decide whether users can report messages, calls, meetings, or meeting participants in Microsoft Teams.",
+      "severity": "minor",
+      "fix": "Qualify the opening definition with 'Meeting reporting is in preview.' The linked product-specific page is titled 'Report a security concern in Microsoft Teams meetings (Preview)': https://learn.microsoft.com/microsoftteams/end-user-reporting-teams-meeting."
+    },
+    {
+      "n": 3,
+      "where": "What it is, opening paragraph",
+      "type": "behaviour",
+      "claim": "Email reporting supports Microsoft's built-in tools and supported non-Microsoft add-ins.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/defender-office-365/submissions-user-reported-messages-custom-mailbox",
+      "quote": "User reported settings and the reporting mailbox work with the following message reporting tools:\n- The built-in Report button in Outlook\n- Supported non-Microsoft reporting tools",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 4,
+      "where": "summary; What it is, opening paragraph",
+      "type": "behaviour",
+      "claim": "Defender user reported settings govern the reporting experience, destinations and reporter notifications.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/defender-office-365/submissions-user-reported-messages-custom-mailbox",
+      "quote": "Configure user reported messages to go to the reporting mailbox, to Microsoft, or both.\n- Decide whether users receive default or customized pre-reporting and post-reporting pop-ups in supported versions of Outlook.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 5,
+      "where": "controls[0].ui; Governance controls table",
+      "type": "admin-path",
+      "claim": "The Outlook reporting switch is at Defender Settings > Email & collaboration > User reported settings > Outlook > Monitor reported messages in Outlook.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/defender-office-365/submissions-user-reported-messages-custom-mailbox",
+      "quote": "go to Settings > Email & collaboration > User reported settings tab.\nOn the User reported settings page, the available settings for reporting messages in Outlook are determined by the Monitor reported messages in Outlook setting in the Outlook section",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 6,
+      "where": "controls[0].api; Governance controls table",
+      "type": "command",
+      "claim": "The printed Set-ReportSubmissionPolicy call with only EnableReportToMicrosoft and EnableThirdPartyAddress set false turns Outlook reporting off.",
+      "status": "contradicted",
+      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/set-reportsubmissionpolicy",
+      "quote": "The EnableThirdPartyAddress, ReportJunkToCustomizedAddress, ReportNotJunkToCustomizedAddress, and ReportPhishToCustomizedAddress parameter values are $false.",
+      "severity": "blocker",
+      "fix": "Replace the call, in front matter and the rendered table, with 'Set-ReportSubmissionPolicy -Identity DefaultReportSubmissionPolicy -EnableReportToMicrosoft $false -EnableThirdPartyAddress $false -ReportJunkToCustomizedAddress $false -ReportNotJunkToCustomizedAddress $false -ReportPhishToCustomizedAddress $false'. These are deciding settings, not unrelated optional parameters: leaving them true preserves mailbox-only reporting. The row note mentions them, but the displayed call does not set them."
+    },
+    {
+      "n": 7,
+      "where": "controls[0].note; Governance controls table",
+      "type": "command",
+      "claim": "Disabling reporting also requires the three CustomizedAddress reporting parameters to be false.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/set-reportsubmissionpolicy",
+      "quote": "Reporting in Outlook is disabled. Microsoft reporting tools are not available in Outlook. Any messages reported by users in Outlook with non-Microsoft reporting tools aren't visible on the Submissions page in the Microsoft Defender portal",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 8,
+      "where": "controls[1].ui; Governance controls table",
+      "type": "admin-path",
+      "claim": "The email destination control is at Defender Settings > Email & collaboration > User reported settings > Reported item destinations > Send reported items to.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/defender-office-365/submissions-user-reported-messages-custom-mailbox",
+      "quote": "Reported item destinations section > Send reported items to: Select one of the following options:",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 9,
+      "where": "controls[1].api; Governance controls table",
+      "type": "command",
+      "claim": "The printed email destination call can set ReportPhishToCustomizedAddress without including the other two CustomizedAddress parameters.",
+      "status": "contradicted",
+      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/set-reportsubmissionpolicy",
+      "quote": "You can't use this parameter by itself. You need to specify the same value for the ReportJunkToCustomizedAddress, ReportNotJunkToCustomizedAddress, and ReportPhishToCustomizedAddress parameters in the same command.",
+      "severity": "blocker",
+      "fix": "Replace the call in both copies with 'Set-ReportSubmissionPolicy -Identity DefaultReportSubmissionPolicy -EnableReportToMicrosoft <$true | $false> -ReportJunkToCustomizedAddress <$true | $false> -ReportNotJunkToCustomizedAddress <$true | $false> -ReportPhishToCustomizedAddress <$true | $false>'. Keep the note requiring the same value for all three CustomizedAddress parameters; the reference requires them in the same command, not just as separate instructions."
+    },
+    {
+      "n": 10,
+      "where": "controls[1].note; Governance controls table",
+      "type": "command",
+      "claim": "ReportJunkToCustomizedAddress and ReportNotJunkToCustomizedAddress must match ReportPhishToCustomizedAddress.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/set-reportsubmissionpolicy",
+      "quote": "You need to specify the same value for the ReportJunkToCustomizedAddress, ReportNotJunkToCustomizedAddress, and ReportPhishToCustomizedAddress parameters in the same command.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 11,
+      "where": "controls[1].note; Risks and limits, US Government clouds",
+      "type": "availability",
+      "claim": "GCC, GCC High and DoD offer only My reporting mailbox only for user reported email.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/defender-office-365/submissions-user-reported-messages-custom-mailbox",
+      "quote": "In U.S. Government organizations (Microsoft 365 GCC, GCC High, and DoD), the only available value for Send reported items to is My reporting mailbox only.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 12,
+      "where": "controls[2].ui; Governance controls table",
+      "type": "admin-path",
+      "claim": "The email reporting mailbox is chosen under Reported item destinations > Add an Exchange Online mailbox to Send reported items to on User reported settings.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/defender-office-365/submissions-user-reported-messages-custom-mailbox",
+      "quote": "To specify a different mailbox, select [remove] next to any existing entry in the Add an Exchange Online mailbox to Send reported items to box.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 13,
+      "where": "controls[2].api; Governance controls table",
+      "type": "command",
+      "claim": "Set-ReportSubmissionRule -Identity DefaultReportSubmissionRule -SentTo <email address> changes the email reporting mailbox in the rule.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/defender-office-365/submissions-user-reported-messages-custom-mailbox",
+      "quote": "Set-ReportSubmissionRule -Identity DefaultReportSubmissionRule -SentTo newemailaddress@contoso.com",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 14,
+      "where": "controls[2].note; Risks and limits, PowerShell drift; What to check",
+      "type": "behaviour",
+      "claim": "Changing the rule's mailbox address in PowerShell does not copy it into the policy, and Microsoft advises updating both.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/defender-office-365/submissions-user-reported-messages-custom-mailbox",
+      "quote": "When you use PowerShell to set the email address in the rule, the value isn't copied into the related properties in the policy. For consistency with the User reported settings page and for clarity, add or update the email address in the policy and the rule.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 15,
+      "where": "controls[2].note; Governance controls table",
+      "type": "command",
+      "claim": "ReportJunkAddresses, ReportNotJunkAddresses and ReportPhishAddresses hold the corresponding policy addresses.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/defender-office-365/submissions-user-reported-messages-custom-mailbox",
+      "quote": "If you change the email address of the reporting mailbox in the report submission rule, be sure to change the corresponding values in the report submissions policy. For example:\n- ThirdPartyReportAddresses\n- ReportJunkAddresses, ReportNotJunkAddresses, and ReportPhishAddresses",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 16,
+      "where": "controls[3].ui; Governance controls table",
+      "type": "admin-path",
+      "claim": "SecOps mailboxes are configured through Defender Email & collaboration > Policies & rules > Threat policies > Advanced delivery > SecOps mailbox > Add.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/defender-office-365/advanced-delivery-policy-configure",
+      "quote": "go to Email & collaboration > Policies & rules > Threat policies > Advanced delivery in the Rules section.\nOn the SecOps mailbox tab, select the Add button",
+      "severity": "minor",
+      "fix": "Include the omitted heading: 'Email & collaboration > Policies & rules > Threat policies > Rules > Advanced delivery > SecOps mailbox > Add'. Qualify the route in the note: 'If SecOps entries already exist, select Edit instead of Add.' The cited page documents both cases."
+    },
+    {
+      "n": 17,
+      "where": "controls[3].api; Governance controls table",
+      "type": "command",
+      "claim": "Set-SecOpsOverridePolicy -Identity SecOpsOverridePolicy -AddSentTo <EmailAddress1> adds a mailbox to an existing SecOps policy.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/defender-office-365/advanced-delivery-policy-configure",
+      "quote": "This example adds secops2@contoso.com to the existing SecOps override policy recipient list.\nSet-SecOpsOverridePolicy -Identity SecOpsOverridePolicy -AddSentTo secops2@contoso.com",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 18,
+      "where": "controls[3].note; Risks and limits, Mailbox filtering",
+      "type": "applicability",
+      "claim": "Microsoft lists identifying the reporting mailbox as a SecOps mailbox as a configuration requirement to avoid filtering.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/defender-office-365/submissions-user-reported-messages-custom-mailbox",
+      "quote": "Before you get started, you need to use the following steps so user reported messages are delivered to the reporting mailbox without being filtered:\n- Identify the reporting mailbox as a SecOps mailbox.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 19,
+      "where": "controls[4].ui; Governance controls table; What to check",
+      "type": "admin-path",
+      "claim": "Customize results email is reached through User reported settings > Email notifications > Results email.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/defender-office-365/submissions-user-reported-messages-custom-mailbox",
+      "quote": "Select Customize results email. In the Customize admin review email notifications flyout that opens, configure the following settings on the Phishing, Junk, and No threats found tabs:\n- Email body results text",
+      "severity": "minor",
+      "fix": "Complete the route to the text field: 'Settings > Email & collaboration > User reported settings > Email notifications > Results email > Customize results email > Customize admin review email notifications > Phishing > Email body results text'. The note can retain the other verdict and footer settings."
+    },
+    {
+      "n": 20,
+      "where": "controls[4].api; Governance controls table",
+      "type": "command",
+      "claim": "Set-ReportSubmissionPolicy -Identity DefaultReportSubmissionPolicy -PhishingReviewResultMessage <text> sets the custom phishing review result text.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/set-reportsubmissionpolicy",
+      "quote": "The PhishingReviewResultMessage parameter specifies the custom text to use in result messages after an admin reviews and marks the reported messages as phishing.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 21,
+      "where": "controls[4].note; Governance controls table",
+      "type": "command",
+      "claim": "JunkReviewResultMessage sets custom junk review result text.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/set-reportsubmissionpolicy",
+      "quote": "The JunkReviewResultMessage parameter specifies the custom text to use in result messages after an admin reviews and marks the reported messages as junk.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 22,
+      "where": "controls[4].note; Governance controls table",
+      "type": "command",
+      "claim": "NotJunkReviewResultMessage sets custom not-junk review result text.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/set-reportsubmissionpolicy",
+      "quote": "The NotJunkReviewResultMessage parameter specifies the custom text to use in result messages after an admin reviews and marks the reported messages as not junk.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 23,
+      "where": "controls[4].note; Governance controls table",
+      "type": "command",
+      "claim": "NotificationFooterMessage sets the footer used across review result verdicts.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/set-reportsubmissionpolicy",
+      "quote": "The NotificationFooterMessage parameter specifies the custom footer text to use in email notifications after an admin reviews and marks the reported messages as junk, not junk, or phishing.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 24,
+      "where": "controls[4].note; Governance controls table",
+      "type": "command",
+      "claim": "The custom review text parameters are meaningful only when EnableUserEmailNotification is true.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/set-reportsubmissionpolicy",
+      "quote": "This parameter is meaningful only when the value of the EnableUserEmailNotification parameter is $true and reporting in Outlook is enabled for Microsoft reporting tools in Outlook",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 25,
+      "where": "controls[5].ui; Governance controls table; What to check",
+      "type": "admin-path",
+      "claim": "Automatic investigation result emails are configured through User reported settings > Email notifications > Automatically email users the results of the investigation.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/defender-office-365/submissions-user-reported-messages-custom-mailbox",
+      "quote": "Email notifications section:\n- Automatically email users the results of the investigation: This feature is available only in Defender for Office 365 Plan 2 organizations with automated investigation and response (AIR).",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 26,
+      "where": "controls[5].api; Governance controls table; Open questions",
+      "type": "absence",
+      "claim": "No supported public automation for AIR result emails is documented; the related parameters are reserved for internal Microsoft use.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Automatically email users\" \"NotificationsForSubmissionAirInvestigationsEnabled\"; opened AIR automatic-feedback, User reported settings and Set-ReportSubmissionPolicy. All four NotificationsFor*SubmissionAirInvestigationsEnabled parameters say reserved for internal Microsoft use.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 27,
+      "where": "controls[5].note; Cost and licensing",
+      "type": "licensing",
+      "claim": "Automatic investigation result emails require Defender for Office 365 Plan 2 with AIR.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/defender-office-365/submissions-user-reported-messages-custom-mailbox",
+      "quote": "Automatically email users the results of the investigation: This feature is available only in Defender for Office 365 Plan 2 organizations with automated investigation and response (AIR).",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 28,
+      "where": "controls[6].ui; Governance controls table; What to check",
+      "type": "admin-path",
+      "claim": "Quarantine reporting is configured at User reported settings > Report from quarantine > Allow reporting for quarantined items.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/defender-office-365/submissions-user-reported-messages-custom-mailbox",
+      "quote": "Report from quarantine section > Allow reporting for quarantined items: Verify that this setting is selected to let users report messages from quarantine as they release quarantined email messages.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 29,
+      "where": "controls[6].api; Governance controls table",
+      "type": "command",
+      "claim": "Set-ReportSubmissionPolicy -Identity DefaultReportSubmissionPolicy -DisableQuarantineReportingOption $true prevents user reporting from quarantine.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/set-reportsubmissionpolicy",
+      "quote": "The DisableQuarantineReportingOption parameter allows or prevents users from reporting messages in quarantine. Valid values are:\n- $true: Users can't report quarantined messages from quarantine.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 30,
+      "where": "controls[7].ui; Governance controls table",
+      "type": "admin-path",
+      "claim": "The Teams message and user reporting control is at Teams admin center > Messaging policies > policy > Report a security concern.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/end-user-reporting-security",
+      "quote": "In the left navigation, select Messaging policies.\nSelect a policy.\nTurn on the setting: Report a security concern.",
+      "severity": "minor",
+      "fix": "Retain the cited legacy route, but note the alternative documented at https://learn.microsoft.com/defender-office-365/submissions-teams: 'In the new Teams admin center experience: Settings & policies > Custom policies for users & groups > Messaging > policy > Report a security concern.' Both Microsoft pages were read; they document different navigation experiences."
+    },
+    {
+      "n": 31,
+      "where": "controls[7].api; Governance controls table",
+      "type": "command",
+      "claim": "Set-CsTeamsMessagingPolicy -Identity <policy name> -AllowSecurityEndUserReporting $false disables security-concern message reporting for the policy.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmessagingpolicy",
+      "quote": "### -AllowSecurityEndUserReporting\nThis setting determines if users can report any security concern posted in message to their admin. Possible values: True, False",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 32,
+      "where": "controls[7].note; Governance controls table",
+      "type": "default",
+      "claim": "Report a security concern is on by default in the Teams admin center.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/end-user-reporting-security",
+      "quote": "In the Teams admin center: 'On' by default and controls whether users are able to report messages and user from Teams.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 33,
+      "where": "controls[7].note; Governance controls table",
+      "type": "absence",
+      "claim": "The Set-CsTeamsMessagingPolicy reference lists AllowSecurityEndUserReporting without a description.",
+      "status": "contradicted",
+      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmessagingpolicy",
+      "quote": "This setting determines if users can report any security concern posted in message to their admin. Possible values: True, False",
+      "severity": "blocker",
+      "fix": "Remove 'The cmdlet reference lists the parameter without a description.' from both copies of controls[7].note. The fetched reference now documents what the parameter does and its allowed values."
+    },
+    {
+      "n": 34,
+      "where": "controls[8].ui; Governance controls table",
+      "type": "admin-path",
+      "claim": "Teams reporting visibility is controlled at Defender Settings > Email & collaboration > Teams user reported settings > Microsoft Teams > Monitor reported items in Microsoft Teams.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/defender-office-365/submissions-teams",
+      "quote": "go to Settings > Email & collaboration > Teams user reported settings tab.\nOn the Teams user reported settings page, go to the Microsoft Teams section for the Monitor reported items in Microsoft Teams setting.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 35,
+      "where": "controls[8].api; Governance controls table; Open questions",
+      "type": "absence",
+      "claim": "Microsoft has not documented an automation parameter specifically for Monitor reported items in Microsoft Teams.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Monitor reported items in Microsoft Teams\" PowerShell parameter; \"Monitor reported items\" \"Set-ReportSubmissionPolicy\" parameter enable. Opened submissions-teams and Set-ReportSubmissionPolicy; the documented ReportChatMessage parameters configure destinations, not this switch.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 36,
+      "where": "controls[8].note; Governance controls table",
+      "type": "default",
+      "claim": "Monitor reported items in Microsoft Teams is on by default for new tenants.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/defender-office-365/submissions-teams",
+      "quote": "The Monitor reported items in Microsoft Teams setting is turned on by default for new tenants; existing tenants need to enable it.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 37,
+      "where": "controls[8].note; Risks and limits, Half-configured Teams reporting",
+      "type": "default",
+      "claim": "Existing tenants need to enable Monitor reported items in Microsoft Teams.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/defender-office-365/submissions-teams",
+      "quote": "The Monitor reported items in Microsoft Teams setting is turned on by default for new tenants; existing tenants need to enable it.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 38,
+      "where": "controls[9].ui; Governance controls table",
+      "type": "admin-path",
+      "claim": "Teams destinations are configured at Defender Settings > Email & collaboration > Teams user reported settings > Reported item destinations > Send the reported items to.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/defender-office-365/submissions-teams",
+      "quote": "What happens to a user reported Teams item depends on the settings in the Reported item destinations section on the Teams user reported settings page\n- Send the reported items to > Microsoft and my reporting mailbox",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 39,
+      "where": "controls[9].api; Governance controls table",
+      "type": "command",
+      "claim": "Set-ReportSubmissionPolicy with ReportChatMessageEnabled and ReportChatMessageToCustomizedAddressEnabled controls Teams reporting destinations.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/set-reportsubmissionpolicy",
+      "quote": "The ReportChatMessageEnabled parameter specifies whether user reported messages and calls from Teams are sent to Microsoft for analysis.\nThe ReportChatMessageToCustomizedAddressEnabled parameter specifies whether user reported messages and calls from Teams are sent to the reporting mailbox",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 40,
+      "where": "controls[9].note; Governance controls table",
+      "type": "command",
+      "claim": "ReportChatMessageAddresses sets the Teams reporting mailbox.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/set-reportsubmissionpolicy",
+      "quote": "The ReportChatMessageAddresses parameter specifies the reporting mailbox in Exchange Online that receives user reported messages and calls from Teams. Specify one Exchange Online mailbox.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 41,
+      "where": "What it is, Reporting in Outlook",
+      "type": "behaviour",
+      "claim": "The built-in Outlook Report button lets users report phishing.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/defender-office-365/submissions-outlook-report-messages",
+      "quote": "select one or more messages, select Report, and then select Report phishing or Report junk in the dropdown list.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 42,
+      "where": "What it is, Reporting in Outlook",
+      "type": "behaviour",
+      "claim": "The built-in Outlook Report button lets users report junk.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/defender-office-365/submissions-outlook-report-messages",
+      "quote": "select one or more messages, select Report, and then select Report phishing or Report junk in the dropdown list.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 43,
+      "where": "What it is, Reporting in Outlook",
+      "type": "behaviour",
+      "claim": "The built-in Outlook Report button lets users report messages as not junk.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/defender-office-365/submissions-outlook-report-messages",
+      "quote": "select one or more messages in the Junk Email folder, select Report, and then select Not junk in the dropdown list.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 44,
+      "where": "What it is, Reporting in Outlook",
+      "type": "behaviour",
+      "claim": "Messages reported as phishing with the Outlook Report button are deleted.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/defender-office-365/submissions-outlook-report-messages",
+      "quote": "Reported as phishing: The messages are deleted.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 45,
+      "where": "What it is, Reporting in Outlook",
+      "type": "behaviour",
+      "claim": "Messages reported as junk are moved to Junk Email.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/defender-office-365/submissions-outlook-report-messages",
+      "quote": "Reported as junk: The messages are moved to the Junk Email folder, and the sender is automatically added to the user's Blocked Senders list.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 46,
+      "where": "What it is, Reporting in Outlook",
+      "type": "behaviour",
+      "claim": "Reporting junk adds its sender to the user's Blocked Senders list.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/defender-office-365/submissions-outlook-report-messages",
+      "quote": "the sender is automatically added to the user's Blocked Senders list.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 47,
+      "where": "What it is, Destination",
+      "type": "behaviour",
+      "claim": "Microsoft reporting tools offer Microsoft and my reporting mailbox, My reporting mailbox only, or Microsoft only destinations.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/defender-office-365/submissions-user-reported-messages-custom-mailbox",
+      "quote": "Reported item destination | - Microsoft and reporting mailbox\n- Reporting mailbox only\n- Microsoft only",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 48,
+      "where": "What it is, Destination; What to check",
+      "type": "behaviour",
+      "claim": "The reporting mailbox must be an Exchange Online mailbox.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/defender-office-365/submissions-user-reported-messages-custom-mailbox",
+      "quote": "Add an Exchange Online mailbox to Send reported items to",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 49,
+      "where": "What it is, Destination",
+      "type": "behaviour",
+      "claim": "A distribution group cannot be the reporting mailbox.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/defender-office-365/submissions-user-reported-messages-custom-mailbox",
+      "quote": "Distribution groups and routing to an external or on-premises mailbox aren't allowed.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 50,
+      "where": "What it is, Destination",
+      "type": "behaviour",
+      "claim": "Routing reports to external or on-premises mailboxes is not allowed.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/defender-office-365/submissions-user-reported-messages-custom-mailbox",
+      "quote": "Distribution groups and routing to an external or on-premises mailbox aren't allowed.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 51,
+      "where": "What it is, Destination",
+      "type": "behaviour",
+      "claim": "Microsoft only is not available when using a non-Microsoft reporting add-in.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/defender-office-365/submissions-user-reported-messages-custom-mailbox",
+      "quote": "Configure user reported messages to go to the reporting mailbox, or the reporting mailbox and Microsoft (Microsoft only isn't available).",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 52,
+      "where": "What it is, Triage",
+      "type": "behaviour",
+      "claim": "Reports from the built-in Outlook button appear on User reported regardless of the destination setting.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/defender-office-365/submissions-user-reported-messages-custom-mailbox",
+      "quote": "user reported messages are available to admins on the User reported tab on the Submissions page at https://security.microsoft.com/reportsubmission?viewid=user, regardless of the value you select for Send reported items to.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 53,
+      "where": "What it is, Triage",
+      "type": "behaviour",
+      "claim": "Mark as and notify lets an admin select a verdict and emails the reporting user.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/defender-office-365/submissions-admin-review-user-reported-messages",
+      "quote": "The reported message is marked with the selected verdict, and an email message is automatically sent to notify the user who reported the message.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 54,
+      "where": "What it is, Triage",
+      "type": "behaviour",
+      "claim": "For Microsoft-and-mailbox reporting in Plan 2, AIR is triggered automatically.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/defender-office-365/submissions-user-reported-messages-custom-mailbox",
+      "quote": "In organizations with Defender for Office 365 Plan 2, Automatic investigation and response (AIR) is triggered automatically to carry out analysis and clean up actions for you.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 55,
+      "where": "What it is, final paragraph",
+      "type": "behaviour",
+      "claim": "An organisation has one report submission policy named DefaultReportSubmissionPolicy.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/defender-office-365/submissions-user-reported-messages-custom-mailbox",
+      "quote": "An organization has one report submission policy and one report submission rule.\nAfter you visit the User reported settings page for the first time (even if you don't change any settings), the report submission policy named DefaultReportSubmissionPolicy is created",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 56,
+      "where": "What it is, final paragraph",
+      "type": "behaviour",
+      "claim": "The report submission rule, DefaultReportSubmissionRule, holds the email reporting mailbox address.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/defender-office-365/submissions-user-reported-messages-custom-mailbox",
+      "quote": "The report submission rule: Specifies the email address of the reporting mailbox or a blank value when the reporting mailbox isn't used (report messages to Microsoft only).",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 57,
+      "where": "What it is, final paragraph",
+      "type": "behaviour",
+      "claim": "The policy is created on the first visit to User reported settings.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/defender-office-365/submissions-user-reported-messages-custom-mailbox",
+      "quote": "After you visit the User reported settings page for the first time (even if you don't change any settings), the report submission policy named DefaultReportSubmissionPolicy is created with the default values and is visible in PowerShell.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 58,
+      "where": "What it is, final paragraph",
+      "type": "behaviour",
+      "claim": "The portal creates the rule only after a reporting mailbox is specified and saved.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/defender-office-365/submissions-user-reported-messages-custom-mailbox",
+      "quote": "Only after you specify a reporting mailbox (used by Microsoft or non-Microsoft reporting tools) and save the changes on the User reported settings page is the report submission rule named DefaultReportSubmissionRule created.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 59,
+      "where": "Why it matters, first paragraph",
+      "type": "behaviour",
+      "claim": "Submitting to Microsoft copies message content, headers, attachments and routing data into algorithm reviews.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/defender-office-365/submissions-report-messages-files-to-microsoft",
+      "quote": "everything associated with the submission is copied and included in the continual algorithm reviews. This copy includes all data associated with the submission, including message content, headers, any attachments, related data about routing",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 60,
+      "where": "Why it matters, first paragraph",
+      "type": "behaviour",
+      "claim": "Microsoft personnel might read submitted content.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/defender-office-365/submissions-report-messages-files-to-microsoft",
+      "quote": "Microsoft personnel might read your submitted messages and attachments, which is normally not permitted for customer data in Microsoft 365.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 61,
+      "where": "Why it matters, first paragraph",
+      "type": "behaviour",
+      "claim": "Submissions are held in data centres in the USA.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/defender-office-365/submissions-report-messages-files-to-microsoft",
+      "quote": "Your submission is held in secured and audited data centers in the USA.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 62,
+      "where": "Why it matters, first paragraph",
+      "type": "behaviour",
+      "claim": "Teams submissions might include up to fifteen messages before and after the reported message.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/defender-office-365/submissions-teams",
+      "quote": "Specifically, up to fifteen messages before and after the reported message might also be shared for analysis.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 63,
+      "where": "Why it matters; Risks and limits, Mailbox-only routing",
+      "type": "behaviour",
+      "claim": "With My reporting mailbox only, the reported content is not submitted to Microsoft for analysis unless an admin submits it.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/defender-office-365/submissions-user-reported-messages-custom-mailbox",
+      "quote": "Messages don't go to Microsoft for analysis unless an admin manually submits the message.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 64,
+      "where": "Why it matters, second paragraph",
+      "type": "default",
+      "claim": "The default email destination is Microsoft and my reporting mailbox with no mailbox entered.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/defender-office-365/submissions-user-reported-messages-custom-mailbox",
+      "quote": "The default settings on the User reported settings page include Send reported items to > Microsoft and my reporting mailbox with a blank value for the reporting mailbox.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 65,
+      "where": "Why it matters; Risks and limits, Default mailbox; What to check",
+      "type": "default",
+      "claim": "A blank reporting mailbox means the global admin's Exchange Online mailbox is used.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/defender-office-365/submissions-user-reported-messages-custom-mailbox",
+      "quote": "This default configuration means the reporting mailbox is the global admin's Exchange Online mailbox.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 66,
+      "where": "Risks and limits, Default mailbox",
+      "type": "behaviour",
+      "claim": "The global admin is not shown as the reporting mailbox until the first Outlook user report.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/defender-office-365/submissions-user-reported-messages-custom-mailbox",
+      "quote": "Currently, the global admin isn't shown as the user reported mailbox on the User reported settings page until after the first user in the organization reports a message from Outlook.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 67,
+      "where": "Risks and limits, Mailbox filtering; What to check",
+      "type": "applicability",
+      "claim": "Microsoft instructs organisations with DLP to exclude the reporting mailbox.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/defender-office-365/submissions-user-reported-messages-custom-mailbox",
+      "quote": "Exclude the reporting mailbox from data loss prevention (DLP) if you have DLP.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 68,
+      "where": "Risks and limits, Mailbox filtering",
+      "type": "behaviour",
+      "claim": "Without the SecOps mailbox configuration, a reported simulation message might trigger a training assignment.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/defender-office-365/submissions-user-reported-messages-custom-mailbox",
+      "quote": "If you don't configure the reporting mailbox as a SecOps mailbox, a user reported message might trigger a training assignment by the phishing simulation product.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 69,
+      "where": "Risks and limits, US Government clouds",
+      "type": "availability",
+      "claim": "Teams user reporting is unsupported in GCC, GCC High and DoD.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/defender-office-365/submissions-teams",
+      "quote": "User reporting of calls, meetings, and messages in Teams is not supported in U.S. Government organizations (Microsoft 365 GCC, GCC High, and DoD).",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 70,
+      "where": "Risks and limits, Custom result text",
+      "type": "behaviour",
+      "claim": "Custom body or footer text replaces the localised default result email text.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/defender-office-365/submissions-user-reported-messages-custom-mailbox",
+      "quote": "If you customize the email body or footer, recipients receive the text that you configure instead of the localized default text.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 71,
+      "where": "Risks and limits, Shared mailboxes",
+      "type": "role",
+      "claim": "A delegate needs Send As permission to report from a shared mailbox using the built-in button.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/defender-office-365/submissions-outlook-report-messages",
+      "quote": "The delegate user needs Send As permissions to report messages from the shared mailbox.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 72,
+      "where": "Risks and limits, Shared mailboxes",
+      "type": "behaviour",
+      "claim": "Without Send As permission, the reported shared-mailbox message is only removed from its folder and is not sent to the reporting mailbox.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/defender-office-365/submissions-outlook-report-messages",
+      "quote": "Without Send As permission, the reported message is not sent to the reporting mailbox. Instead, the reported message is removed from the folder only.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 73,
+      "where": "Governance controls, Roles",
+      "type": "role",
+      "claim": "Exchange Online Security Administrator or Hygiene Management role-group membership permits email user reported settings configuration.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/defender-office-365/submissions-user-reported-messages-custom-mailbox",
+      "quote": "Exchange Online permissions: Membership in the Security Administrator or Hygiene Management role groups.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 74,
+      "where": "Governance controls, Roles",
+      "type": "role",
+      "claim": "The Microsoft Entra Security Administrator role supplies permissions for email user reported settings.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/defender-office-365/submissions-user-reported-messages-custom-mailbox",
+      "quote": "Microsoft Entra permissions: Membership in the Global Administrator or Security Administrator roles gives users the required permissions and permissions for other features in Microsoft 365.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 75,
+      "where": "Governance controls, Roles",
+      "type": "role",
+      "claim": "Teams Administrator or Global Administrator can configure Teams admin center reporting settings.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/defender-office-365/submissions-teams",
+      "quote": "To view or configure user reporting in the Teams admin center, you need to be a member of the Global Administrator or Teams Administrator roles.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 76,
+      "where": "Governance controls, Roles",
+      "type": "role",
+      "claim": "Organization Management or Security Administrator role-group membership permits changing Monitor reported items in Microsoft Teams.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/defender-office-365/submissions-teams",
+      "quote": "To modify the Monitor reported items in Microsoft Teams setting in the Defender portal, you need to be a member of the Organization Management or Security Administrator role groups.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 77,
+      "where": "What it is, Teams; Governance controls, How they interact; Risks and limits",
+      "type": "behaviour",
+      "claim": "Teams reporting needs both the applicable Teams admin center setting and the Defender setting for reports to show correctly.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/defender-office-365/submissions-teams",
+      "quote": "If user reporting of messages, calls, or meetings is turned on in the Teams admin center, it also needs to be turned on in the Defender portal for user reported items to show up correctly on the User reported tab on the Submissions page.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 78,
+      "where": "Governance controls, How they interact",
+      "type": "behaviour",
+      "claim": "Clearing Monitor reported messages in Outlook makes all other email reporting settings, including quarantine reporting, unconfigurable.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/defender-office-365/submissions-user-reported-messages-custom-mailbox",
+      "quote": "all settings related to reporting email messages aren't configurable on the User reported settings page, including the ability for users to report email messages from quarantine.",
+      "severity": "minor",
+      "fix": "Replace the sentence with: 'Clearing Monitor reported messages in Outlook disables the Microsoft-integrated email reporting experience. Microsoft says quarantine reporting is unconfigurable in its portal instructions, but the same page's PowerShell section says Allow reporting for quarantined items is unaffected and can still be enabled or disabled.' Both passages are at https://learn.microsoft.com/defender-office-365/submissions-user-reported-messages-custom-mailbox."
+    },
+    {
+      "n": 79,
+      "where": "What it is, Teams; Governance controls, How they interact",
+      "type": "behaviour",
+      "claim": "Email and Teams destinations are configured separately.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/defender-office-365/submissions-teams",
+      "quote": "What happens to a user reported Teams item depends on the settings in the Reported item destinations section on the Teams user reported settings page",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 80,
+      "where": "Governance controls, How they interact",
+      "type": "behaviour",
+      "claim": "The same report submission policy holds email and Teams reporting settings.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/set-reportsubmissionpolicy",
+      "quote": "The report submission policy controls most of the settings for user submissions in the Microsoft Defender portal: ... Email user reported settings ... Teams user reported settings",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 81,
+      "where": "Governance controls, Watching",
+      "type": "admin-path",
+      "claim": "The report review location is Defender Actions & Submissions > Submissions > User reported.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/defender-office-365/submissions-admin-review-user-reported-messages",
+      "quote": "go to the Submissions page at Actions & Submissions > Submissions.\nOn the Submissions page, select the User reported tab.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 82,
+      "where": "Governance controls, Watching",
+      "type": "behaviour",
+      "claim": "The default Email reported by user as malware or phish policy raises alerts for user-reported phishing.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/defender-xdr/alert-policies",
+      "quote": "Email reported by user as malware or phish | Generates an alert when users in your organization report messages as phishing using the built-in Report button in Outlook or the Report Message or Report Phishing add-ins.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 83,
+      "where": "Governance controls, Watching",
+      "type": "behaviour",
+      "claim": "Teams user-report alert policies generate alerts by default.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/defender-office-365/submissions-teams",
+      "quote": "Teams message reported by user as a security risk, Teams message reported by user as a not security risk, Teams call reported by user as a security risk, and Teams call reported by user as a not security risk generate alerts by default.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 84,
+      "where": "Governance controls, Watching",
+      "type": "applicability",
+      "claim": "AIR result emails require the Email reported by user as malware or phish alert policy to be enabled.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/defender-office-365/air-user-automatic-feedback-response",
+      "quote": "The alert policy named Email reported by user as malware or phish must be enabled for this feature to work (it's on by default).",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 85,
+      "where": "Governance controls, Watching; sources",
+      "type": "behaviour",
+      "claim": "The Teams admin center has its own user reported security submissions report.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/end-user-reported-security-signal",
+      "quote": "The User reported security submissions report in the Microsoft Teams admin center helps you review security-related reports submitted by users in your organization.",
+      "severity": "minor",
+      "fix": "Add the Microsoft sources relied on but absent from sources: https://learn.microsoft.com/microsoftteams/end-user-reported-security-signal for the Teams admin center report, and https://learn.microsoft.com/microsoftteams/end-user-reporting-teams-meeting for the meeting-reporting preview qualification. Internal feature-page links are not evidence."
+    },
+    {
+      "n": 86,
+      "where": "What to check, PowerShell bullet",
+      "type": "command",
+      "claim": "Get-ReportSubmissionPolicy reads the report submission policy for checking mailbox settings.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/defender-office-365/submissions-user-reported-messages-custom-mailbox",
+      "quote": "To view the report submission policy and verify which reporting mailbox settings are configured, run the following command in Exchange Online PowerShell:\nGet-ReportSubmissionPolicy",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 87,
+      "where": "What to check, PowerShell bullet",
+      "type": "command",
+      "claim": "Get-ReportSubmissionRule reads the reporting mailbox address held by the rule.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/defender-office-365/submissions-user-reported-messages-custom-mailbox",
+      "quote": "To view the report submission rule, including the reporting mailbox configured in the SentTo parameter, run the following command:\nGet-ReportSubmissionRule",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 88,
+      "where": "Open questions, submission deletion",
+      "type": "absence",
+      "claim": "Microsoft says submissions are deleted when no longer required but does not state a fixed retention duration for the submitted copy.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Microsoft user reported submissions retention how long deleted no longer required; site:learn.microsoft.com \"user reported\" \"submission\" \"retention\" Microsoft Defender. Read submissions-report-messages-files-to-microsoft and submissions-teams: no fixed duration.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 89,
+      "where": "What to check, reporting mailbox DLP exclusion",
+      "type": "consistency",
+      "claim": "Every control the checklist asks the reader to check has a controls-table row.",
+      "status": "contradicted",
+      "source": "page",
+      "quote": "What to check: 'Check that the reporting mailbox is listed on the SecOps mailbox tab of Advanced delivery and excluded from DLP.' The table has a SecOps mailbox row but no DLP exclusion row.",
+      "severity": "minor",
+      "fix": "Remove 'and excluded from DLP' from the What to check bullet. Keep the independently supported DLP advice in Risks and limits; do not add a control row as part of this correction."
+    },
+    {
+      "n": 90,
+      "where": "Cost and licensing, Outlook Report button",
+      "type": "licensing",
+      "claim": "Microsoft describes the built-in Outlook Report button as a free reporting tool for organisations with Exchange Online mailboxes.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/defender-office-365/submissions-outlook-report-messages",
+      "quote": "In Microsoft 365 organizations with mailboxes in Exchange Online, users can report phishing and suspicious email in Outlook.\nfrom Outlook on all platforms using free tools from Microsoft.\nMicrosoft provides the built-in Report button",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 91,
+      "where": "Cost and licensing, Teams; Open questions, Teams plans",
+      "type": "licensing",
+      "claim": "The Defender documentation lists Defender for Office 365 Plan 1 or Plan 2, or Microsoft Defender XDR, for Teams user reporting.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/defender-office-365/submissions-teams",
+      "quote": "In organizations with Microsoft Defender for Office 365 Plan 1 or Plan 2, or Microsoft Defender XDR, admins can decide whether users can report messages, calls, meetings, or meeting participants in Microsoft Teams.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 92,
+      "where": "Cost and licensing, Teams; Open questions, Teams plans",
+      "type": "licensing",
+      "claim": "The Teams end-user security-reporting page instead names Plan 2 or Microsoft Defender XDR.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/end-user-reporting-security",
+      "quote": "In organizations with Microsoft Defender for Office 365 Plan 2 or Microsoft Defender XDR, admins can decide whether users can report malicious messages in Microsoft Teams.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 93,
+      "where": "Risks and limits, Mailbox-only routing",
+      "type": "behaviour",
+      "claim": "Microsoft says submitting reports helps train its filtering service.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/defender-office-365/submissions-teams",
+      "quote": "Reporting items to Microsoft is an important part of training the service to help improve the accuracy of filtering (reduce false positives and false negatives).",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 94,
+      "where": "Governance controls, How they interact",
+      "type": "behaviour",
+      "claim": "Turning reporting off in the Teams admin center makes the corresponding Defender setting irrelevant.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/defender-office-365/submissions-teams",
+      "quote": "When the applicable setting is turned off, users can't report those items within Teams, so the corresponding setting in the Microsoft Defender portal is irrelevant.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 95,
+      "where": "controls[5].note; Governance controls, How they interact",
+      "type": "command",
+      "claim": "The AIR investigation notification parameters on Set-ReportSubmissionPolicy are reserved for internal Microsoft use.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/set-reportsubmissionpolicy",
+      "quote": "### -NotificationsForSubmissionAirInvestigationsEnabled\nThis parameter is reserved for internal Microsoft use.",
+      "severity": null,
+      "fix": null
+    }
+  ],
+  "precheck": {
+    "at": "2026-12-02T02:09:52.943Z",
+    "summary": {
+      "links": 11,
+      "unreachable": 0,
+      "uiPaths": 10,
+      "uiPathsWithMissingWords": 0,
+      "apiCalls": 8,
+      "apiCallsNotOnPage": 0,
+      "roadmapDrift": 0
+    },
+    "linkChecks": [
+      {
+        "url": "https://learn.microsoft.com/defender-office-365/submissions-user-reported-messages-custom-mailbox",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/powershell/module/exchangepowershell/set-reportsubmissionpolicy",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/defender-office-365/submissions-teams",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/defender-office-365/submissions-outlook-report-messages",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/defender-office-365/submissions-admin-review-user-reported-messages",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/defender-office-365/submissions-report-messages-files-to-microsoft",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/defender-office-365/air-user-automatic-feedback-response",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/defender-xdr/alert-policies",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/defender-office-365/advanced-delivery-policy-configure",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoftteams/end-user-reporting-security",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmessagingpolicy",
+        "ok": true,
+        "status": 200
+      }
+    ],
+    "controlChecks": [
+      {
+        "index": 0,
+        "side": "ui",
+        "governs": "Whether users can report email in Outlook through the Microsoft-integrated experience",
+        "docs": "https://learn.microsoft.com/defender-office-365/submissions-user-reported-messages-custom-mailbox",
+        "reachable": true,
+        "segments": [
+          "Settings",
+          "Email & collaboration",
+          "User reported settings",
+          "Outlook",
+          "Monitor reported messages in Outlook"
+        ],
+        "missing": []
+      },
+      {
+        "index": 0,
+        "side": "api",
+        "governs": "Whether users can report email in Outlook through the Microsoft-integrated experience",
+        "docs": "https://learn.microsoft.com/powershell/module/exchangepowershell/set-reportsubmissionpolicy",
+        "reachable": true,
+        "token": "Set-ReportSubmissionPolicy",
+        "found": true
+      },
+      {
+        "index": 1,
+        "side": "ui",
+        "governs": "Where user reported email goes: Microsoft, the reporting mailbox or both",
+        "docs": "https://learn.microsoft.com/defender-office-365/submissions-user-reported-messages-custom-mailbox",
+        "reachable": true,
+        "segments": [
+          "Settings",
+          "Email & collaboration",
+          "User reported settings",
+          "Reported item destinations",
+          "Send reported items to"
+        ],
+        "missing": []
+      },
+      {
+        "index": 1,
+        "side": "api",
+        "governs": "Where user reported email goes: Microsoft, the reporting mailbox or both",
+        "docs": "https://learn.microsoft.com/powershell/module/exchangepowershell/set-reportsubmissionpolicy",
+        "reachable": true,
+        "token": "Set-ReportSubmissionPolicy",
+        "found": true
+      },
+      {
+        "index": 2,
+        "side": "ui",
+        "governs": "Which Exchange Online mailbox receives user reported email",
+        "docs": "https://learn.microsoft.com/defender-office-365/submissions-user-reported-messages-custom-mailbox",
+        "reachable": true,
+        "segments": [
+          "Settings",
+          "Email & collaboration",
+          "User reported settings",
+          "Reported item destinations",
+          "Add an Exchange Online mailbox to Send reported items to"
+        ],
+        "missing": []
+      },
+      {
+        "index": 2,
+        "side": "api",
+        "governs": "Which Exchange Online mailbox receives user reported email",
+        "docs": "https://learn.microsoft.com/defender-office-365/submissions-user-reported-messages-custom-mailbox",
+        "reachable": true,
+        "token": "Set-ReportSubmissionRule",
+        "found": true
+      },
+      {
+        "index": 3,
+        "side": "ui",
+        "governs": "Whether the reporting mailbox is delivered to unfiltered as a SecOps mailbox",
+        "docs": "https://learn.microsoft.com/defender-office-365/advanced-delivery-policy-configure",
+        "reachable": true,
+        "segments": [
+          "Email & collaboration",
+          "Policies & rules",
+          "Threat policies",
+          "Advanced delivery",
+          "SecOps mailbox",
+          "Add"
+        ],
+        "missing": []
+      },
+      {
+        "index": 3,
+        "side": "api",
+        "governs": "Whether the reporting mailbox is delivered to unfiltered as a SecOps mailbox",
+        "docs": "https://learn.microsoft.com/defender-office-365/advanced-delivery-policy-configure",
+        "reachable": true,
+        "token": "Set-SecOpsOverridePolicy",
+        "found": true
+      },
+      {
+        "index": 4,
+        "side": "ui",
+        "governs": "Text of the result email sent after an admin selects Mark as and notify",
+        "docs": "https://learn.microsoft.com/defender-office-365/submissions-user-reported-messages-custom-mailbox",
+        "reachable": true,
+        "segments": [
+          "Settings",
+          "Email & collaboration",
+          "User reported settings",
+          "Email notifications",
+          "Results email",
+          "Customize results email"
+        ],
+        "missing": []
+      },
+      {
+        "index": 4,
+        "side": "api",
+        "governs": "Text of the result email sent after an admin selects Mark as and notify",
+        "docs": "https://learn.microsoft.com/powershell/module/exchangepowershell/set-reportsubmissionpolicy",
+        "reachable": true,
+        "token": "Set-ReportSubmissionPolicy",
+        "found": true
+      },
+      {
+        "index": 5,
+        "side": "ui",
+        "governs": "Automatic result emails to reporters based on AIR verdicts",
+        "docs": "https://learn.microsoft.com/defender-office-365/submissions-user-reported-messages-custom-mailbox",
+        "reachable": true,
+        "segments": [
+          "Settings",
+          "Email & collaboration",
+          "User reported settings",
+          "Email notifications",
+          "Automatically email users the results of the investigation"
+        ],
+        "missing": []
+      },
+      {
+        "index": 6,
+        "side": "ui",
+        "governs": "Whether users can report messages from quarantine",
+        "docs": "https://learn.microsoft.com/defender-office-365/submissions-user-reported-messages-custom-mailbox",
+        "reachable": true,
+        "segments": [
+          "Settings",
+          "Email & collaboration",
+          "User reported settings",
+          "Report from quarantine",
+          "Allow reporting for quarantined items"
+        ],
+        "missing": []
+      },
+      {
+        "index": 6,
+        "side": "api",
+        "governs": "Whether users can report messages from quarantine",
+        "docs": "https://learn.microsoft.com/powershell/module/exchangepowershell/set-reportsubmissionpolicy",
+        "reachable": true,
+        "token": "Set-ReportSubmissionPolicy",
+        "found": true
+      },
+      {
+        "index": 7,
+        "side": "ui",
+        "governs": "Whether users can report Teams messages and users as a security concern",
+        "docs": "https://learn.microsoft.com/microsoftteams/end-user-reporting-security",
+        "reachable": true,
+        "segments": [
+          "Messaging policies",
+          "Report a security concern"
+        ],
+        "missing": []
+      },
+      {
+        "index": 7,
+        "side": "api",
+        "governs": "Whether users can report Teams messages and users as a security concern",
+        "docs": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmessagingpolicy",
+        "reachable": true,
+        "token": "Set-CsTeamsMessagingPolicy",
+        "found": true
+      },
+      {
+        "index": 8,
+        "side": "ui",
+        "governs": "Whether user reported Teams items show on the Submissions page",
+        "docs": "https://learn.microsoft.com/defender-office-365/submissions-teams",
+        "reachable": true,
+        "segments": [
+          "Settings",
+          "Email & collaboration",
+          "Teams user reported settings",
+          "Microsoft Teams",
+          "Monitor reported items in Microsoft Teams"
+        ],
+        "missing": []
+      },
+      {
+        "index": 9,
+        "side": "ui",
+        "governs": "Where user reported Teams items go: Microsoft, the reporting mailbox or both",
+        "docs": "https://learn.microsoft.com/defender-office-365/submissions-teams",
+        "reachable": true,
+        "segments": [
+          "Settings",
+          "Email & collaboration",
+          "Teams user reported settings",
+          "Reported item destinations",
+          "Send the reported items to"
+        ],
+        "missing": []
+      },
+      {
+        "index": 9,
+        "side": "api",
+        "governs": "Where user reported Teams items go: Microsoft, the reporting mailbox or both",
+        "docs": "https://learn.microsoft.com/powershell/module/exchangepowershell/set-reportsubmissionpolicy",
+        "reachable": true,
+        "token": "Set-ReportSubmissionPolicy",
+        "found": true
+      }
+    ],
+    "roadmapDrift": []
+  },
+  "history": []
+}

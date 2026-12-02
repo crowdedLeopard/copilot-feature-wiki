@@ -92,18 +92,20 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 75 statements confirmed"
   - date: "2026-11-25"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 79 statements confirmed"
+  - date: "2026-12-02"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 2 of 73 statements contradicted, 0 unconfirmed; taken offline until corrected"
 version: 2
 verification:
-  status: "verified"
-  date: "2026-11-25"
+  status: "held"
+  date: "2026-12-02"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 79
-  confirmed: 79
+  claims: 73
+  confirmed: 71
   unconfirmed: 0
-  contradicted: 0
-  attempts: 0
+  contradicted: 2
+  attempts: 1
   hash: "42f43e2da2523b419588c7c3aface6ae"
 ---
 
@@ -198,4 +200,12 @@ The settings page also describes a unified exclusion list managed with VFAM or P
 risk: Medium. The dashboards analyse employee collaboration and Copilot usage data, but VFAM access and exclusion-list policies are documented as unavailable in GCC High; Microsoft has not stated how the features arrive in GCC High.
 cost: Medium. Learn says GCC High tenants need a Microsoft 365 G5 licence plus a Microsoft 365 Copilot licence for Copilot Analytics, with the G5 requirement due to end mid-November to early December 2026; no price is published on the pages read.
 impact: Medium. Leaders, analysts and admins use the dashboards, while Copilot-licensed employees become part of the measured population; most other users do not see a change.
+-->
+
+<!-- verifier-findings (2026-12-02, held; checked by gpt-6.1-sol)
+The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [contradicted, blocker] What's changing, second paragraph / availability: The environments table lists partial GCC-H support for Copilot Chat metrics. | Found: | Copilot Chat metrics | Yes | Yes | Yes | | Fix: Replace 'with partial support for some adoption metrics and Copilot Chat metrics' with 'with partial support for some adoption metrics; Copilot Chat metrics are listed as supported'. The GCC-H column at https://learn.microsoft.com/viva/insights/advanced/setup-maint/supported-environments now says Yes for Copilot Chat metrics. | Source: https://learn.microsoft.com/viva/insights/advanced/setup-maint/supported-environments
+These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
+- [contradicted, minor] Governance guidance: After rollout, first bullet / consistency: The checklist tells readers to review Viva Insights Administrator role holders, but the controls table has no role-assignment row. | Found: Review who holds access to the web app and who holds the Viva Insights Administrator role. The table contains only web-app access and minimum group size controls. | Fix: Narrow the checklist bullet to 'Review who holds access to the web app.' This removes the unmatched role-control directive without adding a control row.
 -->

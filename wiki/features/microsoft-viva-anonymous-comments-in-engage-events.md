@@ -49,6 +49,9 @@ sources:
   - title: "Use the Microsoft Graph API to work with Viva Engage"
     url: "https://learn.microsoft.com/graph/api/resources/engagement-api-overview"
     kind: "learn"
+  - title: "Use Microsoft Teams administrator roles to manage Teams"
+    url: "https://learn.microsoft.com/microsoftteams/using-admin-roles"
+    kind: "learn"
 videos: []
 related: ["microsoft-viva-engage-event-broadcast-meetings-and-custom-events-with-moderated-feed-annoy","ediscovery","meeting-policy"]
 controls:
@@ -78,26 +81,30 @@ controls:
     note: "Off by default; an Engage admin turns it on. Microsoft does not document whether it covers comments in event feeds."
 confidence: "medium"
 created: "2026-12-01"
-updated: "2026-12-01"
+updated: "2026-12-02"
 roadmapModified: "2026-04-10T21:45:06"
 changes:
   - date: "2026-12-01"
     note: "New briefing: anonymous comments in Viva Engage events, the organiser-only choice, eDiscovery and reporting implications, and the controls Microsoft documents nearby."
   - date: "2026-12-01"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 2 of 51 statements contradicted, 2 unconfirmed; taken offline until corrected"
-version: 1
+  - date: "2026-12-02"
+    note: "Corrected: no longer calls licensing above 10,000 attendees unpublished; removed unsupported attendance and automation statements; narrowed the moderation checklist step; cited the Teams admin roles page."
+  - date: "2026-12-02"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 62 statements confirmed"
+version: 2
 verification:
-  status: "held"
-  date: "2026-12-01"
-  version: 1
+  status: "verified"
+  date: "2026-12-02"
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 51
-  confirmed: 47
-  unconfirmed: 2
-  contradicted: 2
-  attempts: 1
-  hash: "6ec47df2af6179a44d876d721eb8a899"
+  claims: 62
+  confirmed: 62
+  unconfirmed: 0
+  contradicted: 0
+  attempts: 0
+  hash: "23982eba259d5755c06aef1ba3cff669"
 ---
 
 ## What's changing
@@ -125,11 +132,11 @@ The option reaches users only when an organiser turns it on for an event, accord
 
 **Security & identity**
 
-- No change to who can attend: the roadmap describes a posting option for people already in the event, not a change to event access.
+- Posting choice: the roadmap describes anonymous comments during Engage events.
 
 **Autonomy & actions**
 
-- No change: the feature adds no automated action. People post, and organisers can moderate.
+- People post, and organisers can moderate.
 
 **Change & support**
 
@@ -140,7 +147,7 @@ The option reaches users only when an organiser turns it on for an event, accord
 
 Microsoft's [April 2026 Viva Engage blog](https://techcommunity.microsoft.com/blog/viva_engage_blog/effective-engaging-events-in-communities-and-storylines/4511727) says the new event features, which include optional anonymous posting in the event feed, are available to all Microsoft 365 commercial customers with access to Engage and Teams, and that no premium licence is required for events up to 10,000 attendees. Access to Engage itself follows the [Viva Engage setup requirements](https://learn.microsoft.com/viva/engage/setup): if Viva Engage licensing is not enforced, users can still reach the Viva Engage Core experience; if it is, each user needs a Microsoft 365 licence and a Viva Engage Core Service Plan.
 
-No meter is documented for anonymous comments at the time of writing (December 2026). The known cost is time: agreeing which events may allow anonymity, briefing organisers on moderation, and setting up reporting. What applies to events above 10,000 attendees is not yet published.
+No meter is documented for anonymous comments at the time of writing (December 2026). The known cost is time: agreeing which events may allow anonymity, briefing organisers on moderation, and setting up reporting. The April 2026 Engage blog limits its no-premium-licence assurance to events up to 10,000 attendees.
 
 ## Scope
 
@@ -160,7 +167,7 @@ No meter is documented for anonymous comments at the time of writing (December 2
 
 ### At rollout
 
-- Brief organisers of large events to turn on moderation in the event feed when they allow anonymous comments, and to name moderators.
+- Brief organisers of large events who allow anonymous comments to name moderators.
 - Run a test event with anonymous comments on, and record what the organiser, attendees and an eDiscovery search in Microsoft Purview show for an anonymous comment.
 
 ### After rollout
@@ -193,21 +200,9 @@ The Teams meeting policy **Q&A** setting is documented for Q&A in Teams meetings
 - Can an Engage admin or eDiscovery manager recover the author of an anonymous event comment, or is the identity not kept anywhere searchable? Watch the Viva Engage eDiscovery documentation.
 - Does the Teams meeting policy **Q&A** setting govern the feed of events created in Viva Engage?
 - Does **Report conversations** cover event feed comments, and what does the report email show as the author of an anonymous one?
-- Which licence applies to Engage events above 10,000 attendees?
 
 <!-- rationale
 risk: Medium. The roadmap says anonymous comments are fully anonymous in compliance systems as well as on screen, and Microsoft Learn documents no admin setting for the option; organisers turn it on per event.
 cost: None. Microsoft's April 2026 Viva Engage blog says the new event features, including optional anonymous posting, need no premium licence for events up to 10,000 attendees.
 impact: Medium. Event organisers and the attendees of events where an organiser turns anonymous comments on notice it; compliance and HR teams notice when an anonymous comment needs investigating.
--->
-
-<!-- verifier-findings (2026-12-01, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] Cost and licensing; Open questions: licence above 10,000 attendees / absence: What licensing applies to Engage events above 10,000 attendees is not yet published. | Found: After April 1, 2026, when your Teams Premium term expires, events with capabilities to engage with audiences that have more than 3,000 attendees and view-only events with more than 10,000 attendees require an Attendee Capacity Pack sized to the desired attendee capacity. | Fix: Replace 'What applies to events above 10,000 attendees is not yet published' with 'The April 2026 Engage blog limits its no-premium-licence assurance to events up to 10,000 attendees.' Remove the open question asserting an unpublished licence above that size. The blog describes these as Teams events wrapped with Engage, and Microsoft publishes Teams event capacity licensing at https://learn.microsoft.com/microsoftteams/events-licensing; do not describe that licensing as unpublished. | Source: https://learn.microsoft.com/microsoftteams/events-licensing
-- [unsupported, major] Risk assessment: Security & identity / behaviour: The feature makes no change to who can attend events. | Found: Searched: 'Viva Engage events anonymous comments admin setting QnAEngagementMode eDiscovery report conversations'; '"Viva Engage" "anonymous comments"'. Read roadmap and April Engage blog; they describe anonymous posting but do not state attendance access is unchanged. | Fix: Replace the bullet with 'Posting choice: the roadmap describes anonymous comments during Engage events.' It does not establish an unchanged event-attendance model.
-- [unsupported, major] Risk assessment: Autonomy & actions / behaviour: The feature adds no automated action. | Found: Searched: '"Viva Engage" "anonymous comments"'; 'Viva Engage event feed anonymous comments report conversation author eDiscovery'. Read roadmap and April Engage blog; neither explicitly establishes the absence of all automated actions. | Fix: Remove 'No change: the feature adds no automated action.' Retain 'People post, and organisers can moderate', which the roadmap and April 2026 blog support.
-These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Scope: Roles / role: A Teams administrator can manage Teams meeting policies. | Found: Teams Administrator ... Everything in the Microsoft Teams admin center and associated PowerShell controls, including: ... Manage meetings, including meeting policies, configurations, and conference bridges. | Fix: Add https://learn.microsoft.com/microsoftteams/using-admin-roles to sources for the Teams Administrator role claim. | Source: https://learn.microsoft.com/microsoftteams/using-admin-roles
-- [contradicted, minor] Governance guidance: At rollout; Governance controls / consistency: Every control the governance checklist tells readers to configure appears in the controls table. | Found: Brief organisers of large events to turn on moderation in the event feed ... Controls table: anonymous-comment admin availability; Teams Q&A policy; Report conversations. | Fix: The 'At rollout' instruction to turn on event-feed moderation has no corresponding control row. Remove 'to turn on moderation in the event feed' from that checklist bullet; retain the advice to brief organisers and name moderators.
 -->

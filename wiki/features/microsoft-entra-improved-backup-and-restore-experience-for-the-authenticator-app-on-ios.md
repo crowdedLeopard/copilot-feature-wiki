@@ -76,15 +76,17 @@ changes:
     note: "Corrected: passkey advice for a restored work account now includes Learn's note that a passkey in a synced credential manager might not need re-creating; removed the inference that no organisational credential moves to iCloud."
   - date: "2026-11-25"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 62 statements confirmed"
+  - date: "2026-12-02"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 61 statements not yet confirmed"
 version: 3
 verification:
-  status: "verified"
-  date: "2026-11-25"
+  status: "verified-with-gaps"
+  date: "2026-12-02"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 62
-  confirmed: 62
+  claims: 61
+  confirmed: 61
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -176,4 +178,10 @@ Intune has iOS/iPadOS device restriction settings named **Block iCloud backup** 
 risk: Low. Backup is a user-side iCloud setting, and for work or school accounts Learn says only the account name is restored.
 cost: Low. The only cost shown is admin and help desk time for users who must sign in again on a new phone; a licence or meter for this feature is not yet published.
 impact: Low. Only users who turn on the iCloud backup and then change iPhone notice it, and nothing is documented as changing for anyone else.
+-->
+
+<!-- verifier-findings (2026-12-02, verified-with-gaps; checked by gpt-6.1-sol)
+The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
+- [supported, minor] What's changing / behaviour: TOTP means time-based one-time passcodes. | Found: time-based one-time passcodes (TOTP) | Fix: Add https://learn.microsoft.com/entra/identity/authentication/concept-authentication-authenticator-app to sources to support the expansion of TOTP. | Source: https://learn.microsoft.com/entra/identity/authentication/concept-authentication-authenticator-app
 -->

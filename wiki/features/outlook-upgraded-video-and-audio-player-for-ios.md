@@ -53,31 +53,35 @@ controls:
     ui:
       surface: "Microsoft 365 Apps admin center"
       path: "Customization > Policy Management > policy configuration > Policies > Preview and playback a video from within supported Microsoft 365 applications"
-      docs: "https://learn.microsoft.com/microsoft-365-apps/admin-center/overview-cloud-policy"
+      docs: "https://learn.microsoft.com/microsoft-365-apps/outlook/message-body/embed-playback-videos-in-outlook-and-loop"
     api: null
     note: "Disabling it also stops video embedding and playback in Loop, Word, PowerPoint and Viva Engage. Not documented as governing this player, audio or attachments. Office Apps Administrator recommended."
 confidence: "low"
 created: "2026-12-01"
-updated: "2026-12-01"
+updated: "2026-12-02"
 roadmapModified: "2026-04-08T23:00:03"
 changes:
   - date: "2026-12-01"
     note: "New briefing: roadmap-only item; no admin switch documented, with the Cloud Policy video playback setting noted as the nearest existing control."
   - date: "2026-12-01"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 48 statements contradicted, 1 unconfirmed; taken offline until corrected"
-version: 1
+  - date: "2026-12-02"
+    note: "Corrected the opening of Why it matters so it no longer says data access is unchanged, and linked the Cloud Policy video setting to the Embed and play back videos page that names it."
+  - date: "2026-12-02"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 54 statements confirmed"
+version: 2
 verification:
-  status: "held"
-  date: "2026-12-01"
-  version: 1
+  status: "verified"
+  date: "2026-12-02"
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 48
-  confirmed: 46
-  unconfirmed: 1
-  contradicted: 1
-  attempts: 1
-  hash: "4abf62cc81b1367275533d50e2667b3b"
+  claims: 54
+  confirmed: 54
+  unconfirmed: 0
+  contradicted: 0
+  attempts: 0
+  hash: "ccac158312465ddcba0ab7d44f38801b"
 ---
 
 ## What's changing
@@ -90,7 +94,7 @@ The roadmap record shows the item as **In development**, with a General Availabi
 
 ## Why it matters
 
-This is a change to how users play media, not a change to what data Outlook can reach, so the work for administrators is communication and a short test. Microsoft has not stated what happens on arrival. The Outlook mobile release notes say the apps are updated weekly and that features are often rolled out over a period of time, so plan for some iPhone users to see the new player before others and for questions to reach the service desk unannounced.
+The roadmap describes a change to how users play media and does not describe any new data access, so plan for communication and a short test. Microsoft has not stated what happens on arrival. The Outlook mobile release notes say the apps are updated weekly and that features are often rolled out over a period of time, so plan for some iPhone users to see the new player before others and for questions to reach the service desk unannounced.
 
 The one point that could matter for data handling is protected media. Today, iOS's native preview does not open rights-protected attachments, which sends users to the Office apps. If the new player handles these files differently, the place where protected media is opened changes. Check this on a test device before treating the change as cosmetic.
 
@@ -149,7 +153,7 @@ The one point that could matter for data handling is protected media. Today, iOS
 <thead><tr><th>Control</th><th>Admin UI</th><th>API and automation</th></tr></thead>
 <tbody>
 <tr><td data-label="Control"><strong>Tenant-wide switch for the upgraded video and audio player in Outlook for iOS</strong><br><small>Tenant</small><br><small class="controls__note">Microsoft Learn documents no switch for this player at the time of writing (December 2026).</small></td><td data-label="Admin UI"><em class="controls__gap">Not yet documented</em></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
-<tr><td data-label="Control"><strong>Whether users can embed and play back OneDrive and SharePoint videos in Microsoft 365 apps (existing control)</strong><br><small>Group</small><br><small class="controls__note">Disabling it also stops video embedding and playback in Loop, Word, PowerPoint and Viva Engage. Not documented as governing this player, audio or attachments. Office Apps Administrator recommended.</small></td><td data-label="Admin UI"><strong>Microsoft 365 Apps admin center</strong><br>Customization › Policy Management › policy configuration › Policies › Preview and playback a video from within supported Microsoft 365 applications <a href="https://learn.microsoft.com/microsoft-365-apps/admin-center/overview-cloud-policy" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
+<tr><td data-label="Control"><strong>Whether users can embed and play back OneDrive and SharePoint videos in Microsoft 365 apps (existing control)</strong><br><small>Group</small><br><small class="controls__note">Disabling it also stops video embedding and playback in Loop, Word, PowerPoint and Viva Engage. Not documented as governing this player, audio or attachments. Office Apps Administrator recommended.</small></td><td data-label="Admin UI"><strong>Microsoft 365 Apps admin center</strong><br>Customization › Policy Management › policy configuration › Policies › Preview and playback a video from within supported Microsoft 365 applications <a href="https://learn.microsoft.com/microsoft-365-apps/outlook/message-body/embed-playback-videos-in-outlook-and-loop" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
 </tbody>
 </table>
 
@@ -168,11 +172,4 @@ The Cloud Policy setting is listed as the nearest existing control. Its page app
 risk: Low. The roadmap describes a new player for files users already preview in Outlook for iOS, with no new data source, permission or automated action.
 cost: Low. No separate licence or charge is published for the player; the known cost is telling users and the service desk, and testing it on iPhones.
 impact: Medium. Outlook for iOS users notice new playback controls when they open video or audio files; the record lists no other platform.
--->
-
-<!-- verifier-findings (2026-12-01, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, major] Why it matters / behaviour: The player upgrade does not change what data Outlook can reach. | Found: Searched: 'Outlook iOS upgraded video audio player prerequisites administrator role permissions data access'; read roadmap, Outlook mobile FAQ and embedded-video documentation; none states that this upgrade leaves data access unchanged. | Fix: Replace the first sentence with: 'The roadmap describes a change to how users play media and does not describe any new data access, so plan for communication and a short test.'
-- [contradicted, blocker] controls[1].ui.docs; Governance controls table: Learn link / admin-path: The linked Cloud Policy overview documents the named video's setting, the control-specific final step of this path. | Found: On the Configure Settings page, select the policies that you want to include in the policy configuration. You can search for the policy by name, or you can create a custom filter. | Fix: Change controls[1].ui.docs and the corresponding rendered table link to https://learn.microsoft.com/microsoft-365-apps/outlook/message-body/embed-playback-videos-in-outlook-and-loop, whose 'Limiting who can use the feature' section names 'Preview and playback a video from within supported Microsoft 365 applications'. Keep the Cloud Policy overview in sources for the route into the policy configuration. | Source: https://learn.microsoft.com/microsoft-365-apps/admin-center/overview-cloud-policy
 -->

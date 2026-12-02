@@ -9,7 +9,7 @@ status: "in-development"
 releasePhase: ["General Availability","Preview"]
 clouds: ["Worldwide (Standard Multi-Tenant)"]
 platforms: ["Web"]
-targetDate: "November CY2026"
+targetDate: "December CY2026"
 previewDate: "September CY2026"
 risk: "high"
 cost: "variable"
@@ -40,17 +40,29 @@ sources:
   - title: "Grant tenant-wide admin consent to an application"
     url: "https://learn.microsoft.com/entra/identity/enterprise-apps/grant-admin-consent"
     kind: "learn"
-  - title: "Work IQ access to real-time meeting transcripts (Teams admin center)"
-    url: "https://learn.microsoft.com/microsoftteams/meeting-transcript-api-access#manage-work-iq-access-to-real-time-transcripts"
+  - title: "Work IQ real-time transcripts developer guide (preview)"
+    url: "https://learn.microsoft.com/microsoft-365/copilot/extensibility/work-iq/real-time-transcripts"
+    kind: "learn"
+  - title: "Migrate agentic retrieval workflows to Work IQ MCP"
+    url: "https://learn.microsoft.com/microsoft-365/copilot/extensibility/work-iq/mcp/migrate-retrieval-api#prepare-work-iq"
+    kind: "learn"
+  - title: "Admins - Manage transcription and captions for Teams meetings"
+    url: "https://learn.microsoft.com/microsoftteams/meeting-transcription-captions#meetings"
     kind: "learn"
   - title: "Transcription allowed in the meeting policy (Teams admin center)"
     url: "https://learn.microsoft.com/microsoftteams/copilot-teams-transcription#manage-copilot-for-teams-meetings-and-events"
+    kind: "learn"
+  - title: "Work IQ access to real-time meeting transcripts (Teams admin center)"
+    url: "https://learn.microsoft.com/microsoftteams/meeting-transcript-api-access#manage-work-iq-access-to-real-time-transcripts"
+    kind: "learn"
+  - title: "Which apps may read transcripts (Microsoft Entra admin center)"
+    url: "https://learn.microsoft.com/entra/identity/enterprise-apps/grant-admin-consent#grant-admin-consent-in-app-registrations-pane"
     kind: "learn"
   - title: "Transcription allowed in the meeting policy (PowerShell)"
     url: "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmeetingpolicy"
     kind: "learn"
 videos: []
-related: ["microsoft-teams-tenant-policy-controls-who-can-record-and-transcribe","microsoft-teams-automatic-recording-and-transcription-choices-align-with-admin-policies","work-iq-a2a-and-mcp-long-running-tasks"]
+related: ["microsoft-teams-work-iq-real-time-transcription-for-meetings-and-calls","work-iq","meeting-transcripts"]
 controls:
   - governs: "Work IQ access to real-time meeting transcripts"
     scope: "tenant"
@@ -67,27 +79,27 @@ controls:
     scope: "app"
     ui:
       surface: "Microsoft Entra admin center"
-      path: "Entra ID > App registrations > app > API permissions"
-      docs: "https://learn.microsoft.com/entra/identity-platform/quickstart-configure-app-access-web-apis"
+      path: "Entra ID > App registrations > All applications > app > Manage > API permissions > Grant admin consent"
+      docs: "https://learn.microsoft.com/entra/identity/enterprise-apps/grant-admin-consent#grant-admin-consent-in-app-registrations-pane"
     api:
       kind: "graph"
-      call: "POST https://graph.microsoft.com/v1.0/oauth2PermissionGrants with body clientId, consentType (AllPrincipals), resourceId, scope"
+      call: "POST https://graph.microsoft.com/v1.0/oauth2PermissionGrants"
       docs: "https://learn.microsoft.com/entra/identity/enterprise-apps/grant-admin-consent"
-    note: "General Entra consent route for apps registered in the tenant. Permissions granted programmatically are not subject to review or confirmation and take effect immediately."
+    note: "Entra consent route for apps registered in the tenant. The request body sets clientId, consentType (AllPrincipals), resourceId and scope. Programmatic grants are not subject to review or confirmation and take effect immediately."
   - governs: "Transcription allowed in the meeting policy"
     scope: "user"
     ui:
       surface: "Teams admin center"
-      path: "Meetings > Meeting policies > policy > Recording & transcription"
-      docs: "https://learn.microsoft.com/microsoftteams/copilot-teams-transcription#manage-copilot-for-teams-meetings-and-events"
+      path: "Meetings > Meeting policies > policy > Recording & transcription > Transcription"
+      docs: "https://learn.microsoft.com/microsoftteams/meeting-transcription-captions#meetings"
     api:
       kind: "powershell"
       call: "Set-CsTeamsMeetingPolicy -Identity <policy> -AllowTranscription $true"
       docs: "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmeetingpolicy"
 confidence: "high"
 created: "2026-11-15"
-updated: "2026-11-16"
-roadmapModified: "2026-10-19T23:15:15"
+updated: "2026-12-02"
+roadmapModified: "2026-12-01T23:59:32"
 changes:
   - date: "2026-11-15"
     note: "New briefing: Work IQ real-time Teams transcripts, with setting effective 14 November 2026."
@@ -107,28 +119,32 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 53 statements not yet confirmed"
   - date: "2026-11-30"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 47 statements not yet confirmed"
-version: 4
+  - date: "2026-12-02"
+    note: "Corrected after the check: noted the public preview label, added the Work IQ API spending-policy step, completed the Entra and Teams transcription paths, trimmed the Graph call to its endpoint, and updated the general availability target to December 2026."
+  - date: "2026-12-02"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 48 statements confirmed"
+version: 5
 verification:
-  status: "verified-with-gaps"
-  date: "2026-11-30"
-  version: 4
+  status: "verified"
+  date: "2026-12-02"
+  version: 5
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 47
-  confirmed: 47
+  claims: 48
+  confirmed: 48
   unconfirmed: 0
   contradicted: 0
   attempts: 0
-  hash: "d3c23a3bff6367f79cb9b6437eb59517"
+  hash: "0f667ef1a9aff35d4026c894cc40d3f8"
 ---
 
 ## What's changing
 
-Work IQ lets agents and apps, including ones an organisation builds, receive the transcript of a Teams meeting or call while it is in progress. The roadmap describes it as access to meeting transcripts in real time for assistance and insights.
+Work IQ lets agents and apps, including ones an organisation builds, receive the transcript of a Teams meeting or call while it is in progress. The roadmap describes it as access to meeting transcripts in real time for assistance and insights. The [Work IQ real-time transcripts developer guide](https://learn.microsoft.com/microsoft-365/copilot/extensibility/work-iq/real-time-transcripts) currently labels the capability public preview; features, schemas and payload fields can change before general availability.
 
 Learn states a separate **Work IQ access** setting controls this. It is independent of Microsoft Graph access and is off by default. Turning it on does not start transcription, and an app only receives a transcript if AI is allowed in the meeting, transcription is running, the app acts for a signed-in user with the right Entra permissions, and Work IQ is enabled for that organisation.
 
-Learn says Work IQ access takes effect on 14 November 2026. The roadmap shows a preview from September 2026 and general availability targeted for November 2026.
+Learn says Work IQ access takes effect on 14 November 2026. The roadmap shows a preview from September 2026 and general availability targeted for December 2026.
 
 ## Why it matters
 
@@ -153,7 +169,7 @@ Because the organiser's organisation decides, external meetings may behave diffe
 
 ## Cost and licensing
 
-No separate transcript-specific licence or rate is documented as of November 2026. Learn states Work IQ uses consumption billing with no separate spending policy required ([Work IQ in Copilot Studio](https://learn.microsoft.com/microsoft-copilot-studio/agents-experience/add-work-iq)). Enabling Work IQ requires a usage-based billing plan in Copilot Studio with the user assigned to the plan ([Enable your tenant for Work IQ](https://learn.microsoft.com/microsoft-365/copilot/extensibility/work-iq/enable-work-iq)). Teams transcription must already be available for the meeting.
+No separate transcript-specific licence or rate is documented as of November 2026. Learn states Work IQ uses consumption billing ([Work IQ in Copilot Studio](https://learn.microsoft.com/microsoft-copilot-studio/agents-experience/add-work-iq)). For Work IQ in Copilot Studio, Learn says a separate spending policy is not required. For direct Work IQ API integrations, Microsoft's migration guide instructs administrators to assign users to a spending policy that includes Work IQ API ([Migrate agentic retrieval workflows to Work IQ MCP](https://learn.microsoft.com/microsoft-365/copilot/extensibility/work-iq/mcp/migrate-retrieval-api#prepare-work-iq)). Enabling Work IQ requires a usage-based billing plan in Copilot Studio with the user assigned to the plan ([Enable your tenant for Work IQ](https://learn.microsoft.com/microsoft-365/copilot/extensibility/work-iq/enable-work-iq)). Teams transcription must already be available for the meeting.
 
 ## Scope
 
@@ -184,12 +200,12 @@ Teams meetings and calls in the Worldwide cloud, on the web per the roadmap. The
 <thead><tr><th>Control</th><th>Admin UI</th><th>API and automation</th></tr></thead>
 <tbody>
 <tr><td data-label="Control"><strong>Work IQ access to real-time meeting transcripts</strong><br><small>Tenant</small><br><small class="controls__note">Off by default. Needs the latest Teams PowerShell module.</small></td><td data-label="Admin UI"><strong>Teams admin center</strong><br>Meetings › Meeting settings › Transcript API access › WorkIQ access <a href="https://learn.microsoft.com/microsoftteams/meeting-transcript-api-access#manage-work-iq-access-to-real-time-transcripts" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-CsTeamsMeetingConfiguration -Identity Global -EnableWorkIQTranscriptAccess $true</code> <a href="https://learn.microsoft.com/microsoftteams/meeting-transcript-api-access#manage-work-iq-access-to-real-time-transcripts" rel="noopener" class="controls__docs">Learn</a></td></tr>
-<tr><td data-label="Control"><strong>Which apps may read transcripts</strong><br><small>App</small><br><small class="controls__note">General Entra consent route for apps registered in the tenant. Permissions granted programmatically are not subject to review or confirmation and take effect immediately.</small></td><td data-label="Admin UI"><strong>Microsoft Entra admin center</strong><br>Entra ID › App registrations › app › API permissions <a href="https://learn.microsoft.com/entra/identity-platform/quickstart-configure-app-access-web-apis" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>Microsoft Graph</strong><br><code>POST https://graph.microsoft.com/v1.0/oauth2PermissionGrants with body clientId, consentType (AllPrincipals), resourceId, scope</code> <a href="https://learn.microsoft.com/entra/identity/enterprise-apps/grant-admin-consent" rel="noopener" class="controls__docs">Learn</a></td></tr>
-<tr><td data-label="Control"><strong>Transcription allowed in the meeting policy</strong><br><small>User</small></td><td data-label="Admin UI"><strong>Teams admin center</strong><br>Meetings › Meeting policies › policy › Recording &amp; transcription <a href="https://learn.microsoft.com/microsoftteams/copilot-teams-transcription#manage-copilot-for-teams-meetings-and-events" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-CsTeamsMeetingPolicy -Identity &lt;policy&gt; -AllowTranscription $true</code> <a href="https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmeetingpolicy" rel="noopener" class="controls__docs">Learn</a></td></tr>
+<tr><td data-label="Control"><strong>Which apps may read transcripts</strong><br><small>App</small><br><small class="controls__note">Entra consent route for apps registered in the tenant. The request body sets clientId, consentType (AllPrincipals), resourceId and scope. Programmatic grants are not subject to review or confirmation and take effect immediately.</small></td><td data-label="Admin UI"><strong>Microsoft Entra admin center</strong><br>Entra ID › App registrations › All applications › app › Manage › API permissions › Grant admin consent <a href="https://learn.microsoft.com/entra/identity/enterprise-apps/grant-admin-consent#grant-admin-consent-in-app-registrations-pane" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>Microsoft Graph</strong><br><code>POST https://graph.microsoft.com/v1.0/oauth2PermissionGrants</code> <a href="https://learn.microsoft.com/entra/identity/enterprise-apps/grant-admin-consent" rel="noopener" class="controls__docs">Learn</a></td></tr>
+<tr><td data-label="Control"><strong>Transcription allowed in the meeting policy</strong><br><small>User</small></td><td data-label="Admin UI"><strong>Teams admin center</strong><br>Meetings › Meeting policies › policy › Recording &amp; transcription › Transcription <a href="https://learn.microsoft.com/microsoftteams/meeting-transcription-captions#meetings" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-CsTeamsMeetingPolicy -Identity &lt;policy&gt; -AllowTranscription $true</code> <a href="https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmeetingpolicy" rel="noopener" class="controls__docs">Learn</a></td></tr>
 </tbody>
 </table>
 
-The tenant toggle is a single switch with no per-group scoping; the per-app boundary is Entra API permissions and the required consent. For apps registered in your tenant, the table gives the App registrations route; for other enterprise apps, [Grant tenant-wide admin consent](https://learn.microsoft.com/entra/identity/enterprise-apps/grant-admin-consent) gives Entra ID > Enterprise apps > All applications > app > Security > Permissions. When using the Graph call, set the resource service principal and delegated scopes to those the app needs; the sample scopes on that page are not Work IQ permissions. Allow AI in all meetings must also be on for transcripts to flow. The cmdlet reference for the configuration object is [Set-CsTeamsMeetingConfiguration](https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmeetingconfiguration).
+The tenant toggle is a single switch with no per-group scoping; the per-app boundary is Entra API permissions and the required consent. For apps registered in your tenant, the table gives the App registrations route; for other enterprise apps, [Grant tenant-wide admin consent](https://learn.microsoft.com/entra/identity/enterprise-apps/grant-admin-consent) gives Entra ID > Enterprise apps > All applications > app > Security > Permissions > Grant admin consent. When using the Graph call, set the resource service principal and delegated scopes to those the app needs; the sample scopes on that page are not Work IQ permissions. Allow AI in all meetings must also be on for transcripts to flow. The cmdlet reference for the configuration object is [Set-CsTeamsMeetingConfiguration](https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmeetingconfiguration).
 
 ## Open questions
 
@@ -202,15 +218,4 @@ The tenant toggle is a single switch with no per-group scoping; the per-app boun
 risk: High. Live transcripts can contain sensitive spoken content and speaker names, and the setting takes effect on 14 November 2026, with organiser-tenant rules deciding access.
 cost: Variable. No separate transcript-specific licence or rate is documented as of November 2026; Work IQ uses consumption billing, so agents consuming transcripts may use Copilot Credits.
 impact: Medium. Meeting participants are affected indirectly; admins and app owners must act.
--->
-
-<!-- verifier-findings (2026-11-30, verified-with-gaps; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] title; summary; What's changing; Scope / behaviour: Work IQ lets apps and agents, including an organisation's own, receive Teams meeting or call transcripts during the meeting or call. | Found: Work IQ lets agents and apps, including ones your organization builds, receive the transcript of a Teams meeting or call while it's in progress. | Fix: Add: 'The Work IQ real-time transcripts developer guide currently labels the capability public preview; features, schemas and payload fields can change before general availability.' Cite and add to sources https://learn.microsoft.com/microsoft-365/copilot/extensibility/work-iq/real-time-transcripts, which states 'Work IQ real-time transcripts are available in public preview.' Retain the roadmap status and target as separate roadmap facts. | Source: https://learn.microsoft.com/microsoftteams/meeting-transcript-api-access
-- [supported, minor] Cost and licensing / cost: Learn states a separate spending policy is not required for Work IQ. | Found: Work IQ uses consumption billing. A separate spending policy isn't required for Work IQ. | Fix: Replace the spending-policy clause with: 'For Work IQ in Copilot Studio, Learn says a separate spending policy is not required. For direct Work IQ API integrations, Microsoft's migration guide instructs administrators to assign users to a spending policy that includes Work IQ API.' Cite and add to sources https://learn.microsoft.com/microsoft-365/copilot/extensibility/work-iq/mcp/migrate-retrieval-api#prepare-work-iq, which says 'assign the migration users to a spending policy that includes Work IQ API'. | Source: https://learn.microsoft.com/microsoft-copilot-studio/agents-experience/add-work-iq
-- [supported, minor] controls[1].ui; Governance controls table / admin-path: Microsoft Entra admin center > Entra ID > App registrations > app > API permissions reaches the app permissions page. | Found: Browse to Entra ID > App registrations, and then select your client application (not your web API). Select API permissions, then Add a permission and select My APIs in the sidebar. | Fix: Set ui.path and the rendered path to 'Entra ID > App registrations > All applications > app > Manage > API permissions > Grant admin consent'. Use the already-cited https://learn.microsoft.com/entra/identity/enterprise-apps/grant-admin-consent#grant-admin-consent-in-app-registrations-pane for ui.docs. The current path stops early on the correct page. | Source: https://learn.microsoft.com/entra/identity-platform/quickstart-configure-app-access-web-apis
-- [supported, minor] controls[1].api; Governance controls table / command: POST https://graph.microsoft.com/v1.0/oauth2PermissionGrants with clientId, consentType AllPrincipals, resourceId and scope grants delegated tenant-wide consent. | Found: POST https://graph.microsoft.com/v1.0/oauth2PermissionGrants Request body { "clientId": "00001111-aaaa-2222-bbbb-3333cccc4444", "consentType": "AllPrincipals", "resourceId": "a0a0a0a0-bbbb-cccc-dddd-e1e1e1e1e1e1", "scope": "User.Read.All Group.Read.All" } | Fix: Set api.call and the rendered call to 'POST https://graph.microsoft.com/v1.0/oauth2PermissionGrants'. Add to the note: 'The request body sets clientId, consentType (AllPrincipals), resourceId, and scope to grant delegated tenant-wide consent.' | Source: https://learn.microsoft.com/entra/identity/enterprise-apps/grant-admin-consent
-- [supported, minor] controls[2].ui; Governance controls table / admin-path: Teams admin center > Meetings > Meeting policies > policy > Recording & transcription reaches the transcription policy section. | Found: In the left navigation of the Teams admin center, go to Meetings > Meeting policies. Select an existing policy or create a new one. Go to the Recording & transcription section | Fix: Set ui.path and the rendered path to 'Meetings > Meeting policies > policy > Recording & transcription > Transcription'. Add https://learn.microsoft.com/microsoftteams/meeting-transcription-captions#meetings to sources and use it for ui.docs; it says 'Toggle Transcription On or Off'. Keep the existing Copilot source for the section heading. | Source: https://learn.microsoft.com/microsoftteams/copilot-teams-transcription#manage-copilot-for-teams-meetings-and-events
-- [supported, minor] Governance controls / enterprise-app path / admin-path: Entra ID > Enterprise apps > All applications > app > Security > Permissions reaches the enterprise app's permissions page. | Found: Browse to Entra ID > Enterprise apps > All applications. Enter the name of the existing application in the search box, and then select the application from the search results. Select Permissions under Security. | Fix: Complete the prose consent route as 'Entra ID > Enterprise apps > All applications > app > Security > Permissions > Grant admin consent'. The cited page gives Grant admin consent as the next control after reviewing permissions. | Source: https://learn.microsoft.com/entra/identity/enterprise-apps/grant-admin-consent
 -->

@@ -4,7 +4,7 @@ slug: "m365-copilot-copilot-in-excel-with-python-for-gcc-high"
 roadmapId: 489217
 topic: "m365-copilot"
 products: ["Microsoft 365 app","Microsoft Copilot (Microsoft 365)"]
-summary: "Microsoft plans Copilot in Excel with Python (Advanced Analysis) for GCC High on Mac. It is still in development and its licence and default are not yet published; admins should check how Copilot in Excel is governed on Macs now."
+summary: "Microsoft plans Copilot in Excel with Python (Advanced Analysis) for GCC High on Mac. It is still in development; its default and licensing details specific to it are not yet published. Admins should check how Copilot in Excel is governed on Macs now."
 status: "in-development"
 releasePhase: ["General Availability"]
 clouds: ["GCC High"]
@@ -17,8 +17,8 @@ impact: "medium"
 defaultState: "unknown"
 action: "review"
 licensing:
-  model: "unknown"
-  notes: "Microsoft 365 Copilot is available as an add-on in GCC High, and the service description says Edit with Copilot in Excel needs a Microsoft 365 Copilot licence. No page states which licence covers Copilot in Excel with Python in GCC High."
+  model: "included"
+  notes: "Microsoft 365 Copilot is available as an add-on in GCC High, and the service description says Edit with Copilot in Excel needs a Microsoft 365 Copilot licence. Licensing details specific to Copilot in Excel with Python in GCC High are not yet published."
 audiences: ["m365-admin","service-owner","security","end-user"]
 tags: ["excel","m365-copilot","macos","cloud-policy","microsoft-365-apps","privacy","gcc-high"]
 sources:
@@ -54,12 +54,15 @@ controls:
     ui:
       surface: "Microsoft 365 Apps admin center"
       path: "Customization > Policy Management > policy configuration > Choose the scope > Configure Settings > Allow the use of connected experiences in Office that analyze content"
-      docs: "https://learn.microsoft.com/microsoft-365-apps/admin-center/overview-cloud-policy"
+      docs: "https://learn.microsoft.com/microsoft-365-apps/privacy/mac-privacy-preferences"
     api: null
     note: "Broad: turning it off makes Copilot features unavailable in Excel, OneNote, Outlook, PowerPoint and Word. GCC High uses https://config.office365.us."
   - governs: "Whether connected experiences that analyse content, Copilot in Excel included, are available on a managed Mac"
     scope: "user"
-    ui: null
+    ui:
+      surface: "Microsoft 365 Apps admin center"
+      path: "Customization > Policy Management > policy configuration > Choose the scope > Configure Settings > Allow the use of connected experiences in Office that analyze content"
+      docs: "https://learn.microsoft.com/microsoft-365-apps/privacy/mac-privacy-preferences"
     api:
       kind: "other"
       call: "Preference domain com.microsoft.office, key OfficeExperiencesAnalyzingContentPreference set to FALSE"
@@ -72,26 +75,30 @@ controls:
     note: "Microsoft Learn documents no Python-specific Copilot setting at the time of writing (December 2026)."
 confidence: "medium"
 created: "2026-12-01"
-updated: "2026-12-01"
+updated: "2026-12-02"
 roadmapModified: "2025-11-06T00:00:20"
 changes:
   - date: "2026-12-01"
     note: "New briefing: Copilot in Excel with Python for GCC High on Mac, still in development past its June CY2025 target; licence and default not yet published."
   - date: "2026-12-01"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 40 statements contradicted, 1 unconfirmed; taken offline until corrected"
-version: 1
+  - date: "2026-12-02"
+    note: "Corrected the Cloud Policy rows: both now cite the Office for Mac privacy page that names the connected-experiences setting, and the Mac row gains its Cloud Policy path; licensing narrowed to the Python-specific gap."
+  - date: "2026-12-02"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 41 statements not yet confirmed"
+version: 2
 verification:
-  status: "held"
-  date: "2026-12-01"
-  version: 1
+  status: "verified-with-gaps"
+  date: "2026-12-02"
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 40
-  confirmed: 38
-  unconfirmed: 1
-  contradicted: 1
-  attempts: 1
-  hash: "f7857e750532011fa4aade1cd9bbf654"
+  claims: 41
+  confirmed: 41
+  unconfirmed: 0
+  contradicted: 0
+  attempts: 0
+  hash: "2e1a4c4ea859969ed69dbaed5a89e128"
 ---
 
 ## What's changing
@@ -124,7 +131,7 @@ Microsoft has not stated what happens on arrival. No source says existing behavi
 
 ## Cost and licensing
 
-The licence for Copilot in Excel with Python in GCC High is not yet published. What is published: Microsoft 365 Copilot is an add-on plan with specific licensing prerequisites (Microsoft 365 Copilot service description), and the [license options page](https://learn.microsoft.com/copilot/plan/copilot-license-options) says Microsoft Copilot is available as an add-on in GCC, GCC High and DoD for the eligible plans it lists. The service description also says a Microsoft 365 Copilot licence is required for Edit with Copilot in Word, Excel, PowerPoint and OneNote.
+Licensing details specific to Copilot in Excel with Python in GCC High are not yet published. What is published: Microsoft 365 Copilot is an add-on plan with specific licensing prerequisites (Microsoft 365 Copilot service description), and the [license options page](https://learn.microsoft.com/copilot/plan/copilot-license-options) says Microsoft Copilot is available as an add-on in GCC, GCC High and DoD for the eligible plans it lists. The service description also says a Microsoft 365 Copilot licence is required for Edit with Copilot in Word, Excel, PowerPoint and OneNote.
 
 No meter or usage-based charge is documented for this feature at the time of writing (December 2026). The known cost is admin time to review the Mac policy settings below.
 
@@ -133,7 +140,7 @@ No meter or usage-based charge is documented for this feature at the time of wri
 - **Cloud:** GCC High, as the roadmap record lists it.
 - **Platform:** Mac, per the record.
 - **Release phase:** General Availability, target June CY2025, status In development.
-- **Users and licences:** not yet published for this feature (see Cost and licensing).
+- **Users and licences:** licensing details specific to Copilot in Excel with Python in GCC High are not yet published (see Cost and licensing).
 - **Policy portal:** GCC High customers reach the Microsoft 365 Apps admin center for Cloud Policy at https://config.office365.us.
 - **Prerequisites:** none published for the GCC High release.
 
@@ -159,8 +166,8 @@ No meter or usage-based charge is documented for this feature at the time of wri
 <table class="controls">
 <thead><tr><th>Control</th><th>Admin UI</th><th>API and automation</th></tr></thead>
 <tbody>
-<tr><td data-label="Control"><strong>Whether Copilot features and Python in Excel are available to users, by group, via Cloud Policy</strong><br><small>Group</small><br><small class="controls__note">Broad: turning it off makes Copilot features unavailable in Excel, OneNote, Outlook, PowerPoint and Word. GCC High uses https://config.office365.us.</small></td><td data-label="Admin UI"><strong>Microsoft 365 Apps admin center</strong><br>Customization › Policy Management › policy configuration › Choose the scope › Configure Settings › Allow the use of connected experiences in Office that analyze content <a href="https://learn.microsoft.com/microsoft-365-apps/admin-center/overview-cloud-policy" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
-<tr><td data-label="Control"><strong>Whether connected experiences that analyse content, Copilot in Excel included, are available on a managed Mac</strong><br><small>User</small><br><small class="controls__note">Set with the defaults command or enforced by configuration profile or MDM; when enforced, users cannot change it.</small></td><td data-label="Admin UI"><em class="controls__gap">Not yet documented</em></td><td data-label="API and automation"><strong>API</strong><br><code>Preference domain com.microsoft.office, key OfficeExperiencesAnalyzingContentPreference set to FALSE</code> <a href="https://learn.microsoft.com/microsoft-365-apps/privacy/mac-privacy-preferences" rel="noopener" class="controls__docs">Learn</a></td></tr>
+<tr><td data-label="Control"><strong>Whether Copilot features and Python in Excel are available to users, by group, via Cloud Policy</strong><br><small>Group</small><br><small class="controls__note">Broad: turning it off makes Copilot features unavailable in Excel, OneNote, Outlook, PowerPoint and Word. GCC High uses https://config.office365.us.</small></td><td data-label="Admin UI"><strong>Microsoft 365 Apps admin center</strong><br>Customization › Policy Management › policy configuration › Choose the scope › Configure Settings › Allow the use of connected experiences in Office that analyze content <a href="https://learn.microsoft.com/microsoft-365-apps/privacy/mac-privacy-preferences" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
+<tr><td data-label="Control"><strong>Whether connected experiences that analyse content, Copilot in Excel included, are available on a managed Mac</strong><br><small>User</small><br><small class="controls__note">Set with the defaults command or enforced by configuration profile or MDM; when enforced, users cannot change it.</small></td><td data-label="Admin UI"><strong>Microsoft 365 Apps admin center</strong><br>Customization › Policy Management › policy configuration › Choose the scope › Configure Settings › Allow the use of connected experiences in Office that analyze content <a href="https://learn.microsoft.com/microsoft-365-apps/privacy/mac-privacy-preferences" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>API</strong><br><code>Preference domain com.microsoft.office, key OfficeExperiencesAnalyzingContentPreference set to FALSE</code> <a href="https://learn.microsoft.com/microsoft-365-apps/privacy/mac-privacy-preferences" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>A setting that turns off Copilot in Excel with Python on its own</strong><br><small>Tenant</small><br><small class="controls__note">Microsoft Learn documents no Python-specific Copilot setting at the time of writing (December 2026).</small></td><td data-label="Admin UI"><em class="controls__gap">Not yet documented</em></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
 </tbody>
 </table>
@@ -177,15 +184,12 @@ The connected-experiences setting is broad. On Mac, setting OfficeExperiencesAna
 
 <!-- rationale
 risk: Medium. Copilot would write and run Python against workbook data. The documented admin lever, the connected-experiences privacy control, switches off Copilot features in Excel as a whole, not Python on its own.
-cost: Low. The only cost the sources show is admin time; the licence for this feature in GCC High is not yet published, although Microsoft 365 Copilot itself is sold there as an add-on.
+cost: Low. The only cost the sources show is admin time; licensing details specific to Copilot in Excel with Python in GCC High are not yet published, although Microsoft 365 Copilot itself is sold there as an add-on.
 impact: Medium. Analysts and other Excel users on Mac in a GCC High tenant would notice; administrators of Mac fleets need to know which policy governs it.
 -->
 
-<!-- verifier-findings (2026-12-01, held; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-02, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, blocker] controls[0].ui; Governance controls: first row / admin-path: The linked Cloud Policy overview documents the route through Configure Settings to Allow the use of connected experiences in Office that analyze content. | Found: Searched: 'Cloud Policy service Microsoft Graph API configure connected experiences analyze content'; opened Cloud Policy overview and Mac privacy preferences. The overview documents generic Configure Settings, but only the Mac page names this policy. | Fix: Change controls[0].ui.docs to https://learn.microsoft.com/microsoft-365-apps/privacy/mac-privacy-preferences, which explicitly documents using Cloud Policy for 'Allow the use of connected experiences in Office that analyze content'. Retain the already-cited Cloud Policy overview as the supporting navigation source. The current docs link does not show the control's own setting.
-- [contradicted, blocker] controls[1].ui; Governance controls: second row / absence: An admin UI for controlling content-analyzing connected experiences on managed Macs is not documented. | Found: You can also use Cloud Policy and these five policy settings: Configure the level of client software diagnostic data sent by Office to Microsoft Allow the use of connected experiences in Office that analyze content | Fix: Replace controls[1].ui null with surface 'Microsoft 365 Apps admin center', path 'Customization > Policy Management > policy configuration > Choose the scope > Configure Settings > Allow the use of connected experiences in Office that analyze content', and docs https://learn.microsoft.com/microsoft-365-apps/privacy/mac-privacy-preferences. This is the documented Cloud Policy alternative already described in the first row, not an undocumented UI. | Source: https://learn.microsoft.com/microsoft-365-apps/privacy/mac-privacy-preferences
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] front matter: licensing.model; summary; Cost and licensing; Scope; rationale: cost / licensing: The licensing model is unknown because no Python-in-GCC-High-specific entitlement is published. | Found: Microsoft 365 Copilot is an add-on plan with specific licensing prerequisites. | Fix: Set licensing.model to 'included' for a new capability inside the existing licensed product. Retain the published Microsoft 365 Copilot add-on requirement in the notes and narrow the gap to: 'Licensing details specific to Copilot in Excel with Python in GCC High are not yet published.' Use that narrower wording in the summary, Cost and licensing, Scope and cost rationale; do not infer a GCC High Basic-versus-Premium entitlement. | Source: https://learn.microsoft.com/office365/servicedescriptions/office-365-platform-service-description/microsoft-365-copilot
+- [supported, minor] Why it matters; Risk assessment: Autonomy & actions; rationale: risk / behaviour: Copilot writes and runs Python over workbook data and places the results in Excel. | Found: Speak plain English and let Copilot write and run Python for forecasting, machine learning, and rich visuals-results land right on the grid in Excel for Mac. | Fix: Add https://learn.microsoft.com/microsoft-365/copilot/previous-year-release-notes#may-13,-2025 to sources, titled '2025 Microsoft 365 Copilot release notes', for the statement that Copilot writes Python code. | Source: https://learn.microsoft.com/microsoft-365/copilot/previous-year-release-notes#may-13,-2025
 -->

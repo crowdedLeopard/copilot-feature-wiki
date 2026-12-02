@@ -1,0 +1,30 @@
+{
+  "id": 581784,
+  "title": "Microsoft Power Platform governance and administration: Export Monitor metrics via API or PAC CLI",
+  "description": "What's changing: Tenant admins can now export Monitor metrics out of the Power Platform admin center or the Microsoft admin center through a new Power Platform API endpoint or the Power Platform CLI (PAC CLI). The export returns daily metric totals for selected resources in OpenTelemetry (OTLP JSON) format. Admins can store the data in a location they manage and use it to:\n\n- Keep history beyond Monitor's 30-day window\n- Share insights with operations colleagues who don't have access to Monitor\n- Combine Monitor data with other operational data in OpenTelemetry-compatible tools such as Datadog or Splunk\n\nHow this affects your organization:\n\nSupported resources: Power Apps (canvas, model-driven and code apps), Power Automate (cloud and desktop flows) and Copilot Studio agents and Copilot Managed Runtime apps.\n\nWhat each request covers: one environment, resource type, and 1–10 resource IDs. Dates must be at least one day old and within the last 30 days.\n\nWhat isn't included: Exports contain daily totals only, with no hourly, real-time or current-day data. Logs, recommendation text and triggered-alert records aren't included.\n\nWho can export: Only tenant admins during the preview. Environment admins will be supported in a future release\n\nWhat admins manage: Exports don't schedule themselves or deliver data anywhere. Your organization controls storage, scheduling, ingestion, retention and access to exported copies.\n\nWhat you can do to prepare:\n\n- Turn on tenant-level analytics in the Power Platform admin center so that Monitor metrics are available.\n- Decide where exported data will be stored, who can access it and how long it's kept.\n- List the resource IDs you want to export and set up a regular export schedule.",
+  "descriptionHtml": "<p><strong>What's changing:</strong> Tenant admins can now export Monitor metrics out of the Power Platform admin center or the Microsoft admin center through a new Power Platform API endpoint or the Power Platform CLI (PAC CLI). The export returns daily metric totals for selected resources in OpenTelemetry (OTLP JSON) format. Admins can store the data in a location they manage and use it to:</p>\n<ol>\n<li>Keep history beyond Monitor's 30-day window</li>\n<li>Share insights with operations colleagues who don't have access to Monitor</li>\n<li>Combine Monitor data with other operational data in OpenTelemetry-compatible tools such as Datadog or Splunk</li>\n</ol>\n<p><strong>How this affects your organization:</strong><br>\nSupported resources: Power Apps (canvas, model-driven and code apps), Power Automate (cloud and desktop flows) and Copilot Studio agents and Copilot Managed Runtime apps.<br>\nWhat each request covers: one environment, resource type, and 1–10 resource IDs. Dates must be at least one day old and within the last 30 days.<br>\nWhat isn't included: Exports contain daily totals only, with no hourly, real-time or current-day data. Logs, recommendation text and triggered-alert records aren't included.<br>\nWho can export: Only tenant admins during the preview. Environment admins will be supported in a future release<br>\nWhat admins manage: Exports don't schedule themselves or deliver data anywhere. Your organization controls storage, scheduling, ingestion, retention and access to exported copies.</p>\n<p><strong>What you can do to prepare:</strong></p>\n<ol>\n<li>Turn on tenant-level analytics in the Power Platform admin center so that Monitor metrics are available.</li>\n<li>Decide where exported data will be stored, who can access it and how long it's kept.</li>\n<li>List the resource IDs you want to export and set up a regular export schedule.</li>\n</ol>",
+  "moreInfoLink": null,
+  "status": "In development",
+  "statusKey": "in-development",
+  "targetDate": "February CY2027",
+  "previewDate": "November CY2026",
+  "created": "2026-12-01T23:59:32",
+  "modified": "2026-12-01T23:59:32",
+  "products": [
+    "Microsoft Power Platform governance and administration",
+    "Microsoft 365 admin center"
+  ],
+  "clouds": [
+    "Worldwide (Standard Multi-Tenant)"
+  ],
+  "releasePhase": [
+    "General Availability",
+    "Preview"
+  ],
+  "platforms": [
+    "Web"
+  ],
+  "topic": "power-platform",
+  "roadmapUrl": "https://www.microsoft.com/microsoft-365/roadmap?id=581784",
+  "fetchedAt": "2026-12-02T01:39:50.664Z"
+}

@@ -40,6 +40,12 @@ sources:
   - title: "Data, Privacy, and Security for Microsoft Copilot"
     url: "https://learn.microsoft.com/copilot/plan/microsoft-365-copilot-privacy"
     kind: "learn"
+  - title: "Supported Copilot resources for Tenant Configuration Management (preview)"
+    url: "https://learn.microsoft.com/graph/utcm-copilot-resources"
+    kind: "learn"
+  - title: "Create configurationMonitor"
+    url: "https://learn.microsoft.com/graph/api/configurationmanagement-post-configurationmonitors?view=graph-rest-beta"
+    kind: "learn"
   - title: "Microsoft 365 Roadmap item 529842"
     url: "https://www.microsoft.com/microsoft-365/roadmap?id=529842"
     kind: "roadmap"
@@ -52,8 +58,11 @@ controls:
       surface: "Microsoft 365 Apps admin center"
       path: "Customization > Policy Management > policy configuration > Choose the scope > Configure Settings > Create and view Copilot Pages and Copilot Notebooks"
       docs: "https://learn.microsoft.com/microsoft-365/loop/cpcn-admin-configuration"
-    api: null
-    note: "Scope is All users or a group. Not configured behaves as Enabled. Office Apps Administrator is the recommended role."
+    api:
+      kind: "graph"
+      call: "POST /beta/admin/configurationManagement/configurationMonitors"
+      docs: "https://learn.microsoft.com/graph/api/configurationmanagement-post-configurationmonitors?view=graph-rest-beta"
+    note: "UI: All users or a group; Not configured behaves as Enabled. API (preview): tenant-level only; mode applyOnce, resource microsoft.copilot.copilotpagesnotebooks, value 0 or 1; fails if set in a group-level policy."
   - governs: "Separate switch for Recommended Notebooks while keeping Copilot Notebooks"
     scope: "tenant"
     ui: null
@@ -61,7 +70,7 @@ controls:
     note: "Microsoft documents only the two Cloud Policy settings for Copilot Pages and Copilot Notebooks; neither is specific to recommendations."
 confidence: "medium"
 created: "2026-12-01"
-updated: "2026-12-01"
+updated: "2026-12-02"
 roadmapModified: "2025-12-19T23:00:49"
 changes:
   - date: "2026-12-01"
@@ -72,19 +81,23 @@ changes:
     note: "Corrected the notebook-sharing statements to Microsoft's qualified wording, narrowed the data-path and identity statements, reworded the impact rationale, and removed two after-rollout steps with no matching control."
   - date: "2026-12-01"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 52 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 2
+  - date: "2026-12-02"
+    note: "Corrected the Copilot Notebooks control row: added the preview Microsoft Graph Tenant Configuration Management call (tenant-level only) in place of the automation gap, and added the TCM reference's Microsoft 365 Copilot licence wording."
+  - date: "2026-12-02"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 64 statements not yet confirmed"
+version: 3
 verification:
-  status: "held"
-  date: "2026-12-01"
-  version: 2
+  status: "verified-with-gaps"
+  date: "2026-12-02"
+  version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 52
-  confirmed: 51
+  claims: 64
+  confirmed: 64
   unconfirmed: 0
-  contradicted: 1
-  attempts: 2
-  hash: "b3be2cc58e27013d90a9e8191e0df1ae"
+  contradicted: 0
+  attempts: 0
+  hash: "84e9b9b4c04a27948545eb6133553fbd"
 ---
 
 ## What's changing
@@ -119,7 +132,7 @@ Microsoft has not stated what happens on arrival. No source says existing notebo
 
 ## Cost and licensing
 
-The [requirements page for Copilot Pages and Copilot Notebooks](https://learn.microsoft.com/microsoft-365/loop/cpcn-requirements) gives the Copilot Notebooks licence as "Microsoft Copilot license" in its summary table, and in its License requirements section as "the Microsoft Copilot or Copilot Chat license". The page states both; plan on the stricter reading until Microsoft aligns them. Recommended Notebooks creates a Copilot Notebook, so these requirements cover it. Microsoft publishes no licence, meter or charge specific to Recommended Notebooks at the time of writing (December 2026).
+The [requirements page for Copilot Pages and Copilot Notebooks](https://learn.microsoft.com/microsoft-365/loop/cpcn-requirements) gives the Copilot Notebooks licence as "Microsoft Copilot license" in its summary table, and in its License requirements section as "the Microsoft Copilot or Copilot Chat license". The page states both; plan on the stricter reading until Microsoft aligns them. The preview [Tenant Configuration Management resource reference](https://learn.microsoft.com/graph/utcm-copilot-resources#copilotpagesnotebooks-resource-type) separately says, "Copilot Notebooks also require a Microsoft 365 Copilot license." Recommended Notebooks creates a Copilot Notebook, so these requirements cover it. Microsoft publishes no licence, meter or charge specific to Recommended Notebooks at the time of writing (December 2026).
 
 **Indirect costs.** The [admin policies page](https://learn.microsoft.com/microsoft-365/loop/cpcn-admin-configuration) states that storage for Copilot Pages and Copilot Notebooks counts toward the organisation's overall SharePoint quota. More notebooks mean more of that storage, plus help-desk time while users learn what the suggestions are.
 
@@ -153,7 +166,7 @@ The [requirements page for Copilot Pages and Copilot Notebooks](https://learn.mi
 <table class="controls">
 <thead><tr><th>Control</th><th>Admin UI</th><th>API and automation</th></tr></thead>
 <tbody>
-<tr><td data-label="Control"><strong>Whether users can create and view Copilot Pages and Copilot Notebooks, including notebooks started from a recommendation</strong><br><small>Group</small><br><small class="controls__note">Scope is All users or a group. Not configured behaves as Enabled. Office Apps Administrator is the recommended role.</small></td><td data-label="Admin UI"><strong>Microsoft 365 Apps admin center</strong><br>Customization › Policy Management › policy configuration › Choose the scope › Configure Settings › Create and view Copilot Pages and Copilot Notebooks <a href="https://learn.microsoft.com/microsoft-365/loop/cpcn-admin-configuration" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
+<tr><td data-label="Control"><strong>Whether users can create and view Copilot Pages and Copilot Notebooks, including notebooks started from a recommendation</strong><br><small>Group</small><br><small class="controls__note">UI: All users or a group; Not configured behaves as Enabled. API (preview): tenant-level only; mode applyOnce, resource microsoft.copilot.copilotpagesnotebooks, value 0 or 1; fails if set in a group-level policy.</small></td><td data-label="Admin UI"><strong>Microsoft 365 Apps admin center</strong><br>Customization › Policy Management › policy configuration › Choose the scope › Configure Settings › Create and view Copilot Pages and Copilot Notebooks <a href="https://learn.microsoft.com/microsoft-365/loop/cpcn-admin-configuration" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>Microsoft Graph</strong><br><code>POST /beta/admin/configurationManagement/configurationMonitors</code> <a href="https://learn.microsoft.com/graph/api/configurationmanagement-post-configurationmonitors?view=graph-rest-beta" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Separate switch for Recommended Notebooks while keeping Copilot Notebooks</strong><br><small>Tenant</small><br><small class="controls__note">Microsoft documents only the two Cloud Policy settings for Copilot Pages and Copilot Notebooks; neither is specific to recommendations.</small></td><td data-label="Admin UI"><em class="controls__gap">Not yet documented</em></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
 </tbody>
 </table>
@@ -161,6 +174,8 @@ The [requirements page for Copilot Pages and Copilot Notebooks](https://learn.mi
 The Cloud Policy setting controls Copilot Notebooks as a whole. When it is **Disabled**, users can't create new notebooks, the Notebooks module is hidden in the Microsoft Copilot app, and sharing links to Copilot Notebooks don't work; existing notebooks are not deleted. Microsoft documents only two Cloud Policy settings for Copilot Pages and Copilot Notebooks, neither of them specific to recommendations, so there is no documented way to keep notebooks while turning recommendations off (December 2026).
 
 Changes take up to 90 minutes to apply where policy configurations already existed, and up to 24 hours where none did. Where several policy configurations apply to the same users, the one with the higher priority wins; lower numbers are evaluated first. The Office Apps Administrator role is the recommended role for managing Cloud Policy. See [Copilot Notebooks](/concepts/copilot-notebooks/) and [Cloud Policy](/concepts/cloud-policy/).
+
+The Microsoft Graph call in the first row belongs to the preview [Tenant Configuration Management (TCM) APIs](https://learn.microsoft.com/graph/utcm-copilot-resources#copilotpagesnotebooks-resource-type) in Microsoft Graph beta, and works on the tenant-level policy only, not on the group-scoped policies the admin centre path can target. The request creates a monitor with `mode` set to `applyOnce` and a baseline resource of type `microsoft.copilot.copilotpagesnotebooks`, whose `value` is "0" to disable or "1" to enable. It fails if the setting is configured in any group-level policy in the Microsoft 365 Apps admin center. The calling app needs the delegated `ConfigurationMonitoring.ReadWrite.All` permission, the TCM service principal needs the delegated `CopilotPolicySettings.ReadWrite` permission, and AI Administrator is the least-privileged role for the signed-in user.
 
 ## Open questions
 
@@ -176,10 +191,9 @@ cost: Low. Copilot Notebooks need a Microsoft Copilot licence (the requirements 
 impact: Low. The roadmap describes users creating notebooks from recommendations on the web. Microsoft has not documented where recommendations appear or whether anything is prepared before selection.
 -->
 
-<!-- verifier-findings (2026-12-01, held; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-02, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] controls[0].api; Governance controls table / absence: No API or automation is documented for the Copilot Pages and Copilot Notebooks policy. | Found: Controls whether users can create and view Copilot Pages and Copilot Notebooks through Microsoft 365 Copilot Chat and Copilot Actions. | Fix: Replace the unqualified automation gap with Graph call 'POST /beta/admin/configurationManagement/configurationMonitors', docs https://learn.microsoft.com/graph/api/configurationmanagement-post-configurationmonitors?view=graph-rest-beta. Qualify it: 'Preview, tenant-level only; not group-scoped automation. The request uses mode=applyOnce and baseline.resources with resourceType=microsoft.copilot.copilotpagesnotebooks, resourceVersion=1 and properties.value="0" to disable or "1" to enable. It fails if this setting is configured in any group-level policy. The calling app requires delegated ConfigurationMonitoring.ReadWrite.All; the TCM service principal requires delegated CopilotPolicySettings.ReadWrite, and the signed-in user requires AI Administrator.' Cite https://learn.microsoft.com/graph/utcm-copilot-resources and https://learn.microsoft.com/graph/utcm-remediation-applyonce-resources for the resource and restrictions. Keep the existing UI group scope distinct from this tenant-only API. | Source: https://learn.microsoft.com/graph/utcm-copilot-resources#copilotpagesnotebooks-resource-type
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] front matter: licensing.notes; Cost and licensing; Governance guidance; Open questions; rationale: cost / licensing: The same requirements page's licence section names Microsoft Copilot or Copilot Chat, leaving conflicting wording about Copilot Chat eligibility. | Found: ### Copilot Notebooks Users need the [Microsoft Copilot or Copilot Chat license] | Fix: After the existing description of the conflicting requirements wording, add: 'The preview Tenant Configuration Management resource reference separately says, "Copilot Notebooks also require a Microsoft 365 Copilot license."' Cite https://learn.microsoft.com/graph/utcm-copilot-resources#copilotpagesnotebooks-resource-type. Retain the existing advice to plan on the stricter reading. | Source: https://learn.microsoft.com/microsoft-365/loop/cpcn-requirements
+- [supported, minor] Why it matters; Risk assessment: Data exposure / behaviour: A notebook created from a recommendation is stored in the user-owned SharePoint Embedded container shared with Loop My workspace. | Found: Copilot Pages create `.page` files and Copilot Notebooks create `.pod` files, both stored in the same user-owned SharePoint Embedded container used by Loop My workspace. | Fix: Replace the unqualified storage assertion with: 'The requirements and admin policies pages describe notebooks as stored in the user-owned SharePoint Embedded container shared with Loop My workspace. However, the storage page says Pages and Notebooks now live in OneDrive for Business, with SharePoint Embedded retained for those created before November 2025; Microsoft has not reconciled these descriptions.' Cite https://learn.microsoft.com/microsoft-365/loop/cpcn-storage. Remove the predicted increase in those containers and qualify the Risk assessment's claim that all notebooks are stored there with the same documentation disagreement. | Source: https://learn.microsoft.com/microsoft-365/loop/cpcn-requirements
+- [supported, minor] Cost and licensing: Indirect costs; rationale: cost / cost: Notebook storage counts toward the organisation's SharePoint quota. | Found: Storage counts toward your organization's overall SharePoint quota. | Fix: Replace the unqualified storage-cost statement and its rationale repetition with: 'The admin policies page says notebook storage counts toward the organisation's SharePoint quota, but the storage page says newer notebooks count against the user's OneDrive storage limit, with SharePoint quota applying to notebooks created before November 2025. Confirm which storage model applies before forecasting capacity.' Cite https://learn.microsoft.com/microsoft-365/loop/cpcn-storage alongside the existing source. | Source: https://learn.microsoft.com/microsoft-365/loop/cpcn-admin-configuration
 -->

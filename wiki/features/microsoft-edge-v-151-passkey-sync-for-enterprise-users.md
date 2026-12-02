@@ -101,15 +101,17 @@ changes:
     note: "Corrected: synced-passkey blocking now notes that another passkey profile can still permit the passkey; added the Enterprise State Roaming requirement for Entra ID P1/P2-only customers; replaced the autonomy bullet; removed the sync encryption question."
   - date: "2026-11-29"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 67 statements not yet confirmed"
+  - date: "2026-12-02"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 63 statements not yet confirmed"
 version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-11-29"
+  date: "2026-12-02"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 67
-  confirmed: 66
+  claims: 63
+  confirmed: 62
   unconfirmed: 1
   contradicted: 0
   attempts: 0
@@ -200,10 +202,10 @@ cost: Low. The cost the sources show is admin time to decide on the policy; Edge
 impact: Medium. Users who sign in to Edge with a work account and create passkeys on websites notice it; others see no change.
 -->
 
-<!-- verifier-findings (2026-11-29, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-02, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, major] Why it matters / behaviour: The change replaces work passkeys staying on a single device or security key with cross-device syncing. | Found: Searched: Microsoft Edge passkey synchronization before enterprise sync device bound security key; read Stable release notes, enterprise sync, ESR and Entra passkeys. None states that enterprise work passkeys previously stayed on one device or security key. | Fix: Remove 'rather than staying on one device or security key' from Why it matters; retain the statement that the roadmap describes syncing across the user's devices.
+- [unsupported, major] Why it matters / behaviour: This change replaces work passkeys staying on one device or security key with cross-device syncing. | Found: Searched: "Edge" "passkeys" "previously" "device" enterprise; read Stable release notes, enterprise sync, ESR and Entra passkeys. None states that work passkeys previously stayed on one device or security key. | Fix: Remove 'rather than staying on one device or security key' from Why it matters; retain the statement that the roadmap describes syncing across the user's devices.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] summary / applicability: The feature is available unless admins set PasswordManagerPasskeysEnabled to Disabled. | Found: Admins can control availability to this feature using the PasswordManagerPasskeysEnabled policy. | Fix: Replace the summary's second sentence with 'Admins can disable saving new passkeys; previously saved passkeys keep working.' The policy reference at https://learn.microsoft.com/deployedge/microsoft-edge-policies/passwordmanagerpasskeysenabled limits this control to new saves, not all synchronization. | Source: https://learn.microsoft.com/deployedge/microsoft-edge-relnote-archive-stable-channel
+- [supported, minor] summary; What's changing / applicability: Admins control availability of the feature with PasswordManagerPasskeysEnabled. | Found: Admins can control availability to this feature using the [PasswordManagerPasskeysEnabled](/en-us/deployedge/microsoft-edge-policies/passwordmanagerpasskeysenabled) policy. | Fix: Replace the summary's second sentence with 'Admins can disable saving new passkeys; previously saved passkeys keep working.' The policy reference limits this control to new saves, not all synchronization: https://learn.microsoft.com/deployedge/microsoft-edge-policies/passwordmanagerpasskeysenabled. | Source: https://learn.microsoft.com/deployedge/microsoft-edge-relnote-archive-stable-channel
 -->

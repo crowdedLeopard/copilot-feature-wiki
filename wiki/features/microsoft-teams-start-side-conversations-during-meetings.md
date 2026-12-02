@@ -6,14 +6,14 @@ topic: "modern-work"
 products: ["Microsoft Teams"]
 summary: "Teams plans to let meeting participants start one-to-one or small-group chats from the meeting chat. Microsoft's notice says no admin action is required and names no new admin policy, so the work is user communication."
 status: "in-development"
-releasePhase: ["General Availability","Targeted Release"]
+releasePhase: ["General Availability","Preview"]
 clouds: ["Worldwide (Standard Multi-Tenant)","GCC","GCC High","DoD"]
 platforms: ["Android","Desktop","iOS","Mac","Web"]
-targetDate: "December CY2026"
-previewDate: null
+targetDate: "January CY2027"
+previewDate: "December CY2026"
 risk: "low"
 cost: "low"
-impact: "medium"
+impact: "high"
 defaultState: "on"
 action: "prepare"
 licensing:
@@ -64,8 +64,8 @@ controls:
     note: "Microsoft's notice MC1523090 says the feature introduces no admin policy and that users can turn off the side-chat tab experience."
 confidence: "medium"
 created: "2026-11-20"
-updated: "2026-12-01"
-roadmapModified: "2026-10-29T23:01:00"
+updated: "2026-12-02"
+roadmapModified: "2026-12-01T23:59:32"
 changes:
   - date: "2026-11-20"
     note: "First briefing for this item: covers Microsoft's notice MC1523090, the nearest meeting chat controls, and the licensing and policy questions Microsoft has not yet answered."
@@ -77,19 +77,23 @@ changes:
     note: "Corrected licensing to the Teams licence requirement, added the LobbyChat qualification and the roles that manage meeting policies, fixed the row reference, and updated rollout dates to MC1523090's 1 December timeline."
   - date: "2026-12-01"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 66 statements not yet confirmed"
-version: 2
+  - date: "2026-12-02"
+    note: "Raised impact to high, since the change reaches meeting participants by default; aligned the roadmap target (January CY2027), preview date (December CY2026) and release phases with the current record."
+  - date: "2026-12-02"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 58 statements confirmed"
+version: 3
 verification:
-  status: "verified-with-gaps"
-  date: "2026-12-01"
-  version: 2
+  status: "verified"
+  date: "2026-12-02"
+  version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 66
-  confirmed: 65
+  claims: 58
+  confirmed: 58
   unconfirmed: 0
-  contradicted: 1
+  contradicted: 0
   attempts: 0
-  hash: "3aff0069c36db76268904c10799e1744"
+  hash: "771884924a159d3f4710c25c4b07d62a"
 ---
 
 ## What's changing
@@ -100,7 +104,7 @@ Microsoft Learn does not describe this feature yet, so what follows about its be
 
 The notice states that the feature does not introduce a new chat surface, admin policy or meeting option, and that no admin action is required. Its rollout schedule is a Public Preview beginning in early December 2026 and expected to complete in mid-December 2026, then General Availability for Worldwide, GCC, GCC High and DoD, beginning in early January 2027 (previously early December 2026) and expected to complete in mid-February 2027 (previously mid-January).
 
-The roadmap item is In development, with a target of December CY2026, release phases General Availability and Targeted Release, and platforms Android, Desktop, iOS, Mac and Web. These dates are Microsoft's targets, not commitments.
+The roadmap item is In development, with a target of January CY2027 and a preview date of December CY2026, release phases General Availability and Preview, and platforms Android, Desktop, iOS, Mac and Web. These dates are Microsoft's targets, not commitments.
 
 ## Why it matters
 
@@ -141,7 +145,7 @@ No meter, credit rate or storage charge is documented for it at the time of writ
 
 **Platforms.** The roadmap record lists Android, Desktop, iOS, Mac and Web.
 
-**Rollout.** Microsoft's notice gives a Public Preview from early to mid-December 2026 and General Availability from early January 2027 to mid-February 2027. The roadmap item lists General Availability and Targeted Release as release phases. Microsoft Learn names no prerequisites for the feature.
+**Rollout.** Microsoft's notice gives a Public Preview from early to mid-December 2026 and General Availability from early January 2027 to mid-February 2027. The roadmap item lists General Availability and Preview as release phases. Microsoft Learn names no prerequisites for the feature.
 
 ## Governance guidance
 
@@ -187,11 +191,5 @@ Setting **Meeting chat** to **Off** turns meeting chat off for all participants 
 <!-- rationale
 risk: Low. Microsoft's notice says the feature adds no new chat surface, admin policy or meeting option, and that the conversations stay in users' regular Teams chat history.
 cost: Low. The only cost the sources show is admin and communication time; no additional licensing requirement or meter specific to side conversations is published.
-impact: Medium. Meeting participants will see a new way to start private chats from inside a meeting, and Microsoft plans General Availability for Worldwide, GCC, GCC High and DoD from early January 2027.
--->
-
-<!-- verifier-findings (2026-12-01, verified-with-gaps; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [contradicted, minor] front matter: impact; rationale: impact / consistency: Impact is medium even though the page describes an on-by-default meeting-experience change for meeting participants generally. | Found: impact: "medium"; defaultState: "on"; "This is a user-facing change that reaches people without an administrator turning anything on"; "Meeting participants will see a new way to start private chats from inside a meeting" | Fix: Set impact to high and change the impact rationale's opening 'Medium.' to 'High.' The assessment scale assigns high to a change to default behaviour; medium is for specific roles or one business unit.
+impact: High. Meeting participants will see a new way to start private chats from inside a meeting, and Microsoft plans General Availability for Worldwide, GCC, GCC High and DoD from early January 2027.
 -->

@@ -5,7 +5,7 @@ roadmapId: 571299
 topic: "modern-work"
 products: ["Microsoft Teams"]
 summary: "Teams on iOS and Android adds an Ask Copilot suggestion and button to search, opening Copilot with the typed query. It turns on automatically from mid-November 2026; Microsoft says no admin action is required."
-status: "rolling-out"
+status: "launched"
 releasePhase: ["General Availability"]
 clouds: ["Worldwide (Standard Multi-Tenant)"]
 platforms: ["Android","iOS"]
@@ -61,8 +61,8 @@ controls:
     note: "None documented at the time of writing (November 2026); the Copilot app setting above is the closest documented control."
 confidence: "medium"
 created: "2026-11-22"
-updated: "2026-11-22"
-roadmapModified: "2026-11-04T00:02:09"
+updated: "2026-12-02"
+roadmapModified: "2026-12-01T23:59:32"
 changes:
   - date: "2026-11-22"
     note: "New briefing: Ask Copilot suggestion and button in Teams mobile search, rolling out in November 2026 with no admin action required."
@@ -70,26 +70,30 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 41 statements confirmed"
   - date: "2026-11-29"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 53 statements not yet confirmed"
-version: 1
+  - date: "2026-12-02"
+    note: "Corrected: the Manage Copilot Chat page links to the Integrated Apps blocking instructions rather than listing the steps; roadmap status now given as Launched."
+  - date: "2026-12-02"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 50 statements not yet confirmed"
+version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-11-29"
-  version: 1
+  date: "2026-12-02"
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 53
-  confirmed: 53
+  claims: 50
+  confirmed: 49
   unconfirmed: 0
-  contradicted: 0
+  contradicted: 1
   attempts: 0
-  hash: "854e3b01c54dd74a0c330d342184c7c7"
+  hash: "b5e22f74de9fab2fc95e46c8d81a47cc"
 ---
 
 ## What's changing
 
 Teams on iOS and Android is adding two ways to start a Copilot conversation from search. According to Microsoft's notice MC1523087, once a user types two or more words in the search box, a suggestion to ask Copilot appears alongside the usual search suggestions. After the user presses Enter, an **Ask Copilot** button stays at the top of the search results page. Selecting either option opens Copilot with the user's query, so the user can get an answer and ask follow-up questions without leaving search.
 
-The roadmap item (571299) gives the status as Rolling out, with a target of November CY2026, release phase General Availability, cloud Worldwide (Standard Multi-Tenant) and platforms Android and iOS. MC1523087 says rollout begins in mid-November 2026 and is expected to finish by late November 2026. It sets no act-by date and says no admin action is required.
+The roadmap item (571299) gives the status as Launched, with a target of November CY2026, release phase General Availability, cloud Worldwide (Standard Multi-Tenant) and platforms Android and iOS. MC1523087 says rollout begins in mid-November 2026 and is expected to finish by late November 2026. It sets no act-by date and says no admin action is required.
 
 Microsoft Learn does not describe this feature at the time of writing (November 2026), so what this page says about its behaviour is the roadmap's and the Message Center notice's description.
 
@@ -156,7 +160,7 @@ The Copilot requirements page says Copilot in Teams is available on supported Wi
 
 The Teams admin center row is the control Learn documents for Copilot Chat in Teams: Learn says Copilot Chat in Teams is managed through the Copilot app in the Teams admin center and that a single Copilot app is managed for all users, regardless of licence. Learn does not say that this setting governs the Ask Copilot suggestion in search, so test it on a device.
 
-Learn also says blocking Copilot through Integrated Apps in the Microsoft 365 admin center is a tenant-wide control, scoped to specific users or groups if you choose, that blocks Copilot in the Microsoft Copilot app, Teams, Outlook and Copilot Chat on the web. Its steps are on the [Manage Copilot Chat](https://learn.microsoft.com/copilot/manage/manage-copilot-chat) page. It is a blunt control and blocks far more than this feature. Microsoft Learn documents no switch for the search entry alone at the time of writing (November 2026).
+Learn also says blocking Copilot through Integrated Apps in the Microsoft 365 admin center is a tenant-wide control, scoped to specific users or groups if you choose, that blocks Copilot in the Microsoft Copilot app, Teams, Outlook and Copilot Chat on the web. The [Manage Copilot Chat](https://learn.microsoft.com/copilot/manage/manage-copilot-chat) page links to the Integrated Apps blocking instructions. It is a blunt control and blocks far more than this feature. Microsoft Learn documents no switch for the search entry alone at the time of writing (November 2026).
 
 ## Open questions
 
@@ -171,8 +175,8 @@ cost: Low. The notice says the feature follows existing Copilot licensing, so th
 impact: Medium. Teams users on iOS and Android see a new Copilot suggestion in search as rollout reaches the tenant; Microsoft has not said which users it appears for.
 -->
 
-<!-- verifier-findings (2026-11-29, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-02, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Governance controls: Integrated Apps paragraph / behaviour: The Manage Copilot Chat page provides the steps for the Integrated Apps block. | Found: Blocking Copilot through Integrated Apps [links to /microsoft-365/admin/manage/teams-apps-work-on-outlook-and-m365#how-to-block-an-app] | Fix: Replace 'Its steps are on the Manage Copilot Chat page' with 'The Manage Copilot Chat page links to the Integrated Apps blocking instructions.' Keep the existing link to https://learn.microsoft.com/copilot/manage/manage-copilot-chat. | Source: https://learn.microsoft.com/copilot/manage/manage-copilot-chat
+- [contradicted, minor] front matter: impact; rationale: impact / consistency: An automatically appearing search suggestion and button are rated medium impact. | Found: impact: "medium"; rationale: "Teams users on iOS and Android see a new Copilot suggestion in search as rollout reaches the tenant". The assessment scale defines high impact as "most users, or a change to default behaviour". | Fix: Set impact to "high" and replace its rationale with: "High. The suggestion and Ask Copilot button appear automatically in Teams mobile search as rollout reaches the tenant, changing default search behaviour on iOS and Android."
 -->

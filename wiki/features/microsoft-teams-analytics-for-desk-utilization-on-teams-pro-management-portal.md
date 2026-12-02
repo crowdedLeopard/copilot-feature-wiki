@@ -5,7 +5,7 @@ roadmapId: 570648
 topic: "modern-work"
 products: ["Microsoft Teams"]
 summary: "Microsoft plans utilisation analytics for bookable desks in the Teams Pro Management portal. A desk needs an associated peripheral and a Shared Space licence to report. The default state is not stated."
-status: "in-development"
+status: "rolling-out"
 releasePhase: ["General Availability"]
 clouds: ["Worldwide (Standard Multi-Tenant)"]
 platforms: ["Web"]
@@ -68,7 +68,7 @@ controls:
     scope: "other"
     ui:
       surface: "Microsoft 365 admin center"
-      path: "Users > Active users > desk account > Assign licenses"
+      path: "Users > Active users > desk account > Assign licenses > Microsoft Teams Shared Space"
       docs: "https://learn.microsoft.com/microsoft-365/places/what-is-places/buy-set-up-teams-shared-space-licenses-desks"
     api:
       kind: "powershell"
@@ -122,8 +122,8 @@ controls:
     note: "No such control is documented at the time of writing (November 2026); the rows above are the nearest existing controls."
 confidence: "medium"
 created: "2026-11-16"
-updated: "2026-11-24"
-roadmapModified: "2026-10-28T23:04:31"
+updated: "2026-12-02"
+roadmapModified: "2026-12-01T23:59:32"
 changes:
   - date: "2026-11-16"
     note: "First briefing for this roadmap item: rollout now targeted early December 2026 to mid-January 2027 per MC1490906."
@@ -147,19 +147,23 @@ changes:
     note: "Narrowed the portal role row to portal-specific role assignments with the full assignment path, and corrected the Get-PlacesSettings and Set-PlacesSettings role requirements."
   - date: "2026-11-24"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 100 statements not yet confirmed"
-version: 6
+  - date: "2026-12-02"
+    note: "Status now Rolling out per the roadmap record; licence-assignment path completed to the licence choice, the Teams Shared Space page's wording on single-space licences added, and two checklist steps without matching control rows narrowed or removed."
+  - date: "2026-12-02"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 100 statements confirmed"
+version: 7
 verification:
-  status: "verified-with-gaps"
-  date: "2026-11-24"
-  version: 6
+  status: "verified"
+  date: "2026-12-02"
+  version: 7
   model: "gpt-6.1-sol"
   engine: "copilot"
   claims: 100
-  confirmed: 98
+  confirmed: 100
   unconfirmed: 0
-  contradicted: 2
+  contradicted: 0
   attempts: 0
-  hash: "7bc95d1676d5ecb213588aeefb7b8aab"
+  hash: "7c69868777b3f1db09580abefdfb0de6"
 ---
 
 ## What's changing
@@ -168,7 +172,7 @@ Microsoft plans to add utilisation analytics for Teams bookable desks to the Tea
 
 For analytics to be enabled, the roadmap item and MC1490906 both say a desk must have one or more peripheral devices associated and be licensed with a Microsoft Teams Shared Space or Microsoft Teams Shared Space - Single Space licence. The notice's action section asks for those two conditions and names nothing else. It sets no act-by date.
 
-The roadmap item is In development, targeted for December CY2026, General Availability, Worldwide (Standard Multi-Tenant), Web. MC1490906, updated 28 October 2026, says rollout begins in early December 2026 (previously early November) and is expected to complete by mid-January 2027 (previously mid-December 2026).
+The roadmap item is Rolling out, targeted for December CY2026, General Availability, Worldwide (Standard Multi-Tenant), Web. MC1490906, updated 28 October 2026, says rollout begins in early December 2026 (previously early November) and is expected to complete by mid-January 2027 (previously mid-December 2026).
 
 Microsoft Learn already documents a Desks usage report in the portal and describes the desk usage reports as currently in preview. Microsoft has not said how the planned analytics relate to that report. Its metrics count only 8:00 AM to 5:00 PM on weekdays.
 
@@ -201,7 +205,7 @@ If nobody acts, the feature may arrive between December 2026 and mid-January 202
 
 A desk needs a Microsoft Teams Shared Space or Microsoft Teams Shared Space - Single Space licence for analytics, according to the roadmap item and MC1490906. The Places licensing page says each desk needs exactly one licence to unlock reservation, auto-release/check-in and analytics.
 
-The Places licensing page lists the paid Shared Space licence at $8 per desk per month, with three Single Space licences at $0 per paid licence, an effective desk rate of about $2 per desk per month. Costs shown exclude taxes, fees and other charges. The single-space licences are not provisioned automatically: you acquire them yourself, and they are for desks, not Teams devices.
+The Places licensing page lists the paid Shared Space licence at $8 per desk per month, with three Single Space licences at $0 per paid licence, an effective desk rate of about $2 per desk per month. Costs shown exclude taxes, fees and other charges. The single-space licences are not provisioned automatically: you acquire them yourself, and they are for desks, not Teams devices. The [Teams Shared Space licensing page](https://learn.microsoft.com/microsoftteams/teams-add-on-licensing/teams-shared-device-license) instead says that when a Shared Space licence is provisioned for a desk or BYOD room, the admin will see three additional $0 Single Space licences; the Places page explicitly says to acquire them yourself.
 
 How you buy depends on your agreement. For a Microsoft Customer Agreement (MCA), the Places page documents Marketplace in the Microsoft 365 admin center and needs billing account administrator or billing profile contributor permissions. For an Enterprise Agreement (EA), it says to use the Volume Licensing Center instead. The Teams Shared Space licensing page separately says the Single Space licence is only available for purchase with an MCA billing account, so confirm the route with your reseller.
 
@@ -222,7 +226,7 @@ Portal roles and licence purchase need the permissions listed in the controls ta
 - Decide which buildings and desks you want measured, and count them against the one-paid-to-three-single-space licence ratio before ordering.
 - Confirm which agreement (MCA or EA) your organisation buys on, and who holds the billing permissions the matching purchase route needs.
 - Check that enableBuildings is on for the tenant, because individual desks do not appear in the portal otherwise.
-- Review who holds Teams Rooms Pro Manager, Site Lead and the Entra roles with portal access, and add portal roles through Settings > Roles > role > Assignments > Add assignment where needed.
+- Review who holds Teams Rooms Pro Manager and Site Lead, and add portal roles through Settings > Roles > role > Assignments > Add assignment where needed.
 
 ### At rollout
 
@@ -232,7 +236,6 @@ Portal roles and licence purchase need the permissions listed in the controls ta
 
 ### After rollout
 
-- Check the Desks usage report for desks with no data and work back to a missing licence, peripheral association or disabled data collection.
 - Compare portal figures with Places or Teams bookings for a sample of desks, since the report window is 8:00 AM to 5:00 PM on weekdays.
 - Reconcile assigned licences against desks that report, and release licences from desks you retire.
 
@@ -243,7 +246,7 @@ Portal roles and licence purchase need the permissions listed in the controls ta
 <table class="controls">
 <thead><tr><th>Control</th><th>Admin UI</th><th>API and automation</th></tr></thead>
 <tbody>
-<tr><td data-label="Control"><strong>Which desks are licensed to produce analytics</strong><br><small class="controls__note">MCA: buy under Marketplace (billing account administrator or billing profile contributor). EA: Volume Licensing Center. The PowerShell page covers Teams add-on licences generally and does not name Shared Space.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Users › Active users › desk account › Assign licenses <a href="https://learn.microsoft.com/microsoft-365/places/what-is-places/buy-set-up-teams-shared-space-licenses-desks" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Connect-Graph -Scopes User.ReadWrite.All, Organization.Read.All; Set-MgUserLicense -UserId $user -AddLicenses $addLicenses -RemoveLicenses @()</code> <a href="https://learn.microsoft.com/microsoftteams/teams-add-on-licensing/assign-teams-add-on-licenses" rel="noopener" class="controls__docs">Learn</a></td></tr>
+<tr><td data-label="Control"><strong>Which desks are licensed to produce analytics</strong><br><small class="controls__note">MCA: buy under Marketplace (billing account administrator or billing profile contributor). EA: Volume Licensing Center. The PowerShell page covers Teams add-on licences generally and does not name Shared Space.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Users › Active users › desk account › Assign licenses › Microsoft Teams Shared Space <a href="https://learn.microsoft.com/microsoft-365/places/what-is-places/buy-set-up-teams-shared-space-licenses-desks" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Connect-Graph -Scopes User.ReadWrite.All, Organization.Read.All; Set-MgUserLicense -UserId $user -AddLicenses $addLicenses -RemoveLicenses @()</code> <a href="https://learn.microsoft.com/microsoftteams/teams-add-on-licensing/assign-teams-add-on-licenses" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Whether peripheral data is ingested for BYOD rooms and desks</strong><br><small>Tenant</small><br><small class="controls__note">Enabled by default per Learn. The portal setting controls peripheral-data ingestion; Microsoft says disabling it stops any BYOD room or desk reports and hides inventory devices. General control, not a dedicated analytics switch.</small></td><td data-label="Admin UI"><strong>Teams Rooms Pro Management portal</strong><br>Settings › General › BYOD Rooms and Desk management <a href="https://learn.microsoft.com/microsoftteams/rooms/bring-your-own-device" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
 <tr><td data-label="Control"><strong>Portal-specific role assignments</strong><br><small>Tenant</small><br><small class="controls__note">Create or edit roles: Global Administrator, Teams Administrator or Teams Rooms Pro Manager. Assign roles: those, or a custom role with role management permissions. Administrative-unit-scoped Teams admins cannot open the portal.</small></td><td data-label="Admin UI"><strong>Teams Rooms Pro Management portal</strong><br>Settings › Roles › role › Assignments › Add assignment <a href="https://learn.microsoft.com/microsoftteams/rooms/rooms-pro-rbac" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
 <tr><td data-label="Control"><strong>Which peripherals are linked to each desk</strong><br><small class="controls__note">Run the downloaded Get-TeamsBYODSpaceDevices.ps1 script from its directory to collect peripheral information, then import the prepared file through the portal to update desk associations.</small></td><td data-label="Admin UI"><strong>Teams Rooms Pro Management portal</strong><br>Planning › Inventory › Devices › Import <a href="https://learn.microsoft.com/microsoftteams/rooms/get-peripheral-information" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
@@ -271,13 +274,4 @@ The DeviceDataCollection policy needs MicrosoftTeams module 6.5.0 or later, and 
 risk: Low. This adds admin-facing reports on desk use and nothing in the roadmap item or notice says it changes any desk or user; the exposure that matters is the existing Teams client data collection that feeds bookable desks.
 cost: Medium. The roadmap item says each desk needs a Microsoft Teams Shared Space or Shared Space - Single Space licence; Microsoft Learn lists the paid licence at $8 per desk per month and gives three $0 single-space licences per paid one.
 impact: Low. Administrators and portal role holders see the analytics; the roadmap item and Microsoft's notice describe no change for people who book desks.
--->
-
-<!-- verifier-findings (2026-11-24, verified-with-gaps; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Cost and licensing: single-space acquisition / licensing: Single-space licences are not provisioned automatically and must be actively acquired. | Found: The three single-space licenses are not generated or provisioned automatically. Purchasing the paid license creates the entitlement; you must then actively acquire the single-space licenses yourself. | Fix: Keep the acquisition instruction, and add: 'The Teams Shared Space licensing page instead says that when a Shared Space licence is provisioned for a desk or BYOD room, the admin will see three additional $0 Single Space licences; the Places page explicitly says to acquire them yourself.' Cite https://learn.microsoft.com/microsoftteams/teams-add-on-licensing/teams-shared-device-license. | Source: https://learn.microsoft.com/microsoft-365/places/what-is-places/buy-set-up-teams-shared-space-licenses-desks
-- [supported, minor] controls[0].ui; rendered licence-assignment row / admin-path: Desk licences are assigned through Microsoft 365 admin center > Users > Active users > desk account > Assign licenses. | Found: expand Users and select Active users. ... select it to open its details. Choose Assign licenses, select Microsoft Teams Shared Space, and save. | Fix: Complete controls[0].ui.path as 'Users > Active users > desk account > Assign licenses > Microsoft Teams Shared Space'; retain the same docs URL. The note may state: 'For a single-space licence, select Microsoft Teams Shared Space - Single instead.' | Source: https://learn.microsoft.com/microsoft-365/places/what-is-places/buy-set-up-teams-shared-space-licenses-desks
-- [contradicted, minor] Governance guidance: After rollout; controls table / consistency: The checklist tells readers to check the Desks usage report, but the controls table has no report-access row. | Found: Checklist: 'Check the Desks usage report for desks with no data'. The seven control rows cover licensing, cloud ingestion, portal roles, peripheral association, client policy, enableBuildings and a dedicated-switch gap; none gives report navigation. | Fix: The After rollout step 'Check the Desks usage report' has no corresponding report-access row. Remove that checklist bullet; retain the existing report description in What's changing. Do not add a control row in this correction.
-- [contradicted, minor] Governance guidance: Before rollout; controls[2] / consistency: The checklist asks readers to review Entra roles with portal access, but the table's role row is expressly limited to portal-specific assignments. | Found: Checklist: 'Review who holds Teams Rooms Pro Manager, Site Lead and the Entra roles with portal access'. Table row: 'Portal-specific role assignments'. | Fix: The Before rollout instruction to review Entra roles has no matching control row. Narrow the existing step to 'Review who holds Teams Rooms Pro Manager and Site Lead, and add portal roles through Settings > Roles > role > Assignments > Add assignment where needed.' Keep the factual Entra role-access discussion in Risk assessment.
 -->

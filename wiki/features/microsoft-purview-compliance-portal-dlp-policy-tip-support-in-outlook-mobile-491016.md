@@ -100,15 +100,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 67 statements not yet confirmed"
   - date: "2026-11-30"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 69 statements not yet confirmed"
+  - date: "2026-12-02"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 66 statements not yet confirmed"
 version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-11-30"
+  date: "2026-12-02"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 69
-  confirmed: 68
+  claims: 66
+  confirmed: 65
   unconfirmed: 0
   contradicted: 1
   attempts: 0
@@ -211,10 +213,10 @@ cost: Low. The known cost is administrator time to pilot and communicate the cha
 impact: Low. Learn documents the tip UI as off by default, so only users an administrator targets would notice it.
 -->
 
-<!-- verifier-findings (2026-11-30, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-02, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[0].ui; Governance controls table; What's changing / admin-path: The setting is reached in Microsoft 365 Apps admin center through Customization > Policy Management > policy configuration > Configure Settings > Enable Purview Data Loss Prevention (DLP) policy tips in Outlook. | Found: Under Customization, select Policy Management. ... On the Policy configurations page ... Open the configuration details ... by selecting it. ... On the Configure Settings page, select the policies | Fix: Insert the omitted heading: 'Customization > Policy Management > Policy configurations > policy configuration > Configure Settings > Enable Purview Data Loss Prevention (DLP) policy tips in Outlook'. The cited Cloud Policy overview supplies the navigation; the mobile policy tip reference supplies the setting name and remains a valid docs link. | Source: https://learn.microsoft.com/microsoft-365-apps/admin-center/overview-cloud-policy
-- [supported, minor] controls[1].ui; Governance controls table and prose / admin-path: Microsoft Purview portal > Data loss prevention > Policies is the start of the route to the rule's popup policy tip setting. | Found: Sign in to the Microsoft Purview portal > Data loss prevention > Policies ... Set the User notifications toggle to On. ... Policy tips > Show the policy tip as a dialog for the end user before send (available for Exchange workload only) | Fix: Complete the early-stopping path: 'Data loss prevention > Policies > + Create policy > Categories > Custom > Regulations > Custom > Admin units > Full directory > Exchange email > Define policy settings > Create or customize advanced DLP rules > Create rule > User notifications > On > Policy tips > Show the policy tip as a dialog for the end user before send (available for Exchange workload only)'. Retain the note that this documented example is for Outlook for Microsoft 365. | Source: https://learn.microsoft.com/purview/dlp-osp-get-started
-- [contradicted, minor] Governance guidance: Before rollout and After rollout / consistency: The checklist asks readers to review DLP conditions, actions, overrides and notifications, but the DLP control row governs only popup display. | Found: Checklist: 'Review the DLP rules ... note which conditions and actions they use'; 'keep the DLP rule's override and notification choices under review.' Row: 'Whether a DLP rule's policy tip also shows as a popup dialog'. | Fix: Replace the Before rollout rule-review bullet with 'Compare the mobile page and the support matrix before designing pilot tests; the two pages differ on supported conditions and actions.' Remove ', and keep the DLP rule's override and notification choices under review' from the After rollout bullet, leaving 'Widen the targeted groups once pilot feedback is in.' Do not add a control row.
+- [supported, minor] controls[0].ui; Governance controls table; What's changing / admin-path: The Microsoft 365 Apps admin center path is Customization > Policy Management > policy configuration > Configure Settings > Enable Purview Data Loss Prevention (DLP) policy tips in Outlook. | Found: Under Customization, select Policy Management. ... On the Policy configurations page, select Create. ... On the Configure Settings page, select the policies that you want to include in the policy configuration. | Fix: Insert the omitted page heading: 'Customization > Policy Management > Policy configurations > policy configuration > Configure Settings > Enable Purview Data Loss Prevention (DLP) policy tips in Outlook'. The cited Cloud Policy overview supplies the navigation, and the mobile reference supplies the setting name; retain both sources and the existing mobile docs link. | Source: https://learn.microsoft.com/microsoft-365-apps/admin-center/overview-cloud-policy
+- [supported, minor] controls[1].ui; Governance controls table and prose / admin-path: Microsoft Purview portal > Data loss prevention > Policies is the start of the route to a DLP rule's policy-tip popup setting. | Found: Sign in to the Microsoft Purview portal > Data loss prevention > Policies ... Set the User notifications toggle to On. ... Select Policy tips > Show the policy tip as a dialog for the end user before send (available for Exchange workload only). | Fix: Complete the early-stopping path: 'Data loss prevention > Policies > + Create policy > Categories > Custom > Regulations > Custom > Admin units > Full directory > Exchange email > Define policy settings > Create or customize advanced DLP rules > Create rule > User notifications > On > Policy tips > Show the policy tip as a dialog for the end user before send (available for Exchange workload only)'. Retain the qualification that this documented example is for Outlook for Microsoft 365. | Source: https://learn.microsoft.com/purview/dlp-osp-get-started
+- [contradicted, minor] Governance guidance: Before rollout and After rollout / consistency: The checklist asks readers to review DLP conditions, actions, overrides and notifications, but its DLP control row records only policy-tip popup display. | Found: Checklist: 'Review the DLP rules ... note which conditions and actions they use'; 'keep the DLP rule's override and notification choices under review.' Row: 'Whether a DLP rule's policy tip also shows as a popup dialog'. | Fix: Replace the Before rollout rule-review bullet with 'Compare the mobile page and the support matrix before designing pilot tests; the two pages differ on supported conditions and actions.' Replace the After rollout bullet about widening groups with 'Widen the targeted groups once pilot feedback is in.' Do not add a control row.
 -->

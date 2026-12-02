@@ -93,15 +93,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 59 statements not yet confirmed"
   - date: "2026-11-30"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 70 statements not yet confirmed"
+  - date: "2026-12-02"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 63 statements not yet confirmed"
 version: 1
 verification:
   status: "verified-with-gaps"
-  date: "2026-11-30"
+  date: "2026-12-02"
   version: 1
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 70
-  confirmed: 69
+  claims: 63
+  confirmed: 62
   unconfirmed: 0
   contradicted: 1
   attempts: 0
@@ -209,10 +211,10 @@ cost: Low. The pages read show licences but no meter for this feature; the known
 impact: Medium. Outlook for Mac users in the groups an administrator targets see tips while composing, with whatever text and override choices the DLP rules define; users outside the scope see no change.
 -->
 
-<!-- verifier-findings (2026-11-30, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-02, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[1].ui; Governance controls table / admin-path: The printed Purview Custom-policy wizard route reaches User notifications > Policy tips for an Exchange email rule. | Found: Select Custom from the Categories list. Select Custom from the Regulations list. ... Select Full directory under Admin units. ... Set the User notifications toggle to On. Select Policy tips | Fix: Include the omitted list headings in controls[1].ui and its table copy: 'Data loss prevention > Policies > + Create policy > Categories > Custom > Regulations > Custom > Admin units > Full directory > Exchange email > Define policy settings > Create or customize advanced DLP rules > Create rule > User notifications > Policy tips'. This route is documented at https://learn.microsoft.com/purview/dlp-osp-get-started. | Source: https://learn.microsoft.com/purview/dlp-osp-get-started
-- [supported, minor] controls[2].ui; Governance controls table / admin-path: The printed Purview rule path reaches the page holding the policy-tip override option. | Found: Select Policy tips > Show the policy tip as a dialog for the end user before send (available for Exchange workload only). If already selected, uncheck the Allow override from M365 services option. | Fix: Complete controls[2].ui and its table copy as 'Data loss prevention > Policies > + Create policy > Categories > Custom > Regulations > Custom > Admin units > Full directory > Exchange email > Define policy settings > Create or customize advanced DLP rules > Create rule > User notifications > Policy tips > Show the policy tip as a dialog for the end user before send (available for Exchange workload only) > Allow override from M365 services'. Identify this only as the Exchange email walkthrough, not confirmation of a Mac oversharing dialog. Source: https://learn.microsoft.com/purview/dlp-osp-get-started. | Source: https://learn.microsoft.com/purview/dlp-osp-get-started
-- [contradicted, minor] Governance guidance: After rollout; Governance controls table / consistency: The checklist asks administrators to review override justifications, but the controls table has no reporting control row. | Found: Review override justifications in the DLP reports in the Reports section of the Microsoft Purview portal. The table covers only tip-UI availability, rule policy tips and rule overrides. | Fix: Remove the After rollout checklist bullet 'Review override justifications in the DLP reports in the Reports section of the Microsoft Purview portal.' Keep the supported reporting fact in Risk assessment; do not add a control row during this correction.
+- [supported, minor] controls[1].ui; Governance controls table / admin-path: The printed Purview Custom-policy Exchange email walkthrough reaches User notifications > Policy tips. | Found: Select Custom from the Categories list. ... Select Custom from the Regulations list. ... Set the User notifications toggle to On. ... Select Policy tips | Fix: Include the omitted list headings in controls[1].ui and its rendered copy: 'Data loss prevention > Policies > + Create policy > Categories > Custom > Regulations > Custom > Admin units > Full directory > Exchange email > Define policy settings > Create or customize advanced DLP rules > Create rule > User notifications > Policy tips'. Source: https://learn.microsoft.com/purview/dlp-osp-get-started. | Source: https://learn.microsoft.com/purview/dlp-osp-get-started
+- [supported, minor] controls[2].ui; Governance controls table / admin-path: The printed Purview rule route reaches the page holding the Allow override from M365 services option. | Found: Select Policy tips > Show the policy tip as a dialog for the end user before send (available for Exchange workload only). ... If already selected, uncheck the Allow override from M365 services option. | Fix: Complete controls[2].ui and its rendered copy as 'Data loss prevention > Policies > + Create policy > Categories > Custom > Regulations > Custom > Admin units > Full directory > Exchange email > Define policy settings > Create or customize advanced DLP rules > Create rule > User notifications > Policy tips > Show the policy tip as a dialog for the end user before send (available for Exchange workload only) > Allow override from M365 services'. Keep its description limited to the Exchange email walkthrough, not a claim that the Mac client supports oversharing dialogs. Source: https://learn.microsoft.com/purview/dlp-osp-get-started. | Source: https://learn.microsoft.com/purview/dlp-osp-get-started
+- [contradicted, minor] Governance guidance: After rollout; Governance controls table / consistency: Every control the governance checklist asks administrators to check is represented in the controls table. | Found: Review override justifications in the DLP reports in the Reports section of the Microsoft Purview portal. | The table covers only tip UI availability, rule policy tips and rule overrides. | Fix: Remove the After rollout checklist bullet 'Review override justifications in the DLP reports in the Reports section of the Microsoft Purview portal.' Retain the supported reporting fact in Risk assessment; do not add a control row.
 -->

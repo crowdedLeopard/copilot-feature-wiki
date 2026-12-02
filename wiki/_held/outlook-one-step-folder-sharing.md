@@ -101,7 +101,21 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 2 of 54 statements contradicted, 0 unconfirmed; taken offline until corrected"
   - date: "2026-12-01"
     note: "Corrected the REST removal row to give the Admin API base URLs for GCC High and DoD; licensing now cites the Exchange Online subscription plan requirement; removed the audit-review checklist step."
+  - date: "2026-12-02"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 4 of 59 statements contradicted, 0 unconfirmed; taken offline until corrected"
 version: 2
+verification:
+  status: "held"
+  date: "2026-12-02"
+  version: 2
+  model: "gpt-6.1-sol"
+  engine: "copilot"
+  claims: 59
+  confirmed: 55
+  unconfirmed: 0
+  contradicted: 4
+  attempts: 1
+  hash: "8424a7f3a84c6464f4b9ca5e9b715080"
 ---
 
 ## What's changing
@@ -207,4 +221,15 @@ Remove-MailboxFolderPermission removes all of a user's permissions on one folder
 risk: Medium. Sharing one folder now also grants permissions on its parent folders automatically, and Microsoft has not stated what permission level those parent folders receive.
 cost: Low. The only cost the sources show is admin time to brief users and review folder-permission policies; no licensing requirement specific to this feature is published.
 impact: Medium. Users who share mail folders with colleagues, and the colleagues they share with, meet a changed sharing flow.
+-->
+
+<!-- verifier-findings (2026-12-02, held; checked by gpt-6.1-sol)
+The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [contradicted, blocker] controls[1].ui; controls[2].ui; Governance controls table / absence: A UI for removing a user's access to one mailbox folder is not documented. | Found: In new Outlook, navigate to the folder you're sharing. Right-click the folder and choose Sharing and permissions. Select the person you're sharing with, and then select Delete icon. | Fix: Replace the null UI in both existing removal rows with surface 'Outlook (new Outlook or Outlook on the web)', path 'folder > Sharing and permissions > person > Delete', and docs 'https://support.microsoft.com/office/a909ad30-e413-40b5-a487-0ea70b763081'. The folder and person are selections; Sharing and permissions is on the folder's context menu. Update the rendered cells accordingly and cite the Support article. | Source: https://support.microsoft.com/office/a909ad30-e413-40b5-a487-0ea70b763081
+- [contradicted, blocker] What's changing; Why it matters; Risk assessment: Data exposure; Open questions; rationale: risk / absence: Microsoft has not stated which permissions Outlook automatically applies to parent folders. | Found: If these parent folders already have permissions assigned, Outlook preserves them. If not, it automatically assigns the minimum required permission ("Folder visible"). | Fix: Replace the unknown-permission assertions and their open question with: 'In new Outlook and Outlook on the web, Outlook preserves existing parent-folder permissions; otherwise it automatically adds Folder visible, which permits navigation but not access to parent-folder contents.' Cite https://support.microsoft.com/office/a909ad30-e413-40b5-a487-0ea70b763081. Replace the risk rationale with: 'Medium. Sharing automatically adds Folder visible on parent folders without existing permissions in new Outlook and Outlook on the web; existing parent permissions are preserved.' Remove the premise that Microsoft's unstated automatic grant might expose the whole Inbox. | Source: https://support.microsoft.com/office/a909ad30-e413-40b5-a487-0ea70b763081
+- [contradicted, blocker] What's changing; Risk assessment: Change & support; Open questions / absence: Microsoft has not said whether stopping a subfolder share removes its parent-folder permissions. | Found: Removing permissions from a shared subfolder does not automatically remove the Folder visible permissions that may have been added to its parent folders. | Fix: Replace this unknown in What's changing, Change & support and Open questions with: 'In new Outlook and Outlook on the web, removing a subfolder's sharing permissions does not automatically remove Folder visible permissions added to its parents; parent permissions may need separate removal.' Cite https://support.microsoft.com/office/a909ad30-e413-40b5-a487-0ea70b763081. | Source: https://support.microsoft.com/office/a909ad30-e413-40b5-a487-0ea70b763081
+- [contradicted, blocker] Scope: Product and platforms; Open questions: Outlook clients / absence: Microsoft has not stated which Outlook clients have the automatic parent-folder sharing behaviour. | Found: Share and access a folder or mailbox in new Outlook How parent folder permissions work Share and access a folder or mailbox in Outlook on the web How parent folder permissions work | Fix: Replace the client-availability unknown in Scope with: 'Microsoft Support documents automatic parent-folder permissions for new Outlook and Outlook on the web; its classic Outlook instructions still describe manual permission steps.' Cite https://support.microsoft.com/office/a909ad30-e413-40b5-a487-0ea70b763081. Remove the client portion of the open question, retaining the separate question about Worldwide tenants. | Source: https://support.microsoft.com/office/a909ad30-e413-40b5-a487-0ea70b763081
+These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
+- [supported, minor] controls[0].ui; Governance controls table / admin-path: The folder-permission restriction is configured in Microsoft 365 Apps admin center under Customization > Policy Management. | Found: To view a list of policy configurations, select Customization > Policy Management. | Fix: The path stops on the policy list. Extend it to 'Customization > Policy Management > Create > Choose the scope > Configure Settings', and retain the note naming the three policies enabled there. The wizard labels are documented at https://learn.microsoft.com/microsoft-365-apps/admin-center/overview-cloud-policy. | Source: https://learn.microsoft.com/microsoft-365-apps/outlook/configuration/restrict-users-from-modifying-folder-permissions
 -->

@@ -2,9 +2,9 @@
   "slug": "work-iq-real-time-transcripts",
   "roadmapId": 570651,
   "title": "Work IQ: real-time Teams meeting transcripts for apps and agents",
-  "status": "verified-with-gaps",
-  "date": "2026-11-30",
-  "version": 4,
+  "status": "verified",
+  "date": "2026-12-02",
+  "version": 5,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
   "attempts": 0,
@@ -14,21 +14,21 @@
   "notes": [],
   "hold": null,
   "counts": {
-    "claims": 47,
-    "confirmed": 47,
+    "claims": 48,
+    "confirmed": 48,
     "unconfirmed": 0,
     "contradicted": 0,
     "blocker": 0,
     "major": 0,
-    "minor": 6
+    "minor": 0
   },
-  "summary": "The roadmap facts, default, transcript behaviour and control operations are supported. Minor corrections should complete the admin paths, separate the Graph request body from its endpoint, flag the documented public preview and qualify the spending-policy statement for direct Work IQ API integrations.",
+  "summary": "The briefing's rollout facts, default-off setting, controls and consumption-billing statements are supported by the roadmap and Microsoft documentation. The transcription path is supported across the two cited Teams articles, including the Recording & transcription section.",
   "claims": [
     {
       "n": 1,
       "where": "front matter: status",
       "type": "record",
-      "claim": "The roadmap status is in development.",
+      "claim": "The roadmap status is In development.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"status\": \"In development\", \"statusKey\": \"in-development\"",
@@ -39,10 +39,10 @@
       "n": 2,
       "where": "front matter: targetDate; What's changing",
       "type": "record",
-      "claim": "General availability is targeted for November CY2026.",
+      "claim": "The roadmap targets general availability for December CY2026.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"targetDate\": \"November CY2026\"",
+      "quote": "\"targetDate\": \"December CY2026\"",
       "severity": null,
       "fix": null
     },
@@ -94,7 +94,7 @@
       "n": 7,
       "where": "front matter: products",
       "type": "record",
-      "claim": "The roadmap products are Microsoft Teams, Microsoft Copilot (Microsoft 365) and Work IQ.",
+      "claim": "The roadmap associates this item with Microsoft Teams, Microsoft Copilot (Microsoft 365), and Work IQ.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"products\": [\"Microsoft Teams\", \"Microsoft Copilot (Microsoft 365)\", \"Work IQ\"]",
@@ -103,9 +103,20 @@
     },
     {
       "n": 8,
+      "where": "front matter: roadmapModified",
+      "type": "record",
+      "claim": "The roadmap record was modified at 2026-12-01T23:59:32.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"modified\": \"2026-12-01T23:59:32\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 9,
       "where": "What's changing",
       "type": "record",
-      "claim": "The roadmap describes real-time Teams meeting transcript access for applications and agents for assistance and insights.",
+      "claim": "The roadmap describes real-time access to Teams meeting transcripts for assistance and insights.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "Enable applications and agents to access Microsoft Teams meeting transcripts in real time for assistance and insights.",
@@ -113,35 +124,24 @@
       "fix": null
     },
     {
-      "n": 9,
-      "where": "title; summary; What's changing; Scope",
+      "n": 10,
+      "where": "title; summary; What's changing; Scope; Risk assessment",
       "type": "behaviour",
-      "claim": "Work IQ lets apps and agents, including an organisation's own, receive Teams meeting or call transcripts during the meeting or call.",
+      "claim": "Work IQ lets apps and agents, including organisation-built ones, receive transcripts of Teams meetings and calls while they are in progress.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/meeting-transcript-api-access",
       "quote": "Work IQ lets agents and apps, including ones your organization builds, receive the transcript of a Teams meeting or call while it's in progress.",
-      "severity": "minor",
-      "fix": "Add: 'The Work IQ real-time transcripts developer guide currently labels the capability public preview; features, schemas and payload fields can change before general availability.' Cite and add to sources https://learn.microsoft.com/microsoft-365/copilot/extensibility/work-iq/real-time-transcripts, which states 'Work IQ real-time transcripts are available in public preview.' Retain the roadmap status and target as separate roadmap facts."
-    },
-    {
-      "n": 10,
-      "where": "summary; What's changing",
-      "type": "behaviour",
-      "claim": "A separate Work IQ access setting controls access independently of Microsoft Graph access.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/meeting-transcript-api-access",
-      "quote": "The Work IQ access setting controls whether they can. It's independent of Microsoft Graph access, and it's off by default.",
       "severity": null,
       "fix": null
     },
     {
       "n": 11,
-      "where": "front matter: defaultState; summary; What's changing; controls[0].note",
-      "type": "default",
-      "claim": "Work IQ transcript access is off by default and requires an administrator to enable it, supporting admin-opt-in.",
+      "where": "What's changing",
+      "type": "availability",
+      "claim": "The real-time transcripts developer guide labels the capability public preview.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/meeting-transcript-api-access",
-      "quote": "It's independent of Microsoft Graph access, and it's off by default.",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/work-iq/real-time-transcripts",
+      "quote": "Work IQ real-time transcripts are available in public preview.",
       "severity": null,
       "fix": null
     },
@@ -149,7 +149,51 @@
       "n": 12,
       "where": "What's changing",
       "type": "behaviour",
-      "claim": "Enabling Work IQ access does not start transcription.",
+      "claim": "Features, schemas and payload fields can change before general availability.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/work-iq/real-time-transcripts",
+      "quote": "Features, schemas, and payload fields can change before general availability.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 13,
+      "where": "summary; What's changing",
+      "type": "applicability",
+      "claim": "A separate Work IQ access setting controls real-time transcript access independently of Microsoft Graph access.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/meeting-transcript-api-access",
+      "quote": "The Work IQ access setting controls whether they can. It's independent of Microsoft Graph access, and it's off by default.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 14,
+      "where": "summary; What's changing; controls[0].note",
+      "type": "default",
+      "claim": "Work IQ access is off by default.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/meeting-transcript-api-access",
+      "quote": "It's independent of Microsoft Graph access, and it's off by default.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 15,
+      "where": "front matter: defaultState",
+      "type": "default",
+      "claim": "The real-time transcript capability requires administrator opt-in.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/work-iq/real-time-transcripts",
+      "quote": "Work IQ access to real-time transcripts is on | Teams admin | Off by default. In the Teams admin center, go to Meetings > Meeting settings > Transcript API access and turn on WorkIQ access",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 16,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "Enabling Work IQ access does not itself start transcription.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/meeting-transcript-api-access",
       "quote": "Transcription is running. Work IQ doesn't start transcription.",
@@ -157,30 +201,30 @@
       "fix": null
     },
     {
-      "n": 13,
+      "n": 17,
       "where": "What's changing; Governance controls",
       "type": "applicability",
-      "claim": "AI must be allowed in the meeting and Allow AI in all meetings must be on for transcripts to flow.",
+      "claim": "AI must be allowed in the meeting, with Allow AI in all meetings on, for Work IQ transcripts to flow.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/meeting-transcript-api-access",
-      "quote": "| Allow AI in all meetings | Work IQ access | Result |\n| Off | Off or On | No transcript is available. |",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/work-iq/real-time-transcripts",
+      "quote": "Allow AI in all meetings is on | Teams admin | If AI isn't allowed in the meeting, no transcript is available.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 14,
+      "n": 18,
       "where": "What's changing; Cost and licensing",
-      "type": "behaviour",
-      "claim": "Transcription must already be available and running for an app to receive a transcript.",
+      "type": "applicability",
+      "claim": "Meeting transcription must be available and running for an app to receive a transcript.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/meeting-transcript-api-access",
-      "quote": "An app receives a real-time transcript only when these conditions are also met:\n\n- AI is allowed in the meeting, as shown in the following table.\n- Transcription is running.",
+      "quote": "An app receives a real-time transcript only when these conditions are also met: ... Transcription is running. Work IQ doesn't start transcription.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 15,
-      "where": "What's changing; Risk assessment / Security & identity",
+      "n": 19,
+      "where": "What's changing; Risk assessment: Security & identity",
       "type": "behaviour",
       "claim": "Apps act on behalf of a signed-in user.",
       "status": "supported",
@@ -190,21 +234,21 @@
       "fix": null
     },
     {
-      "n": 16,
-      "where": "What's changing; Risk assessment / Security & identity; Governance guidance",
+      "n": 20,
+      "where": "What's changing; Risk assessment; Governance controls",
       "type": "applicability",
-      "claim": "Apps need the appropriate Microsoft Entra ID permissions.",
+      "claim": "An app needs appropriate Entra API permissions and consent to access real-time transcripts.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/meeting-transcript-api-access",
-      "quote": "The app acts on behalf of a signed-in user and has the permissions it needs in Microsoft Entra ID.",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/work-iq/real-time-transcripts",
+      "quote": "Add the Work IQ delegated permission WorkIQAgent.Ask. ... Grant admin consent for the permission.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 17,
+      "n": 21,
       "where": "What's changing",
       "type": "applicability",
-      "claim": "Work IQ must be enabled for the user's organisation.",
+      "claim": "Work IQ must be enabled for the signed-in user's organisation.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/meeting-transcript-api-access",
       "quote": "Work IQ is enabled for that user's organization.",
@@ -212,10 +256,10 @@
       "fix": null
     },
     {
-      "n": 18,
-      "where": "What's changing; Governance guidance / Before rollout; rationale: risk",
+      "n": 22,
+      "where": "What's changing; Governance guidance; rationale: risk",
       "type": "date",
-      "claim": "Learn says the Work IQ access setting takes effect on 14 November 2026.",
+      "claim": "Microsoft says Work IQ access takes effect on 14 November 2026.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/meeting-transcript-api-access",
       "quote": "Work IQ access takes effect on November 14, 2026.",
@@ -223,21 +267,10 @@
       "fix": null
     },
     {
-      "n": 19,
-      "where": "Why it matters; Governance guidance / Before rollout",
+      "n": 23,
+      "where": "Why it matters; Risk assessment; rationale: risk",
       "type": "behaviour",
-      "claim": "Existing apps receiving real-time transcripts need Work IQ access enabled to continue working.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/meeting-transcript-api-access",
-      "quote": "If apps in your organization already receive real-time transcripts through Work IQ, turn on Work IQ access before that date to keep them working.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 20,
-      "where": "Why it matters; Risk assessment / Data exposure; rationale: risk",
-      "type": "behaviour",
-      "claim": "Work IQ real-time transcripts delivered to apps include speech content and speaker names.",
+      "claim": "Work IQ real-time transcripts include speaker names.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/meeting-transcript-api-access",
       "quote": "Real-time transcripts that apps receive through Work IQ include speaker names.",
@@ -245,19 +278,19 @@
       "fix": null
     },
     {
-      "n": 21,
+      "n": 24,
       "where": "Why it matters",
       "type": "applicability",
-      "claim": "Include speaker attribution applies only to Microsoft Graph, not Work IQ.",
+      "claim": "Include speaker attribution applies only to Microsoft Graph, not to Work IQ.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/meeting-transcript-api-access",
-      "quote": "The Include speaker attribution setting applies only to Microsoft Graph.",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/work-iq/real-time-transcripts",
+      "quote": "The Teams Include speaker attribution setting applies only to Microsoft Graph and doesn't affect Work IQ.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 22,
-      "where": "Why it matters; Risk assessment / Data exposure; Scope; rationale: risk",
+      "n": 25,
+      "where": "Why it matters; Risk assessment; Scope; rationale: risk",
       "type": "applicability",
       "claim": "The meeting organiser's organisation determines the Work IQ access setting, not the app's tenant.",
       "status": "supported",
@@ -267,21 +300,21 @@
       "fix": null
     },
     {
-      "n": 23,
-      "where": "Scope",
-      "type": "applicability",
-      "claim": "The setting does not affect Microsoft 365 Copilot, Facilitator or intelligent recap.",
+      "n": 26,
+      "where": "Why it matters; Governance guidance",
+      "type": "behaviour",
+      "claim": "Apps already receiving Work IQ real-time transcripts need Work IQ access enabled to keep working.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/meeting-transcript-api-access",
-      "quote": "Microsoft AI experiences in Teams, such as Microsoft 365 Copilot, Facilitator, and intelligent recap, keep working as configured.",
+      "quote": "If apps in your organization already receive real-time transcripts through Work IQ, turn on Work IQ access before that date to keep them working.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 24,
-      "where": "Risk assessment / Change & support",
+      "n": 27,
+      "where": "Risk assessment: Change & support",
       "type": "behaviour",
-      "claim": "Turning off Work IQ access does not stop transcripts already being received.",
+      "claim": "Turning Work IQ access off does not stop transcripts already in progress.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/meeting-transcript-api-access",
       "quote": "Turning off Work IQ access doesn't stop transcripts that apps are already receiving. They continue until the meeting or call ends. New requests are denied.",
@@ -289,10 +322,10 @@
       "fix": null
     },
     {
-      "n": 25,
-      "where": "Risk assessment / Change & support",
+      "n": 28,
+      "where": "Risk assessment: Change & support",
       "type": "behaviour",
-      "claim": "Setting changes are not immediate.",
+      "claim": "Changes to Work IQ access are not immediate.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/meeting-transcript-api-access",
       "quote": "Changes aren't immediate. It can take some time before a change applies to new requests.",
@@ -300,10 +333,10 @@
       "fix": null
     },
     {
-      "n": 26,
-      "where": "front matter: licensing.model and notes; Cost and licensing; rationale: cost",
+      "n": 29,
+      "where": "front matter: licensing.model; licensing.notes; Cost and licensing; rationale: cost",
       "type": "licensing",
-      "claim": "Work IQ uses consumption billing, supporting the consumption licensing model.",
+      "claim": "Work IQ uses consumption billing.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-copilot-studio/agents-experience/add-work-iq",
       "quote": "Work IQ uses consumption billing.",
@@ -311,65 +344,10 @@
       "fix": null
     },
     {
-      "n": 27,
-      "where": "front matter: licensing.notes; Cost and licensing",
-      "type": "licensing",
-      "claim": "The tenant-enablement guide requires a usage-based billing plan set up in Copilot Studio.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/work-iq/enable-work-iq",
-      "quote": "A usage-based billing plan set up in Copilot Studio with an Azure subscription and resource group assigned.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 28,
-      "where": "front matter: licensing.notes; Cost and licensing",
-      "type": "licensing",
-      "claim": "The user must be assigned to the billing plan.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/work-iq/enable-work-iq",
-      "quote": "The user assigned to the billing plan",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 29,
-      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
-      "type": "absence",
-      "claim": "No separate transcript-specific licence is documented as of November 2026.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Work IQ real-time transcripts transcript-specific license pricing Copilot Credits rate. Read transcript access, real-time-transcripts, enable-work-iq, add-work-iq and usage-based billing overview; no transcript-specific licence found.",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 30,
-      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
-      "type": "absence",
-      "claim": "No separate transcript-specific rate is documented as of November 2026.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Work IQ real-time transcripts transcript-specific license pricing Copilot Credits rate. Read real-time-transcripts, transcript access, add-work-iq and usage-based billing overview; reviewed Work IQ overview/API licensing search excerpts. No transcript-specific rate found.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 31,
-      "where": "Cost and licensing",
-      "type": "cost",
-      "claim": "Learn states a separate spending policy is not required for Work IQ.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-copilot-studio/agents-experience/add-work-iq",
-      "quote": "Work IQ uses consumption billing. A separate spending policy isn't required for Work IQ.",
-      "severity": "minor",
-      "fix": "Replace the spending-policy clause with: 'For Work IQ in Copilot Studio, Learn says a separate spending policy is not required. For direct Work IQ API integrations, Microsoft's migration guide instructs administrators to assign users to a spending policy that includes Work IQ API.' Cite and add to sources https://learn.microsoft.com/microsoft-365/copilot/extensibility/work-iq/mcp/migrate-retrieval-api#prepare-work-iq, which says 'assign the migration users to a spending policy that includes Work IQ API'."
-    },
-    {
-      "n": 32,
       "where": "front matter: cost; rationale: cost",
       "type": "cost",
-      "claim": "The variable cost rating reflects metered Work IQ consumption.",
+      "claim": "Work IQ costs are variable and agents using it may consume Copilot Credits.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-copilot-studio/agents-experience/add-work-iq",
       "quote": "Work IQ in Copilot Studio is powered by the Microsoft Copilot harness, which uses Copilot Credits for usage-based billing.",
@@ -377,21 +355,87 @@
       "fix": null
     },
     {
+      "n": 31,
+      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
+      "type": "absence",
+      "claim": "No separate transcript-specific licence is documented.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Work IQ real time transcripts pricing license rate billing transcript; \"Work IQ\" \"transcripts\" \"license\". Opened real-time-transcripts, enable-work-iq, api-overview, add-work-iq and usage-based-billing-overview-copilot-credits; no separate transcript-specific licence found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 32,
+      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
+      "type": "absence",
+      "claim": "No separate transcript-specific rate is documented.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Work IQ\" \"transcripts\" \"pricing\" \"Credits\"; \"Work IQ\" \"transcript\" \"rate\". Opened real-time-transcripts, add-work-iq, api-overview and usage-based-billing-overview-copilot-credits; read Work IQ overview pricing search excerpt. No transcript-specific rate found.",
+      "severity": null,
+      "fix": null
+    },
+    {
       "n": 33,
-      "where": "rationale: cost",
+      "where": "Cost and licensing",
       "type": "cost",
-      "claim": "Agents consuming transcripts may consume Copilot Credits through Work IQ.",
+      "claim": "For Work IQ in Copilot Studio, Microsoft says a separate spending policy is not required.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-copilot-studio/agents-experience/add-work-iq",
-      "quote": "Work IQ uses the Microsoft Copilot harness and Copilot Credits.",
+      "quote": "Work IQ uses consumption billing. A separate spending policy isn't required for Work IQ.",
       "severity": null,
       "fix": null
     },
     {
       "n": 34,
-      "where": "controls[0].ui; Governance controls table; Governance guidance / At rollout",
+      "where": "Cost and licensing",
+      "type": "cost",
+      "claim": "For direct API integrations, Microsoft's migration guide instructs administrators to assign users to a spending policy including Work IQ API.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/work-iq/mcp/migrate-retrieval-api",
+      "quote": "Set up usage-based billing for Copilot Credits and assign the migration users to a spending policy that includes Work IQ API.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 35,
+      "where": "front matter: licensing.notes; Cost and licensing",
+      "type": "licensing",
+      "claim": "Enabling Work IQ requires a usage-based billing plan set up in Copilot Studio.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/work-iq/enable-work-iq",
+      "quote": "A usage-based billing plan set up in Copilot Studio with an Azure subscription and resource group assigned.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 36,
+      "where": "front matter: licensing.notes; Cost and licensing",
+      "type": "licensing",
+      "claim": "The user must be assigned to that billing plan.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/work-iq/enable-work-iq",
+      "quote": "The user assigned to the billing plan",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 37,
+      "where": "Scope",
+      "type": "applicability",
+      "claim": "The Work IQ access setting does not affect Microsoft 365 Copilot, Facilitator or intelligent recap.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/meeting-transcript-api-access",
+      "quote": "Microsoft AI experiences in Teams, such as Microsoft 365 Copilot, Facilitator, and intelligent recap, keep working as configured.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 38,
+      "where": "controls[0].ui; Governance controls",
       "type": "admin-path",
-      "claim": "Teams admin center > Meetings > Meeting settings > Transcript API access > WorkIQ access reaches the tenant toggle.",
+      "claim": "The Teams admin center path is Meetings > Meeting settings > Transcript API access > WorkIQ access.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/meeting-transcript-api-access#manage-work-iq-access-to-real-time-transcripts",
       "quote": "In the Teams admin center, go to Meetings > Meeting settings. Under Transcript API access, turn the WorkIQ access toggle On.",
@@ -399,21 +443,21 @@
       "fix": null
     },
     {
-      "n": 35,
-      "where": "controls[0].api; Governance controls table; Governance guidance / At rollout",
+      "n": 39,
+      "where": "controls[0].api; Governance guidance; Governance controls",
       "type": "command",
       "claim": "Set-CsTeamsMeetingConfiguration -Identity Global -EnableWorkIQTranscriptAccess $true enables Work IQ real-time transcript access.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/meeting-transcript-api-access#manage-work-iq-access-to-real-time-transcripts",
-      "quote": "When set to true, agents and apps can access real-time transcripts through Work IQ.\nSet-CsTeamsMeetingConfiguration -EnableWorkIQTranscriptAccess $true -Identity Global",
+      "quote": "When set to true, agents and apps can access real-time transcripts through Work IQ. ... Set-CsTeamsMeetingConfiguration -EnableWorkIQTranscriptAccess $true -Identity Global",
       "severity": null,
       "fix": null
     },
     {
-      "n": 36,
-      "where": "controls[0].note; Governance controls table",
+      "n": 40,
+      "where": "controls[0].note",
       "type": "command",
-      "claim": "The EnableWorkIQTranscriptAccess parameter requires the latest Teams PowerShell module.",
+      "claim": "The Work IQ transcript-access parameter requires the latest Teams PowerShell module.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/meeting-transcript-api-access",
       "quote": "This parameter requires the latest version of the Teams PowerShell module.",
@@ -421,65 +465,32 @@
       "fix": null
     },
     {
-      "n": 37,
-      "where": "controls[0].scope; Governance controls",
-      "type": "applicability",
-      "claim": "The transcript-access toggle is tenant-wide, with no per-group scoping for this switch.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmeetingconfiguration",
-      "quote": "Use this cmdlet to set the configuration for your organization.\n### -Identity\n\nThe only valid input is Global",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 38,
-      "where": "controls[1].ui; Governance controls table",
-      "type": "admin-path",
-      "claim": "Microsoft Entra admin center > Entra ID > App registrations > app > API permissions reaches the app permissions page.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/entra/identity-platform/quickstart-configure-app-access-web-apis",
-      "quote": "Browse to Entra ID > App registrations, and then select your client application (not your web API).\nSelect API permissions, then Add a permission and select My APIs in the sidebar.",
-      "severity": "minor",
-      "fix": "Set ui.path and the rendered path to 'Entra ID > App registrations > All applications > app > Manage > API permissions > Grant admin consent'. Use the already-cited https://learn.microsoft.com/entra/identity/enterprise-apps/grant-admin-consent#grant-admin-consent-in-app-registrations-pane for ui.docs. The current path stops early on the correct page."
-    },
-    {
-      "n": 39,
-      "where": "controls[1].api; Governance controls table",
-      "type": "command",
-      "claim": "POST https://graph.microsoft.com/v1.0/oauth2PermissionGrants with clientId, consentType AllPrincipals, resourceId and scope grants delegated tenant-wide consent.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/entra/identity/enterprise-apps/grant-admin-consent",
-      "quote": "POST https://graph.microsoft.com/v1.0/oauth2PermissionGrants\nRequest body\n{\n\"clientId\": \"00001111-aaaa-2222-bbbb-3333cccc4444\",\n\"consentType\": \"AllPrincipals\",\n\"resourceId\": \"a0a0a0a0-bbbb-cccc-dddd-e1e1e1e1e1e1\",\n\"scope\": \"User.Read.All Group.Read.All\"\n}",
-      "severity": "minor",
-      "fix": "Set api.call and the rendered call to 'POST https://graph.microsoft.com/v1.0/oauth2PermissionGrants'. Add to the note: 'The request body sets clientId, consentType (AllPrincipals), resourceId, and scope to grant delegated tenant-wide consent.'"
-    },
-    {
-      "n": 40,
-      "where": "controls[1].governs and scope; Governance controls",
-      "type": "applicability",
-      "claim": "Microsoft Entra API permissions and consent provide an app-level access boundary for transcript-consuming apps.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/meeting-transcript-api-access",
-      "quote": "The app acts on behalf of a signed-in user and has the permissions it needs in Microsoft Entra ID.",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 41,
-      "where": "controls[1].note; Governance controls",
-      "type": "applicability",
-      "claim": "The App registrations consent route is a general route for apps developed and registered directly in the tenant.",
+      "where": "controls[1].ui; controls[1].note; Governance controls",
+      "type": "admin-path",
+      "claim": "For apps registered in the tenant, consent is granted through Entra ID > App registrations > All applications > app > Manage > API permissions > Grant admin consent.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/entra/identity/enterprise-apps/grant-admin-consent",
-      "quote": "You can grant tenant-wide admin consent from App registrations in the Microsoft Entra admin center for applications your organization develops and registers directly in your Microsoft Entra tenant.",
+      "source": "https://learn.microsoft.com/entra/identity/enterprise-apps/grant-admin-consent#grant-admin-consent-in-app-registrations-pane",
+      "quote": "browse to Entra ID > App registrations > All applications. ... select the application from the search results. ... Select API permissions under Manage. ... select Grant admin consent.",
       "severity": null,
       "fix": null
     },
     {
       "n": 42,
-      "where": "controls[1].note; Governance controls table",
+      "where": "controls[1].api; controls[1].note",
+      "type": "command",
+      "claim": "POST https://graph.microsoft.com/v1.0/oauth2PermissionGrants grants delegated tenant-wide consent using clientId, consentType AllPrincipals, resourceId and scope.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/entra/identity/enterprise-apps/grant-admin-consent",
+      "quote": "POST https://graph.microsoft.com/v1.0/oauth2PermissionGrants ... \"clientId\": \"00001111-aaaa-2222-bbbb-3333cccc4444\", \"consentType\": \"AllPrincipals\", \"resourceId\": \"a0a0a0a0-bbbb-cccc-dddd-e1e1e1e1e1e1\", \"scope\": \"User.Read.All Group.Read.All\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 43,
+      "where": "controls[1].note",
       "type": "behaviour",
-      "claim": "Permissions granted programmatically take effect immediately without review or confirmation.",
+      "claim": "Programmatically granted permissions take effect immediately without review or confirmation.",
       "status": "supported",
       "source": "https://learn.microsoft.com/entra/identity/enterprise-apps/grant-admin-consent",
       "quote": "Permissions granted programmatically are not subject to review or confirmation. They take effect immediately.",
@@ -487,68 +498,68 @@
       "fix": null
     },
     {
-      "n": 43,
-      "where": "controls[2].ui; Governance controls table",
-      "type": "admin-path",
-      "claim": "Teams admin center > Meetings > Meeting policies > policy > Recording & transcription reaches the transcription policy section.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/copilot-teams-transcription#manage-copilot-for-teams-meetings-and-events",
-      "quote": "In the left navigation of the Teams admin center, go to Meetings > Meeting policies.\nSelect an existing policy or create a new one.\nGo to the Recording & transcription section",
-      "severity": "minor",
-      "fix": "Set ui.path and the rendered path to 'Meetings > Meeting policies > policy > Recording & transcription > Transcription'. Add https://learn.microsoft.com/microsoftteams/meeting-transcription-captions#meetings to sources and use it for ui.docs; it says 'Toggle Transcription On or Off'. Keep the existing Copilot source for the section heading."
-    },
-    {
       "n": 44,
-      "where": "controls[2].api; Governance controls table",
-      "type": "command",
-      "claim": "Set-CsTeamsMeetingPolicy -Identity <policy> -AllowTranscription $true allows transcription under the selected meeting policy.",
+      "where": "controls[2].ui; Governance controls",
+      "type": "admin-path",
+      "claim": "Meeting transcription is controlled under Meetings > Meeting policies > policy > Recording & transcription > Transcription in the Teams admin center.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmeetingpolicy",
-      "quote": "### -AllowTranscription\n\nDetermines whether post-meeting captions and transcriptions are allowed in a user's meetings. Set this to TRUE to allow. Set this to FALSE to prohibit.",
+      "source": "https://learn.microsoft.com/microsoftteams/meeting-transcription-captions#meetings",
+      "quote": "go to Meetings > Meeting policies. ... Select the policy ... Toggle Transcription On or Off. Companion cited copilot-teams-transcription: You can use the Recording & Transcription section in the Teams admin center ... to manage your transcription policy.",
       "severity": null,
       "fix": null
     },
     {
       "n": 45,
-      "where": "controls[2].scope; Governance guidance / Before rollout",
-      "type": "applicability",
-      "claim": "The meeting transcription policy governs users' ability to transcribe meetings.",
+      "where": "controls[2].api; controls[2].scope",
+      "type": "command",
+      "claim": "Set-CsTeamsMeetingPolicy -Identity <policy> -AllowTranscription $true allows transcription through the selected user meeting policy.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/copilot-teams-transcription",
-      "quote": "You can use the Recording & Transcription section in the Teams admin center or the -AllowTranscription parameter in the CsTeamsMeetingPolicy PowerShell cmdlet to manage your transcription policy.",
+      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmeetingpolicy",
+      "quote": "-AllowTranscription: Determines whether post-meeting captions and transcriptions are allowed in a user's meetings. Set this to TRUE to allow. Set this to FALSE to prohibit. ... -Identity: Specify the name of the policy being created.",
       "severity": null,
       "fix": null
     },
     {
       "n": 46,
-      "where": "Governance controls / enterprise-app path",
-      "type": "admin-path",
-      "claim": "Entra ID > Enterprise apps > All applications > app > Security > Permissions reaches the enterprise app's permissions page.",
+      "where": "Governance controls; controls[0].scope",
+      "type": "applicability",
+      "claim": "The Work IQ transcript toggle is a tenant-wide configuration with no per-group scope.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/entra/identity/enterprise-apps/grant-admin-consent",
-      "quote": "Browse to Entra ID > Enterprise apps > All applications.\nEnter the name of the existing application in the search box, and then select the application from the search results.\nSelect Permissions under Security.",
-      "severity": "minor",
-      "fix": "Complete the prose consent route as 'Entra ID > Enterprise apps > All applications > app > Security > Permissions > Grant admin consent'. The cited page gives Grant admin consent as the next control after reviewing permissions."
+      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmeetingconfiguration",
+      "quote": "Use this cmdlet to set the configuration for your organization. ... -Identity: The only valid input is Global",
+      "severity": null,
+      "fix": null
     },
     {
       "n": 47,
-      "where": "Governance controls / Graph consent explanation",
-      "type": "command",
-      "claim": "The Graph consent request must use the intended resource service principal and delegated scopes; that documentation's sample scopes are Microsoft Graph examples, not Work IQ permissions.",
+      "where": "Governance controls",
+      "type": "admin-path",
+      "claim": "The enterprise app consent route is Entra ID > Enterprise apps > All applications > app > Security > Permissions > Grant admin consent.",
       "status": "supported",
       "source": "https://learn.microsoft.com/entra/identity/enterprise-apps/grant-admin-consent",
-      "quote": "Identify the delegated permissions that you need to grant the client application. In this example, the delegation permissions are User.Read.All and Group.Read.All",
+      "quote": "Browse to Entra ID > Enterprise apps > All applications. ... select the application from the search results. ... Select Permissions under Security. ... select Grant admin consent.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 48,
+      "where": "Governance controls",
+      "type": "command",
+      "claim": "The consent call must use the app's required resource and delegated scopes; the cited sample uses Microsoft Graph scopes, not Work IQ permissions.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/entra/identity/enterprise-apps/grant-admin-consent",
+      "quote": "In the following example, the resource API is Microsoft Graph ... Identify the delegated permissions that you need to grant the client application. In this example, the delegation permissions are User.Read.All and Group.Read.All",
       "severity": null,
       "fix": null
     }
   ],
   "precheck": {
-    "at": "2026-11-30T14:16:32.938Z",
+    "at": "2026-12-02T02:09:45.479Z",
     "summary": {
-      "links": 10,
+      "links": 14,
       "unreachable": 0,
       "uiPaths": 3,
-      "uiPathsWithMissingWords": 0,
+      "uiPathsWithMissingWords": 1,
       "apiCalls": 3,
       "apiCallsNotOnPage": 0,
       "roadmapDrift": 0
@@ -585,12 +596,32 @@
         "status": 200
       },
       {
-        "url": "https://learn.microsoft.com/microsoftteams/meeting-transcript-api-access#manage-work-iq-access-to-real-time-transcripts",
+        "url": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/work-iq/real-time-transcripts",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/work-iq/mcp/migrate-retrieval-api#prepare-work-iq",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoftteams/meeting-transcription-captions#meetings",
         "ok": true,
         "status": 200
       },
       {
         "url": "https://learn.microsoft.com/microsoftteams/copilot-teams-transcription#manage-copilot-for-teams-meetings-and-events",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoftteams/meeting-transcript-api-access#manage-work-iq-access-to-real-time-transcripts",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/entra/identity/enterprise-apps/grant-admin-consent#grant-admin-consent-in-app-registrations-pane",
         "ok": true,
         "status": 200
       },
@@ -633,12 +664,15 @@
         "index": 1,
         "side": "ui",
         "governs": "Which apps may read transcripts",
-        "docs": "https://learn.microsoft.com/entra/identity-platform/quickstart-configure-app-access-web-apis",
+        "docs": "https://learn.microsoft.com/entra/identity/enterprise-apps/grant-admin-consent#grant-admin-consent-in-app-registrations-pane",
         "reachable": true,
         "segments": [
           "Entra ID",
           "App registrations",
-          "API permissions"
+          "All applications",
+          "Manage",
+          "API permissions",
+          "Grant admin consent"
         ],
         "missing": []
       },
@@ -655,14 +689,17 @@
         "index": 2,
         "side": "ui",
         "governs": "Transcription allowed in the meeting policy",
-        "docs": "https://learn.microsoft.com/microsoftteams/copilot-teams-transcription#manage-copilot-for-teams-meetings-and-events",
+        "docs": "https://learn.microsoft.com/microsoftteams/meeting-transcription-captions#meetings",
         "reachable": true,
         "segments": [
           "Meetings",
           "Meeting policies",
-          "Recording & transcription"
+          "Recording & transcription",
+          "Transcription"
         ],
-        "missing": []
+        "missing": [
+          "Recording & transcription"
+        ]
       },
       {
         "index": 2,
@@ -697,6 +734,12 @@
     },
     {
       "date": "2026-11-23",
+      "status": "verified-with-gaps",
+      "version": 4,
+      "model": "gpt-6.1-sol"
+    },
+    {
+      "date": "2026-11-30",
       "status": "verified-with-gaps",
       "version": 4,
       "model": "gpt-6.1-sol"

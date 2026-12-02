@@ -78,10 +78,12 @@ changes:
     note: "Corrected after the independent check: removed unsupported identity and no-actions statements, reworded the meter statement, described both policies as not per profile, and narrowed the impact rationale."
   - date: "2026-11-28"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 88 statements not yet confirmed"
+  - date: "2026-12-02"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 88 statements not yet confirmed"
 version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-11-28"
+  date: "2026-12-02"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
@@ -180,8 +182,8 @@ cost: Low. The only cost the sources show is admin time to review routes and PAC
 impact: Medium. The change is on by default from version 153, but users whose PAC scripts depend on local IP detection may notice different proxy behaviour when routing changes the address returned.
 -->
 
-<!-- verifier-findings (2026-11-28, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-02, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [contradicted, minor] front matter: impact; rationale: impact / consistency: The medium impact rating conflicts with the standard's high category for changes to default behaviour. | Found: impact: "medium" impact: Medium. The change is on by default from version 153 Assessment scale: high: most users, or a change to default behaviour. | Fix: Set impact to "high" and replace the impact rationale with: "High. The change alters default behaviour from version 153; users whose PAC scripts depend on local IP detection may notice different proxy behaviour when routing changes the address returned."
+- [contradicted, minor] front matter: impact; rationale: impact / consistency: The medium impact rating fits the standard despite this being a change to default behaviour. | Found: impact: "medium"; rationale: "The change is on by default from version 153". The assessment scale defines high as "most users, or a change to default behaviour." | Fix: Set impact to "high" and replace the impact rationale with: "High. The change alters default behaviour from version 153; users whose PAC scripts depend on local IP detection may notice different proxy behaviour when routing changes the address returned."
 -->
