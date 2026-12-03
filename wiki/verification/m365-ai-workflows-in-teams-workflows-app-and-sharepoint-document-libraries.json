@@ -1,0 +1,648 @@
+{
+  "slug": "m365-ai-workflows-in-teams-workflows-app-and-sharepoint-document-libraries",
+  "roadmapId": 499420,
+  "title": "Microsoft 365: AI workflows in the Teams Workflows app and SharePoint document libraries",
+  "status": "held",
+  "date": "2026-12-03",
+  "version": 1,
+  "model": "gpt-6.1-sol",
+  "engine": "copilot",
+  "attempts": 1,
+  "standard": "8d9ea11d6387",
+  "writerStandard": "09a7e0bf2292",
+  "verifierVerdict": "hold",
+  "notes": [],
+  "hold": {
+    "reason": "failed",
+    "since": "2026-12-03",
+    "reasons": [
+      "4 blocking findings (claims 36, 40, 41, 43)"
+    ]
+  },
+  "counts": {
+    "claims": 45,
+    "confirmed": 39,
+    "unconfirmed": 2,
+    "contradicted": 4,
+    "blocker": 4,
+    "major": 1,
+    "minor": 5
+  },
+  "summary": "Hold: Microsoft's reference describes the proposed app-blocking command as unblocking an app, and the data-policy command documents policy creation rather than connector classification. The guidance also omits the Dataverse-specific administrator requirement and the documented unavailability of the Workflows app in government tenants.",
+  "claims": [
+    {
+      "n": 1,
+      "where": "title; summary; What's changing; Scope",
+      "type": "record",
+      "claim": "Microsoft plans AI workflows in the Teams Workflows app.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "With AI workflows in the Workflows app for Teams & SharePoint document libraries",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 2,
+      "where": "title; summary; What's changing; Scope",
+      "type": "record",
+      "claim": "Microsoft plans AI workflows in SharePoint document libraries.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "With AI workflows in the Workflows app for Teams & SharePoint document libraries",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 3,
+      "where": "summary; What's changing; Risk assessment: Autonomy & actions",
+      "type": "record",
+      "claim": "The roadmap describes building custom AI-powered templates to automate complex tasks.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "you can build custom AI-powered templates to automate complex tasks and streamline daily operations.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 4,
+      "where": "What's changing; Why it matters; controls[0].note; Governance controls",
+      "type": "record",
+      "claim": "The roadmap says administrators can enable the feature.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Admins can enable this feature to equip users with intelligent automation tools",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 5,
+      "where": "front matter: status; summary; What's changing; Risk assessment; Open questions",
+      "type": "record",
+      "claim": "The roadmap status remains In development.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"status\": \"In development\", \"statusKey\": \"in-development\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 6,
+      "where": "front matter: targetDate; What's changing; Risk assessment; Open questions",
+      "type": "record",
+      "claim": "The general availability target is October CY2025, which is past on the run date.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"targetDate\": \"October CY2025\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 7,
+      "where": "front matter: previewDate; What's changing; Risk assessment",
+      "type": "record",
+      "claim": "The preview target is September CY2025, which is past on the run date.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"previewDate\": \"September CY2025\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 8,
+      "where": "front matter: releasePhase; What's changing; Scope",
+      "type": "record",
+      "claim": "The listed release phases are General Availability, Preview and Targeted Release.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"releasePhase\": [\"General Availability\", \"Preview\", \"Targeted Release\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 9,
+      "where": "front matter: platforms; What's changing; Scope",
+      "type": "record",
+      "claim": "The listed platforms are Desktop, Mac and Web.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"platforms\": [\"Desktop\", \"Mac\", \"Web\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 10,
+      "where": "front matter: clouds; Scope",
+      "type": "record",
+      "claim": "The roadmap lists GCC and DoD.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"clouds\": [\"GCC\", \"DoD\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 11,
+      "where": "front matter: roadmapModified",
+      "type": "record",
+      "claim": "The roadmap modification timestamp is 2025-09-18T23:15:06.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"modified\": \"2025-09-18T23:15:06\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 12,
+      "where": "What's changing: Microsoft Learn does not describe this feature yet",
+      "type": "absence",
+      "claim": "Learn has no description specifically identified with this roadmap item.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: '\"499420\"', '\"AI workflows\" \"Workflows app\"'. Opened Teams creation/install pages and Copilot release notes. The latter describe AI Workflows under 500379, not 499420; no explicit association with this item was found.",
+      "severity": "minor",
+      "fix": "Replace the blanket documentation claim with: 'Learn describes AI Workflows in Teams in its November 4, 2026 Copilot release notes under roadmap item 500379; it does not explicitly identify that release as this GCC/DoD item.' Cite https://learn.microsoft.com/microsoft-365/copilot/release-notes#november-4,-2026. Do not transfer that other item's release status to this record."
+    },
+    {
+      "n": 13,
+      "where": "What's changing: Workflows app background",
+      "type": "behaviour",
+      "claim": "The Teams Power Automate app was renamed Workflows.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-automate/teams/install-teams-app",
+      "quote": "The Power Automate app in Teams is now called Workflows.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 14,
+      "where": "What's changing; Risk assessment; Scope; Governance guidance; rationale: risk",
+      "type": "behaviour",
+      "claim": "Flows created within the Teams Workflows app are created in the organization's default environment.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-automate/teams/teams-app-create",
+      "quote": "When you create flows from within the Workflows app in Microsoft Teams, they're always created in your organization's default environment.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 15,
+      "where": "What's changing: Workflows app background",
+      "type": "applicability",
+      "claim": "The Workflows app must be enabled in the Teams admin center for the documented flow-creation functionality.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-automate/teams/teams-app-create",
+      "quote": "The Workflows app must be enabled in the Microsoft Teams admin center in order for this functionality to work.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 16,
+      "where": "What's changing: SharePoint background",
+      "type": "behaviour",
+      "claim": "Copilot in SharePoint has a document-library quick action that configures rules from natural-language descriptions.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/copilot-in-sharepoint-automate-workflows",
+      "quote": "Copilot in SharePoint enables you to set up automations in your document library by describing what you want to happen using natural language.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 17,
+      "where": "What's changing: SharePoint background; Open questions",
+      "type": "absence",
+      "claim": "Microsoft has not explicitly identified the documented SharePoint rules experience as part of this roadmap item.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: '\"499420\"', '\"AI workflows\" \"SharePoint\" \"license\"'. Opened the SharePoint automate-workflows page; read get-started licensing excerpts. They describe rules and advanced AI workflows without identifying them with 499420.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 18,
+      "where": "front matter: defaultState; summary; What's changing; Why it matters; Open questions",
+      "type": "default",
+      "claim": "The arrival default of the specific GCC/DoD roadmap item is not stated.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: '\"AI workflows\" \"Teams\" \"SharePoint\" admin enable licensing default', '\"AI workflows\" \"GCC\" \"DoD\" default license admin'. Read record and Teams pages. Release notes give a Teams default under 500379, not explicitly for 499420.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 19,
+      "where": "controls[0]; summary; Why it matters; Governance controls; rationale: risk",
+      "type": "absence",
+      "claim": "No separate tenant-wide AI-workflows switch explicitly associated with item 499420 is documented.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: '\"AI workflows\" admin setting PowerShell Microsoft Graph SharePoint tenant enable', '\"AI workflows\" \"Workflows app\"'. Read Teams app management, command references and release notes; found app-management access for 500379, no separate switch for 499420.",
+      "severity": "minor",
+      "fix": "Narrow the row note and repeated blanket statements to: 'No separate tenant-wide switch explicitly associated with roadmap item 499420 was found as of December 2026. Learn describes Teams AI Workflows access through Teams app management under item 500379; its relationship to this GCC/DoD item is not explicit.' Cite https://learn.microsoft.com/microsoft-365/copilot/release-notes#november-4,-2026."
+    },
+    {
+      "n": 20,
+      "where": "front matter: licensing.model and notes; summary; Cost and licensing; rationale: cost",
+      "type": "licensing",
+      "claim": "Licensing specific to roadmap item 499420 has not been published.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: '\"AI workflows\" \"Workflows\" \"AI Builder\" licensing credits', '\"AI workflows\" \"Teams\" \"license\" \"scheduled\"', '\"499420\"'. Read AI Builder licensing and Teams prerequisites; related SharePoint and scheduled-prompt licensing did not identify 499420.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 21,
+      "where": "controls[2].note; Risk assessment: Data exposure; Open questions",
+      "type": "absence",
+      "claim": "Microsoft has not explicitly documented whether this item's AI workflows are Power Automate flows stored in the default environment.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: '\"AI workflows\" Teams default environment identity data processing approval', '\"AI workflows\" \"Workflows app\"'. Read Teams creation page and AI Workflows release-note passage: ordinary flows have a documented environment; the passage does not establish this item's storage.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 22,
+      "where": "Why it matters; rationale: risk",
+      "type": "availability",
+      "claim": "Every employee has access to the default Power Platform environment.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/guidance/adoption/secure-default-environment",
+      "quote": "Every employee in your organization has access to the default Power Platform environment.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 23,
+      "where": "Why it matters: first paragraph",
+      "type": "behaviour",
+      "claim": "If AI workflows are built like other Workflows app flows, they act on Teams and SharePoint content under the builder's connections.",
+      "status": "unsupported",
+      "source": null,
+      "quote": "Searched: '\"AI workflows\" \"Teams\" \"identity\" \"data\"', '\"AI workflows\" \"Workflows app\" data processing identity approval connectors'. Read Teams flow creation and release-note passages; neither establishes this item's execution identity or connection ownership.",
+      "severity": "major",
+      "fix": "Remove 'and act on Teams and SharePoint content under the builder's connections' from the first paragraph of Why it matters. Retain the explicit open question about execution identity instead of proposing a mechanism."
+    },
+    {
+      "n": 24,
+      "where": "controls[2].note; Risk assessment: Data exposure; Governance controls",
+      "type": "applicability",
+      "claim": "Data policies control which connectors Power Automate flows in the policy's environment scope may combine.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/prevent-data-loss",
+      "quote": "By moving the Salesforce and SharePoint connectors to the Business data group, you're preventing users from creating flows and apps that combine these two connectors with any of the connectors in the Non-business or Blocked groups.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 25,
+      "where": "Why it matters: first paragraph",
+      "type": "applicability",
+      "claim": "An environment without an applied data policy has no data-policy restriction on combining connectors.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/prevent-data-loss",
+      "quote": "Because no data policy is applied to test environments, apps and flows can use any set of connectors together in these environments.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 26,
+      "where": "Risk assessment: Data exposure",
+      "type": "absence",
+      "claim": "Microsoft has not documented what data this item's AI step reads.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: '\"AI workflows\" \"Teams\" \"identity\" \"data\"', '\"AI workflows\" \"Workflows app\" data processing identity approval connectors'. Read Teams creation and AI Workflows release-note passages; neither specifies this item's AI input data.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 27,
+      "where": "Risk assessment: Data exposure",
+      "type": "absence",
+      "claim": "Microsoft has not documented where this item's AI processing occurs.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: '\"AI workflows\" Teams default environment identity data processing approval', '\"AI workflows\" \"Workflows app\" data processing identity approval connectors'. Read Teams creation and AI Workflows release-note passages; no processing location for 499420 was stated.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 28,
+      "where": "Risk assessment: Security & identity; Governance guidance: Before rollout",
+      "type": "behaviour",
+      "claim": "Different Conditional Access requirements for individually targeted Teams and Power Automate applications cause authentication errors when viewing or running flows from Teams.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-automate/teams/teams-app-create",
+      "quote": "If you target individual applications in your CA policy and the requirements differ, users see an authentication error when they try to view or run flows from Teams.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 29,
+      "where": "Risk assessment: Security & identity",
+      "type": "absence",
+      "claim": "The identity under which this item's AI workflow runs is not documented.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: '\"AI workflows\" \"Teams\" \"identity\" \"data\"', '\"AI workflows\" \"Workflows app\" data processing identity approval connectors'. Read Teams creation and AI Workflows release-note passages; neither states the execution identity for 499420.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 30,
+      "where": "Risk assessment: Autonomy & actions",
+      "type": "absence",
+      "claim": "Which actions this item's AI workflows may take without human approval is not documented.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: '\"AI workflows\" Teams default environment identity data processing approval', '\"AI workflows\" \"Workflows app\" data processing identity approval connectors'. Read Teams creation and AI Workflows release-note passages; no approval boundary for 499420 was stated.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 31,
+      "where": "Cost and licensing",
+      "type": "licensing",
+      "claim": "The Workflows creation page lists an account with access to Teams as its prerequisite.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-automate/teams/teams-app-create",
+      "quote": "To use the Workflows app, you need an account with access to Microsoft Teams.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 32,
+      "where": "Cost and licensing; rationale: cost",
+      "type": "cost",
+      "claim": "In Power Apps and Power Automate, running AI Builder features consumes AI Builder credits or Copilot Credits.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/ai-builder/administer-licensing",
+      "quote": "In Power Apps and Power Automate, AI Builder features consume either AI Builder credits (Licensing and AI Builder credits), or Copilot Credits (Licensing and Copilot Credits).",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 33,
+      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
+      "type": "licensing",
+      "claim": "The cited licensing overview says a flow using any AI Builder action is premium and requires Power Automate premium licensing.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/ai-builder/administer-licensing",
+      "quote": "A Power Automate flow that uses any AI Builder action is a premium flow. It requires Power Automate premium licensing.",
+      "severity": "minor",
+      "fix": "Keep the attribution to the licensing overview, but add: 'Microsoft's AI Builder credits page says instead that adding an AI Builder action does not transform a Power Automate flow into a premium flow; these pages disagree.' Cite https://learn.microsoft.com/ai-builder/credit-management alongside the existing overview. Do not resolve the disagreement by inference."
+    },
+    {
+      "n": 34,
+      "where": "front matter: licensing.notes; Cost and licensing; Governance guidance; Open questions",
+      "type": "absence",
+      "claim": "Microsoft has not established that this item's AI workflows use AI Builder actions.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: '\"AI workflows\" \"Workflows\" \"AI Builder\" licensing credits', '\"AI workflows\" \"Teams\" \"license\" \"scheduled\"'. Read AI Builder licensing and Teams creation pages and AI Workflows release-note passage; none associates 499420 with AI Builder actions.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 35,
+      "where": "controls[1].ui; Governance controls table; Governance guidance: Before rollout",
+      "type": "admin-path",
+      "claim": "The Teams app allow/block path is Teams admin center > Teams apps > Manage apps > app > Allow or Block.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/manage-apps",
+      "quote": "Sign in to the Teams admin center and access Teams apps > Manage apps.\nSelect the app on the Manage apps page and select Allow or Block option.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 36,
+      "where": "controls[1].api; Governance controls table",
+      "type": "command",
+      "claim": "Update-M365TeamsApp -Id <app ID> -IsBlocked $true is the automation to block the app.",
+      "status": "contradicted",
+      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/update-m365teamsapp?view=teams-ps",
+      "quote": "PS C:\\> Update-M365TeamsApp -Id 4c4ec2e8-4a2c-4bce-8d8f-00fc664a4e5b -IsBlocked $true\nUnblocks Bookings app (App ID 4c4ec2e8-4a2c-4bce-8d8f-00fc664a4e5b).",
+      "severity": "blocker",
+      "fix": "Replace the call with 'Update-M365TeamsApp -Id <app ID> -IsBlocked <Boolean>' and add to the row note: 'The reference documents -IsBlocked as app state but describes its $true example as unblocking; do not use that example as a verified blocking value.' Do not substitute $false as a blocking value: the reference does not establish that either."
+    },
+    {
+      "n": 37,
+      "where": "controls[1].note; Governance controls",
+      "type": "applicability",
+      "claim": "The Teams app control governs the Workflows app as an app, rather than a separate SharePoint library control.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/manage-apps",
+      "quote": "You can allow or block specific agents and apps on either the Manage apps page or in the app details page.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 38,
+      "where": "controls[1].note; Scope: Roles; Governance controls",
+      "type": "role",
+      "claim": "Teams Administrator is the documented role for using the Teams admin center.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/manage-apps",
+      "quote": "To use Teams admin center, you must have a Teams Administrator role. Some admins with a higher privilege role can accomplish agent and app governance tasks",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 39,
+      "where": "controls[2].ui; Governance controls table",
+      "type": "admin-path",
+      "claim": "The Power Platform route Security > Data and privacy > Data policy > New Policy > Assign connectors reaches the connector configuration page.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-copilot-studio/admin-data-loss-prevention",
+      "quote": "Select Next. The Add an environment page appears.\nTo add an environment to your data policy, select the environment in the Available tab, and then select Add to policy.\nSelect Next. The Assign connectors page appears.",
+      "severity": "minor",
+      "fix": "Expand the path to 'Security > Data and privacy > Data policy > New Policy > Add an environment > Available > environment > Add to policy > Assign connectors'. The printed steps are in order; the omission is the environment-selection step, not a wrong route."
+    },
+    {
+      "n": 40,
+      "where": "controls[2].api; Governance controls table",
+      "type": "command",
+      "claim": "New-DlpPolicy -NewPolicy $NewPolicy is the documented operation for configuring which connectors may be combined.",
+      "status": "unsupported",
+      "source": null,
+      "quote": "Searched: 'New-DlpPolicy NewPolicy connectorGroups classification policy definition', '\"New-DlpPolicy\" \"connectorGroups\"'. Opened New-DlpPolicy and Add-ConnectorsToPolicy references. The former documents policy creation, without documenting connector-group settings in NewPolicy.",
+      "severity": "blocker",
+      "fix": "Replace the call with 'Add-ConnectorsToPolicy -PolicyName <policy GUID> -Connectors <connector objects> -Classification Confidential' and its docs URL with https://learn.microsoft.com/powershell/module/microsoft.powerapps.administration.powershell/add-connectorstopolicy?view=pa-ps-latest. Add to the note: 'Confidential places the specified connectors in the Business group; connector objects require id, type and name.' This reference explicitly documents moving connectors between groups."
+    },
+    {
+      "n": 41,
+      "where": "controls[2].note; Scope: Roles; Governance controls",
+      "type": "role",
+      "claim": "Environment Admin or Power Platform admin permissions suffice for creating or editing data policies without further qualification.",
+      "status": "contradicted",
+      "source": "https://learn.microsoft.com/power-platform/admin/prevent-data-loss",
+      "quote": "To follow the steps for environment-level policies, you need to have Power Apps Environment Admin permissions. For environments with a Dataverse database, you need to be assigned the System Administrator role instead.",
+      "severity": "blocker",
+      "fix": "Replace each data-policy role statement with: 'Tenant-level policies require Power Platform Administrator. Environment-level policies require Power Apps Environment Admin, or System Administrator instead for environments with a Dataverse database. Environment admins cannot edit policies created by the tenant admin.' Cite https://learn.microsoft.com/power-platform/admin/prevent-data-loss."
+    },
+    {
+      "n": 42,
+      "where": "Scope: Who gets it; Open questions",
+      "type": "absence",
+      "claim": "Eligibility beyond the roadmap's listed platforms and clouds is not documented for this item.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: '\"499420\"', '\"AI workflows\" \"GCC\" \"DoD\" default license admin'. Read roadmap, Teams creation/install pages and AI Workflows release-note passage. No user eligibility specification explicitly associated with 499420 was found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 43,
+      "where": "Governance guidance: Before rollout; Scope; rationale: risk",
+      "type": "applicability",
+      "claim": "The current Workflows app and its default-environment guidance can be used without a cloud qualification for the GCC/DoD audience listed for this item.",
+      "status": "contradicted",
+      "source": "https://learn.microsoft.com/power-automate/teams/install-teams-app",
+      "quote": "The Workflows app isn't available in Microsoft 365 Government tenants.",
+      "severity": "blocker",
+      "fix": "Add to Scope: 'The roadmap lists GCC and DoD, but the Workflows installation page says the app is unavailable in Microsoft 365 Government tenants. The present app-management and app-flow guidance below must not be assumed usable in those clouds.' Qualify the Teams-app/default-environment checklist and risk rationale with 'Where the Workflows app is available'. Retain the roadmap cloud fields unchanged."
+    },
+    {
+      "n": 44,
+      "where": "Governance controls: closing paragraph",
+      "type": "absence",
+      "claim": "No control explicitly associated with the SharePoint side of roadmap item 499420 was found.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: '\"AI workflows\" admin setting PowerShell Microsoft Graph SharePoint tenant enable', '\"499420\"'. Read SharePoint automate-workflows page and Graph SharePoint settings excerpts. Related Copilot controls exist, but no explicit association with this item was found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 45,
+      "where": "Governance guidance: Before rollout; Governance controls table",
+      "type": "consistency",
+      "claim": "The checklist's instruction to align Conditional Access requirements has no corresponding control row.",
+      "status": "contradicted",
+      "source": "page",
+      "quote": "Checklist: 'Align Conditional Access requirements for Teams and Power Automate'. Controls table: tenant-wide AI switch, Workflows app availability, and connector data policy only.",
+      "severity": "minor",
+      "fix": "The Conditional Access alignment step has no row in the controls table. Remove that checklist bullet, retaining the already sourced authentication warning in Risk assessment; do not add an unverified control row."
+    }
+  ],
+  "precheck": {
+    "at": "2026-12-03T09:48:20.585Z",
+    "summary": {
+      "links": 11,
+      "unreachable": 0,
+      "uiPaths": 2,
+      "uiPathsWithMissingWords": 0,
+      "apiCalls": 2,
+      "apiCallsNotOnPage": 0,
+      "roadmapDrift": 0
+    },
+    "linkChecks": [
+      {
+        "url": "https://www.microsoft.com/microsoft-365/roadmap?id=499420",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/power-automate/teams/teams-app-create",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/power-automate/teams/install-teams-app",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/sharepoint/copilot-in-sharepoint-automate-workflows",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/power-platform/admin/prevent-data-loss",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/power-platform/guidance/adoption/secure-default-environment",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/ai-builder/administer-licensing",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoftteams/manage-apps",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/powershell/module/microsoftteams/update-m365teamsapp?view=teams-ps",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoft-copilot-studio/admin-data-loss-prevention",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/powershell/module/microsoft.powerapps.administration.powershell/new-dlppolicy?view=pa-ps-latest",
+        "ok": true,
+        "status": 200
+      }
+    ],
+    "controlChecks": [
+      {
+        "index": 1,
+        "side": "ui",
+        "governs": "Whether the Workflows app is available in Teams",
+        "docs": "https://learn.microsoft.com/microsoftteams/manage-apps",
+        "reachable": true,
+        "segments": [
+          "Teams apps",
+          "Manage apps",
+          "Allow or Block"
+        ],
+        "missing": []
+      },
+      {
+        "index": 1,
+        "side": "api",
+        "governs": "Whether the Workflows app is available in Teams",
+        "docs": "https://learn.microsoft.com/powershell/module/microsoftteams/update-m365teamsapp?view=teams-ps",
+        "reachable": true,
+        "token": "Update-M365TeamsApp",
+        "found": true
+      },
+      {
+        "index": 2,
+        "side": "ui",
+        "governs": "Which connectors flows in the default environment may combine",
+        "docs": "https://learn.microsoft.com/microsoft-copilot-studio/admin-data-loss-prevention",
+        "reachable": true,
+        "segments": [
+          "Security",
+          "Data and privacy",
+          "Data policy",
+          "New Policy",
+          "Assign connectors"
+        ],
+        "missing": []
+      },
+      {
+        "index": 2,
+        "side": "api",
+        "governs": "Which connectors flows in the default environment may combine",
+        "docs": "https://learn.microsoft.com/powershell/module/microsoft.powerapps.administration.powershell/new-dlppolicy?view=pa-ps-latest",
+        "reachable": true,
+        "token": "New-DlpPolicy",
+        "found": true
+      }
+    ],
+    "roadmapDrift": []
+  },
+  "history": []
+}

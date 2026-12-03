@@ -1,0 +1,641 @@
+{
+  "slug": "sharepoint-optimizing-version-history-for-lists-and-libraries",
+  "roadmapId": 511800,
+  "title": "SharePoint: fewer, consolidated versions when lists and libraries are edited in grid view",
+  "status": "verified",
+  "date": "2026-12-03",
+  "version": 1,
+  "model": "gpt-6.1-sol",
+  "engine": "copilot",
+  "attempts": 0,
+  "standard": "8d9ea11d6387",
+  "writerStandard": "09a7e0bf2292",
+  "verifierVerdict": "pass",
+  "notes": [],
+  "hold": null,
+  "counts": {
+    "claims": 46,
+    "confirmed": 46,
+    "unconfirmed": 0,
+    "contradicted": 0,
+    "blocker": 0,
+    "major": 0,
+    "minor": 0
+  },
+  "summary": "The briefing accurately separates Microsoft's planned grid-view change from existing version-history controls. The roadmap facts, licensing explanation, administrative paths and PowerShell calls are supported; targeted searches found no documented consolidation switch or default.",
+  "claims": [
+    {
+      "n": 1,
+      "where": "title; summary; What's changing; Scope; rationale: impact",
+      "type": "record",
+      "claim": "The planned change concerns grid-view editing of SharePoint lists and document libraries.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "We're improving version history for SharePoint Lists and Document Libraries generated with grid view editing.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 2,
+      "where": "title; summary; What's changing; Why it matters; rationale: risk",
+      "type": "record",
+      "claim": "Microsoft plans to consolidate multiple grid edits into one version where possible.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "This change improves reliability, reduces storage, and streamlines the user experience by consolidating multiple edits into one where possible.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 3,
+      "where": "What's changing",
+      "type": "record",
+      "claim": "Microsoft gives improved reliability as an aim of the change.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "This change improves reliability",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 4,
+      "where": "What's changing; Cost and licensing: Storage",
+      "type": "record",
+      "claim": "The roadmap says the change reduces storage.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "This change improves reliability, reduces storage, and streamlines the user experience",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 5,
+      "where": "What's changing",
+      "type": "record",
+      "claim": "Microsoft gives a streamlined user experience as an aim of the change.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "streamlines the user experience",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 6,
+      "where": "summary; What's changing; Risk assessment: Autonomy & actions; Scope",
+      "type": "record",
+      "claim": "The roadmap says rules and flows configured with item-level edits will trigger more efficiently.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Automation rules and flows, if configured with item level edits, will also now trigger more efficiently.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 7,
+      "where": "front matter: status; What's changing; Open questions",
+      "type": "record",
+      "claim": "The supplied roadmap record still lists the change as In development.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"status\": \"In development\", \"statusKey\": \"in-development\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 8,
+      "where": "front matter: targetDate; What's changing; Open questions",
+      "type": "record",
+      "claim": "The roadmap target is November CY2025, which has passed by the December 2026 run.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"targetDate\": \"November CY2025\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 9,
+      "where": "front matter: releasePhase; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap lists General Availability and Targeted Release.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"releasePhase\": [\"General Availability\", \"Targeted Release\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 10,
+      "where": "front matter: clouds; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap lists Worldwide (Standard Multi-Tenant).",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 11,
+      "where": "front matter: platforms; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap platform is Web.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"platforms\": [\"Web\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 12,
+      "where": "front matter: previewDate",
+      "type": "record",
+      "claim": "The roadmap supplies no preview date.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"previewDate\": null",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 13,
+      "where": "front matter: roadmapModified",
+      "type": "record",
+      "claim": "The roadmap modification timestamp is 2025-10-10T22:00:01.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"modified\": \"2025-10-10T22:00:01\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 14,
+      "where": "What's changing; controls[0].note; front matter: confidence",
+      "type": "absence",
+      "claim": "No Microsoft Learn description of this specific grid-edit consolidation change was found.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: SharePoint \"grid view\" \"consolidat\" version history. Read version-overview, document-library-version-history-limits and set-default-org-version-limits; results describe existing version controls, not this change.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 15,
+      "where": "What's changing; Open questions",
+      "type": "absence",
+      "claim": "Microsoft has not documented which grid edits are combined.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: SharePoint grid view version history consolidation which edits time window editor attribution prerequisites. Read the roadmap, version-overview and document-library-version-history-limits; no edit-selection rules found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 16,
+      "where": "What's changing; Open questions",
+      "type": "absence",
+      "claim": "Microsoft has not documented the time window for combining edits.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: SharePoint grid view version consolidation edits time window editor attribution. Read the roadmap and version-overview; results contained no consolidation time window.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 17,
+      "where": "What's changing; Risk assessment: Security & identity; Open questions",
+      "type": "absence",
+      "claim": "Microsoft has not documented editor attribution for a consolidated version when several people edit.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: SharePoint grid view version consolidation edits time window editor attribution. Read version-overview and version-storage-report-site; these describe general change attribution, not multi-editor consolidation.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 18,
+      "where": "front matter: defaultState; What's changing; Why it matters; Open questions",
+      "type": "default",
+      "claim": "The consolidation default state is unknown.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: SharePoint grid view consolidation version history enabled by default rollout. Read the roadmap, version-overview and set-default-org-version-limits; defaults found concern existing versioning, not consolidation.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 19,
+      "where": "controls[0]; summary; What's changing; Why it matters; Risk assessment; Governance controls",
+      "type": "absence",
+      "claim": "No UI or API opt-out for consolidation or setting to retain one version per grid edit is documented.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: SharePoint grid editing version history consolidation disable opt out PowerShell Set-SPOTenant Set-SPOListVersionPolicy. Read both cmdlet references and set-default-org-version-limits; searched Set-SPOTenant text for grid/consolidat; no switch found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 20,
+      "where": "front matter: licensing.model and notes; Cost and licensing; rationale: cost",
+      "type": "licensing",
+      "claim": "Included is the appropriate licensing model for this change inside SharePoint; users need a licence that includes SharePoint.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/office365/servicedescriptions/sharepoint-online-service-description/sharepoint-online-service-description",
+      "quote": "To access SharePoint, users in your organization need to be assigned a license that includes SharePoint.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 21,
+      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
+      "type": "licensing",
+      "claim": "The service description includes Lists and Document libraries among features across plans that include SharePoint.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/office365/servicedescriptions/sharepoint-online-service-description/sharepoint-online-service-description",
+      "quote": "Unless otherwise noted, the following table lists the major features available across all plans (Small Business, Enterprise, Education, GCC, GCC-High, and DOD Plans) that include SharePoint, and all SharePoint standalone plans. ... Document libraries ... Lists",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 22,
+      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
+      "type": "absence",
+      "claim": "Microsoft publishes no separate licence, charge or meter specifically for this grid-edit consolidation change.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: SharePoint \"grid view\" version history consolidation price license billing. Read SharePoint service description and version-overview; search returned no consolidation-specific licence, charge or meter.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 23,
+      "where": "Scope: Prerequisites",
+      "type": "absence",
+      "claim": "No prerequisites specific to this consolidation change are published.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: SharePoint \"511800\" default prerequisites license; SharePoint grid view version history consolidation which edits time window editor attribution prerequisites. Read roadmap, version-overview and service description; no change-specific prerequisites found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 24,
+      "where": "Why it matters; Governance guidance: Before rollout",
+      "type": "behaviour",
+      "claim": "Version history lets users see when an item changed and who changed it.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/version-overview",
+      "quote": "Users can use version history to see when a file or an item was changed and identify who made the changes.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 25,
+      "where": "Why it matters; Risk assessment: Change & support",
+      "type": "behaviour",
+      "claim": "Version history permits restoration of an earlier item or file version.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/version-overview",
+      "quote": "An item or file's version history lets a user see or restore to a previous version",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 26,
+      "where": "Risk assessment: Change & support",
+      "type": "behaviour",
+      "claim": "Versions exceeding a document library's limits are marked for permanent deletion.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/document-library-version-history-limits",
+      "quote": "When versions exceed the limits set at the library, versions matching the criteria are marked for permanent deletion.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 27,
+      "where": "Risk assessment: Change & support",
+      "type": "behaviour",
+      "claim": "Deletion under library version limits bypasses the recycle bin.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/document-library-version-history-limits",
+      "quote": "This version deletion workflow bypasses the normal recycle bin and the deleted versions can't be recovered from recycle bin.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 28,
+      "where": "Risk assessment: Change & support",
+      "type": "behaviour",
+      "claim": "Library versioning limits are ignored for items subject to a retention policy or eDiscovery hold.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/document-library-version-history-limits",
+      "quote": "For items that are subject to a retention policy (or an eDiscovery hold), the versioning limits for the document library are ignored.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 29,
+      "where": "Scope: Roles; controls[2].note",
+      "type": "role",
+      "claim": "Global and SharePoint admins configure organisation-level version history limits.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/set-default-org-version-limits",
+      "quote": "This article describes how global and SharePoint admins in Microsoft 365 can change the default version history limits for all new SharePoint document libraries and OneDrive accounts created in the organization.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 30,
+      "where": "Scope: Roles; controls[1].note",
+      "type": "role",
+      "claim": "Site owners can configure version settings for libraries and lists they own, overriding organisation or site settings.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/document-library-version-history-limits",
+      "quote": "Site owners can overwrite organization or site settings by configuring version settings for libraries and lists they own.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 31,
+      "where": "controls[1].ui; Governance guidance: Before rollout; Governance controls table",
+      "type": "admin-path",
+      "claim": "List or library > Settings > List Settings or Library Settings > Versioning settings reaches the versioning settings.",
+      "status": "supported",
+      "source": "https://support.microsoft.com/office/enable-and-configure-versioning-for-a-list-or-library-1555d642-23ee-446a-990a-bcab618c7a37",
+      "quote": "Open the list or library for which you want to enable versioning. ... Select Settings ... and then select List Settings or Library Settings. ... On the Settings page, select Versioning settings.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 32,
+      "where": "controls[1].api; Governance controls table",
+      "type": "command",
+      "claim": "Set-SPOListVersionPolicy -Site $siteUrl -List $libName -EnableAutoExpirationVersionTrim $true sets automatic library version history limits.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/library-version-limits",
+      "quote": "Set Automatic version history limits on a library ... Set-SPOListVersionPolicy -Site $siteUrl -List $libName -EnableAutoExpirationVersionTrim $true",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 33,
+      "where": "controls[1].note; Governance controls",
+      "type": "applicability",
+      "claim": "Set-SPOListVersionPolicy is documented for document libraries, not list versioning.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/microsoft.online.sharepoint.powershell/set-spolistversionpolicy",
+      "quote": "Sets the version policy setting on the document library. ... -List ... The document library name or Id.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 34,
+      "where": "controls[2].ui; Governance controls table",
+      "type": "admin-path",
+      "claim": "SharePoint admin center > Settings > Version history limits reaches organisation-level version history limits.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/set-default-org-version-limits",
+      "quote": "Go to Settings in the SharePoint admin center, and sign in with an account that has administrator permissions for your organization. ... Select Version history limits.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 35,
+      "where": "controls[2].api; Governance controls table",
+      "type": "command",
+      "claim": "Set-SPOTenant -EnableAutoExpirationVersionTrim $true sets automatic version limits for new document libraries.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/set-default-org-version-limits",
+      "quote": "To set Automatic version history limits for all new document libraries created in your organization using PowerShell, run the following command: ... Set-SPOTenant -EnableAutoExpirationVersionTrim $true",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 36,
+      "where": "controls[2].note; Governance controls",
+      "type": "applicability",
+      "claim": "Organisation-level document library version limits configure libraries only.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/set-default-org-version-limits",
+      "quote": "Organization-level Document Library version limit settings can be used to configure version settings on libraries only",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 37,
+      "where": "controls[2].note; Governance controls; Scope: Prerequisites",
+      "type": "behaviour",
+      "claim": "List version settings are configured at individual list level.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/set-default-org-version-limits",
+      "quote": "List version settings, creation of major and minor versions, or content approval workflows need to be configured at individual library or list level.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 38,
+      "where": "controls[2].governs; Governance controls",
+      "type": "behaviour",
+      "claim": "Organisation-level version limit changes apply to new libraries.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/set-default-org-version-limits",
+      "quote": "Changes made to organization-level version history limits apply to new SharePoint libraries and OneDrive user accounts created since the change was made.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 39,
+      "where": "Governance controls",
+      "type": "behaviour",
+      "claim": "Organisation-level version limit changes do not update existing libraries.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/set-default-org-version-limits",
+      "quote": "Changes made to organization-level version history limits will not update the limits applied to existing document libraries.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 40,
+      "where": "Governance controls",
+      "type": "behaviour",
+      "claim": "Organisation-level version limit changes do not trim existing versions.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/set-default-org-version-limits",
+      "quote": "Changes made to the organization-level version history limits will not trim existing version history to the new limits.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 41,
+      "where": "Scope: Prerequisites; controls[1].governs; Governance controls",
+      "type": "behaviour",
+      "claim": "Individual list and library version settings govern version creation and the number of versions retained.",
+      "status": "supported",
+      "source": "https://support.microsoft.com/office/enable-and-configure-versioning-for-a-list-or-library-1555d642-23ee-446a-990a-bcab618c7a37",
+      "quote": "The number of versions stored and the visibility of draft or minor versions can be modified for each list and library. ... Create a version each time you edit an item in the list. ... Limit the number of versions and drafts to retain.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 42,
+      "where": "Governance guidance: After rollout; Governance controls",
+      "type": "command",
+      "claim": "New-SPOSiteFileVersionExpirationReportJob generates a site version storage usage report.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/version-storage-report-site",
+      "quote": "Generate a version storage usage report for a site or OneDrive account | New-SPOSiteFileVersionExpirationReportJob -Identity $siteUrl -ReportUrl $reportUrl",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 43,
+      "where": "Governance controls",
+      "type": "behaviour",
+      "claim": "The site version storage report lists every file version on the site.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/version-storage-report-site",
+      "quote": "When you run the report, a background timer job is queued to generate a CSV file of every file version on a given SharePoint site.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 44,
+      "where": "Governance controls",
+      "type": "role",
+      "claim": "The report instructions require connecting as a SharePoint Administrator.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/version-storage-report-site",
+      "quote": "Connect to SharePoint as a SharePoint Administrator in Microsoft 365.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 45,
+      "where": "Governance controls; Cost and licensing: Storage",
+      "type": "behaviour",
+      "claim": "The documented version-history controls manage retention and version counts rather than how grid edits are grouped.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/document-library-version-history-limits",
+      "quote": "Version history limits control how versions are stored in a SharePoint document library or OneDrive account. ... The manual setting allows admins to set count limits on the number of major versions or to set expiration and count limits.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 46,
+      "where": "Risk assessment: Data exposure and Security & identity; rationale: risk",
+      "type": "absence",
+      "claim": "The roadmap describes consolidation of existing edits, with no new content access or security-boundary change described.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: SharePoint \"grid view\" \"consolidat\" version history. Read the full roadmap description and version-overview; no access, permissions or identity-boundary change was described. The risk conclusion is the briefing's analysis.",
+      "severity": null,
+      "fix": null
+    }
+  ],
+  "precheck": {
+    "at": "2026-12-03T09:48:27.745Z",
+    "summary": {
+      "links": 9,
+      "unreachable": 0,
+      "uiPaths": 2,
+      "uiPathsWithMissingWords": 0,
+      "apiCalls": 2,
+      "apiCallsNotOnPage": 0,
+      "roadmapDrift": 0
+    },
+    "linkChecks": [
+      {
+        "url": "https://www.microsoft.com/microsoft-365/roadmap?id=511800",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/sharepoint/version-overview",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/sharepoint/document-library-version-history-limits",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://support.microsoft.com/office/enable-and-configure-versioning-for-a-list-or-library-1555d642-23ee-446a-990a-bcab618c7a37",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/office365/servicedescriptions/sharepoint-online-service-description/sharepoint-online-service-description",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/sharepoint/version-storage-report-site",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/powershell/module/microsoft.online.sharepoint.powershell/set-spolistversionpolicy",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/sharepoint/library-version-limits",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/sharepoint/set-default-org-version-limits",
+        "ok": true,
+        "status": 200
+      }
+    ],
+    "controlChecks": [
+      {
+        "index": 1,
+        "side": "ui",
+        "governs": "Whether a list or library keeps versions and how many it retains",
+        "docs": "https://support.microsoft.com/office/enable-and-configure-versioning-for-a-list-or-library-1555d642-23ee-446a-990a-bcab618c7a37",
+        "reachable": true,
+        "segments": [
+          "list or library",
+          "Settings",
+          "List Settings or Library Settings",
+          "Versioning settings"
+        ],
+        "missing": []
+      },
+      {
+        "index": 1,
+        "side": "api",
+        "governs": "Whether a list or library keeps versions and how many it retains",
+        "docs": "https://learn.microsoft.com/sharepoint/library-version-limits",
+        "reachable": true,
+        "token": "Set-SPOListVersionPolicy",
+        "found": true
+      },
+      {
+        "index": 2,
+        "side": "ui",
+        "governs": "Default version history limits for new document libraries in the organisation",
+        "docs": "https://learn.microsoft.com/sharepoint/set-default-org-version-limits",
+        "reachable": true,
+        "segments": [
+          "Settings",
+          "Version history limits"
+        ],
+        "missing": []
+      },
+      {
+        "index": 2,
+        "side": "api",
+        "governs": "Default version history limits for new document libraries in the organisation",
+        "docs": "https://learn.microsoft.com/sharepoint/set-default-org-version-limits",
+        "reachable": true,
+        "token": "Set-SPOTenant",
+        "found": true
+      }
+    ],
+    "roadmapDrift": []
+  },
+  "history": []
+}

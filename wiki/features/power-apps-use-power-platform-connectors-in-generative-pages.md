@@ -103,7 +103,7 @@ controls:
     api: null
 confidence: "high"
 created: "2026-11-14"
-updated: "2026-11-24"
+updated: "2026-12-03"
 roadmapModified: "2026-10-23T21:59:27"
 changes:
   - date: "2026-11-14"
@@ -128,19 +128,23 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 56 statements not yet confirmed"
   - date: "2026-12-03"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 56 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 5
+  - date: "2026-12-03"
+    note: "Corrected after the check: cost now notes that optional additional AI models in the designer (preview) consume GitHub AI Credits billed to the connected GitHub account."
+  - date: "2026-12-03"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 58 statements not yet confirmed"
+version: 6
 verification:
-  status: "held"
+  status: "verified-with-gaps"
   date: "2026-12-03"
-  version: 5
+  version: 6
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 56
-  confirmed: 55
+  claims: 58
+  confirmed: 58
   unconfirmed: 0
-  contradicted: 1
-  attempts: 1
-  hash: "278d37849dab567bad51e368b04fa54a"
+  contradicted: 0
+  attempts: 0
+  hash: "9aa99ce5e6ba2a156fa995711cffb7dc"
 ---
 
 ## What's changing
@@ -175,7 +179,7 @@ Because code is AI-generated, review matters more when it calls external systems
 
 Licensing specific to connectors in generative pages is not yet published. The Power Apps licensing FAQ says every user who runs a model-driven app needs a licence that provides Power Apps premium use rights, and lists premium connectors among the features that require premium entitlements. Because a model-driven app already requires premium rights, adding a premium connector does not by itself establish an additional licence purchase; confirm against the Power Platform Licensing Guide for your connectors.
 
-The cost the sources show is maker and admin time to review connection references, plans and generated pages. Learn labels connector use in generative pages as preview.
+Review and piloting take maker and admin time. Optional additional AI models in the designer (preview) consume GitHub AI Credits and are billed to the connected GitHub account ([Connect a GitHub account to use additional AI models](https://learn.microsoft.com/power-apps/maker/model-driven-apps/generative-pages#connect-a-github-account-to-use-additional-ai-models-preview)). Learn labels connector use in generative pages as preview.
 
 ## Scope
 
@@ -224,14 +228,12 @@ A connection reference is a solution component that points to a connection; duri
 
 <!-- rationale
 risk: Medium. Generated pages will read external data through connections, so connection identity and permissions decide what users can see. How data policy enforcement works for these pages is not described.
-cost: Low. The only cost the sources show is maker and admin time for review and piloting. Licensing specific to this feature is not yet published; model-driven apps already need a licence with Power Apps premium use rights.
+cost: Low. Connector adoption needs maker and admin time for review and piloting; optional additional AI models in the designer (preview) consume GitHub AI Credits billed to the connected account. Licensing specific to this feature is not yet published; model-driven apps already need a licence with Power Apps premium use rights.
 impact: Medium. Makers gain new data sources and app users see data from outside Dataverse.
 -->
 
-<!-- verifier-findings (2026-12-03, held; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-03, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] Cost and licensing; rationale: cost / cost: The only cost the sources show is maker and administrator time for review and piloting. | Found: Using these models consumes GitHub AI Credits. ... This feature uses your GitHub account, and GitHub will bill the account for this usage. | Fix: Replace the cost paragraph's first sentence with 'Review and piloting take maker and admin time. Optional additional AI models in the designer (preview) consume GitHub AI Credits and are billed to the connected GitHub account.' Replace the cost rationale with 'Low. Connector adoption needs maker and admin time for review and piloting; optional additional AI models in the designer (preview) consume GitHub AI Credits billed to the connected account.' Cite https://learn.microsoft.com/power-apps/maker/model-driven-apps/generative-pages#connect-a-github-account-to-use-additional-ai-models-preview. Do not describe this optional authoring meter as a required connector-runtime charge. | Source: https://learn.microsoft.com/power-apps/maker/model-driven-apps/generative-pages
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[0].ui; Governance controls: first table row / admin-path: Security > Data and privacy > Data policy > New Policy > Prebuilt connectors reaches the connector policy configuration page. | Found: select Security ... select Data and privacy ... select Data policy ... select New Policy to create a new policy to configure. ... In the Prebuilt connectors section, select a Blockable connector | Fix: For connector blocking, complete controls[0].ui.path and the matching table path as 'Security > Data and privacy > Data policy > New Policy > Prebuilt connectors > connector > Block'. Set its docs to https://learn.microsoft.com/power-platform/admin/prevent-data-loss and cite that page. Add 'Block is available only for blockable connectors' to the row note. | Source: https://learn.microsoft.com/power-platform/admin/connector-action-control
+- [supported, minor] controls[0].ui; Governance controls table / admin-path: Power Platform admin center > Security > Data and privacy > Data policy > New Policy > Prebuilt connectors reaches connector-policy configuration. | Found: select Security ... select Data and privacy ... select Data policy ... select New Policy ... In the Prebuilt connectors section, select a Blockable connector | Fix: The path stops on the correct configuration page. Extend controls[0].ui.path and its rendered copy to 'Security > Data and privacy > Data policy > New Policy > Prebuilt connectors > connector > Block' for blocking a blockable connector. Set its docs to https://learn.microsoft.com/power-platform/admin/prevent-data-loss, which documents the connector assignments and Block action, and cite that page. | Source: https://learn.microsoft.com/power-platform/admin/connector-action-control
 -->

@@ -76,15 +76,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 48 statements confirmed"
   - date: "2026-11-29"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 56 statements confirmed"
+  - date: "2026-12-03"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 45 statements confirmed"
 version: 3
 verification:
   status: "verified"
-  date: "2026-11-29"
+  date: "2026-12-03"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 56
-  confirmed: 56
+  claims: 45
+  confirmed: 45
   unconfirmed: 0
   contradicted: 0
   attempts: 0

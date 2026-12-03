@@ -2,69 +2,74 @@
   "slug": "microsoft-edge-ai-theme-generator",
   "roadmapId": 396289,
   "title": "Microsoft Edge: AI theme generator creates browser themes from a text prompt",
-  "status": "held",
+  "status": "verified",
   "date": "2026-12-03",
-  "version": 1,
+  "version": 2,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
-  "attempts": 1,
+  "attempts": 0,
   "standard": "8d9ea11d6387",
   "writerStandard": "09a7e0bf2292",
-  "verifierVerdict": "hold",
+  "verifierVerdict": "pass",
   "notes": [],
-  "hold": {
-    "reason": "failed",
-    "since": "2026-12-03",
-    "reasons": [
-      "1 blocking finding (claim 34)"
-    ]
-  },
+  "hold": null,
   "counts": {
-    "claims": 42,
-    "confirmed": 41,
+    "claims": 47,
+    "confirmed": 47,
     "unconfirmed": 0,
-    "contradicted": 1,
-    "blocker": 1,
+    "contradicted": 0,
+    "blocker": 0,
     "major": 0,
     "minor": 0
   },
-  "summary": "Hold: the briefing says any work-profile user can generate themes, but Microsoft's linked generator requires Edge sign-in with a personal Microsoft account. The policy path, registry setting, default and historical rollout details are documented, but policy enablement must not be presented as sufficient access for work-account users.",
+  "summary": "The briefing accurately describes the documented policy, its default and its exclusion of personal profiles. It correctly distinguishes the generator's personal-account prerequisite from policy enablement, and reports the discrepancy between the roadmap target and the historical rollout notes.",
   "claims": [
     {
       "n": 1,
-      "where": "summary; What's changing; Risk assessment",
-      "type": "record",
-      "claim": "The generator accepts a text prompt and generates a series of images to preview as browser themes.",
+      "where": "title; summary; What's changing; Risk assessment",
+      "type": "behaviour",
+      "claim": "Users can generate browser-theme images by entering a text prompt.",
       "status": "supported",
-      "source": "roadmap record",
-      "quote": "allows users to input a text prompt and generate a series of images to preview as browser themes",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-relnote-archive-stable-channel",
+      "quote": "Microsoft Edge includes an AI theme generator that allows users to input a text prompt and generate a series of images to preview as browser themes.",
       "severity": null,
       "fix": null
     },
     {
       "n": 2,
-      "where": "What's changing; Risk assessment; rationale: risk; rationale: impact",
-      "type": "record",
-      "claim": "Applying a generated theme sets its image on the Edge new tab page.",
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "The generator produces a series of images that users can preview as browser themes.",
       "status": "supported",
-      "source": "roadmap record",
-      "quote": "Applying the theme includes setting the generated image on the Edge new tab page",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-relnote-archive-stable-channel",
+      "quote": "Microsoft Edge includes an AI theme generator that allows users to input a text prompt and generate a series of images to preview as browser themes.",
       "severity": null,
       "fix": null
     },
     {
       "n": 3,
       "where": "What's changing; Risk assessment; rationale: risk; rationale: impact",
-      "type": "record",
-      "claim": "Applying a generated theme applies the image's dominant colour to the browser frame.",
+      "type": "behaviour",
+      "claim": "Applying a generated theme sets its image on the Edge new tab page.",
       "status": "supported",
-      "source": "roadmap record",
-      "quote": "applying the image's dominant color to the browser frame",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-relnote-archive-stable-channel",
+      "quote": "Applying the theme includes setting the generated image on the Edge new tab page and applying the image's dominant color to the browser frame.",
       "severity": null,
       "fix": null
     },
     {
       "n": 4,
+      "where": "What's changing; Risk assessment; rationale: risk; rationale: impact",
+      "type": "behaviour",
+      "claim": "Applying a generated theme applies the image's dominant colour to the browser frame.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-relnote-archive-stable-channel",
+      "quote": "Applying the theme includes setting the generated image on the Edge new tab page and applying the image's dominant color to the browser frame.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 5,
       "where": "What's changing",
       "type": "record",
       "claim": "The roadmap says administrators can restrict access using AIGenThemesEnabled.",
@@ -75,10 +80,10 @@
       "fix": null
     },
     {
-      "n": 5,
+      "n": 6,
       "where": "front matter: status; What's changing; Scope; Governance guidance; Open questions",
       "type": "record",
-      "claim": "The roadmap record still lists the feature as In development.",
+      "claim": "The roadmap status is In development.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"status\": \"In development\", \"statusKey\": \"in-development\"",
@@ -86,10 +91,10 @@
       "fix": null
     },
     {
-      "n": 6,
+      "n": 7,
       "where": "front matter: targetDate; What's changing; Scope; Open questions",
       "type": "record",
-      "claim": "The roadmap target is February CY2026, which is past as of the run date.",
+      "claim": "The roadmap target is February CY2026.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"targetDate\": \"February CY2026\"",
@@ -97,7 +102,7 @@
       "fix": null
     },
     {
-      "n": 7,
+      "n": 8,
       "where": "front matter: releasePhase; What's changing",
       "type": "record",
       "claim": "The roadmap release phase is General Availability.",
@@ -108,7 +113,7 @@
       "fix": null
     },
     {
-      "n": 8,
+      "n": 9,
       "where": "front matter: platforms; What's changing; Scope",
       "type": "record",
       "claim": "The roadmap lists the Web platform.",
@@ -119,7 +124,7 @@
       "fix": null
     },
     {
-      "n": 9,
+      "n": 10,
       "where": "front matter: clouds; What's changing; Scope",
       "type": "record",
       "claim": "The roadmap lists Worldwide (Standard Multi-Tenant).",
@@ -130,10 +135,10 @@
       "fix": null
     },
     {
-      "n": 10,
+      "n": 11,
       "where": "front matter: previewDate",
       "type": "record",
-      "claim": "The roadmap provides no preview date.",
+      "claim": "The roadmap supplies no preview date.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"previewDate\": null",
@@ -141,10 +146,10 @@
       "fix": null
     },
     {
-      "n": 11,
+      "n": 12,
       "where": "front matter: roadmapModified",
       "type": "record",
-      "claim": "The roadmap record's modification timestamp is 2025-10-30T23:15:09.",
+      "claim": "The supplied roadmap record was modified on 2025-10-30T23:15:09.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"modified\": \"2025-10-30T23:15:09\"",
@@ -152,10 +157,10 @@
       "fix": null
     },
     {
-      "n": 12,
+      "n": 13,
       "where": "What's changing; Risk assessment; Governance guidance; Open questions",
       "type": "behaviour",
-      "claim": "The policy reference describes theme generation as using DALL-E.",
+      "claim": "The policy reference describes generating browser themes using DALL-E.",
       "status": "supported",
       "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/aigenthemesenabled",
       "quote": "This policy lets you generate browser themes using DALL-E and apply them to Microsoft Edge.",
@@ -163,8 +168,8 @@
       "fix": null
     },
     {
-      "n": 13,
-      "where": "front matter: defaultState; summary; controls[0].note; What's changing; Why it matters",
+      "n": 14,
+      "where": "front matter: defaultState; summary; What's changing; Why it matters; controls[0].note",
       "type": "default",
       "claim": "AI-generated themes are enabled when AIGenThemesEnabled is enabled or not configured.",
       "status": "supported",
@@ -174,10 +179,10 @@
       "fix": null
     },
     {
-      "n": 14,
+      "n": 15,
       "where": "What's changing; Risk assessment; Governance guidance; rationale: risk",
       "type": "applicability",
-      "claim": "Disabling AIGenThemesEnabled disables AI-generated themes for the organisation within the policy's profile scope.",
+      "claim": "Disabling AIGenThemesEnabled disables AI-generated themes within the policy's covered profiles.",
       "status": "supported",
       "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/aigenthemesenabled",
       "quote": "If you disable this policy, the AI generated themes are disabled for your organization.",
@@ -185,32 +190,87 @@
       "fix": null
     },
     {
-      "n": 15,
-      "where": "controls[0].ui; Governance guidance; Governance controls table",
-      "type": "admin-path",
-      "claim": "The Group Policy path is Administrative Templates > Microsoft Edge > Enables DALL-E themes generation.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/aigenthemesenabled",
-      "quote": "GP name: Enables DALL-E themes generation\nGP path (Mandatory): Administrative Templates/Microsoft Edge",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 16,
-      "where": "controls[0].api; Governance guidance; Governance controls table",
-      "type": "command",
-      "claim": "The Windows registry setting is AIGenThemesEnabled, a REG_DWORD value under SOFTWARE\\Policies\\Microsoft\\Edge.",
+      "where": "What's changing",
+      "type": "date",
+      "claim": "The cited Beta release-note entry is in version 132.0.2957.26 dated December 2, 2024.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/aigenthemesenabled",
-      "quote": "Path (Mandatory): SOFTWARE\\Policies\\Microsoft\\Edge\nValue name: AIGenThemesEnabled\nValue type: REG\\_DWORD",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-relnote-archive-beta-channel",
+      "quote": "Version 132.0.2957.26: December 2, 2024",
       "severity": null,
       "fix": null
     },
     {
       "n": 17,
-      "where": "controls[0].note; What's changing; Scope; Governance guidance",
+      "where": "What's changing; Risk assessment",
+      "type": "behaviour",
+      "claim": "The Beta release notes document an edge://settings/appearance entry point linking to the AI Theme Generator page.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-relnote-archive-beta-channel",
+      "quote": "Users can now find a new entry point in edge://settings/appearance which directs them to AI Theme Generator: Create a Custom Browser Theme",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 18,
+      "where": "What's changing; Risk assessment",
+      "type": "behaviour",
+      "claim": "Disabling the policy does not make the linked generator page unavailable.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-relnote-archive-beta-channel",
+      "quote": "If an admin chooses to disable the feature via policy, the page linked in Microsoft Edge Settings is available, but users won't be allowed to generate images and they see an error message.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 19,
+      "where": "What's changing; Risk assessment",
+      "type": "behaviour",
+      "claim": "Users affected by the disabled policy cannot generate images on the linked page.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-relnote-archive-beta-channel",
+      "quote": "If an admin chooses to disable the feature via policy, the page linked in Microsoft Edge Settings is available, but users won't be allowed to generate images and they see an error message.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 20,
+      "where": "What's changing; Risk assessment; Governance guidance",
+      "type": "behaviour",
+      "claim": "The release notes say users affected by the disabled policy see an error message.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-relnote-archive-beta-channel",
+      "quote": "If an admin chooses to disable the feature via policy, the page linked in Microsoft Edge Settings is available, but users won't be allowed to generate images and they see an error message.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 21,
+      "where": "What's changing; Scope; Open questions; changes",
+      "type": "date",
+      "claim": "The Stable release notes describing the generator are for version 126.0.2592.56 dated June 13, 2024.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-relnote-archive-stable-channel",
+      "quote": "Version 126.0.2592.56: June 13, 2024",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 22,
+      "where": "What's changing; Scope; Open questions; changes",
       "type": "availability",
-      "claim": "The policy is supported on Windows from Edge 122.",
+      "claim": "The Stable 126 release notes describe the AI theme generator as a controlled feature rollout.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-relnote-archive-stable-channel",
+      "quote": "AI theme generator. Microsoft Edge includes an AI theme generator ... Note: This feature is a controlled feature rollout. If you don't see this feature, check back as we continue our rollout.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 23,
+      "where": "What's changing; Scope; Governance guidance; controls[0].note",
+      "type": "availability",
+      "claim": "AIGenThemesEnabled is supported on Windows from Edge 122.",
       "status": "supported",
       "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/aigenthemesenabled",
       "quote": "Windows: ≥ 122",
@@ -218,10 +278,10 @@
       "fix": null
     },
     {
-      "n": 18,
-      "where": "controls[0].note; What's changing; Scope; Governance guidance",
+      "n": 24,
+      "where": "What's changing; Scope; Governance guidance; controls[0].note",
       "type": "availability",
-      "claim": "The policy is supported on macOS from Edge 122.",
+      "claim": "AIGenThemesEnabled is supported on macOS from Edge 122.",
       "status": "supported",
       "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/aigenthemesenabled",
       "quote": "macOS: ≥ 122",
@@ -229,10 +289,10 @@
       "fix": null
     },
     {
-      "n": 19,
-      "where": "Scope: Platforms",
+      "n": 25,
+      "where": "Scope",
       "type": "availability",
-      "claim": "The policy is not supported on Android.",
+      "claim": "AIGenThemesEnabled is not supported on Android.",
       "status": "supported",
       "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/aigenthemesenabled",
       "quote": "Android: Not supported",
@@ -240,10 +300,10 @@
       "fix": null
     },
     {
-      "n": 20,
-      "where": "Scope: Platforms",
+      "n": 26,
+      "where": "Scope",
       "type": "availability",
-      "claim": "The policy is not supported on iOS.",
+      "claim": "AIGenThemesEnabled is not supported on iOS.",
       "status": "supported",
       "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/aigenthemesenabled",
       "quote": "iOS: Not supported",
@@ -251,7 +311,7 @@
       "fix": null
     },
     {
-      "n": 21,
+      "n": 27,
       "where": "controls[0].note; Scope; Governance controls",
       "type": "applicability",
       "claim": "AIGenThemesEnabled is a per-profile policy.",
@@ -262,7 +322,7 @@
       "fix": null
     },
     {
-      "n": 22,
+      "n": 28,
       "where": "controls[0].note; Why it matters; Risk assessment; Scope; Governance guidance; Governance controls",
       "type": "applicability",
       "claim": "AIGenThemesEnabled does not apply to a profile signed in with a Microsoft account.",
@@ -273,32 +333,54 @@
       "fix": null
     },
     {
-      "n": 23,
-      "where": "Why it matters; Risk assessment; Scope; Governance controls; Open questions",
+      "n": 29,
+      "where": "controls[0].governs; Why it matters; Risk assessment; Scope; Governance controls",
       "type": "applicability",
-      "claim": "Microsoft lists AIGenThemesEnabled as a work-browser policy not inherited by the Enterprise personal browser.",
+      "claim": "Microsoft lists AIGenThemesEnabled among policies that apply only to the Edge work browser profile.",
       "status": "supported",
       "source": "https://learn.microsoft.com/deployedge/edge-learnmore-personal-browser-policies",
-      "quote": "The following policies only apply to the Microsoft Edge work browser profile.\n| [AIGenThemesEnabled](/en-us/deployedge/microsoft-edge-policies/aigenthemesenabled) | Enables DALL-E themes generation |",
+      "quote": "The following policies only apply to the Microsoft Edge work browser profile.\n| AIGenThemesEnabled | Enables DALL-E themes generation |",
       "severity": null,
       "fix": null
     },
     {
-      "n": 24,
+      "n": 30,
+      "where": "Why it matters; Risk assessment; Governance controls; Open questions",
+      "type": "applicability",
+      "claim": "The Enterprise personal browser does not inherit AIGenThemesEnabled.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/edge-learnmore-personal-browser-policies",
+      "quote": "The work browser policies in the following section aren't available for the Enterprise personal browser (MSA profile).\n| AIGenThemesEnabled | Enables DALL-E themes generation |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 31,
       "where": "controls[0].note; Scope; Governance controls",
       "type": "behaviour",
-      "claim": "The policy can be mandatory but cannot be recommended.",
+      "claim": "AIGenThemesEnabled can be configured as a mandatory policy.",
       "status": "supported",
       "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/aigenthemesenabled",
-      "quote": "Can be mandatory: Yes\nCan be recommended: No",
+      "quote": "Can be mandatory: Yes",
       "severity": null,
       "fix": null
     },
     {
-      "n": 25,
+      "n": 32,
+      "where": "controls[0].note; Scope; Governance controls",
+      "type": "behaviour",
+      "claim": "AIGenThemesEnabled cannot be configured as a recommended policy.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/aigenthemesenabled",
+      "quote": "Can be recommended: No",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 33,
       "where": "Scope; Governance controls",
       "type": "behaviour",
-      "claim": "The policy supports dynamic policy refresh.",
+      "claim": "AIGenThemesEnabled supports dynamic policy refresh.",
       "status": "supported",
       "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/aigenthemesenabled",
       "quote": "Dynamic Policy Refresh: Yes",
@@ -306,197 +388,164 @@
       "fix": null
     },
     {
-      "n": 26,
-      "where": "Governance controls",
-      "type": "command",
-      "claim": "The macOS preference key is AIGenThemesEnabled.",
+      "n": 34,
+      "where": "controls[0].ui; Governance guidance; Governance controls table",
+      "type": "admin-path",
+      "claim": "Group Policy exposes the setting at Administrative Templates > Microsoft Edge > Enables DALL-E themes generation.",
       "status": "supported",
       "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/aigenthemesenabled",
-      "quote": "Preference Key name: AIGenThemesEnabled",
+      "quote": "Group Policy (ADMX) info\nGP unique name: AIGenThemesEnabled\nGP name: Enables DALL-E themes generation\nGP path (Mandatory): Administrative Templates/Microsoft Edge",
       "severity": null,
       "fix": null
-    },
-    {
-      "n": 27,
-      "where": "What's changing",
-      "type": "behaviour",
-      "claim": "The Beta 132 notes describe an edge://settings/appearance entry point to the AI Theme Generator page.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-relnote-archive-beta-channel",
-      "quote": "Users can now find a new entry point in edge://settings/appearance which directs them to AI Theme Generator: Create a Custom Browser Theme.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 28,
-      "where": "What's changing",
-      "type": "date",
-      "claim": "The cited Beta release is version 132.0.2957.26 dated December 2, 2024.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-relnote-archive-beta-channel",
-      "quote": "Version 132.0.2957.26: December 2, 2024",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 29,
-      "where": "What's changing; Risk assessment",
-      "type": "behaviour",
-      "claim": "Disabling the policy leaves the generator page linked from Settings available.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-relnote-archive-beta-channel",
-      "quote": "If an admin chooses to disable the feature via policy, the page linked in Microsoft Edge Settings is available",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 30,
-      "where": "What's changing; Risk assessment; Governance guidance",
-      "type": "behaviour",
-      "claim": "The Beta notes say disabling the feature via policy prevents users from generating images.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-relnote-archive-beta-channel",
-      "quote": "If an admin chooses to disable the feature via policy, the page linked in Microsoft Edge Settings is available, but users won't be allowed to generate images and they see an error message.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 31,
-      "where": "What's changing; Risk assessment; Governance guidance",
-      "type": "behaviour",
-      "claim": "Users see an error message at the generator when the feature is disabled by policy.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-relnote-archive-beta-channel",
-      "quote": "users won't be allowed to generate images and they see an error message",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 32,
-      "where": "What's changing",
-      "type": "date",
-      "claim": "The Stable release containing the announcement is version 126.0.2592.56 dated June 13, 2024.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-relnote-archive-stable-channel",
-      "quote": "Version 126.0.2592.56: June 13, 2024",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 33,
-      "where": "What's changing; Scope; Open questions; front matter: changes",
-      "type": "availability",
-      "claim": "The Stable 126 notes announce the AI theme generator as a controlled feature rollout.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-relnote-archive-stable-channel",
-      "quote": "Note: This feature is a controlled feature rollout. If you don't see this feature, check back as we continue our rollout.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 34,
-      "where": "Why it matters: first paragraph",
-      "type": "availability",
-      "claim": "Any work-profile user who reaches the generator can send a prompt and generate themes unless the organisation disables AIGenThemesEnabled.",
-      "status": "contradicted",
-      "source": "https://www.microsoft.com/en-us/edge/create-a-theme",
-      "quote": "You must be signed in to Edge with a personal Microsoft account. Upon clicking 'Create theme', we will use the signed-in account for generation.",
-      "severity": "blocker",
-      "fix": "Replace the sentence beginning 'Any work-profile user' with: 'The policy reference says AI-generated themes are enabled when AIGenThemesEnabled is enabled or not configured. However, the linked generator currently requires Edge sign-in with a personal Microsoft account and uses that account for generation; policy enablement alone does not establish access for work-account users.' Cite https://www.microsoft.com/en-us/edge/create-a-theme."
     },
     {
       "n": 35,
-      "where": "front matter: licensing.model; Cost and licensing; rationale: cost",
-      "type": "licensing",
-      "claim": "A licensing entitlement specific to the Edge AI theme generator is not yet published.",
+      "where": "controls[0].api; Cost and licensing; Governance guidance; Governance controls table",
+      "type": "command",
+      "claim": "The Windows registry setting is AIGenThemesEnabled, type REG_DWORD, under SOFTWARE\\Policies\\Microsoft\\Edge.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: 'Microsoft Edge AI theme generator licensing license pricing meter per image charge free'; 'Microsoft Edge for Business licensing cost license requirements'. Opened policy, release notes, Edge for Business overview and generator page; no named entitlement.",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/aigenthemesenabled",
+      "quote": "Registry settings\nPath (Mandatory): SOFTWARE\\Policies\\Microsoft\\Edge\nPath (Recommended): N/A\nValue name: AIGenThemesEnabled\nValue type: REG_DWORD",
       "severity": null,
       "fix": null
     },
     {
       "n": 36,
-      "where": "front matter: licensing.notes; Cost and licensing: Licence",
-      "type": "absence",
-      "claim": "The policy reference and release-note announcements name no licence, plan or charge for the generator.",
+      "where": "Governance controls",
+      "type": "command",
+      "claim": "The macOS preference key is AIGenThemesEnabled.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: 'Microsoft Edge AI theme generator licensing license pricing meter per image charge free'. Read the complete AIGenThemesEnabled reference and the Stable 126 and Beta 132 generator entries; none names a licence, plan or charge.",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/aigenthemesenabled",
+      "quote": "Mac information and settings\nPreference Key name: AIGenThemesEnabled",
       "severity": null,
       "fix": null
     },
     {
       "n": 37,
-      "where": "Cost and licensing: Meter",
-      "type": "absence",
-      "claim": "No generator-specific meter or per-image charge is documented at the time of writing.",
+      "where": "Why it matters; changes",
+      "type": "availability",
+      "claim": "The linked generator currently requires Edge sign-in with a personal Microsoft account.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: 'Microsoft Edge AI theme generator licensing license pricing meter per image charge free'; '\"AI theme generator\" \"free\" \"Microsoft Edge\"'. Opened policy reference, release notes and microsoft.com/en-us/edge/create-a-theme; no generator meter or per-image price found.",
+      "source": "https://www.microsoft.com/en-us/edge/create-a-theme",
+      "quote": "You must be signed in to Edge with a personal Microsoft account.",
       "severity": null,
       "fix": null
     },
     {
       "n": 38,
-      "where": "Risk assessment: Data exposure",
-      "type": "absence",
-      "claim": "The Edge privacy article has no theme-generator section.",
+      "where": "Why it matters",
+      "type": "behaviour",
+      "claim": "The generator uses the signed-in personal Microsoft account for generation.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: 'Microsoft Edge AI theme generator prompts privacy retention stored processed data'. Opened learn.microsoft.com/legal/microsoft-edge/privacy and searched its full text for theme, DALL and image generation; only an unrelated Kids Mode themes mention appears.",
+      "source": "https://www.microsoft.com/en-us/edge/create-a-theme",
+      "quote": "Upon clicking 'Create theme', we will use the signed-in account for generation.",
       "severity": null,
       "fix": null
     },
     {
       "n": 39,
-      "where": "Risk assessment: Data exposure; rationale: risk",
-      "type": "absence",
-      "claim": "Microsoft Learn does not describe where theme-generator prompts are processed.",
+      "where": "Why it matters; changes",
+      "type": "availability",
+      "claim": "Policy enablement alone does not establish access to the linked generator for work-account users.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: 'Microsoft Edge AI theme generator prompts privacy retention stored processed data'; 'Microsoft Designer privacy prompts retention data processing Edge theme generator'. Opened Edge privacy, policy, release notes and generator page; no processing location stated.",
+      "source": "https://www.microsoft.com/en-us/edge/create-a-theme",
+      "quote": "You must be signed in to Edge with a personal Microsoft account.",
       "severity": null,
       "fix": null
     },
     {
       "n": 40,
-      "where": "Risk assessment: Data exposure; rationale: risk",
+      "where": "Risk assessment: Data exposure",
       "type": "absence",
-      "claim": "Microsoft Learn does not describe retention of theme-generator prompts.",
+      "claim": "The cited Edge privacy article has no section describing the theme generator.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: 'Microsoft Edge AI theme generator prompts privacy retention stored processed data'; 'Microsoft Designer privacy prompts retention data processing Edge theme generator'. Opened Edge privacy, policy, release notes and generator page; no theme-prompt retention period stated.",
+      "quote": "Searched: 'theme|DALL|generat|prompt' in the fetched User data and privacy in Microsoft Edge article; no theme-generator section or theme-prompt handling passage.",
       "severity": null,
       "fix": null
     },
     {
       "n": 41,
-      "where": "Governance controls",
+      "where": "Risk assessment: Data exposure; Open questions; rationale: risk",
       "type": "absence",
-      "claim": "AIGenThemesEnabled is the only documented control for this feature.",
+      "claim": "Microsoft Learn does not describe where theme prompts and generated images are processed or retained.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: 'Microsoft Edge AI theme generator policies controls AIGenThemesEnabled EdgeThemeEnabled'. Read policy-reference search results, AIGenThemesEnabled and release notes; no second generator-specific control found. EdgeThemeEnabled is mobile-only and concerns theme and wallpaper customisation.",
+      "quote": "Searched: 'Microsoft Edge AI theme generator prompt processing retention privacy stored data'; 'Microsoft Designer Edge theme generator data privacy prompts retention licensing credits'. Read Edge privacy, policy, release notes and generator; no relevant handling passage.",
       "severity": null,
       "fix": null
     },
     {
       "n": 42,
+      "where": "front matter: licensing.model; Cost and licensing; rationale: cost",
+      "type": "absence",
+      "claim": "A licence or plan entitlement for the theme generator is not yet published.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Microsoft Edge AI theme generator licensing price meter per image charge AIGenThemesEnabled'; 'Microsoft Edge browser licensing free business license requirements AI theme generator'. Read policy, generator, release notes and Edge for Business; no generator entitlement.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 43,
+      "where": "front matter: licensing.notes; Cost and licensing",
+      "type": "absence",
+      "claim": "The policy page and release-note entries describing the generator name no licence, plan or charge for it.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Microsoft Edge AI theme generator licensing price meter per image charge AIGenThemesEnabled'. Opened AIGenThemesEnabled and the Stable 126 and Beta 132 generator entries; none states a licence, plan or charge for the generator.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 44,
+      "where": "Cost and licensing: Meter",
+      "type": "absence",
+      "claim": "No meter or per-image charge is documented for the Edge theme generator at the time of writing.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Microsoft Edge AI theme generator licensing price meter per image charge AIGenThemesEnabled'; 'Microsoft Designer Edge theme generator data privacy prompts retention licensing credits'. Opened policy, generator and release notes; no generator meter or per-image charge.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 45,
+      "where": "Governance controls",
+      "type": "absence",
+      "claim": "AIGenThemesEnabled is the documented feature-specific control for the theme generator, with no second such control documented.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Microsoft Edge AI theme generator policy controls generation AIGenThemesEnabled other policies'. Opened Edge policy index and AIGenThemesEnabled; searched index for theme/DALL. EdgeThemeEnabled covers mobile themes generally, not this Windows/macOS generator.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 46,
       "where": "Risk assessment: Autonomy & actions; rationale: impact",
       "type": "behaviour",
-      "claim": "Theme generation and application are user-initiated rather than autonomous changes to the browser theme.",
+      "claim": "Theme generation and application are user-initiated rather than autonomous changes to the browser appearance.",
       "status": "supported",
       "source": "https://learn.microsoft.com/deployedge/microsoft-edge-relnote-archive-stable-channel",
-      "quote": "allows users to input a text prompt and generate a series of images to preview as browser themes. Applying the theme includes setting the generated image on the Edge new tab page",
+      "quote": "Microsoft Edge includes an AI theme generator that allows users to input a text prompt and generate a series of images to preview as browser themes. Applying the theme includes setting the generated image on the Edge new tab page",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 47,
+      "where": "What's changing",
+      "type": "record",
+      "claim": "At the December 3, 2026 run date, the supplied roadmap target has passed while its status remains In development.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"status\": \"In development\", \"targetDate\": \"February CY2026\"",
       "severity": null,
       "fix": null
     }
   ],
   "precheck": {
-    "at": "2026-12-03T07:41:45.072Z",
+    "at": "2026-12-03T09:48:22.844Z",
     "summary": {
-      "links": 6,
+      "links": 7,
       "unreachable": 0,
       "uiPaths": 1,
       "uiPathsWithMissingWords": 0,
@@ -534,6 +583,11 @@
         "url": "https://learn.microsoft.com/legal/microsoft-edge/privacy",
         "ok": true,
         "status": 200
+      },
+      {
+        "url": "https://www.microsoft.com/en-us/edge/create-a-theme",
+        "ok": true,
+        "status": 200
       }
     ],
     "controlChecks": [
@@ -562,5 +616,12 @@
     ],
     "roadmapDrift": []
   },
-  "history": []
+  "history": [
+    {
+      "date": "2026-12-03",
+      "status": "held",
+      "version": 1,
+      "model": "gpt-6.1-sol"
+    }
+  ]
 }

@@ -3,7 +3,7 @@
   "roadmapId": 581736,
   "title": "Copilot Dashboard: 13 prompt categories and 41 subcategories replace the four Copilot Chat prompt categories",
   "status": "verified-with-gaps",
-  "date": "2026-12-01",
+  "date": "2026-12-03",
   "version": 2,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
@@ -12,36 +12,36 @@
   "writerStandard": "09a7e0bf2292",
   "verifierVerdict": "pass",
   "notes": [
-    "claim 61: severity major on a rationale: impact rating lowered to minor; ratings are judgements and cannot hold a page"
+    "claim 55: severity major on a rationale: impact rating lowered to minor; ratings are judgements and cannot hold a page"
   ],
   "hold": null,
   "counts": {
-    "claims": 61,
-    "confirmed": 60,
-    "unconfirmed": 1,
+    "claims": 57,
+    "confirmed": 55,
+    "unconfirmed": 2,
     "contradicted": 0,
     "blocker": 0,
-    "major": 0,
+    "major": 1,
     "minor": 1
   },
-  "summary": "The briefing passes: its roadmap details, dashboard controls and licensing statements are supported. The impact rationale should remove the unconfirmed assurance that Copilot Chat users see no change; Microsoft describes the dashboard enhancement but does not explicitly address the chat experience.",
+  "summary": "The roadmap description, licensing background and documented dashboard controls are supported. Two descriptive assurances go beyond the evidence: that the change takes no action and that Copilot Chat users see no change. Remove those assurances; the reporting change itself is supported.",
   "claims": [
     {
       "n": 1,
-      "where": "front matter: products",
+      "where": "title; summary; What's changing; rationale: risk",
       "type": "record",
-      "claim": "The roadmap associates this change with Microsoft Viva and Microsoft Copilot (Microsoft 365).",
+      "claim": "Microsoft plans 13 prompt categories in the Microsoft Copilot Dashboard.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"products\": [\"Microsoft Viva\", \"Microsoft Copilot (Microsoft 365)\"]",
+      "quote": "Copilot Chat prompts are classified into 13 categories and 41 subcategories, which show how users apply Copilot Chat in their work.",
       "severity": null,
       "fix": null
     },
     {
       "n": 2,
-      "where": "title; summary; What's changing; rationale: risk",
+      "where": "title; summary; What's changing; Risk assessment; Governance guidance",
       "type": "record",
-      "claim": "Microsoft plans to classify Copilot Chat prompts into 13 categories.",
+      "claim": "The enhanced classification has 41 subcategories describing how people use Copilot Chat.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "Copilot Chat prompts are classified into 13 categories and 41 subcategories, which show how users apply Copilot Chat in their work.",
@@ -50,20 +50,9 @@
     },
     {
       "n": 3,
-      "where": "title; summary; What's changing; Risk assessment; Governance guidance",
-      "type": "record",
-      "claim": "The planned classification has 41 subcategories describing how people use Copilot Chat.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "Copilot Chat prompts are classified into 13 categories and 41 subcategories, which show how users apply Copilot Chat in their work.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 4,
       "where": "summary; What's changing; Cost and licensing; Scope",
       "type": "record",
-      "claim": "The enhanced categories describe Copilot Chat usage by users with a Microsoft 365 Copilot licence.",
+      "claim": "The roadmap describes Copilot Chat usage by users with a Microsoft 365 Copilot licence.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "Enhanced prompt categories provide a detailed view of Copilot Chat usage by users with a Microsoft 365 Copilot license.",
@@ -71,10 +60,10 @@
       "fix": null
     },
     {
-      "n": 5,
-      "where": "title; summary; What's changing; Why it matters",
+      "n": 4,
+      "where": "title; summary; What's changing; Why it matters; controls[2].governs",
       "type": "record",
-      "claim": "The enhanced categories replace Ask and find, Catch up, Draft and brainstorm and Other in the Microsoft Copilot Dashboard.",
+      "claim": "The enhanced categories replace Ask and find, Catch up, Draft and brainstorm, and Other in the dashboard.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "The enhanced categories replace the four legacy prompt categories in the Microsoft Copilot Dashboard: \"Ask and find,\" \"Catch up,\" \"Draft and brainstorm\" and \"Other.\"",
@@ -82,73 +71,7 @@
       "fix": null
     },
     {
-      "n": 6,
-      "where": "What's changing",
-      "type": "behaviour",
-      "claim": "The four legacy categories currently appear as Copilot Dashboard metrics.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/viva/insights/advanced/reference/metrics",
-      "quote": "| Metric | Definition | Copilot Dashboard (Y/N) | Agent Dashboard (Y/N) | Consumption Dashboard (Y/N) | Advanced analysis (Y/N) |\n| Copilot Chat \"Ask and find\" prompts submitted | The number of times users prompted Copilot Chat to find documents or information. | Y |",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 7,
-      "where": "What's changing",
-      "type": "behaviour",
-      "claim": "Ask and find counts the times users prompted Copilot Chat to find documents or information.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/viva/insights/advanced/reference/metrics",
-      "quote": "Copilot Chat \"Ask and find\" prompts submitted | The number of times users prompted Copilot Chat to find documents or information.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 8,
-      "where": "What's changing",
-      "type": "behaviour",
-      "claim": "Other counts prompts that fit none of Ask and find, Catch up or Draft and brainstorm.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/viva/insights/advanced/reference/metrics",
-      "quote": "Copilot Chat other prompts submitted | The number of prompts submitted by users in Copilot Chat that don't fit into the \"Ask and find,\" \"Catch up,\" or \"Draft and brainstorm\" categories.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 9,
-      "where": "What's changing",
-      "type": "absence",
-      "claim": "Microsoft Learn does not yet describe the enhanced prompt categories.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: \"enhanced prompt categories\" \"Copilot\" licensing history categories rollout; \"Copilot Dashboard\" \"13\" \"41\". Opened Copilot Dashboard, Manage settings for the Microsoft Copilot Dashboard, and Advanced analysis metrics; none describes the enhancement.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 10,
-      "where": "What's changing; Open questions",
-      "type": "absence",
-      "claim": "The names of the 13 categories and 41 subcategories are not yet documented.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: \"Copilot Dashboard\" \"13\" \"41\"; \"enhanced prompt categories\" \"Copilot\" licensing history categories rollout. Opened Copilot Dashboard and Advanced analysis metrics; neither lists the enhanced categories.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 11,
-      "where": "What's changing; Open questions",
-      "type": "absence",
-      "claim": "Microsoft has not documented whether historical prompts will be reclassified.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Copilot Dashboard enhanced prompt categories historical data mapping exports rollout default admin action. Opened Copilot Dashboard and Advanced analysis metrics; no enhanced-category historical-data rule was found.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 12,
+      "n": 5,
       "where": "front matter: status; What's changing",
       "type": "record",
       "claim": "The roadmap status is In development.",
@@ -159,197 +82,153 @@
       "fix": null
     },
     {
-      "n": 13,
+      "n": 6,
       "where": "front matter: targetDate; What's changing",
       "type": "record",
       "claim": "The roadmap target is December CY2026.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"targetDate\": \"December CY2026\"",
+      "quote": "\"targetDate\": \"December CY2026\", \"previewDate\": null",
       "severity": null,
       "fix": null
     },
     {
-      "n": 14,
+      "n": 7,
       "where": "front matter: releasePhase; What's changing",
       "type": "record",
       "claim": "The roadmap release phase is General Availability.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"releasePhase\": [\"General Availability\"]",
+      "quote": "\"releasePhase\": [ \"General Availability\" ]",
       "severity": null,
       "fix": null
     },
     {
-      "n": 15,
+      "n": 8,
       "where": "front matter: clouds; What's changing; Scope",
       "type": "record",
       "claim": "The roadmap lists Worldwide (Standard Multi-Tenant).",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\"]",
+      "quote": "\"clouds\": [ \"Worldwide (Standard Multi-Tenant)\" ]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 9,
+      "where": "front matter: platforms; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap platform is Web.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"platforms\": [ \"Web\" ]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 10,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "The four legacy prompt categories currently appear as Copilot Dashboard metrics.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/insights/advanced/reference/metrics",
+      "quote": "Copilot Chat \"Ask and find\" prompts submitted; Copilot Chat \"Catch up\" prompts submitted; Copilot Chat \"Draft and brainstorm\" prompts submitted; Copilot Chat other prompts submitted",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 11,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "Ask and find counts the times users prompted Copilot Chat to find documents or information.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/insights/advanced/reference/metrics",
+      "quote": "The number of times users prompted Copilot Chat to find documents or information.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 12,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "Other counts prompts that fit none of the other three legacy categories.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/insights/advanced/reference/metrics",
+      "quote": "The number of prompts submitted by users in Copilot Chat that don't fit into the \"Ask and find,\" \"Catch up,\" or \"Draft and brainstorm\" categories.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 13,
+      "where": "What's changing",
+      "type": "absence",
+      "claim": "Microsoft Learn does not yet describe the enhanced categories.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Copilot Dashboard\" \"enhanced\" \"categories\" 13 41 legacy history. Opened Copilot Dashboard, Advanced analysis metrics and Manage settings; searched the fetched metrics for categories and legacy names. No enhanced taxonomy found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 14,
+      "where": "What's changing; Open questions",
+      "type": "absence",
+      "claim": "The names of the 13 categories and 41 subcategories are not documented.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Copilot Dashboard\" \"enhanced\" \"categories\" 13 41 legacy history. Read roadmap, Copilot Dashboard and the category matches in Advanced analysis metrics; none supplies the enhanced category names.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 15,
+      "where": "What's changing; Open questions",
+      "type": "absence",
+      "claim": "Whether historical data is reclassified is not documented.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Copilot Dashboard\" \"enhanced\" \"categories\" 13 41 legacy history; \"Copilot Dashboard\" enhanced categories automatic admin action rollout history exports. Read roadmap, Dashboard and metrics; no enhanced-category history rule found.",
       "severity": null,
       "fix": null
     },
     {
       "n": 16,
-      "where": "front matter: platforms; What's changing; Scope",
-      "type": "record",
-      "claim": "The roadmap lists Web.",
+      "where": "Why it matters; Risk assessment; Open questions",
+      "type": "absence",
+      "claim": "Microsoft has not published an old-to-new category mapping.",
       "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"platforms\": [\"Web\"]",
+      "source": null,
+      "quote": "Searched: \"Copilot Dashboard\" \"enhanced\" \"categories\" 13 41 legacy history. Read roadmap, Dashboard and category matches in metrics; no mapping between the four legacy categories and enhanced taxonomy found.",
       "severity": null,
       "fix": null
     },
     {
       "n": 17,
-      "where": "front matter: defaultState; Why it matters",
+      "where": "front matter: defaultState; What's changing; Why it matters",
       "type": "default",
-      "claim": "The default state of the enhanced-category change is not stated.",
+      "claim": "The default state of the enhanced-category change and whether it requires administrator action are not stated.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Copilot Dashboard enhanced prompt categories historical data mapping exports rollout default admin action. Read the roadmap record and opened Copilot Dashboard and its Manage settings page; no default for the enhanced categories is stated.",
+      "quote": "Searched: \"enhanced prompt categories\" license price default disable rollout; \"Copilot Dashboard\" enhanced categories automatic admin action rollout history exports. Read roadmap, Dashboard and Manage settings; no default or required admin action for this change found.",
       "severity": null,
       "fix": null
     },
     {
       "n": 18,
-      "where": "What's changing",
+      "where": "What's changing; Scope",
       "type": "absence",
-      "claim": "Microsoft has not stated whether the enhanced-category change requires admin action.",
+      "claim": "Whether all tenants receive the change together is not stated.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Copilot Dashboard enhanced prompt categories historical data mapping exports rollout default admin action. Read the roadmap record and opened Copilot Dashboard and Manage settings for the Microsoft Copilot Dashboard; no feature-specific admin action was found.",
+      "quote": "Searched: \"Copilot Dashboard\" enhanced categories automatic admin action rollout history exports. Read roadmap and Dashboard; no tenant sequencing or enhanced-category rollout window found.",
       "severity": null,
       "fix": null
     },
     {
       "n": 19,
-      "where": "What's changing; Scope",
-      "type": "absence",
-      "claim": "Microsoft has not stated whether the enhancement arrives for every tenant at once.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: \"enhanced prompt categories\" \"Copilot\" licensing history categories rollout; Copilot Dashboard enhanced prompt categories historical data mapping exports rollout default admin action. Read roadmap record and Copilot Dashboard; no tenant rollout sequence was found.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 20,
-      "where": "Why it matters; Risk assessment; Open questions",
-      "type": "absence",
-      "claim": "Microsoft has not published a mapping from the legacy categories to the enhanced categories.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Copilot Dashboard enhanced prompt categories historical data mapping exports rollout default admin action. Opened Copilot Dashboard and Advanced analysis metrics; no old-to-new category mapping was found.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 21,
-      "where": "Why it matters",
-      "type": "behaviour",
-      "claim": "Copilot Dashboard data can be presented as group-level metrics.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/viva/insights/advanced/admin/manage-settings-copilot-dashboard",
-      "quote": "The dashboards' adoption and impact pages provide group-level metrics for groups that meet or exceed the minimum group size you set, which by default is 10 employees.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 22,
-      "where": "Risk assessment; controls[1].governs; rationale: risk",
-      "type": "applicability",
-      "claim": "The dashboard's minimum group size controls which groups appear in group-level metrics.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/viva/insights/advanced/admin/manage-settings-copilot-dashboard",
-      "quote": "The dashboards' adoption and impact pages provide group-level metrics for groups that meet or exceed the minimum group size you set, which by default is 10 employees.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 23,
-      "where": "Risk assessment; Governance guidance; controls[1].note",
-      "type": "default",
-      "claim": "The dashboard minimum group size defaults to 10 employees.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/viva/insights/advanced/admin/manage-settings-copilot-dashboard",
-      "quote": "The dashboards' adoption and impact pages provide group-level metrics for groups that meet or exceed the minimum group size you set, which by default is 10 employees.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 24,
-      "where": "Risk assessment",
-      "type": "behaviour",
-      "claim": "The dashboard's analysed population includes employees with an assigned Copilot licence.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/viva/insights/org-team-insights/copilot-dashboard",
-      "quote": "The analyzed population in the dashboard includes all employees who have an assigned Copilot license.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 25,
-      "where": "Risk assessment; Governance controls; rationale: risk",
-      "type": "applicability",
-      "claim": "The dashboard exclusion list hides selected employees' data from dashboard aggregates.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/viva/insights/advanced/admin/manage-settings-copilot-dashboard",
-      "quote": "The user exclusion list allows admins to specify which employees' data should not be shown in the dashboard or other Viva Insights reports.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 26,
-      "where": "Risk assessment; Scope; controls[0].governs",
-      "type": "applicability",
-      "claim": "Copilot Dashboard access is managed through access to the Viva Insights web app.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/viva/insights/advanced/admin/manage-settings-copilot-dashboard",
-      "quote": "You can manage access to the dashboard by enabling or disabling the Viva Insights web app.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 27,
-      "where": "Risk assessment; Scope; Governance controls",
-      "type": "behaviour",
-      "claim": "Some leaders receive dashboard access automatically based on the Microsoft Entra ID manager hierarchy.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/viva/insights/org-team-insights/copilot-dashboard",
-      "quote": "Access is based on Microsoft Entra ID Data, specifically the manager hierarchy attribute.\n\nUsers who are senior leaders within large teams as determined by their Entra ID data manager attribute can automatically view the report.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 28,
-      "where": "Risk assessment: Autonomy & actions",
-      "type": "record",
-      "claim": "The enhancement is a reporting classification rather than a capability that takes actions.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "Enhanced prompt categories provide a detailed view of Copilot Chat usage by users with a Microsoft 365 Copilot license. Copilot Chat prompts are classified into 13 categories and 41 subcategories, which show how users apply Copilot Chat in their work.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 29,
-      "where": "Risk assessment; Open questions",
-      "type": "absence",
-      "claim": "Microsoft has not documented whether the legacy category metrics change in exports or advanced analysis.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Copilot Dashboard enhanced prompt categories historical data mapping exports rollout default admin action. Opened Advanced analysis metrics and Copilot Dashboard; no enhanced-category export or advanced-analysis transition was described.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 30,
-      "where": "front matter: licensing.model and notes; Cost and licensing; rationale: cost",
+      "where": "front matter: licensing.model; Cost and licensing; rationale: cost",
       "type": "licensing",
-      "claim": "The dashboard is included for Microsoft 365 or Office 365 business and enterprise customers with an active Exchange Online account.",
+      "claim": "The dashboard is included with its existing product entitlement rather than a separately published enhanced-category licence.",
       "status": "supported",
       "source": "https://learn.microsoft.com/viva/insights/org-team-insights/copilot-dashboard",
       "quote": "The Microsoft Copilot Dashboard in Viva Insights is available to any customer with a Microsoft 365 or Office 365 subscription for business or enterprise, and who has an active Exchange Online account.",
@@ -357,10 +236,21 @@
       "fix": null
     },
     {
-      "n": 31,
+      "n": 20,
       "where": "front matter: licensing.notes; Cost and licensing",
       "type": "licensing",
-      "claim": "Tenants with at least one Microsoft 365 Copilot licence receive Copilot Chat insights.",
+      "claim": "Dashboard availability requires a business or enterprise Microsoft 365 or Office 365 subscription and an active Exchange Online account.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/insights/org-team-insights/copilot-dashboard",
+      "quote": "The Microsoft Copilot Dashboard in Viva Insights is available to any customer with a Microsoft 365 or Office 365 subscription for business or enterprise, and who has an active Exchange Online account.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 21,
+      "where": "front matter: licensing.notes; Cost and licensing",
+      "type": "licensing",
+      "claim": "Tenants with at least one Microsoft 365 Copilot licence get Copilot Chat insights.",
       "status": "supported",
       "source": "https://learn.microsoft.com/viva/insights/org-team-insights/copilot-dashboard",
       "quote": "For tenants with at least 1 Microsoft 365 Copilot license, the dashboard includes both Microsoft Copilot adoption insights and insights for Copilot Chat by users without a Copilot license, including advanced organizational filters.",
@@ -368,7 +258,7 @@
       "fix": null
     },
     {
-      "n": 32,
+      "n": 22,
       "where": "Cost and licensing",
       "type": "licensing",
       "claim": "Dashboard viewers do not need a paid Viva Insights licence.",
@@ -379,7 +269,7 @@
       "fix": null
     },
     {
-      "n": 33,
+      "n": 23,
       "where": "Cost and licensing",
       "type": "licensing",
       "claim": "Dashboard viewers do not need a Microsoft Copilot licence.",
@@ -390,197 +280,76 @@
       "fix": null
     },
     {
-      "n": 34,
-      "where": "Cost and licensing; rationale: cost",
-      "type": "absence",
-      "claim": "The cited dashboard page documents no dashboard meter or separate meter for the enhanced categories.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Copilot Dashboard enhanced prompt categories pricing licensing meter 581736. Opened Copilot Dashboard and searched its text for meter, price and charge; no matches. No feature-specific meter was found.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 35,
+      "n": 24,
       "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
       "type": "absence",
-      "claim": "No licence requirement specific to the enhanced categories has been published.",
+      "claim": "No licence specific to the enhanced categories is published.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Copilot Dashboard enhanced prompt categories pricing licensing meter 581736; \"enhanced prompt categories\" \"Copilot\" licensing history categories rollout. Opened Copilot Dashboard, including Feature availability based on licenses; no category-specific entitlement was found.",
+      "quote": "Searched: \"Copilot Dashboard\" enhanced prompt categories pricing licensing meter. Read Dashboard licensing and feature-availability sections, roadmap and returned licensing/meter excerpts; no enhanced-category-specific entitlement found.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 36,
+      "n": 25,
       "where": "Cost and licensing",
       "type": "absence",
-      "claim": "Microsoft has not published a price specific to the enhanced categories.",
+      "claim": "No price specific to the enhanced categories is published.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Copilot Dashboard enhanced prompt categories pricing licensing meter 581736. Opened Copilot Dashboard and searched its text for price, meter and charge; no enhanced-category price was found.",
+      "quote": "Searched: \"Copilot Dashboard\" enhanced prompt categories pricing licensing meter. Read Dashboard licensing sections and returned Copilot management and pay-as-you-go meters excerpts; no enhanced-category price found.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 37,
+      "n": 26,
       "where": "Cost and licensing; Scope; Open questions",
       "type": "absence",
-      "claim": "A tenant-size threshold specific to the enhanced breakdown, including its availability to tenants with 1 to 49 licences, is not published.",
+      "claim": "No enhanced-category-specific tenant-size threshold or confirmation of the full breakdown for 1-49 licences is published.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: \"Copilot Dashboard\" \"13\" \"41\"; Copilot Dashboard enhanced prompt categories pricing licensing meter 581736. Read the dashboard's licensing table: it documents existing 1-49-licence features but not the planned enhanced breakdown.",
+      "quote": "Searched: \"Copilot Dashboard\" enhanced prompt categories pricing licensing meter. Read Dashboard feature-availability table: 1-49 includes Copilot insights, but enhanced categories and their full breakdown are not named.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 38,
-      "where": "Scope: Who sees it",
-      "type": "role",
-      "claim": "Global Administrators are among the users given dashboard access, subject to the stated PIM caveat.",
+      "n": 27,
+      "where": "Cost and licensing; rationale: cost",
+      "type": "absence",
+      "claim": "The dashboard page documents no dashboard meter or separate meter for the new categories.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/viva/insights/org-team-insights/copilot-dashboard",
-      "quote": "Users who are assigned to the Global administrator role also have access to the Microsoft Copilot Dashboard",
+      "source": null,
+      "quote": "Searched: \"Copilot Dashboard\" enhanced prompt categories pricing licensing meter. Read Dashboard licensing sections and returned pay-as-you-go meters excerpt; no dashboard or category-reporting meter found.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 39,
-      "where": "Scope: Who sees it",
-      "type": "role",
-      "claim": "Global Administrators in PIM-enabled tenants might need to be added explicitly to receive dashboard access.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/viva/insights/org-team-insights/copilot-dashboard",
-      "quote": "If you're a Privileged Identity Management (PIM) enabled tenant, global admins might not have access to the Copilot Dashboard. If you want to give global admins access to the Copilot Dashboard, add them explicitly using these steps.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 40,
-      "where": "Scope: Who configures it; controls[0].note",
-      "type": "role",
-      "claim": "The AI Administrator manages Viva Insights web app access.",
+      "n": 28,
+      "where": "Why it matters; Risk assessment; rationale: risk",
+      "type": "applicability",
+      "claim": "Dashboard group-level metrics are subject to the configured minimum group size.",
       "status": "supported",
       "source": "https://learn.microsoft.com/viva/insights/advanced/admin/manage-settings-copilot-dashboard",
-      "quote": "Manage access to the Viva Insights web app for individual users and groups\n\nApplies to: AI Administrator",
+      "quote": "The dashboards' adoption and impact pages provide group-level metrics for groups that meet or exceed the minimum group size you set, which by default is 10 employees.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 41,
-      "where": "Scope: Who configures it",
-      "type": "role",
-      "claim": "The AI Administrator manages the dashboard exclusion list.",
+      "n": 29,
+      "where": "controls[1].note; Risk assessment; Governance guidance",
+      "type": "default",
+      "claim": "The default minimum group size is 10 employees.",
       "status": "supported",
       "source": "https://learn.microsoft.com/viva/insights/advanced/admin/manage-settings-copilot-dashboard",
-      "quote": "Create a unified exclusion list for the Copilot Dashboard, Agent Dashboard, Consumption Dashboard, and Viva Insights (hide users from aggregates)\n\nApplies to: AI Administrator",
+      "quote": "The dashboards' adoption and impact pages provide group-level metrics for groups that meet or exceed the minimum group size you set, which by default is 10 employees.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 42,
-      "where": "Scope: Who configures it",
-      "type": "role",
-      "claim": "The AI Administrator can configure minimum group size.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/viva/insights/advanced/admin/manage-settings-copilot-dashboard",
-      "quote": "Set minimum group size for the Copilot Dashboard and Agent Dashboard\n\nApplies to: AI Administrator and Viva Insights Administrator",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 43,
-      "where": "Scope: Who configures it; Governance controls",
-      "type": "role",
-      "claim": "The Viva Insights Administrator can configure minimum group size, using Viva Insights privacy settings for licensed tenants.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/viva/insights/advanced/admin/manage-settings-copilot-dashboard",
-      "quote": "Or, if your tenant has a Viva Insights license and you're a Viva Insights Administrator, use these steps to change the minimum group size.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 44,
-      "where": "Scope: Who configures it; controls[0].note",
-      "type": "role",
-      "claim": "Microsoft 365 Global Administrators can manage all the described dashboard settings.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/viva/insights/advanced/admin/manage-settings-copilot-dashboard",
-      "quote": "In addition to the roles described below, all settings can also be managed by Microsoft 365 Global Administrators.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 45,
-      "where": "Governance guidance: After rollout",
+      "n": 30,
+      "where": "controls[1].note",
       "type": "behaviour",
-      "claim": "Automatic eligibility for leader access is refreshed weekly.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/viva/insights/org-team-insights/copilot-dashboard",
-      "quote": "The criteria above are analyzed on a weekly basis to capture any major org changes. Each week, any new users who meet the above criteria gain access to the dashboard.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 46,
-      "where": "controls[0].ui; Governance guidance: Before rollout; rendered controls table",
-      "type": "admin-path",
-      "claim": "The Microsoft 365 admin center path through Settings, Microsoft Viva, Viva Insights, Set up and management, Microsoft Copilot Dashboard and Manage access settings reaches Users > Add.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/viva/insights/advanced/admin/manage-settings-copilot-dashboard",
-      "quote": "Under Microsoft Copilot Dashboard, select Manage access settings for Microsoft Copilot Dashboard.\n\nTo enable access for new individual users:\n1. At the top, select Users. Search for the people you'd like to add, and select them from the list.\n2. At the bottom, select Add.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 47,
-      "where": "controls[0].api; rendered controls table",
-      "type": "command",
-      "claim": "Add-VivaModuleFeaturePolicy -ModuleId VivaInsights -FeatureId \"Viva Insights web app\" -Name DisableFeatureForAll -IsFeatureEnabled $false -Everyone disables web app access tenant-wide.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/viva/insights/advanced/admin/manage-settings-copilot-dashboard",
-      "quote": "Example: Turn off the Viva Insights web app for all users in your tenant\n\nModuleId : VivaInsights\nFeatureId : Viva Insights web app\nName : DisableFeatureForAll\nIsFeatureEnabled : false\nEveryone",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 48,
-      "where": "controls[0].note; Governance controls",
-      "type": "behaviour",
-      "claim": "Turning off the Viva Insights web app also disables the Copilot Dashboard, Copilot Analytics reports and advanced analysis.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/viva/insights/advanced/admin/manage-settings-copilot-dashboard",
-      "quote": "Turning this control off disables the entire app, which includes the Microsoft Copilot Dashboard, Copilot Analytics reports, and advanced analysis and admin tools.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 49,
-      "where": "controls[0].note; Governance controls",
-      "type": "behaviour",
-      "claim": "User access changes take effect in 24 hours.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/viva/insights/advanced/admin/manage-settings-copilot-dashboard",
-      "quote": "When you add or remove users to the Viva Insights web app, the change will go into effect in 24 hours.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 50,
-      "where": "controls[1].ui; rendered controls table",
-      "type": "admin-path",
-      "claim": "For tenants without Viva Insights licences, minimum group size is at Microsoft 365 admin center > Settings > Microsoft Viva > Microsoft Viva Insights > Copilot Dashboard in Microsoft 365 > Manage minimum group size.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/viva/insights/advanced/admin/manage-settings-copilot-dashboard",
-      "quote": "In the Microsoft 365 Admin Center, go to the Settings tab and select Microsoft Viva, then Microsoft Viva Insights.\n2. Under Copilot Dashboard in Microsoft 365, select Manage minimum group size.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 51,
-      "where": "controls[1].note; rendered controls table",
-      "type": "behaviour",
-      "claim": "The minimum permitted group size is five.",
+      "claim": "The configured minimum group size must be at least five.",
       "status": "supported",
       "source": "https://learn.microsoft.com/viva/insights/advanced/admin/manage-settings-copilot-dashboard",
       "quote": "Enter your preferred minimum group size, which must be at least five, then select Save.",
@@ -588,43 +357,76 @@
       "fix": null
     },
     {
-      "n": 52,
-      "where": "controls[1].note; Governance controls",
+      "n": 31,
+      "where": "controls[0].ui; Governance guidance; Governance controls table",
       "type": "admin-path",
-      "claim": "Tenants with a Viva Insights licence change minimum group size in the Viva Insights web app's privacy settings instead.",
+      "claim": "Individual access is added in Microsoft 365 admin center > Settings > Microsoft Viva > Viva Insights > Set up and management > Microsoft Copilot Dashboard > Manage access settings for Microsoft Copilot Dashboard > Users > Add.",
       "status": "supported",
       "source": "https://learn.microsoft.com/viva/insights/advanced/admin/manage-settings-copilot-dashboard",
-      "quote": "Or, if your tenant has a Viva Insights license and you're a Viva Insights Administrator, use these steps to change the minimum group size.",
+      "quote": "Under Microsoft Copilot Dashboard, select Manage access settings for Microsoft Copilot Dashboard. ... At the top, select Users. ... At the bottom, select Add.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 53,
-      "where": "controls[1].api; rendered controls table",
-      "type": "absence",
-      "claim": "No automation operation for setting the dashboard minimum group size is documented.",
+      "n": 32,
+      "where": "controls[0].api; Governance controls table",
+      "type": "command",
+      "claim": "Add-VivaModuleFeaturePolicy -ModuleId VivaInsights -FeatureId \"Viva Insights web app\" -Name DisableFeatureForAll -IsFeatureEnabled $false -Everyone disables web-app access tenant-wide.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: \"Copilot Dashboard\" \"minimum group size\" PowerShell Graph API; \"minimum group size\" \"Viva\" \"Graph\" \"PowerShell\"; site:learn.microsoft.com/graph \"Viva\" \"minimum group size\". Opened Manage settings and Customize Viva Insights privacy settings; no operation found.",
+      "source": "https://learn.microsoft.com/viva/insights/advanced/admin/manage-settings-copilot-dashboard",
+      "quote": "Example: Turn off the Viva Insights web app for all users in your tenant\nModuleId : VivaInsights\nFeatureId : Viva Insights web app\nName : DisableFeatureForAll\nIsFeatureEnabled : false\nEveryone",
       "severity": null,
       "fix": null
     },
     {
-      "n": 54,
-      "where": "controls[2].ui and api; rendered controls table; Governance controls",
-      "type": "absence",
-      "claim": "No feature-specific UI or API setting to retain the four legacy categories or disable the enhanced categories is documented.",
+      "n": 33,
+      "where": "controls[0].note; Scope",
+      "type": "role",
+      "claim": "The AI Administrator manages dashboard access.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: \"Copilot Dashboard\" \"prompt categories\" disable settings legacy. Opened Manage settings for the Microsoft Copilot Dashboard and Copilot Dashboard; neither documents a category replacement switch or a category-specific automation operation.",
+      "source": "https://learn.microsoft.com/viva/insights/advanced/admin/manage-settings-copilot-dashboard",
+      "quote": "Manage access to the Viva Insights web app for individual users and groups\nApplies to: AI Administrator",
       "severity": null,
       "fix": null
     },
     {
-      "n": 55,
+      "n": 34,
+      "where": "controls[0].note; Scope",
+      "type": "role",
+      "claim": "Microsoft 365 Global Administrators can manage dashboard access, exclusion and minimum group size.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/insights/advanced/admin/manage-settings-copilot-dashboard",
+      "quote": "In addition to the roles described below, all settings can also be managed by Microsoft 365 Global Administrators.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 35,
+      "where": "controls[0].note; Governance controls",
+      "type": "behaviour",
+      "claim": "Disabling the Viva Insights web app disables the Copilot Dashboard, Copilot Analytics reports and advanced analysis together.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/insights/advanced/admin/manage-settings-copilot-dashboard",
+      "quote": "Turning this control off disables the entire app, which includes the Microsoft Copilot Dashboard, Copilot Analytics reports, and advanced analysis and admin tools.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 36,
+      "where": "controls[0].note; Governance controls",
+      "type": "behaviour",
+      "claim": "Adding or removing users takes effect in 24 hours.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/insights/advanced/admin/manage-settings-copilot-dashboard",
+      "quote": "When you add or remove users to the Viva Insights web app, the change will go into effect in 24 hours.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 37,
       "where": "Governance controls",
       "type": "role",
-      "claim": "The AI Administrator does not automatically receive dashboard access.",
+      "claim": "The AI Administrator does not automatically get dashboard access.",
       "status": "supported",
       "source": "https://learn.microsoft.com/viva/insights/advanced/admin/manage-settings-copilot-dashboard",
       "quote": "The AI Administrator does not have automatic access to the Viva Insights web app. To gain access, the admin must also add themselves using the process below.",
@@ -632,7 +434,139 @@
       "fix": null
     },
     {
-      "n": 56,
+      "n": 38,
+      "where": "controls[1].ui; Governance controls table",
+      "type": "admin-path",
+      "claim": "Tenants without a Viva Insights licence set group size in Microsoft 365 admin center > Settings > Microsoft Viva > Microsoft Viva Insights > Copilot Dashboard in Microsoft 365 > Manage minimum group size.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/insights/advanced/admin/manage-settings-copilot-dashboard",
+      "quote": "go to the Settings tab and select Microsoft Viva, then Microsoft Viva Insights.\n2. Under Copilot Dashboard in Microsoft 365, select Manage minimum group size.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 39,
+      "where": "controls[1].api; Governance controls table",
+      "type": "absence",
+      "claim": "Automation for changing the dashboard minimum group size is not documented.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Copilot Dashboard\" \"minimum group size\" PowerShell Graph API; \"Viva Insights\" \"minimum group size\" \"Graph\" \"PowerShell\". Read Manage settings and returned Customize privacy settings excerpt; only UI configuration found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 40,
+      "where": "Scope",
+      "type": "role",
+      "claim": "AI Administrators and Viva Insights Administrators can set minimum group size.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/insights/advanced/admin/manage-settings-copilot-dashboard",
+      "quote": "Set minimum group size for the Copilot Dashboard and Agent Dashboard\nApplies to: AI Administrator and Viva Insights Administrator",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 41,
+      "where": "controls[1].note; Governance controls",
+      "type": "admin-path",
+      "claim": "Tenants with a Viva Insights licence use the Viva Insights web app privacy settings for group size instead of the printed admin-center route.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/insights/advanced/admin/manage-settings-copilot-dashboard",
+      "quote": "Or, if your tenant has a Viva Insights license and you're a Viva Insights Administrator, use these steps to change the minimum group size",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 42,
+      "where": "controls[2].ui; controls[2].api; controls[2].note; Governance controls",
+      "type": "absence",
+      "claim": "No UI or API setting is documented to preserve legacy categories or disable enhanced categories separately from dashboard-wide controls.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Copilot Dashboard\" \"enhanced prompt categories\" disable settings Graph. Read Manage settings, Dashboard and metrics; found web-app and auto-enablement policies but no enhanced-category or legacy-category switch.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 43,
+      "where": "Risk assessment; Governance controls; rationale: risk",
+      "type": "applicability",
+      "claim": "The dashboard exclusion list hides selected employees from dashboard aggregates.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/insights/advanced/admin/manage-settings-copilot-dashboard",
+      "quote": "The user exclusion list allows admins to specify which employees' data should not be shown in the dashboard or other Viva Insights reports.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 44,
+      "where": "Scope",
+      "type": "role",
+      "claim": "The AI Administrator manages the exclusion list.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/insights/advanced/admin/manage-settings-copilot-dashboard",
+      "quote": "Create a unified exclusion list for the Copilot Dashboard, Agent Dashboard, Consumption Dashboard, and Viva Insights (hide users from aggregates)\nApplies to: AI Administrator",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 45,
+      "where": "Governance controls",
+      "type": "behaviour",
+      "claim": "The exclusion policy must be turned on to use an exclusion list.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/insights/advanced/admin/manage-settings-copilot-dashboard",
+      "quote": "To use an exclusion list, you must turn on the policy.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 46,
+      "where": "Governance controls",
+      "type": "behaviour",
+      "claim": "The exclusion list is managed through Viva Feature Access Management.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/insights/advanced/admin/manage-settings-copilot-dashboard",
+      "quote": "You can manage the exclusion list with Viva Feature Access Management (VFAM) using PowerShell or VFAM.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 47,
+      "where": "Risk assessment; Scope; Governance controls",
+      "type": "behaviour",
+      "claim": "Some leaders receive dashboard access automatically based on their Entra ID manager hierarchy.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/insights/org-team-insights/copilot-dashboard",
+      "quote": "the Copilot Dashboard is automatically available to a limited number of users. Access is based on Microsoft Entra ID Data, specifically the manager hierarchy attribute.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 48,
+      "where": "Scope",
+      "type": "role",
+      "claim": "Global Administrators have dashboard access, with an explicit-addition caveat for PIM-enabled tenants.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/insights/org-team-insights/copilot-dashboard",
+      "quote": "If you're a Privileged Identity Management (PIM) enabled tenant, global admins might not have access to the Copilot Dashboard. If you want to give global admins access to the Copilot Dashboard, add them explicitly",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 49,
+      "where": "Governance guidance: After rollout",
+      "type": "behaviour",
+      "claim": "Automatic leader enablement is refreshed weekly.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/insights/org-team-insights/copilot-dashboard",
+      "quote": "The criteria above are analyzed on a weekly basis to capture any major org changes. Each week, any new users who meet the above criteria gain access to the dashboard.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 50,
       "where": "Governance controls",
       "type": "default",
       "claim": "Automatic enablement of eligible dashboard users is enabled by default.",
@@ -643,92 +577,114 @@
       "fix": null
     },
     {
-      "n": 57,
+      "n": 51,
       "where": "Governance controls",
       "type": "command",
-      "claim": "The AI Administrator can disable tenant-level dashboard auto-enablement with Add-VivaModuleFeaturePolicy and the AutoCxoIdentification feature.",
+      "claim": "The AI Administrator can disable tenant auto-enablement using Add-VivaModuleFeaturePolicy and AutoCxoIdentification.",
       "status": "supported",
       "source": "https://learn.microsoft.com/viva/insights/advanced/admin/manage-settings-copilot-dashboard",
-      "quote": "Example: Turn off dashboard auto-enablement for your tenant\n\nModuleId : VivaInsights\nFeatureId : AutoCxoIdentification\nName : DisableFeatureForAll\nIsFeatureEnabled : false\nEveryone",
+      "quote": "you can manage access for your tenant using the Add-VivaModuleFeaturePolicy cmdlet ... FeatureId : AutoCxoIdentification ... IsFeatureEnabled : false ... Everyone",
       "severity": null,
       "fix": null
     },
     {
-      "n": 58,
-      "where": "Governance controls",
+      "n": 52,
+      "where": "Risk assessment: Data exposure",
       "type": "behaviour",
-      "claim": "The exclusion list is managed through Viva Feature Access Management and requires its policy to be turned on.",
+      "claim": "The dashboard's analysed population includes all employees with an assigned Copilot licence.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/viva/insights/advanced/admin/manage-settings-copilot-dashboard",
-      "quote": "You can manage the exclusion list with Viva Feature Access Management (VFAM) using PowerShell or VFAM.\n\nTo use an exclusion list, you must turn on the policy.",
+      "source": "https://learn.microsoft.com/viva/insights/org-team-insights/copilot-dashboard",
+      "quote": "The analyzed population in the dashboard includes all employees who have an assigned Copilot license.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 59,
-      "where": "Governance controls",
+      "n": 53,
+      "where": "Risk assessment: Change & support; Open questions",
       "type": "absence",
-      "claim": "The documented controls are dashboard-wide rather than separate controls over the enhanced category taxonomy.",
+      "claim": "Microsoft has not stated whether the enhanced-category replacement changes legacy-category exports or advanced-analysis availability.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: \"Copilot Dashboard\" \"prompt categories\" disable settings legacy. Opened Copilot Dashboard and Manage settings for the Microsoft Copilot Dashboard; found app access, auto-enablement, group size and exclusions, but no category-specific control.",
+      "quote": "Searched: \"Copilot Dashboard\" enhanced categories automatic admin action rollout history exports. Read roadmap, metrics category rows and export search excerpts; no enhanced-category transition rule for exports or advanced analysis found.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 60,
-      "where": "front matter: previewDate",
-      "type": "record",
-      "claim": "The roadmap supplies no preview date.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"previewDate\": null",
-      "severity": null,
-      "fix": null
+      "n": 54,
+      "where": "Risk assessment: Autonomy & actions",
+      "type": "behaviour",
+      "claim": "The change takes no action.",
+      "status": "unsupported",
+      "source": null,
+      "quote": "Searched: \"Copilot Dashboard\" \"prompt categories\" \"Copilot Chat\" experience; \"Copilot Dashboard\" enhanced categories automatic admin action rollout history exports. Read roadmap, Dashboard and metrics; none explicitly establishes this negative behavioural assurance.",
+      "severity": "major",
+      "fix": "Replace 'No change: this is a reporting view and takes no action.' with 'The roadmap describes a more detailed classification of Copilot Chat prompts in the dashboard.'"
     },
     {
-      "n": 61,
+      "n": 55,
       "where": "rationale: impact",
       "type": "behaviour",
       "claim": "Copilot Chat users see no change.",
       "status": "unsupported",
       "source": null,
-      "quote": "Searched: \"Copilot Dashboard\" \"enhanced prompt categories\" \"Copilot Chat\" user experience change. Read roadmap record and opened Copilot Dashboard and Advanced analysis metrics; none explicitly states that the Copilot Chat user experience remains unchanged.",
+      "quote": "Searched: \"Copilot Dashboard\" \"prompt categories\" \"Copilot Chat\" experience. Read roadmap, Dashboard, metrics and returned experience excerpts; no passage says the Copilot Chat user experience remains unchanged.",
       "severity": "minor",
-      "fix": "Remove the clause '; Copilot Chat users see no change' from the impact rationale."
+      "fix": "Remove '; Copilot Chat users see no change' from the impact rationale."
+    },
+    {
+      "n": 56,
+      "where": "What's changing; Scope; rationale: impact",
+      "type": "behaviour",
+      "claim": "The reporting surface is the Copilot Dashboard in the Viva Insights web app, restricted to people with dashboard access.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/insights/org-team-insights/copilot-dashboard",
+      "quote": "If you have access to the Copilot Dashboard, you can find it in the Viva Insights web app. On the left, select Copilot Dashboard.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 57,
+      "where": "controls[0].api",
+      "type": "command",
+      "claim": "The named cmdlet and its ModuleId, FeatureId, Name, IsFeatureEnabled and Everyone parameters exist in Exchange PowerShell.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/exchange/add-vivamodulefeaturepolicy",
+      "quote": "Add-VivaModuleFeaturePolicy\n    -FeatureId <String>\n    -IsFeatureEnabled <Boolean>\n    -ModuleId <String>\n    -Name <String>\n    [-Confirm]\n    [-Everyone]",
+      "severity": null,
+      "fix": null
     }
   ],
   "precheck": {
-    "at": "2026-12-01T05:53:39.335Z",
+    "at": "2026-12-03T09:48:28.873Z",
     "summary": {
       "links": 6,
-      "unreachable": 5,
+      "unreachable": 0,
       "uiPaths": 2,
-      "uiPathsWithMissingWords": 2,
+      "uiPathsWithMissingWords": 0,
       "apiCalls": 1,
-      "apiCallsNotOnPage": 1,
+      "apiCallsNotOnPage": 0,
       "roadmapDrift": 0
     },
     "linkChecks": [
       {
         "url": "https://learn.microsoft.com/viva/insights/org-team-insights/copilot-dashboard",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/viva/insights/advanced/admin/manage-settings-copilot-dashboard",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/viva/insights/advanced/reference/metrics",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/powershell/module/exchange/add-vivamodulefeaturepolicy",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://www.microsoft.com/microsoft-365/roadmap?id=581736",
@@ -737,8 +693,8 @@
       },
       {
         "url": "https://learn.microsoft.com/viva/insights/org-team-insights/copilot-dashboard#how-automatic-access-to-the-copilot-dashboard-is-determined",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       }
     ],
     "controlChecks": [
@@ -747,7 +703,7 @@
         "side": "ui",
         "governs": "Who can open the Copilot Dashboard in the Viva Insights web app",
         "docs": "https://learn.microsoft.com/viva/insights/advanced/admin/manage-settings-copilot-dashboard",
-        "reachable": false,
+        "reachable": true,
         "segments": [
           "Settings",
           "Microsoft Viva",
@@ -758,32 +714,23 @@
           "Users",
           "Add"
         ],
-        "missing": [
-          "Settings",
-          "Microsoft Viva",
-          "Viva Insights",
-          "Set up and management",
-          "Microsoft Copilot Dashboard",
-          "Manage access settings for Microsoft Copilot Dashboard",
-          "Users",
-          "Add"
-        ]
+        "missing": []
       },
       {
         "index": 0,
         "side": "api",
         "governs": "Who can open the Copilot Dashboard in the Viva Insights web app",
         "docs": "https://learn.microsoft.com/viva/insights/advanced/admin/manage-settings-copilot-dashboard",
-        "reachable": false,
+        "reachable": true,
         "token": "Add-VivaModuleFeaturePolicy",
-        "found": false
+        "found": true
       },
       {
         "index": 1,
         "side": "ui",
         "governs": "Minimum group size for group-level Copilot Dashboard metrics",
         "docs": "https://learn.microsoft.com/viva/insights/advanced/admin/manage-settings-copilot-dashboard",
-        "reachable": false,
+        "reachable": true,
         "segments": [
           "Settings",
           "Microsoft Viva",
@@ -791,13 +738,7 @@
           "Copilot Dashboard in Microsoft 365",
           "Manage minimum group size"
         ],
-        "missing": [
-          "Settings",
-          "Microsoft Viva",
-          "Microsoft Viva Insights",
-          "Copilot Dashboard in Microsoft 365",
-          "Manage minimum group size"
-        ]
+        "missing": []
       }
     ],
     "roadmapDrift": []
@@ -807,6 +748,12 @@
       "date": "2026-12-01",
       "status": "held",
       "version": 1,
+      "model": "gpt-6.1-sol"
+    },
+    {
+      "date": "2026-12-01",
+      "status": "verified-with-gaps",
+      "version": 2,
       "model": "gpt-6.1-sol"
     }
   ]

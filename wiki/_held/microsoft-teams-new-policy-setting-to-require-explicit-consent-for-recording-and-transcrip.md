@@ -103,19 +103,23 @@ changes:
     note: "Corrected: removed the claim that no new data is collected, added the licences Introduction to Teams recording specifies for PSTN call recording, and dropped the audit-log review checklist step."
   - date: "2026-12-03"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 57 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 2
+  - date: "2026-12-03"
+    note: "Corrected: replaced the claim that the feature takes no action beyond muting and prompting with Learn's description of the mute, camera and content-sharing changes and the consent audit record."
+  - date: "2026-12-03"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 54 statements contradicted, 0 unconfirmed; taken offline until corrected"
+version: 3
 verification:
   status: "held"
   date: "2026-12-03"
-  version: 2
+  version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 57
-  confirmed: 56
+  claims: 54
+  confirmed: 53
   unconfirmed: 0
   contradicted: 1
-  attempts: 2
-  hash: "6bd3f627bb3fded143f006071a01e1fe"
+  attempts: 3
+  hash: "5a9ed78f239a1e4aa8504ca56cdcf01d"
 ---
 
 ## What's changing
@@ -144,7 +148,7 @@ If nobody acts, the setting stays at its documented default of Disabled and 1:1 
 - The requirement follows the policy of the user who starts recording (the roadmap says "a user with the policy"); a recording started by a trusted-organisation user follows that tenant's calling policy, per Learn, so your setting does not decide consent in that case.
 
 **Autonomy & actions**
-- No change: the feature takes no action beyond muting the other participant and prompting them.
+- Once a user starts recording, transcription or both, the other call participant is muted, with their camera and content sharing turned off; the consent choice for each participant is visible to the admin and is included in the Purview audit log for the call.
 
 **Change & support**
 - Participants who answer No get a view-only experience and cannot unmute or turn on their camera for the rest of the call, which may surprise callers.
@@ -216,5 +220,5 @@ impact: Low. Nobody notices until an admin enables it; then people called by use
 <!-- verifier-findings (2026-12-03, held; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] Risk assessment: Autonomy & actions / behaviour: The feature takes no action beyond muting the other participant and prompting them. | Found: the other call participant is muted, with their camera and content-share turned off. The consent choice for each participant is visible by the admin and is included in the Purview audit log for the call. | Fix: Remove the sentence 'No change: the feature takes no action beyond muting the other participant and prompting them.' The surrounding risk assessment already describes the documented effects, including the consent audit record. | Source: https://learn.microsoft.com/microsoftteams/call-recording-transcription-captions
+- [contradicted, blocker] Governance guidance: Before rollout, first bullet / applicability: Setting the Global calling policy applies the consent requirement to everyone. | Found: When you make changes to the Global policy, they apply to everyone in your organization, except for users with an assigned custom meeting or calling policy. | Fix: Replace 'everyone through the Global calling policy' with 'users without a custom calling policy through the Global calling policy'. Cite https://learn.microsoft.com/microsoftteams/recording-transcription-overview for that scope. | Source: https://learn.microsoft.com/microsoftteams/recording-transcription-overview
 -->

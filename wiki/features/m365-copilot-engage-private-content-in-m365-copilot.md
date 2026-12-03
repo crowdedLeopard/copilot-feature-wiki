@@ -43,6 +43,9 @@ sources:
   - title: "Private content mode"
     url: "https://learn.microsoft.com/viva/engage/manage-security-and-compliance/monitor-private-content"
     kind: "learn"
+  - title: "Manage Copilot Chat"
+    url: "https://learn.microsoft.com/copilot/manage/manage-copilot-chat"
+    kind: "learn"
   - title: "Which users hold a Microsoft Copilot licence, and so get answers grounded in Engage content (Microsoft 365 admin center)"
     url: "https://learn.microsoft.com/microsoft-365/admin/manage/assign-licenses-to-users"
     kind: "learn"
@@ -62,7 +65,7 @@ controls:
       kind: "powershell"
       call: "Set-MgUserLicense -UserId $userUPN -AddLicenses @{SkuId = \"<SkuId>\"} -RemoveLicenses @()"
       docs: "https://learn.microsoft.com/microsoft-365/enterprise/assign-licenses-to-user-accounts-with-microsoft-365-powershell"
-    note: "Removes or grants Copilot as a whole, not only Engage grounding. Unassign licenses is on the same product page."
+    note: "Assigns the Microsoft Copilot product licence, rather than an Engage-only entitlement. Unassign licenses is on the same product page."
   - governs: "Tenant or per-community switch to keep Viva Engage content out of Copilot grounding"
     scope: "tenant"
     ui: null
@@ -77,19 +80,23 @@ changes:
     note: "New briefing: Copilot grounding in private Viva Engage communities and events, launched and on by default with no Engage-side switch."
   - date: "2026-12-03"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 3 of 34 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 1
+  - date: "2026-12-03"
+    note: "Corrected the licence control: it assigns the Microsoft Copilot product licence, is not a block on all Copilot experiences and is not the only lever; cited Manage Copilot Chat."
+  - date: "2026-12-03"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 36 statements not yet confirmed"
+version: 2
 verification:
-  status: "held"
+  status: "verified-with-gaps"
   date: "2026-12-03"
-  version: 1
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 34
-  confirmed: 31
+  claims: 36
+  confirmed: 35
   unconfirmed: 0
-  contradicted: 3
-  attempts: 1
-  hash: "5dacef33e11acf17dbd6ea65bbf6bf9d"
+  contradicted: 1
+  attempts: 0
+  hash: "03a95b058b999ae5188024d7e57f3f96"
 ---
 
 ## What's changing
@@ -106,7 +113,7 @@ Two Microsoft pages disagree. The Viva Engage Core licences page still says that
 
 Private Engage communities often hold discussions that their owners expected to stay inside a known circle: HR cases, leadership groups, project code names. Nothing about who can read them changes, but Copilot now pulls them into answers, in any Microsoft 365 app where Copilot runs, for every member who asks a related question. Stale memberships (people who changed role but were never removed) now matter more, because those members get the content summarised for them without visiting the community.
 
-The change is already on: Microsoft documents it as automatic, with no Engage admin center toggle. The documented levers an administrator has today are who holds a Microsoft 365 Copilot licence and who belongs to each private community. Treat this as an oversharing review of Engage, not as a feature to switch on.
+The change is already on: Microsoft documents it as automatic, with no Engage admin center toggle. Levers an administrator has today include who holds a Microsoft 365 Copilot licence and who belongs to each private community. Treat this as an oversharing review of Engage, not as a feature to switch on.
 
 ## Risk assessment
 
@@ -151,7 +158,7 @@ The change is already on: Microsoft documents it as automatic, with no Engage ad
 
 ### After rollout
 - Watch Message center and the Viva Engage content and Microsoft Copilot page for a tenant or per-community control over Engage grounding.
-- Remove a Microsoft Copilot licence only where a user must not have Copilot at all; it removes Copilot as a whole, not just Engage grounding.
+- Note that removing a Microsoft Copilot licence changes licensed entitlement; it is not a block on all Copilot experiences ([Manage Copilot Chat](https://learn.microsoft.com/copilot/manage/manage-copilot-chat)).
 
 ## Governance controls
 
@@ -160,12 +167,12 @@ The change is already on: Microsoft documents it as automatic, with no Engage ad
 <table class="controls">
 <thead><tr><th>Control</th><th>Admin UI</th><th>API and automation</th></tr></thead>
 <tbody>
-<tr><td data-label="Control"><strong>Which users hold a Microsoft Copilot licence, and so get answers grounded in Engage content</strong><br><small>User</small><br><small class="controls__note">Removes or grants Copilot as a whole, not only Engage grounding. Unassign licenses is on the same product page.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Billing › Licenses › product › Assign licenses <a href="https://learn.microsoft.com/microsoft-365/admin/manage/assign-licenses-to-users" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-MgUserLicense -UserId $userUPN -AddLicenses @{SkuId = &quot;&lt;SkuId&gt;&quot;} -RemoveLicenses @()</code> <a href="https://learn.microsoft.com/microsoft-365/enterprise/assign-licenses-to-user-accounts-with-microsoft-365-powershell" rel="noopener" class="controls__docs">Learn</a></td></tr>
+<tr><td data-label="Control"><strong>Which users hold a Microsoft Copilot licence, and so get answers grounded in Engage content</strong><br><small>User</small><br><small class="controls__note">Assigns the Microsoft Copilot product licence, rather than an Engage-only entitlement. Unassign licenses is on the same product page.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Billing › Licenses › product › Assign licenses <a href="https://learn.microsoft.com/microsoft-365/admin/manage/assign-licenses-to-users" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-MgUserLicense -UserId $userUPN -AddLicenses @{SkuId = &quot;&lt;SkuId&gt;&quot;} -RemoveLicenses @()</code> <a href="https://learn.microsoft.com/microsoft-365/enterprise/assign-licenses-to-user-accounts-with-microsoft-365-powershell" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Tenant or per-community switch to keep Viva Engage content out of Copilot grounding</strong><br><small>Tenant</small><br><small class="controls__note">The Engage admin center does not provide a toggle to enable or disable content sharing with Copilot.</small></td><td data-label="Admin UI"><em class="controls__gap">Not yet documented</em></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
 </tbody>
 </table>
 
-The licence row is the only documented lever, and it is blunt: it decides whether a user has Copilot at all. Inside Engage, exposure follows community membership; community admins add and remove members of their own communities, and Engage admins can assign community admins ([Manage administrator roles in Viva Engage](https://learn.microsoft.com/viva/engage/eac-key-admin-roles-permissions#community-administrator)). Viva Feature Access Management lists AI Summarization as its Viva Engage feature and has no policy for Copilot grounding in Engage content.
+The licence row is a product-level entitlement control, not an Engage-only grounding switch: it controls Microsoft Copilot licence assignment. Inside Engage, exposure follows community membership; community admins add and remove members of their own communities, and Engage admins can assign community admins ([Manage administrator roles in Viva Engage](https://learn.microsoft.com/viva/engage/eac-key-admin-roles-permissions#community-administrator)). Viva Feature Access Management lists AI Summarization as its Viva Engage feature and has no policy for Copilot grounding in Engage content.
 
 ## Open questions
 
@@ -180,11 +187,8 @@ cost: Low. The Learn page requires the Microsoft Copilot licence for users and s
 impact: Medium. Users with a Microsoft 365 Copilot licence who belong to private Engage communities or events notice richer answers; other users see no change.
 -->
 
-<!-- verifier-findings (2026-12-03, held; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-03, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] controls[0].note; Governance guidance: After rollout; Governance controls / applicability: Removing the Microsoft Copilot licence removes Copilot as a whole and is sufficient when a user must not have Copilot at all. | Found: To prevent access to the Copilot app for unlicensed users, including US government customers, don't deploy the Copilot app to these users. | Fix: Replace 'Removes or grants Copilot as a whole, not only Engage grounding' in both control notes with 'Assigns the Microsoft Copilot product licence, rather than an Engage-only entitlement.' Replace the After rollout licence-removal bullet with 'Removing a Microsoft Copilot licence changes licensed entitlement; it is not a block on all Copilot experiences.' Replace 'it decides whether a user has Copilot at all' with 'it controls Microsoft Copilot licence assignment'. Cite https://learn.microsoft.com/copilot/manage/manage-copilot-chat for the distinction between unlicensed access and blocking access. | Source: https://learn.microsoft.com/copilot/manage/manage-copilot-chat
-- [contradicted, blocker] Governance controls / consistency: Licensing is the only documented governance lever. | Found: The licence row is the only documented lever The documented levers an administrator has today are who holds a Microsoft 365 Copilot licence and who belongs to each private community. | Fix: Replace 'The licence row is the only documented lever, and it is blunt' with 'The licence row is a product-level entitlement control, not an Engage-only grounding switch'. Keep the following explanation of community membership.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [contradicted, minor] Governance guidance: Before rollout; Governance controls table / consistency: The community membership control recommended in the governance checklist is represented in the controls table. | Found: ask their community admins to remove members who no longer need access The table lists licence assignment and an undocumented grounding switch, but no community membership control. | Fix: The Before rollout step recommending removal of unneeded community members has no corresponding row in the controls table. Record this checklist/table mismatch; no additional control row is requested in this correction.
+- [contradicted, minor] Governance guidance: Before rollout; Governance controls / consistency: The membership-removal checklist instruction is represented in the controls table. | Found: Checklist: "ask their community admins to remove members who no longer need access." The controls table has only Microsoft Copilot licence assignment and an undocumented tenant or per-community grounding switch. | Fix: Remove 'and ask their community admins to remove members who no longer need access' from the Before rollout checklist; retain the inventory advice. The membership-removal instruction has no corresponding controls-table row.
 -->

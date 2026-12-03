@@ -4,7 +4,7 @@ slug: "m365-copilot-updated-copilot-answers"
 roadmapId: 562354
 topic: "m365-copilot"
 products: ["Microsoft Copilot (Microsoft 365)"]
-summary: "Copilot Answers at the top of Copilot Search results become more concise and point more prominently to continuing in Copilot Chat in the right-hand sidebar. Affects Copilot-licensed users; no admin setting is required, but help desks should be told."
+summary: "Copilot Answers at the top of Copilot Search results become more concise and point more prominently to continuing in Copilot Chat. Microsoft has not stated whether this update requires admin action; brief help desks about the presentation change."
 status: "rolling-out"
 releasePhase: ["General Availability"]
 clouds: ["Worldwide (Standard Multi-Tenant)"]
@@ -40,6 +40,9 @@ sources:
   - title: "Overview of Cloud Policy service for Microsoft 365"
     url: "https://learn.microsoft.com/microsoft-365-apps/admin-center/overview-cloud-policy"
     kind: "learn"
+  - title: "Supported Copilot resources for Tenant Configuration Management (preview)"
+    url: "https://learn.microsoft.com/graph/utcm-copilot-resources"
+    kind: "learn"
   - title: "Microsoft 365 Roadmap item 562354"
     url: "https://www.microsoft.com/microsoft-365/roadmap?id=562354"
     kind: "roadmap"
@@ -71,14 +74,14 @@ controls:
       call: "Set-MgUserLicense -UserId $userUPN -AddLicenses @{SkuId = \"<SkuId>\"} -RemoveLicenses @()"
       docs: "https://learn.microsoft.com/microsoft-365/enterprise/assign-licenses-to-user-accounts-with-microsoft-365-powershell"
     note: "Users without an eligible Microsoft Copilot licence see Microsoft Search instead of Copilot Search."
-  - governs: "Whether Copilot can use web search, which Copilot Answers' grounding follows"
+  - governs: "Whether selected groups can use web search, which Copilot Answers grounding follows"
     scope: "group"
     ui:
       surface: "Microsoft 365 Apps admin center"
-      path: "Customization > Policy Management > Create > Choose the scope > Configure Settings > Allow web search in Copilot"
+      path: "Customization > Policy Management > Policy configurations > Create > Choose the scope > Configure Settings > Allow web search in Copilot"
       docs: "https://learn.microsoft.com/copilot/plan/manage-public-web-access"
     api: null
-    note: "Cloud Policy; applies to Microsoft Copilot and Microsoft Copilot Chat for all users or chosen groups. Office Apps Administrator is the recommended role."
+    note: "Cloud Policy, for all users or chosen groups. No group-scoped API is documented. Preview Tenant Configuration Management automation supports tenant-level policies only and fails if this setting is in any group-level policy."
   - governs: "Which SharePoint sites Copilot Search and Copilot can discover content from"
     scope: "site"
     ui:
@@ -99,19 +102,23 @@ changes:
     note: "New briefing: Copilot Answers in Copilot Search become more concise and point to Copilot Chat; rolling out, target July CY2026."
   - date: "2026-12-03"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 3 of 58 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 1
+  - date: "2026-12-03"
+    note: "Corrected the summary on admin action, narrowed the web search control to groups with a note on tenant-level-only preview automation, added the Policy configurations step, corrected Cloud Policy roles and removed an unmatched usage step."
+  - date: "2026-12-03"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 56 statements not yet confirmed"
+version: 2
 verification:
-  status: "held"
+  status: "verified-with-gaps"
   date: "2026-12-03"
-  version: 1
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 58
-  confirmed: 55
+  claims: 56
+  confirmed: 56
   unconfirmed: 0
-  contradicted: 3
-  attempts: 1
-  hash: "607b0725d7bfe65f7a7950aaa8761ecb"
+  contradicted: 0
+  attempts: 0
+  hash: "6f5cd78f86e82211e90a17ebbfa51d0f"
 ---
 
 ## What's changing
@@ -154,7 +161,7 @@ Microsoft has not stated what happens on arrival. No source says existing contro
 - **Users:** those with an eligible Microsoft Copilot licence, who see Copilot Search as a tab in the Microsoft Copilot app. Others see Microsoft Search.
 - **Platforms:** Desktop, Mac and Web, as the roadmap lists them. The roadmap description names the app on web and desktop.
 - **Cloud:** Worldwide (Standard Multi-Tenant), as the roadmap lists it.
-- **Roles:** managing Copilot settings in the Microsoft 365 admin center uses a role such as AI Administrator; Cloud Policy settings need the Office Apps admin role.
+- **Roles:** managing Copilot settings in the Microsoft 365 admin center uses a role such as AI Administrator; Cloud Policy supports several admin roles; Office Apps Administrator is recommended.
 - **Rollout:** Rolling out, target July CY2026. Microsoft has not published a rollout schedule beyond the roadmap.
 
 ## Governance guidance
@@ -169,7 +176,6 @@ Microsoft has not stated what happens on arrival. No source says existing contro
 - Apply **Restrict content from Microsoft Copilot** to any SharePoint site still under permissions review before more searches turn into Copilot Chat conversations.
 
 ### After rollout
-- Review usage in the Copilot Search admin experience (Microsoft 365 admin center > Copilot > Search) to see whether search activity shifts.
 - Track help desk tickets about missing detail in answers and update user guidance on when to continue in Copilot Chat.
 - Watch Message center and the Microsoft Copilot Search page for an admin setting for Copilot Answers.
 
@@ -182,7 +188,7 @@ Microsoft has not stated what happens on arrival. No source says existing contro
 <tbody>
 <tr><td data-label="Control"><strong>Whether AI-generated Copilot Answers appear in Copilot Search</strong><br><small>Tenant</small><br><small class="controls__note">Microsoft Learn documents no setting for Copilot Answers on either surface at the time of writing (December 2026).</small></td><td data-label="Admin UI"><em class="controls__gap">Not yet documented</em></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
 <tr><td data-label="Control"><strong>Which users hold the Microsoft Copilot licence that brings Copilot Search and its answers</strong><br><small>User</small><br><small class="controls__note">Users without an eligible Microsoft Copilot licence see Microsoft Search instead of Copilot Search.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Users › Active users › user › Licenses and Apps › Licenses <a href="https://learn.microsoft.com/microsoft-365/admin/manage/assign-licenses-to-users" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-MgUserLicense -UserId $userUPN -AddLicenses @{SkuId = &quot;&lt;SkuId&gt;&quot;} -RemoveLicenses @()</code> <a href="https://learn.microsoft.com/microsoft-365/enterprise/assign-licenses-to-user-accounts-with-microsoft-365-powershell" rel="noopener" class="controls__docs">Learn</a></td></tr>
-<tr><td data-label="Control"><strong>Whether Copilot can use web search, which Copilot Answers' grounding follows</strong><br><small>Group</small><br><small class="controls__note">Cloud Policy; applies to Microsoft Copilot and Microsoft Copilot Chat for all users or chosen groups. Office Apps Administrator is the recommended role.</small></td><td data-label="Admin UI"><strong>Microsoft 365 Apps admin center</strong><br>Customization › Policy Management › Create › Choose the scope › Configure Settings › Allow web search in Copilot <a href="https://learn.microsoft.com/copilot/plan/manage-public-web-access" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
+<tr><td data-label="Control"><strong>Whether selected groups can use web search, which Copilot Answers grounding follows</strong><br><small>Group</small><br><small class="controls__note">Cloud Policy, for all users or chosen groups. No group-scoped API is documented. Preview Tenant Configuration Management automation supports tenant-level policies only and fails if this setting is in any group-level policy.</small></td><td data-label="Admin UI"><strong>Microsoft 365 Apps admin center</strong><br>Customization › Policy Management › Policy configurations › Create › Choose the scope › Configure Settings › Allow web search in Copilot <a href="https://learn.microsoft.com/copilot/plan/manage-public-web-access" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
 <tr><td data-label="Control"><strong>Which SharePoint sites Copilot Search and Copilot can discover content from</strong><br><small>Site</small><br><small class="controls__note">Requires SharePoint Advanced Management and a Microsoft Copilot licence. Affects discovery, not permissions; large sites can take more than a week to update.</small></td><td data-label="Admin UI"><strong>SharePoint admin center</strong><br>Sites › Active sites › site › Settings › Restrict content from Microsoft Copilot <a href="https://learn.microsoft.com/sharepoint/restricted-content-discovery" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-SPOSite -Identity &lt;site-url&gt; -RestrictContentOrgWideSearch $true</code> <a href="https://learn.microsoft.com/sharepoint/restricted-content-discovery" rel="noopener" class="controls__docs">Learn</a></td></tr>
 </tbody>
 </table>
@@ -202,14 +208,8 @@ cost: None. Microsoft's Copilot Search FAQ says there is no additional cost for 
 impact: Medium. Users with an eligible Microsoft Copilot licence who search in the Microsoft Copilot app are the audience for the shorter answers and a stronger prompt to move into Copilot Chat.
 -->
 
-<!-- verifier-findings (2026-12-03, held; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-03, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] summary; What's changing / consistency: The summary establishes that no admin setting is required, while the body says Microsoft has not stated the update's admin requirements. | Found: summary: "no admin setting is required"; What's changing: "Microsoft has not stated whether the update needs any admin action or can be turned off." | Fix: Replace the summary's 'no admin setting is required, but help desks should be told' with 'Microsoft has not stated whether this update requires admin action; brief help desks about the presentation change'. The overview's no-setup statement concerns Copilot Search generally, not this update.
-- [contradicted, blocker] controls[2].api; Governance controls / absence: No automation is documented for the Allow web search in Copilot control. | Found: Controls web search availability in Microsoft 365 Copilot and Microsoft 365 Copilot Chat. ... These resources also support remediation and applyOnce | Fix: Narrow the row's governs text to 'Whether selected groups can use web search, which Copilot Answers grounding follows' and keep its group scope and null API. Append to its note: 'No group-scoped API is documented. Preview Tenant Configuration Management automation supports tenant-level web-search policies only and fails if this setting is configured in any group-level policy.' Cite https://learn.microsoft.com/graph/utcm-copilot-resources#allowwebsearch-resource-type and https://learn.microsoft.com/graph/utcm-remediation-applyonce-resources. This preserves the documented group control without claiming that all automation is absent. | Source: https://learn.microsoft.com/graph/utcm-copilot-resources#allowwebsearch-resource-type
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[2].ui; Governance controls / admin-path: The Microsoft 365 Apps admin center route through Customization, Policy Management, Create, scope and Configure Settings reaches Allow web search in Copilot. | Found: Under Customization, select Policy Management. ... On the Policy configurations page, select Create. ... On the Choose the scope page ... On the Configure Settings page, select the policies | Fix: Include the omitted page heading: 'Customization > Policy Management > Policy configurations > Create > Choose the scope > Configure Settings > Allow web search in Copilot'. The existing web-search docs link supplies the policy's own label, and the already-cited Cloud Policy overview supplies the wizard route; the pre-check's missing words are not a wrong-path finding. | Source: https://learn.microsoft.com/microsoft-365-apps/admin-center/overview-cloud-policy
-- [supported, minor] Scope: Roles / role: Creating Cloud Policy settings requires the Office Apps admin role. | Found: For example, creating Cloud Policy settings for Microsoft 365 apps requires the Office Apps admin role. | Fix: Replace 'Cloud Policy settings need the Office Apps admin role' with 'Cloud Policy supports several admin roles; Office Apps Administrator is recommended.' The already-cited https://learn.microsoft.com/microsoft-365-apps/admin-center/overview-cloud-policy also lists Security Administrator and Global Administrator as supported roles. | Source: https://learn.microsoft.com/copilot/implement/configure-copilot-admin-center
-- [supported, minor] controls[3].governs; Risk assessment: Data exposure; Governance controls; rationale: risk / applicability: Restricted Content Discovery can keep selected SharePoint sites out of Copilot Search and Copilot discovery. | Found: Restricted Content Discovery helps you limit discovery of content from specific SharePoint sites, including recently interacted files, in organization-wide search results and Microsoft Copilot responses | Fix: Append to the Restricted Content Discovery note: 'Microsoft documentation differs on recently interacted files: the Restricted Content Discovery page includes them in the restriction, while the Copilot Search FAQ describes an exception for recent interaction.' Both https://learn.microsoft.com/sharepoint/restricted-content-discovery and https://learn.microsoft.com/copilot/manage/copilot-search-faq are already cited. | Source: https://learn.microsoft.com/sharepoint/restricted-content-discovery
-- [contradicted, minor] Governance guidance: After rollout; Governance controls / consistency: The checklist asks readers to review Copilot Search usage, but the controls table has no corresponding usage-monitoring row. | Found: Review usage in the Copilot Search admin experience (Microsoft 365 admin center > Copilot > Search) ... Table rows cover Answers visibility, licence assignment, web search and SharePoint discovery, not usage monitoring. | Fix: The 'Review usage in the Copilot Search admin experience' checklist step has no matching controls-table row. Remove that checklist bullet; no new control row is requested.
+- [supported, minor] controls[3].governs; Risk assessment: Data exposure; governance; rationale: risk / applicability: Restricted Content Discovery can keep selected SharePoint sites out of organization-wide Copilot Search discovery and Copilot responses during permissions review. | Found: Restricted Content Discovery helps you limit discovery of content from specific SharePoint sites, including recently interacted files, in organization-wide search results and Microsoft Copilot responses while those reviews are taking place. | Fix: Add: 'Microsoft documentation differs: the Copilot Search FAQ says recent interactions can still surface restricted site content, while the Restricted Content Discovery page says recently interacted files are included in the restriction.' Cite https://learn.microsoft.com/copilot/manage/copilot-search-faq and https://learn.microsoft.com/sharepoint/restricted-content-discovery. | Source: https://learn.microsoft.com/sharepoint/restricted-content-discovery
 -->

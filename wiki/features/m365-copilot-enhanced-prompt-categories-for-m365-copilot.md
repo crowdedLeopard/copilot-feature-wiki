@@ -77,16 +77,18 @@ changes:
     note: "Corrected: Scope now notes that in PIM-enabled tenants Global Administrators may need to be added to the dashboard explicitly; removed an unsupported claim that dashboard access is unchanged; added the cmdlet reference."
   - date: "2026-12-01"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 61 statements not yet confirmed"
+  - date: "2026-12-03"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 2 of 57 statements not yet confirmed"
 version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-01"
+  date: "2026-12-03"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 61
-  confirmed: 60
-  unconfirmed: 1
+  claims: 57
+  confirmed: 55
+  unconfirmed: 2
   contradicted: 0
   attempts: 0
   hash: "71781a67487f6bb160cabc62e6563a9b"
@@ -182,8 +184,10 @@ cost: Low. The Copilot Dashboard comes with Microsoft 365 or Office 365 business
 impact: Low. Only people with access to the Copilot Dashboard (leaders, analysts, AI and Viva Insights administrators) see the new categories; Copilot Chat users see no change.
 -->
 
-<!-- verifier-findings (2026-12-01, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-03, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [unsupported, major] Risk assessment: Autonomy & actions / behaviour: The change takes no action. | Found: Searched: "Copilot Dashboard" "prompt categories" "Copilot Chat" experience; "Copilot Dashboard" enhanced categories automatic admin action rollout history exports. Read roadmap, Dashboard and metrics; none explicitly establishes this negative behavioural assurance. | Fix: Replace 'No change: this is a reporting view and takes no action.' with 'The roadmap describes a more detailed classification of Copilot Chat prompts in the dashboard.'
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [unsupported, minor] rationale: impact / behaviour: Copilot Chat users see no change. | Found: Searched: "Copilot Dashboard" "enhanced prompt categories" "Copilot Chat" user experience change. Read roadmap record and opened Copilot Dashboard and Advanced analysis metrics; none explicitly states that the Copilot Chat user experience remains unchanged. | Fix: Remove the clause '; Copilot Chat users see no change' from the impact rationale.
+- [unsupported, minor] rationale: impact / behaviour: Copilot Chat users see no change. | Found: Searched: "Copilot Dashboard" "prompt categories" "Copilot Chat" experience. Read roadmap, Dashboard, metrics and returned experience excerpts; no passage says the Copilot Chat user experience remains unchanged. | Fix: Remove '; Copilot Chat users see no change' from the impact rationale.
 -->

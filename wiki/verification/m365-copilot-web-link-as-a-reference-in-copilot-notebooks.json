@@ -1,0 +1,698 @@
+{
+  "slug": "m365-copilot-web-link-as-a-reference-in-copilot-notebooks",
+  "roadmapId": 516040,
+  "title": "Copilot Notebooks: add web links as references",
+  "status": "verified-with-gaps",
+  "date": "2026-12-03",
+  "version": 1,
+  "model": "gpt-6.1-sol",
+  "engine": "copilot",
+  "attempts": 0,
+  "standard": "8d9ea11d6387",
+  "writerStandard": "09a7e0bf2292",
+  "verifierVerdict": "pass",
+  "notes": [],
+  "hold": null,
+  "counts": {
+    "claims": 52,
+    "confirmed": 50,
+    "unconfirmed": 1,
+    "contradicted": 1,
+    "blocker": 0,
+    "major": 1,
+    "minor": 2
+  },
+  "summary": "The briefing passes: the roadmap facts, notebook policy route, preview API and licensing descriptions are supported. Remove the unsupported assertion that linked content is necessarily outside the organisation's control; minor corrections should name the API's deciding property and reconcile the audit checklist with the controls table.",
+  "claims": [
+    {
+      "n": 1,
+      "where": "front matter: status; summary; What's changing",
+      "type": "record",
+      "claim": "The roadmap item is Launched.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"status\": \"Launched\", \"statusKey\": \"launched\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 2,
+      "where": "front matter: releasePhase; What's changing",
+      "type": "record",
+      "claim": "The release phase is General Availability.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"releasePhase\": [\"General Availability\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 3,
+      "where": "front matter: clouds; summary; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap lists Worldwide (Standard Multi-Tenant).",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 4,
+      "where": "front matter: platforms; summary; What's changing; Scope; rationale: impact",
+      "type": "record",
+      "claim": "The roadmap platform is Web.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"platforms\": [\"Web\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 5,
+      "where": "front matter: targetDate; What's changing",
+      "type": "record",
+      "claim": "The roadmap target is May CY2026.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"targetDate\": \"May CY2026\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 6,
+      "where": "front matter: previewDate",
+      "type": "record",
+      "claim": "The roadmap gives no preview date.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"previewDate\": null",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 7,
+      "where": "front matter: products",
+      "type": "record",
+      "claim": "The listed products are Microsoft 365 app and Microsoft Copilot (Microsoft 365).",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"products\": [\"Microsoft 365 app\", \"Microsoft Copilot (Microsoft 365)\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 8,
+      "where": "front matter: roadmapModified",
+      "type": "record",
+      "claim": "The roadmap record was modified at 2026-06-30T22:57:58.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"modified\": \"2026-06-30T22:57:58\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 9,
+      "where": "title; summary; What's changing; Why it matters; Risk assessment; rationale",
+      "type": "behaviour",
+      "claim": "Users can add web links as references to supply web content as notebook context for Copilot.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/release-notes",
+      "quote": "Copilot Notebooks now support web links as reference sources. Previously, notebook references did not include web links based on the information provided. Users can add web content as a source when building notebook context for Copilot.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 10,
+      "where": "What's changing; Risk assessment: Autonomy & actions",
+      "type": "behaviour",
+      "claim": "The release notes instruct users to open a notebook, add a reference, paste a web link and use Copilot with it.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/release-notes",
+      "quote": "Open a Copilot Notebook and add a reference.\nPaste a web link as a source for the notebook.\nReview notebook content and use Copilot with the added reference.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 11,
+      "where": "What's changing; Why it matters",
+      "type": "behaviour",
+      "claim": "Microsoft's release notes say notebook references previously did not include web links.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/release-notes",
+      "quote": "Previously, notebook references did not include web links based on the information provided.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 12,
+      "where": "What's changing: release-notes dates",
+      "type": "date",
+      "claim": "The release notes list this feature among updates released between October 13 and October 27, 2026.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/release-notes#october-27,-2026",
+      "quote": "October 27, 2026\nUpdates released between October 13, 2026, and October 27, 2026.\nMicrosoft 365 Copilot app\nWeb Link as a Reference in Copilot Notebooks",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 13,
+      "where": "controls[0].ui; Governance controls table",
+      "type": "admin-path",
+      "claim": "The Microsoft 365 Apps admin center route is Customization > Policy Management > policy configuration > Choose the scope > Configure Settings > Create and view Copilot Pages and Copilot Notebooks.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/loop/cpcn-admin-configuration",
+      "quote": "Select Customization from the left pane.\nSelect Policy Management.\nCreate a new policy configuration or edit an existing one.\nFrom the Choose the scope dropdown list, choose either All users or select the group",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 14,
+      "where": "controls[0].api; controls[0].note; Governance controls table",
+      "type": "command",
+      "claim": "POST /beta/admin/configurationManagement/configurationMonitors applies the notebook policy with mode applyOnce and a baseline resource microsoft.copilot.copilotpagesnotebooks.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/api/configurationmanagement-post-configurationmonitors?view=graph-rest-beta",
+      "quote": "POST https://graph.microsoft.com/beta/admin/configurationManagement/configurationMonitors\nAn active applyOnce monitor runs in the background on behalf of the signed-in administrator and then becomes inactive.",
+      "severity": "minor",
+      "fix": "Append to controls[0].note and its rendered counterpart: 'The baseline resource sets properties.value to \"0\" to disable or \"1\" to enable.' The deciding property is documented at https://learn.microsoft.com/graph/utcm-copilot-resources#copilotpagesnotebooks-resource-type."
+    },
+    {
+      "n": 15,
+      "where": "controls[0].scope; Governance controls table",
+      "type": "applicability",
+      "claim": "Cloud Policy can scope the notebook control to a group.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/loop/cpcn-admin-configuration",
+      "quote": "From the Choose the scope dropdown list, choose either All users or select the group for which you want to apply the policy.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 16,
+      "where": "What's changing: Not configured; Why it matters",
+      "type": "default",
+      "claim": "Leaving Create and view Copilot Pages and Copilot Notebooks Not configured makes notebook creation and integration available.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/loop/cpcn-admin-configuration",
+      "quote": "Not configured: Copilot Pages and Copilot Notebooks creation and integration are available to the users.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 17,
+      "where": "front matter: defaultState; What's changing; Why it matters; rationale: risk",
+      "type": "default",
+      "claim": "The link capability is user-opt-in: notebook users choose to paste a reference without a separate admin enablement step.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Copilot Notebooks web link references policy disable admin web search Web content toggle'; read cpcn-admin-configuration and release-notes. Notebook creation is available when Not configured; users paste a link; no link-specific enablement found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 18,
+      "where": "controls[1].ui and .api; summary; What's changing; Why it matters; Governance controls; rationale: risk",
+      "type": "absence",
+      "claim": "No separate UI or API control is documented to block web-link references while leaving Copilot Notebooks available.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: '\"Copilot Notebooks\" \"web links\" \"policy\" \"API\"'; read cpcn-admin-configuration, utcm-copilot-resources and utcm-remediation-applyonce-resources. Only the notebook-wide resource was found for this purpose.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 19,
+      "where": "What's changing; Open questions: retrieval and copying",
+      "type": "absence",
+      "claim": "Microsoft Learn does not describe how or when the linked page is retrieved or copied.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Copilot Notebooks web link reference retrieval Bing URL prompt authenticated sign-in supported links' and '\"Copilot Notebooks\" \"web\" \"copied\" \"Bing\"'; read release-notes, grant-access and notebook admin pages. No retrieval or refresh specification found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 20,
+      "where": "What's changing: accepted links",
+      "type": "absence",
+      "claim": "Microsoft Learn does not specify which kinds of web link this feature accepts.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Copilot Notebooks web link reference retrieval Bing URL prompt authenticated sign-in supported links'; read release-notes and cpcn-admin-configuration. No accepted-link specification found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 21,
+      "where": "Risk assessment: Data exposure; Open questions",
+      "type": "absence",
+      "claim": "Microsoft has not documented whether reading a notebook web reference sends its URL to Bing.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Copilot Notebooks web link reference retrieval Bing URL prompt authenticated sign-in supported links'; read manage-public-web-access and the notebook release note. Web-search query handling is described, but notebook link retrieval is not.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 22,
+      "where": "Risk assessment: Data exposure; Open questions",
+      "type": "absence",
+      "claim": "Microsoft has not documented whether reading a notebook web reference sends the user's prompt to Bing.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Copilot Notebooks web link reference retrieval Bing URL prompt authenticated sign-in supported links'; read manage-public-web-access and release-notes. General web-search query rules do not specify how pasted notebook links are read.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 23,
+      "where": "Risk assessment: Data exposure; Cost and licensing",
+      "type": "behaviour",
+      "claim": "Notebook guidance lists references as stored in their original location rather than the SharePoint Embedded container.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/loop/grant-access",
+      "quote": "References (items with a hyperlink overlay) | Original source location (not at risk) | Open each reference, copy the URL from the browser address bar, and add it to the new notebook",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 24,
+      "where": "Risk assessment: Security & identity",
+      "type": "applicability",
+      "claim": "Conditional Access applies to Copilot Notebooks at the level of the entire Microsoft Copilot app.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/loop/cpcn-compliance-summary",
+      "quote": "Conditional Access: Only applies at the app level. Because Copilot Pages and Copilot Notebooks are features of the Microsoft Copilot app, Conditional Access applies to the entire app at m365.cloud.microsoft.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 25,
+      "where": "Risk assessment: Security & identity; Open questions",
+      "type": "absence",
+      "claim": "Microsoft has not specified whether web pages requiring sign-in can be added or read, or whose identity reads them.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: '\"Copilot Notebooks\" \"web links\" \"sign-in\" \"retrieved\"' and 'Copilot Notebooks web link reference retrieval Bing URL prompt authenticated sign-in supported links'; read release-notes and notebook admin pages. No authenticated-web-link rules found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 26,
+      "where": "Risk assessment: Autonomy & actions",
+      "type": "behaviour",
+      "claim": "The feature's release note describes user actions and no autonomous action.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/release-notes",
+      "quote": "Open a Copilot Notebook and add a reference.\nPaste a web link as a source for the notebook.\nReview notebook content and use Copilot with the added reference.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 27,
+      "where": "Risk assessment: Change & support",
+      "type": "behaviour",
+      "claim": "Changes can take up to 90 minutes when policy configurations already existed.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/loop/cpcn-admin-configuration",
+      "quote": "If there were existing policy configurations before the change, the change takes up to 90 minutes to be reflected.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 28,
+      "where": "Risk assessment: Change & support",
+      "type": "behaviour",
+      "claim": "Changes can take up to 24 hours when no policy configuration existed.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/loop/cpcn-admin-configuration",
+      "quote": "If there were no policy configurations before the change, the change takes up to 24 hours to be reflected.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 29,
+      "where": "front matter: licensing.model and notes; Cost and licensing; rationale: cost",
+      "type": "licensing",
+      "claim": "Web-link references are included as an option inside licensed Copilot Notebooks rather than a separately licensed product.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/loop/cpcn-requirements",
+      "quote": "Copilot Notebooks license | Microsoft Copilot license\nCopilot Notebooks\nUsers need the Microsoft Copilot or Copilot Chat license.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 30,
+      "where": "front matter: licensing.notes; Cost and licensing; Scope: Users",
+      "type": "licensing",
+      "claim": "The requirements summary table lists Microsoft Copilot license for Copilot Notebooks.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/loop/cpcn-requirements",
+      "quote": "Copilot Notebooks license | Microsoft Copilot license",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 31,
+      "where": "front matter: licensing.notes; Cost and licensing; Scope: Users",
+      "type": "licensing",
+      "claim": "The requirements licence section says notebook users need the Microsoft Copilot or Copilot Chat license.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/loop/cpcn-requirements",
+      "quote": "Copilot Notebooks\nUsers need the Microsoft Copilot or Copilot Chat license.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 32,
+      "where": "front matter: licensing.notes; Cost and licensing",
+      "type": "licensing",
+      "claim": "The preview Tenant Configuration Management reference says Copilot Notebooks also require a Microsoft 365 Copilot license.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/utcm-copilot-resources",
+      "quote": "Copilot Notebooks also require a Microsoft 365 Copilot license.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 33,
+      "where": "front matter: licensing.notes; Cost and licensing",
+      "type": "absence",
+      "claim": "No separate licence specific to web-link references is published on the requirements page.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Copilot Notebooks web link references license pricing meter charge'; read cpcn-requirements, utcm-copilot-resources and release-notes. The requirements page names notebook licences, not a separate web-reference licence.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 34,
+      "where": "Cost and licensing",
+      "type": "absence",
+      "claim": "The requirements page publishes no meter specific to notebook web-link references.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Copilot Notebooks web link references license pricing meter charge'; read cpcn-requirements and the pay-as-you-go-meters search excerpt. No notebook web-reference meter was found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 35,
+      "where": "Cost and licensing; rationale: cost",
+      "type": "absence",
+      "claim": "No separate charge for notebook web-link references is published.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Copilot Notebooks web link references license pricing meter charge'; read cpcn-requirements, release-notes and pay-as-you-go-meters search excerpt. No separate notebook web-link charge was found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 36,
+      "where": "Cost and licensing: storage",
+      "type": "cost",
+      "claim": "Notebook storage counts against the organisation's SharePoint quota.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/loop/cpcn-requirements",
+      "quote": "Copilot Pages create .page files and Copilot Notebooks create .pod files, both stored in the same user-owned SharePoint Embedded container used by Loop My workspace. Storage counts against your organization's SharePoint quota.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 37,
+      "where": "controls[0].note; Scope: Roles; Governance controls",
+      "type": "role",
+      "claim": "AI Administrator is the signed-in user's least-privileged role for applying this setting through TCM.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/utcm-copilot-resources",
+      "quote": "For remediation and applyOnce, AI Administrator is the least-privileged Microsoft Entra role for the signed-in user. This role requirement applies to the user, not to the TCM service principal.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 38,
+      "where": "controls[0].note; Governance controls",
+      "type": "availability",
+      "claim": "TCM applyOnce is available in preview through Microsoft Graph beta.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/utcm-remediation-applyonce-resources",
+      "quote": "Tenant Configuration Management (TCM) drift remediation and applyOnce monitors change workload configuration on behalf of the signed-in administrator. These capabilities are available in preview through Microsoft Graph beta.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 39,
+      "where": "controls[0].note; Governance controls",
+      "type": "applicability",
+      "claim": "TCM supports this setting only in tenant-level policies, not when it is configured in a group-level policy.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/utcm-remediation-applyonce-resources",
+      "quote": "TCM supports these settings only in tenant-level policies in the Microsoft 365 Apps admin center. Before using TCM, ensure that the target setting isn't configured in any group-level policy in that admin center.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 40,
+      "where": "Scope: Prerequisites",
+      "type": "behaviour",
+      "claim": "Disabling OneDrive creation for users prevents them creating Copilot Notebooks regardless of the notebook policy setting.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/loop/cpcn-admin-configuration",
+      "quote": "If your organization disabled the creation of OneDrive, regardless of the setting noted here, these people in your organization can't create Copilot Pages or Copilot Notebooks.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 41,
+      "where": "Governance guidance: At rollout",
+      "type": "behaviour",
+      "claim": "Microsoft documents a two-group priority pattern to disable the notebook policy for a subset while leaving it enabled for everyone else.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/loop/cpcn-admin-configuration",
+      "quote": "set Group A (the targeted users) to Disabled at the lower priority, and Group B (All users) to Enabled at the higher priority.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 42,
+      "where": "Governance guidance: After rollout",
+      "type": "behaviour",
+      "claim": "Purview audit can be used to investigate notebook activity, and Notebooks create and update .pod files.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/loop/cpcn-compliance-summary",
+      "quote": "Audit logs: Available for all events. Retained, exportable, and streamable to third-party tools. Search in Purview for \"page\" and filter by \"SourceFileExtension\":\"page\". Copilot Notebooks create and update .pod files to manage content.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 43,
+      "where": "Governance guidance: After rollout",
+      "type": "absence",
+      "claim": "Microsoft documents no audit event specific to adding a web link to a Copilot Notebook.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: '\"Copilot Notebooks\" \"audit\" \"reference\" \"added\"'; read cpcn-compliance-summary and purview-management excerpts; searched audit-log-activities for Copilot Notebook, reference, web link and .pod. No link-addition-specific event found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 44,
+      "where": "Governance controls; controls[0].note",
+      "type": "behaviour",
+      "claim": "Disabling the notebook policy hides the Notebooks module in the Microsoft Copilot app.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/loop/cpcn-admin-configuration",
+      "quote": "The Pages module is visible in the Microsoft Copilot app, but the Notebooks module is hidden, preventing users from accessing existing Notebooks through the Copilot App.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 45,
+      "where": "Governance controls; Why it matters; controls[0].note",
+      "type": "behaviour",
+      "claim": "Disabling the notebook policy stops creation of new Copilot Notebooks.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/loop/cpcn-admin-configuration",
+      "quote": "When creation is disabled, users are unable to create new Copilot Pages or Notebooks.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 46,
+      "where": "Governance controls: sharing links",
+      "type": "behaviour",
+      "claim": "Notebook sharing links stop working when creation is disabled by this policy.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/loop/cpcn-admin-configuration",
+      "quote": "Sharing links to Copilot Notebooks don't work when creation is disabled via the policy in this article.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 47,
+      "where": "Governance controls: existing notebooks",
+      "type": "behaviour",
+      "claim": "Disabling the policy does not delete existing notebooks.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/loop/cpcn-admin-configuration",
+      "quote": "Existing Copilot Pages and Notebooks aren't deleted. Users can still view and edit existing items if they have permission.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 48,
+      "where": "Why it matters; Governance controls",
+      "type": "applicability",
+      "claim": "Allow web search in Copilot governs web search in Microsoft Copilot and Microsoft Copilot Chat.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/plan/manage-public-web-access",
+      "quote": "This policy allows IT admins to either turn on or turn off web search for users or user groups across the tenant they manage ... This policy applies to both Microsoft Copilot and Microsoft Copilot Chat.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 49,
+      "where": "Open questions: Web content toggle",
+      "type": "behaviour",
+      "claim": "Microsoft documents a user-level Web content toggle for web search.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/plan/manage-public-web-access",
+      "quote": "The Web content toggle gives users control over whether Microsoft Copilot includes real-time web content in responses and is now available to both Microsoft Copilot and Microsoft Copilot Chat users.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 50,
+      "where": "Why it matters; Risk assessment; Governance controls; Open questions",
+      "type": "absence",
+      "claim": "Microsoft has not stated whether the web-search policy or user toggle blocks adding or using pasted notebook web references.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Copilot Notebooks web link references policy disable admin web search Web content toggle'; read manage-public-web-access, cpcn-admin-configuration and release-notes. Web-search controls are documented, but their effect on pasted notebook references is not.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 51,
+      "where": "Governance guidance: At rollout",
+      "type": "behaviour",
+      "claim": "A linked web page's content is outside the organisation's control.",
+      "status": "unsupported",
+      "source": null,
+      "quote": "Searched: 'Copilot Notebooks web link reference retrieval Bing URL prompt authenticated sign-in supported links'; read release-notes and grant-access. Neither says that every linked website is outside the organisation's control.",
+      "severity": "major",
+      "fix": "Replace the first At rollout bullet with: 'Tell notebook users that a linked web page becomes context for Copilot.'"
+    },
+    {
+      "n": 52,
+      "where": "Governance guidance: After rollout; Governance controls table",
+      "type": "consistency",
+      "claim": "Every control the governance checklist tells readers to check is represented in the controls table.",
+      "status": "contradicted",
+      "source": "page",
+      "quote": "After rollout: 'Search Purview audit for notebook activity (`.pod` files)'. The controls table lists only notebook creation/viewing and a separate switch for web-link references.",
+      "severity": "minor",
+      "fix": "Remove the After rollout bullet beginning 'Search Purview audit for notebook activity'; this checklist step has no corresponding controls-table row."
+    }
+  ],
+  "precheck": {
+    "at": "2026-12-03T09:48:27.965Z",
+    "summary": {
+      "links": 11,
+      "unreachable": 0,
+      "uiPaths": 1,
+      "uiPathsWithMissingWords": 0,
+      "apiCalls": 1,
+      "apiCallsNotOnPage": 0,
+      "roadmapDrift": 0
+    },
+    "linkChecks": [
+      {
+        "url": "https://www.microsoft.com/microsoft-365/roadmap?id=516040",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoft-365/copilot/release-notes",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoft-365/loop/cpcn-admin-configuration",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoft-365/loop/cpcn-requirements",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoft-365/loop/cpcn-compliance-summary",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoft-365/loop/grant-access",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/graph/utcm-copilot-resources",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/graph/utcm-remediation-applyonce-resources",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/copilot/plan/manage-public-web-access",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/graph/api/configurationmanagement-post-configurationmonitors?view=graph-rest-beta",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/graph/utcm-copilot-resources#copilotpagesnotebooks-resource-type",
+        "ok": true,
+        "status": 200
+      }
+    ],
+    "controlChecks": [
+      {
+        "index": 0,
+        "side": "ui",
+        "governs": "Whether users can create and view Copilot Notebooks, and so add web links to them",
+        "docs": "https://learn.microsoft.com/microsoft-365/loop/cpcn-admin-configuration",
+        "reachable": true,
+        "segments": [
+          "Customization",
+          "Policy Management",
+          "policy configuration",
+          "Choose the scope",
+          "Configure Settings",
+          "Create and view Copilot Pages and Copilot Notebooks"
+        ],
+        "missing": []
+      },
+      {
+        "index": 0,
+        "side": "api",
+        "governs": "Whether users can create and view Copilot Notebooks, and so add web links to them",
+        "docs": "https://learn.microsoft.com/graph/api/configurationmanagement-post-configurationmonitors?view=graph-rest-beta",
+        "reachable": true,
+        "token": "/beta/admin/configurationManagement",
+        "found": true
+      }
+    ],
+    "roadmapDrift": []
+  },
+  "history": []
+}

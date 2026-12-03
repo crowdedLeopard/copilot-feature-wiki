@@ -78,18 +78,20 @@ changes:
     note: "New briefing: Copilot metrics in Viva Insights advanced analysis now reach two to three days before today, with the Insights Analyst role as the control."
   - date: "2026-11-29"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 52 statements not yet confirmed"
+  - date: "2026-12-03"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 3 of 57 statements contradicted, 0 unconfirmed; taken offline until corrected"
 version: 1
 verification:
-  status: "verified-with-gaps"
-  date: "2026-11-29"
+  status: "held"
+  date: "2026-12-03"
   version: 1
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 52
-  confirmed: 51
+  claims: 57
+  confirmed: 54
   unconfirmed: 0
-  contradicted: 1
-  attempts: 0
+  contradicted: 3
+  attempts: 1
   hash: "bb012ad750695247b7aa2ff11ee590dc"
 ---
 
@@ -183,11 +185,13 @@ cost: None. Microsoft Copilot plans include advanced analysis for employees with
 impact: Low. Only people with the Insights Analyst role who build custom person queries or Copilot report templates in the Viva Insights web app notice the fresher data.
 -->
 
-<!-- verifier-findings (2026-11-29, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-03, held; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [contradicted, blocker] Scope: Who is measured / licensing: The measured population is employees with a Microsoft 365 Copilot licence, with unlicensed employees represented by NULL values. | Found: Active Copilot Chat users | The total number of users with a Microsoft 365 license but without a Copilot license, who have taken at least one action in Copilot Chat in the previous 28 days. | Y |  |  | Y | Fix: Remove the 'Who is measured' bullet from Scope. Although the reference's Expected values section still gives the quoted NULL rule, its metric table explicitly lists Active Copilot Chat users as available in advanced analysis for employees without a Copilot licence, so that rule cannot establish the scope of every metric. | Source: https://learn.microsoft.com/viva/insights/advanced/reference/metrics
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] front matter: defaultState / default: The fresher data is available within existing advanced analysis without a separate administrator opt-in. | Found: Advanced analysis is on by default, but users can't access advanced analysis until the Microsoft 365 global admin assigns the roles of Insights admin and Insights analyst. | Fix: Keep defaultState as on and add https://learn.microsoft.com/viva/insights/advanced/setup-maint/control-analysis-powershell to sources; it explicitly documents the surrounding advanced analysis default. The cited metric-availability page states that existing reports and queries produce output on the new timelines. | Source: https://learn.microsoft.com/viva/insights/advanced/setup-maint/control-analysis-powershell
-- [supported, minor] Cost and licensing: Licence / licensing: The Environment requirements page also states a 50-licence minimum for the Microsoft Copilot Dashboard. | Found: At least 50 assigned Viva Insights licenses are required to access advanced analysis and the Microsoft Copilot Dashboard. | Fix: Remove 'and the Microsoft Copilot Dashboard' from the licence bullet. The dashboard's own page at https://learn.microsoft.com/viva/insights/org-team-insights/copilot-dashboard states: 'A minimum of 50 assigned Viva Insights licenses, or 1 assigned Copilot license (including the Viva Insights service plan), is required for data processing to kick off.' Keep this briefing's threshold statement about advanced analysis. | Source: https://learn.microsoft.com/viva/insights/advanced/setup-maint/environment-requirements
-- [supported, minor] What's changing; Open questions: first question / applicability: The freshness timelines apply to any report or query using Copilot metrics, including custom person queries and pre-existing templates. | Found: Any report or query that uses Copilot metrics, such as a custom person query or pre-existing report template, produces Copilot-related output data based on the timelines below for analyst users. | Fix: Remove the first Open questions bullet asking whether the window applies beyond person queries and templates. The cited page explicitly says 'Any report or query that uses Copilot metrics', which the briefing already reports correctly. | Source: https://learn.microsoft.com/viva/insights/advanced/reference/metric-availability
-- [contradicted, minor] Governance guidance: After rollout; Governance controls / consistency: Every control the governance checklist tells readers to configure is represented in the controls table. | Found: Checklist: 'use time-bound assignments in Privileged Identity Management'. The sole row gives 'Add users' and 'POST /v1.0/roleManagement/directory/roleAssignments', not the PIM control for assignment duration. | Fix: Remove ', and use time-bound assignments in Privileged Identity Management where your organisation uses it' from the final After rollout bullet. Keep 'Review Insights Analyst role assignments periodically.' No new control row is required.
+- [supported, minor] front matter: defaultState / default: The fresher data is available in existing advanced analysis without a separate administrator opt-in. | Found: Advanced analysis is on by default, but users can't access advanced analysis until the Microsoft 365 global admin assigns the roles of Insights admin and Insights analyst. | Fix: Keep defaultState as on and add https://learn.microsoft.com/viva/insights/advanced/setup-maint/control-analysis-powershell to sources. The cited freshness page documents the new timelines for existing reports and queries. | Source: https://learn.microsoft.com/viva/insights/advanced/setup-maint/control-analysis-powershell
+- [supported, minor] Cost and licensing: Licence, Microsoft Copilot Dashboard threshold / licensing: The Environment requirements page also states that the Microsoft Copilot Dashboard requires at least 50 assigned Viva Insights licences. | Found: At least 50 assigned Viva Insights licenses are required to access advanced analysis and the Microsoft Copilot Dashboard. | Fix: Remove 'and the Microsoft Copilot Dashboard' from this licensing bullet. The dashboard's own page, https://learn.microsoft.com/viva/insights/org-team-insights/copilot-dashboard, instead says: 'A minimum of 50 assigned Viva Insights licenses, or 1 assigned Copilot license (including the Viva Insights service plan), is required for data processing to kick off.' | Source: https://learn.microsoft.com/viva/insights/advanced/setup-maint/environment-requirements
+- [contradicted, minor] What's changing; Open questions: first bullet / consistency: Whether the freshness window applies beyond person queries and report templates is still an open question. | Found: What's changing: 'this applies to any report or query that uses Copilot metrics'; Open questions: 'Does the two-to-three-day window also apply ... or only to person queries and report templates?' | Fix: Remove the first Open questions bullet. The cited https://learn.microsoft.com/viva/insights/advanced/reference/metric-availability explicitly says 'Any report or query that uses Copilot metrics'.
+- [contradicted, minor] Governance guidance: After rollout; Governance controls / consistency: The controls table covers every control the governance checklist tells readers to configure. | Found: Checklist: 'use time-bound assignments in Privileged Identity Management'. The only table row gives 'Add users' and 'POST /v1.0/roleManagement/directory/roleAssignments', not assignment duration in PIM. | Fix: Replace the final After rollout bullet with 'Review Insights Analyst role assignments periodically.' This removes the instruction to configure PIM assignment duration, which has no control row, without adding a row.
 -->

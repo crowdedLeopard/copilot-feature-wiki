@@ -121,17 +121,19 @@ changes:
     note: "Corrected the licence-toggle path and added its Graph assignLicense call; qualified billing-policy access, roles and policy limits (10 vs 50) by page; narrowed what Restricted Content Discovery stops; completed report and data-collection commands; trimmed checklist items without a control row."
   - date: "2026-11-25"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 95 statements not yet confirmed"
+  - date: "2026-12-03"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 2 of 96 statements contradicted, 0 unconfirmed; taken offline until corrected"
 verification:
-  status: "verified-with-gaps"
-  date: "2026-11-25"
+  status: "held"
+  date: "2026-12-03"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 95
-  confirmed: 95
+  claims: 96
+  confirmed: 94
   unconfirmed: 0
-  contradicted: 0
-  attempts: 0
+  contradicted: 2
+  attempts: 1
   hash: "47c618edf7607d1c5ee6cb0fdce38716"
 ---
 
@@ -219,9 +221,12 @@ Each interaction uses 12 messages to answer one complex prompt. Tenant graph gro
 - How will access and costs be controlled per agent once agents move to Microsoft Copilot Agent Builder and the Agent Chat web part?
 - Is there a PowerShell or API route to create or connect a pay-as-you-go billing policy for SharePoint agents? The pages read describe the admin centre steps only.
 
-<!-- verifier-findings (2026-11-25, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-03, held; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [contradicted, blocker] Cost and licensing: Pay-as-you-go; Why it matters; Open questions / licensing: The SharePoint agents Azure-resource billing route described on the page applies whenever an unlicensed user uses a SharePoint agent, with post-upgrade cost control left open. | Found: SharePoint Agents pay-as-you-go only applies to .agent files. The upgraded agents follow the capabilities and licensing model for agents in Microsoft Copilot app. | Fix: Begin the Pay-as-you-go paragraph with 'For legacy .agent files, users without a Copilot licence can use SharePoint agents through an Azure resource.' Qualify its following rates as legacy .agent billing. Add 'SharePoint Agents pay-as-you-go applies only to .agent files; usage of upgraded agents by unlicensed users is consolidated under Copilot app pay-as-you-go.' Use that statement instead of treating post-upgrade billing as wholly undocumented in Open questions. Source: https://learn.microsoft.com/sharepoint/upgrade-sharepoint-agents. | Source: https://learn.microsoft.com/sharepoint/upgrade-sharepoint-agents
+- [contradicted, blocker] Open questions: access and costs after upgrade / absence: How access will be controlled per agent after the move to Microsoft Copilot Agent Builder and the Agent Chat web part is still an open documentation question. | Found: After the upgrade, the Microsoft Copilot Agent Builder agent uses agent-level sharing to share with people, groups, and email addresses, but not to SharePoint groups. | Fix: Remove the access portion of this open question. The existing Risks and limits sentence already states where sharing is managed; if retaining an explanation here, use 'Upgraded agents use agent-level sharing in Microsoft Copilot Agent Builder, not SharePoint site permissions. Organisation-wide access can carry over; otherwise the upgraded agent is private until the owner shares it.' Source: https://learn.microsoft.com/sharepoint/upgrade-sharepoint-agents. | Source: https://learn.microsoft.com/sharepoint/upgrade-sharepoint-agents
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Governance controls: Roles / role: Purview audit search for agent creation and usage needs at least Compliance admin permissions. | Found: Users with at least Compliance admin permissions with access to Purview can track agent creation and usage details. | Fix: Replace the sentence with 'The SharePoint monitoring page lists at least Compliance admin permissions for tracking agent creation and usage; Microsoft's general Copilot reporting page instead lists Audit Reader for searching Purview audit logs.' Cite https://learn.microsoft.com/sharepoint/monitor-agent-usage and https://learn.microsoft.com/copilot/manage/copilot-admin-reports#access-requirements, whose table says 'Audit Reader: Searches the audit logs.' | Source: https://learn.microsoft.com/sharepoint/monitor-agent-usage
-- [supported, minor] controls[1].ui; Governance controls table / admin-path: Microsoft 365 admin center > Copilot > Billing and usage > Pay-as-you-go services > SharePoint agents > billing policy reaches the policy connection. | Found: Choose SharePoint agents from the list of apps and services. The Manage billing policy connections pane appears. ... Select the billing policy to connect it to the SharePoint agent service. | Fix: In controls[1].ui.path and the rendered table, use 'Copilot > Billing and usage > Pay-as-you-go services > SharePoint agents > Manage billing policy connections > billing policy'. The cited SharePoint billing page names the automatically opened pane; the existing note can remain. | Source: https://learn.microsoft.com/sharepoint/sharepoint-agents-azure-billing
+- [supported, minor] controls[1].ui / admin-path: Copilot > Billing and usage > Pay-as-you-go services > SharePoint agents > billing policy reaches the policy connection. | Found: Choose SharePoint agents from the list of apps and services. The Manage billing policy connections pane appears. Select the billing policy to connect it to the SharePoint agent service. | Fix: In controls[1].ui.path and the rendered table, use 'Copilot > Billing and usage > Pay-as-you-go services > SharePoint agents > Manage billing policy connections > billing policy'. This adds the automatically opened pane, not a missing navigation choice. | Source: https://learn.microsoft.com/sharepoint/sharepoint-agents-azure-billing
+- [supported, minor] Governance controls: Roles / role: Purview audit search for agent creation and usage needs at least Compliance admin permissions. | Found: Users with at least Compliance admin permissions with access to Purview can track agent creation and usage details. | Fix: Replace the sentence with 'The SharePoint monitoring page lists at least Compliance admin permissions for tracking agent creation and usage; Microsoft's general Copilot reporting page instead lists Audit Reader for searching Purview audit logs.' Cite https://learn.microsoft.com/sharepoint/monitor-agent-usage and add https://learn.microsoft.com/copilot/manage/copilot-admin-reports to sources; its Access requirements table says 'Audit Reader: Searches the audit logs.' | Source: https://learn.microsoft.com/sharepoint/monitor-agent-usage
 -->

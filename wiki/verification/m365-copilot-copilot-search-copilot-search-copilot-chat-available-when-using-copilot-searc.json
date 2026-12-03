@@ -2,39 +2,33 @@
   "slug": "m365-copilot-copilot-search-copilot-search-copilot-chat-available-when-using-copilot-searc",
   "roadmapId": 537281,
   "title": "Microsoft 365 Copilot app: Copilot Chat in a side pane while using Copilot Search",
-  "status": "held",
+  "status": "verified-with-gaps",
   "date": "2026-12-03",
-  "version": 1,
+  "version": 2,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
-  "attempts": 1,
+  "attempts": 0,
   "standard": "8d9ea11d6387",
   "writerStandard": "09a7e0bf2292",
-  "verifierVerdict": "hold",
+  "verifierVerdict": "pass",
   "notes": [],
-  "hold": {
-    "reason": "failed",
-    "since": "2026-12-03",
-    "reasons": [
-      "1 blocking finding (claim 27)"
-    ]
-  },
+  "hold": null,
   "counts": {
-    "claims": 45,
-    "confirmed": 44,
+    "claims": 48,
+    "confirmed": 48,
     "unconfirmed": 0,
-    "contradicted": 1,
-    "blocker": 1,
+    "contradicted": 0,
+    "blocker": 0,
     "major": 0,
-    "minor": 2
+    "minor": 1
   },
-  "summary": "Hold: the web-search default omits an existing policy that can keep web search disabled even when Allow web search in Copilot is unconfigured. The roadmap details, licensing, and listed configuration paths and commands are supported; the Restricted Content Discovery description also needs narrower wording.",
+  "summary": "The briefing passes: the roadmap facts, licensing, web-search default and actionable control paths and commands are supported. One minor correction should acknowledge conflicting Microsoft documentation about whether Restricted Content Discovery excludes recently interacted content.",
   "claims": [
     {
       "n": 1,
-      "where": "title; summary; What's changing; Why it matters",
+      "where": "title; summary; What's changing",
       "type": "record",
-      "claim": "Copilot Chat is available in a right-hand side pane alongside Copilot Search results in the Microsoft 365 Copilot app.",
+      "claim": "Copilot Chat is available in a right-hand side pane during Copilot Search in the Microsoft 365 Copilot app.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "Copilot Chat will be available for Microsoft 365 Copilot users from the side pane on the right-hand side when using Copilot Search in the Microsoft 365 Copilot app.",
@@ -43,9 +37,20 @@
     },
     {
       "n": 2,
-      "where": "summary; front matter: status; What's changing",
+      "where": "What's changing",
       "type": "record",
-      "claim": "The roadmap item is Launched.",
+      "claim": "Users can engage with Copilot while browsing search without switching pages or losing context.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "This allows users to engage with Copilot while browsing universal search without switching pages or losing context.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 3,
+      "where": "front matter: status; summary; What's changing",
+      "type": "record",
+      "claim": "The roadmap status is Launched.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"status\": \"Launched\", \"statusKey\": \"launched\"",
@@ -53,7 +58,7 @@
       "fix": null
     },
     {
-      "n": 3,
+      "n": 4,
       "where": "front matter: targetDate; What's changing",
       "type": "record",
       "claim": "The roadmap target is April CY2026.",
@@ -64,7 +69,7 @@
       "fix": null
     },
     {
-      "n": 4,
+      "n": 5,
       "where": "front matter: releasePhase; What's changing",
       "type": "record",
       "claim": "The release phase is General Availability.",
@@ -75,7 +80,7 @@
       "fix": null
     },
     {
-      "n": 5,
+      "n": 6,
       "where": "front matter: platforms; What's changing; Scope",
       "type": "record",
       "claim": "The roadmap lists Desktop and Web.",
@@ -86,10 +91,10 @@
       "fix": null
     },
     {
-      "n": 6,
+      "n": 7,
       "where": "front matter: clouds; What's changing; Scope; Open questions",
       "type": "record",
-      "claim": "Worldwide (Standard Multi-Tenant) is the only cloud listed in this roadmap item.",
+      "claim": "The roadmap lists only Worldwide (Standard Multi-Tenant).",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\"]",
@@ -97,10 +102,10 @@
       "fix": null
     },
     {
-      "n": 7,
+      "n": 8,
       "where": "front matter: previewDate",
       "type": "record",
-      "claim": "The roadmap specifies no preview date.",
+      "claim": "The roadmap supplies no preview date.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"previewDate\": null",
@@ -108,10 +113,10 @@
       "fix": null
     },
     {
-      "n": 8,
+      "n": 9,
       "where": "front matter: roadmapModified",
       "type": "record",
-      "claim": "The roadmap record was modified at 2026-07-21T22:37:32.",
+      "claim": "The roadmap modification timestamp is 2026-07-21T22:37:32.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"modified\": \"2026-07-21T22:37:32\"",
@@ -119,51 +124,18 @@
       "fix": null
     },
     {
-      "n": 9,
-      "where": "What's changing; front matter: licensing.notes; Cost and licensing",
-      "type": "licensing",
-      "claim": "The release notes describe the side pane as accessible for users with the AI SKU.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/release-notes",
-      "quote": "Copilot chat is now accessible from the right-hand side pane during Copilot Search for users with the AI SKU.",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 10,
       "where": "What's changing",
-      "type": "behaviour",
-      "claim": "Engaging with search results can open Copilot Chat.",
+      "type": "date",
+      "claim": "The release notes list the change in the August 25, 2026 update.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/release-notes",
-      "quote": "Engage with your search results or ask questions in the search box to open Copilot chat.",
+      "quote": "August 25, 2026\nUpdates released between August 11, 2026, and August 25, 2026.\n### Microsoft 365 Copilot\n1. **Copilot Chat available when using Copilot Search** [Windows, Web]",
       "severity": null,
       "fix": null
     },
     {
       "n": 11,
-      "where": "What's changing; Governance guidance: At rollout",
-      "type": "behaviour",
-      "claim": "Asking a question in the search box can open Copilot Chat.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/release-notes",
-      "quote": "Engage with your search results or ask questions in the search box to open Copilot chat.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 12,
-      "where": "What's changing",
-      "type": "date",
-      "claim": "The release-notes entry appears under August 25, 2026.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/release-notes",
-      "quote": "August 25, 2026\nUpdates released between August 11, 2026, and August 25, 2026.\nCopilot Chat available when using Copilot Search [Windows, Web]",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 13,
       "where": "Scope: Platforms",
       "type": "availability",
       "claim": "The release notes list Windows and Web for this change.",
@@ -174,8 +146,41 @@
       "fix": null
     },
     {
+      "n": 12,
+      "where": "What's changing; licensing.notes; Cost and licensing; controls[0].note; Why it matters",
+      "type": "licensing",
+      "claim": "The side pane is accessible to users with the AI SKU, described as Microsoft 365 Copilot users.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/release-notes",
+      "quote": "Copilot chat is now accessible from the right-hand side pane during Copilot Search for users with the AI SKU.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 13,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "Engaging with search results can open Copilot Chat.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/release-notes",
+      "quote": "Engage with your search results or ask questions in the search box to open Copilot chat.",
+      "severity": null,
+      "fix": null
+    },
+    {
       "n": 14,
-      "where": "summary; What's changing; Scope: Setup",
+      "where": "What's changing; Governance guidance: At rollout",
+      "type": "behaviour",
+      "claim": "Asking questions in the search box can open Copilot Chat.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/release-notes",
+      "quote": "Engage with your search results or ask questions in the search box to open Copilot chat.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 15,
+      "where": "summary; What's changing; Scope: Setup; Why it matters",
       "type": "behaviour",
       "claim": "Admins and users need take no action to set up Copilot Search.",
       "status": "supported",
@@ -185,32 +190,32 @@
       "fix": null
     },
     {
-      "n": 15,
-      "where": "front matter: defaultState; What's changing; Why it matters; controls[0].note",
-      "type": "default",
-      "claim": "The experience is on for eligible licensed users without an administrator enabling it.",
+      "n": 16,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "An eligible licensed user sees Copilot Search as a tab in the app.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/manage/copilot-search-overview",
-      "quote": "Admins and users don't need to take any action to set up Copilot Search. If a user has an eligible Microsoft Copilot license, Copilot Search appears as a tab in the Microsoft Copilot app.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 16,
-      "where": "front matter: licensing.model; licensing.notes; Cost and licensing; Scope; rationale: cost",
-      "type": "licensing",
-      "claim": "Copilot Search is included with an eligible Microsoft Copilot licence.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/copilot/manage/copilot-search-faq",
-      "quote": "No, there's no additional cost for Microsoft Copilot Search itself. It's included as part of the Microsoft Copilot license.",
+      "quote": "If a user has an eligible Microsoft Copilot license, Copilot Search appears as a tab in the Microsoft Copilot app.",
       "severity": null,
       "fix": null
     },
     {
       "n": 17,
-      "where": "front matter: cost; Cost and licensing; rationale: cost",
-      "type": "cost",
-      "claim": "Copilot Search itself has no additional cost for these licensed users.",
+      "where": "front matter: defaultState; Why it matters; Risk assessment: Change & support",
+      "type": "default",
+      "claim": "The default state is on: the pane reaches eligible Copilot Search users without admin enablement.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/release-notes",
+      "quote": "Copilot chat is now accessible from the right-hand side pane during Copilot Search for users with the AI SKU.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 18,
+      "where": "front matter: licensing.model and notes; Cost and licensing; Scope; rationale: cost and impact",
+      "type": "licensing",
+      "claim": "Copilot Search is included as part of an eligible Microsoft Copilot licence.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/manage/copilot-search-faq",
       "quote": "No, there's no additional cost for Microsoft Copilot Search itself. It's included as part of the Microsoft Copilot license.",
@@ -218,10 +223,21 @@
       "fix": null
     },
     {
-      "n": 18,
-      "where": "front matter: licensing.notes; Cost and licensing",
+      "n": 19,
+      "where": "front matter: cost; Cost and licensing; rationale: cost",
+      "type": "cost",
+      "claim": "Copilot Search has no additional cost for these licensed users, supporting the none cost rating.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/manage/copilot-search-faq",
+      "quote": "No, there's no additional cost for Microsoft Copilot Search itself. It's included as part of the Microsoft Copilot license.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 20,
+      "where": "licensing.notes; Cost and licensing",
       "type": "licensing",
-      "claim": "Microsoft Copilot Chat alone does not include Copilot Search or its search-specific pane.",
+      "claim": "Copilot Chat alone does not include Copilot Search and therefore does not entitle users to its pane.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/manage/copilot-search-faq",
       "quote": "No, Microsoft Copilot Search is not included with Microsoft Copilot Chat. While both are part of the broader Microsoft Copilot ecosystem, they are licensed and delivered differently.",
@@ -229,10 +245,10 @@
       "fix": null
     },
     {
-      "n": 19,
+      "n": 21,
       "where": "controls[1].note; Scope: Users; rationale: impact",
       "type": "availability",
-      "claim": "Users without an assigned eligible licence continue to see classic Microsoft Search.",
+      "claim": "Users without an assigned eligible Copilot licence retain the classic Microsoft Search experience.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/manage/copilot-search-faq",
       "quote": "Users who don't have an assigned and eligible Microsoft Copilot license will continue to see the classic search experience in Microsoft 365 (also known as Microsoft Search).",
@@ -240,7 +256,7 @@
       "fix": null
     },
     {
-      "n": 20,
+      "n": 22,
       "where": "Scope: App",
       "type": "availability",
       "claim": "The FAQ says Copilot Search is limited to the Microsoft Copilot app.",
@@ -251,18 +267,7 @@
       "fix": null
     },
     {
-      "n": 21,
-      "where": "Why it matters; Risk assessment: Data exposure; Governance guidance; rationale: risk",
-      "type": "behaviour",
-      "claim": "Copilot returns only information the user already has permission to access.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/copilot/manage/copilot-search-faq",
-      "quote": "Copilot only returns information that the user already has access to-respecting existing permissions and security boundaries.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 22,
+      "n": 23,
       "where": "Risk assessment: Data exposure",
       "type": "behaviour",
       "claim": "Copilot Chat can draw on Microsoft Graph.",
@@ -273,62 +278,40 @@
       "fix": null
     },
     {
-      "n": 23,
+      "n": 24,
       "where": "Risk assessment: Data exposure",
       "type": "behaviour",
       "claim": "Copilot Chat can draw on third-party connectors.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/copilot/manage/copilot-search-overview",
-      "quote": "| Data sources | Microsoft Graph and third-party connectors | Microsoft Graph, third-party connectors, web |",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 24,
-      "where": "Risk assessment: Data exposure",
-      "type": "behaviour",
-      "claim": "Copilot Chat can draw on the web.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/copilot/manage/copilot-search-overview",
-      "quote": "| Data sources | Microsoft Graph and third-party connectors | Microsoft Graph, third-party connectors, web |",
+      "source": "https://learn.microsoft.com/copilot/manage/copilot-search-faq",
+      "quote": "Microsoft Copilot generates deeper answers, creates content, and gets the task done in a conversational, chat-based experience, and can access Microsoft Graph, third-party connectors, and the web.",
       "severity": null,
       "fix": null
     },
     {
       "n": 25,
-      "where": "controls[2].governs; Risk assessment: Data exposure; Governance guidance: Before rollout",
-      "type": "applicability",
-      "claim": "Restricted Content Discovery keeps selected SharePoint sites out of organisation-wide search and Copilot responses.",
+      "where": "Risk assessment: Data exposure",
+      "type": "behaviour",
+      "claim": "Copilot Chat can draw on web content.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/sharepoint/restricted-content-discovery",
-      "quote": "Restricted Content Discovery helps you limit discovery of content from specific SharePoint sites, including recently interacted files, in organization-wide search results and Microsoft Copilot responses while those reviews are taking place.",
-      "severity": "minor",
-      "fix": "Narrow 'Copilot responses' to 'Copilot tenant-wide discovery scenarios' in the control label and prose. Add: 'It does not affect experiences using content already in use, such as summarizing an open document.' The cited Restricted Content Discovery page gives this qualification."
+      "source": "https://learn.microsoft.com/copilot/plan/manage-public-web-access",
+      "quote": "Microsoft Copilot and Microsoft Copilot Chat have an optional feature that allows Copilot to reference web content when responding to user prompts.",
+      "severity": null,
+      "fix": null
     },
     {
       "n": 26,
-      "where": "Risk assessment: Data exposure; Governance controls",
-      "type": "applicability",
-      "claim": "The Allow web search in Copilot cloud policy governs web grounding in Microsoft Copilot and Microsoft Copilot Chat.",
+      "where": "Why it matters; Risk assessment: Data exposure; Governance guidance: At rollout; rationale: risk",
+      "type": "behaviour",
+      "claim": "Copilot only returns information the user already has permission to access.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/copilot/plan/manage-public-web-access",
-      "quote": "This policy allows IT admins to either turn on or turn off web search for users or user groups across the tenant they manage in accordance with their organization's policies, data privacy laws, or other regulatory requirements. This policy applies to both Microsoft Copilot and Microsoft Copilot Chat.",
+      "source": "https://learn.microsoft.com/copilot/manage/copilot-search-faq",
+      "quote": "Copilot only returns information that the user already has access to-respecting existing permissions and security boundaries.",
       "severity": null,
       "fix": null
     },
     {
       "n": 27,
-      "where": "Risk assessment: Data exposure",
-      "type": "default",
-      "claim": "If Allow web search in Copilot is not configured, web search is available to users.",
-      "status": "contradicted",
-      "source": "https://learn.microsoft.com/copilot/plan/manage-public-web-access",
-      "quote": "unless the IT admin has set the Allow the use of additional optional connected experiences in Office policy to Disabled.",
-      "severity": "blocker",
-      "fix": "Replace the default clause with: 'For the worldwide cloud listed by this roadmap item, if Allow web search in Copilot is unconfigured, web search is available unless Allow the use of additional optional connected experiences in Office is set to Disabled.' Keep the existing web-search documentation link."
-    },
-    {
-      "n": 28,
       "where": "Risk assessment: Security & identity",
       "type": "behaviour",
       "claim": "Copilot Search follows the same data protection, privacy standards and security configurations as Microsoft Copilot.",
@@ -339,40 +322,62 @@
       "fix": null
     },
     {
-      "n": 29,
-      "where": "Risk assessment: Autonomy & actions",
-      "type": "absence",
-      "claim": "The sources describe no new actions introduced by this side-pane integration.",
+      "n": 28,
+      "where": "controls[2].governs; Risk assessment: Data exposure; Governance guidance: Before rollout",
+      "type": "applicability",
+      "claim": "Restricted Content Discovery keeps selected SharePoint sites out of organisation-wide search and Copilot responses.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: '\"Copilot Search\" \"side pane\" actions autonomous'; opened the Microsoft 365 Copilot release notes entry for 537281 and the Copilot Search overview. They describe combining search and chat, not a new action mechanism.",
+      "source": "https://learn.microsoft.com/sharepoint/restricted-content-discovery",
+      "quote": "Restricted Content Discovery helps you limit discovery of content from specific SharePoint sites, including recently interacted files, in organization-wide search results and Microsoft Copilot responses while those reviews are taking place.",
+      "severity": "minor",
+      "fix": "After the Restricted Content Discovery description, add: 'Microsoft's documentation differs on recently interacted content: the Copilot Search FAQ describes an exception for recent interactions, while the Restricted Content Discovery page explicitly includes recently interacted files.' Cite https://learn.microsoft.com/copilot/manage/copilot-search-faq and https://learn.microsoft.com/sharepoint/restricted-content-discovery."
+    },
+    {
+      "n": 29,
+      "where": "Risk assessment: Data exposure; Governance controls",
+      "type": "applicability",
+      "claim": "Allow web search in Copilot is a cloud policy governing web search in both Microsoft Copilot and Microsoft Copilot Chat.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/plan/manage-public-web-access",
+      "quote": "The primary way that IT admins can control access to web search is by using the Allow web search in Copilot policy, which is available only in Cloud Policy service for Microsoft 365.",
       "severity": null,
       "fix": null
     },
     {
       "n": 30,
-      "where": "controls[0]; summary; Risk assessment: Change & support; Governance guidance; Governance controls",
-      "type": "absence",
-      "claim": "Microsoft documents no separate admin UI or API switch to disable only the Copilot Chat pane in Copilot Search.",
+      "where": "Risk assessment: Data exposure",
+      "type": "default",
+      "claim": "For worldwide tenants, unconfigured Allow web search in Copilot leaves web search available unless optional connected experiences in Office are Disabled.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: '\"Copilot Search\" \"side pane\" \"setting\"'; '\"Copilot Search\" \"Microsoft Graph\" \"disable\" settings API'. Opened configure-copilot-admin-center, copilot-search-admin-experience and the copilotPolicySetting reference; none documents a pane-specific switch.",
+      "source": "https://learn.microsoft.com/copilot/plan/manage-public-web-access",
+      "quote": "If the IT admin doesn't configure the Allow web search in Copilot policy, web search will be available to users in both Microsoft Copilot and Microsoft Copilot Chat, unless the IT admin has set the Allow the use of additional optional connected experiences in Office policy to Disabled.",
       "severity": null,
       "fix": null
     },
     {
       "n": 31,
-      "where": "Cost and licensing: Meter",
+      "where": "controls[0]; summary; Risk assessment: Change & support; Governance guidance; Governance controls",
       "type": "absence",
-      "claim": "Microsoft publishes no separate price or meter for this side pane.",
+      "claim": "Microsoft documents no separate admin UI or API switch to turn off only the Copilot Chat side pane in Copilot Search.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: '\"Copilot Search\" \"pane\" \"cost\" licensing meter'. Opened copilot-search-faq, copilot-search-overview, copilot-license-options and the release-notes entry; no separate pane price or meter is stated.",
+      "quote": "Searched: '\"Copilot Search\" \"side pane\" disable admin policy'; '\"Copilot Search\" \"side pane\" \"policySettings\" disable'. Opened configure-copilot-admin-center, copilotpolicysetting, Search FAQ and release notes; no separate pane switch found.",
       "severity": null,
       "fix": null
     },
     {
       "n": 32,
+      "where": "Cost and licensing: Meter",
+      "type": "absence",
+      "claim": "Microsoft publishes no separate price or meter for this side pane.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: '\"Copilot Search\" \"side pane\" pricing meter cost'. Read Search FAQ, overview and release notes, plus returned pay-as-you-go-meters and Retrieval API pricing excerpts; these describe other usage, not a separate side-pane meter.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 33,
       "where": "Cost and licensing: Indirect costs",
       "type": "licensing",
       "claim": "The FAQ says Microsoft 365 Copilot connectors are licensed separately.",
@@ -383,32 +388,32 @@
       "fix": null
     },
     {
-      "n": 33,
+      "n": 34,
       "where": "Cost and licensing: Indirect costs",
       "type": "cost",
-      "claim": "The FAQ says connectors can require additional capacity depending on indexed data.",
+      "claim": "Connectors that extend Copilot Search may require additional capacity.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/manage/copilot-search-faq",
-      "quote": "may require Microsoft 365 E5, Microsoft Viva, or additional capacity units depending on the volume and type of data being indexed.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 34,
-      "where": "controls[1].ui; Governance controls table; Governance guidance: Before rollout",
-      "type": "admin-path",
-      "claim": "Licence assignment is at Microsoft 365 admin center > Users > Active users > user > Licenses and Apps > Licenses.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/admin/manage/assign-licenses-to-users",
-      "quote": "go to the Users > Active users page.\n2. Select the row of the user that you want to assign a license to.\n3. In the right pane, select Licenses and Apps.\n4. Expand the Licenses section",
+      "quote": "Microsoft 365 Copilot connectors are licensed separately and may require Microsoft 365 E5, Microsoft Viva, or additional capacity units depending on the volume and type of data being indexed.",
       "severity": null,
       "fix": null
     },
     {
       "n": 35,
+      "where": "controls[1].ui; Governance controls table; Governance guidance: Before rollout",
+      "type": "admin-path",
+      "claim": "User licences are managed at Microsoft 365 admin center > Users > Active users > user > Licenses and Apps > Licenses.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/admin/manage/assign-licenses-to-users",
+      "quote": "In the admin center, go to the Users > Active users page.\nSelect the row of the user that you want to assign a license to.\nIn the right pane, select Licenses and Apps.\nExpand the Licenses section, select the boxes for the licenses that you want to assign, then select Save changes.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 36,
       "where": "controls[1].api; Governance controls table",
       "type": "command",
-      "claim": "Set-MgUserLicense with UserId, AddLicenses containing SkuId, and an empty RemoveLicenses array assigns the selected licence.",
+      "claim": "Set-MgUserLicense -UserId $userUPN -AddLicenses @{SkuId = \"<SkuId>\"} -RemoveLicenses @() assigns a user licence.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/enterprise/assign-licenses-to-user-accounts-with-microsoft-365-powershell",
       "quote": "To assign a license to a user, use the following command in PowerShell.\nSet-MgUserLicense -UserId $userUPN -AddLicenses @{SkuId = \"<SkuId>\"} -RemoveLicenses @()",
@@ -416,7 +421,7 @@
       "fix": null
     },
     {
-      "n": 36,
+      "n": 37,
       "where": "controls[1].note; Governance controls",
       "type": "role",
       "claim": "Assigning licences requires at least License Administrator or User Administrator.",
@@ -427,32 +432,43 @@
       "fix": null
     },
     {
-      "n": 37,
+      "n": 38,
       "where": "controls[2].ui; Governance controls table",
       "type": "admin-path",
       "claim": "Restricted Content Discovery is at SharePoint admin center > Sites > Active sites > site > Settings > Restrict content from Microsoft Copilot.",
       "status": "supported",
       "source": "https://learn.microsoft.com/sharepoint/restricted-content-discovery",
-      "quote": "In the SharePoint admin center, expand Sites and select Active sites.\n2. Select the site you want to configure.\n3. Open the Settings tab, and then turn Restrict content from Microsoft Copilot on.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 38,
-      "where": "controls[2].api; Governance controls table",
-      "type": "command",
-      "claim": "Set-SPOSite -Identity <site-url> -RestrictContentOrgWideSearch $true enables Restricted Content Discovery for a site.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/sharepoint/restricted-content-discovery",
-      "quote": "Set-SPOSite -Identity <site-url> -RestrictContentOrgWideSearch $true",
+      "quote": "In the SharePoint admin center, expand Sites and select Active sites.\nSelect the site you want to configure.\nOpen the Settings tab, and then turn Restrict content from Microsoft Copilot on.",
       "severity": null,
       "fix": null
     },
     {
       "n": 39,
+      "where": "controls[2].api; Governance controls table",
+      "type": "command",
+      "claim": "Set-SPOSite -Identity <site-url> -RestrictContentOrgWideSearch $true enables Restricted Content Discovery for a site.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/restricted-content-discovery",
+      "quote": "Enable Restricted Content Discovery for a site\nUse PowerShell\nSet-SPOSite -Identity <site-url> -RestrictContentOrgWideSearch $true",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 40,
       "where": "controls[2].note; Governance controls",
       "type": "licensing",
-      "claim": "Restricted Content Discovery requires Copilot licensing and SharePoint Advanced Management availability.",
+      "claim": "Restricted Content Discovery requires the organisation to have a Copilot licence.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/restricted-content-discovery",
+      "quote": "Ensure your organization has a Microsoft Copilot license. Restricted Content Discovery is intended for Microsoft Copilot deployment and governance scenarios.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 41,
+      "where": "controls[2].note; Governance controls",
+      "type": "licensing",
+      "claim": "Restricted Content Discovery requires SharePoint Advanced Management to be available.",
       "status": "supported",
       "source": "https://learn.microsoft.com/sharepoint/restricted-content-discovery",
       "quote": "You can configure Restricted Content Discovery if your organization is licensed for Copilot and has SharePoint Advanced Management available.",
@@ -460,21 +476,21 @@
       "fix": null
     },
     {
-      "n": 40,
+      "n": 42,
       "where": "controls[2].note; Governance controls",
       "type": "behaviour",
-      "claim": "Restricted Content Discovery changes discoverability, not access permissions.",
+      "claim": "Restricted Content Discovery changes discoverability, not existing permissions.",
       "status": "supported",
       "source": "https://learn.microsoft.com/sharepoint/restricted-content-discovery",
-      "quote": "No. Restricted Content Discovery affects discoverability, not access permissions. Users who already have access to content can continue to access it.",
+      "quote": "Restricted Content Discovery affects discoverability, not access permissions. Users who already have access to content can continue to access it.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 41,
+      "n": 43,
       "where": "Governance controls",
       "type": "role",
-      "claim": "By default, only SharePoint administrators manage Restricted Content Discovery.",
+      "claim": "By default, only SharePoint administrators can manage Restricted Content Discovery.",
       "status": "supported",
       "source": "https://learn.microsoft.com/sharepoint/restricted-content-discovery",
       "quote": "By default, only SharePoint administrators can manage Restricted Content Discovery.",
@@ -482,10 +498,10 @@
       "fix": null
     },
     {
-      "n": 42,
+      "n": 44,
       "where": "Governance controls",
       "type": "behaviour",
-      "claim": "Restricted Content Discovery updates can take more than a week for sites exceeding 500,000 items.",
+      "claim": "Restricted Content Discovery updates can take more than a week on sites with more than 500,000 items.",
       "status": "supported",
       "source": "https://learn.microsoft.com/sharepoint/restricted-content-discovery",
       "quote": "For sites with more than 500,000 items, an update to Restricted Content Discovery could take more than a week to fully process and reflect in search and Copilot experiences.",
@@ -493,21 +509,21 @@
       "fix": null
     },
     {
-      "n": 43,
+      "n": 45,
       "where": "Governance guidance: After rollout",
       "type": "command",
       "claim": "Start-SPORestrictedContentDiscoverabilityReport generates a report identifying restricted sites.",
       "status": "supported",
       "source": "https://learn.microsoft.com/sharepoint/restricted-content-discovery",
-      "quote": "Administrators can use PowerShell to generate reports that identify sites where Restricted Content Discovery is enabled.\nStart-SPORestrictedContentDiscoverabilityReport",
+      "quote": "Administrators can use PowerShell to generate reports that identify sites where Restricted Content Discovery is enabled.\nGenerate a report\nStart-SPORestrictedContentDiscoverabilityReport",
       "severity": null,
       "fix": null
     },
     {
-      "n": 44,
-      "where": "Open questions",
+      "n": 46,
+      "where": "Open questions: GCC",
       "type": "availability",
-      "claim": "Microsoft documents Copilot Search as available in GCC.",
+      "claim": "Microsoft says Copilot Search is available in GCC.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/manage/copilot-search-overview",
       "quote": "Microsoft Copilot Search is available to users in US government cloud environments (GCC), but the following features aren't available yet:",
@@ -515,19 +531,30 @@
       "fix": null
     },
     {
-      "n": 45,
-      "where": "Risk assessment: Data exposure; controls[2].governs",
-      "type": "applicability",
-      "claim": "The Restricted Content Discovery description relies on the control's documentation without noting the FAQ's different recent-interaction exception.",
+      "n": 47,
+      "where": "Risk assessment: Autonomy & actions",
+      "type": "absence",
+      "claim": "The sources describe this as prompted chat alongside search, not as introducing new actions.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/copilot/manage/copilot-search-faq",
-      "quote": "Enabling Restricted Content Discovery for each site prevents the sites from surfacing in organization-wide search and Microsoft Copilot Business Chat, unless a user had a recent interaction.",
-      "severity": "minor",
-      "fix": "Add: 'Microsoft documentation differs on recently interacted files: the Copilot Search FAQ describes a recent-interaction exception, while the Restricted Content Discovery page explicitly includes recently interacted files in the restriction.' Both pages are already cited."
+      "source": null,
+      "quote": "Searched: '\"537281\" Copilot Search actions side pane'. Read the release-note entry and roadmap description; both describe chatting while browsing search. Read Search overview and FAQ; no new action mechanism is specified for this pane.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 48,
+      "where": "Governance controls; Risk assessment: Data exposure",
+      "type": "applicability",
+      "claim": "The information surfaced through Search and its chat grounding follows applicable Copilot Chat grounding controls.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/manage/copilot-search-overview",
+      "quote": "Copilot Answers might include references and information from external sources, including optional connected cloud-backed services and the web. Its grounding is consistent with the grounding you enable for Copilot Chat.",
+      "severity": null,
+      "fix": null
     }
   ],
   "precheck": {
-    "at": "2026-12-03T07:41:44.814Z",
+    "at": "2026-12-03T09:48:20.272Z",
     "summary": {
       "links": 10,
       "unreachable": 0,
@@ -639,5 +666,12 @@
     ],
     "roadmapDrift": []
   },
-  "history": []
+  "history": [
+    {
+      "date": "2026-12-03",
+      "status": "held",
+      "version": 1,
+      "model": "gpt-6.1-sol"
+    }
+  ]
 }

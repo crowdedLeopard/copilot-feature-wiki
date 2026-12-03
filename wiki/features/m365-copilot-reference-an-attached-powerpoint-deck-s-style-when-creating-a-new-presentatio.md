@@ -69,15 +69,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 2 of 59 statements not yet confirmed"
   - date: "2026-11-29"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 2 of 55 statements not yet confirmed"
+  - date: "2026-12-03"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 2 of 52 statements not yet confirmed"
 version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-11-29"
+  date: "2026-12-03"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 55
-  confirmed: 53
+  claims: 52
+  confirmed: 50
   unconfirmed: 2
   contradicted: 0
   attempts: 0
@@ -171,11 +173,11 @@ cost: Low. Only admin time and communication are shown; Microsoft publishes no s
 impact: Low. Only people who use Copilot in PowerPoint on desktop and choose to attach a deck will notice it; nothing changes for anyone else.
 -->
 
-<!-- verifier-findings (2026-11-29, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-03, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, major] Risk assessment: Data exposure / behaviour: What Copilot can see is set by the user's choice of attached file. | Found: Searched: Copilot PowerPoint attached deck style reads content permission data scope; Copilot PowerPoint attached presentation theme styles slide content data access default unchanged users do not attach. Read release-notes and copilot-overview; neither defines that exclusive boundary. | Fix: Remove 'so what Copilot can see is set by that user's choice of file'. Keep 'The feature reads a deck the user attaches' and the existing qualification about undocumented use of slide content.
+- [unsupported, major] Risk assessment: Data exposure / behaviour: What Copilot can see is set by the user's choice of attached file. | Found: Searched: Copilot PowerPoint attached deck theme content access unchanged behavior without attachment; Copilot PowerPoint Agent Mode. Read release-notes and copilot-overview; neither defines the selected file as an exclusive data-access boundary. | Fix: Delete 'so what Copilot can see is set by that user's choice of file'. Keep the statement that the feature reads the attached deck and the qualification about undocumented use of its slide content.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Governance guidance: Before rollout, first bullet / admin-path: Microsoft 365 admin center > Users > Active users is the starting page for checking users' license assignments. | Found: go to the **Users** > Active users page. Select the row of the user that you want to assign a license to. In the right pane, select **Licenses and Apps**. Expand the **Licenses** section | Fix: Expand the checklist path to 'Microsoft 365 admin center > Users > Active users > user > Licenses and Apps > Licenses', matching the existing controls row. | Source: https://learn.microsoft.com/microsoft-365/admin/manage/assign-licenses-to-users
-- [unsupported, minor] rationale: impact / default: Nothing changes for anyone other than desktop Copilot users who choose to attach a deck. | Found: Searched: Copilot PowerPoint attached presentation theme styles slide content data access default unchanged users do not attach; "PowerPoint" "attached deck" "unchanged". Read roadmap 555880 and the complete release-notes entry; neither guarantees unchanged behavior for everyone else. | Fix: Replace the impact rationale with 'Low. The documented workflow is a user-selected attachment in Copilot in PowerPoint on desktop; no source reviewed says existing behaviour changes for users who do not attach a deck.' Keep defaultState user-opt-in and impact low.
+- [supported, minor] Governance guidance: Before rollout, first bullet / admin-path: Microsoft 365 admin center > Users > Active users is the page from which to check users' licence assignments. | Found: go to the **Users** > ... Active users ... Select the row of the user ... select **Licenses and Apps**. ... Expand the **Licenses** section | Fix: Replace the checklist path with 'Microsoft 365 admin center > Users > Active users > user > Licenses and Apps > Licenses', matching the existing controls row. | Source: https://learn.microsoft.com/microsoft-365/admin/manage/assign-licenses-to-users
+- [unsupported, minor] rationale: impact / default: Nothing changes for anyone other than desktop Copilot users who choose to attach a deck. | Found: Searched: Copilot PowerPoint attached deck theme content access unchanged behavior without attachment. Read roadmap 555880 and the complete release-notes entry; neither guarantees unchanged behaviour for everyone else. | Fix: Replace the impact rationale with 'Low. The documented workflow is a user-selected attachment in Copilot in PowerPoint on desktop; no source reviewed says existing behaviour changes for users who do not attach a deck.' Keep defaultState user-opt-in and impact low.
 -->

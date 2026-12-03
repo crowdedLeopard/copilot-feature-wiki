@@ -1,0 +1,613 @@
+{
+  "slug": "m365-copilot-explain-slide-selection-during-powerpoint-live",
+  "roadmapId": 557256,
+  "title": "PowerPoint Live: Copilot explains slide text that attendees select during a meeting",
+  "status": "held",
+  "date": "2026-12-03",
+  "version": 1,
+  "model": "gpt-6.1-sol",
+  "engine": "copilot",
+  "attempts": 1,
+  "standard": "8d9ea11d6387",
+  "writerStandard": "09a7e0bf2292",
+  "verifierVerdict": "hold",
+  "notes": [],
+  "hold": {
+    "reason": "failed",
+    "since": "2026-12-03",
+    "reasons": [
+      "1 blocking finding (claim 42)"
+    ]
+  },
+  "counts": {
+    "claims": 42,
+    "confirmed": 39,
+    "unconfirmed": 2,
+    "contradicted": 1,
+    "blocker": 1,
+    "major": 2,
+    "minor": 2
+  },
+  "summary": "Hold: the cost rating says indirect costs only, while the licensing field and cost rationale explicitly include Copilot licensing. The control paths and registry setting are documented, but claims that presenters cannot know about explanations and that the feature takes no actions go beyond the feature documentation.",
+  "claims": [
+    {
+      "n": 1,
+      "where": "title; summary; What's changing; Risk assessment; Scope; rationale: risk",
+      "type": "record",
+      "claim": "PowerPoint Live attendees can select slide text and obtain explanations from Copilot.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "This feature enhances the PowerPoint Live meeting experience by using Copilot to let attendees select slide text and get explanations for the content.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 2,
+      "where": "summary; What's changing; Risk assessment; Governance guidance",
+      "type": "behaviour",
+      "claim": "An attendee selects text on a slide and reads Copilot's explanation in a side pane.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/release-notes",
+      "quote": "1. Join a PowerPoint Live meeting as an attendee.\n2. Select any text on a slide.\n3. Copilot explains it for you in the side pane.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 3,
+      "where": "summary; What's changing; Scope; Governance guidance; rationale: impact",
+      "type": "availability",
+      "claim": "The release notes list this feature for Windows.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/release-notes",
+      "quote": "Explain slide selection during PowerPoint Live with Microsoft 365 Copilot [Windows]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 4,
+      "where": "front matter: status; summary; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap status is Launched.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"status\": \"Launched\", \"statusKey\": \"launched\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 5,
+      "where": "front matter: targetDate; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap target is June CY2026.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"targetDate\": \"June CY2026\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 6,
+      "where": "front matter: releasePhase; What's changing; Scope",
+      "type": "record",
+      "claim": "The release phase is General Availability.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"releasePhase\": [\"General Availability\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 7,
+      "where": "front matter: clouds; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap lists Worldwide (Standard Multi-Tenant) and no government cloud.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 8,
+      "where": "front matter: platforms; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap platform is Desktop.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"platforms\": [\"Desktop\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 9,
+      "where": "front matter: previewDate",
+      "type": "record",
+      "claim": "The roadmap supplies no preview date.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"previewDate\": null",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 10,
+      "where": "front matter: roadmapModified",
+      "type": "record",
+      "claim": "The roadmap record was modified on 2026-06-22T23:00:47.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"modified\": \"2026-06-22T23:00:47\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 11,
+      "where": "What's changing",
+      "type": "date",
+      "claim": "The feature entry appears under the August 25, 2026 release notes.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/release-notes",
+      "quote": "August 25, 2026\nUpdates released between August 11, 2026, and August 25, 2026.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 12,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "Microsoft's release notes describe slide content as previously static and non-interactive for attendees.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/release-notes",
+      "quote": "Attendees in PowerPoint Live meetings can now select text on slides and ask Copilot for explanations, unlike before when slide content was static and non-interactive.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 13,
+      "where": "What's changing; Risk assessment: Data exposure; rationale: risk",
+      "type": "behaviour",
+      "claim": "Microsoft says the feature maintains data security by processing content within the meeting environment.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/release-notes",
+      "quote": "This feature works within Microsoft 365 PowerPoint Live sessions and maintains data security by processing content within the meeting environment.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 14,
+      "where": "What's changing",
+      "type": "absence",
+      "claim": "No separate Microsoft Learn page for this first-party feature was found beyond the release-notes entry.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: '\"Explain slide selection\"'; '\"PowerPoint Live\" \"Copilot\" \"presenter\"'. Opened release notes and MDCPP scenarios/present; the latter documents a partner's own image-processing implementation, not this first-party Copilot feature.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 15,
+      "where": "Why it matters",
+      "type": "behaviour",
+      "claim": "Every PowerPoint Live presentation can be questioned privately through Copilot without the presenter knowing.",
+      "status": "unsupported",
+      "source": null,
+      "quote": "Searched: '\"PowerPoint Live\" \"Copilot\" \"presenter\"'; opened release notes, Teams Copilot transcription guidance and MDCPP scenarios/present. None establishes presenter visibility for this slide-explanation feature; MDCPP describes partner-hosted processing.",
+      "severity": "major",
+      "fix": "Replace the first two sentences of Why it matters with: 'Attendees can ask Copilot to explain selected slide text during a PowerPoint Live meeting. Microsoft does not state whether presenters can see those interactions.'"
+    },
+    {
+      "n": 16,
+      "where": "Why it matters",
+      "type": "absence",
+      "claim": "The feature's release-notes instructions contain no administrator setup step.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/release-notes",
+      "quote": "Try this:\n1. Join a PowerPoint Live meeting as an attendee.\n2. Select any text on a slide.\n3. Copilot explains it for you in the side pane.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 17,
+      "where": "controls[2]; summary; Why it matters; Governance controls",
+      "type": "absence",
+      "claim": "Microsoft documents no feature-specific admin UI or automation switch for these PowerPoint Live explanations.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: '\"PowerPoint Live\" \"explain\" Copilot admin policy disable slide selection'; '\"PowerPoint Live\" \"Copilot\" \"disable\"'. Opened release notes, Copilot admin settings, Teams sharing, Set-CsTeamsMeetingPolicy and Teams Copilot guidance; no feature-specific switch found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 18,
+      "where": "front matter: defaultState; Why it matters",
+      "type": "default",
+      "claim": "The feature is user-opt-in: attendees choose to select slide text and use the explanation capability.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/release-notes",
+      "quote": "Join a PowerPoint Live meeting as an attendee. Select any text on a slide. Copilot explains it for you in the side pane. Searched: '\"PowerPoint Live\" \"Copilot\" \"disable\"'; checked admin settings and Teams policy references; no feature-specific admin enablement found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 19,
+      "where": "Risk assessment: Security & identity",
+      "type": "absence",
+      "claim": "Microsoft documents no new identity, permission or connection for this feature.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: '\"PowerPoint Live\" \"Copilot\" \"identity\" \"permissions\"'. Read the feature's release-notes entry, Copilot requirements and Copilot privacy page; none specifies a new feature-specific identity, permission or connection.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 20,
+      "where": "Risk assessment: Data exposure; Open questions",
+      "type": "absence",
+      "claim": "Microsoft does not specify whether this explanation uses organisational data beyond the selected slide text.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: '\"PowerPoint Live\" \"Copilot\" \"selected text\" \"data\"'. Opened release notes, Copilot privacy and overview; these explain general grounding and storage but do not specify this feature's grounding beyond the selected slide text.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 21,
+      "where": "Risk assessment: Autonomy & actions",
+      "type": "behaviour",
+      "claim": "The feature takes no action on the presentation or meeting.",
+      "status": "unsupported",
+      "source": null,
+      "quote": "Searched: '\"PowerPoint Live\" \"Copilot\" \"changes\" \"presentation\"'. Opened and searched release notes; the entry describes explanations in a side pane but does not state that no presentation or meeting actions can occur.",
+      "severity": "major",
+      "fix": "Replace this bullet with: 'Microsoft describes the capability as explaining selected slide text in a side pane.'"
+    },
+    {
+      "n": 22,
+      "where": "Risk assessment: Change & support; Open questions",
+      "type": "absence",
+      "claim": "Microsoft does not state whether presenters can see or stop attendees using this particular explanation feature.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: '\"PowerPoint Live\" \"Copilot\" \"presenter\"'; '\"PowerPoint Live\" \"Copilot\" \"disable\"'. Read release notes and Teams Copilot guidance; the latter covers conversation/transcription controls, not slide explanations. MDCPP local events concern partner implementations.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 23,
+      "where": "Risk assessment: Change & support; Governance guidance",
+      "type": "behaviour",
+      "claim": "Copilot's generative AI responses are not guaranteed to be completely factual.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/plan/microsoft-365-copilot-privacy",
+      "quote": "The responses that generative AI produces aren't guaranteed to be 100% factual.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 24,
+      "where": "front matter: licensing.model and notes; Cost and licensing; rationale: cost",
+      "type": "licensing",
+      "claim": "The feature is named as a Microsoft 365 Copilot capability and the cited service description identifies Microsoft 365 Copilot as an add-on plan with licensing prerequisites.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/office365/servicedescriptions/office-365-platform-service-description/microsoft-365-copilot",
+      "quote": "Microsoft 365 Copilot is an add-on plan with specific licensing prerequisites.",
+      "severity": "minor",
+      "fix": "Retain the cited add-on description, but add to the licensing notes and Licence paragraph: 'The licensing-options page also says Microsoft Copilot is available with Microsoft 365 E7 or as an add-on.' Cite https://learn.microsoft.com/copilot/plan/copilot-license-options, which states that qualification."
+    },
+    {
+      "n": 25,
+      "where": "Cost and licensing",
+      "type": "licensing",
+      "claim": "Microsoft 365 Copilot (Basic) users do not have the Copilot add-on but can use Copilot in Word, Excel, PowerPoint and OneNote.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/plan/copilot-overview",
+      "quote": "You **don't** have the Microsoft 365 Copilot add-on license but **can** use Copilot in Word, Excel, PowerPoint, and OneNote.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 26,
+      "where": "front matter: licensing.notes; Cost and licensing; Open questions",
+      "type": "absence",
+      "claim": "Whether Microsoft 365 Copilot (Basic) users receive this specific PowerPoint Live feature is not published.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: '\"PowerPoint Live\" \"slide selection\" license price meter Basic'; '\"PowerPoint Live\" \"Copilot\" \"license\"'. Opened release notes, service description, overview, requirements and license options; no Basic entitlement statement for slide explanations found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 27,
+      "where": "Cost and licensing: Meter; rationale: cost",
+      "type": "absence",
+      "claim": "No meter or separate price is published for this particular feature.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: '\"PowerPoint Live\" \"slide selection\" license price meter Basic'; '\"PowerPoint Live\" \"Copilot\" \"price\"'. Opened release notes, service description, overview, requirements and license options; no feature-specific meter or separate price found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 28,
+      "where": "Scope: Prerequisite; Governance guidance",
+      "type": "applicability",
+      "claim": "This capability requires a PowerPoint Live session, whose presenter must be allowed to share PowerPoint presentations by the relevant meeting policy.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/meeting-policies-content-sharing",
+      "quote": "This setting controls whether the user can share PowerPoint presentations in a meeting. Amanda can't share PowerPoint presentations in meetings even if she's the meeting organizer.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 29,
+      "where": "controls[0].ui; Governance controls table; Governance guidance",
+      "type": "admin-path",
+      "claim": "The Teams admin center route is Meetings > Meeting policies > policy > Content sharing > PowerPoint Live.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/meeting-policies-content-sharing",
+      "quote": "go to **Meetings** > **Meeting policies**. Select the policy that you want to edit. Go to the **Content sharing** section. Select the settings you want to use. These settings are described in the Screen sharing mode, PowerPoint Live, Whiteboard, Live share, and Shared notes sections",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 30,
+      "where": "controls[0].api; Governance controls table",
+      "type": "command",
+      "claim": "Set-CsTeamsMeetingPolicy -Identity <policy> -AllowPowerPointSharing $false disables PowerPoint sharing for the identified policy.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmeetingpolicy",
+      "quote": "Set-CsTeamsMeetingPolicy [[-Identity] <XdsIdentity>] ... [-AllowPowerPointSharing <Boolean>]\nDetermines whether Powerpoint sharing is allowed in a user's meetings. Set this to TRUE to allow. Set this to FALSE to prohibit.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 31,
+      "where": "controls[0].note; Governance controls",
+      "type": "applicability",
+      "claim": "PowerPoint Live sharing is a per-user policy governing the presenter.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/meeting-policies-content-sharing",
+      "quote": "This is a per-user policy. This setting controls whether the user can share PowerPoint presentations in a meeting.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 32,
+      "where": "controls[0].note; Governance controls",
+      "type": "behaviour",
+      "claim": "A user blocked from sharing PowerPoint presentations can still view presentations shared by others.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/meeting-policies-content-sharing",
+      "quote": "Amanda can view the PowerPoint presentations shared by others in the meeting, even though she can't share PowerPoint presentations.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 33,
+      "where": "controls[0].note; Governance controls",
+      "type": "applicability",
+      "claim": "Anonymous, guest and external-access participants inherit the organiser's PowerPoint Live sharing policy.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/meeting-policies-content-sharing",
+      "quote": "External participants, including anonymous, guest, and external access users, inherit the policy of the meeting organizer.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 34,
+      "where": "controls[0].note; Why it matters; Governance controls",
+      "type": "applicability",
+      "claim": "The PowerPoint Live sharing setting controls sharing presentations rather than configuring Copilot itself.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/meeting-policies-content-sharing",
+      "quote": "This setting controls whether the user can share PowerPoint presentations in a meeting.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 35,
+      "where": "controls[1].ui; Governance controls table",
+      "type": "admin-path",
+      "claim": "Group Policy Management exposes Allow the use of connected experiences in Office that analyze content under User Configuration > Policies > Administrative Templates > Microsoft Office 2016 > Privacy > Trust Center.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/privacy/manage-privacy-controls",
+      "quote": "If you’re using the Group Policy Management tool, all these policy settings are located under User Configuration\\Policies\\Administrative Templates\\Microsoft Office 2016\\Privacy\\Trust Center.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 36,
+      "where": "controls[1].api; Governance controls table",
+      "type": "command",
+      "claim": "Setting usercontentdisabled to 2 under HKEY_CURRENT_USER\\Software\\Policies\\Microsoft\\office\\16.0\\common\\privacy disables connected experiences that analyse content.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/privacy/manage-privacy-controls",
+      "quote": "Allow the use of connected experiences in Office that analyze content | UserContentDisabled | 1=Enabled  2=Disabled\n[HKEY_CURRENT_USER\\Software\\Policies\\Microsoft\\office\\16.0\\common\\privacy]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 37,
+      "where": "controls[1].note; Why it matters; Governance controls",
+      "type": "applicability",
+      "claim": "Turning off connected experiences that analyse content makes Copilot unavailable in Excel, OneNote, Outlook, PowerPoint and Word.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/plan/microsoft-365-copilot-privacy",
+      "quote": "Microsoft Copilot features won't be available to your users in the following apps: Excel; OneNote; Outlook; PowerPoint; Word. This applies to when you're running the most current version of these apps on Windows, Mac, iOS, or Android devices.",
+      "severity": "minor",
+      "fix": "Add the qualification 'when running the most current version of these apps on Windows, Mac, iOS or Android devices' to the Copilot-unavailability statement in controls[1].note, its rendered table note and the Governance controls paragraph."
+    },
+    {
+      "n": 38,
+      "where": "controls[1].governs; Governance controls",
+      "type": "applicability",
+      "claim": "The analyse-content policy also governs other connected experiences of that class, including PowerPoint Designer and Translator.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/privacy/manage-privacy-controls",
+      "quote": "For example, PowerPoint Designer or Translator. ... You can use the Allow the use of connected experiences in Office that analyze content policy setting to control whether these types of connected experiences are available to your users.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 39,
+      "where": "controls[1].note; Governance controls",
+      "type": "behaviour",
+      "claim": "The privacy policy can also be configured through Cloud Policy or directly in the registry.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/privacy/manage-privacy-controls",
+      "quote": "These policy settings can be implemented by using either Group Policy or Cloud Policy. ... Some admins prefer to change settings directly in the registry, for example by using a script, instead of by using Group Policy or Cloud Policy.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 40,
+      "where": "Governance controls",
+      "type": "absence",
+      "claim": "The cited privacy page's affected-app list does not name Teams.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/plan/microsoft-365-copilot-privacy",
+      "quote": "Microsoft Copilot features won't be available to your users in the following apps:\n- Excel\n- OneNote\n- Outlook\n- PowerPoint\n- Word",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 41,
+      "where": "controls[1].note; Governance controls; Open questions",
+      "type": "absence",
+      "claim": "Microsoft does not specify whether the Office connected-experiences policy reaches the PowerPoint Live attendee viewer.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: '\"PowerPoint Live\" Copilot explanations presenter private permissions organizational data connected experiences'. Read privacy controls, Copilot privacy, requirements and release notes; they list Office apps but do not identify the attendee viewer as covered.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 42,
+      "where": "front matter: cost; rationale: cost",
+      "type": "consistency",
+      "claim": "The low cost rating is consistent with the page's documented licensing costs.",
+      "status": "contradicted",
+      "source": "page",
+      "quote": "cost: \"low\"\nlicensing:\n  model: \"add-on\"\ncost: Low. ... the cost is the Copilot licence itself plus time to tell presenters and attendees.",
+      "severity": "blocker",
+      "fix": "Set cost to 'medium': the standard reserves 'low' for indirect cost only and assigns add-on licences for a subset of users to 'medium'. Replace the cost rationale with: 'Medium. Budget for Copilot licensing for intended attendees who are not already entitled, plus presenter and attendee communications; entitlement for Microsoft 365 Copilot (Basic) users is not yet published.'"
+    }
+  ],
+  "precheck": {
+    "at": "2026-12-03T09:48:24.742Z",
+    "summary": {
+      "links": 10,
+      "unreachable": 0,
+      "uiPaths": 2,
+      "uiPathsWithMissingWords": 0,
+      "apiCalls": 2,
+      "apiCallsNotOnPage": 1,
+      "roadmapDrift": 0
+    },
+    "linkChecks": [
+      {
+        "url": "https://www.microsoft.com/microsoft-365/roadmap?id=557256",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoft-365/copilot/release-notes",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/office365/servicedescriptions/office-365-platform-service-description/microsoft-365-copilot",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/copilot/plan/copilot-overview",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/copilot/plan/microsoft-copilot-requirements",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/copilot/plan/microsoft-365-copilot-privacy",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/copilot/implement/configure-copilot-admin-center",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoftteams/meeting-policies-content-sharing",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmeetingpolicy",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoft-365-apps/privacy/manage-privacy-controls",
+        "ok": true,
+        "status": 200
+      }
+    ],
+    "controlChecks": [
+      {
+        "index": 0,
+        "side": "ui",
+        "governs": "Whether a user can share presentations through PowerPoint Live, where attendees use this feature",
+        "docs": "https://learn.microsoft.com/microsoftteams/meeting-policies-content-sharing",
+        "reachable": true,
+        "segments": [
+          "Meetings",
+          "Meeting policies",
+          "Content sharing",
+          "PowerPoint Live"
+        ],
+        "missing": []
+      },
+      {
+        "index": 0,
+        "side": "api",
+        "governs": "Whether a user can share presentations through PowerPoint Live, where attendees use this feature",
+        "docs": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmeetingpolicy",
+        "reachable": true,
+        "token": "Set-CsTeamsMeetingPolicy",
+        "found": true
+      },
+      {
+        "index": 1,
+        "side": "ui",
+        "governs": "Whether Copilot and other connected experiences that analyse content run in the Office apps",
+        "docs": "https://learn.microsoft.com/microsoft-365-apps/privacy/manage-privacy-controls",
+        "reachable": true,
+        "segments": [
+          "User Configuration",
+          "Policies",
+          "Administrative Templates",
+          "Microsoft Office 2016",
+          "Privacy",
+          "Trust Center",
+          "Allow the use of connected experiences in Office that analyze content"
+        ],
+        "missing": []
+      },
+      {
+        "index": 1,
+        "side": "api",
+        "governs": "Whether Copilot and other connected experiences that analyse content run in the Office apps",
+        "docs": "https://learn.microsoft.com/microsoft-365-apps/privacy/manage-privacy-controls",
+        "reachable": true,
+        "token": "Registry: HKEY_CURRENT_USER\\Software\\Policies\\Microsoft\\office\\16.0\\common\\privacy",
+        "found": false
+      }
+    ],
+    "roadmapDrift": []
+  },
+  "history": []
+}

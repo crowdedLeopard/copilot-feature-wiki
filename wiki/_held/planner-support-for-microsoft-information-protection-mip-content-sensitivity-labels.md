@@ -52,7 +52,7 @@ sources:
   - title: "Which sensitivity labels exist and their encryption and marking settings (PowerShell)"
     url: "https://learn.microsoft.com/powershell/module/exchangepowershell/set-label"
     kind: "learn"
-  - title: "Which users and groups receive published sensitivity labels (PowerShell)"
+  - title: "Which sensitivity labels are included in a publishing policy (PowerShell)"
     url: "https://learn.microsoft.com/powershell/module/exchangepowershell/set-labelpolicy"
     kind: "learn"
   - title: "Sensitivity label assigned to a roster-contained plan (Microsoft Graph)"
@@ -72,7 +72,7 @@ controls:
       call: "Set-Label -Identity <label> -EncryptionEnabled $true"
       docs: "https://learn.microsoft.com/powershell/module/exchangepowershell/set-label"
     note: "General label control. Watermarks are set with -ApplyWaterMarkingEnabled. Not confirmed to govern Planner. The UI route is for the modern label scheme; in the classic label scheme, select + Create a label on the Sensitivity labels page."
-  - governs: "Which users and groups receive published sensitivity labels"
+  - governs: "Which sensitivity labels are included in a publishing policy"
     scope: "group"
     ui:
       surface: "Microsoft Purview portal"
@@ -108,19 +108,23 @@ changes:
     note: "Qualified the label-creation path in the controls table: it is the modern label scheme route; in the classic scheme, admins select + Create a label on the Sensitivity labels page."
   - date: "2026-12-03"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 2 of 73 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 3
+  - date: "2026-12-03"
+    note: "Corrected the publishing-policy row to say Set-LabelPolicy -AddLabels sets which labels a policy includes, and removed the open question on auditing, since Microsoft documents audit records for Planner plan sensitivity label events."
+  - date: "2026-12-03"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 3 of 69 statements contradicted, 0 unconfirmed; taken offline until corrected"
+version: 4
 verification:
   status: "held"
   date: "2026-12-03"
-  version: 3
+  version: 4
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 73
-  confirmed: 71
+  claims: 69
+  confirmed: 66
   unconfirmed: 0
-  contradicted: 2
-  attempts: 3
-  hash: "5e72cd489777e9536dc53b87ffa27bdc"
+  contradicted: 3
+  attempts: 4
+  hash: "ec49d7cbe23b6f9dcc8e055952fb5bcc"
 ---
 
 ## What's changing
@@ -196,7 +200,7 @@ No Planner-specific licence, meter or charge for content labels is published at 
 <thead><tr><th>Control</th><th>Admin UI</th><th>API and automation</th></tr></thead>
 <tbody>
 <tr><td data-label="Control"><strong>Which sensitivity labels exist and their encryption and marking settings</strong><br><small>Tenant</small><br><small class="controls__note">General label control. Watermarks are set with -ApplyWaterMarkingEnabled. Not confirmed to govern Planner. The UI route is for the modern label scheme; in the classic label scheme, select + Create a label on the Sensitivity labels page.</small></td><td data-label="Admin UI"><strong>Microsoft Purview portal</strong><br>Solutions › Information Protection › Sensitivity labels › + Create › Label <a href="https://learn.microsoft.com/purview/create-sensitivity-labels" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-Label -Identity &lt;label&gt; -EncryptionEnabled $true</code> <a href="https://learn.microsoft.com/powershell/module/exchangepowershell/set-label" rel="noopener" class="controls__docs">Learn</a></td></tr>
-<tr><td data-label="Control"><strong>Which users and groups receive published sensitivity labels</strong><br><small>Group</small><br><small class="controls__note">General label publishing control; whether Planner reads label policies the same way as Office apps is not documented.</small></td><td data-label="Admin UI"><strong>Microsoft Purview portal</strong><br>Solutions › Information Protection › Publishing policies › Publish label <a href="https://learn.microsoft.com/purview/create-sensitivity-labels" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-LabelPolicy -Identity &lt;policy&gt; -AddLabels &lt;labels&gt;</code> <a href="https://learn.microsoft.com/powershell/module/exchangepowershell/set-labelpolicy" rel="noopener" class="controls__docs">Learn</a></td></tr>
+<tr><td data-label="Control"><strong>Which sensitivity labels are included in a publishing policy</strong><br><small>Group</small><br><small class="controls__note">General label publishing control; whether Planner reads label policies the same way as Office apps is not documented.</small></td><td data-label="Admin UI"><strong>Microsoft Purview portal</strong><br>Solutions › Information Protection › Publishing policies › Publish label <a href="https://learn.microsoft.com/purview/create-sensitivity-labels" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-LabelPolicy -Identity &lt;policy&gt; -AddLabels &lt;labels&gt;</code> <a href="https://learn.microsoft.com/powershell/module/exchangepowershell/set-labelpolicy" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Sensitivity label assigned to a roster-contained plan</strong><br><small class="controls__note">Beta. The request body sets sensitivityLabelId and assignmentMethod. Delegated work or school access needs Tasks.ReadWrite; application access needs Tasks.ReadWrite.All. Not stated to be this roadmap feature's mechanism.</small></td><td data-label="Admin UI"><em class="controls__gap">Not yet documented</em></td><td data-label="API and automation"><strong>Microsoft Graph</strong><br><code>POST /beta/planner/rosters/{rosterId}/assignSensitivityLabel</code> <a href="https://learn.microsoft.com/graph/api/plannerroster-assignsensitivitylabel?view=graph-rest-beta" rel="noopener" class="controls__docs">Learn</a></td></tr>
 </tbody>
 </table>
@@ -209,7 +213,7 @@ Microsoft documents no Planner-specific setting for content labels at the time o
 - Which plan types (basic, premium, group, roster) and which plan elements (notes, checklists, attachments, comments) does a label protect?
 - Which label scope must a label have to appear in Planner, and do default or mandatory labels from existing label policies apply to new plans?
 - Is there a Planner-level setting to turn content labels on or off separately from label policies? Watch Message center.
-- Which licence do Planner users need to apply a label to a plan, and are label changes on plans recorded in the audit log?
+- Which licence do Planner users need to apply a label to a plan?
 
 <!-- rationale
 risk: Low. This is a protection, not new data access; Microsoft has not stated what happens on arrival, and no source says existing plans change until a label is applied.
@@ -220,6 +224,9 @@ impact: Low. People notice only on plans that carry a label with protection sett
 <!-- verifier-findings (2026-12-03, held; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] controls[1].api; Governance controls table / command: Set-LabelPolicy -Identity <policy> -AddLabels <labels> sets which users and groups receive published sensitivity labels. | Found: The AddLabels parameter specifies the sensitivity labels that you want to add to the policy. | Fix: Keep the call but change controls[1].governs and its rendered table heading to 'Which sensitivity labels are included in a publishing policy'. -AddLabels changes the policy's label list, not its recipient selection; the governance checklist's instruction to add labels to a policy remains correct. | Source: https://learn.microsoft.com/powershell/module/exchangepowershell/set-labelpolicy
-- [contradicted, blocker] Open questions: final bullet / absence: Whether Planner plan sensitivity-label changes are recorded in the audit log remains an open question. | Found: Represents an audit record for Planner plan sensitivity label events. This resource captures information about these activities as part of the Microsoft 365 unified audit log. | Fix: Remove 'and are label changes on plans recorded in the audit log?' from the final Open questions bullet, leaving 'Which licence do Planner users need to apply a label to a plan?' Microsoft documents Planner plan sensitivity-label audit records at https://learn.microsoft.com/graph/api/resources/security-plannerplansensitivitylabelauditrecord?view=graph-rest-1.0. | Source: https://learn.microsoft.com/graph/api/resources/security-plannerplansensitivitylabelauditrecord?view=graph-rest-1.0
+- [contradicted, blocker] summary; What's changing; Why it matters / absence: Microsoft Learn does not describe Planner content sensitivity labelling as of December 2026. | Found: This resource type is used to apply Microsoft Information Protection (MIP) sensitivity labels to plans in Microsoft Planner, enabling data governance and access control based on organizational policies. | Fix: Replace the blanket documentation-absence statements with 'Microsoft Graph beta documents content sensitivity label assignments for Planner plans; beta APIs are not supported for production applications.' Cite https://learn.microsoft.com/graph/api/resources/contentsensitivitylabelassignment?view=graph-rest-beta. Replace the claim that behaviour is known only from the roadmap with 'The roadmap describes encryption and watermarks; Graph beta getUsageRights documents evaluation of view, edit, print, copy and export rights against the plan label and requesting user's permissions.' Cite https://learn.microsoft.com/graph/api/plannerplan-getusagerights?view=graph-rest-beta. Retain the separately attributed Loop limitation. | Source: https://learn.microsoft.com/graph/api/resources/contentsensitivitylabelassignment?view=graph-rest-beta
+- [contradicted, blocker] controls[2].api; controls[2].governs; Governance controls table / command: POST /beta/planner/rosters/{rosterId}/assignSensitivityLabel sets the sensitivity label assigned to a roster-contained plan. | Found: Assign a sensitivity label to a plannerRoster object. | Fix: Keep the existing call and docs URL, but rename this row's governs text to 'Sensitivity label assigned to a Planner roster'. Add to its note: 'This labels the roster, not the plan contentSensitivityLabelAssignment.' The separate plan property is documented at https://learn.microsoft.com/graph/api/plannerplan-update?view=graph-rest-beta. Make the same target correction in the rendered table and in 'Microsoft Graph documents label assignment for roster-contained plans' in Risk assessment: say 'Microsoft Graph documents sensitivity label assignment to Planner rosters in beta'. Do not infer content protection from the roster operation. | Source: https://learn.microsoft.com/graph/api/plannerroster-assignsensitivitylabel?view=graph-rest-beta
+- [contradicted, blocker] Governance controls: opening sentence / absence: Microsoft documents no Planner-specific setting for content labels. | Found: The following table specifies the properties that can be updated. contentSensitivityLabelAssignment | contentSensitivityLabelAssignment | The sensitivity label assignment for the plan. Used to classify and protect the plan content based on organizational policies. | Fix: Replace the sentence with 'Microsoft Graph beta documents updating a plan's contentSensitivityLabelAssignment through PATCH /beta/planner/plans/{plan-id}; beta APIs are not supported for production applications.' Cite https://learn.microsoft.com/graph/api/plannerplan-update?view=graph-rest-beta. Do not equate this per-plan assignment with a tenant-wide enable/disable switch. | Source: https://learn.microsoft.com/graph/api/plannerplan-update?view=graph-rest-beta
+These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
+- [supported, minor] controls[1].ui; Governance controls table; Governance guidance / admin-path: The publishing control is at Microsoft Purview portal > Solutions > Information Protection > Publishing policies > Publish label. | Found: On the Label policies page, select Publish label to start the Create policy configuration. On the Choose sensitivity labels to publish page, select the Choose sensitivity labels to publish link. | Fix: For selecting labels in a new policy, extend the path to 'Solutions > Information Protection > Publishing policies > Publish label > Choose sensitivity labels to publish > Choose sensitivity labels to publish'. To match the checklist's instruction to add labels to an existing policy, instead use 'Solutions > Information Protection > Publishing policies > policy > Edit Policy > Choose sensitivity labels to publish > Choose sensitivity labels to publish'. The cited page documents both routes. | Source: https://learn.microsoft.com/purview/create-sensitivity-labels
 -->

@@ -3,7 +3,7 @@
   "roadmapId": 576395,
   "title": "Power Pages: OpenID Connect sign-in accepts encrypted ID tokens",
   "status": "verified-with-gaps",
-  "date": "2026-11-30",
+  "date": "2026-12-03",
   "version": 4,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
@@ -14,21 +14,21 @@
   "notes": [],
   "hold": null,
   "counts": {
-    "claims": 59,
-    "confirmed": 59,
+    "claims": 54,
+    "confirmed": 54,
     "unconfirmed": 0,
     "contradicted": 0,
     "blocker": 0,
     "major": 0,
-    "minor": 2
+    "minor": 1
   },
-  "summary": "The briefing passes: its roadmap facts, automatic enablement, existing controls and product-level licensing are supported. The provider-editing path needs minor completion, and a release-plan page gives a different route to authentication governance that should be acknowledged. Searches found no encryption-specific configuration documentation.",
+  "summary": "The briefing passes: its roadmap facts, automatic enablement, existing governance controls and product-level licensing are supported. The provider-editing path needs minor completion. The updated OpenID Connect articles document other authentication enhancements, but searches still found no encrypted-ID-token configuration guidance.",
   "claims": [
     {
       "n": 1,
-      "where": "title; summary; What's changing; Security & identity",
+      "where": "title; summary; What's changing; Risk assessment: Security & identity",
       "type": "record",
-      "claim": "The roadmap plans support for encrypted OpenID Connect ID tokens in addition to signed tokens.",
+      "claim": "Microsoft plans for Power Pages to accept encrypted OpenID Connect ID tokens in addition to signed tokens.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "This feature adds support for token-level encryption during authentication, allowing Power Pages to accept encrypted ID tokens in addition to signed tokens.",
@@ -37,9 +37,20 @@
     },
     {
       "n": 2,
-      "where": "What's changing; front matter: products",
+      "where": "front matter: products; Scope",
       "type": "record",
-      "claim": "The item belongs to Power Pages and is listed under design studio.",
+      "claim": "The roadmap product is Power Pages.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"products\": [\"Power Pages\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 3,
+      "where": "What's changing",
+      "type": "record",
+      "claim": "The roadmap lists the item under design studio.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "Power Pages: Design studio - Enhance OpenID Connect with encrypted token support",
@@ -47,32 +58,32 @@
       "fix": null
     },
     {
-      "n": 3,
-      "where": "What's changing; rationale: risk",
-      "type": "record",
-      "claim": "The roadmap says the feature improves compatibility with advanced identity providers.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "It ensures secure claim transmission, improves compatibility with advanced identity providers, and strengthens overall authentication security without changing existing sign-in flows.",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 4,
-      "where": "What's changing; Why it matters; rationale: risk and impact",
+      "where": "summary; What's changing; Why it matters",
       "type": "record",
-      "claim": "The roadmap says existing sign-in flows do not change.",
+      "claim": "The roadmap says the change improves compatibility with advanced identity providers.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "without changing existing sign-in flows",
+      "quote": "improves compatibility with advanced identity providers",
       "severity": null,
       "fix": null
     },
     {
       "n": 5,
+      "where": "What's changing; Why it matters; rationale: risk and impact",
+      "type": "record",
+      "claim": "The roadmap says existing sign-in flows do not change.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "strengthens overall authentication security without changing existing sign-in flows",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 6,
       "where": "front matter: defaultState; summary; What's changing; Scope",
       "type": "default",
-      "claim": "The feature is enabled automatically for end users, represented as defaultState on.",
+      "claim": "The feature is enabled automatically for end users, represented by defaultState on.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "Enabled for:\n\nEnabled for end users automatically",
@@ -80,7 +91,7 @@
       "fix": null
     },
     {
-      "n": 6,
+      "n": 7,
       "where": "front matter: status; What's changing; Open questions",
       "type": "record",
       "claim": "The roadmap status remains In development.",
@@ -91,7 +102,7 @@
       "fix": null
     },
     {
-      "n": 7,
+      "n": 8,
       "where": "front matter: targetDate; What's changing; Scope",
       "type": "record",
       "claim": "General availability is targeted for December CY2026.",
@@ -102,7 +113,7 @@
       "fix": null
     },
     {
-      "n": 8,
+      "n": 9,
       "where": "front matter: previewDate; What's changing; Scope; Open questions",
       "type": "record",
       "claim": "The preview target is August CY2026.",
@@ -113,10 +124,10 @@
       "fix": null
     },
     {
-      "n": 9,
+      "n": 10,
       "where": "front matter: releasePhase; Scope",
       "type": "record",
-      "claim": "The record lists General Availability and Preview release phases.",
+      "claim": "The release phases listed in the record are General Availability and Preview.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"releasePhase\": [\"General Availability\", \"Preview\"]",
@@ -124,7 +135,7 @@
       "fix": null
     },
     {
-      "n": 10,
+      "n": 11,
       "where": "front matter: clouds; What's changing; Scope",
       "type": "record",
       "claim": "Worldwide (Standard Multi-Tenant) is the only cloud listed in the record.",
@@ -135,7 +146,7 @@
       "fix": null
     },
     {
-      "n": 11,
+      "n": 12,
       "where": "front matter: platforms; What's changing; Scope",
       "type": "record",
       "claim": "The roadmap platform is Web.",
@@ -146,10 +157,10 @@
       "fix": null
     },
     {
-      "n": 12,
+      "n": 13,
       "where": "front matter: roadmapModified",
       "type": "record",
-      "claim": "The roadmap was modified at 2026-10-14T22:53:09.",
+      "claim": "The roadmap modification timestamp is 2026-10-14T22:53:09.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"modified\": \"2026-10-14T22:53:09\"",
@@ -157,18 +168,40 @@
       "fix": null
     },
     {
-      "n": 13,
+      "n": 14,
       "where": "What's changing; Open questions",
-      "type": "date",
-      "claim": "The August CY2026 preview target month has passed at the November 2026 check.",
+      "type": "record",
+      "claim": "The preview target month has passed while the supplied record still says In development.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"previewDate\": \"August CY2026\"",
+      "quote": "\"status\": \"In development\"; \"previewDate\": \"August CY2026\"",
       "severity": null,
       "fix": null
     },
     {
-      "n": 14,
+      "n": 15,
+      "where": "Risk assessment: Data exposure",
+      "type": "record",
+      "claim": "The roadmap says the feature ensures secure claim transmission.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "It ensures secure claim transmission",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 16,
+      "where": "Why it matters",
+      "type": "record",
+      "claim": "The roadmap identifies sensitive, external-facing applications as a use case.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "allows your organization to confidently use Power Pages for sensitive, external-facing applications",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 17,
       "where": "What's changing",
       "type": "behaviour",
       "claim": "An ID token is a security token used to verify a user's identity.",
@@ -179,98 +212,120 @@
       "fix": null
     },
     {
-      "n": 15,
+      "n": 18,
       "where": "What's changing",
       "type": "behaviour",
-      "claim": "An ID token carries user claims such as an email address.",
+      "claim": "ID tokens carry user claims such as an email address.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/power-pages/security/authentication/openid-provider",
-      "quote": "ID Token Claims – Basic user attributes like first name or email are in the token.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 16,
-      "where": "summary; What's changing; front matter: confidence",
-      "type": "absence",
-      "claim": "Microsoft Learn does not yet describe this encrypted-ID-token feature beyond the roadmap's account.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Power Pages OpenID Connect encrypted ID tokens encryption algorithms decryption keys configuration prerequisites licensing; \"Power Pages\" \"encrypted\" \"OpenID\". Read openid-provider, openid-settings and openid-faqs; no encrypted-ID-token feature description.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 17,
-      "where": "controls[2]; Governance controls; What's changing; rationale: risk",
-      "type": "absence",
-      "claim": "No UI switch or API setting for accepting encrypted ID tokens is documented.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Power Pages encrypted ID token site setting Dataverse Web API encryption support signed tokens. Read openid-provider, openid-settings, openid-faqs, external-auth-control, pac pages and Websites API operations; none documents an encrypted-token setting.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 18,
-      "where": "What's changing; Open questions",
-      "type": "absence",
-      "claim": "Microsoft has not documented which identity providers are supported specifically for encrypted ID tokens.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Power Pages OpenID Connect encrypted ID tokens encryption algorithms decryption keys configuration prerequisites licensing. Read openid-provider, openid-settings and openid-faqs; these describe general providers, not encrypted-token provider support.",
+      "source": "https://learn.microsoft.com/power-pages/security/authentication/openid-faqs",
+      "quote": "Power Pages requires a claim that represents the user's email address in the ID token. This claim must be named `email`, `emails`, or `upn`.",
       "severity": null,
       "fix": null
     },
     {
       "n": 19,
-      "where": "What's changing; Open questions",
-      "type": "absence",
-      "claim": "Accepted ID-token encryption algorithms are not documented for this feature.",
+      "where": "What's changing; Why it matters",
+      "type": "record",
+      "claim": "The roadmap's automatic-enablement statement does not specify whether provider encryption keys or settings need configuration.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: Power Pages OpenID Connect encrypted ID tokens encryption algorithms decryption keys configuration prerequisites licensing. Read openid-provider, openid-settings and openid-faqs; no ID-token encryption algorithms are specified.",
+      "source": "roadmap record",
+      "quote": "Enabled for:\n\nEnabled for end users automatically",
       "severity": null,
       "fix": null
     },
     {
       "n": 20,
-      "where": "What's changing; Security & identity; Open questions",
+      "where": "summary; What's changing; rationale: risk; front matter: confidence",
       "type": "absence",
-      "claim": "Microsoft has not documented where Power Pages holds the ID-token decryption key or which key sources it supports.",
+      "claim": "Microsoft Learn does not yet describe encrypted-ID-token support, leaving its feature-specific behaviour based on the roadmap.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Power Pages OpenID Connect encrypted ID tokens encryption algorithms decryption keys configuration prerequisites licensing. Read openid-provider and openid-faqs; private_key_jwt describes signing client assertions, not decrypting incoming ID tokens.",
+      "quote": "Searched: Power Pages encrypted ID tokens encryption decryption key algorithms OpenID Connect; read openid-provider, openid-faqs and openid-settings. Their new PKCE, UserInfo and private_key_jwt material does not document encrypted ID tokens.",
       "severity": null,
       "fix": null
     },
     {
       "n": 21,
-      "where": "Security & identity; Governance guidance: After rollout",
+      "where": "controls[2].ui and .api; What's changing; Governance controls; rationale: risk",
       "type": "absence",
-      "claim": "Responsibility for rotating the ID-token decryption key is not documented.",
+      "claim": "No encryption-specific acceptance switch, configuration location, UI path or automation call is documented.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Power Pages OpenID Connect encrypted ID tokens encryption algorithms decryption keys configuration prerequisites licensing. Read openid-provider, openid-settings and openid-faqs; no encrypted-ID-token key rotation responsibility is given.",
+      "quote": "Searched: Power Pages encrypted ID tokens encryption decryption key algorithms OpenID Connect; Power Pages encrypted signed tokens accept configuration. Read openid-provider, openid-faqs, openid-settings and pac pages; no encrypted-ID-token control found.",
       "severity": null,
       "fix": null
     },
     {
       "n": 22,
       "where": "What's changing",
-      "type": "record",
-      "claim": "The roadmap's automatic enablement statement does not specify whether makers or admins must configure provider encryption keys.",
+      "type": "absence",
+      "claim": "Providers supported specifically for encrypted-ID-token authentication are not documented.",
       "status": "supported",
-      "source": "roadmap record",
-      "quote": "Enabled for end users automatically",
+      "source": null,
+      "quote": "Searched: Power Pages encrypted ID tokens encryption decryption key algorithms OpenID Connect. Read openid-provider, openid-faqs and openid-settings; general OIDC providers are described, but no encrypted-token provider support list was found.",
       "severity": null,
       "fix": null
     },
     {
       "n": 23,
-      "where": "What's changing; Security & identity",
+      "where": "What's changing; Open questions",
+      "type": "absence",
+      "claim": "Accepted ID-token encryption algorithms are not documented.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Power Pages encrypted OpenIdConnect decryption algorithms key rotation. Read openid-provider, openid-faqs and openid-settings; no ID-token encryption algorithms found. Search results concerned unrelated Key Vault, SSL and signing-key operations.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 24,
+      "where": "What's changing; Risk assessment: Security & identity; Open questions",
+      "type": "absence",
+      "claim": "Where Power Pages holds the ID-token decryption key and which key sources it supports are not documented.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Power Pages encrypted OpenIdConnect decryption algorithms key rotation. Read openid-provider, openid-faqs and openid-settings; certificate configuration for private_key_jwt signs client assertions, not decrypts ID tokens.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 25,
+      "where": "Risk assessment: Security & identity; Governance guidance: After rollout",
+      "type": "absence",
+      "claim": "Responsibility for rotating the ID-token decryption key is not documented.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Power Pages encrypted OpenIdConnect decryption algorithms key rotation. Read openid-provider and openid-faqs; no ID-token decryption-key rotation owner found. Results about SSL certificate rotation and token signing keys do not establish this.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 26,
+      "where": "Risk assessment: Security & identity; Open questions",
+      "type": "absence",
+      "claim": "Whether a provider configured for encrypted tokens can still send signed-only tokens is not documented.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Power Pages encrypted signed tokens accept configuration. Read openid-provider, openid-faqs and openid-settings; none describes acceptance or rejection of signed-only tokens after encryption configuration.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 27,
+      "where": "Risk assessment: Data exposure; rationale: risk",
+      "type": "absence",
+      "claim": "Learn does not identify new claim or site-data access caused specifically by encrypted-ID-token support.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Power Pages encrypted ID prerequisites roles claims data. Read openid-provider, openid-faqs and openid-settings; claims mapping and UserInfo are documented, but no encrypted-ID-token-specific data-access change was found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 28,
+      "where": "What's changing; Risk assessment: Security & identity",
       "type": "behaviour",
-      "claim": "The OpenID Connect FAQ requires a public JWKS URI endpoint supplying public keys for verification of ID-token signatures.",
+      "claim": "The OpenID Connect FAQ requires a public JWKS URI endpoint supplying keys to verify the ID-token signature.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-pages/security/authentication/openid-faqs",
       "quote": "Power Pages also requires the identity provider to provide a public JWKS URI endpoint where the public keys are available to verify the signature of the ID token.",
@@ -278,43 +333,10 @@
       "fix": null
     },
     {
-      "n": 24,
-      "where": "Why it matters",
-      "type": "record",
-      "claim": "The roadmap identifies sensitive external-facing applications as a scenario for this feature.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "This helps you expand into high-trust scenarios and allows your organization to confidently use Power Pages for sensitive, external-facing applications.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 25,
-      "where": "Risk assessment: Data exposure",
-      "type": "record",
-      "claim": "The roadmap says the change ensures secure claim transmission.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "It ensures secure claim transmission",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 26,
-      "where": "Risk assessment: Data exposure; rationale: risk",
-      "type": "absence",
-      "claim": "Learn does not document new data access or which claims and site data this encrypted-token change affects.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Power Pages encrypted ID token site setting Dataverse Web API encryption support signed tokens. Read openid-provider, openid-settings and openid-faqs; no feature-specific description of affected claims, site data or new data access.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 27,
-      "where": "Risk assessment: Data exposure; controls[1].note",
+      "n": 29,
+      "where": "Risk assessment: Data exposure; controls[1].governs; Governance guidance: After rollout",
       "type": "behaviour",
-      "claim": "Registration claims mapping maps provider claims to contact attributes.",
+      "claim": "Registration claims mapping can map provider claims to contact attributes.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-pages/security/authentication/openid-settings",
       "quote": "Set the Registration claims mapping additional site setting; for example, firstname=given_name,lastname=family_name. ... Claims mapping supports only text (string) and boolean contact attributes.",
@@ -322,10 +344,10 @@
       "fix": null
     },
     {
-      "n": 28,
-      "where": "Risk assessment: Data exposure; controls[1].note",
+      "n": 30,
+      "where": "Risk assessment: Data exposure; controls[1].governs; Governance guidance: After rollout",
       "type": "behaviour",
-      "claim": "Login claims mapping maps provider claims to contact attributes.",
+      "claim": "Login claims mapping can map provider claims to contact attributes.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-pages/security/authentication/openid-settings",
       "quote": "Set the Login claims mapping additional site setting; for example, firstname=given_name,lastname=family_name. ... Claims mapping supports only text (string) and boolean contact attributes.",
@@ -333,32 +355,10 @@
       "fix": null
     },
     {
-      "n": 29,
-      "where": "Security & identity; Open questions",
-      "type": "absence",
-      "claim": "How a site configured for encrypted tokens treats signed-only tokens from the same provider is not documented.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Power Pages encrypted ID token site setting Dataverse Web API encryption support signed tokens; \"Power Pages\" \"encrypted\" \"OpenID\". Read openid-provider, openid-settings and openid-faqs; no encrypted-provider signed-only acceptance policy.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 30,
-      "where": "Risk assessment: Autonomy & actions",
-      "type": "record",
-      "claim": "The roadmap describes an authentication change rather than an agent or automated-action capability.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "This feature adds support for token-level encryption during authentication, allowing Power Pages to accept encrypted ID tokens in addition to signed tokens.",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 31,
       "where": "Risk assessment: Change & support; Governance guidance: At rollout",
       "type": "behaviour",
-      "claim": "Changes to site authentication settings might take a few minutes to appear.",
+      "claim": "Authentication-setting changes might take a few minutes to appear on the site.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-pages/security/authentication/openid-provider",
       "quote": "Changes to your site's authentication settings might take a few minutes to be reflected on the site.",
@@ -367,42 +367,9 @@
     },
     {
       "n": 32,
-      "where": "controls[0].ui; Governance controls: first row",
-      "type": "admin-path",
-      "claim": "OpenID Connect governance is reached in Power Platform admin center through Manage > Products > Power Pages > Settings > Authentication > OpenID Connect > environment > Manage > site preference.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/power-pages/security/external-auth-control",
-      "quote": "In the left navigation pane, select Manage. Under Products, select Power Pages. Select the Settings tab. ... Under Authentication, select the authentication option you want to manage. Select an environment, and then select Manage.",
-      "severity": "minor",
-      "fix": "Keep the documented control path. Add to the governance notes: 'The release-plan page gives a different route, Manage > Power Pages > Governance settings > Authentication providers; this briefing uses the Settings > Authentication route documented in the authentication governance article.' Cite https://learn.microsoft.com/power-platform/release-plan/2025wave2/power-pages/manage-external-authentication-provider-governance."
-    },
-    {
-      "n": 33,
-      "where": "controls[0].api; Governance controls",
-      "type": "absence",
-      "claim": "No script or API for setting OpenID Connect authentication governance is documented.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Power Pages authentication governance OpenID Connect Power Platform API PowerShell pac admin block protocol environment; \"pac admin\" \"authentication\" Power Pages governance. Read external-auth-control, pac pages, pac power-pages and Websites API; no protocol-governance setter.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 34,
-      "where": "controls[0].note; Governance controls",
-      "type": "behaviour",
-      "claim": "Authentication protocol governance controls are prerelease.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/power-pages/security/external-auth-control",
-      "quote": "Authentication protocols (preview)\n\n[This section is prerelease documentation and is subject to change.]",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 35,
-      "where": "controls[0].governs; Governance guidance: Before rollout; Governance controls",
+      "where": "controls[0].governs and note; Governance guidance: Before rollout; Governance controls",
       "type": "applicability",
-      "claim": "The OpenID Connect protocol control governs whether makers can configure OpenID Connect providers on targeted sites.",
+      "claim": "The OpenID Connect governance control determines whether makers can configure OpenID Connect identity providers.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-pages/security/external-auth-control",
       "quote": "Each protocol control determines whether makers can configure identity providers that use that protocol on the targeted sites. ... OpenID Connect (OIDC) identity providers, including Microsoft Entra External ID.",
@@ -410,10 +377,98 @@
       "fix": null
     },
     {
+      "n": 33,
+      "where": "controls[0].note; Governance controls",
+      "type": "availability",
+      "claim": "The authentication protocol governance controls are prerelease.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-pages/security/external-auth-control",
+      "quote": "Authentication protocols (preview)\n\n[This section is prerelease documentation and is subject to change.]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 34,
+      "where": "controls[0].scope and note; Governance controls",
+      "type": "applicability",
+      "claim": "Authentication governance is configured by environment with targeting of sites within it.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-pages/security/external-auth-control",
+      "quote": "Select an environment, and then select Manage. ... Choose the sites where makers can configure the authentication option.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 35,
+      "where": "controls[0].ui; Governance controls: first row",
+      "type": "admin-path",
+      "claim": "The OpenID Connect control is reached in Power Platform admin center through Manage > Products > Power Pages > Settings > Authentication > OpenID Connect > environment > Manage > site preference.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-pages/security/external-auth-control",
+      "quote": "In the left navigation pane, select Manage. ... Under Products, select Power Pages. ... Select the Settings tab. ... Under Authentication, select the authentication option you want to manage. ... Select an environment, and then select Manage.",
+      "severity": null,
+      "fix": null
+    },
+    {
       "n": 36,
+      "where": "controls[0].api; Governance controls: first row and closing prose",
+      "type": "absence",
+      "claim": "A script or API operation for the OpenID Connect authentication governance setting is not documented.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Power Pages authentication governance OpenID Connect PowerShell API block protocol; Power Pages authentication governance API PowerShell OpenIDConnect environment settings. Read external-auth-control and pac pages; no operation for this governance control found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 37,
+      "where": "controls[1].ui; Governance controls: second row; Governance guidance: Before rollout",
+      "type": "admin-path",
+      "claim": "Provider claims mappings are reached in design studio through Security > Identity providers > provider > Edit configuration > Registration claims mapping / Login claims mapping.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-pages/security/authentication/openid-provider",
+      "quote": "Additional settings in Power Pages ... Registration claims mapping and Login claims mapping",
+      "severity": "minor",
+      "fix": "Replace controls[1].ui.path and its rendered path with 'Security > Manage > Identity providers > provider > More Commands (...) > Edit configuration > Additional settings > Registration claims mapping / Login claims mapping'. The already-cited https://learn.microsoft.com/power-pages/security/authentication/configure-site documents Manage and More Commands; the provider article documents the additional settings. Use 'Security > Manage > Identity providers' in the inventory checklist too."
+    },
+    {
+      "n": 38,
+      "where": "controls[1].api; Governance controls: second row",
+      "type": "command",
+      "claim": "pac pages upload --path \"<site-folder>\" --modelVersion 2 uploads prepared website configuration.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/developer/cli/reference/pages#pac-pages-upload",
+      "quote": "Upload Power Pages website content to current Dataverse environment. ... pac pages upload --path \"C:\\portals\\starter-portal\" --modelVersion 2",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 39,
+      "where": "controls[1].note; Governance controls",
+      "type": "behaviour",
+      "claim": "The CLI upload reads prepared website configuration from a local folder.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/developer/cli/reference/pages#pac-pages-upload",
+      "quote": "--path -p\n\nPath from where the Power Pages website content is uploaded.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 40,
+      "where": "controls[1].note; Governance controls",
+      "type": "behaviour",
+      "claim": "Power Platform CLI website configuration deployment includes site settings such as provider settings.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-pages/configure/power-platform-cli",
+      "quote": "Supported tables ... adx_sitesetting ... adx_name: Authentication/OpenAuth/Facebook/AppId",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 41,
       "where": "Risk assessment: Change & support; Governance controls",
       "type": "behaviour",
-      "claim": "Blocking OpenID Connect through authentication governance prevents users signing in through that protocol.",
+      "claim": "Blocking OpenID Connect through authentication governance prevents sign-in through that protocol.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-pages/security/external-auth-control",
       "quote": "When a governance setting that blocks an authentication option takes effect, users can no longer sign in or register by using that authentication option.",
@@ -421,101 +476,46 @@
       "fix": null
     },
     {
-      "n": 37,
-      "where": "Governance controls",
-      "type": "behaviour",
-      "claim": "A site preference can allow configuration on all sites in an environment.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/power-pages/security/external-auth-control",
-      "quote": "All sites in this environment | Makers can configure the authentication option for every site in the environment.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 38,
-      "where": "Governance controls",
-      "type": "behaviour",
-      "claim": "A site preference can allow configuration on all sites except specific sites.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/power-pages/security/external-auth-control",
-      "quote": "All sites except specific sites | Makers can configure the option for every site except the sites you select.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 39,
-      "where": "Governance controls",
-      "type": "behaviour",
-      "claim": "A site preference can allow configuration only on specific sites.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/power-pages/security/external-auth-control",
-      "quote": "Specific sites | Makers can configure the option only for the sites you select.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 40,
-      "where": "Governance controls",
-      "type": "behaviour",
-      "claim": "A site preference can disallow configuration on every site in an environment.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/power-pages/security/external-auth-control",
-      "quote": "None of the sites in this environment | Makers can't configure the option for any site in the environment.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 41,
-      "where": "controls[1].ui; Governance controls: second row",
-      "type": "admin-path",
-      "claim": "Existing provider claims mappings are reached through Security > Identity providers > provider > Edit configuration > Registration claims mapping / Login claims mapping.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/power-pages/security/authentication/openid-provider",
-      "quote": "Additional settings in Power Pages ... Registration claims mapping and Login claims mapping",
-      "severity": "minor",
-      "fix": "Replace controls[1].ui.path and the rendered path with 'Security > Manage > Identity providers > provider > More Commands (...) > Edit configuration > Additional settings > Registration claims mapping / Login claims mapping'. The already-cited https://learn.microsoft.com/power-pages/security/authentication/configure-site documents Manage and the editing route; the provider article documents the additional-setting labels."
-    },
-    {
       "n": 42,
-      "where": "controls[1].api; Governance controls: second row",
-      "type": "command",
-      "claim": "pac pages upload --path \"<site-folder>\" --modelVersion 2 uploads prepared site configuration to Dataverse.",
+      "where": "Governance controls",
+      "type": "behaviour",
+      "claim": "Site targeting offers all sites, all sites except specific sites, specific sites, or none of the sites in the environment.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/power-platform/developer/cli/reference/pages#pac-pages-upload",
-      "quote": "Upload Power Pages website content to current Dataverse environment.\n\npac pages upload --path \"C:\\portals\\starter-portal\" --modelVersion 2",
+      "source": "https://learn.microsoft.com/power-pages/security/external-auth-control",
+      "quote": "All sites in this environment ... All sites except specific sites ... Specific sites ... None of the sites in this environment",
       "severity": null,
       "fix": null
     },
     {
       "n": 43,
-      "where": "controls[1].note; Governance controls",
-      "type": "behaviour",
-      "claim": "CLI website-configuration uploads can include site settings such as identity-provider settings.",
+      "where": "front matter: licensing.model and notes; Cost and licensing; rationale: cost",
+      "type": "licensing",
+      "claim": "The new authentication option is covered by Power Pages product-level licensing, represented as included rather than a separately documented add-on.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/power-pages/configure/power-platform-cli",
-      "quote": "once all customizations or changes are saved, you can upload the website configuration back to Microsoft Dataverse. ... Supported tables ... adx_sitesetting",
+      "source": "https://learn.microsoft.com/power-platform/admin/powerapps-flow-licensing-faq",
+      "quote": "Power Pages (formerly Power Apps portals) licensing is capacity based ... Authenticated users are users who obtain secure access to a website by logging in through an authentication provider.",
       "severity": null,
       "fix": null
     },
     {
       "n": 44,
-      "where": "controls[1].note; Governance controls",
-      "type": "absence",
-      "claim": "The documented provider settings and CLI upload operation do not expose an encryption-specific switch.",
+      "where": "front matter: licensing.notes; Cost and licensing",
+      "type": "licensing",
+      "claim": "The Authenticated user capacity subscription licenses anticipated unique authenticated users accessing a website during a month.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: Power Pages encrypted ID token site setting Dataverse Web API encryption support signed tokens. Read all settings in openid-provider and openid-settings, plus pac pages upload parameters; no encrypted-ID-token option.",
+      "source": "https://learn.microsoft.com/power-platform/admin/powerapps-flow-licensing-faq",
+      "quote": "The Authenticated user capacity subscription license can be purchased for the anticipated number of unique, authenticated users. For example, employees (internal) or non-employees (external) accessing a website during a month.",
       "severity": null,
       "fix": null
     },
     {
       "n": 45,
-      "where": "front matter: licensing.model; licensing.notes; rationale: cost",
+      "where": "front matter: licensing.notes; Cost and licensing",
       "type": "licensing",
-      "claim": "Included represents this new authentication option within Power Pages' existing product-level licensing, not a separately documented entitlement.",
+      "claim": "The Authenticated user pay-as-you-go meter measures unique authenticated users per website per month.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-platform/admin/powerapps-flow-licensing-faq",
-      "quote": "Authenticated users are users who obtain secure access to a website by logging in through an authentication provider.",
+      "quote": "Meter Definition: Power Pages Authenticated user pay-as-you-go meter: A measure of the number of unique authenticated users per website per month.",
       "severity": null,
       "fix": null
     },
@@ -523,81 +523,48 @@
       "n": 46,
       "where": "Cost and licensing",
       "type": "licensing",
-      "claim": "Power Pages licensing is capacity based.",
+      "claim": "Power Pages also licenses anonymous users per website per month.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-platform/admin/powerapps-flow-licensing-faq",
-      "quote": "Power Pages (formerly Power Apps portals) licensing is capacity based and offers two types of capacities based on user type",
+      "quote": "Power Pages (formerly Power Apps portals) licensing is capacity based and offers two types of capacities based on user type: Authenticated users per website/month and Anonymous users per website/month.",
       "severity": null,
       "fix": null
     },
     {
       "n": 47,
-      "where": "Cost and licensing",
-      "type": "licensing",
-      "claim": "Authenticated user capacity is measured per website per month.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/power-platform/admin/powerapps-flow-licensing-faq",
-      "quote": "Authenticated users per website/month",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 48,
-      "where": "Cost and licensing",
-      "type": "licensing",
-      "claim": "Anonymous user capacity is measured per website per month.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/power-platform/admin/powerapps-flow-licensing-faq",
-      "quote": "Anonymous users per website/month",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 49,
-      "where": "front matter: licensing.notes; Cost and licensing",
-      "type": "licensing",
-      "claim": "Authenticated user capacity subscription licensing covers authenticated website access.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/power-platform/admin/powerapps-flow-licensing-faq",
-      "quote": "The Authenticated user capacity subscription license can be purchased for the anticipated number of unique, authenticated users.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 50,
-      "where": "front matter: licensing.notes; Cost and licensing",
-      "type": "cost",
-      "claim": "The Authenticated user pay-as-you-go meter covers authenticated website access.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/power-platform/admin/powerapps-flow-licensing-faq",
-      "quote": "The Authenticated user pay-as-you-go meter enables customers to pay-as-you-go based on the actual number of authenticated users who have accessed a website in a month.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 51,
       "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
       "type": "absence",
       "claim": "A separate licence specific to encrypted-ID-token support has not been published.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Power Pages OpenID Connect encrypted token support roles prerequisites licence price. Read Power Platform licensing FAQs, openid-provider, openid-settings and openid-faqs; no encrypted-ID-token-specific licence.",
+      "quote": "Searched: Power Pages encrypted ID tokens licensing price roles. Read Power Platform licensing FAQs, openid-provider, openid-faqs and openid-settings; no separate encrypted-ID-token licence found.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 52,
+      "n": 48,
       "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
       "type": "absence",
       "claim": "A price specific to encrypted-ID-token support has not been published.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Power Pages OpenID Connect encrypted token support roles prerequisites licence price. Read Power Platform licensing FAQs and OpenID Connect provider articles; no feature-specific price.",
+      "quote": "Searched: Power Pages encrypted ID tokens licensing price roles. Read Power Platform licensing FAQs, including Power Pages pricing and meters, plus openid-provider and openid-faqs; no encrypted-ID-token price found.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 53,
+      "n": 49,
+      "where": "Cost and licensing; Open questions",
+      "type": "absence",
+      "claim": "No encrypted-token-specific change to authenticated-user counting or charging is published.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Power Pages encrypted ID tokens licensing price roles. Read the record and Power Platform licensing FAQs' Power Pages counting and pricing sections; unique authenticated users are defined, but no encrypted-token-specific billing change is stated.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 50,
       "where": "Cost and licensing",
       "type": "record",
       "claim": "The roadmap record names no licence.",
@@ -608,81 +575,59 @@
       "fix": null
     },
     {
-      "n": 54,
+      "n": 51,
       "where": "Cost and licensing",
       "type": "record",
       "claim": "The roadmap record names no billing meter.",
       "status": "supported",
       "source": "roadmap record",
+      "quote": "It ensures secure claim transmission, improves compatibility with advanced identity providers, and strengthens overall authentication security without changing existing sign-in flows.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 52,
+      "where": "Scope: Roles and prerequisites",
+      "type": "absence",
+      "claim": "Roles specific to enabling or configuring encrypted-ID-token support are not documented.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Power Pages encrypted ID prerequisites roles claims data. Read admin/admin-roles, openid-provider and openid-faqs; general website-editing and administration roles are given, but no encrypted-ID-token configuration task or role is documented.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 53,
+      "where": "Scope: Roles and prerequisites",
+      "type": "absence",
+      "claim": "Prerequisites specific to encrypted-ID-token support are not documented.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Power Pages encrypted ID prerequisites roles claims data. Read openid-provider, openid-faqs and openid-settings; general OIDC configuration is documented, but encrypted-ID-token prerequisites are not.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 54,
+      "where": "Risk assessment: Autonomy & actions",
+      "type": "record",
+      "claim": "The roadmap describes an authentication enhancement and does not describe an agent or automated action.",
+      "status": "supported",
+      "source": "roadmap record",
       "quote": "This feature adds support for token-level encryption during authentication, allowing Power Pages to accept encrypted ID tokens in addition to signed tokens.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 55,
-      "where": "Cost and licensing; Open questions",
-      "type": "absence",
-      "claim": "No change to authenticated-user counting caused specifically by encrypted tokens is published.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Power Pages OpenID Connect encrypted token support roles prerequisites licence price. Read licensing FAQs: uniqueness uses the Dataverse contact ID; encrypted tokens are not discussed. The roadmap also specifies no counting change.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 56,
-      "where": "Cost and licensing; Open questions",
-      "type": "absence",
-      "claim": "No effect of encrypted tokens on the authenticated-user charge is published.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Power Pages OpenID Connect encrypted token support roles prerequisites licence price. Read Power Platform licensing FAQs and the roadmap; neither describes an encrypted-token charge adjustment.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 57,
-      "where": "Scope: Roles and prerequisites",
-      "type": "absence",
-      "claim": "Roles specifically required to configure encrypted-ID-token support are not documented.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Power Pages OpenID Connect encrypted token support roles prerequisites licence price. Read openid-provider, openid-settings and search excerpts from admin-roles and administrative RBAC; none specifies encrypted-ID-token configuration roles.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 58,
-      "where": "Scope: Roles and prerequisites",
-      "type": "absence",
-      "claim": "Prerequisites specifically for encrypted-ID-token support are not documented.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Power Pages OpenID Connect encrypted token support roles prerequisites licence price. Read openid-provider, openid-settings and openid-faqs; no encrypted-ID-token prerequisites.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 59,
-      "where": "Governance guidance: Before rollout",
-      "type": "admin-path",
-      "claim": "A site's identity providers can be identified in design studio through Security > Identity providers.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/power-pages/security/authentication/configure-site",
-      "quote": "On your Power Pages site, select Security > Identity providers. The list shows all available identity providers.",
       "severity": null,
       "fix": null
     }
   ],
   "precheck": {
-    "at": "2026-11-30T10:32:08.288Z",
+    "at": "2026-12-03T09:48:34.552Z",
     "summary": {
       "links": 10,
-      "unreachable": 9,
+      "unreachable": 0,
       "uiPaths": 2,
-      "uiPathsWithMissingWords": 2,
+      "uiPathsWithMissingWords": 1,
       "apiCalls": 1,
-      "apiCallsNotOnPage": 1,
+      "apiCallsNotOnPage": 0,
       "roadmapDrift": 0
     },
     "linkChecks": [
@@ -693,48 +638,48 @@
       },
       {
         "url": "https://learn.microsoft.com/power-pages/security/authentication/openid-provider",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/power-pages/security/authentication/openid-settings",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/power-pages/security/authentication/openid-faqs",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/power-pages/security/external-auth-control",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/power-platform/admin/powerapps-flow-licensing-faq",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/power-pages/security/authentication/configure-site#edit-an-identity-provider",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/power-pages/configure/power-platform-cli",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/power-platform/developer/cli/reference/pages",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/power-platform/developer/cli/reference/pages#pac-pages-upload",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       }
     ],
     "controlChecks": [
@@ -743,7 +688,7 @@
         "side": "ui",
         "governs": "Whether makers can configure OpenID Connect identity providers on a site",
         "docs": "https://learn.microsoft.com/power-pages/security/external-auth-control",
-        "reachable": false,
+        "reachable": true,
         "segments": [
           "Manage",
           "Products",
@@ -754,23 +699,14 @@
           "Manage",
           "site preference"
         ],
-        "missing": [
-          "Manage",
-          "Products",
-          "Power Pages",
-          "Settings",
-          "Authentication",
-          "OpenID Connect",
-          "Manage",
-          "site preference"
-        ]
+        "missing": []
       },
       {
         "index": 1,
         "side": "ui",
         "governs": "OpenID Connect provider configuration on a site, including Registration claims mapping and Login claims mapping",
         "docs": "https://learn.microsoft.com/power-pages/security/authentication/openid-provider",
-        "reachable": false,
+        "reachable": true,
         "segments": [
           "Security",
           "Identity providers",
@@ -779,9 +715,6 @@
           "Registration claims mapping / Login claims mapping"
         ],
         "missing": [
-          "Security",
-          "Identity providers",
-          "provider",
           "Edit configuration",
           "Registration claims mapping / Login claims mapping"
         ]
@@ -791,9 +724,9 @@
         "side": "api",
         "governs": "OpenID Connect provider configuration on a site, including Registration claims mapping and Login claims mapping",
         "docs": "https://learn.microsoft.com/power-platform/developer/cli/reference/pages#pac-pages-upload",
-        "reachable": false,
+        "reachable": true,
         "token": "pac pages upload",
-        "found": false
+        "found": true
       }
     ],
     "roadmapDrift": []
@@ -837,6 +770,12 @@
     },
     {
       "date": "2026-11-23",
+      "status": "verified-with-gaps",
+      "version": 4,
+      "model": "gpt-6.1-sol"
+    },
+    {
+      "date": "2026-11-30",
       "status": "verified-with-gaps",
       "version": 4,
       "model": "gpt-6.1-sol"

@@ -91,15 +91,17 @@ changes:
     note: "Corrected both admin paths to include the Viva Insights app and feature selection, reworded the access-review step, removed the Purview change-log step, and updated dates to the December CY2026 target and MC1222978's revised GA window."
   - date: "2026-12-01"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 89 statements confirmed"
+  - date: "2026-12-03"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 85 statements confirmed"
 version: 2
 verification:
   status: "verified"
-  date: "2026-12-01"
+  date: "2026-12-03"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 89
-  confirmed: 89
+  claims: 85
+  confirmed: 85
   unconfirmed: 0
   contradicted: 0
   attempts: 0

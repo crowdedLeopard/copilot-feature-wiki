@@ -15,7 +15,7 @@ risk: "low"
 cost: "none"
 impact: "low"
 defaultState: "on"
-action: "none"
+action: "prepare"
 licensing:
   model: "included"
   notes: "People Skills comes with Microsoft Copilot or Viva licences and the People Skills - Foundation service plan, per the People Skills overview. Nothing specific to skill ordering or the editing link is published."
@@ -28,6 +28,9 @@ sources:
   - title: "Privacy, sharing, and access controls in People Skills"
     url: "https://learn.microsoft.com/copilot/manage/people-skills-sharing-inferencing-controls"
     kind: "learn"
+  - title: "Control access to features in Microsoft 365"
+    url: "https://learn.microsoft.com/viva/feature-access-management"
+    kind: "learn"
   - title: "Microsoft 365: People Skills profile editing improvements"
     url: "https://www.microsoft.com/microsoft-365/roadmap?id=526787"
     kind: "roadmap"
@@ -38,7 +41,7 @@ controls:
     scope: "user"
     ui:
       surface: "Microsoft 365 admin center"
-      path: "Settings > Viva > Settings > Feature access management > People Skills > Add policy > Feature > Access setting"
+      path: "Settings > Viva > Settings > Feature access management > People Skills > Add policy > Apps and services > People Skills > Feature > People Skills user experiences > Access setting"
       docs: "https://learn.microsoft.com/copilot/manage/people-skills-sharing-inferencing-controls"
     api:
       kind: "powershell"
@@ -49,13 +52,13 @@ controls:
     scope: "user"
     ui:
       surface: "Microsoft 365 admin center"
-      path: "Settings > Viva > Settings > Feature access management > People Skills > Add policy > Feature > Access setting"
+      path: "Settings > Viva > Settings > Feature access management > People Skills > Add policy > Apps and services > People Skills > Feature > Skills Profile Visibility > Access setting"
       docs: "https://learn.microsoft.com/copilot/manage/people-skills-sharing-inferencing-controls"
     api:
       kind: "powershell"
       call: "Add-VivaModuleFeaturePolicy -ModuleId PeopleSkills -FeatureId SkillsProfileVisibility -Name <policy name> -IsFeatureEnabled $true -IsUserControlEnabled $true -IsUserOptedInByDefault $false -Everyone"
       docs: "https://learn.microsoft.com/copilot/manage/people-skills-sharing-inferencing-controls"
-    note: "Choose Skills Profile Visibility as the Feature. Default is on, users can opt out; no hard disable. Soft modes need Exchange PowerShell version 3.8.0."
+    note: "Default is on, users can opt out; no hard disable. Soft modes need Exchange PowerShell version 3.8.0. Does not affect sharing with Viva Learning, which continues if the tenant has a Viva Learning licence."
   - governs: "Admin switch for skill ordering and the profile card editing link"
     scope: "tenant"
     ui: null
@@ -70,19 +73,23 @@ changes:
     note: "New briefing: People Skills skill ordering and profile card editing link, with the existing People Skills access and visibility controls."
   - date: "2026-12-03"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 5 of 47 statements contradicted, 1 unconfirmed; taken offline until corrected"
-version: 1
+  - date: "2026-12-03"
+    note: "Corrected the two Feature access management paths, noted that Skills Profile Visibility does not affect Viva Learning, corrected policy precedence, narrowed the data-collection wording and set action to prepare."
+  - date: "2026-12-03"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 48 statements confirmed"
+version: 2
 verification:
-  status: "held"
+  status: "verified"
   date: "2026-12-03"
-  version: 1
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 47
-  confirmed: 41
-  unconfirmed: 1
-  contradicted: 5
-  attempts: 1
-  hash: "9985046b236bc57a09aafe6ec7e10adc"
+  claims: 48
+  confirmed: 48
+  unconfirmed: 0
+  contradicted: 0
+  attempts: 0
+  hash: "fd4091bdf1a339cdcd1e854a47e6d9a4"
 ---
 
 ## What's changing
@@ -95,14 +102,14 @@ The roadmap item is **In development**, with a General Availability target of **
 
 ## Why it matters
 
-This is a change to the user's own profile experience, not to what People Skills collects or who can see it. Skills that a user confirms are already shown to colleagues on the profile card when Skills Profile Visibility is left at its default (on, users can opt out), so ordering changes presentation, not exposure. The roadmap says the updates become available to all People Skills customers, and no admin setting specific to them is documented, so expect them to appear for users without anyone acting.
+The roadmap describes a presentation and editing change to the user profile experience. Skills that a user confirms are already shown to colleagues on the profile card when Skills Profile Visibility is left at its default (on, users can opt out), so ordering changes presentation, not exposure. The roadmap says the updates become available to all People Skills customers, and no admin setting specific to them is documented, so expect them to appear for users without anyone acting.
 
 The practical effect is on support and adoption: a shorter route to the skills editor should mean fewer questions about where to edit skills, and organisations promoting skills profiles can point users to the new link and the ordering option.
 
 ## Risk assessment
 
 **Data exposure**
-- No new data: users order skills they have already confirmed. Whether those skills are shown to colleagues is still decided by the Skills Profile Visibility control and its child controls in Feature access management.
+- The roadmap describes ordering skills that users have already confirmed. Whether those skills are shown to colleagues is still decided by the Skills Profile Visibility control and its child controls in Feature access management.
 
 **Security & identity**
 - No change: the roadmap describes no new permission, sign-in or identity behaviour.
@@ -148,8 +155,8 @@ These updates extend the profile card and profile editor, so they fall under tho
 <table class="controls">
 <thead><tr><th>Control</th><th>Admin UI</th><th>API and automation</th></tr></thead>
 <tbody>
-<tr><td data-label="Control"><strong>Whether People Skills experiences, including the profile card Skills section, are on for users</strong><br><small>User</small><br><small class="controls__note">Choose People Skills user experiences as the Feature. Scope to the tenant, groups or users. Turning it off permanently deletes the users' skills data.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Settings › Viva › Settings › Feature access management › People Skills › Add policy › Feature › Access setting <a href="https://learn.microsoft.com/copilot/manage/people-skills-sharing-inferencing-controls" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Add-VivaModuleFeaturePolicy -ModuleId PeopleSkills -FeatureId SkillsUserExperienceControl -Name &lt;policy name&gt; -IsFeatureEnabled $false -Everyone</code> <a href="https://learn.microsoft.com/copilot/manage/people-skills-sharing-inferencing-controls" rel="noopener" class="controls__docs">Learn</a></td></tr>
-<tr><td data-label="Control"><strong>Whether a user's skills are shown to colleagues on the profile card and shared with other Microsoft 365 apps</strong><br><small>User</small><br><small class="controls__note">Choose Skills Profile Visibility as the Feature. Default is on, users can opt out; no hard disable. Soft modes need Exchange PowerShell version 3.8.0.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Settings › Viva › Settings › Feature access management › People Skills › Add policy › Feature › Access setting <a href="https://learn.microsoft.com/copilot/manage/people-skills-sharing-inferencing-controls" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Add-VivaModuleFeaturePolicy -ModuleId PeopleSkills -FeatureId SkillsProfileVisibility -Name &lt;policy name&gt; -IsFeatureEnabled $true -IsUserControlEnabled $true -IsUserOptedInByDefault $false -Everyone</code> <a href="https://learn.microsoft.com/copilot/manage/people-skills-sharing-inferencing-controls" rel="noopener" class="controls__docs">Learn</a></td></tr>
+<tr><td data-label="Control"><strong>Whether People Skills experiences, including the profile card Skills section, are on for users</strong><br><small>User</small><br><small class="controls__note">Choose People Skills user experiences as the Feature. Scope to the tenant, groups or users. Turning it off permanently deletes the users' skills data.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Settings › Viva › Settings › Feature access management › People Skills › Add policy › Apps and services › People Skills › Feature › People Skills user experiences › Access setting <a href="https://learn.microsoft.com/copilot/manage/people-skills-sharing-inferencing-controls" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Add-VivaModuleFeaturePolicy -ModuleId PeopleSkills -FeatureId SkillsUserExperienceControl -Name &lt;policy name&gt; -IsFeatureEnabled $false -Everyone</code> <a href="https://learn.microsoft.com/copilot/manage/people-skills-sharing-inferencing-controls" rel="noopener" class="controls__docs">Learn</a></td></tr>
+<tr><td data-label="Control"><strong>Whether a user's skills are shown to colleagues on the profile card and shared with other Microsoft 365 apps</strong><br><small>User</small><br><small class="controls__note">Default is on, users can opt out; no hard disable. Soft modes need Exchange PowerShell version 3.8.0. Does not affect sharing with Viva Learning, which continues if the tenant has a Viva Learning licence.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Settings › Viva › Settings › Feature access management › People Skills › Add policy › Apps and services › People Skills › Feature › Skills Profile Visibility › Access setting <a href="https://learn.microsoft.com/copilot/manage/people-skills-sharing-inferencing-controls" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Add-VivaModuleFeaturePolicy -ModuleId PeopleSkills -FeatureId SkillsProfileVisibility -Name &lt;policy name&gt; -IsFeatureEnabled $true -IsUserControlEnabled $true -IsUserOptedInByDefault $false -Everyone</code> <a href="https://learn.microsoft.com/copilot/manage/people-skills-sharing-inferencing-controls" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Admin switch for skill ordering and the profile card editing link</strong><br><small>Tenant</small><br><small class="controls__note">Feature access management lists no People Skills feature for ordering or the editing link at the time of writing (December 2026).</small></td><td data-label="Admin UI"><em class="controls__gap">Not yet documented</em></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
 </tbody>
 </table>
@@ -158,7 +165,7 @@ No admin setting specific to skill ordering or the editing link is documented. T
 
 - **People Skills user experiences** is the parent of every other People Skills control. Turning it off for a user permanently deletes that user's confirmed, AI-inferred and imported skills, and the page says lost skills data isn't restored if the user is re-enabled. Do not use it simply to hide these updates.
 - **Skills Profile Visibility** cannot be hard disabled: a user can always opt in to sharing their skills profile from their personal skills settings.
-- Changes in Feature access management take up to 24 hours to complete, and up to 72 hours to reach every experience. A policy assigned to specific users or groups can include up to 20 users or groups. Where policies conflict, the most restrictive applies.
+- Changes in Feature access management take up to 24 hours to complete, and up to 72 hours to reach every experience. A policy assigned to specific users or groups can include up to 20 users or groups. User or group policies take precedence over tenant-wide policies; within the same scope level, the most restrictive policy mode applies.
 
 ## Open questions
 
@@ -171,17 +178,4 @@ No admin setting specific to skill ordering or the editing link is documented. T
 risk: Low. Users rearrange skills they have already confirmed and chosen to show; who can see skills is still decided by the existing People Skills visibility controls in Feature access management.
 cost: None. Microsoft's People Skills overview says People Skills comes with Microsoft Copilot or Viva licences and needs no separate licence, and lists skills on the profile card and in the profile editor for Microsoft 365 E3 and E5.
 impact: Low. People who use People Skills see a new ordering option and a link on the Skills part of their profile card; nothing changes for colleagues unless a user reorders their skills.
--->
-
-<!-- verifier-findings (2026-12-03, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, major] Why it matters; Risk assessment: Data exposure / behaviour: The updates make no change to the data People Skills collects. | Found: Searched: "People Skills" "ordering" "data" permissions visibility; People Skills confirmed skills reorder profile card editing improvements licensing price meter. Opened overview and sharing/inferencing controls; neither states the updates leave collection unchanged. | Fix: Replace 'This is a change to the user's own profile experience, not to what People Skills collects or who can see it' with 'The roadmap describes a presentation and editing change to the user profile experience.' Replace 'No new data: users order skills they have already confirmed' with 'The roadmap describes ordering skills that users have already confirmed.'
-- [contradicted, blocker] controls[0].ui; Governance controls: first table row / admin-path: The user-experiences control is reached through Settings > Viva > Settings > Feature access management > People Skills > Add policy > Feature > Access setting. | Found: 2. Select People Skills in Apps and services 3. Select the Feature* you'd like to configure, for example People Skills user experiences 4. Select your Access setting*, for example Off | Fix: Replace controls[0].ui.path and its rendered counterpart with 'Settings > Viva > Settings > Feature access management > People Skills > Add policy > Apps and services > People Skills > Feature > People Skills user experiences > Access setting', as documented at https://learn.microsoft.com/copilot/manage/people-skills-sharing-inferencing-controls. | Source: https://learn.microsoft.com/copilot/manage/people-skills-sharing-inferencing-controls
-- [contradicted, blocker] controls[1].ui; Governance controls: second table row / admin-path: Skills Profile Visibility is reached through Settings > Viva > Settings > Feature access management > People Skills > Add policy > Feature > Access setting. | Found: 2. Select People Skills in Apps and services 3. Select the Feature* you'd like to configure, for example People Skills user experiences 4. Select your Access setting*, for example Off | Fix: Replace controls[1].ui.path and its rendered counterpart with 'Settings > Viva > Settings > Feature access management > People Skills > Add policy > Apps and services > People Skills > Feature > Skills Profile Visibility > Access setting', as documented at https://learn.microsoft.com/copilot/manage/people-skills-sharing-inferencing-controls. | Source: https://learn.microsoft.com/copilot/manage/people-skills-sharing-inferencing-controls
-- [contradicted, blocker] controls[1].governs; Governance controls: second table row / applicability: Skills Profile Visibility controls whether skills are shared with other Microsoft 365 apps, without an exception. | Found: This control doesn't impact whether Skills data is shared with Viva Learning - Skills data continues to be shared with Viva Learning if your tenant has a Viva Learning license regardless of this control. | Fix: Append to controls[1].note and the rendered row: 'This control does not affect sharing with Viva Learning: skills data continues to be shared with Viva Learning if the tenant has a Viva Learning licence, regardless of this control.' Source: https://learn.microsoft.com/copilot/manage/people-skills-sharing-inferencing-controls. | Source: https://learn.microsoft.com/copilot/manage/people-skills-sharing-inferencing-controls
-- [contradicted, blocker] Governance controls: final sentence / behaviour: When policies conflict, the most restrictive policy applies without a scope qualification. | Found: Policies are evaluated in this order: 1. Specific people or group policies 2. Tenant-wide (organization-wide) policies Example: This means that if a user is included in both a group-level and an organization-wide policy, the group-level policy takes priority. | Fix: Replace the final sentence with 'User or group policies take precedence over tenant-wide policies; within the same scope level, the most restrictive policy mode applies.' The qualification is documented at https://learn.microsoft.com/copilot/manage/people-skills-sharing-inferencing-controls and explicitly confirmed at https://learn.microsoft.com/viva/feature-access-management. | Source: https://learn.microsoft.com/copilot/manage/people-skills-sharing-inferencing-controls
-These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[1].note / command: Soft enable and soft disable require Exchange PowerShell version 3.8.0. | Found: Soft Enable and Soft Disable require Exchange PowerShell version 3.8.0 | Fix: Keep the requirement from the cited People Skills page, but append: 'The cmdlet reference separately marks -IsUserOptedInByDefault as available in module version 3.8.0-Preview2 or later.' Cite https://learn.microsoft.com/powershell/module/exchangepowershell/add-vivamodulefeaturepolicy. | Source: https://learn.microsoft.com/copilot/manage/people-skills-sharing-inferencing-controls
-- [contradicted, minor] front matter: action; Governance guidance: At rollout / consistency: The action rating is none despite an automatically arriving user-experience change for which the briefing recommends communication. | Found: action: "none" Tell users, through your usual adoption channel, that they can now choose the order of their confirmed skills and open skill editing from the Skills section of their profile card. | Fix: Set action to 'prepare': the standard assigns prepare to an automatically arriving low-risk change needing user communication, while none means nothing to configure or decide.
 -->

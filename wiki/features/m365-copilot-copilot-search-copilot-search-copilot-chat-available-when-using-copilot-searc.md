@@ -91,19 +91,23 @@ changes:
     note: "New briefing: Copilot Chat side pane in Copilot Search, launched for Microsoft Copilot licence holders."
   - date: "2026-12-03"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 45 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 1
+  - date: "2026-12-03"
+    note: "Corrected the web search default: when Allow web search in Copilot is unconfigured, web search is available unless optional connected experiences in Office is set to Disabled."
+  - date: "2026-12-03"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 48 statements not yet confirmed"
+version: 2
 verification:
-  status: "held"
+  status: "verified-with-gaps"
   date: "2026-12-03"
-  version: 1
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 45
-  confirmed: 44
+  claims: 48
+  confirmed: 48
   unconfirmed: 0
-  contradicted: 1
-  attempts: 1
-  hash: "5d0d418aca276051fcb18911290a9cfe"
+  contradicted: 0
+  attempts: 0
+  hash: "8db68ca11af76f03ef70095a5c786e46"
 ---
 
 ## What's changing
@@ -124,7 +128,7 @@ For most tenants this is a user-experience change for Copilot licence holders, n
 
 **Data exposure**
 - The pane is Copilot Chat, which can draw on Microsoft Graph, third-party connectors and the web. Microsoft says Copilot only returns information the user already has access to, so the exposure is existing oversharing. Restricted Content Discovery keeps chosen SharePoint sites out of organisation-wide search and Copilot responses (see the controls table).
-- Web grounding follows the **Allow web search in Copilot** cloud policy, which Microsoft says applies to both Microsoft Copilot and Microsoft Copilot Chat; if it is not configured, web search is available to users. See [Data, privacy, and security for web search](https://learn.microsoft.com/copilot/plan/manage-public-web-access).
+- Web grounding follows the **Allow web search in Copilot** cloud policy, which Microsoft says applies to both Microsoft Copilot and Microsoft Copilot Chat. For the worldwide cloud listed by this roadmap item, if Allow web search in Copilot is unconfigured, web search is available unless Allow the use of additional optional connected experiences in Office is set to Disabled. See [Data, privacy, and security for web search](https://learn.microsoft.com/copilot/plan/manage-public-web-access).
 
 **Security & identity**
 - No change: Microsoft says Copilot Search follows the same data protection, privacy standards and security configurations as Microsoft Copilot.
@@ -196,11 +200,8 @@ cost: None. Microsoft's Copilot Search FAQ says Copilot Search has no additional
 impact: Medium. Only users with an eligible Microsoft Copilot licence who use Copilot Search see the pane; unlicensed users keep the classic Microsoft Search experience.
 -->
 
-<!-- verifier-findings (2026-12-03, held; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-03, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] Risk assessment: Data exposure / default: If Allow web search in Copilot is not configured, web search is available to users. | Found: unless the IT admin has set the Allow the use of additional optional connected experiences in Office policy to Disabled. | Fix: Replace the default clause with: 'For the worldwide cloud listed by this roadmap item, if Allow web search in Copilot is unconfigured, web search is available unless Allow the use of additional optional connected experiences in Office is set to Disabled.' Keep the existing web-search documentation link. | Source: https://learn.microsoft.com/copilot/plan/manage-public-web-access
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[2].governs; Risk assessment: Data exposure; Governance guidance: Before rollout / applicability: Restricted Content Discovery keeps selected SharePoint sites out of organisation-wide search and Copilot responses. | Found: Restricted Content Discovery helps you limit discovery of content from specific SharePoint sites, including recently interacted files, in organization-wide search results and Microsoft Copilot responses while those reviews are taking place. | Fix: Narrow 'Copilot responses' to 'Copilot tenant-wide discovery scenarios' in the control label and prose. Add: 'It does not affect experiences using content already in use, such as summarizing an open document.' The cited Restricted Content Discovery page gives this qualification. | Source: https://learn.microsoft.com/sharepoint/restricted-content-discovery
-- [supported, minor] Risk assessment: Data exposure; controls[2].governs / applicability: The Restricted Content Discovery description relies on the control's documentation without noting the FAQ's different recent-interaction exception. | Found: Enabling Restricted Content Discovery for each site prevents the sites from surfacing in organization-wide search and Microsoft Copilot Business Chat, unless a user had a recent interaction. | Fix: Add: 'Microsoft documentation differs on recently interacted files: the Copilot Search FAQ describes a recent-interaction exception, while the Restricted Content Discovery page explicitly includes recently interacted files in the restriction.' Both pages are already cited. | Source: https://learn.microsoft.com/copilot/manage/copilot-search-faq
+- [supported, minor] controls[2].governs; Risk assessment: Data exposure; Governance guidance: Before rollout / applicability: Restricted Content Discovery keeps selected SharePoint sites out of organisation-wide search and Copilot responses. | Found: Restricted Content Discovery helps you limit discovery of content from specific SharePoint sites, including recently interacted files, in organization-wide search results and Microsoft Copilot responses while those reviews are taking place. | Fix: After the Restricted Content Discovery description, add: 'Microsoft's documentation differs on recently interacted content: the Copilot Search FAQ describes an exception for recent interactions, while the Restricted Content Discovery page explicitly includes recently interacted files.' Cite https://learn.microsoft.com/copilot/manage/copilot-search-faq and https://learn.microsoft.com/sharepoint/restricted-content-discovery. | Source: https://learn.microsoft.com/sharepoint/restricted-content-discovery
 -->

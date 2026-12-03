@@ -40,6 +40,9 @@ sources:
   - title: "User data and privacy in Microsoft Edge"
     url: "https://learn.microsoft.com/legal/microsoft-edge/privacy"
     kind: "learn"
+  - title: "Microsoft Edge | AI Theme Generator"
+    url: "https://www.microsoft.com/en-us/edge/create-a-theme"
+    kind: "docs"
 videos: []
 related: ["group-policy","microsoft-edge-upgraded-copilot-new-tab-page"]
 controls:
@@ -63,19 +66,23 @@ changes:
     note: "New briefing: the AI theme generator is on by default and controlled by the AIGenThemesEnabled policy; Learn release notes show it rolling out since Stable 126 while the roadmap still lists it In development."
   - date: "2026-12-03"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 42 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 1
+  - date: "2026-12-03"
+    note: "Corrected Why it matters: the generator page requires Edge sign-in with a personal Microsoft account, so the policy default alone does not give work-account users access."
+  - date: "2026-12-03"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 47 statements confirmed"
+version: 2
 verification:
-  status: "held"
+  status: "verified"
   date: "2026-12-03"
-  version: 1
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 42
-  confirmed: 41
+  claims: 47
+  confirmed: 47
   unconfirmed: 0
-  contradicted: 1
-  attempts: 1
-  hash: "3bd0b817ec223331899692fe92b28d64"
+  contradicted: 0
+  attempts: 0
+  hash: "49a0295ff0075fd2635a17000badfbce"
 ---
 
 ## What's changing
@@ -88,7 +95,7 @@ The roadmap record lists the item as In development, targeted for February CY202
 
 ## Why it matters
 
-This is a consumer-style AI feature inside the work browser, on by default. Any work-profile user who reaches the generator can send a text prompt to an image-generation service and restyle their browser, unless the organisation disables AIGenThemesEnabled. For most tenants the outcome is cosmetic, but organisations with an AI acceptable-use policy, or a rule that only approved AI services may receive user input, will want to decide deliberately rather than inherit the default.
+This is a consumer-style AI feature inside the work browser, on by default. The policy reference says AI-generated themes are enabled when AIGenThemesEnabled is enabled or not configured. However, [the linked generator](https://www.microsoft.com/en-us/edge/create-a-theme) currently requires Edge sign-in with a personal Microsoft account and uses that account for generation; policy enablement alone does not establish access for work-account users. For most tenants the outcome is cosmetic, but organisations with an AI acceptable-use policy, or a rule that only approved AI services may receive user input, will want to decide deliberately rather than inherit the default.
 
 The policy has a boundary worth knowing: Microsoft lists it among the policies that apply only to the Edge work browser profile, and the policy page says it does not apply to a profile signed in with a Microsoft account. A decision to disable the generator therefore covers work profiles, not personal profiles on the same device.
 
@@ -162,10 +169,4 @@ AIGenThemesEnabled is the one documented control for this feature. It is a manda
 risk: Low. The generator changes the new tab page image and browser frame colour, and one policy, AIGenThemesEnabled, turns it off; the remaining exposure is the prompt text users type, whose handling Microsoft Learn does not describe.
 cost: Low. The only cost the sources show is admin time to decide on and deploy the AIGenThemesEnabled policy and tell users; licensing for the generator is not yet published.
 impact: Low. The new tab page image and browser frame colour change only for users who choose to generate and apply a theme.
--->
-
-<!-- verifier-findings (2026-12-03, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] Why it matters: first paragraph / availability: Any work-profile user who reaches the generator can send a prompt and generate themes unless the organisation disables AIGenThemesEnabled. | Found: You must be signed in to Edge with a personal Microsoft account. Upon clicking 'Create theme', we will use the signed-in account for generation. | Fix: Replace the sentence beginning 'Any work-profile user' with: 'The policy reference says AI-generated themes are enabled when AIGenThemesEnabled is enabled or not configured. However, the linked generator currently requires Edge sign-in with a personal Microsoft account and uses that account for generation; policy enablement alone does not establish access for work-account users.' Cite https://www.microsoft.com/en-us/edge/create-a-theme. | Source: https://www.microsoft.com/en-us/edge/create-a-theme
 -->

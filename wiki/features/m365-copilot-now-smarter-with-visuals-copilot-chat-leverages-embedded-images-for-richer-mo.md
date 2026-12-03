@@ -75,7 +75,7 @@ controls:
     note: "Limits discovery, not permissions. Needs a Copilot licence and SharePoint Advanced Management prerequisites. Does not affect content already in use, such as an open document."
 confidence: "medium"
 created: "2026-11-23"
-updated: "2026-11-23"
+updated: "2026-12-03"
 roadmapModified: "2026-08-27T22:38:48"
 changes:
   - date: "2026-11-23"
@@ -86,19 +86,23 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 51 statements not yet confirmed"
   - date: "2026-12-03"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 50 statements contradicted, 1 unconfirmed; taken offline until corrected"
-version: 1
+  - date: "2026-12-03"
+    note: "Corrected two statements: the related release-note entries are now described as not identifying this roadmap item, and the rollout gap is narrowed to this item's default and schedule, since Microsoft documents a general gradual deployment model."
+  - date: "2026-12-03"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 49 statements not yet confirmed"
+version: 2
 verification:
-  status: "held"
+  status: "verified-with-gaps"
   date: "2026-12-03"
-  version: 1
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 50
-  confirmed: 48
-  unconfirmed: 1
-  contradicted: 1
-  attempts: 1
-  hash: "48025ae5e96d5db7066669f2acf839d3"
+  claims: 49
+  confirmed: 49
+  unconfirmed: 0
+  contradicted: 0
+  attempts: 0
+  hash: "2c7d69bf58e365bf184165a711c99bef"
 ---
 
 ## What's changing
@@ -107,7 +111,7 @@ Copilot Chat can now use images embedded in files, not only the text, when it bu
 
 The roadmap record lists the status as Launched, the target date as June CY2026, the release phase as General Availability, the cloud as Worldwide (Standard Multi-Tenant) and the platform as Desktop. It does not list the US Government clouds. Microsoft Learn now calls the product Microsoft Copilot Chat; this page keeps the roadmap's name.
 
-Microsoft Learn does not describe this roadmap item separately at the time of writing (November 2026), so how it behaves comes from the roadmap description. Two Learn release-note entries are close but are not this item. A September 2025 entry, 'Support for analyzing images in uploaded files', covers embedded images in PDF, DOCX and PPTX files uploaded to Copilot on Windows and the web. An April 2026 entry covers declarative agents under a different roadmap ID (531758). Microsoft has not stated whether this item is on by default or whether administrators must do anything.
+Microsoft Learn does not describe this roadmap item separately at the time of writing (November 2026), so how it behaves comes from the roadmap description. Two Learn release-note entries describe related capabilities; neither identifies roadmap item 560540. A September 2025 entry, 'Support for analyzing images in uploaded files', covers embedded images in PDF, DOCX and PPTX files uploaded to Copilot on Windows and the web. An April 2026 entry covers declarative agents under a different roadmap ID (531758). Microsoft has not stated whether this item is on by default or whether administrators must do anything.
 
 ## Why it matters
 
@@ -151,7 +155,7 @@ Restricted Content Discovery, one control in the table, has its own prerequisite
 
 **Cloud and platform.** The roadmap record lists Worldwide (Standard Multi-Tenant) and Desktop. The record does not list GCC, GCC High or DoD; that is a record fact, not a statement that the feature is unavailable there.
 
-**Rollout.** Status is Launched with a target of June CY2026 and release phase General Availability. Microsoft has not stated the default or any rollout mechanics.
+**Rollout.** Status is Launched with a target of June CY2026 and release phase General Availability. Microsoft has not stated this item's default or an item-specific rollout schedule.
 
 ## Governance guidance
 
@@ -201,11 +205,8 @@ cost: Low. The roadmap record names no charge, and Learn says Copilot Chat is av
 impact: Medium. People who ask Copilot Chat about documents that contain charts, diagrams or screenshots will notice different, fuller answers; administrators see no new setting.
 -->
 
-<!-- verifier-findings (2026-12-03, held; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-03, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, major] What's changing: Two Learn release-note entries are close but are not this item / behaviour: The September 2025 uploaded-image capability is not this roadmap item. | Found: Searched: Copilot Chat embedded images Word PowerPoint PDF 560540 default admin setting disable licensing pricing meter; site:learn.microsoft.com/microsoft-365/copilot/release-notes "560540" images. Read both release-note image entries and roadmap; none establishes that these capabilities are distin | Fix: Replace 'Two Learn release-note entries are close but are not this item' with 'Two Learn release-note entries describe related capabilities; neither identifies roadmap item 560540.'
-- [contradicted, blocker] Scope: Rollout / absence: Microsoft has not stated any rollout mechanics. | Found: Copilot features are introduced using a safe deployment model, gradually rolling out to a subset of users within a tenant before expanding across the organization. | Fix: Replace 'Microsoft has not stated the default or any rollout mechanics' with 'Microsoft has not stated this item's default or an item-specific rollout schedule.' The cited release notes describe a general gradual-deployment model, so do not claim that no rollout mechanics are documented. | Source: https://learn.microsoft.com/microsoft-365/copilot/release-notes
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[0].governs and note; Governance guidance: Before rollout; Governance controls / applicability: The Integrated Apps block blocks the Copilot app, including Copilot Chat in the Copilot app, Teams, Outlook and on the web, for all users. | Found: This setting blocks Copilot in the Microsoft Copilot app, Teams, Outlook, and Copilot Chat on the web for all users. | Fix: After the host-coverage statement add: 'However, the Integrated Apps documentation says the app is blocked only in the Microsoft Copilot application and Outlook, and Teams continues to honor Teams admin center settings; Microsoft's pages disagree about Teams coverage.' Cite https://learn.microsoft.com/microsoft-365/admin/manage/teams-apps-work-on-outlook-and-m365#how-to-block-an-app. | Source: https://learn.microsoft.com/copilot/manage/manage-copilot-chat
+- [supported, minor] Governance guidance: Before rollout; Governance controls / applicability: Learn says blocking Copilot through Integrated Apps blocks the Copilot app, Teams, Outlook and Copilot Chat on the web for all users. | Found: This setting blocks Copilot in the Microsoft Copilot app, Teams, Outlook, and Copilot Chat on the web for all users. | Fix: After this statement add: 'Microsoft Learn guidance conflicts on Teams: Manage Copilot Chat says this block includes Teams, but Apps for Microsoft 365 that work across application hosts says the app is blocked only in the Microsoft Copilot application and Outlook, with Teams continuing to honour Teams admin center settings.' Cite https://learn.microsoft.com/microsoft-365/admin/manage/teams-apps-work-on-outlook-and-m365 alongside https://learn.microsoft.com/copilot/manage/manage-copilot-chat. | Source: https://learn.microsoft.com/copilot/manage/manage-copilot-chat
 -->
