@@ -11,7 +11,7 @@ clouds: ["Worldwide (Standard Multi-Tenant)"]
 platforms: ["Web"]
 targetDate: "August CY2025"
 previewDate: null
-risk: "medium"
+risk: "low"
 cost: "variable"
 impact: "medium"
 defaultState: "admin-opt-in"
@@ -40,6 +40,9 @@ sources:
   - title: "Set up Microsoft 365 Archive"
     url: "https://learn.microsoft.com/microsoft-365/archive/archive-setup"
     kind: "learn"
+  - title: "Pricing model for Microsoft 365 Archive"
+    url: "https://learn.microsoft.com/microsoft-365/archive/archive-pricing"
+    kind: "learn"
   - title: "Set-SPOSiteArchiveState"
     url: "https://learn.microsoft.com/powershell/module/microsoft.online.sharepoint.powershell/set-spositearchivestate"
     kind: "learn"
@@ -50,7 +53,7 @@ controls:
     scope: "tenant"
     ui:
       surface: "SharePoint admin center"
-      path: "Policies > Site lifecycle management > Site attestation policies > Create a policy > Finish > Policy mode"
+      path: "Policies > Site lifecycle management > Site attestation policies > Open > Create a policy > Finish > Policy mode"
       docs: "https://learn.microsoft.com/sharepoint/request-site-attestations"
     api: null
     note: "SharePoint administrator. Active mode runs monthly and can apply enforcement actions; Simulation runs once and reports."
@@ -58,7 +61,7 @@ controls:
     scope: "site"
     ui:
       surface: "SharePoint admin center"
-      path: "Policies > Site lifecycle management > Site attestation policies > Create a policy > Set policy scope"
+      path: "Policies > Site lifecycle management > Site attestation policies > Open > Create a policy > Set policy scope"
       docs: "https://learn.microsoft.com/sharepoint/request-site-attestations"
     api: null
     note: "CSV of up to 10,000 URLs, or sites at scale by template, sensitivity label, creation source and retention status; up to 100 sites excluded."
@@ -66,7 +69,7 @@ controls:
     scope: "site"
     ui:
       surface: "SharePoint admin center"
-      path: "Policies > Site lifecycle management > Site attestation policies > Create a policy > Configure policy"
+      path: "Policies > Site lifecycle management > Site attestation policies > Open > Create a policy > Configure policy"
       docs: "https://learn.microsoft.com/sharepoint/request-site-attestations"
     api: null
     note: "Actions after three notifications: Do nothing, Read-only access, or Archive sites after mandatory read-only period (3, 6, 9 or 12 months)."
@@ -88,7 +91,7 @@ controls:
       kind: "powershell"
       call: "Set-SPOSiteArchiveState -Identity <site-url> -ArchiveState Active"
       docs: "https://learn.microsoft.com/powershell/module/microsoft.online.sharepoint.powershell/set-spositearchivestate"
-    note: "Only tenant admins can reactivate an archived site. Reactivation more than seven days after archiving is charged."
+    note: "Only tenant admins can reactivate an archived site. The cmdlet reference still describes charges after seven days, but Archive pricing says SharePoint reactivation fees were eliminated on March 31, 2025."
 confidence: "high"
 created: "2026-12-03"
 updated: "2026-12-03"
@@ -98,19 +101,23 @@ changes:
     note: "New briefing: site attestation policy settings, SharePoint Advanced Management licensing and Microsoft 365 Archive costs of the archive action."
   - date: "2026-12-03"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 7 of 84 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 1
+  - date: "2026-12-03"
+    note: "Corrected: added the Open step to the policy paths; Archive storage is charged only above the tenant's storage quota; reactivation fees were eliminated in March 2025; risk lowered to Low."
+  - date: "2026-12-03"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 104 statements not yet confirmed"
+version: 2
 verification:
-  status: "held"
+  status: "verified-with-gaps"
   date: "2026-12-03"
-  version: 1
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 84
-  confirmed: 77
-  unconfirmed: 0
-  contradicted: 7
-  attempts: 1
-  hash: "4ab1ab84e5c992004feab70c31e4b73e"
+  claims: 104
+  confirmed: 102
+  unconfirmed: 1
+  contradicted: 1
+  attempts: 0
+  hash: "2393510656f7c5cbba1deaf62858ca89"
 ---
 
 ## What's changing
@@ -125,12 +132,12 @@ The roadmap item lists the feature as In development, targeted for August CY2025
 
 Unlike inactive site policies, which work from detected activity, this policy asks named people for an explicit review, so it gives a tenant a recurring, recorded answer to "does anyone still stand behind this site and who can see it". That is useful evidence for oversharing reviews before or during a Copilot deployment, and the downloadable report records who last attested each site and when.
 
-The cost of getting it wrong falls on site owners. With an enforcing action, a site whose owners ignore or never receive three monthly emails becomes read-only, and only a tenant admin can unlock it; with the archive action it later moves to Microsoft 365 Archive and starts to incur archive charges. Nothing happens unless a SharePoint administrator creates a policy, so the decision is when and how hard to enforce.
+The cost of getting it wrong falls on site owners. With an enforcing action, a site whose owners ignore or never receive three monthly emails becomes read-only, and only a tenant admin can unlock it; with the archive action it later moves to Microsoft 365 Archive, where storage charges apply only when the tenant's combined active and archived SharePoint storage exceeds its licensed storage quota ([Archive pricing](https://learn.microsoft.com/microsoft-365/archive/archive-pricing)). Nothing happens unless a SharePoint administrator creates a policy, so the decision is when and how hard to enforce.
 
 ## Risk assessment
 
 **Data exposure**
-- The policy asks owners to confirm that members, permissions and sharing remain appropriate; its own enforcement actions are read-only and archive, so overshared access is reduced only when owners act on what they review.
+- The policy asks owners to confirm that members, permissions and sharing remain appropriate; its own enforcement actions are read-only and archive.
 - The detailed CSV report lists the email addresses of every site owner and site admin, sensitivity label, storage and last activity per site; treat downloaded reports as internal governance data.
 
 **Security & identity**
@@ -149,7 +156,7 @@ The cost of getting it wrong falls on site owners. With an enforcing action, a s
 
 **Licence.** The feature page points to the [SharePoint Advanced Management prerequisites](https://learn.microsoft.com/sharepoint/sharepoint-advanced-management-prerequisites): a base licence such as Office 365 E3, E5 or A5 or Microsoft 365 E1, E3, E5 or A5, plus one of: at least one user assigned a Microsoft Copilot licence; SharePoint K, P1 or P2 with the *SharePoint Advanced Management Plan 1* add-on; or Microsoft 365 E7. The [Copilot licence features page](https://learn.microsoft.com/sharepoint/sharepoint-advanced-management-features-copilot-license) lists site attestation policy, simulation and active mode, as included in Microsoft Copilot licences.
 
-**Meter.** The archive action relies on [Microsoft 365 Archive](https://learn.microsoft.com/microsoft-365/archive/archive-setup), which follows a pay-as-you-go model through a linked Azure subscription and is billed by the number of GB archived. Reactivating a site more than seven days after it was archived is charged and takes time. Archive's pay-as-you-go billing policy has an optional budget and alerts.
+**Meter.** The archive action relies on [Microsoft 365 Archive](https://learn.microsoft.com/microsoft-365/archive/archive-setup), which follows a pay-as-you-go model through a linked Azure subscription and is billed by the number of GB archived. The [cmdlet reference](https://learn.microsoft.com/powershell/module/microsoft.online.sharepoint.powershell/set-spositearchivestate) still describes charges after seven days, but [Archive pricing](https://learn.microsoft.com/microsoft-365/archive/archive-pricing) says SharePoint reactivation fees were eliminated on March 31, 2025. Archive's pay-as-you-go billing policy has an optional budget and alerts.
 
 **Indirect costs.** Admin time to scope policies and handle unlock and reactivation requests, and owners' time to attest every 3, 6 or 12 months.
 
@@ -165,9 +172,9 @@ The cost of getting it wrong falls on site owners. With an enforcing action, a s
 
 ### Before rollout
 - Confirm the tenant holds SharePoint Advanced Management through a Microsoft Copilot licence, the Plan 1 add-on or Microsoft 365 E7.
-- Decide whether the archive action is acceptable, and if so check that Microsoft 365 Archive is connected to a pay-as-you-go billing policy with a budget.
+- Decide whether the archive action is acceptable, and if so check that Microsoft 365 Archive is connected to a pay-as-you-go billing policy.
 - Map existing ownership and inactive site policies so a new attestation policy does not overlap sites they already govern.
-- Tell site owners that attestation emails will come from noreply@sharepoint.com, or have a Global Administrator set up a custom sender domain first.
+- Tell site owners that attestation emails will come from noreply@sharepoint.com.
 
 ### At rollout
 - Create the first policy in **Simulation** mode and read its report for sites with no one to notify.
@@ -176,8 +183,7 @@ The cost of getting it wrong falls on site owners. With an enforcing action, a s
 
 ### After rollout
 - Download the detailed report each month and follow up sites listed as unattested or with no one to notify.
-- Route unlock requests to SharePoint admins, who use **Unlock** on the site in **Active sites**.
-- Reactivate wrongly archived sites within seven days to avoid a reactivation charge.
+- Reactivate wrongly archived sites promptly to restore access.
 
 ## Governance controls
 
@@ -186,11 +192,11 @@ The cost of getting it wrong falls on site owners. With an enforcing action, a s
 <table class="controls">
 <thead><tr><th>Control</th><th>Admin UI</th><th>API and automation</th></tr></thead>
 <tbody>
-<tr><td data-label="Control"><strong>Whether a site attestation policy only reports (Simulation) or sends requests and enforces (Active)</strong><br><small>Tenant</small><br><small class="controls__note">SharePoint administrator. Active mode runs monthly and can apply enforcement actions; Simulation runs once and reports.</small></td><td data-label="Admin UI"><strong>SharePoint admin center</strong><br>Policies › Site lifecycle management › Site attestation policies › Create a policy › Finish › Policy mode <a href="https://learn.microsoft.com/sharepoint/request-site-attestations" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
-<tr><td data-label="Control"><strong>Which sites a policy asks to be attested, and which are excluded</strong><br><small>Site</small><br><small class="controls__note">CSV of up to 10,000 URLs, or sites at scale by template, sensitivity label, creation source and retention status; up to 100 sites excluded.</small></td><td data-label="Admin UI"><strong>SharePoint admin center</strong><br>Policies › Site lifecycle management › Site attestation policies › Create a policy › Set policy scope <a href="https://learn.microsoft.com/sharepoint/request-site-attestations" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
-<tr><td data-label="Control"><strong>Attestation frequency, who attests, excluded recipients and the action on unattested sites</strong><br><small>Site</small><br><small class="controls__note">Actions after three notifications: Do nothing, Read-only access, or Archive sites after mandatory read-only period (3, 6, 9 or 12 months).</small></td><td data-label="Admin UI"><strong>SharePoint admin center</strong><br>Policies › Site lifecycle management › Site attestation policies › Create a policy › Configure policy <a href="https://learn.microsoft.com/sharepoint/request-site-attestations" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
+<tr><td data-label="Control"><strong>Whether a site attestation policy only reports (Simulation) or sends requests and enforces (Active)</strong><br><small>Tenant</small><br><small class="controls__note">SharePoint administrator. Active mode runs monthly and can apply enforcement actions; Simulation runs once and reports.</small></td><td data-label="Admin UI"><strong>SharePoint admin center</strong><br>Policies › Site lifecycle management › Site attestation policies › Open › Create a policy › Finish › Policy mode <a href="https://learn.microsoft.com/sharepoint/request-site-attestations" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
+<tr><td data-label="Control"><strong>Which sites a policy asks to be attested, and which are excluded</strong><br><small>Site</small><br><small class="controls__note">CSV of up to 10,000 URLs, or sites at scale by template, sensitivity label, creation source and retention status; up to 100 sites excluded.</small></td><td data-label="Admin UI"><strong>SharePoint admin center</strong><br>Policies › Site lifecycle management › Site attestation policies › Open › Create a policy › Set policy scope <a href="https://learn.microsoft.com/sharepoint/request-site-attestations" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
+<tr><td data-label="Control"><strong>Attestation frequency, who attests, excluded recipients and the action on unattested sites</strong><br><small>Site</small><br><small class="controls__note">Actions after three notifications: Do nothing, Read-only access, or Archive sites after mandatory read-only period (3, 6, 9 or 12 months).</small></td><td data-label="Admin UI"><strong>SharePoint admin center</strong><br>Policies › Site lifecycle management › Site attestation policies › Open › Create a policy › Configure policy <a href="https://learn.microsoft.com/sharepoint/request-site-attestations" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
 <tr><td data-label="Control"><strong>Whether Microsoft 365 Archive is turned on, which the archive action depends on</strong><br><small>Tenant</small><br><small class="controls__note">Needs a pay-as-you-go billing policy linked to an Azure subscription first. Tenants on the earlier flow use Settings &gt; Org settings &gt; Pay-as-you-go services.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Billing › Pay-as-you-go › Services › Microsoft 365 Archive › Connect a policy › Connection status <a href="https://learn.microsoft.com/microsoft-365/archive/archive-setup" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
-<tr><td data-label="Control"><strong>Reactivating a site that the policy archived</strong><br><small>Site</small><br><small class="controls__note">Only tenant admins can reactivate an archived site. Reactivation more than seven days after archiving is charged.</small></td><td data-label="Admin UI"><strong>SharePoint admin center</strong><br>Sites › Archived sites › site › Reactivate <a href="https://learn.microsoft.com/sharepoint/request-site-attestations" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-SPOSiteArchiveState -Identity &lt;site-url&gt; -ArchiveState Active</code> <a href="https://learn.microsoft.com/powershell/module/microsoft.online.sharepoint.powershell/set-spositearchivestate" rel="noopener" class="controls__docs">Learn</a></td></tr>
+<tr><td data-label="Control"><strong>Reactivating a site that the policy archived</strong><br><small>Site</small><br><small class="controls__note">Only tenant admins can reactivate an archived site. The cmdlet reference still describes charges after seven days, but Archive pricing says SharePoint reactivation fees were eliminated on March 31, 2025.</small></td><td data-label="Admin UI"><strong>SharePoint admin center</strong><br>Sites › Archived sites › site › Reactivate <a href="https://learn.microsoft.com/sharepoint/request-site-attestations" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-SPOSiteArchiveState -Identity &lt;site-url&gt; -ArchiveState Active</code> <a href="https://learn.microsoft.com/powershell/module/microsoft.online.sharepoint.powershell/set-spositearchivestate" rel="noopener" class="controls__docs">Learn</a></td></tr>
 </tbody>
 </table>
 
@@ -205,23 +211,19 @@ All attestation policy settings sit in one wizard in the SharePoint admin center
 - Does a site in read-only mode after a missed attestation stay visible in search and Microsoft Copilot? Watch the site lifecycle management overview.
 
 <!-- rationale
-risk: Medium. Left alone it changes nothing, but an Active policy with the read-only or archive action locks business sites whose owners miss three monthly emails, and site owners cannot unlock them themselves.
+risk: Low. Nothing changes until a SharePoint administrator creates an Active policy; an enforcing policy can then make unattested sites read-only or archive them.
 cost: Variable. The policy comes with SharePoint Advanced Management (one Microsoft Copilot licence, the Plan 1 add-on or Microsoft 365 E7); the archive action bills Microsoft 365 Archive pay-as-you-go by GB archived.
 impact: Medium. Site owners and site admins of in-scope sites receive monthly attestation emails and, if the policy enforces, lose write access to sites they do not attest.
 -->
 
-<!-- verifier-findings (2026-12-03, held; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-03, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] Why it matters: second paragraph / cost: Moving a site to Microsoft 365 Archive starts to incur archive charges. | Found: In other words, there's no additional storage cost for archived sites or files if the tenant hasn't consumed its already licensed storage quota. | Fix: Replace 'it later moves to Microsoft 365 Archive and starts to incur archive charges' with 'it later moves to Microsoft 365 Archive, where storage charges apply only when the tenant's combined active and archived SharePoint storage exceeds its licensed storage quota'. Cite https://learn.microsoft.com/microsoft-365/archive/archive-pricing. | Source: https://learn.microsoft.com/microsoft-365/archive/archive-pricing
-- [contradicted, blocker] controls[0].ui; Governance controls table / admin-path: Policy mode is reached through Policies > Site lifecycle management > Site attestation policies > Create a policy > Finish > Policy mode. | Found: Under Site attestation policies, select Open. Then select Create a policy. | Fix: Insert the required Open button: 'Policies > Site lifecycle management > Site attestation policies > Open > Create a policy > Finish > Policy mode' in controls[0].ui.path and the corresponding rendered table cell. | Source: https://learn.microsoft.com/sharepoint/request-site-attestations
-- [contradicted, blocker] controls[1].ui; Governance controls table / admin-path: Policy scope is reached through Policies > Site lifecycle management > Site attestation policies > Create a policy > Set policy scope. | Found: Under Site attestation policies, select Open. Then select Create a policy. | Fix: Insert the required Open button: 'Policies > Site lifecycle management > Site attestation policies > Open > Create a policy > Set policy scope' in controls[1].ui.path and the corresponding rendered table cell. | Source: https://learn.microsoft.com/sharepoint/request-site-attestations
-- [contradicted, blocker] controls[2].ui; Governance controls table / admin-path: Policy configuration is reached through Policies > Site lifecycle management > Site attestation policies > Create a policy > Configure policy. | Found: Under Site attestation policies, select Open. Then select Create a policy. | Fix: Insert the required Open button: 'Policies > Site lifecycle management > Site attestation policies > Open > Create a policy > Configure policy' in controls[2].ui.path and the corresponding rendered table cell. | Source: https://learn.microsoft.com/sharepoint/request-site-attestations
-- [contradicted, blocker] Risk assessment: Data exposure / applicability: Overshared access is reduced only when owners act on their review, despite the policy's archive enforcement action. | Found: End users cannot directly access archived content. When a user tries to access archived content, they see a message indicating that either the site or the file is archived. | Fix: Remove the clause 'so overshared access is reduced only when owners act on what they review'. Retain the supported statement that the policy asks owners to review members, permissions and sharing and has read-only and archive enforcement actions. | Source: https://learn.microsoft.com/microsoft-365/archive/archive-end-user
+- [unsupported, major] Governance controls / behaviour: Every attestation policy setting remains editable after creation through Edit configuration. | Found: Searched: SharePoint site attestation "Edit configuration" policy settings. Opened request-site-attestations and site-lifecycle-management; the explicit Edit configuration instructions cover email customization, not editability of every setting. | Fix: Replace the first sentence with: 'The documented attestation policy settings sit in one creation wizard in the SharePoint admin center. For existing policies, Microsoft documents selecting the policy and Edit configuration to customize emails.'
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[4].note; Cost and licensing: Meter; Governance guidance: After rollout / cost: Reactivation after seven days is charged, so reactivating within seven days avoids a reactivation charge. | Found: For seven days after the operation, the site will remain in a "RecentlyArchived" state, where any reactivations will be free and instantaneous. If a site is reactivated after seven days, any reactivations will be charged and will take time. | Fix: The cited cmdlet reference supports this, but https://learn.microsoft.com/microsoft-365/archive/archive-pricing says SharePoint reactivation fees were eliminated on March 31, 2025. Replace the fee statements with 'The cmdlet reference still describes charges after seven days, but Archive pricing says SharePoint reactivation fees were eliminated on March 31, 2025.' Cite both pages. Replace the seven-day cost-avoidance checklist bullet with 'Reactivate wrongly archived sites promptly to restore access.' | Source: https://learn.microsoft.com/powershell/module/microsoft.online.sharepoint.powershell/set-spositearchivestate
-- [supported, minor] controls[4].ui; Governance controls table / admin-path: A site is reactivated in the SharePoint admin center through Sites > Archived sites > site > Reactivate. | Found: To unarchive a site in SharePoint admin center, expand Sites and select Archived sites. Select the site you want to unarchive and select Reactivate. | Fix: Keep the cited feature-page path, but add: 'Microsoft's Archive management article instead describes Active sites > site > Archive > Reactivate; its route differs from the attestation feature page.' Cite https://learn.microsoft.com/microsoft-365/archive/archive-manage, which prints that alternative route. | Source: https://learn.microsoft.com/sharepoint/request-site-attestations
-- [supported, minor] Open questions: PowerShell support / command: Microsoft has PowerShell support for creating and reporting on inactive files policies. | Found: New-SPOFileArchivePolicy -Name "TenantInactiveFilesPreview" ... Get-SPOFileArchivePolicyReport -PolicyId $policyId | Fix: Add https://learn.microsoft.com/microsoft-365/archive/manage-inactive-files to sources for the statement that inactive files policies already have PowerShell creation and reporting support. | Source: https://learn.microsoft.com/microsoft-365/archive/manage-inactive-files
-- [contradicted, minor] front matter: risk; rationale: risk / consistency: Medium risk is justified by what happens only after an administrator opts into an enforcing policy. | Found: risk: "medium"; rationale: 'Left alone it changes nothing, but an Active policy ... locks business sites'; the scale defines low as 'nothing happens until an admin opts in'. | Fix: Set risk to low and use the rationale: 'Low. Nothing changes until a SharePoint administrator creates an Active policy; an enforcing policy can then make unattested sites read-only or archive them.'
-- [contradicted, minor] Governance guidance versus Governance controls / consistency: The governance checklist's controls are all represented in the controls table. | Found: Checklist: 'with a budget', 'set up a custom sender domain', and 'Unlock' on 'Active sites'. The five rows cover policy mode, site scope, attestation configuration, Archive enablement and reactivation. | Fix: The budget-setting, custom-sender-domain and read-only Unlock checklist steps have no corresponding control rows. Remove those configuration instructions from the checklist, retaining the already documented descriptions in the body; do not add rows in this correction.
+- [supported, minor] controls[0].ui; Governance controls table / admin-path: Policy mode is under Policies > Site lifecycle management > Site attestation policies > Open > Create a policy > Finish > Policy mode in the SharePoint admin center. | Found: Under Site attestation policies, select Open. Then select Create a policy. ... On the Finish step, specify whether to test your policy or activate it immediately. ... Under Policy mode, select either the Simulation or Active mode. | Fix: Expand the path to 'Policies > Site lifecycle management > Site attestation policies > Open > Create a policy > Overview > Set policy scope > Configure policy > Finish > Policy mode'; the omitted wizard pages do not change the destination. | Source: https://learn.microsoft.com/sharepoint/request-site-attestations
+- [supported, minor] controls[1].ui; Governance controls table / admin-path: Policy scoping is under Policies > Site lifecycle management > Site attestation policies > Open > Create a policy > Set policy scope in the SharePoint admin center. | Found: On the Overview page of Manage site attestation, review the information, and then select Next. ... To define the scope of a site attestation policy, on the Set policy scope page, select one of the following options | Fix: Expand the path to 'Policies > Site lifecycle management > Site attestation policies > Open > Create a policy > Overview > Set policy scope'; Overview is a pass-through wizard page. | Source: https://learn.microsoft.com/sharepoint/request-site-attestations
+- [supported, minor] controls[2].ui; Governance controls table / admin-path: Frequency, recipients and enforcement are under Policies > Site lifecycle management > Site attestation policies > Open > Create a policy > Configure policy in the SharePoint admin center. | Found: On the Configure policy step, specify the following options: ... Choose how often you want the sites to be attested ... Identify who is responsible ... Exclude site owners or admins ... Specify what action the policy should take after three notifications. | Fix: Expand the path to 'Policies > Site lifecycle management > Site attestation policies > Open > Create a policy > Overview > Set policy scope > Configure policy'; the missing pages precede the documented configuration page. | Source: https://learn.microsoft.com/sharepoint/request-site-attestations
+- [supported, minor] controls[3].note / admin-path: The earlier Archive setup flow is under Settings > Org settings > Pay-as-you-go services. | Found: On the Pay-as-you-go services page, select the Settings tab. ... Under Storage services, select Archive. ... in the SharePoint site archive section, select the status toggle to turn on Microsoft 365 Archive for SharePoint sites. | Fix: Complete the earlier-flow note with 'Settings > Org settings > Pay-as-you-go services > Settings > Storage services > Archive > SharePoint site archive > status toggle'; the current note stops early on the right service page. | Source: https://learn.microsoft.com/microsoft-365/archive/archive-setup
+- [contradicted, minor] Governance guidance: Before rollout; After rollout; Governance controls table / consistency: The checklist includes policy-inventory and report-download controls that have no corresponding controls-table rows. | Found: Map existing ownership and inactive site policies ... Download the detailed report each month ... Controls table: policy mode, site scope, attestation configuration, Archive enablement and reactivation. | Fix: Remove the checklist bullets beginning 'Map existing ownership and inactive site policies' and 'Download the detailed report each month'; the table does not supply those controls. Keep the existing explanatory discussion of overlapping policies and report contents.
 -->

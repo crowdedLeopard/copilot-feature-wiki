@@ -15,7 +15,7 @@ risk: "medium"
 cost: "low"
 impact: "medium"
 defaultState: "user-opt-in"
-action: "prepare"
+action: "review"
 licensing:
   model: "included"
   notes: "Comes with the licence Copilot Notebooks needs. The Notebooks requirements page names the Microsoft Copilot or Copilot Chat licence; the Tenant Configuration Management page says Notebooks require a Microsoft 365 Copilot licence. Nothing specific to this option is published."
@@ -84,19 +84,23 @@ changes:
     note: "Corrected the sensitivity-label statements: the release notes say Copilot-generated files receive the highest label in their source data, with a notification if no label can be applied."
   - date: "2026-12-03"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 2 of 54 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 2
+  - date: "2026-12-03"
+    note: "Corrected the storage quota statement: current Pages and Notebooks count against the user's OneDrive limit, legacy ones created before November 2025 against the organisation's SharePoint quota. Action changed to review."
+  - date: "2026-12-03"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 58 statements not yet confirmed"
+version: 3
 verification:
-  status: "held"
+  status: "verified-with-gaps"
   date: "2026-12-03"
-  version: 2
+  version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 54
-  confirmed: 52
+  claims: 58
+  confirmed: 58
   unconfirmed: 0
-  contradicted: 2
-  attempts: 2
-  hash: "c0a5223741d918e62be906d9a30cb39c"
+  contradicted: 0
+  attempts: 0
+  hash: "aab640e19ed48b50c1bfd8b8279a5102"
 ---
 
 ## What's changing
@@ -134,7 +138,7 @@ If nobody acts, users who can use Copilot Notebooks get the option and choose wh
 
 **Meter.** The requirements page and the release notes publish no licence, meter or price specific to creating Word documents from a notebook.
 
-**Indirect costs.** The [storage page](https://learn.microsoft.com/microsoft-365/loop/cpcn-storage) says Pages and Notebooks are stored in OneDrive for Business and count against the user's OneDrive storage limit. Where the generated Word file is stored, and so whose quota it uses, is not yet published. Admin time goes on a labelling test and on telling Notebooks users about the option.
+**Indirect costs.** The [storage page](https://learn.microsoft.com/microsoft-365/loop/cpcn-storage) says current Pages and Notebooks are stored in OneDrive for Business and count against the user's OneDrive storage limit; legacy Pages and Notebooks created before November 2025 remain in SharePoint Embedded and count against the organisation's SharePoint storage quota. Where the generated Word file is stored, and so whose quota it uses, is not yet published. Admin time goes on a labelling test and on telling Notebooks users about the option.
 
 ## Scope
 
@@ -189,11 +193,9 @@ cost: Low. The option sits inside Copilot Notebooks, which needs a Microsoft Cop
 impact: Medium. People who use Copilot Notebooks on Windows and the web see a new Create > Document option; it does not reach users who have no access to Notebooks.
 -->
 
-<!-- verifier-findings (2026-12-03, held; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-03, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] Cost and licensing: Indirect costs / cost: Pages and Notebooks count against the user's OneDrive storage limit, without a legacy-content qualification. | Found: Copilot Pages and Copilot Notebooks created before November 2025 continue to be stored in the user-owned SharePoint Embedded container. All legacy Copilot Pages and legacy Copilot Notebooks count against your organization's SharePoint storage quota. | Fix: Qualify the quota sentence: 'The storage page says current Pages and Notebooks count against the user's OneDrive storage limit; legacy Pages and Notebooks created before November 2025 instead count against the organisation's SharePoint storage quota.' Keep the generated Word file's storage location and quota explicitly unresolved. Source: https://learn.microsoft.com/microsoft-365/loop/cpcn-storage. | Source: https://learn.microsoft.com/microsoft-365/loop/cpcn-storage
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Cost and licensing: Indirect costs / behaviour: The storage page says Pages and Notebooks are stored in OneDrive for Business. | Found: Pages and Notebooks are stored in OneDrive for Business: the same visible file system where Word, Excel, and PowerPoint files live. | Fix: Add: 'The storage page distinguishes legacy Pages and Notebooks created before November 2025, which remain in SharePoint Embedded. The requirements, admin policies and compliance summary pages still describe Pages and Notebooks generally as using SharePoint Embedded.' Cite https://learn.microsoft.com/microsoft-365/loop/cpcn-storage and https://learn.microsoft.com/microsoft-365/loop/cpcn-requirements for the disagreement. | Source: https://learn.microsoft.com/microsoft-365/loop/cpcn-storage
-- [contradicted, minor] front matter: action / consistency: The prepare action fits a capability that the briefing describes as user-opt-in. | Found: action: "prepare"; defaultState: "user-opt-in". The body says users "choose whether to use it"; the verified release-note steps require the user to select Create > Document. | Fix: Set action to 'review': the standard assigns review to an optional capability that changes nothing until a user chooses it, and no source states that this option replaces existing behaviour.
+- [supported, minor] Cost and licensing: Indirect costs / behaviour: The storage page says current Copilot Pages and Notebooks are stored in OneDrive for Business. | Found: Pages and Notebooks are stored in OneDrive for Business: the same visible file system where Word, Excel, and PowerPoint files live. | Fix: After the storage-location statement add: "The requirements and admin policies pages still describe Pages and Notebooks as stored in a user-owned SharePoint Embedded container, unlike the storage page's distinction between current and legacy items." Cite https://learn.microsoft.com/microsoft-365/loop/cpcn-requirements and https://learn.microsoft.com/microsoft-365/loop/cpcn-admin-configuration. | Source: https://learn.microsoft.com/microsoft-365/loop/cpcn-storage
+- [supported, minor] Cost and licensing: Indirect costs / cost: The storage page says current Pages and Notebooks count against the user's OneDrive storage limit. | Found: Quota | Counts against user's OneDrive storage limit | Fix: Add: "The requirements and admin policies pages still say storage counts against the organisation's SharePoint quota, without the storage page's current-versus-legacy distinction." Cite https://learn.microsoft.com/microsoft-365/loop/cpcn-requirements and https://learn.microsoft.com/microsoft-365/loop/cpcn-admin-configuration. | Source: https://learn.microsoft.com/microsoft-365/loop/cpcn-storage
 -->

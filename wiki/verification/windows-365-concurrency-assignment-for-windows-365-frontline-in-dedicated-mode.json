@@ -1,0 +1,860 @@
+{
+  "slug": "windows-365-concurrency-assignment-for-windows-365-frontline-in-dedicated-mode",
+  "roadmapId": 473454,
+  "title": "Windows 365 Frontline (Flex) in Dedicated mode: reserve concurrent sessions for each assigned group",
+  "status": "held",
+  "date": "2026-12-03",
+  "version": 1,
+  "model": "gpt-6.1-sol",
+  "engine": "copilot",
+  "attempts": 1,
+  "standard": "8d9ea11d6387",
+  "writerStandard": "09a7e0bf2292",
+  "verifierVerdict": "hold",
+  "notes": [],
+  "hold": {
+    "reason": "failed",
+    "since": "2026-12-03",
+    "reasons": [
+      "3 blocking findings (claims 16, 22, 30)"
+    ]
+  },
+  "counts": {
+    "claims": 60,
+    "confirmed": 56,
+    "unconfirmed": 1,
+    "contradicted": 3,
+    "blocker": 3,
+    "major": 1,
+    "minor": 4
+  },
+  "summary": "The reservation capability, roadmap dates and Graph operations are documented. Hold for the missing Shared-mode exclusion in the Dedicated-mode capacity calculation, an omitted selection in the reservation path, and the incomplete account requirements for alerts.",
+  "claims": [
+    {
+      "n": 1,
+      "where": "front matter: status; What's changing; Open questions",
+      "type": "record",
+      "claim": "The roadmap status remains In development.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"status\": \"In development\", \"statusKey\": \"in-development\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 2,
+      "where": "front matter: targetDate; What's changing",
+      "type": "record",
+      "claim": "The general availability target is June CY2025.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"targetDate\": \"June CY2025\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 3,
+      "where": "front matter: previewDate; What's changing",
+      "type": "record",
+      "claim": "The preview target is February CY2025.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"previewDate\": \"February CY2025\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 4,
+      "where": "front matter: clouds; What's changing; Scope",
+      "type": "record",
+      "claim": "The record lists Worldwide (Standard Multi-Tenant).",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 5,
+      "where": "front matter: platforms; What's changing; Scope",
+      "type": "record",
+      "claim": "The record lists Desktop.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"platforms\": [\"Desktop\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 6,
+      "where": "front matter: releasePhase",
+      "type": "record",
+      "claim": "The record lists General Availability and Preview release phases.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"releasePhase\": [\"General Availability\", \"Preview\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 7,
+      "where": "front matter: roadmapModified",
+      "type": "record",
+      "claim": "The roadmap record was modified on 2025-01-08T00:15:04.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"modified\": \"2025-01-08T00:15:04\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 8,
+      "where": "title; summary; What's changing; Scope; rationale: risk",
+      "type": "behaviour",
+      "claim": "Administrators can reserve Dedicated-mode concurrent sessions for each Entra group assigned in a provisioning policy.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/windows-365/enterprise/whats-new",
+      "quote": "You can now allocate concurrent sessions for Windows 365 Frontline Cloud PCs in Dedicated mode for each Microsoft Entra group assigned in the provisioning policy.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 9,
+      "where": "What's changing; Why it matters",
+      "type": "behaviour",
+      "claim": "Sessions reserved for one group cannot be consumed by other groups.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/windows-365/enterprise/whats-new",
+      "quote": "This lets you reserve sessions to specific groups so sessions won't be consumed by other groups, and help you control your maximum concurrency limits.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 10,
+      "where": "title; licensing.notes; What's changing",
+      "type": "behaviour",
+      "claim": "Microsoft now calls Windows 365 Frontline Windows 365 Flex.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/office365/servicedescriptions/windows-365-service-description/windows-365-service-description",
+      "quote": "Windows 365 is available in five editions: Business, Enterprise, Government, Flex (formerly Frontline), and Reserve.",
+      "severity": "minor",
+      "fix": "Add https://learn.microsoft.com/office365/servicedescriptions/windows-365-service-description/windows-365-service-description to sources for the explicit former-name statement."
+    },
+    {
+      "n": 11,
+      "where": "front matter: defaultState; summary; Why it matters; rationale: risk",
+      "type": "default",
+      "claim": "The per-group reservation is optional and requires administrator configuration, supporting admin-opt-in.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/windows-365/enterprise/create-provisioning-policy",
+      "quote": "Optional. You can create an assignment to reserve licenses for the group members by following these steps:",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 12,
+      "where": "front matter: licensing.model; licensing.notes; rationale: cost",
+      "type": "licensing",
+      "claim": "The reservation is an included configuration option within a Windows 365 Flex provisioning policy.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/windows-365/enterprise/create-provisioning-policy",
+      "quote": "For Windows 365 Flex in Dedicated mode, you must also select a Cloud PC size for each group in the policy. ... Optional. You can create an assignment to reserve licenses for the group members",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 13,
+      "where": "licensing.notes; Cost and licensing; Scope",
+      "type": "licensing",
+      "claim": "Windows 365 Flex licences are required to create a Flex provisioning policy.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/windows-365/enterprise/create-provisioning-policy",
+      "quote": "You must have Windows 365 Flex licenses to create a provisioning policy for Windows 365 Flex Cloud PCs.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 14,
+      "where": "What's changing; Cost and licensing",
+      "type": "licensing",
+      "claim": "A Dedicated-mode licence can provision up to three Cloud PCs, each assigned to one user.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/windows-365/enterprise/introduction-windows-365-flex",
+      "quote": "Lets you provision up to three Cloud PCs that can be used nonconcurrently, each assigned to a single user.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 15,
+      "where": "licensing.notes; What's changing; Cost and licensing",
+      "type": "licensing",
+      "claim": "Each Dedicated-mode licence provides one concurrent session.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/windows-365/enterprise/introduction-windows-365-flex",
+      "quote": "A single license: ... Provides one concurrent session.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 16,
+      "where": "What's changing; Cost and licensing",
+      "type": "licensing",
+      "claim": "The Dedicated-mode maximum active sessions equal all Flex licences purchased by the tenant.",
+      "status": "contradicted",
+      "source": "https://learn.microsoft.com/windows-365/enterprise/introduction-windows-365-flex",
+      "quote": "Maximum active sessions are limited by | The total number of Windows 365 Flex licenses purchased for the tenant, excluding licenses used for Shared mode Cloud PCs",
+      "severity": "blocker",
+      "fix": "Replace the maximum-session statement in both sections with: 'The Dedicated-mode maximum is the tenant's purchased Windows 365 Flex licences, excluding licences used for Shared-mode Cloud PCs.' Qualify the 10-licence example with 'If all 10 licences are available for Dedicated mode'. Source: https://learn.microsoft.com/windows-365/enterprise/introduction-windows-365-flex."
+    },
+    {
+      "n": 17,
+      "where": "Cost and licensing",
+      "type": "licensing",
+      "claim": "Microsoft illustrates 10 Dedicated-mode licences with up to 30 provisioned Cloud PCs and 10 active at once.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/windows-365/enterprise/introduction-windows-365-flex",
+      "quote": "For example, if you purchase 10 licenses, up to 30 Cloud PCs can be provisioned in Dedicated mode, but only 10 of those Cloud PCs can be active at a given time.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 18,
+      "where": "What's changing; Risk assessment: Autonomy & actions",
+      "type": "behaviour",
+      "claim": "Windows 365 manages active sessions automatically.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/windows-365/enterprise/introduction-windows-365-flex",
+      "quote": "The active sessions are managed automatically.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 19,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "Signing off releases a session for another user.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/windows-365/enterprise/introduction-windows-365-flex",
+      "quote": "When a user signs off from their Cloud PC, the session is released for another user to start using their Cloud PC.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 20,
+      "where": "What's changing",
+      "type": "date",
+      "claim": "Learn announced per-group concurrency allocation in the week of February 3, 2025.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/windows-365/enterprise/whats-new",
+      "quote": "Week of February 3, 2025 (Service release 2501) ... More precise Windows 365 Frontline concurrency control ... You can now allocate concurrent sessions",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 21,
+      "where": "What's changing; changes",
+      "type": "date",
+      "claim": "Learn announced general availability in the week of June 2, 2025, despite the roadmap status.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/windows-365/enterprise/whats-new",
+      "quote": "Week of June 2, 2025 ... Windows 365 Frontline Dedicated mode concurrency management has moved out of preview and into general availability.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 22,
+      "where": "controls[0].ui; rendered controls table",
+      "type": "admin-path",
+      "claim": "The printed reservation path proceeds from Select groups directly to Assignment > Number of licenses.",
+      "status": "contradicted",
+      "source": "https://learn.microsoft.com/windows-365/enterprise/create-provisioning-policy",
+      "quote": "For Windows 365 Flex in Dedicated mode, you must also select a Cloud PC size for each group in the policy. Choose Select one > select a size under Available sizes > Select.",
+      "severity": "blocker",
+      "fix": "Include the required size selection before Assignment. Replace the path with 'Devices > Provision Cloud PCs > Provisioning policies > Create policy > General > Experience type > Access a full Cloud PC desktop > License type > Windows 365 Flex > Windows 365 Flex type > Dedicated > Assignments > Select groups > group > Select one > Available sizes > size > Assignment > Number of licenses'. Keep the existing note that this is the create-policy route. Source: https://learn.microsoft.com/windows-365/enterprise/create-provisioning-policy."
+    },
+    {
+      "n": 23,
+      "where": "controls[0].api; Governance controls; Open questions",
+      "type": "absence",
+      "claim": "No documented automation sets the per-group reservation licence count as of December 2026.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Windows 365 Flex Frontline dedicated reservation licenses assignment Microsoft Graph allotmentLicensesCount PowerShell; \"cloudPc\" \"allotmentLicensesCount\". Read assign, assignment and group-target references; no writable count found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 24,
+      "where": "controls[1].ui; rendered controls table",
+      "type": "admin-path",
+      "claim": "Groups are selected through Intune > Devices > Provision Cloud PCs > Provisioning policies > Create policy > Assignments > Select groups.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/windows-365/enterprise/create-provisioning-policy",
+      "quote": "select Devices > Provision Cloud PCs > Provisioning policies > Create policy. ... On the Assignments page, choose Select groups",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 25,
+      "where": "controls[1].api; rendered controls table; Governance controls",
+      "type": "command",
+      "claim": "POST /beta/deviceManagement/virtualEndpoint/provisioningPolicies/{id}/assign assigns groups through the assignments request property.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/api/cloudpcprovisioningpolicy-assign?view=graph-rest-beta",
+      "quote": "POST https://graph.microsoft.com/beta/deviceManagement/virtualEndpoint/provisioningPolicies/{id}/assign ... assignments ... The collection of Cloud PC provisioning policy resources each to be assigned to the corresponding target group.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 26,
+      "where": "controls[1].note; rendered controls table",
+      "type": "role",
+      "claim": "The assign operation requires CloudPC.ReadWrite.All.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/api/cloudpcprovisioningpolicy-assign?view=graph-rest-beta",
+      "quote": "Delegated (work or school account) | CloudPC.ReadWrite.All ... Application | CloudPC.ReadWrite.All",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 27,
+      "where": "controls[1].note; Governance controls",
+      "type": "behaviour",
+      "claim": "The documented group assignment target has groupId and servicePlanId but no licence-count property.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/api/resources/cloudpcmanagementgroupassignmenttarget?view=graph-rest-beta",
+      "quote": "groupId | String | The ID of the target group for the assignment. ... servicePlanId | String | The unique identifier for the service plan that indicates which size of the Cloud PC to provision for the user.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 28,
+      "where": "controls[2].ui; rendered controls table",
+      "type": "admin-path",
+      "claim": "Tenant administration > Cloud PC Alerts > Alert rules > rule reaches the alert configuration page in Intune.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/windows-365/enterprise/alerts",
+      "quote": "Tenant administration > Cloud PC Alerts > Alert rules. ... Select a rule from the list. ... On the System rule page, make any changes that you want in the Conditions, Settings, and Notifications sections.",
+      "severity": "minor",
+      "fix": "The path reaches the right page but stops before its settings. Use 'Tenant administration > Cloud PC Alerts > Alert rules > rule > System rule > Notifications' for the email-notification guidance. Source: https://learn.microsoft.com/windows-365/enterprise/alerts."
+    },
+    {
+      "n": 29,
+      "where": "controls[2].api; controls[2].note; rendered controls table",
+      "type": "command",
+      "claim": "PATCH /beta/deviceManagement/monitoring/alertRules/{alertRuleId} updates an alert rule, with enabled controlling whether it is enabled.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/api/devicemanagement-alertrule-update?view=graph-rest-beta",
+      "quote": "PATCH https://graph.microsoft.com/beta/deviceManagement/monitoring/alertRules/215c55cc-b1c9-4d36-a870-be5778101714 ... enabled | Boolean | The status of the rule that indicates whether the rule is enabled or disabled.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 30,
+      "where": "controls[2].note; Governance controls",
+      "type": "role",
+      "claim": "The account requirements for alerts are the Intune Administrator or Windows 365 Administrator role.",
+      "status": "contradicted",
+      "source": "https://learn.microsoft.com/windows-365/enterprise/alerts",
+      "quote": "To see alerts, your account must meet the following requirements: Windows 365 Enterprise; One of the following roles: Intune Administrator; Windows 365 Administrator",
+      "severity": "blocker",
+      "fix": "Replace the alert-requirements text in the note and prose with: 'To see alerts, Microsoft's Alerts in Windows 365 page requires Windows 365 Enterprise and either the Intune Administrator or Windows 365 Administrator role.' Source: https://learn.microsoft.com/windows-365/enterprise/alerts."
+    },
+    {
+      "n": 31,
+      "where": "controls[2].governs; Governance guidance: At rollout",
+      "type": "behaviour",
+      "claim": "Windows 365 has an alert for reaching or exceeding the Flex maximum concurrency threshold.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/windows-365/enterprise/alerts",
+      "quote": "There are also alerts to notify you when you've reached or passed the maximum concurrency threshold for Windows 365 Flex Cloud PCs",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 32,
+      "where": "Governance guidance: At rollout",
+      "type": "behaviour",
+      "claim": "Administrators can turn on email notifications for alert rules.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/windows-365/enterprise/alerts",
+      "quote": "By default, alerts appear in the Microsoft Intune admin center as pop-up notifications (you can also turn on email notifications).",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 33,
+      "where": "controls[3].ui; rendered controls table",
+      "type": "admin-path",
+      "claim": "Intune > Reports > Cloud PC overview > Connected Windows 365 Flex Cloud PCs (preview) > Cloud PC size opens the report.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/windows-365/enterprise/report-connected-windows-365-flex-cloud-pcs",
+      "quote": "sign in to Microsoft Intune admin center, select Reports > Cloud PC overview > Connected Windows 365 Flex Cloud PCs (preview) > select a Cloud PC size.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 34,
+      "where": "controls[3].api; controls[3].note; rendered controls table",
+      "type": "command",
+      "claim": "POST /beta/deviceManagement/virtualEndpoint/reports/getFrontlineReport retrieves Frontline report data without changing reservations.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/api/cloudpcreports-getfrontlinereport?view=graph-rest-beta",
+      "quote": "Get the Windows 365 Frontline reports, such as real-time or historical data reports. ... POST https://graph.microsoft.com/beta/deviceManagement/virtualEndpoint/reports/getFrontlineReport",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 35,
+      "where": "controls[3].note; Governance controls",
+      "type": "role",
+      "claim": "The Intune report requires SharedUseLicenseUsageReport permission.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/windows-365/enterprise/report-connected-windows-365-flex-cloud-pcs",
+      "quote": "The following permissions are required to view this report: SharedUseLicenseUsageReport; SharedUseServicePlans",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 36,
+      "where": "controls[3].note; Governance controls",
+      "type": "role",
+      "claim": "The Intune report requires SharedUseServicePlans permission.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/windows-365/enterprise/report-connected-windows-365-flex-cloud-pcs",
+      "quote": "The following permissions are required to view this report: SharedUseLicenseUsageReport; SharedUseServicePlans",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 37,
+      "where": "Governance controls",
+      "type": "role",
+      "claim": "The report permissions can be assigned through a custom Windows 365 role.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/windows-365/enterprise/report-connected-windows-365-flex-cloud-pcs",
+      "quote": "To assign these permissions, go to Tenant administration > Roles > Create > Windows 365 role.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 38,
+      "where": "Governance guidance: Before rollout",
+      "type": "behaviour",
+      "claim": "The report aggregates connection history over the last 28 days.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/windows-365/enterprise/report-connected-windows-365-flex-cloud-pcs",
+      "quote": "The report shows the following data aggregated for the last 28 days:",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 39,
+      "where": "controls[3].governs; Governance guidance: Before rollout",
+      "type": "behaviour",
+      "claim": "The report lets administrators inspect concurrency and peaks by Cloud PC licence size.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/windows-365/enterprise/report-connected-windows-365-flex-cloud-pcs",
+      "quote": "Understand the maximum number of concurrent connections for each Cloud PC license size that you own ... Most concurrent connections: Highest number of connected Windows 365 Flex Cloud PCs for the filtered range",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 40,
+      "where": "controls[3].governs; Governance guidance: After rollout",
+      "type": "behaviour",
+      "claim": "Concurrent connection history can be viewed against the tenant or selected group assignment's limit.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/windows-365/enterprise/report-connected-windows-365-flex-cloud-pcs",
+      "quote": "The Concurrent connection history chart shows when you reach or exceed the max concurrency limit for your tenant or selected group assignment.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 41,
+      "where": "Governance guidance: After rollout",
+      "type": "behaviour",
+      "claim": "The report shows concurrency buffer use.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/windows-365/enterprise/report-connected-windows-365-flex-cloud-pcs",
+      "quote": "See which users are currently using the concurrency buffer (Windows 365 Flex Cloud PCs in Dedicated mode only).",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 42,
+      "where": "Why it matters; Risk assessment: Change & support; rationale: impact",
+      "type": "behaviour",
+      "claim": "Subsequent users can be unable to connect when the maximum concurrency limit is reached.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/windows-365/enterprise/report-connected-windows-365-flex-cloud-pcs",
+      "quote": "If this limit is reached, subsequent users won't be able to connect to their Cloud PCs.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 43,
+      "where": "Risk assessment: Change & support",
+      "type": "behaviour",
+      "claim": "Restarting Cloud PCs is a documented remedy for concurrency lockouts.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/windows-365/enterprise/report-connected-windows-365-flex-cloud-pcs",
+      "quote": "In such cases, you can do any of the following to unblock users: Restart some Cloud PCs to reduce concurrency.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 44,
+      "where": "Risk assessment: Change & support; Governance guidance: After rollout",
+      "type": "behaviour",
+      "claim": "Redistributing licences across Entra group assignments is a documented remedy.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/windows-365/enterprise/report-connected-windows-365-flex-cloud-pcs",
+      "quote": "Redistribute licenses across the Microsoft Entra group assignment.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 45,
+      "where": "Risk assessment: Change & support; Cost and licensing; rationale: cost",
+      "type": "cost",
+      "claim": "Buying more licences is a documented remedy when concurrency capacity is insufficient.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/windows-365/enterprise/report-connected-windows-365-flex-cloud-pcs",
+      "quote": "In such cases, you can do any of the following to unblock users: ... Purchase more licenses.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 46,
+      "where": "Cost and licensing",
+      "type": "behaviour",
+      "claim": "Concurrent connection history can inform decisions to buy more licences.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/windows-365/enterprise/report-connected-windows-365-flex-cloud-pcs",
+      "quote": "Concurrent connection history: This graph can help you decide if you need to purchase more licenses to increase your concurrency limit.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 47,
+      "where": "Risk assessment: Change & support",
+      "type": "behaviour",
+      "claim": "The buffer permits temporarily exceeding the concurrency limit up to four times per day.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/windows-365/enterprise/concurrency-buffer",
+      "quote": "The concurrency buffer can be used up to four times per day with maximum of one hour in each instance.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 48,
+      "where": "Risk assessment: Change & support",
+      "type": "behaviour",
+      "claim": "Each permitted buffer instance lasts at most one hour.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/windows-365/enterprise/concurrency-buffer",
+      "quote": "maximum of one hour in each instance. This hour starts from the moment the tenant exceeded the max concurrency limit.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 49,
+      "where": "Risk assessment: Change & support; Governance guidance: After rollout",
+      "type": "behaviour",
+      "claim": "Excessive buffer use can cause a 48-hour temporary block.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/windows-365/enterprise/concurrency-buffer",
+      "quote": "Excessive use of the concurrency buffer temporarily blocks its further use for the next 48 hours.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 50,
+      "where": "Risk assessment: Change & support; Governance guidance: After rollout",
+      "type": "behaviour",
+      "claim": "Repeated temporary blocks can result in a permanent buffer block.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/windows-365/enterprise/concurrency-buffer",
+      "quote": "If the tenant is temporarily blocked more than two times in a seven day period, the tenant is permanently blocked from using the concurrency buffer.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 51,
+      "where": "Scope",
+      "type": "availability",
+      "claim": "The concurrency buffer excludes GPU-enabled Cloud PCs and Shared mode.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/windows-365/enterprise/concurrency-buffer",
+      "quote": "The concurrency buffer doesn't apply to GPU-enabled Cloud PCs and Windows 365 Flex Cloud PCs in Shared mode.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 52,
+      "where": "Scope",
+      "type": "licensing",
+      "claim": "Shared mode has its own per-group licence-based concurrency limit.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/windows-365/enterprise/introduction-windows-365-flex",
+      "quote": "Maximum active sessions are limited by ... Shared mode ... The number of Windows 365 Flex licenses allocated to the group",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 53,
+      "where": "Scope; Governance guidance: Before rollout",
+      "type": "behaviour",
+      "claim": "Provisioning policy assignments do not currently support nested groups.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/windows-365/enterprise/create-provisioning-policy",
+      "quote": "On the Assignments page, choose Select groups > choose the groups you want this policy assigned to > Select. Nested groups aren't currently supported.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 54,
+      "where": "licensing.notes; Cost and licensing",
+      "type": "absence",
+      "claim": "Microsoft publishes no separate reservation meter or charge.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Windows 365 Flex concurrency reservation assignment licensing price meter charge. Read Flex licensing, Flex introduction and create provisioning policies; these document pooled licences and reservation counts, not a separate reservation meter or price.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 55,
+      "where": "Risk assessment: Change & support; Open questions",
+      "type": "absence",
+      "claim": "Microsoft does not explicitly explain how the concurrency buffer interacts with per-group reservations.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Windows 365 Flex dedicated group reservation unassigned licenses concurrency buffer group threshold. Read buffer, report, Flex introduction and policy creation; report mentions selected-group limits but does not explicitly explain reservation-buffer rules.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 56,
+      "where": "Risk assessment: Security & identity",
+      "type": "behaviour",
+      "claim": "Assignment membership follows Entra group membership, so changing group membership changes the targeted user set.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/api/resources/cloudpcprovisioningpolicyassignment?view=graph-rest-beta",
+      "quote": "assignedUsers ... The assignment targeted users for the provisioning policy. This list of users is computed based on assignments, licenses, group memberships, and policies.",
+      "severity": "minor",
+      "fix": "Add https://learn.microsoft.com/graph/api/resources/cloudpcprovisioningpolicyassignment?view=graph-rest-beta to sources for the membership-dependent assignment claim."
+    },
+    {
+      "n": 57,
+      "where": "Risk assessment: Data exposure; rationale: risk",
+      "type": "behaviour",
+      "claim": "The reservation setting gives no new data access and reads no new data.",
+      "status": "unsupported",
+      "source": null,
+      "quote": "Searched: Windows 365 reservation data group. Read What's new, create provisioning policies, Flex introduction and Graph assignment reference; these describe allocation, not an assurance about data read or data-access changes.",
+      "severity": "major",
+      "fix": "Replace the Data exposure bullet with 'The documented setting reserves licences for group members.' Remove 'it reads no new data' from the risk rationale. Source for the narrower statement: https://learn.microsoft.com/windows-365/enterprise/create-provisioning-policy."
+    },
+    {
+      "n": 58,
+      "where": "Why it matters",
+      "type": "licensing",
+      "claim": "Without group reservations, Dedicated-mode sessions use a tenant-level licence pool.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/windows-365/enterprise/windows-365-flex-license",
+      "quote": "Windows 365 Flex licenses are pooled licenses applied at the tenant level, not assigned directly to users.",
+      "severity": "minor",
+      "fix": "Add https://learn.microsoft.com/windows-365/enterprise/windows-365-flex-license to sources for the explicit tenant-level pooling statement."
+    },
+    {
+      "n": 59,
+      "where": "Open questions",
+      "type": "absence",
+      "claim": "Microsoft does not state whether a group that exhausts its reservation can draw on unreserved licences.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Windows 365 concurrency group unassigned; Windows 365 Flex dedicated group reservation unassigned licenses concurrency buffer group threshold. Read policy creation, Flex introduction and report; no explicit unreserved-overflow rule.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 60,
+      "where": "Open questions",
+      "type": "absence",
+      "claim": "Microsoft does not explicitly state whether the Flex concurrency alert fires per group assignment or only for the tenant.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Windows 365 concurrency alert group threshold. Read Alerts in Windows 365, the operations-guide alert excerpts and Graph alert-rule update; no explicit group-versus-tenant firing scope for this particular alert.",
+      "severity": null,
+      "fix": null
+    }
+  ],
+  "precheck": {
+    "at": "2026-12-03T20:08:38.401Z",
+    "summary": {
+      "links": 11,
+      "unreachable": 0,
+      "uiPaths": 4,
+      "uiPathsWithMissingWords": 0,
+      "apiCalls": 3,
+      "apiCallsNotOnPage": 0,
+      "roadmapDrift": 0
+    },
+    "linkChecks": [
+      {
+        "url": "https://www.microsoft.com/microsoft-365/roadmap?id=473454",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/windows-365/enterprise/whats-new",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/windows-365/enterprise/create-provisioning-policy",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/windows-365/enterprise/introduction-windows-365-flex",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/windows-365/enterprise/concurrency-buffer",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/windows-365/enterprise/report-connected-windows-365-flex-cloud-pcs",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/windows-365/enterprise/alerts",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/graph/api/resources/cloudpcmanagementgroupassignmenttarget?view=graph-rest-beta",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/graph/api/cloudpcprovisioningpolicy-assign?view=graph-rest-beta",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/graph/api/devicemanagement-alertrule-update?view=graph-rest-beta",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/graph/api/cloudpcreports-getfrontlinereport?view=graph-rest-beta",
+        "ok": true,
+        "status": 200
+      }
+    ],
+    "controlChecks": [
+      {
+        "index": 0,
+        "side": "ui",
+        "governs": "How many Windows 365 Flex licences (concurrent sessions) are reserved for each group in a Dedicated-mode policy",
+        "docs": "https://learn.microsoft.com/windows-365/enterprise/create-provisioning-policy",
+        "reachable": true,
+        "segments": [
+          "Devices",
+          "Provision Cloud PCs",
+          "Provisioning policies",
+          "Create policy",
+          "General",
+          "License type",
+          "Windows 365 Flex",
+          "Windows 365 Flex type",
+          "Dedicated",
+          "Assignments",
+          "Select groups",
+          "Assignment",
+          "Number of licenses"
+        ],
+        "missing": []
+      },
+      {
+        "index": 1,
+        "side": "ui",
+        "governs": "Which Entra groups a provisioning policy is assigned to",
+        "docs": "https://learn.microsoft.com/windows-365/enterprise/create-provisioning-policy",
+        "reachable": true,
+        "segments": [
+          "Devices",
+          "Provision Cloud PCs",
+          "Provisioning policies",
+          "Create policy",
+          "Assignments",
+          "Select groups"
+        ],
+        "missing": []
+      },
+      {
+        "index": 1,
+        "side": "api",
+        "governs": "Which Entra groups a provisioning policy is assigned to",
+        "docs": "https://learn.microsoft.com/graph/api/cloudpcprovisioningpolicy-assign?view=graph-rest-beta",
+        "reachable": true,
+        "token": "/beta/deviceManagement/virtualEndpoint",
+        "found": true
+      },
+      {
+        "index": 2,
+        "side": "ui",
+        "governs": "Alerting when the Windows 365 Flex maximum concurrency threshold is reached",
+        "docs": "https://learn.microsoft.com/windows-365/enterprise/alerts",
+        "reachable": true,
+        "segments": [
+          "Tenant administration",
+          "Cloud PC Alerts",
+          "Alert rules"
+        ],
+        "missing": []
+      },
+      {
+        "index": 2,
+        "side": "api",
+        "governs": "Alerting when the Windows 365 Flex maximum concurrency threshold is reached",
+        "docs": "https://learn.microsoft.com/graph/api/devicemanagement-alertrule-update?view=graph-rest-beta",
+        "reachable": true,
+        "token": "/beta/deviceManagement/monitoring",
+        "found": true
+      },
+      {
+        "index": 3,
+        "side": "ui",
+        "governs": "Monitoring concurrent connections against the limit, by Cloud PC size and group assignment",
+        "docs": "https://learn.microsoft.com/windows-365/enterprise/report-connected-windows-365-flex-cloud-pcs",
+        "reachable": true,
+        "segments": [
+          "Reports",
+          "Cloud PC overview",
+          "Connected Windows 365 Flex Cloud PCs",
+          "Cloud PC size"
+        ],
+        "missing": []
+      },
+      {
+        "index": 3,
+        "side": "api",
+        "governs": "Monitoring concurrent connections against the limit, by Cloud PC size and group assignment",
+        "docs": "https://learn.microsoft.com/graph/api/cloudpcreports-getfrontlinereport?view=graph-rest-beta",
+        "reachable": true,
+        "token": "/beta/deviceManagement/virtualEndpoint",
+        "found": true
+      }
+    ],
+    "roadmapDrift": []
+  },
+  "history": []
+}

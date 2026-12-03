@@ -3,7 +3,7 @@
   "roadmapId": 568786,
   "title": "Microsoft Edge: switch between Workspaces inside one window",
   "status": "verified-with-gaps",
-  "date": "2026-11-26",
+  "date": "2026-12-03",
   "version": 2,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
@@ -14,21 +14,21 @@
   "notes": [],
   "hold": null,
   "counts": {
-    "claims": 52,
-    "confirmed": 52,
+    "claims": 54,
+    "confirmed": 54,
     "unconfirmed": 0,
     "contradicted": 0,
     "blocker": 0,
     "major": 0,
     "minor": 1
   },
-  "summary": "The roadmap facts, release details and both policy controls are supported. The November 25 Stable update does not change the Workspaces announcement. One minor qualification remains: Microsoft Support still describes same-window switching as coming soon for some users and documents an option to open a separate window.",
+  "summary": "The roadmap facts, release versions and both policy controls are supported. One qualification should be added: Microsoft Support still describes same-window switching as coming soon for some users and documents an option to open a Workspace in a new window.",
   "claims": [
     {
       "n": 1,
       "where": "summary; What's changing; Governance guidance: Before rollout; rationale: impact",
       "type": "behaviour",
-      "claim": "Edge 158 lets users switch Workspaces in their current window instead of opening a separate window for each.",
+      "claim": "Edge 158 lets users switch between Workspaces within their current window instead of opening a separate window for each.",
       "status": "supported",
       "source": "https://learn.microsoft.com/deployedge/microsoft-edge-relnote-stable-channel",
       "quote": "Users can now switch between workspaces directly within their current browser window instead of opening a separate window for each workspace.",
@@ -108,7 +108,7 @@
       "claim": "The roadmap release phase is General Availability.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"releasePhase\": [\"General Availability\"]",
+      "quote": "\"releasePhase\": [ \"General Availability\" ]",
       "severity": null,
       "fix": null
     },
@@ -116,10 +116,10 @@
       "n": 9,
       "where": "front matter: clouds; What's changing; Scope",
       "type": "record",
-      "claim": "Worldwide (Standard Multi-Tenant) is the only cloud listed, with no US Government cloud listed.",
+      "claim": "Worldwide (Standard Multi-Tenant) is the only cloud listed in the roadmap record, which lists no US Government cloud.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\"]",
+      "quote": "\"clouds\": [ \"Worldwide (Standard Multi-Tenant)\" ]",
       "severity": null,
       "fix": null
     },
@@ -130,7 +130,7 @@
       "claim": "The roadmap platform is Web.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"platforms\": [\"Web\"]",
+      "quote": "\"platforms\": [ \"Web\" ]",
       "severity": null,
       "fix": null
     },
@@ -138,7 +138,7 @@
       "n": 11,
       "where": "front matter: previewDate",
       "type": "record",
-      "claim": "The roadmap gives no preview date.",
+      "claim": "The roadmap supplies no preview date.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"previewDate\": null",
@@ -158,56 +158,56 @@
     },
     {
       "n": 13,
-      "where": "What's changing",
-      "type": "absence",
-      "claim": "Microsoft Learn has no dedicated page for inline Workspaces switching beyond its release-note coverage.",
+      "where": "What's changing; Scope; changes; Governance guidance: At rollout",
+      "type": "date",
+      "claim": "Edge Stable version 158.0.4370.33 was released on 19 November 2026.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: Microsoft Edge in-window workspace switching policy disable default enabled; Workspaces inline switching policy. Read Stable and Beta notes, Workspaces overview and policy pages; no standalone Learn feature article found.",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-relnote-stable-channel",
+      "quote": "Version 158.0.4370.33: November 19, 2026 (Stable) - Main Release",
       "severity": null,
       "fix": null
     },
     {
       "n": 14,
-      "where": "What's changing; Scope; Governance guidance: At rollout; changes",
+      "where": "What's changing; Scope; Governance guidance: At rollout",
       "type": "behaviour",
-      "claim": "In-window switching is included in the Stable 158.0.4370.33 main release.",
+      "claim": "The Stable 158.0.4370.33 main release lists in-window workspace switching.",
       "status": "supported",
       "source": "https://learn.microsoft.com/deployedge/microsoft-edge-relnote-stable-channel",
-      "quote": "Version 158.0.4370.33: November 19, 2026 (Stable) - Main Release",
+      "quote": "In-window workspace switching. Users can now switch between workspaces directly within their current browser window instead of opening a separate window for each workspace.",
       "severity": null,
       "fix": null
     },
     {
       "n": 15,
-      "where": "What's changing; Scope; changes",
-      "type": "date",
-      "claim": "Stable 158.0.4370.33 was released on 19 November 2026.",
+      "where": "What's changing; Risk assessment: Change & support; Governance guidance: Before rollout",
+      "type": "behaviour",
+      "claim": "The same Stable release lets users pin frequently used Workspaces.",
       "status": "supported",
       "source": "https://learn.microsoft.com/deployedge/microsoft-edge-relnote-stable-channel",
-      "quote": "Version 158.0.4370.33: November 19, 2026 (Stable) - Main Release",
+      "quote": "Workspace pinning. Users can pin workspaces they use frequently so they stay persistently accessible in the UI.",
       "severity": null,
       "fix": null
     },
     {
       "n": 16,
-      "where": "What's changing; Risk assessment: Change & support; Governance guidance",
-      "type": "behaviour",
-      "claim": "The same Stable release lets users pin frequently used Workspaces.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-relnote-stable-channel",
-      "quote": "Users can pin workspaces they use frequently so they stay persistently accessible in the UI.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 17,
       "where": "What's changing; Risk assessment: Change & support",
       "type": "behaviour",
       "claim": "The same Stable release lets users assign an emoji to a pinned Workspace.",
       "status": "supported",
       "source": "https://learn.microsoft.com/deployedge/microsoft-edge-relnote-stable-channel",
-      "quote": "Users can assign a custom emoji to a pinned workspace to identify it at a glance.",
+      "quote": "Emoji assignment for pinned workspaces. Users can assign a custom emoji to a pinned workspace to identify it at a glance.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 17,
+      "where": "What's changing",
+      "type": "date",
+      "claim": "The Beta release notes date version 158.0.4370.1 to 4 November 2026.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-relnote-beta-channel",
+      "quote": "Version 158.0.4370.1: November 4, 2026",
       "severity": null,
       "fix": null
     },
@@ -215,7 +215,7 @@
       "n": 18,
       "where": "What's changing",
       "type": "behaviour",
-      "claim": "The Beta channel notes listed in-window switching in version 158.0.4370.1 before the Stable release.",
+      "claim": "The Beta 158.0.4370.1 notes listed in-window switching before the Stable release.",
       "status": "supported",
       "source": "https://learn.microsoft.com/deployedge/microsoft-edge-relnote-beta-channel",
       "quote": "In-window workspace switching. Users can now switch between workspaces directly within their current browser window instead of opening a separate window for each workspace.",
@@ -225,52 +225,74 @@
     {
       "n": 19,
       "where": "What's changing",
-      "type": "date",
-      "claim": "The Beta notes date version 158.0.4370.1 to 4 November 2026.",
+      "type": "absence",
+      "claim": "Microsoft Learn has no standalone page for in-window Workspace switching beyond release-note coverage.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-relnote-beta-channel",
-      "quote": "Version 158.0.4370.1: November 4, 2026",
+      "source": null,
+      "quote": "Searched: Microsoft Edge in-window workspace switching policy default identity licensing OneDrive V2; Edge Workspaces inline switching license pricing prerequisites sign-in context. Opened Stable/Beta notes and Learn Workspaces; results describe switching in release notes, not a standalone Learn article.",
       "severity": null,
       "fix": null
     },
     {
       "n": 20,
-      "where": "What's changing",
+      "where": "front matter: defaultState; Why it matters; Open questions",
       "type": "default",
-      "claim": "Workspaces V1 is disabled by default in Edge 158.",
+      "claim": "Microsoft has not explicitly stated the arrival default for in-window switching, so its default state is unknown.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-relnote-stable-channel",
-      "quote": "Microsoft Edge Workspaces V1 is disabled by default in Edge 158 and fully removed in Edge 159.",
+      "source": null,
+      "quote": "Searched: \"Edge\" \"in-window workspace switching\" \"default\". Read roadmap, Stable/Beta 158 notes, EdgeWorkspacesEnabled and Support Workspaces. Support says some users may encounter it; none explicitly specifies the switching rollout default.",
       "severity": null,
       "fix": null
     },
     {
       "n": 21,
-      "where": "What's changing; Risk assessment: Change & support; Governance guidance: After rollout",
-      "type": "date",
-      "claim": "Workspaces V1 is fully removed in Edge 159.",
+      "where": "summary; controls[0].note; Why it matters; Governance controls; Open questions",
+      "type": "absence",
+      "claim": "Microsoft documents no separate policy that turns in-window switching off on its own.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-relnote-stable-channel",
-      "quote": "Microsoft Edge Workspaces V1 is disabled by default in Edge 158 and fully removed in Edge 159.",
+      "source": null,
+      "quote": "Searched: Edge \"in-window\" \"policy\" \"default\"; Microsoft Edge in-window workspace switching policy default identity licensing OneDrive V2. Read Edge policy index, matching Workspace/inline/in-window names, EdgeWorkspacesEnabled, SyncDisabled and release notes; no separate switching policy found.",
       "severity": null,
       "fix": null
     },
     {
       "n": 22,
-      "where": "Risk assessment: Change & support",
-      "type": "behaviour",
-      "claim": "Users who do not migrate before V1 removal lose access to their V1 Workspaces.",
+      "where": "What's changing",
+      "type": "default",
+      "claim": "The Beta notes say Workspaces V1 is disabled by default in Edge 158.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-relnote-stable-channel",
-      "quote": "Users who don't complete migration before V1 is removed can no longer access their V1 Workspaces.",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-relnote-beta-channel",
+      "quote": "Microsoft Edge Workspaces V1 will be disabled by default in Edge 158 and fully removed in Edge 159.",
       "severity": null,
       "fix": null
     },
     {
       "n": 23,
-      "where": "What's changing; Risk assessment: Data exposure; Cost and licensing",
+      "where": "What's changing; Risk assessment: Change & support; Governance guidance: After rollout",
       "type": "behaviour",
-      "claim": "Earlier release notes describe saved Workspaces data moving from OneDrive/SharePoint to Edge Sync.",
+      "claim": "Microsoft says Workspaces V1 is being fully removed in Edge 159.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-relnote-beta-channel",
+      "quote": "Microsoft Edge Workspaces V1 was disabled by default in Edge 158 and will be fully removed in Edge 159.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 24,
+      "where": "Risk assessment: Change & support",
+      "type": "behaviour",
+      "claim": "Users who have not migrated before V1 removal lose access to their V1 Workspaces.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-relnote-beta-channel",
+      "quote": "Users who have not completed migration before V1 is removed will no longer be able to access their V1 Workspaces.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 25,
+      "where": "What's changing; Risk assessment: Data exposure; Cost and licensing; Open questions",
+      "type": "behaviour",
+      "claim": "Earlier release notes describe migration of saved Workspaces data from OneDrive/SharePoint to Edge Sync.",
       "status": "supported",
       "source": "https://learn.microsoft.com/deployedge/microsoft-edge-relnote-beta-channel",
       "quote": "Migrating data for saved Workspaces from OneDrive/SharePoint to Edge Sync service",
@@ -278,7 +300,7 @@
       "fix": null
     },
     {
-      "n": 24,
+      "n": 26,
       "where": "What's changing",
       "type": "behaviour",
       "claim": "The Workspaces V2 migration removes collaboration and sharing.",
@@ -289,10 +311,10 @@
       "fix": null
     },
     {
-      "n": 25,
+      "n": 27,
       "where": "controls[1].note; Risk assessment: Data exposure; Governance controls",
       "type": "behaviour",
-      "claim": "New V2 Workspaces remain local to each device when an organisation has disabled Sync through policy.",
+      "claim": "When Sync is disabled through policy, new V2 Workspaces created after migration remain local to each device.",
       "status": "supported",
       "source": "https://learn.microsoft.com/deployedge/microsoft-edge-relnote-beta-channel",
       "quote": "For organizations who have disabled Sync through policy, the existing v1 Workspace data will still be migrated to the new architecture. New v2 Workspaces created after migration won't sync across devices and will remain local to each device.",
@@ -300,54 +322,109 @@
       "fix": null
     },
     {
-      "n": 26,
-      "where": "front matter: defaultState; Why it matters; Open questions",
-      "type": "default",
-      "claim": "Microsoft has not stated whether in-window switching is on by default on arrival.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Microsoft Edge in-window workspace switching policy disable default enabled. Read roadmap, Stable 158, Beta 158, Workspaces overview, EdgeWorkspacesEnabled and Support's coming-soon section; no explicit default for this change found.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 27,
-      "where": "summary; controls[0].note; Why it matters; Governance controls; Open questions",
-      "type": "absence",
-      "claim": "No separate policy for in-window switching is documented.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Microsoft Edge in-window workspace switching policy disable default enabled; Workspaces inline switching policy. Read EdgeWorkspacesEnabled, Stable/Beta policy updates and Workspaces navigation coverage; found no switching-specific policy.",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 28,
-      "where": "front matter: licensing.model and notes; summary; Cost and licensing; Open questions; rationale: cost",
-      "type": "licensing",
-      "claim": "The licence for in-window switching is not yet published, so its licensing model is unknown.",
+      "where": "Risk assessment: Data exposure; Why it matters; rationale: risk",
+      "type": "absence",
+      "claim": "Microsoft's switching release notes describe navigation between existing Workspaces rather than documenting new data access.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Microsoft Edge Workspaces inline in-window switching license pricing OneDrive V2. Read Workspaces prerequisites, Stable/Beta release notes, EdgeWorkspacesEnabled and Support's new-Workspaces prerequisites; no licence specific to switching found.",
+      "quote": "Searched: Microsoft Edge in-window workspace switching policy default identity licensing OneDrive V2. Read roadmap and Stable/Beta switching entries and Support same-window steps; these describe switching existing tabs and contexts, not additional data access.",
       "severity": null,
       "fix": null
     },
     {
       "n": 29,
-      "where": "Cost and licensing; rationale: cost",
+      "where": "Risk assessment: Security & identity",
       "type": "absence",
-      "claim": "Microsoft documents no meter or charge specific to in-window switching; the briefing identifies communication and admin time.",
+      "claim": "No security or identity change is documented for in-window Workspace switching.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Microsoft Edge Workspaces inline in-window switching license pricing OneDrive V2. Read Stable/Beta release notes, Workspaces prerequisites, EdgeWorkspacesEnabled and Microsoft Support; no switching-specific price or meter found.",
+      "quote": "Searched: \"Edge\" \"Workspaces\" \"switching\" \"identity\". Read Stable/Beta switching entries, Support Workspaces, Learn Workspaces and identity search excerpts; no switching-specific security or identity change is stated.",
       "severity": null,
       "fix": null
     },
     {
       "n": 30,
+      "where": "Risk assessment: Security & identity; Governance guidance: At rollout; Open questions",
+      "type": "absence",
+      "claim": "Microsoft has not described sign-in identity handling specifically when Workspaces are swapped within one window.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Edge\" \"Workspaces\" \"switching\" \"identity\"; Edge Workspaces inline switching license pricing prerequisites sign-in context. Read Support same-window steps, Learn Workspaces and identity excerpts; shared-workspace identity guidance does not describe in-window switching.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 31,
+      "where": "Risk assessment: Autonomy & actions",
+      "type": "behaviour",
+      "claim": "The switching operation is initiated by the user.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-relnote-stable-channel",
+      "quote": "Users can now switch between workspaces directly within their current browser window instead of opening a separate window for each workspace.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 32,
+      "where": "Risk assessment: Autonomy & actions",
+      "type": "absence",
+      "claim": "The switching release note describes no automated action.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Microsoft Edge in-window workspace switching policy default identity licensing OneDrive V2. Read the complete Stable/Beta switching entries and Support same-window instructions; they describe a user selecting a Workspace, with no autonomous action.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 33,
+      "where": "front matter: licensing.model; summary; Cost and licensing; Open questions; rationale: cost",
+      "type": "licensing",
+      "claim": "The licence covering in-window switching specifically is not published, so the feature's licensing model is unknown.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Edge\" \"Workspaces\" \"switching\" \"license\"; Edge Workspaces inline switching license pricing prerequisites sign-in context. Read release notes, policy, Learn Workspaces and Support V2 prerequisites; older OneDrive licensing is stated, but no current switching-specific entitlement is stated.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 34,
+      "where": "front matter: licensing.notes; Cost and licensing",
+      "type": "absence",
+      "claim": "The Edge release notes and EdgeWorkspacesEnabled reference name no licence for in-window switching.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Edge\" \"Workspaces\" \"switching\" \"license\". Opened Stable/Beta release notes and the complete EdgeWorkspacesEnabled page; no licence is named for switching in those passages.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 35,
+      "where": "Cost and licensing; rationale: cost",
+      "type": "absence",
+      "claim": "Microsoft has published no meter specific to in-window switching in the cited documentation.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Edge Workspaces inline switching license pricing prerequisites sign-in context; \"Edge\" \"Workspaces\" \"switching\" \"license\". Read Stable/Beta release notes, EdgeWorkspacesEnabled, Learn Workspaces and Support Workspaces; none names a switching meter.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 36,
+      "where": "Cost and licensing",
+      "type": "absence",
+      "claim": "The cited release notes and policy page publish no charge for in-window switching.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Edge Workspaces inline switching license pricing prerequisites sign-in context. Read Stable/Beta release notes and EdgeWorkspacesEnabled; no switching price or charge is stated. This verifies publication silence, not a claim that the feature is free.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 37,
       "where": "Cost and licensing",
       "type": "licensing",
-      "claim": "The Learn Workspaces prerequisites name access to a OneDrive for Business licence to create a Workspace.",
+      "claim": "The Learn Workspaces prerequisites list access to a OneDrive for Business licence to create a Workspace.",
       "status": "supported",
       "source": "https://learn.microsoft.com/deployedge/microsoft-edge-workspaces",
       "quote": "Users must have access to a OneDrive for Business license to create an Edge Workspace.",
@@ -355,10 +432,10 @@
       "fix": null
     },
     {
-      "n": 31,
+      "n": 38,
       "where": "Cost and licensing",
       "type": "behaviour",
-      "claim": "The Learn Workspaces page describes the earlier OneDrive-based design.",
+      "claim": "The Learn Workspaces article describes the earlier OneDrive-based design.",
       "status": "supported",
       "source": "https://learn.microsoft.com/deployedge/microsoft-edge-workspaces",
       "quote": "Workspace data is stored in your personal OneDrive for business and carries the same protections as all the other content stored in OneDrive.",
@@ -366,217 +443,19 @@
       "fix": null
     },
     {
-      "n": 32,
+      "n": 39,
       "where": "Cost and licensing; Open questions",
       "type": "absence",
-      "claim": "Microsoft has not explicitly stated whether the earlier OneDrive for Business licence prerequisite still applies to V2 switching.",
+      "claim": "Whether the older OneDrive for Business licence prerequisite still applies to in-window switching after the V2 migration is not stated.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Microsoft Edge Workspaces inline in-window switching license pricing OneDrive V2. Read Learn's legacy prerequisite and Support's V2 requirements: OneDrive storage is not required, but continued licence applicability is not explicitly addressed.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 33,
-      "where": "Risk assessment: Data exposure; rationale: risk",
-      "type": "absence",
-      "claim": "Microsoft's switching notes describe no new data access.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Microsoft Edge in-window workspace switching data access security automated actions users not using Workspaces. Read switching passages in Stable/Beta and Microsoft Support; no new data-access mechanism described.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 34,
-      "where": "Risk assessment: Security & identity; Governance guidance: At rollout; Open questions",
-      "type": "absence",
-      "claim": "Microsoft has not described identity handling specifically when Workspaces are swapped in one window.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Edge Workspaces in-window inline switching default enabled policy licence price identity sign-in context; Workspaces in-window identity. Read Workspaces identity caveat, Stable/Beta and Support; no switching-specific identity handling found.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 35,
-      "where": "Risk assessment: Autonomy & actions",
-      "type": "behaviour",
-      "claim": "In-window switching is user initiated.",
-      "status": "supported",
-      "source": "https://support.microsoft.com/en-us/edge/getting-started-with-microsoft-edge-workspaces",
-      "quote": "Select the workspace you want to open.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 36,
-      "where": "Risk assessment: Autonomy & actions",
-      "type": "absence",
-      "claim": "The switching release note describes no automated action.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Microsoft Edge in-window workspace switching data access security automated actions users not using Workspaces. Read Stable/Beta switching passages and Support's selection steps; no autonomous switching action described.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 37,
-      "where": "Why it matters; rationale: impact",
-      "type": "absence",
-      "claim": "No source says the switching change alters behaviour for people who do not use Workspaces.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Microsoft Edge in-window workspace switching data access security automated actions users not using Workspaces. Read roadmap, Stable/Beta switching text and Support; no change for non-Workspaces users stated.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 38,
-      "where": "controls[0].governs and note; Governance controls; rationale: risk",
-      "type": "applicability",
-      "claim": "EdgeWorkspacesEnabled governs access to Workspaces as a whole.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/edgeworkspacesenabled",
-      "quote": "If you enable or don't configure this policy, users can access the Microsoft Edge Workspaces feature. If you disable this policy, users won't be able to access the Microsoft Edge Workspaces feature.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 39,
-      "where": "controls[0].scope and note; Risk assessment: Security & identity; Governance controls",
-      "type": "applicability",
-      "claim": "EdgeWorkspacesEnabled is a per-profile policy, matching the briefing's user scope.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/edgeworkspacesenabled",
-      "quote": "Per Profile: Yes",
+      "quote": "Searched: Microsoft Edge in-window workspace switching policy default identity licensing OneDrive V2; \"Edge\" \"Workspaces\" \"switching\" \"license\". Read Learn prerequisites, V2 migration notes and Support V2 prerequisites; removal of OneDrive storage is stated, but licence carry-over is not.",
       "severity": null,
       "fix": null
     },
     {
       "n": 40,
-      "where": "controls[0].note; Governance controls",
-      "type": "behaviour",
-      "claim": "EdgeWorkspacesEnabled requires a browser restart.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/edgeworkspacesenabled",
-      "quote": "Dynamic Policy Refresh: No - Requires browser restart",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 41,
-      "where": "controls[0].ui",
-      "type": "admin-path",
-      "claim": "Group Policy exposes Enable Workspaces at Administrative Templates > Microsoft Edge > Edge Workspaces settings > Enable Workspaces.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/edgeworkspacesenabled",
-      "quote": "Group Policy (ADMX) info\n- GP unique name: EdgeWorkspacesEnabled\n- GP name: Enable Workspaces\n- GP path (Mandatory): Administrative Templates/Microsoft Edge/Edge Workspaces settings",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 42,
-      "where": "controls[0].api",
-      "type": "command",
-      "claim": "The Windows registry control is SOFTWARE\\Policies\\Microsoft\\Edge, value EdgeWorkspacesEnabled, type REG_DWORD.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/edgeworkspacesenabled",
-      "quote": "Path (Mandatory): SOFTWARE\\Policies\\Microsoft\\Edge\n- Path (Recommended): N/A\n- Value name: EdgeWorkspacesEnabled\n- Value type: REG\\_DWORD",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 43,
-      "where": "controls[1].governs and note; Risk assessment: Data exposure; Governance controls",
-      "type": "applicability",
-      "claim": "SyncDisabled governs cloud synchronisation of Edge data, including the Sync service used by saved Workspaces.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/syncdisabled",
-      "quote": "Disables data synchronization in Microsoft Edge. This policy also prevents the sync consent prompt from appearing.\n\nThis policy disables cloud synchronization only",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 44,
-      "where": "controls[1].note; Governance controls",
-      "type": "applicability",
-      "claim": "SyncDisabled is a sync control, not a control to turn off in-window switching.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/syncdisabled",
-      "quote": "This policy disables cloud synchronization only",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 45,
-      "where": "controls[1].ui",
-      "type": "admin-path",
-      "claim": "Group Policy exposes SyncDisabled at Administrative Templates > Microsoft Edge > Disable synchronization of data using Microsoft sync services.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/syncdisabled",
-      "quote": "Group Policy (ADMX) info\n- GP unique name: SyncDisabled\n- GP name: Disable synchronization of data using Microsoft sync services\n- GP path (Mandatory): Administrative Templates/Microsoft Edge",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 46,
-      "where": "controls[1].api",
-      "type": "command",
-      "claim": "The mandatory Windows registry control is SOFTWARE\\Policies\\Microsoft\\Edge, value SyncDisabled, type REG_DWORD.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/syncdisabled",
-      "quote": "Path (Mandatory): SOFTWARE\\Policies\\Microsoft\\Edge\n- Path (Recommended): SOFTWARE\\Policies\\Microsoft\\Edge\\Recommended\n- Value name: SyncDisabled\n- Value type: REG\\_DWORD",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 47,
       "where": "Scope",
-      "type": "availability",
-      "claim": "The EdgeWorkspacesEnabled policy page lists Windows as supported.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/edgeworkspacesenabled",
-      "quote": "Windows: ≥ 106",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 48,
-      "where": "Scope",
-      "type": "availability",
-      "claim": "The EdgeWorkspacesEnabled policy page lists macOS as supported.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/edgeworkspacesenabled",
-      "quote": "macOS: ≥ 106",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 49,
-      "where": "Scope",
-      "type": "availability",
-      "claim": "The EdgeWorkspacesEnabled policy page lists Android as not supported.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/edgeworkspacesenabled",
-      "quote": "Android: Not supported",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 50,
-      "where": "Scope",
-      "type": "availability",
-      "claim": "The EdgeWorkspacesEnabled policy page lists iOS as not supported.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/edgeworkspacesenabled",
-      "quote": "iOS: Not supported",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 51,
-      "where": "Scope; controls[0].scope; Risk assessment: Security & identity",
       "type": "availability",
       "claim": "The Learn Workspaces page says Workspaces are enabled for users signed in with a Microsoft Entra account.",
       "status": "supported",
@@ -586,24 +465,167 @@
       "fix": null
     },
     {
-      "n": 52,
-      "where": "controls[1].scope",
+      "n": 41,
+      "where": "Scope",
+      "type": "availability",
+      "claim": "The EdgeWorkspacesEnabled policy reference lists Windows as supported.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/edgeworkspacesenabled",
+      "quote": "Windows: ≥ 106",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 42,
+      "where": "Scope",
+      "type": "availability",
+      "claim": "The EdgeWorkspacesEnabled policy reference lists macOS as supported.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/edgeworkspacesenabled",
+      "quote": "macOS: ≥ 106",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 43,
+      "where": "Scope",
+      "type": "availability",
+      "claim": "The EdgeWorkspacesEnabled policy reference lists Android as unsupported.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/edgeworkspacesenabled",
+      "quote": "Android: Not supported",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 44,
+      "where": "Scope",
+      "type": "availability",
+      "claim": "The EdgeWorkspacesEnabled policy reference lists iOS as unsupported.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/edgeworkspacesenabled",
+      "quote": "iOS: Not supported",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 45,
+      "where": "controls[0].ui; Governance controls table",
+      "type": "admin-path",
+      "claim": "The Group Policy route is Administrative Templates > Microsoft Edge > Edge Workspaces settings > Enable Workspaces.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/edgeworkspacesenabled",
+      "quote": "GP name: Enable Workspaces; GP path (Mandatory): Administrative Templates/Microsoft Edge/Edge Workspaces settings",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 46,
+      "where": "controls[0].api; Governance controls table",
+      "type": "command",
+      "claim": "The Workspaces policy registry setting is SOFTWARE\\Policies\\Microsoft\\Edge, value EdgeWorkspacesEnabled, type REG_DWORD.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/edgeworkspacesenabled",
+      "quote": "Path (Mandatory): SOFTWARE\\Policies\\Microsoft\\Edge; Value name: EdgeWorkspacesEnabled; Value type: REG_DWORD",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 47,
+      "where": "controls[0].governs; controls[0].note; Governance controls; rationale: risk",
       "type": "applicability",
-      "claim": "SyncDisabled is a per-profile policy, matching the briefing's user scope.",
+      "claim": "EdgeWorkspacesEnabled governs access to Workspaces as a whole, and disabling it prevents access.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/edgeworkspacesenabled",
+      "quote": "If you enable or don't configure this policy, users can access the Microsoft Edge Workspaces feature. If you disable this policy, users won't be able to access the Microsoft Edge Workspaces feature.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 48,
+      "where": "controls[0].note; Risk assessment: Security & identity; Governance controls",
+      "type": "applicability",
+      "claim": "EdgeWorkspacesEnabled is applied per profile.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/edgeworkspacesenabled",
+      "quote": "Per Profile: Yes",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 49,
+      "where": "controls[0].note; Governance controls",
+      "type": "behaviour",
+      "claim": "Changing EdgeWorkspacesEnabled requires a browser restart.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/edgeworkspacesenabled",
+      "quote": "Dynamic Policy Refresh: No - Requires browser restart",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 50,
+      "where": "controls[1].ui; Governance controls table",
+      "type": "admin-path",
+      "claim": "The Group Policy route is Administrative Templates > Microsoft Edge > Disable synchronization of data using Microsoft sync services.",
       "status": "supported",
       "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/syncdisabled",
-      "quote": "Per Profile: Yes",
+      "quote": "GP name: Disable synchronization of data using Microsoft sync services; GP path (Mandatory): Administrative Templates/Microsoft Edge",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 51,
+      "where": "controls[1].api; Governance controls table",
+      "type": "command",
+      "claim": "The mandatory sync policy registry setting is SOFTWARE\\Policies\\Microsoft\\Edge, value SyncDisabled, type REG_DWORD.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/syncdisabled",
+      "quote": "Path (Mandatory): SOFTWARE\\Policies\\Microsoft\\Edge; Value name: SyncDisabled; Value type: REG_DWORD",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 52,
+      "where": "controls[1].governs; controls[1].note; Risk assessment: Data exposure; Governance controls",
+      "type": "applicability",
+      "claim": "SyncDisabled governs cloud synchronisation of Edge data.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/syncdisabled",
+      "quote": "Disables data synchronization in Microsoft Edge. This policy also prevents the sync consent prompt from appearing. This policy disables cloud synchronization only",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 53,
+      "where": "controls[1].note; Governance controls",
+      "type": "applicability",
+      "claim": "SyncDisabled is a sync control, not a control that switches off in-window Workspace switching.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/syncdisabled",
+      "quote": "This policy disables cloud synchronization only",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 54,
+      "where": "Why it matters; rationale: impact; Open questions",
+      "type": "absence",
+      "claim": "The sources do not describe an existing-behaviour change for people who do not use Workspaces.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Edge\" \"in-window workspace switching\" \"default\"; Microsoft Edge in-window workspace switching policy default identity licensing OneDrive V2. Read roadmap, Stable/Beta switching entries and Support Workspaces; each describes using Workspaces, not a change for non-users.",
       "severity": null,
       "fix": null
     }
   ],
   "precheck": {
-    "at": "2026-11-26T02:11:19.663Z",
+    "at": "2026-12-03T20:08:41.873Z",
     "summary": {
       "links": 7,
-      "unreachable": 5,
+      "unreachable": 0,
       "uiPaths": 2,
-      "uiPathsWithMissingWords": 2,
+      "uiPathsWithMissingWords": 0,
       "apiCalls": 2,
       "apiCallsNotOnPage": 2,
       "roadmapDrift": 0
@@ -616,28 +638,28 @@
       },
       {
         "url": "https://learn.microsoft.com/deployedge/microsoft-edge-relnote-stable-channel",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/deployedge/microsoft-edge-relnote-beta-channel",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/deployedge/microsoft-edge-workspaces",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/edgeworkspacesenabled",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/syncdisabled",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://support.microsoft.com/en-us/edge/getting-started-with-microsoft-edge-workspaces",
@@ -651,26 +673,21 @@
         "side": "ui",
         "governs": "Whether users can access Edge Workspaces",
         "docs": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/edgeworkspacesenabled",
-        "reachable": false,
+        "reachable": true,
         "segments": [
           "Administrative Templates",
           "Microsoft Edge",
           "Edge Workspaces settings",
           "Enable Workspaces"
         ],
-        "missing": [
-          "Administrative Templates",
-          "Microsoft Edge",
-          "Edge Workspaces settings",
-          "Enable Workspaces"
-        ]
+        "missing": []
       },
       {
         "index": 0,
         "side": "api",
         "governs": "Whether users can access Edge Workspaces",
         "docs": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/edgeworkspacesenabled",
-        "reachable": false,
+        "reachable": true,
         "token": "Registry: SOFTWARE\\Policies\\Microsoft\\Edge,",
         "found": false
       },
@@ -679,24 +696,20 @@
         "side": "ui",
         "governs": "Whether Edge syncs data, including saved Workspaces",
         "docs": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/syncdisabled",
-        "reachable": false,
+        "reachable": true,
         "segments": [
           "Administrative Templates",
           "Microsoft Edge",
           "Disable synchronization of data using Microsoft sync services"
         ],
-        "missing": [
-          "Administrative Templates",
-          "Microsoft Edge",
-          "Disable synchronization of data using Microsoft sync services"
-        ]
+        "missing": []
       },
       {
         "index": 1,
         "side": "api",
         "governs": "Whether Edge syncs data, including saved Workspaces",
         "docs": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/syncdisabled",
-        "reachable": false,
+        "reachable": true,
         "token": "Registry: SOFTWARE\\Policies\\Microsoft\\Edge,",
         "found": false
       }
@@ -712,6 +725,12 @@
     },
     {
       "date": "2026-11-21",
+      "status": "verified-with-gaps",
+      "version": 2,
+      "model": "gpt-6.1-sol"
+    },
+    {
+      "date": "2026-11-26",
       "status": "verified-with-gaps",
       "version": 2,
       "model": "gpt-6.1-sol"

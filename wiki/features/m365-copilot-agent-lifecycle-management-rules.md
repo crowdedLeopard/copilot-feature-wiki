@@ -134,7 +134,7 @@ controls:
     note: "Beta, rejection only; production use unsupported. Needs Agent 365 and CopilotPackages.ReadWrite.All. Rejects a pending title submission, not an individual user request; supply the matching version."
 confidence: "high"
 created: "2026-11-13"
-updated: "2026-11-21"
+updated: "2026-12-03"
 roadmapModified: "2026-05-12T23:00:33"
 changes:
   - date: "2026-11-13"
@@ -175,19 +175,23 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 109 statements not yet confirmed"
   - date: "2026-12-03"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 0 of 91 statements contradicted, 1 unconfirmed; taken offline until corrected"
-version: 8
+  - date: "2026-12-03"
+    note: "Corrected the launch statement: the roadmap marks the feature Launched with a target of May CY2026, rather than giving May 2026 as the launch date."
+  - date: "2026-12-03"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 95 statements not yet confirmed"
+version: 9
 verification:
-  status: "held"
+  status: "verified-with-gaps"
   date: "2026-12-03"
-  version: 8
+  version: 9
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 91
-  confirmed: 90
-  unconfirmed: 1
+  claims: 95
+  confirmed: 95
+  unconfirmed: 0
   contradicted: 0
-  attempts: 1
-  hash: "5ac6f9b67b40a91a203d225fef3ff26b"
+  attempts: 0
+  hash: "d3bf0b76bff2c57d9f713a4801bae39f"
 ---
 
 ## What's changing
@@ -198,7 +202,7 @@ The Agent settings page currently lists five rule-based bulk actions: install Mi
 
 Rules complement the manual actions available for eligible agents in the registry, depending on platform and deployment state (Install, Block, Unblock, Uninstall, Pin for users) and the **Agents without owners** card in **All agents**. Pinning requires an agent that is already deployed to some or all users. Blocking an agent built with Agent Builder or Copilot Studio removes it from Copilot and from host apps such as Teams and Outlook; blocking a SharePoint or Foundry agent affects only its availability in Copilot Chat. Microsoft's Researcher and Analyst agents can be blocked tenant-wide but not scoped to users. The [agents admin guide](https://learn.microsoft.com/microsoft-365/copilot/agent-essentials/m365-agents-admin-guide) separately says Researcher and Analyst are part of the core Copilot chat experience and will not fall under any agent-related settings.
 
-The feature launched in May 2026 as a premium Microsoft Agent 365 capability and the same page carries the Agent 365 controls (security templates, agent and plugin access by publisher, sharing, user access, tags).
+The roadmap marks the feature Launched, with a target of May CY2026; conditions-based lifecycle rules are a premium Microsoft Agent 365 capability, and the same page carries the Agent 365 controls (security templates, agent and plugin access by publisher, sharing, user access, tags).
 
 ## Why it matters
 
@@ -278,10 +282,8 @@ cost: Medium. Conditions-based lifecycle rules are a premium Agent 365 capabilit
 impact: Medium. Users can lose agents; managers inherit ownership.
 -->
 
-<!-- verifier-findings (2026-12-03, held; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-03, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, blocker] What's changing: final paragraph / date: The feature launched in May 2026. | Found: Searched: Microsoft 365 admin center agent lifecycle management rules May 2026 launched. Read roadmap, agent-settings and release-notes search excerpts: roadmap gives a May target, not actual launch date; June 2 notes cover updates released May 19-June 2 without dating this feature. | Fix: Replace 'The feature launched in May 2026 as a premium Microsoft Agent 365 capability' with 'The roadmap marks the feature Launched, with a target of May CY2026; conditions-based lifecycle rules are a premium Microsoft Agent 365 capability'.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[2].api; controls[2].note; rendered controls table / command: POST /beta/admin/configurationManagement/configurationMonitors can configure tenant agent user access. | Found: Create a new configurationMonitor object that runs periodically ... in monitorOnly mode, or applies a desired-state baseline once in applyOnce mode. | Fix: Keep the call. Append to controls[2].note and the rendered note: 'Preview; beta API production use is unsupported. Set mode to applyOnce and baseline.resources to resourceType microsoft.agent.useraccess, resourceVersion 1, with properties.valueObject.userAssignmentCategory set to everyone or noOne.' Mode and preview status are documented at https://learn.microsoft.com/graph/api/configurationmanagement-post-configurationmonitors?view=graph-rest-beta; the resource and deciding property are documented at the already-cited https://learn.microsoft.com/graph/utcm-agent-resources#useraccess-resource-type. | Source: https://learn.microsoft.com/graph/api/configurationmanagement-post-configurationmonitors?view=graph-rest-beta
+- [supported, minor] controls[2].api; controls[2].note; Governance controls table / command: POST /beta/admin/configurationManagement/configurationMonitors can change agent user-access configuration. | Found: Create a new configurationMonitor object ... applies a desired-state baseline once in `applyOnce` mode. ... mode ... defaults to `monitorOnly`. ... POST https://graph.microsoft.com/beta/admin/configurationManagement/configurationMonitors | Fix: Keep the call and existing permission note. Append: 'Preview; production use unsupported. Set mode to applyOnce and supply baseline.resources with resourceType microsoft.agent.useraccess, resourceVersion 1, and properties.valueObject.userAssignmentCategory set to everyone or noOne.' These properties are documented at https://learn.microsoft.com/graph/api/configurationmanagement-post-configurationmonitors?view=graph-rest-beta and https://learn.microsoft.com/graph/utcm-agent-resources#useraccess-resource-type. | Source: https://learn.microsoft.com/graph/api/configurationmanagement-post-configurationmonitors?view=graph-rest-beta
 -->

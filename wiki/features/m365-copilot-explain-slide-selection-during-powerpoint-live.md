@@ -98,19 +98,23 @@ changes:
     note: "Corrected the cost rating to medium; replaced unsupported statements on presenter visibility and on Copilot taking no action; added the E7 licensing option and the app-version qualification for the connected-experiences policy."
   - date: "2026-12-03"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 0 of 43 statements contradicted, 1 unconfirmed; taken offline until corrected"
-version: 2
+  - date: "2026-12-03"
+    note: "Removed the unsupported statement that the option appears on Windows but not on other platforms, from the risk assessment and from indirect costs."
+  - date: "2026-12-03"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 43 statements confirmed"
+version: 3
 verification:
-  status: "held"
+  status: "verified"
   date: "2026-12-03"
-  version: 2
+  version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
   claims: 43
-  confirmed: 42
-  unconfirmed: 1
+  confirmed: 43
+  unconfirmed: 0
   contradicted: 0
-  attempts: 2
-  hash: "a17871e3d5db6daa182b36900bb9a9f2"
+  attempts: 0
+  hash: "9435ee8d35a23b92c24e85862535720d"
 ---
 
 ## What's changing
@@ -139,7 +143,7 @@ The release notes give no admin step before attendees can use it, and Microsoft 
 - Microsoft describes the capability as explaining selected slide text in a side pane.
 
 **Change & support**
-- Microsoft does not say whether presenters can see or stop attendees using it. Expect questions from presenters of sensitive decks, and from attendees who see the option on Windows but not on other platforms.
+- Microsoft does not say whether presenters can see or stop attendees using it. Expect questions from presenters of sensitive decks and from attendees about where the option is available.
 - Copilot's explanation may be wrong or out of context. Microsoft's privacy page says generative AI responses "aren't guaranteed to be 100% factual", which matters when attendees act on an explanation of a technical or legal slide.
 
 ## Cost and licensing
@@ -148,7 +152,7 @@ The release notes give no admin step before attendees can use it, and Microsoft 
 
 **Meter.** Microsoft publishes no meter or separate price for this feature at the time of writing (December 2026).
 
-**Indirect costs.** Time to brief presenters, and helpdesk questions from attendees who see the option on Windows but not elsewhere.
+**Indirect costs.** Time to brief presenters and answer attendee helpdesk questions.
 
 ## Scope
 
@@ -205,10 +209,4 @@ The meeting policy is managed in the Teams admin center; the privacy policy thro
 risk: Low. Copilot explains slide text the attendee can already see in the meeting, and Microsoft says the content is processed within the meeting environment.
 cost: Medium. Budget for Copilot licensing for intended attendees who are not already entitled, plus presenter and attendee communications; entitlement for Microsoft 365 Copilot (Basic) users is not yet published.
 impact: Medium. Attendees of PowerPoint Live meetings on Windows desktop see a new option, and presenters may field questions shaped by Copilot's explanations.
--->
-
-<!-- verifier-findings (2026-12-03, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, blocker] Risk assessment: Change & support; Cost and licensing: Indirect costs / availability: Attendees see this option on Windows but not on other platforms. | Found: Searched: "PowerPoint Live" "Copilot" "explain" Mac web license. Read release-notes entry tagged [Windows]; it does not explicitly exclude other platforms. Results for general PowerPoint Explain on Web and Mac concern different capabilities. | Fix: Replace the Change & support sentence with 'Expect questions from presenters of sensitive decks and from attendees about where the option is available.' Replace the Indirect costs sentence with 'Time to brief presenters and answer attendee helpdesk questions.' Keep the separately supported statement that the release notes list Windows.
 -->

@@ -4,7 +4,7 @@ slug: "m365-copilot-mind-maps-in-copilot-notebooks"
 roadmapId: 559029
 topic: "m365-copilot"
 products: ["Microsoft Copilot (Microsoft 365)","OneNote"]
-summary: "Copilot Notebooks users can generate an interactive mind map of a notebook's topics and ask Notebook chat about each node. It is a user choice inside Notebooks; the only documented admin control is the Notebooks Cloud Policy setting."
+summary: "Copilot Notebooks users can generate an interactive mind map of a notebook's topics and ask Notebook chat about each node. It is a user choice inside Notebooks; the Notebooks Cloud Policy setting controls creation and integration."
 status: "launched"
 releasePhase: ["General Availability","Preview"]
 clouds: ["Worldwide (Standard Multi-Tenant)"]
@@ -39,6 +39,9 @@ sources:
     kind: "learn"
   - title: "Overview of Cloud Policy service for Microsoft 365"
     url: "https://learn.microsoft.com/microsoft-365-apps/admin-center/overview-cloud-policy"
+    kind: "learn"
+  - title: "Summary of governance, lifecycle, and compliance capabilities for Copilot Pages and Copilot Notebooks"
+    url: "https://learn.microsoft.com/microsoft-365/loop/cpcn-compliance-summary"
     kind: "learn"
   - title: "Which users hold the Microsoft Copilot or Copilot Chat licence that Copilot Notebooks needs (Microsoft 365 admin center)"
     url: "https://learn.microsoft.com/microsoft-365/admin/manage/assign-licenses-to-users"
@@ -82,19 +85,23 @@ changes:
     note: "New briefing: mind maps in Copilot Notebooks, with the Notebooks Cloud Policy setting and licence requirement."
   - date: "2026-12-03"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 2 of 49 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 1
+  - date: "2026-12-03"
+    note: "Corrected: the summary and last open question no longer call Cloud Policy the only control, and the Before rollout step now says disabling Notebooks keeps existing items and permissions."
+  - date: "2026-12-03"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 54 statements confirmed"
+version: 2
 verification:
-  status: "held"
+  status: "verified"
   date: "2026-12-03"
-  version: 1
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 49
-  confirmed: 47
+  claims: 54
+  confirmed: 54
   unconfirmed: 0
-  contradicted: 2
-  attempts: 1
-  hash: "ae8b1c1b368af228e005abe07216cca9"
+  contradicted: 0
+  attempts: 0
+  hash: "ecfbbe816b6aeedd76098b2673a5742f"
 ---
 
 ## What's changing
@@ -146,7 +153,7 @@ The practical work is for help desk and adoption teams: users will ask why a map
 
 ### Before rollout
 - Confirm which users hold the Microsoft Copilot or Copilot Chat licence (Microsoft 365 admin center > Users > Active users), since that decides who has Copilot Notebooks and so mind maps.
-- Check whether a Cloud Policy configuration sets *Create and view Copilot Pages and Copilot Notebooks*, and for which groups; that setting decides whether users reach Notebooks at all.
+- Check whether a Cloud Policy configuration sets *Create and view Copilot Pages and Copilot Notebooks*, and for which groups; disabling that setting prevents new Notebooks and hides the Notebooks module in the Microsoft Copilot app; it does not delete existing items or revoke permissions to them.
 - Brief the help desk on the **Quick create** > **Mind map** option in OneNote and the Microsoft 365 Copilot app.
 
 ### At rollout
@@ -177,17 +184,10 @@ Microsoft documents no setting that turns mind maps off on their own at the time
 - Where is a generated mind map saved, and does it count towards the user's OneDrive storage? Watch the Copilot Notebooks storage page on Microsoft Learn.
 - Can a mind map be shared on its own, outside the notebook it was built from? Watch the Microsoft 365 Copilot release notes.
 - Does a mind map carry the sensitivity label of the notebook content it summarises? Watch Microsoft Learn and Message center.
-- Will Microsoft add a separate admin setting for mind maps, or will they stay governed only by the Copilot Notebooks Cloud Policy setting?
+- Will Microsoft add a separate admin setting for mind maps, or will they stay without a mind-map-specific setting?
 
 <!-- rationale
 risk: Low. The mind map is grounded in the notebook's own content and is created only when a user picks it from Quick create; Microsoft documents nothing that reaches beyond the notebook.
 cost: Low. Copilot Notebooks needs the Microsoft Copilot or Copilot Chat licence, and no separate licence, meter or price is published for mind maps; the known cost is admin and support time.
 impact: Medium. Copilot Notebooks users in OneNote and the Microsoft 365 Copilot app see a new Mind map option under Quick create; people who do not use Notebooks see nothing new.
--->
-
-<!-- verifier-findings (2026-12-03, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] summary; Open questions: final question / absence: The Notebooks Cloud Policy setting is the only documented administrative control governing mind maps inside Copilot Notebooks. | Found: Because Copilot Pages and Copilot Notebooks are features of the Microsoft Copilot app, Conditional Access applies to the entire app at m365.cloud.microsoft. | Fix: In the summary, replace 'the only documented admin control is the Notebooks Cloud Policy setting' with 'the Notebooks Cloud Policy setting controls creation and integration'. In the final open question, replace 'governed only by the Copilot Notebooks Cloud Policy setting' with 'without a mind-map-specific setting'. Microsoft also documents app-level Conditional Access at https://learn.microsoft.com/microsoft-365/loop/cpcn-compliance-summary; do not imply that Cloud Policy is the sole governance control. | Source: https://learn.microsoft.com/microsoft-365/loop/cpcn-compliance-summary
-- [contradicted, blocker] Governance guidance: Before rollout, second bullet / applicability: The creation policy decides whether users can reach Notebooks at all. | Found: Existing Copilot Pages and Notebooks aren't deleted. Users can still view and edit existing items if they have permission. | Fix: Replace 'that setting decides whether users reach Notebooks at all' with 'disabling that setting prevents new Notebooks and hides the Notebooks module in the Microsoft Copilot app; it does not delete existing items or revoke permissions to them'. The cited page explicitly preserves permission-based viewing and editing of existing items. | Source: https://learn.microsoft.com/microsoft-365/loop/cpcn-admin-configuration
 -->

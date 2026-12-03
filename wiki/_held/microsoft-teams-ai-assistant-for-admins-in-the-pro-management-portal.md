@@ -31,6 +31,9 @@ sources:
   - title: "Microsoft Teams Rooms licenses"
     url: "https://learn.microsoft.com/microsoftteams/rooms/rooms-licensing"
     kind: "learn"
+  - title: "Microsoft Teams Rooms Pro Management"
+    url: "https://learn.microsoft.com/microsoftteams/rooms/rooms-pro-management"
+    kind: "learn"
   - title: "Microsoft 365 Roadmap item 489821"
     url: "https://www.microsoft.com/microsoft-365/roadmap?id=489821"
     kind: "roadmap"
@@ -41,7 +44,7 @@ controls:
     scope: "user"
     ui:
       surface: "Teams Rooms Pro Management portal"
-      path: "Settings > Roles > role > Assignments > Add assignment"
+      path: "Settings > Roles > role > Assignments > Add assignment > General settings > Members > Scope"
       docs: "https://learn.microsoft.com/microsoftteams/rooms/rooms-pro-rbac"
     api: null
     note: "Needs Global Administrator, Teams Administrator, Teams Rooms Pro Manager or a custom role with role management permissions. The assistant limits results to the user's role assignment and scope."
@@ -59,19 +62,23 @@ changes:
     note: "New briefing: AI assistant in the Teams Rooms Pro Management portal, its Teams Rooms Pro prerequisite and role-scoped answers."
   - date: "2026-12-03"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 4 of 51 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 1
+  - date: "2026-12-03"
+    note: "Corrected who can create versus assign Pro portal roles, added that Administrative Unit-scoped Teams admin roles do not open the portal, extended the role assignment path to the Scope page and dropped the Entra role checklist step."
+  - date: "2026-12-03"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 0 of 62 statements contradicted, 1 unconfirmed; taken offline until corrected"
+version: 2
 verification:
   status: "held"
   date: "2026-12-03"
-  version: 1
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 51
-  confirmed: 47
-  unconfirmed: 0
-  contradicted: 4
-  attempts: 1
-  hash: "f174916df0c81408337fa8c7a2f7a262"
+  claims: 62
+  confirmed: 61
+  unconfirmed: 1
+  contradicted: 0
+  attempts: 2
+  hash: "1c54baf00a6724e70f25f914dcddf0dc"
 ---
 
 ## What's changing
@@ -117,7 +124,7 @@ The points to weigh are accuracy and feedback data. Microsoft warns that AI-gene
 
 - **Who:** users who can sign in to the Teams Rooms Pro Management portal; answers are limited by each user's role assignment and scope.
 - **Licence:** a valid Teams Pro licence, per the Learn page.
-- **Roles:** portal access comes from Entra roles (Global Administrator, Teams Administrator, Teams Device Administrator, Global Reader) or Pro portal roles (Teams Rooms Pro Manager, Site Lead, Site Technician, or a custom role).
+- **Roles:** portal access comes from Entra roles (Global Administrator, Teams Administrator, Teams Device Administrator, Global Reader) or Pro portal roles (Teams Rooms Pro Manager, Site Lead, Site Technician, or a custom role). Teams Administrator and Teams Device Administrator assignments scoped to an Administrative Unit do not grant portal access, because Administrative Units are not currently supported.
 - **Clouds:** the roadmap lists Worldwide (Standard Multi-Tenant). The Learn page says the assistant is not currently enabled in GCC, GCC-H and Sovereign cloud environments.
 - **Platform:** web.
 - **Language:** the language the user has set for the portal, with automatic translation.
@@ -127,7 +134,6 @@ The points to weigh are accuracy and feedback data. Microsoft warns that AI-gene
 ### Before rollout
 - Confirm which rooms are on Teams Rooms Pro, since the Learn page lists a valid Teams Pro licence as the prerequisite.
 - Review Pro portal role assignments and their room scopes under Settings > Roles, because the assistant limits its answers to them.
-- Check who holds Global Reader or Teams Device Administrator in Microsoft Entra, as those roles open the portal and so the assistant's health and inventory answers.
 
 ### At rollout
 - Tell rooms technicians that answers can be wrong and must be checked before acting on them.
@@ -144,12 +150,12 @@ The points to weigh are accuracy and feedback data. Microsoft warns that AI-gene
 <table class="controls">
 <thead><tr><th>Control</th><th>Admin UI</th><th>API and automation</th></tr></thead>
 <tbody>
-<tr><td data-label="Control"><strong>Which rooms each portal user's assistant answers cover (Pro portal role assignment and scope)</strong><br><small>User</small><br><small class="controls__note">Needs Global Administrator, Teams Administrator, Teams Rooms Pro Manager or a custom role with role management permissions. The assistant limits results to the user's role assignment and scope.</small></td><td data-label="Admin UI"><strong>Teams Rooms Pro Management portal</strong><br>Settings › Roles › role › Assignments › Add assignment <a href="https://learn.microsoft.com/microsoftteams/rooms/rooms-pro-rbac" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
+<tr><td data-label="Control"><strong>Which rooms each portal user's assistant answers cover (Pro portal role assignment and scope)</strong><br><small>User</small><br><small class="controls__note">Needs Global Administrator, Teams Administrator, Teams Rooms Pro Manager or a custom role with role management permissions. The assistant limits results to the user's role assignment and scope.</small></td><td data-label="Admin UI"><strong>Teams Rooms Pro Management portal</strong><br>Settings › Roles › role › Assignments › Add assignment › General settings › Members › Scope <a href="https://learn.microsoft.com/microsoftteams/rooms/rooms-pro-rbac" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
 <tr><td data-label="Control"><strong>Tenant-wide switch to turn the AI assistant off</strong><br><small>Tenant</small><br><small class="controls__note">Microsoft Learn documents no such setting at the time of writing (December 2026).</small></td><td data-label="Admin UI"><em class="controls__gap">Not yet documented</em></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
 </tbody>
 </table>
 
-Pro portal role assignments are the only documented control that shapes what the assistant returns: Microsoft states it limits results to the user's role assignment and scope. Creating or assigning Pro portal roles needs Global Administrator, Teams Administrator, Teams Rooms Pro Manager, or a custom role with role management permissions. Entra built-in roles that give portal access are assigned in the Microsoft Entra admin center, not in the portal. Microsoft Learn documents no tenant setting to turn the assistant off, and no setting for the feedback that ratings send, at the time of writing (December 2026).
+Pro portal role assignments are the only documented control that shapes what the assistant returns: Microsoft states it limits results to the user's role assignment and scope. Assigning Pro portal roles needs Global Administrator, Teams Administrator, Teams Rooms Pro Manager, or a custom role with role management permissions. Entra built-in roles that give portal access are assigned in the Microsoft Entra admin center, not in the portal. Microsoft Learn documents no tenant setting to turn the assistant off, and no setting for the feedback that ratings send, at the time of writing (December 2026).
 
 ## Open questions
 
@@ -168,11 +174,5 @@ impact: Low. Only administrators and technicians who use the Teams Rooms Pro Man
 <!-- verifier-findings (2026-12-03, held; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] Governance controls: Creating or assigning Pro portal roles / role: A custom role with role management permissions is also a documented way to obtain permission to create Pro portal roles. | Found: To create a role, you must be a Global Administrator/ Teams Administrator or Teams Rooms Pro Manager role. | Fix: Replace 'Creating or assigning Pro portal roles needs' with 'Assigning Pro portal roles needs'. The custom-role permission is documented under Assign a role, not Create a custom role, at https://learn.microsoft.com/microsoftteams/rooms/rooms-pro-rbac. | Source: https://learn.microsoft.com/microsoftteams/rooms/rooms-pro-rbac
-- [contradicted, blocker] Scope: Roles / role: Teams Administrator grants portal access without a qualification about assignment scope. | Found: Teams Administrator or Teams Devices Administrator assigned to an Administrative Unit (AU), can't access the Teams Rooms Pro Management portal, as AUs aren't currently supported. | Fix: Add to Scope: Roles: 'Teams Administrator and Teams Device Administrator assignments scoped to an Administrative Unit do not grant portal access, because Administrative Units are not currently supported.' Cite https://learn.microsoft.com/microsoftteams/rooms/rooms-pro-rbac. | Source: https://learn.microsoft.com/microsoftteams/rooms/rooms-pro-rbac
-- [contradicted, blocker] Scope: Roles; Governance guidance: Before rollout / role: Teams Device Administrator grants portal access and access to the assistant's room-data answers without a qualification about assignment scope. | Found: Teams Administrator or Teams Devices Administrator assigned to an Administrative Unit (AU), can't access the Teams Rooms Pro Management portal, as AUs aren't currently supported. | Fix: Apply the Administrative Unit qualification in Scope: Roles, and replace the checklist clause 'as those roles open the portal and so the assistant's health and inventory answers' with 'because Global Reader grants read-only portal access, and Teams Device Administrator grants portal access unless its assignment is scoped to an Administrative Unit'. Cite https://learn.microsoft.com/microsoftteams/rooms/rooms-pro-rbac. | Source: https://learn.microsoft.com/microsoftteams/rooms/rooms-pro-rbac
-These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] What's changing: opening parenthesis / behaviour: Teams Rooms Pro Management is Microsoft's cloud service for monitoring and managing Teams Rooms devices. | Found: The Microsoft Teams Rooms Pro Management service is a cloud-based management solution that proactively monitors and updates Microsoft Teams Rooms devices and their peripherals. | Fix: Add https://learn.microsoft.com/microsoftteams/rooms/rooms-pro-management to sources for the description of the cloud management service. | Source: https://learn.microsoft.com/microsoftteams/rooms/rooms-pro-management
-- [supported, minor] controls[0].ui; Governance controls table; Governance guidance: Before rollout / admin-path: Portal role assignments and their room scopes are configured through Settings > Roles > role > Assignments > Add assignment. | Found: Select the role you want to assign. In the role pane, select Assignments > Add assignment. | Fix: The printed route correctly reaches the assignment wizard but stops before its room scope. Extend controls[0].ui.path and the rendered table to 'Settings > Roles > role > Assignments > Add assignment > General settings > Members > Scope', following https://learn.microsoft.com/microsoftteams/rooms/rooms-pro-rbac#assign-a-role. | Source: https://learn.microsoft.com/microsoftteams/rooms/rooms-pro-rbac
-- [contradicted, minor] Governance guidance: Before rollout, Entra role review; controls / consistency: The governance checklist asks readers to review Entra Global Reader and Teams Device Administrator assignments, but the controls table has no corresponding Entra assignment row. | Found: Check who holds Global Reader or Teams Device Administrator in Microsoft Entra The controls table lists only Pro portal role assignment and scope, and a tenant-wide assistant off switch. | Fix: The checklist step 'Check who holds Global Reader or Teams Device Administrator in Microsoft Entra' has no corresponding controls-table row. Remove this separate checklist step; do not treat the Pro portal assignment row as the Entra role assignment interface.
+- [unsupported, blocker] Cost and licensing: Licence / licensing: Tenants with only Teams Rooms Basic licences can access the Pro Management portal. | Found: Searched: "Teams Rooms Basic" "portal" "access" "only". Opened rooms-licensing, enrolling-mtrp-managed-service and rooms-deploy. Basic device enrollment/inventory is listed, but no passage establishes Basic-only tenant access; deployment describes enabling the portal with a Pro licence. | Fix: Replace 'so tenants on Basic alone see the portal but do not meet the assistant's prerequisite' with 'but Basic alone does not meet the assistant's prerequisite'. The cited licensing table establishes Basic device enrollment and inventory, not Basic-only tenant access.
 -->

@@ -17,8 +17,8 @@ impact: "low"
 defaultState: "on"
 action: "none"
 licensing:
-  model: "unknown"
-  notes: "Not yet published. The Teams events usage report page names no licence, and the Teams events licensing overview lists organiser capabilities by licence without listing the admin usage report."
+  model: "included"
+  notes: "Teams is licensed as part of qualifying Microsoft 365 offerings or as a standalone SKU; no licence specific to this admin report is published."
 audiences: ["m365-admin","change-adoption"]
 tags: ["teams","teams-events","usage-reports","reporting-roles"]
 sources:
@@ -30,6 +30,9 @@ sources:
     kind: "learn"
   - title: "Teams events licensing overview"
     url: "https://learn.microsoft.com/microsoftteams/events-licensing"
+    kind: "learn"
+  - title: "Microsoft Teams service description"
+    url: "https://learn.microsoft.com/office365/servicedescriptions/teams-service-description"
     kind: "learn"
   - title: "Microsoft Teams live event usage report"
     url: "https://learn.microsoft.com/microsoftteams/teams-analytics-and-reports/teams-live-event-usage-report"
@@ -77,19 +80,23 @@ changes:
     note: "New briefing: what the Teams events usage report shows, who can see organiser names, and the report-name concealment setting."
   - date: "2026-12-03"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 3 of 70 statements contradicted, 3 unconfirmed; taken offline until corrected"
-version: 1
+  - date: "2026-12-03"
+    note: "Corrected: report access by role, the report switch and export statements, the read-only claim and the Attendee Capacity Pack exception; licensing now cites the Teams service description."
+  - date: "2026-12-03"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 67 statements contradicted, 0 unconfirmed; taken offline until corrected"
+version: 2
 verification:
   status: "held"
   date: "2026-12-03"
-  version: 1
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 70
-  confirmed: 64
-  unconfirmed: 3
-  contradicted: 3
-  attempts: 1
-  hash: "139638a13abef3bc8fe2ef17d40f0821"
+  claims: 67
+  confirmed: 66
+  unconfirmed: 0
+  contradicted: 1
+  attempts: 2
+  hash: "72d3ecfdad786da27c12b4c03558c76b"
 ---
 
 ## What's changing
@@ -106,7 +113,7 @@ The roadmap record lists the item as **Rolling out**, General Availability, on t
 
 This is the admin-side record of who runs town halls in the tenant, how many people attend and whether events are recorded. Teams live events retired on June 30, 2026, so tenants that have moved their large broadcasts to town halls will look to this report for the event-level figures the live event usage report gave for live events. Expect communications and event teams to ask administrators for these numbers, since organisers' own attendance reports cover the events they create, while this report covers events across the organisation.
 
-If nobody acts, the additional data appears in the report for administrators who already have access to it. The exposure to watch is names: the report lists organisers, co-organisers and presenters by name, so whoever holds a role that opens it sees who runs every event in the tenant.
+If nobody acts, the additional data appears in the report for administrators who already have access to it. The exposure to watch is names: the report lists organisers, co-organisers and presenters by name, so review access held by Teams administrators; Global readers are restricted to tenant-level aggregate data, with no per-user or team data.
 
 ## Risk assessment
 
@@ -117,18 +124,18 @@ If nobody acts, the additional data appears in the report for administrators who
 - Access is by admin role: the reporting page names Teams or Skype for Business administrator, and Global reader with tenant-level aggregate data only and no per-user or team data. Review who holds the Teams administrator role, because that role sees the per-event names.
 
 **Autonomy & actions**
-- No change: the report is read-only and takes no action on events or recordings.
+- Microsoft documents the report as a way for administrators to view event usage information.
 
 **Change & support**
 - Report figures lag: the attendance, recording and RTMP columns can take up to 28 hours after an event ends to appear, and do not appear for events with fewer than three participants or shorter than 15 minutes. Expect questions from event owners whose short test events show blank columns.
 
 ## Cost and licensing
 
-**Licence.** Not yet published for the report itself. The [Teams events usage report](https://learn.microsoft.com/microsoftteams/teams-analytics-and-reports/teams-events-usage-report) page names no licence, and the [Teams events licensing overview](https://learn.microsoft.com/microsoftteams/events-licensing) lists what organisers get under foundational and advanced event licences without listing the admin usage report.
+**Licence.** Teams is licensed as part of qualifying Microsoft 365 offerings or as a standalone SKU, per the [Microsoft Teams service description](https://learn.microsoft.com/office365/servicedescriptions/teams-service-description); no licence specific to this admin report is published. The [Teams events usage report](https://learn.microsoft.com/microsoftteams/teams-analytics-and-reports/teams-events-usage-report) page names no licence, and the [Teams events licensing overview](https://learn.microsoft.com/microsoftteams/events-licensing) lists what organisers get under foundational and advanced event licences without listing the admin usage report.
 
 **Meter.** No meter is documented for this report at the time of writing (December 2026).
 
-**Indirect costs.** Administrator time to run and export the report, and to answer requests from event owners for figures. Town halls with engagement for more than 3,000 attendees need Attendee Capacity Pack add-on licences under the events licensing page, but that concerns running events, not reporting on them.
+**Indirect costs.** Administrator time to run the report, and to answer requests from event owners for figures. Under the [Teams events licensing overview](https://learn.microsoft.com/microsoftteams/events-licensing), events with engagement for more than 3,000 attendees require Attendee Capacity Pack add-on licences, except that organisers with an active Teams Premium licence purchased before April 1, 2026 can continue hosting events for up to 100,000 attendees until their current term ends; this concerns running events, not reporting on them.
 
 ## Scope
 
@@ -141,7 +148,6 @@ If nobody acts, the additional data appears in the report for administrators who
 ## Governance guidance
 
 ### Before rollout
-- Check who holds the Teams administrator role, since that role sees organiser and presenter names for every event in the report.
 - Check the **Display concealed user, group, and site names in all reports** setting in the Microsoft 365 admin center, and confirm with a test run whether it affects names in the events usage report.
 
 ### At rollout
@@ -150,7 +156,7 @@ If nobody acts, the additional data appears in the report for administrators who
 
 ### After rollout
 - Review the Organizer column against the Events policies that allow **Events optimized for a large audience**, and tighten the policy if town halls are being run by people who should not run them.
-- Export the report regularly if you need history, because the report shows up to 100 events per query and ranges up to 90 days either side of the current date.
+- Confirm how to retain the figures if you need history: the report shows up to 100 events per query and ranges up to 90 days either side of the current date.
 
 ## Governance controls
 
@@ -164,7 +170,7 @@ If nobody acts, the additional data appears in the report for administrators who
 </tbody>
 </table>
 
-The report itself has no switch: it is read by any administrator whose role opens Teams admin center reports. The reporting page names Teams or Skype for Business administrator, and Global reader for tenant-level aggregate data only, with no per-user or team data. Changing the concealed-names setting needs the Global administrator role, per the same page, and the setting also applies to Microsoft 365 admin center reports, Microsoft Graph and Power BI. The Events policies row governs which organisers can create town halls; it does not change what the report shows.
+Microsoft Learn documents no report-specific enable or disable switch at the time of writing (December 2026). The reporting page names Teams or Skype for Business administrator, and Global reader for tenant-level aggregate data only, with no per-user or team data. Changing the concealed-names setting needs the Global administrator role, per the same page, and the setting also applies to Microsoft 365 admin center reports, Microsoft Graph and Power BI. The Events policies row governs which organisers can create town halls; it does not change what the report shows.
 
 ## Open questions
 
@@ -175,19 +181,16 @@ The report itself has no switch: it is read by any administrator whose role open
 
 <!-- rationale
 risk: Low. The change adds columns to an admin-only report about events already held in the tenant; it gives no new access to content and changes nothing for organisers or attendees.
-cost: Low. The only cost the sources show is administrator time to learn the report; Microsoft has not published a licence requirement for the Teams admin center events usage report.
+cost: Low. The only cost the sources show is administrator time to learn the report; Teams comes with qualifying Microsoft 365 offerings or a standalone SKU, and no licence specific to this admin report is published.
 impact: Low. Only Teams administrators who run usage reports notice; organisers, presenters and attendees see no change.
 -->
 
 <!-- verifier-findings (2026-12-03, held; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, blocker] Governance controls: 'The report itself has no switch' / absence: The report itself has no switch. | Found: Searched: '"Teams events usage report" "enable" "disable"' and '"Teams events usage report" "PowerShell" "disable"'. Read events usage report, reporting reference and events policy documentation; none establishes that no switch exists. | Fix: Replace 'The report itself has no switch: it is read by any administrator whose role opens Teams admin center reports.' with 'No report-specific enable or disable switch is documented in the sources checked as of December 2026.' The search supports an absence of documentation, not the categorical absence of a control.
-- [contradicted, blocker] Why it matters: 'whoever holds a role that opens it'; Governance controls / role: Every administrator with a role that opens the report sees who runs every event in the tenant. | Found: To access the reports, you must be assigned one of the following roles: Teams or Skype for Business administrator. Global reader (only tenant-level aggregate and no per-user or team data). | Fix: Replace 'so whoever holds a role that opens it sees who runs every event in the tenant' with 'so review access held by Teams administrators; Global readers are restricted to tenant-level aggregate data, with no per-user or team data.' Remove the equivalent universal-access wording in Governance controls. Do not equate opening reporting with unrestricted access to names. | Source: https://learn.microsoft.com/microsoftteams/teams-analytics-and-reports/teams-reporting-reference
-- [unsupported, major] Risk assessment: Autonomy & actions / behaviour: The report is read-only and takes no action on events or recordings. | Found: Searched: '"Teams events usage report" "read-only" "export"'. Read the full events report and reporting reference; they document viewing information, not an explicit read-only or no-actions guarantee. | Fix: Replace 'No change: the report is read-only and takes no action on events or recordings.' with 'Microsoft documents the report as a way for administrators to view event usage information.'
-- [contradicted, blocker] Cost and licensing: Indirect costs / licensing: Town halls with engagement for more than 3,000 attendees require Attendee Capacity Pack add-on licences without exception. | Found: Organizers with an active Teams Premium license purchased before April 1, 2026, can continue to host events for up to 100,000 attendees until their current Teams Premium term ends. | Fix: Replace the capacity-pack sentence with: 'Events with engagement for more than 3,000 attendees require Attendee Capacity Pack add-on licences, except that organisers with an active Teams Premium licence purchased before April 1, 2026 can continue hosting events for up to 100,000 attendees until their current term ends; this concerns running events, not reporting on them.' Source: https://learn.microsoft.com/microsoftteams/events-licensing. | Source: https://learn.microsoft.com/microsoftteams/events-licensing
-- [unsupported, major] Cost and licensing: Indirect costs; Governance guidance: After rollout / behaviour: Administrators can export this events usage report to preserve history. | Found: Searched: '"Teams events usage report" "export"', '"Teams events usage report" "read-only" "export"', and Graph export query. Read the report and reporting reference; export instructions found concern other reports, not this report. | Fix: Remove 'and export' from the indirect-cost sentence. Replace the final After rollout bullet with 'If you need history, confirm how to retain the figures: the report shows up to 100 events per query and ranges up to 90 days either side of the current date.' Do not promise an export operation that these sources do not document.
+- [contradicted, blocker] Risk assessment: Data exposure; Open questions: concealed names / absence: Whether the concealed-names setting conceals names in the events usage report is not documented. | Found: This setting gets applied both to the usage reports in Microsoft 365 admin center as well as Teams admin center. | Fix: In Risk assessment, replace the clause 'whether it conceals names in the events usage report is not documented' with 'Microsoft states that the setting applies to usage reports in both admin centres'. Remove the corresponding concealed-names question from Open questions. The cited reporting reference states a scope that includes this Teams admin center usage report; its note does not say the three named reports are the only reports covered. | Source: https://learn.microsoft.com/microsoftteams/teams-analytics-and-reports/teams-reporting-reference
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] front matter: licensing.model; Cost and licensing; rationale: cost / licensing: The licensing model is unknown because no licence specific to the admin report is published. | Found: Microsoft Teams can be licensed as part of qualifying Microsoft 365 offerings or as a standalone SKU. | Fix: Set licensing.model to included under the standard's rule for a new option inside a licensed product. Use: 'Teams is licensed as part of qualifying Microsoft 365 offerings or as a standalone SKU; no licence specific to this admin report is published.' Cite https://learn.microsoft.com/office365/servicedescriptions/teams-service-description. Retain the low cost rating and the uncertainty about report-specific pricing. | Source: https://learn.microsoft.com/office365/servicedescriptions/teams-service-description
-- [contradicted, minor] Governance guidance: Before rollout; Governance controls / consistency: The checklist asks readers to review Teams administrator role membership, but the controls table has no corresponding role-membership control. | Found: Before rollout: 'Check who holds the Teams administrator role'. The controls table lists only report-name concealment and Events optimized for a large audience. | Fix: The first Before rollout step's role-membership review has no control row. This is the checklist/table coverage mismatch; do not add an unverified role-management path or command as part of this correction.
+- [supported, minor] Scope: Where; What's changing / admin-path: The report is reached through Teams admin center > Analytics & reports > Usage reports > View reports > Teams events usage reports. | Found: In the left navigation of the Teams admin center, go to Analytics & reports > Usage reports. On the View reports tab, under Report, select Teams events usage reports. | Fix: Include the omitted Report heading: Teams admin center > Analytics & reports > Usage reports > View reports > Report > Teams events usage reports. | Source: https://learn.microsoft.com/microsoftteams/teams-analytics-and-reports/teams-events-usage-report
+- [supported, minor] Why it matters: live events retirement / date: Teams live events retired on June 30, 2026. | Found: Teams live events retired on June 30, 2026. Events scheduled before June 30, 2026 are supported through February 28, 2027. | Fix: After the retirement sentence, add: 'Events scheduled before June 30, 2026 are supported through February 28, 2027.' The cited report page states this qualification. | Source: https://learn.microsoft.com/microsoftteams/teams-analytics-and-reports/teams-live-event-usage-report
+- [supported, minor] controls[0].note; Governance controls table / applicability: The row gives the general concealment control but qualifies its effect on the events usage report as undocumented. | Found: This setting gets applied both to the usage reports in Microsoft 365 admin center as well as Teams admin center. | Fix: Replace 'Learn lists three Teams reports it de-identifies; effect on the events usage report not documented.' in the row note and rendered table with 'Applies to usage reports in Microsoft 365 admin center and Teams admin center.' The cited page states this reach. | Source: https://learn.microsoft.com/microsoftteams/teams-analytics-and-reports/teams-reporting-reference
 -->

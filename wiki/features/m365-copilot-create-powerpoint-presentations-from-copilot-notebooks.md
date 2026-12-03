@@ -88,19 +88,23 @@ changes:
     note: "New briefing: Copilot Notebooks Quick create builds PowerPoint decks; Notebooks Cloud Policy setting and licence assignment are the documented controls."
   - date: "2026-12-03"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 2 of 49 statements contradicted, 1 unconfirmed; taken offline until corrected"
-version: 1
+  - date: "2026-12-03"
+    note: "Corrected: the deck's sensitivity label now follows Microsoft's July 2026 release note on generated files inheriting the highest source label; the autonomy bullet and an after-rollout step were narrowed to what Microsoft documents."
+  - date: "2026-12-03"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 51 statements confirmed"
+version: 2
 verification:
-  status: "held"
+  status: "verified"
   date: "2026-12-03"
-  version: 1
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 49
-  confirmed: 46
-  unconfirmed: 1
-  contradicted: 2
-  attempts: 1
-  hash: "8d7703efc3ffd78112380351eccaf354"
+  claims: 51
+  confirmed: 51
+  unconfirmed: 0
+  contradicted: 0
+  attempts: 0
+  hash: "7059636759585b7d7a43f4c1ec07d499"
 ---
 
 ## What's changing
@@ -113,21 +117,21 @@ The roadmap record lists the item as **Launched**, with a preview date of March 
 
 ## Why it matters
 
-This adds an output, not a new data source: the deck is built from material the user has already gathered in a notebook. What changes for a service owner is that notebook content, which today sits in a notebook, can quickly become a PowerPoint file that is easy to share. Microsoft Learn does not say where that file is saved or whether it carries a sensitivity label from the notebook's references, and those two facts decide how existing OneDrive, SharePoint and Purview controls apply to it.
+This adds an output, not a new data source: the deck is built from material the user has already gathered in a notebook. What changes for a service owner is that notebook content, which today sits in a notebook, can quickly become a PowerPoint file that is easy to share. Microsoft Learn does not say where that file is saved, and that decides how existing OneDrive, SharePoint and Purview controls apply to it. Microsoft's [July 01, 2026 release notes](https://learn.microsoft.com/microsoft-365/copilot/release-notes#july-01,-2026) say files generated with Microsoft 365 Copilot automatically receive the highest sensitivity label detected in the source data; if Copilot cannot apply a label, users receive a notification to address it before sharing or storing the file.
 
 If nobody acts, the option is there for every user who can use Copilot Notebooks, because the Notebooks Cloud Policy setting makes Notebooks available when it is not configured. Expect questions from users about where their generated deck went and who can see it.
 
 ## Risk assessment
 
 **Data exposure**
-- The deck is generated from the notebook's content and references. Microsoft Learn does not document where the generated file is stored or whether a sensitivity label is applied to it, so confirm both in a test tenant before telling users the deck is protected like its sources.
+- The deck is generated from the notebook's content and references. Microsoft Learn does not document where the generated file is stored, so confirm the location, and the label the deck receives, in a test tenant before telling users the deck is protected like its sources.
 - Copilot Notebooks themselves have no container sensitivity labels, according to the [compliance summary](https://learn.microsoft.com/microsoft-365/loop/cpcn-compliance-summary), so any label on the deck would have to come from somewhere other than the notebook itself.
 
 **Security & identity**
 - No change documented for identity. Conditional Access applies to the whole Microsoft Copilot app at m365.cloud.microsoft, not to Notebooks or this option alone.
 
 **Autonomy & actions**
-- Copilot creates the deck only when a user selects Quick create > PowerPoint presentation; nothing runs on its own.
+- Microsoft documents a user-started workflow: open a notebook and select Quick create > PowerPoint presentation ([release notes](https://learn.microsoft.com/microsoft-365/copilot/release-notes)).
 
 **Change & support**
 - Information Barriers are not supported for content in SharePoint Embedded containers, which Copilot Notebooks use, and the compliance summary suggests disabling Copilot Pages and Copilot Notebooks where Information Barriers are required. Where they are still enabled, this option lets users turn notebook content into presentations too.
@@ -158,7 +162,7 @@ If nobody acts, the option is there for every user who can use Copilot Notebooks
 - Assign the Microsoft Copilot licence only to the users or groups meant to use Copilot Notebooks (Microsoft 365 admin center > Billing > Licenses).
 
 ### After rollout
-- Review DLP policy tips and sharing of decks created from notebooks with the compliance team after the first month.
+- Review the test findings and user support questions with the compliance team after the first month.
 - Watch the [Copilot Notebooks admin policies page](https://learn.microsoft.com/microsoft-365/loop/cpcn-admin-configuration) for a setting specific to Quick create outputs.
 
 ## Governance controls
@@ -179,21 +183,11 @@ The Cloud Policy setting turns Copilot Notebooks off as a whole for the users in
 ## Open questions
 
 - Where is a presentation generated from a notebook saved: in the user's OneDrive, in the notebook's container, or elsewhere? Watch the Copilot Notebooks storage page.
-- Does the generated deck inherit the highest sensitivity label among the notebook's references? Watch the Copilot Pages and Copilot Notebooks compliance summary.
 - Will Microsoft add a Cloud Policy setting that controls Quick create outputs, including presentations, separately from Notebooks as a whole?
 - Does creating a presentation from a notebook raise its own audit event in Microsoft Purview, beyond the .pod file updates the compliance summary describes?
 
 <!-- rationale
-risk: Low. Each user starts it from Quick create in a notebook they already have, and it builds the deck from that notebook's content; no new data source is documented, though where the deck is saved and whether it is labelled are not documented.
+risk: Low. Each user starts it from Quick create in a notebook they already have, and it builds the deck from that notebook's content; no new data source is documented, though where the deck is saved is not documented.
 cost: Low. It is part of Copilot Notebooks, which Microsoft's requirements page ties to the Microsoft Copilot licence; no separate price or meter is published for presentations, so the known cost is admin and communication time.
 impact: Medium. Copilot Notebooks users with the required Copilot licence see a new Quick create option; other users and admins notice nothing.
--->
-
-<!-- verifier-findings (2026-12-03, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] Why it matters; Risk assessment: Data exposure; Open questions; rationale: risk / absence: Microsoft Learn does not document whether the generated presentation inherits a sensitivity label from its references. | Found: When generating files with Microsoft 365 Copilot, sensitivity labels are automatically applied based on the highest label detected in the source data to protect organizational data. | Fix: Remove the statements that label inheritance is undocumented and the open question asking whether the deck inherits the highest label. Replace the first occurrence with: 'Microsoft's July 01, 2026 release notes say files generated with Microsoft 365 Copilot automatically receive the highest sensitivity label detected in the source data; if Copilot cannot apply a label, users receive a notification to address it before sharing or storing the file.' Cite https://learn.microsoft.com/microsoft-365/copilot/release-notes#july-01,-2026. Keep the separate uncertainty about save location and the advice to test labeling, but remove 'whether it is labelled' from the risk rationale's list of undocumented facts. | Source: https://learn.microsoft.com/microsoft-365/copilot/release-notes#july-01,-2026
-- [unsupported, major] Risk assessment: Autonomy & actions / behaviour: Deck creation occurs only through Quick create > PowerPoint presentation and nothing can run on its own. | Found: Searched: "Copilot Notebooks" "PowerPoint" automatic background generation trigger. Opened the feature's release-note workflow. It documents user selection, but does not state that this is the only trigger or rule out every autonomous route. | Fix: Replace the bullet with: 'Microsoft documents a user-started workflow: open a notebook and select Quick create > PowerPoint presentation.' Keep the citation to https://learn.microsoft.com/microsoft-365/copilot/release-notes.
-These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [contradicted, minor] Governance guidance: After rollout; Governance controls table / consistency: The checklist asks readers to review DLP policy tips and sharing, but neither has a corresponding control row. | Found: Review DLP policy tips and sharing of decks created from notebooks with the compliance team after the first month. | The table contains only Notebooks creation, a separate presentation switch, and licence assignment. | Fix: Replace that checklist bullet with 'Review the test findings and user support questions with the compliance team after the first month.' This removes the unmatched DLP and sharing control checks without adding unverified control rows.
 -->

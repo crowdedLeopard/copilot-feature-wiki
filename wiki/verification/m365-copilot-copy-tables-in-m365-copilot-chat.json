@@ -1,0 +1,489 @@
+{
+  "slug": "m365-copilot-copy-tables-in-m365-copilot-chat",
+  "roadmapId": 553595,
+  "title": "Microsoft 365 Copilot Chat: copy tables that Copilot creates",
+  "status": "held",
+  "date": "2026-12-03",
+  "version": 1,
+  "model": "gpt-6.1-sol",
+  "engine": "copilot",
+  "attempts": 1,
+  "standard": "8d9ea11d6387",
+  "writerStandard": "09a7e0bf2292",
+  "verifierVerdict": "hold",
+  "notes": [],
+  "hold": {
+    "reason": "failed",
+    "since": "2026-12-03",
+    "reasons": [
+      "2 blocking findings (claims 11, 36)"
+    ]
+  },
+  "counts": {
+    "claims": 38,
+    "confirmed": 34,
+    "unconfirmed": 3,
+    "contradicted": 1,
+    "blocker": 2,
+    "major": 2,
+    "minor": 0
+  },
+  "summary": "Hold: the briefing infers an on-by-default state that the sources do not state, and overstates user guidance as the only available control. The roadmap facts and general licensing requirements check out, but the claims about pasted content losing its surrounding response also need narrowing.",
+  "claims": [
+    {
+      "n": 1,
+      "where": "summary; What's changing; Scope; rationale: risk",
+      "type": "record",
+      "claim": "Users can copy tables created in Microsoft 365 Copilot Chat.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Microsoft Copilot (Microsoft 365): Copy Tables in Microsoft 365 Copilot Chat; Users can now copy tables created in Copilot.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 2,
+      "where": "summary; What's changing; Why it matters",
+      "type": "record",
+      "claim": "Copied tables can be reused elsewhere.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Users can now copy tables created in Copilot. Leverage Copilot to make your content better and use it anywhere you need to.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 3,
+      "where": "front matter: status; summary; What's changing; Why it matters; Scope",
+      "type": "record",
+      "claim": "The roadmap lists the feature as Launched.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"status\": \"Launched\", \"statusKey\": \"launched\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 4,
+      "where": "front matter: releasePhase; What's changing; Scope",
+      "type": "record",
+      "claim": "The release phase is General Availability.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"releasePhase\": [\"General Availability\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 5,
+      "where": "front matter: targetDate; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap target is June CY2026.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"targetDate\": \"June CY2026\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 6,
+      "where": "front matter: previewDate; Scope",
+      "type": "record",
+      "claim": "The roadmap gives no preview date.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"previewDate\": null",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 7,
+      "where": "front matter: clouds; What's changing; Scope",
+      "type": "record",
+      "claim": "Worldwide (Standard Multi-Tenant) is the only listed cloud, with no US Government cloud listed.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 8,
+      "where": "front matter: platforms; What's changing; Scope",
+      "type": "record",
+      "claim": "The listed platforms are Desktop, Mac, Teams and Surface Devices, and Web.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"platforms\": [\"Desktop\", \"Mac\", \"Teams and Surface Devices\", \"Web\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 9,
+      "where": "front matter: products",
+      "type": "record",
+      "claim": "The roadmap product is Microsoft Copilot (Microsoft 365).",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"products\": [\"Microsoft Copilot (Microsoft 365)\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 10,
+      "where": "front matter: roadmapModified",
+      "type": "record",
+      "claim": "The roadmap modification timestamp is 2026-06-09T20:46:16.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"modified\": \"2026-06-09T20:46:16\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 11,
+      "where": "front matter: defaultState; What's changing",
+      "type": "default",
+      "claim": "Table copying is on by default because users can now copy tables and the roadmap names no admin step.",
+      "status": "unsupported",
+      "source": null,
+      "quote": "Searched: '\"Copilot Chat\" \"copy\" \"default\" \"table\"'; read roadmap 553595, Learn Copilot release notes, configure-copilot-admin-center, and manage-copilot-chat. None states automatic enablement or an on-by-default state for table copying.",
+      "severity": "blocker",
+      "fix": "Set defaultState to \"user-opt-in\". Replace the final sentence of the second paragraph of What's changing with: \"The roadmap describes a capability users choose to use; no feature-specific admin switch was found in the December 2026 documentation search.\""
+    },
+    {
+      "n": 12,
+      "where": "front matter: licensing.model; Cost and licensing",
+      "type": "licensing",
+      "claim": "Copying tables is included under Copilot Chat's existing product licensing requirements.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/plan/microsoft-copilot-requirements",
+      "quote": "Microsoft Copilot Chat is available to users with an eligible Microsoft 365 subscription.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 13,
+      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
+      "type": "licensing",
+      "claim": "Microsoft Copilot Chat is available to users with an eligible Microsoft 365 subscription.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/plan/microsoft-copilot-requirements",
+      "quote": "Microsoft Copilot Chat is available to users with an eligible Microsoft 365 subscription.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 14,
+      "where": "front matter: licensing.notes; Cost and licensing",
+      "type": "licensing",
+      "claim": "Microsoft Copilot requires a Microsoft Copilot licence and a qualifying prerequisite licence.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/plan/microsoft-copilot-requirements",
+      "quote": "Users need a Microsoft Copilot license and a qualifying prerequisite license.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 15,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "Microsoft Learn now names Microsoft 365 Copilot Chat as Microsoft Copilot Chat.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/plan/microsoft-copilot-requirements",
+      "quote": "Microsoft 365 Copilot is now named Microsoft Copilot, and Microsoft 365 Copilot Chat is now named Microsoft Copilot Chat.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 16,
+      "where": "front matter: licensing.notes, changes; Cost and licensing; rationale: cost",
+      "type": "absence",
+      "claim": "No licence specific to copying tables is published, and the roadmap names none.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Copilot Chat copying tables licensing price meter subscription'; read roadmap 553595, microsoft-copilot-requirements, and license-options search excerpts. No table-copy-specific licence was found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 17,
+      "where": "front matter: changes; Cost and licensing; rationale: cost",
+      "type": "absence",
+      "claim": "No meter specific to copying tables is published, and the roadmap names none.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Copilot Chat copying tables licensing price meter subscription'; read roadmap 553595, requirements, and pay-as-you-go-meters search excerpt. The meter passage covers agent usage, not copying tables.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 18,
+      "where": "Cost and licensing",
+      "type": "absence",
+      "claim": "No price specific to copying tables is published, and the roadmap names none.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Copilot Chat copying tables licensing price meter subscription'; read roadmap 553595, requirements, and pay-as-you-go-meters search excerpt. No table-copy-specific price was found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 19,
+      "where": "What's changing; front matter: changes",
+      "type": "absence",
+      "claim": "Microsoft Learn does not describe this table-copying feature as of December 2026.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: '\"Copilot Chat\" \"copy\" \"tables\"' and '\"Copilot\" \"copy tables\"'; searched fetched Learn Copilot release notes for copy/table combinations. No description of this Copilot Chat feature was found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 20,
+      "where": "What's changing; Open questions",
+      "type": "record",
+      "claim": "The roadmap does not specify whether copying uses a table button or ordinary selection.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Users can now copy tables created in Copilot. Leverage Copilot to make your content better and use it anywhere you need to.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 21,
+      "where": "What's changing; Open questions",
+      "type": "record",
+      "claim": "The roadmap does not specify the clipboard formats.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Users can now copy tables created in Copilot. Leverage Copilot to make your content better and use it anywhere you need to.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 22,
+      "where": "What's changing",
+      "type": "record",
+      "claim": "The roadmap does not specify formatting fidelity when pasting into Word, Excel or Outlook.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Users can now copy tables created in Copilot. Leverage Copilot to make your content better and use it anywhere you need to.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 23,
+      "where": "Scope: Users; Open questions",
+      "type": "record",
+      "claim": "The record does not say whether Copilot Chat users and Microsoft Copilot licence holders have the same copying behaviour.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Users can now copy tables created in Copilot. Leverage Copilot to make your content better and use it anywhere you need to.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 24,
+      "where": "Risk assessment: Data exposure; rationale: risk",
+      "type": "record",
+      "claim": "The roadmap describes no new data that Copilot reads.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Users can now copy tables created in Copilot. Leverage Copilot to make your content better and use it anywhere you need to.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 25,
+      "where": "Risk assessment: Security & identity",
+      "type": "record",
+      "claim": "The roadmap describes no new sign-in behaviour.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Users can now copy tables created in Copilot. Leverage Copilot to make your content better and use it anywhere you need to.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 26,
+      "where": "Risk assessment: Security & identity",
+      "type": "record",
+      "claim": "The roadmap describes no new permission behaviour.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Users can now copy tables created in Copilot. Leverage Copilot to make your content better and use it anywhere you need to.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 27,
+      "where": "Risk assessment: Security & identity",
+      "type": "record",
+      "claim": "The roadmap describes no new identity behaviour.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Users can now copy tables created in Copilot. Leverage Copilot to make your content better and use it anywhere you need to.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 28,
+      "where": "Risk assessment: Autonomy & actions; rationale: risk",
+      "type": "record",
+      "claim": "The roadmap describes copying as a user action.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Users can now copy tables created in Copilot.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 29,
+      "where": "Risk assessment: Autonomy & actions; rationale: risk",
+      "type": "record",
+      "claim": "The roadmap describes no new action taken autonomously by Copilot.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Users can now copy tables created in Copilot. Leverage Copilot to make your content better and use it anywhere you need to.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 30,
+      "where": "controls[0] (ui and api); summary; Scope; Governance controls",
+      "type": "absence",
+      "claim": "No feature-specific tenant admin UI or Graph policy switch for turning Copilot Chat table copying on or off is documented.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Copilot Chat copy tables disable admin Cloud Policy Graph PowerShell clipboard default'; read configure-copilot-admin-center, copilotPolicySetting and manage-copilot-chat. No feature-specific table-copy switch was found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 31,
+      "where": "Scope: Configuration",
+      "type": "absence",
+      "claim": "No admin role specific to configuring table copying is documented.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: '\"Copilot Chat\" copying responses administrator role disable clipboard policy'; read configure-copilot-admin-center and manage-copilot-chat. General admin roles are documented, but no role for a table-copy-specific setting was found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 32,
+      "where": "Governance controls",
+      "type": "behaviour",
+      "claim": "The Copilot settings article lists the categories User access, Data access, Copilot actions and Other settings.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/implement/configure-copilot-admin-center",
+      "quote": "Browse User access, Data access, Copilot actions, and Other settings. Select View all or All settings when a setting isn't shown in a category.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 33,
+      "where": "Governance controls",
+      "type": "behaviour",
+      "claim": "The copilotPolicySetting reference lists five supported settings, none for copying responses.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/resources/copilotpolicysetting",
+      "quote": "Pin Microsoft 365 Copilot Chat; Block Copilot Access to Open Content; Control access to Designer Image Generation; Allow web search in Copilot; Control Admin Copilot availability in Microsoft 365 Admin Center",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 34,
+      "where": "Risk assessment: Data exposure",
+      "type": "behaviour",
+      "claim": "Once pasted, a copied table is ordinary content in the destination app.",
+      "status": "unsupported",
+      "source": null,
+      "quote": "Searched: 'Microsoft Copilot Chat table copied pasted response citations sensitivity labels ordinary content'; read Purview and architecture search excerpts and searched Learn release notes. None describes the destination representation of this table-copy feature.",
+      "severity": "major",
+      "fix": "Remove \"Once pasted, the table is ordinary content in the destination app, so\" and start the remaining sentence with \"Confirm in a pilot whether anything from the response, such as its sources or a sensitivity label, travels with it.\""
+    },
+    {
+      "n": 35,
+      "where": "Why it matters; Risk assessment: Change & support",
+      "type": "behaviour",
+      "claim": "Pasted tables are transferred without the surrounding Copilot response.",
+      "status": "unsupported",
+      "source": null,
+      "quote": "Searched: 'Microsoft Copilot Chat table copied pasted response citations sensitivity labels ordinary content' and '\"Copilot Chat\" \"copy\" \"tables\"'; searched Learn release notes. No passage specifies which surrounding response content accompanies a copied table.",
+      "severity": "major",
+      "fix": "In Why it matters, replace \"where it no longer sits beside the Copilot response that produced it\" with \"where readers may lack the context of the original conversation\". In Change & support, replace the first sentence with \"Check in a pilot what context accompanies a table pasted into a workbook or report.\""
+    },
+    {
+      "n": 36,
+      "where": "Governance controls; summary; Risk assessment: Change & support; rationale: impact",
+      "type": "absence",
+      "claim": "User guidance is the control available today, so administrators have nothing to configure.",
+      "status": "contradicted",
+      "source": "https://learn.microsoft.com/copilot/manage/manage-copilot-chat",
+      "quote": "Blocking Copilot through Integrated Apps is a tenant-wide control that you can scope to specific users or groups, including licensed users. This setting blocks Copilot in the Microsoft Copilot app, Teams, Outlook, and Copilot Chat on the web for all users.",
+      "severity": "blocker",
+      "fix": "Narrow the conclusion to the missing separate switch: replace \"User guidance is the control available today\" with \"No separate tenant switch for copying tables was found in the December 2026 documentation search\". Replace \"so there is nothing to configure\" in the summary with \"for turning table copying on or off separately\". In Change & support, replace the second sentence with \"Use user guidance to explain that Copilot output should be checked before reuse.\" Change the impact rationale's final clause to \"no feature-specific configuration is documented\". Do not imply that broader Copilot access or clipboard controls are unavailable."
+    },
+    {
+      "n": 37,
+      "where": "Governance guidance: After rollout",
+      "type": "admin-path",
+      "claim": "There is a Copilot settings page in the Microsoft 365 admin center to monitor for future controls.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/implement/configure-copilot-admin-center",
+      "quote": "As an administrator, you can manage many Microsoft Copilot settings from Copilot > Settings in the Microsoft 365 admin center.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 38,
+      "where": "What's changing",
+      "type": "record",
+      "claim": "The roadmap names no administrator step for table copying.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Users can now copy tables created in Copilot. Leverage Copilot to make your content better and use it anywhere you need to.",
+      "severity": null,
+      "fix": null
+    }
+  ],
+  "precheck": {
+    "at": "2026-12-03T20:08:31.325Z",
+    "summary": {
+      "links": 4,
+      "unreachable": 0,
+      "uiPaths": 0,
+      "uiPathsWithMissingWords": 0,
+      "apiCalls": 0,
+      "apiCallsNotOnPage": 0,
+      "roadmapDrift": 0
+    },
+    "linkChecks": [
+      {
+        "url": "https://www.microsoft.com/microsoft-365/roadmap?id=553595",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/copilot/plan/microsoft-copilot-requirements",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/copilot/implement/configure-copilot-admin-center",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/resources/copilotpolicysetting",
+        "ok": true,
+        "status": 200
+      }
+    ],
+    "controlChecks": [],
+    "roadmapDrift": []
+  },
+  "history": []
+}

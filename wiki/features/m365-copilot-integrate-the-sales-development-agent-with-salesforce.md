@@ -18,7 +18,7 @@ defaultState: "admin-opt-in"
 action: "review"
 licensing:
   model: "mixed"
-  notes: "Learn requires the subscriptions and licences for Microsoft 365, Microsoft 365 Copilot and Microsoft Teams, and says the agent user needs a Salesforce licence. Microsoft publishes Copilot Credit billing for the agent's resources from December 1, 2026: 100 Copilot Credits per agent per month plus consumption billing for agent activity."
+  notes: "Learn requires the subscriptions and licences for Microsoft 365, Microsoft 365 Copilot and Microsoft Teams, and says the agent user needs a Salesforce licence. Microsoft publishes Copilot Credit billing for the agent's resources from December 3, 2026: 100 Copilot Credits per agent per month plus consumption billing for agent activity."
 audiences: ["m365-admin","service-owner","security"]
 tags: ["sales-development-agent","salesforce","mcp","mcp-server","agent-365","frontier-program","autonomous-agents","write-actions","outreach-email","integration"]
 sources:
@@ -52,6 +52,9 @@ sources:
   - title: "Manage consumption-based billing for agent capabilities"
     url: "https://learn.microsoft.com/dynamics365/sales/copilot-consumption-based-billing"
     kind: "learn"
+  - title: "Preview Microsoft Agent 365 features through the Frontier program"
+    url: "https://learn.microsoft.com/microsoft-agent-365/frontier"
+    kind: "learn"
   - title: "Which users or groups can create Sales Development agent instances (Microsoft Graph)"
     url: "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/package/copilotpackageactivationresult-activate"
     kind: "learn"
@@ -59,13 +62,13 @@ sources:
     url: "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/package/copilotpackage-block"
     kind: "learn"
 videos: []
-related: ["m365-copilot-sales-development-agent-is-now-available","dynamics-365-sales-seller-experiences-clone-and-share-sales-development-agent-configuratio","m365-copilot-sales-development-agent-meeting-scheduling","mcp","frontier-program"]
+related: ["dynamics-365-sales-seller-experiences-clone-and-share-sales-development-agent-configuratio","m365-copilot-sales-development-agent-meeting-scheduling","mcp","frontier-program"]
 controls:
   - governs: "Which users or groups can create Sales Development agent instances"
     scope: "tenant"
     ui:
       surface: "Microsoft 365 admin center"
-      path: "Agents > All Agents > Sales Development (Frontier) > Activate"
+      path: "Agents > All Agents > Sales Development (Frontier) > Activate > users or groups"
       docs: "https://learn.microsoft.com/dynamics365/sales/sales-dev-agent/activate-agent"
     api:
       kind: "graph"
@@ -85,7 +88,7 @@ controls:
     note: "Blocks the Copilot package whose id is passed; the API page does not name this agent. Does not necessarily revoke the Salesforce connection."
 confidence: "medium"
 created: "2026-11-21"
-updated: "2026-11-21"
+updated: "2026-12-03"
 roadmapModified: "2026-10-12T23:01:05"
 changes:
   - date: "2026-11-21"
@@ -104,19 +107,23 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 91 statements not yet confirmed"
   - date: "2026-12-03"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 2 of 98 statements contradicted, 1 unconfirmed; taken offline until corrected"
-version: 3
+  - date: "2026-12-03"
+    note: "Corrected after the independent check: removed the $0 Agent 365 SKU and 25-instance licence claims, moved the Copilot Credit billing start to December 3, 2026, and extended the activation path to the users or groups step."
+  - date: "2026-12-03"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 90 statements confirmed"
+version: 4
 verification:
-  status: "held"
+  status: "verified"
   date: "2026-12-03"
-  version: 3
+  version: 4
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 98
-  confirmed: 95
-  unconfirmed: 1
-  contradicted: 2
-  attempts: 1
-  hash: "938daa4956d8bae291a354ecda7832a8"
+  claims: 90
+  confirmed: 90
+  unconfirmed: 0
+  contradicted: 0
+  attempts: 0
+  hash: "2b155ebaea7ab07487adeafb6512e6df"
 ---
 
 ## What's changing
@@ -157,11 +164,11 @@ Nothing in the sources says the integration connects on its own. The agent has t
 
 ## Cost and licensing
 
-**Licence.** The activation page says that before you can use the Sales Development agent you need the required subscriptions and licences for Microsoft 365, Microsoft 365 Copilot and Microsoft Teams, that Copilot Frontier is enabled in the Microsoft 365 admin center, and that users who create agent instances are enabled for Frontier features. For the Agent 365 public preview it describes purchasing a $0 Agent 365 SKU that includes a licence for 25 agent instances.
+**Licence.** The activation page says that before you can use the Sales Development agent you need the required subscriptions and licences for Microsoft 365, Microsoft 365 Copilot and Microsoft Teams, that Copilot Frontier is enabled in the Microsoft 365 admin center, and that users who create agent instances are enabled for Frontier features.
 
 **Salesforce.** The integration page says that, like other users, the agent user needs a licence to access Salesforce, and that the Salesforce organisation needs API access, which it says is typically available with Enterprise and Unlimited editions, or with Professional edition and the API add-on. That is a cost on the Salesforce side.
 
-**Meter.** Microsoft's consumption billing page for Dynamics 365 Sales names Sales Qualification Agent, Sales Opportunity Agent, Sales Close Agent and Recommended Actions Agent as the sales agents whose consumption you can monitor. Microsoft publishes Copilot Credit billing for Sales Development Agent resources in Frontier Public beginning December 1, 2026: 100 Copilot Credits per agent per month for the agent account, email address and persistent Microsoft 365 resources, plus consumption billing for agent activity. The person responsible for the agent must have consumption billing enabled ([Microsoft 365 Resources for Agents](https://learn.microsoft.com/office365/servicedescriptions/office-365-platform-service-description/microsoft-365-resources-for-agents)). The $0 Agent 365 SKU above is the activation page's preview guidance; the Copilot Credit charges are dated from December 1, 2026.
+**Meter.** Microsoft's consumption billing page for Dynamics 365 Sales names Sales Qualification Agent, Sales Opportunity Agent, Sales Close Agent and Recommended Actions Agent as the sales agents whose consumption you can monitor. Microsoft publishes Copilot Credit billing for Sales Development Agent resources in Frontier Public beginning December 3, 2026: 100 Copilot Credits per agent per month for the agent account, email address and persistent Microsoft 365 resources, plus consumption billing for agent activity. The person responsible for the agent must have consumption billing enabled ([Microsoft 365 Resources for Agents](https://learn.microsoft.com/office365/servicedescriptions/office-365-platform-service-description/microsoft-365-resources-for-agents)). The Copilot Credit charges are dated from December 3, 2026.
 
 ## Scope
 
@@ -195,7 +202,7 @@ Nothing in the sources says the integration connects on its own. The agent has t
 <table class="controls">
 <thead><tr><th>Control</th><th>Admin UI</th><th>API and automation</th></tr></thead>
 <tbody>
-<tr><td data-label="Control"><strong>Which users or groups can create Sales Development agent instances</strong><br><small>Tenant</small><br><small class="controls__note">AI Administrator or Global Administrator. The request body sets agentManagerScope. The API page describes agent templates generally, not this agent.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Agents › All Agents › Sales Development (Frontier) › Activate <a href="https://learn.microsoft.com/dynamics365/sales/sales-dev-agent/activate-agent" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>Microsoft Graph</strong><br><code>POST https://graph.microsoft.com/beta/copilot/admin/catalog/packages/{id}/activate</code> <a href="https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/package/copilotpackageactivationresult-activate" rel="noopener" class="controls__docs">Learn</a></td></tr>
+<tr><td data-label="Control"><strong>Which users or groups can create Sales Development agent instances</strong><br><small>Tenant</small><br><small class="controls__note">AI Administrator or Global Administrator. The request body sets agentManagerScope. The API page describes agent templates generally, not this agent.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Agents › All Agents › Sales Development (Frontier) › Activate › users or groups <a href="https://learn.microsoft.com/dynamics365/sales/sales-dev-agent/activate-agent" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>Microsoft Graph</strong><br><code>POST https://graph.microsoft.com/beta/copilot/admin/catalog/packages/{id}/activate</code> <a href="https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/package/copilotpackageactivationresult-activate" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Whether the agent is blocked for the whole organisation</strong><br><small>Tenant</small><br><small class="controls__note">Blocks the Copilot package whose id is passed; the API page does not name this agent. Does not necessarily revoke the Salesforce connection.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Agents › All agents › agent › Block › Block agent <a href="https://learn.microsoft.com/microsoft-agent-365/admin/agent-actions" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>Microsoft Graph</strong><br><code>POST https://graph.microsoft.com/beta/copilot/admin/catalog/packages/{id}/block</code> <a href="https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/package/copilotpackage-block" rel="noopener" class="controls__docs">Learn</a></td></tr>
 </tbody>
 </table>
@@ -208,24 +215,13 @@ The Graph package calls need a Microsoft Agent 365 licence and are beta APIs. Th
 
 ## Open questions
 
-- Which licence will cover the Sales Development agent after the preview, and will the $0 Agent 365 SKU remain? Watch the Learn activation page and Message center.
+- Which licence will cover the Sales Development agent after the preview? Watch the Learn activation page and Message center.
 - Whose Salesforce permissions apply when the agent acts: the authorising user's or the agent user's? Learn lists the same permissions for both but does not say which is used at runtime.
 - Does the Graph package block or activate call apply to the Sales Development (Frontier) agent? The API pages describe Copilot packages and do not name this agent.
 - When will the integration leave preview, and will custom Salesforce Lead.Status picklist mapping be supported? Watch the integration page on Microsoft Learn.
 
 <!-- rationale
 risk: High. The agent runs autonomously once launched and, through the Salesforce MCP server, can change Lead status and owner and create Task records; the integration is documented as a preview.
-cost: Variable. Microsoft publishes Copilot Credit billing for Sales Development Agent resources beginning December 1, 2026, including 100 Copilot Credits per agent per month plus consumption billing for agent activity; Salesforce licensing is also required.
+cost: Variable. Microsoft publishes Copilot Credit billing for Sales Development Agent resources beginning December 3, 2026, including 100 Copilot Credits per agent per month plus consumption billing for agent activity; Salesforce licensing is also required.
 impact: Low. Only the sales managers who create agent instances and the Salesforce users who authorise the connection work with it directly; admins notice it through activation and blocking.
--->
-
-<!-- verifier-findings (2026-12-03, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, blocker] Cost and licensing: Licence and Meter; Open questions, first bullet / licensing: The activation page describes purchasing a $0 Agent 365 SKU for the public preview. | Found: Searched: "Sales Development" "Agent 365" "$0" "25"; "Agent 365" "$0" SKU "25" license. Opened activate-agent, microsoft-agent-365/frontier, and Microsoft 365 Resources for Agents; no current passage states the claimed $0 purchase. | Fix: Remove the sentence beginning 'For the Agent 365 public preview it describes purchasing a $0 Agent 365 SKU' from Licence, remove 'The $0 Agent 365 SKU above is the activation page's preview guidance' from Meter, and remove 'and will the $0 Agent 365 SKU remain?' from the first Open questions bullet. The current activation page at https://learn.microsoft.com/dynamics365/sales/sales-dev-agent/activate-agent does not state this price or purchase.
-- [contradicted, blocker] Cost and licensing: Licence / licensing: The preview SKU's 25-instance licence covers the Sales Development agent preview. | Found: Any agent blueprint experience that reaches Public Preview leverages Microsoft 365 resources for agents instead of the Frontier license. | Fix: Remove the assertion that the SKU includes a licence for 25 Sales Development agent instances. The current Frontier FAQ at https://learn.microsoft.com/microsoft-agent-365/frontier says Public Preview blueprint experiences use Microsoft 365 resources for agents instead of the Frontier licence; retain the resource consumption billing already described in Meter. | Source: https://learn.microsoft.com/microsoft-agent-365/frontier
-- [contradicted, blocker] front matter: licensing.notes; Cost and licensing: Meter; rationale: cost / date: Copilot Credit billing for Sales Development Agent resources begins December 1, 2026. | Found: Public Preview availability | November 30, 2026 | December 3, 2026 | December 3, 2026 | Availability is for Frontier customers only. Consumption billing begins when each product becomes available. | Fix: Replace every billing-start occurrence of 'December 1, 2026' with 'December 3, 2026' in licensing.notes, both sentences of Cost and licensing: Meter, and rationale: cost. The Sales Development Agent and Service Agent column at https://learn.microsoft.com/office365/servicedescriptions/office-365-platform-service-description/microsoft-365-resources-for-agents now gives December 3, 2026 and says billing begins on product availability. | Source: https://learn.microsoft.com/office365/servicedescriptions/office-365-platform-service-description/microsoft-365-resources-for-agents
-These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[0].ui; Governance controls table / admin-path: The audience control is reached through Agents > All Agents > Sales Development (Frontier) > Activate in Microsoft 365 admin center. | Found: Search for Sales Development (Frontier), and then select Activate. Choose the users or groups that can create Sales Development agent instances. | Fix: Extend controls[0].ui.path and its rendered copy to 'Agents > All Agents > Sales Development (Frontier) > Activate > users or groups'. Add to the row note: 'Choose the users or groups that can create instances, then apply a policy template that allows instance creation and includes Microsoft Teams.' See https://learn.microsoft.com/dynamics365/sales/sales-dev-agent/activate-agent. | Source: https://learn.microsoft.com/dynamics365/sales/sales-dev-agent/activate-agent
-- [supported, minor] Scope: Who, final sentence / role: Only a Global Administrator can enable the Agent 365 Frontier preview. | Found: Only a global admin for the tenant can enable Agent 365 Frontier | Fix: Add https://learn.microsoft.com/microsoft-agent-365/frontier to sources for the sentence 'The Global Administrator role is needed to enable the Agent 365 public preview.' That requirement is stated on the Frontier enrollment page, not the current Sales Development activation page. | Source: https://learn.microsoft.com/microsoft-agent-365/frontier
 -->

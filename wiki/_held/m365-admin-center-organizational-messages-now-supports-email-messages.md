@@ -93,18 +93,20 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 52 statements not yet confirmed"
   - date: "2026-11-27"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 53 statements not yet confirmed"
+  - date: "2026-12-03"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 49 statements contradicted, 0 unconfirmed; taken offline until corrected"
 version: 2
 verification:
-  status: "verified-with-gaps"
-  date: "2026-11-27"
+  status: "held"
+  date: "2026-12-03"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 53
-  confirmed: 53
+  claims: 49
+  confirmed: 48
   unconfirmed: 0
-  contradicted: 0
-  attempts: 0
+  contradicted: 1
+  attempts: 1
   hash: "51470dfefd5865f413b40344a89d325c"
 ---
 
@@ -205,8 +207,10 @@ cost: Low. The only cost the sources show is admin time; Learn names licences on
 impact: Low. Admins and authors notice first; end users see an email only when an author sends one to them.
 -->
 
-<!-- verifier-findings (2026-11-27, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-03, held; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [contradicted, blocker] front matter: licensing.notes; Cost and licensing; Open questions / licensing: Advanced features require at least one of Microsoft 365 E3 or E5, Office 365 E3 or E5, or Windows Enterprise E3 or E5. | Found: Microsoft 365 E3, E5, or E7 license - Office 365 E3, Office 365 E5, or Office 365 E7 license - Windows Enterprise E3, E5, or E7 license | Fix: In licensing.notes and Cost and licensing, replace the eligible-plan requirement with: "Advanced features require the tenant to have at least one Microsoft 365 E3, E5 or E7, Office 365 E3, E5 or E7, or Windows Enterprise E3, E5 or E7 licence." In the email-eligibility open question, change "E3 or E5 licences" to "E3, E5 or E7 licences". The current guide at https://learn.microsoft.com/microsoft-365/admin/misc/organizational-messages-microsoft-365 explicitly includes E7 in all three families. | Source: https://learn.microsoft.com/microsoft-365/admin/misc/organizational-messages-microsoft-365
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] summary; What's changing; Risk assessment; Open questions; rationale: risk / behaviour: Email is currently limited to eight pre-made templates. | Found: Email functionality is currently limited to the eight provided pre-made templates. | Fix: After the template breakdown in What's changing, add: "The organizational messages guide lists eight templates; Microsoft's June 2, 2026 Copilot release notes instead describe nine initial email templates, including a third welcome template, Welcome to Copilot Trial." Cite https://learn.microsoft.com/microsoft-365/copilot/release-notes#june-2,-2026. | Source: https://learn.microsoft.com/microsoft-365/admin/misc/organizational-messages-microsoft-365
+- [supported, minor] summary; What's changing; Risk assessment; Open questions; rationale: risk / behaviour: Email functionality is currently limited to eight pre-made templates. | Found: Email functionality is currently limited to the eight provided pre-made templates. | Fix: After the template breakdown in What's changing, add: "The organizational messages guide lists eight templates; Microsoft's June 2, 2026 Copilot release notes instead describe nine initial email templates, including a third welcome template, Welcome to Copilot Trial." Cite https://learn.microsoft.com/microsoft-365/copilot/release-notes#june-2,-2026. | Source: https://learn.microsoft.com/microsoft-365/admin/misc/organizational-messages-microsoft-365
 -->

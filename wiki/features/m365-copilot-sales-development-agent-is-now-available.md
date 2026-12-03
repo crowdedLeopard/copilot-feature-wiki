@@ -102,7 +102,7 @@ controls:
     scope: "tenant"
     ui:
       surface: "Microsoft 365 admin center"
-      path: "Copilot > Settings > View all > AI providers operating as Microsoft subprocessors > Anthropic > Choose who can access Anthropic models for Copilot and generative AI experiences"
+      path: "Copilot > Settings > View all > AI providers operating as Microsoft subprocessors > Available subprocessors for your organization > Anthropic > Choose who can access Anthropic models for Copilot and generative AI experiences"
       docs: "https://learn.microsoft.com/microsoft-365/copilot/connect-to-ai-subprocessor"
     api: null
     note: "General control for Anthropic. The overview says disabling supported model providers may affect the agent in some regions. AI Administrator or Global Administrator role."
@@ -119,7 +119,7 @@ controls:
     note: "Registry shows instance counts for activated template agents; select the agent, then See details. The package-list API reference does not document returning Sales Development agent instances. API: Agent 365 licence."
 confidence: "medium"
 created: "2026-11-18"
-updated: "2026-11-21"
+updated: "2026-12-03"
 roadmapModified: "2026-10-21T23:02:10"
 changes:
   - date: "2026-11-18"
@@ -140,19 +140,23 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 104 statements not yet confirmed"
   - date: "2026-12-03"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 4 of 101 statements contradicted, 1 unconfirmed; taken offline until corrected"
-version: 3
+  - date: "2026-12-03"
+    note: "Corrected the Agent 365 Frontier enrolment steps (no SKU price), added that Public Preview blueprints use Microsoft 365 Resources for Agents, corrected the Public Preview date to December 3, 2026, completed the Anthropic path and removed the send-time checklist item."
+  - date: "2026-12-03"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 113 statements not yet confirmed"
+version: 4
 verification:
-  status: "held"
+  status: "verified-with-gaps"
   date: "2026-12-03"
-  version: 3
+  version: 4
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 101
-  confirmed: 96
-  unconfirmed: 1
-  contradicted: 4
-  attempts: 1
-  hash: "df9c2a168b60643e19230195864c1814"
+  claims: 113
+  confirmed: 113
+  unconfirmed: 0
+  contradicted: 0
+  attempts: 0
+  hash: "dae37c90ecc0ea6d06deb620f47582a6"
 ---
 
 ## What's changing
@@ -191,9 +195,9 @@ The preview requires an administrator to activate the agent, so on the documente
 
 The Learn activation page lists these prerequisites for the preview: the required subscriptions and licences for Microsoft 365, Microsoft 365 Copilot and Microsoft Teams, Copilot Frontier enabled, and users who create instances enabled for Frontier features. It does not say which of those licences each user needs. Teams must be in the policy template, either bundled in the AI Teammate licence or as a standalone licence. The Agent 365 Frontier article separately says access to Agent 365 preview features requires at least one Microsoft E7 licence in the tenant; confirm eligibility because these pages differ.
 
-To enable the Agent 365 public preview, a Global Administrator purchases the $0 Agent 365 SKU, which includes a licence for 25 agent instances. Microsoft's Frontier page says licences are assigned per agent instance in the Frontier programme and that, for general availability, Agent 365 is licensed per user. Agent 365 coverage applies to all agents managed or owned by the licensed user, regardless of type; Sales Development agent-specific general availability requirements are not yet published. This does not imply that Agent 365 coverage pays for agent consumption.
+To enable Agent 365 Frontier, a Global Administrator goes to Microsoft 365 admin center > Agents > Overview > Try now > I agree, then confirms 25 active licences for Microsoft 365 Frontier for AI Teammates under Billing > Licenses. Microsoft's Frontier page says licences are assigned per agent instance in the Frontier programme and that, for general availability, Agent 365 is licensed per user. Blueprint experiences that reach Public Preview use Microsoft 365 Resources for Agents instead of the Frontier licence. Agent 365 coverage applies to all agents managed or owned by the licensed user, regardless of type; Sales Development agent-specific general availability requirements are not yet published. This does not imply that Agent 365 coverage pays for agent consumption.
 
-Microsoft publishes Copilot Credit billing for Sales Development agent resources: 100 Copilot Credits per agent per month for the account and persistent resource access, plus consumptive activity charges. The resource service description lists Frontier Public availability for December 1, 2026, with consumption billing beginning on availability; these terms apply to Public Preview. See [Copilot Credits](/concepts/copilot-credits/). Indirect costs are admin time, sales-manager training and the review effort for outreach sent by the agent.
+Microsoft publishes Copilot Credit billing for Sales Development agent resources: 100 Copilot Credits per agent per month for the account and persistent resource access, plus consumptive activity charges. The resource service description lists Public Preview availability for Frontier customers as December 3, 2026, with consumption billing beginning on availability; these terms apply to Public Preview. See [Copilot Credits](/concepts/copilot-credits/). Indirect costs are admin time, sales-manager training and the review effort for outreach sent by the agent.
 
 ## Scope
 
@@ -209,7 +213,6 @@ Learn's overview limitations table says Teams chat supports only 1:1 chats betwe
 - Decide which sales managers may create instances and check they hold the licences Learn lists as prerequisites for Microsoft 365, Microsoft 365 Copilot and Teams.
 - Check **Copilot Frontier** access for those managers (controls table, row 2); Learn says everyone who creates instances must be enabled for Frontier features.
 - Review the **AI providers operating as Microsoft subprocessors** setting (controls table, row 3) with privacy and legal staff, because Learn's notice says to uninstall the agent if you do not consent to processing outside your region or by other supported models.
-- Agree with sales leaders the outreach rules to apply: the overview says email can be sent at all hours, but the send-time guide documents configurable days and hours and a Monday-Friday, 8am-6pm default for tenants where that feature is enabled.
 
 ### At rollout
 - Activate **Sales Development (Frontier)** for a named group of users, not everyone (controls table, row 1), as an AI Administrator or Global Administrator.
@@ -229,7 +232,7 @@ Learn's overview limitations table says Teams chat supports only 1:1 chats betwe
 <tbody>
 <tr><td data-label="Control"><strong>Whether the Sales Development agent is activated and which users or groups can create instances</strong><br><small>Tenant</small><br><small class="controls__note">Preview; AI Administrator or Global Administrator. API is a reviewed beta contract; availability depends on release. agentManagerScope selects who can create instances; policyTemplateId selects a policy template. Needs Agent 365.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Agents › All Agents › Sales Development (Frontier) › Activate <a href="https://learn.microsoft.com/dynamics365/sales/sales-dev-agent/activate-agent" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>Microsoft Graph</strong><br><code>POST https://graph.microsoft.com/beta/copilot/admin/catalog/packages/{id}/activate</code> <a href="https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/package/copilotpackageactivationresult-activate" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Which users can reach Frontier preview features, including the Sales Development agent</strong><br><small>User</small><br><small class="controls__note">Learn lists this as a prerequisite for the preview. The Sales Development activation page gives the shorter path Copilot &gt; Settings &gt; Copilot Frontier.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Copilot › Settings › View all › Copilot Frontier › Turn on Frontier <a href="https://learn.microsoft.com/microsoft-365/admin/manage/get-started-frontier" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
-<tr><td data-label="Control"><strong>Whether supported third-party model providers such as Anthropic can serve requests</strong><br><small>Tenant</small><br><small class="controls__note">General control for Anthropic. The overview says disabling supported model providers may affect the agent in some regions. AI Administrator or Global Administrator role.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Copilot › Settings › View all › AI providers operating as Microsoft subprocessors › Anthropic › Choose who can access Anthropic models for Copilot and generative AI experiences <a href="https://learn.microsoft.com/microsoft-365/copilot/connect-to-ai-subprocessor" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
+<tr><td data-label="Control"><strong>Whether supported third-party model providers such as Anthropic can serve requests</strong><br><small>Tenant</small><br><small class="controls__note">General control for Anthropic. The overview says disabling supported model providers may affect the agent in some regions. AI Administrator or Global Administrator role.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Copilot › Settings › View all › AI providers operating as Microsoft subprocessors › Available subprocessors for your organization › Anthropic › Choose who can access Anthropic models for Copilot and generative AI experiences <a href="https://learn.microsoft.com/microsoft-365/copilot/connect-to-ai-subprocessor" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
 <tr><td data-label="Control"><strong>Inventory of agents in the tenant, for review of new instances</strong><br><small>Tenant</small><br><small class="controls__note">Registry shows instance counts for activated template agents; select the agent, then See details. The package-list API reference does not document returning Sales Development agent instances. API: Agent 365 licence.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Agents › Overview › Explore All agents › Registry <a href="https://learn.microsoft.com/microsoft-agent-365/admin/manage-agents" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>Microsoft Graph</strong><br><code>GET https://graph.microsoft.com/v1.0/copilot/admin/catalog/packages</code> <a href="https://learn.microsoft.com/microsoft-365-copilot/extensibility/api/admin-settings/package/copilotpackages-list" rel="noopener" class="controls__docs">Learn</a></td></tr>
 </tbody>
 </table>
@@ -239,8 +242,6 @@ Microsoft Learn documents no API for the Copilot Frontier setting or for the AI 
 On the activation row, after **Activate**, the Learn page has the administrator choose the users or groups that can create instances, then apply a policy template that allows agent instance creation. The Package Management API reference for activation is a beta contract and says availability depends on the matching schema and backend release; it requires a Microsoft Agent 365 licence and does not grant consent to the agent's requested permissions.
 
 The agent inventory row is a general control for agents in the tenant. Learn's instance-management page documents instance counts and instance details for activated template agents in the registry, and the package-list API reference does not document returning individual Sales Development agent instances. The Graph package API requires a Microsoft Agent 365 licence.
-
-The send-time settings that the Before rollout checklist refers to are documented on their own Learn page and have no row in this table.
 
 ## Open questions
 
@@ -252,18 +253,12 @@ The send-time settings that the Before rollout checklist refers to are documente
 
 <!-- rationale
 risk: High. Learn's preview pages say the agent, once launched, runs autonomously until stopped and sends outreach emails, using Mail.Send and broad file and site permissions.
-cost: Variable. Microsoft publishes Copilot Credit billing for the agent's resources in Public Preview: 100 Copilot Credits per agent per month plus consumptive activity charges, with the listed Frontier Public availability of December 1, 2026 and billing starting on availability.
+cost: Variable. Microsoft publishes Copilot Credit billing for the agent's resources in Public Preview: 100 Copilot Credits per agent per month plus consumptive activity charges, with the listed Public Preview availability for Frontier customers of December 3, 2026 and billing starting on availability.
 impact: Medium. Sales managers who create instances and the prospects who receive outreach notice it; admins choose which users or groups can create instances.
 -->
 
-<!-- verifier-findings (2026-12-03, held; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-03, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] Cost and licensing / admin-path: Enabling the Agent 365 public preview requires purchasing an Agent 365 SKU. | Found: In Microsoft 365 admin center, navigate to Agents > Overview and select Try now in the banner and I agree to the Terms of Service. ... Next, navigate to Billing > Licenses and confirm you see 25 active licenses for Microsoft 365 Frontier for AI Teammates. | Fix: Replace the sentence beginning 'To enable the Agent 365 public preview' with: 'To enable Agent 365 Frontier, a Global Administrator goes to Microsoft 365 admin center > Agents > Overview > Try now > I agree, then confirms 25 active Microsoft 365 Frontier for AI Teammates licenses under Billing > Licenses.' Cite https://learn.microsoft.com/microsoft-agent-365/frontier. | Source: https://learn.microsoft.com/microsoft-agent-365/frontier
-- [unsupported, blocker] Cost and licensing / cost: The Agent 365 preview enrollment SKU has a published price of $0. | Found: Searched: Agent 365 public preview "$0" "SKU" purchase 25. Opened Agent 365 Frontier and Microsoft 365 Resources for Agents; reviewed returned Agent 365 service-description excerpts. No current passage states a $0 enrollment SKU price. | Fix: Remove '$0 Agent 365 SKU' and the purchase instruction. Use the enrollment sentence specified for the preceding claim, without asserting a SKU price.
-- [contradicted, blocker] Cost and licensing / licensing: Frontier licenses are assigned per agent instance, without stating the exception for blueprints that reach Public Preview. | Found: What agent blueprints are not leveraging the Microsoft 365 Frontier for AI teammates license? ... Any agent blueprint experience that reaches Public Preview leverages Microsoft 365 resources for agents instead of the Frontier license. | Fix: Immediately after the sentence about per-instance Frontier licensing and per-user GA licensing, add: 'Blueprint experiences that reach Public Preview use Microsoft 365 Resources for Agents instead of the Frontier license.' Cite https://learn.microsoft.com/microsoft-agent-365/frontier; do not present the 25 Frontier licenses as the resource entitlement for Sales Development agent Public Preview. | Source: https://learn.microsoft.com/microsoft-agent-365/frontier
-- [contradicted, blocker] Cost and licensing; rationale: cost / date: The resource service description lists Sales Development agent Frontier Public availability as December 1, 2026. | Found: Feature | Autopilot | Sales Development Agent and Service Agent | Copilot Studio ... Public Preview availability | November 30, 2026 | December 3, 2026 | December 3, 2026 | Fix: Replace the date-bearing sentence in Cost and licensing with: 'The resource service description lists Public Preview availability for Frontier customers as December 3, 2026, with consumption billing beginning on availability; these terms apply to Public Preview.' In rationale: cost, replace 'Frontier Public availability of December 1, 2026' with 'Public Preview availability for Frontier customers of December 3, 2026'. | Source: https://learn.microsoft.com/office365/servicedescriptions/office-365-platform-service-description/microsoft-365-resources-for-agents
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[2].ui; Governance controls / admin-path: The printed Copilot > Settings > View all > AI providers operating as Microsoft subprocessors > Anthropic > Choose who can access Anthropic models for Copilot and generative AI experiences path reaches the audience control. | Found: under Available subprocessors for your organization, select Anthropic ... Under Choose who can access Anthropic models for Copilot and generative AI experiences, select your users or groups | Fix: Include the omitted heading in controls[2].ui.path and the rendered table: 'Copilot > Settings > View all > AI providers operating as Microsoft subprocessors > Available subprocessors for your organization > Anthropic > Choose who can access Anthropic models for Copilot and generative AI experiences'. | Source: https://learn.microsoft.com/microsoft-365/copilot/connect-to-ai-subprocessor
-- [contradicted, minor] Governance guidance: Before rollout; Governance controls / consistency: The rollout checklist refers readers to send-time settings that have no corresponding controls-table row. | Found: Agree with sales leaders the outreach rules to apply ... the send-time guide documents configurable days and hours ... The send-time settings that the Before rollout checklist refers to are documented on their own Learn page and have no row in this table. | Fix: Remove the Before rollout bullet beginning 'Agree with sales leaders the outreach rules to apply' and the final Governance controls sentence about its missing row. Retain the send-time comparison in Risk assessment; do not add a control row.
+- [supported, minor] What's changing; Scope / availability: Learn's overview says the preview is available to customers who opt into Microsoft 365 Targeted release. | Found: The Sales Development agent is available to customers who opt into the Microsoft 365 Targeted release program. | Fix: After the Targeted release statement, add: "The Frontier guide instead distinguishes Frontier access to pre-GA features from Targeted release access early within general availability; confirm the applicable preview access requirements for your tenant." Cite https://learn.microsoft.com/microsoft-365/admin/manage/get-started-frontier, which says "Frontier is for access to pre-GA features and Targeted release is for access to features early within general availability." | Source: https://learn.microsoft.com/dynamics365/sales/sales-dev-agent/sales-development-agent-overview
 -->

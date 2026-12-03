@@ -111,18 +111,20 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 64 statements not yet confirmed"
   - date: "2026-11-26"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 67 statements not yet confirmed"
+  - date: "2026-12-03"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 2 of 71 statements contradicted, 0 unconfirmed; taken offline until corrected"
 version: 2
 verification:
-  status: "verified-with-gaps"
-  date: "2026-11-26"
+  status: "held"
+  date: "2026-12-03"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 67
-  confirmed: 66
+  claims: 71
+  confirmed: 69
   unconfirmed: 0
-  contradicted: 1
-  attempts: 0
+  contradicted: 2
+  attempts: 1
   hash: "f3ba5c772850794b82a43334b02f551c"
 ---
 
@@ -230,10 +232,12 @@ cost: Low. The Learn page lists Microsoft 365 Copilot and Dynamics 365 Sales lic
 impact: Medium. Sellers using Sales agent notice changed answers once skills are active; admins, makers and skill authors do the set-up.
 -->
 
-<!-- verifier-findings (2026-11-26, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-03, held; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [contradicted, blocker] Governance controls: paragraph immediately after table / consistency: The first three control rows run from the broadest effect to the narrowest. | Found: "from the broadest effect to the narrowest" / Row 2: "Blocks Sales agent MCP access." / Row 3: "the way to block all MCP clients, not only Sales agent." | Fix: Remove ', from the broadest effect to the narrowest' from the sentence beginning 'The first three rows'. The next sentence already correctly explains each switch's effect; keep the rows and their documented paths unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Why it matters / default: Work IQ is on by default for new public production environments, with exceptions. | Found: Business Applications in Work IQ is on by default for new public production environments created for new or existing tenants. The following environments are exceptions: | Fix: After this sentence add: 'The general Manage feature settings page still lists Turn on Dataverse intelligence (Work IQ) for agents and AI experiences as Off by default; check the actual environment setting.' Both sources are already cited: https://learn.microsoft.com/power-platform/admin/settings-features and https://learn.microsoft.com/power-platform/admin/business-applications-work-iq/default-settings. | Source: https://learn.microsoft.com/power-platform/admin/business-applications-work-iq/default-settings
-- [supported, minor] front matter: defaultState; summary; Why it matters / default: Sales agent business skills require administrator opt-in through the required Dataverse features and MCP client access. | Found: By default, the Microsoft Copilot Studio client for Dataverse MCP is enabled for all environments. You must enable the additional clients in the Power Platform admin center before you can connect to the client. | Fix: Add https://learn.microsoft.com/power-apps/maker/data-platform/data-platform-mcp-disable to sources, titled 'Configure the Dataverse MCP server for an environment'. It states that additional MCP clients require enabling; the already-cited Sales agent page identifies Enterprise Copilot Platform as Sales agent's client. Keep defaultState as admin-opt-in. | Source: https://learn.microsoft.com/power-apps/maker/data-platform/data-platform-mcp-disable
-- [contradicted, minor] Risk assessment: Data exposure; Governance guidance: Before rollout / consistency: The briefing asks readers to check skill sharing and decide author permissions, but neither access control has a row in the controls table. | Found: Check how each skill is shared on the Business skills page before activating it. / Decide who may author skills / Table rows cover Work IQ, Sales agent MCP access, all-client MCP access and skill activation. | Fix: Remove 'Check how each skill is shared on the Business skills page before activating it.' and the Before rollout bullet beginning 'Decide who may author skills'. These access-control checklist steps have no matching control row; retain the documented sharing and role facts elsewhere without adding rows.
+- [supported, minor] front matter: defaultState; summary / default: Sales agent business skills are admin-opt-in because the required environment capabilities and additional MCP client must be enabled. | Found: By default, the Microsoft Copilot Studio client for Dataverse MCP is enabled for all environments. You must enable the additional clients in the Power Platform admin center before you can connect to the client. | Fix: Keep defaultState as admin-opt-in. Add https://learn.microsoft.com/power-apps/maker/data-platform/data-platform-mcp-disable to sources, titled 'Configure the Dataverse MCP server for an environment'; the cited Sales agent setup page identifies Enterprise Copilot Platform as its client. | Source: https://learn.microsoft.com/power-apps/maker/data-platform/data-platform-mcp-disable
+- [supported, minor] Why it matters / default: Work IQ is on by default for new public production environments, with exceptions. | Found: Business Applications in Work IQ is on by default for new public production environments created for new or existing tenants. The following environments are exceptions: | Fix: After this sentence add: 'The general Manage feature settings page still lists Turn on Dataverse intelligence (Work IQ) for agents and AI experiences as Off by default; check the actual environment setting.' That conflicting page is https://learn.microsoft.com/power-platform/admin/settings-features#dataverse-intelligence-preview and is already cited. | Source: https://learn.microsoft.com/power-platform/admin/business-applications-work-iq/default-settings
+- [contradicted, minor] Risk assessment: Data exposure; Governance guidance: Before rollout / consistency: The briefing's checklist asks readers to review skill sharing and decide author permissions, but these controls have no table rows. | Found: "Check how each skill is shared on the Business skills page before activating it." / "Decide who may author skills" / The table covers Work IQ, Sales agent MCP access, all-client MCP access and skill activation. | Fix: Remove 'Check how each skill is shared on the Business skills page before activating it.' and the Before rollout bullet beginning 'Decide who may author skills'. Keep the documented sharing and role facts elsewhere; do not add control rows.
 -->

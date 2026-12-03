@@ -4,10 +4,10 @@
   "title": "Microsoft Teams Rooms Pro Management portal: AI assistant for admins",
   "status": "held",
   "date": "2026-12-03",
-  "version": 1,
+  "version": 2,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
-  "attempts": 1,
+  "attempts": 2,
   "standard": "8d9ea11d6387",
   "writerStandard": "09a7e0bf2292",
   "verifierVerdict": "hold",
@@ -16,25 +16,25 @@
     "reason": "failed",
     "since": "2026-12-03",
     "reasons": [
-      "3 blocking findings (claims 33, 36, 37)"
+      "1 blocking finding (claim 55)"
     ]
   },
   "counts": {
-    "claims": 51,
-    "confirmed": 47,
-    "unconfirmed": 0,
-    "contradicted": 4,
-    "blocker": 3,
+    "claims": 62,
+    "confirmed": 61,
+    "unconfirmed": 1,
+    "contradicted": 0,
+    "blocker": 1,
     "major": 0,
-    "minor": 3
+    "minor": 0
   },
-  "summary": "Hold for corrections to the role guidance. Teams Administrator and Teams Device Administrator assignments scoped to an Administrative Unit do not grant portal access, and the documented permission to assign roles must not be presented as permission to create them.",
+  "summary": "The claim that tenants with only Teams Rooms Basic can access the Pro Management portal is not established by the licensing table cited for it. The assistant's Pro prerequisite, information-only operation, role-scoped answers and corrected role-assignment path are supported.",
   "claims": [
     {
       "n": 1,
       "where": "title; summary; What's changing",
       "type": "behaviour",
-      "claim": "The Teams Rooms Pro Management portal has an AI chat assistant for administrators.",
+      "claim": "The Teams Rooms Pro Management portal has an AI assistant for administrators.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/rooms/rooms-pro-aiassistant",
       "quote": "Admins can save time and effort using the new AI-powered assistant in Teams Rooms Pro Management Portal.",
@@ -43,172 +43,18 @@
     },
     {
       "n": 2,
-      "where": "What's changing: opening parenthesis",
-      "type": "behaviour",
-      "claim": "Teams Rooms Pro Management is Microsoft's cloud service for monitoring and managing Teams Rooms devices.",
+      "where": "front matter: products",
+      "type": "record",
+      "claim": "The roadmap product is Microsoft Teams.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/rooms/rooms-pro-management",
-      "quote": "The Microsoft Teams Rooms Pro Management service is a cloud-based management solution that proactively monitors and updates Microsoft Teams Rooms devices and their peripherals.",
-      "severity": "minor",
-      "fix": "Add https://learn.microsoft.com/microsoftteams/rooms/rooms-pro-management to sources for the description of the cloud management service."
+      "source": "roadmap record",
+      "quote": "\"products\": [\"Microsoft Teams\"]",
+      "severity": null,
+      "fix": null
     },
     {
       "n": 3,
-      "where": "What's changing: Knowledge queries",
-      "type": "behaviour",
-      "claim": "Knowledge queries answer everyday-language what, where and how-to questions using the latest Teams documentation.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/rooms/rooms-pro-aiassistant",
-      "quote": "It can help you answer questions using the latest Teams documentation and provides data and insights specific to your organization’s environment.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 4,
-      "where": "summary; What's changing: Data queries",
-      "type": "behaviour",
-      "claim": "Data queries can extract room health data from the organisation's environment.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/rooms/rooms-pro-aiassistant",
-      "quote": "Data Queries: Interact with the Assistant using everyday language to extract data on these topics:\n- Health\n- Inventory",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 5,
-      "where": "summary; What's changing: Data queries",
-      "type": "behaviour",
-      "claim": "Data queries can extract room inventory data from the organisation's environment.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/rooms/rooms-pro-aiassistant",
-      "quote": "Data Queries: Interact with the Assistant using everyday language to extract data on these topics:\n- Health\n- Inventory",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 6,
-      "where": "What's changing: diagnostic example",
-      "type": "behaviour",
-      "claim": "Microsoft's sample prompts include asking how to resolve a disk health issue.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/rooms/rooms-pro-aiassistant",
-      "quote": "How do I resolve the disk health issue?",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 7,
-      "where": "What's changing: data analysis example",
-      "type": "behaviour",
-      "claim": "Microsoft's sample prompts include counting rooms enrolled in the last two weeks by manufacturer and location.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/rooms/rooms-pro-aiassistant",
-      "quote": "Show me how many rooms were enrolled in the last two weeks, broken down by manufacturers and locations.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 8,
-      "where": "summary; What's changing; Risk assessment: Autonomy; rationale: risk",
-      "type": "behaviour",
-      "claim": "The assistant provides information and does not yet perform actions.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/rooms/rooms-pro-aiassistant",
-      "quote": "It provides information, does NOT yet perform actions.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 9,
-      "where": "What's changing: Copilot qualification",
-      "type": "behaviour",
-      "claim": "Microsoft says the assistant is not officially Copilot because it does not yet meet all requirements.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/rooms/rooms-pro-aiassistant",
-      "quote": "This is not officially Copilot as it doesn’t yet meet all requirements. It is LLM chatbot AI assistance though.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 10,
-      "where": "What's changing: opening and user steps",
-      "type": "admin-path",
-      "claim": "Users open the assistant with the AI assistant icon on the portal's top right banner.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/rooms/rooms-pro-aiassistant",
-      "quote": "Open the AI Assistant by selecting the AI assistant icon on the top right banner.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 11,
-      "where": "What's changing: enabling steps",
-      "type": "behaviour",
-      "claim": "The feature page's enabling steps contain no administrator configuration step.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/rooms/rooms-pro-aiassistant",
-      "quote": "1. Log in to the Teams Pro Management Portal.\n2. Open the AI Assistant by selecting the AI assistant icon on the top right banner.\n3. Type your question in the chat window and hit enter.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 12,
-      "where": "What's changing; Scope: Language",
-      "type": "behaviour",
-      "claim": "The assistant uses the user's configured portal language.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/rooms/rooms-pro-aiassistant",
-      "quote": "The AI assistant will interact in the same language configured by the user for the Pro Management portal.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 13,
-      "where": "What's changing; Scope: Language",
-      "type": "behaviour",
-      "claim": "The assistant uses automatic translation.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/rooms/rooms-pro-aiassistant",
-      "quote": "It uses automatic translation to interact in all languages supported by the Pro Management.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 14,
-      "where": "What's changing: response ratings",
-      "type": "behaviour",
-      "claim": "Users can rate responses with thumbs up or down.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/rooms/rooms-pro-aiassistant",
-      "quote": "To rate the response, select the Thumb up or Thumb down icon on the message. It is possible to rate each message individually.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 15,
-      "where": "What's changing; Why it matters; Risk assessment: Data exposure; Governance guidance: At rollout",
-      "type": "behaviour",
-      "claim": "Rating a response sends Microsoft the previous input and the response, including details entered in that input.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/rooms/rooms-pro-aiassistant",
-      "quote": "When rating the responses from the AI assistant, we capture the previous input and the response.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 16,
-      "where": "What's changing; Why it matters; Risk assessment: Data exposure",
-      "type": "behaviour",
-      "claim": "Microsoft uses captured rating data for quality improvement.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/rooms/rooms-pro-aiassistant",
-      "quote": "These data are used to help make quality improvements and add capabilities in the future.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 17,
-      "where": "front matter: status; What's changing: roadmap paragraph",
+      "where": "front matter: status; What's changing",
       "type": "record",
       "claim": "The roadmap status is Rolling out.",
       "status": "supported",
@@ -218,8 +64,8 @@
       "fix": null
     },
     {
-      "n": 18,
-      "where": "front matter: releasePhase; What's changing: roadmap paragraph",
+      "n": 4,
+      "where": "front matter: releasePhase; What's changing",
       "type": "record",
       "claim": "The roadmap release phase is General Availability.",
       "status": "supported",
@@ -229,8 +75,8 @@
       "fix": null
     },
     {
-      "n": 19,
-      "where": "front matter: targetDate; What's changing: roadmap paragraph",
+      "n": 5,
+      "where": "front matter: targetDate; What's changing",
       "type": "record",
       "claim": "The roadmap target is June CY2025.",
       "status": "supported",
@@ -240,29 +86,7 @@
       "fix": null
     },
     {
-      "n": 20,
-      "where": "front matter: clouds; What's changing; Scope: Clouds",
-      "type": "record",
-      "claim": "The roadmap lists Worldwide (Standard Multi-Tenant).",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\"]",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 21,
-      "where": "front matter: platforms; What's changing; Scope: Platform",
-      "type": "record",
-      "claim": "The roadmap platform is Web.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"platforms\": [\"Web\"]",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 22,
+      "n": 6,
       "where": "front matter: previewDate",
       "type": "record",
       "claim": "The roadmap supplies no preview date.",
@@ -273,7 +97,29 @@
       "fix": null
     },
     {
-      "n": 23,
+      "n": 7,
+      "where": "front matter: clouds; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap lists Worldwide (Standard Multi-Tenant).",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 8,
+      "where": "front matter: platforms; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap platform is Web.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"platforms\": [\"Web\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 9,
       "where": "front matter: roadmapModified",
       "type": "record",
       "claim": "The roadmap modification timestamp is 2025-06-23T23:15:26.",
@@ -284,184 +130,8 @@
       "fix": null
     },
     {
-      "n": 24,
-      "where": "What's changing: availability",
-      "type": "availability",
-      "claim": "Learn describes the assistant as generally available in the Public environment.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/rooms/rooms-pro-aiassistant",
-      "quote": "Currently, the AI assistant is generally available in the following environments:\n- Public",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 25,
-      "where": "What's changing; Scope: Clouds",
-      "type": "availability",
-      "claim": "The assistant is not currently enabled in GCC.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/rooms/rooms-pro-aiassistant",
-      "quote": "It is not currently enabled in GCC, GCC-H and Sovereign cloud environments.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 26,
-      "where": "What's changing; Scope: Clouds",
-      "type": "availability",
-      "claim": "The assistant is not currently enabled in GCC-H.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/rooms/rooms-pro-aiassistant",
-      "quote": "It is not currently enabled in GCC, GCC-H and Sovereign cloud environments.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 27,
-      "where": "What's changing; Scope: Clouds",
-      "type": "availability",
-      "claim": "The assistant is not currently enabled in Sovereign cloud environments.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/rooms/rooms-pro-aiassistant",
-      "quote": "It is not currently enabled in GCC, GCC-H and Sovereign cloud environments.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 28,
-      "where": "Why it matters; Risk assessment: Change & support",
-      "type": "behaviour",
-      "claim": "Microsoft warns that AI-generated answers can contain mistakes.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/rooms/rooms-pro-aiassistant",
-      "quote": "Remember, AI-generated content can contain mistakes.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 29,
-      "where": "Risk assessment: Change & support; Governance guidance: At rollout",
-      "type": "behaviour",
-      "claim": "Microsoft asks users to check answers for accuracy before using them.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/rooms/rooms-pro-aiassistant",
-      "quote": "Make sure it's accurate and appropriate before using it.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 30,
-      "where": "controls[0].note; Risk assessment; Scope: Who; Governance controls; rationale: risk",
-      "type": "applicability",
-      "claim": "The assistant's room-data results are limited by the signed-in user's portal role assignment and scope.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/rooms/rooms-pro-aiassistant",
-      "quote": "The AI assistant will limit results based on the role assignment and scope of the user.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 31,
-      "where": "controls[0].ui; Governance controls table; Governance guidance: Before rollout",
-      "type": "admin-path",
-      "claim": "Portal role assignments and their room scopes are configured through Settings > Roles > role > Assignments > Add assignment.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/rooms/rooms-pro-rbac",
-      "quote": "Select the role you want to assign.\nIn the role pane, select Assignments > Add assignment.",
-      "severity": "minor",
-      "fix": "The printed route correctly reaches the assignment wizard but stops before its room scope. Extend controls[0].ui.path and the rendered table to 'Settings > Roles > role > Assignments > Add assignment > General settings > Members > Scope', following https://learn.microsoft.com/microsoftteams/rooms/rooms-pro-rbac#assign-a-role."
-    },
-    {
-      "n": 32,
-      "where": "controls[0].note; Governance controls: assigning roles",
-      "type": "role",
-      "claim": "Assigning portal roles requires Global Administrator, Teams Administrator, Teams Rooms Pro Manager or a custom role with role management permissions.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/rooms/rooms-pro-rbac",
-      "quote": "To assign roles, you must be a Global Administrator/ Teams Administrator or Teams Rooms Pro Manager role or have a custom role with role management permissions.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 33,
-      "where": "Governance controls: Creating or assigning Pro portal roles",
-      "type": "role",
-      "claim": "A custom role with role management permissions is also a documented way to obtain permission to create Pro portal roles.",
-      "status": "contradicted",
-      "source": "https://learn.microsoft.com/microsoftteams/rooms/rooms-pro-rbac",
-      "quote": "To create a role, you must be a Global Administrator/ Teams Administrator or Teams Rooms Pro Manager role.",
-      "severity": "blocker",
-      "fix": "Replace 'Creating or assigning Pro portal roles needs' with 'Assigning Pro portal roles needs'. The custom-role permission is documented under Assign a role, not Create a custom role, at https://learn.microsoft.com/microsoftteams/rooms/rooms-pro-rbac."
-    },
-    {
-      "n": 34,
-      "where": "Risk assessment: Security & identity; Scope: Roles; Governance guidance: Before rollout",
-      "type": "role",
-      "claim": "Global Reader grants read-only portal access.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/rooms/rooms-pro-rbac",
-      "quote": "Global Reader: Read-only access to the Microsoft Teams Rooms Pro Management portal",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 35,
-      "where": "Scope: Roles",
-      "type": "role",
-      "claim": "Global Administrator grants portal access.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/rooms/rooms-pro-rbac",
-      "quote": "Global Administrator: Has full access to the Microsoft Teams Rooms Pro Management portal.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 36,
-      "where": "Scope: Roles",
-      "type": "role",
-      "claim": "Teams Administrator grants portal access without a qualification about assignment scope.",
-      "status": "contradicted",
-      "source": "https://learn.microsoft.com/microsoftteams/rooms/rooms-pro-rbac",
-      "quote": "Teams Administrator or Teams Devices Administrator assigned to an Administrative Unit (AU), can't access the Teams Rooms Pro Management portal, as AUs aren't currently supported.",
-      "severity": "blocker",
-      "fix": "Add to Scope: Roles: 'Teams Administrator and Teams Device Administrator assignments scoped to an Administrative Unit do not grant portal access, because Administrative Units are not currently supported.' Cite https://learn.microsoft.com/microsoftteams/rooms/rooms-pro-rbac."
-    },
-    {
-      "n": 37,
-      "where": "Scope: Roles; Governance guidance: Before rollout",
-      "type": "role",
-      "claim": "Teams Device Administrator grants portal access and access to the assistant's room-data answers without a qualification about assignment scope.",
-      "status": "contradicted",
-      "source": "https://learn.microsoft.com/microsoftteams/rooms/rooms-pro-rbac",
-      "quote": "Teams Administrator or Teams Devices Administrator assigned to an Administrative Unit (AU), can't access the Teams Rooms Pro Management portal, as AUs aren't currently supported.",
-      "severity": "blocker",
-      "fix": "Apply the Administrative Unit qualification in Scope: Roles, and replace the checklist clause 'as those roles open the portal and so the assistant's health and inventory answers' with 'because Global Reader grants read-only portal access, and Teams Device Administrator grants portal access unless its assignment is scoped to an Administrative Unit'. Cite https://learn.microsoft.com/microsoftteams/rooms/rooms-pro-rbac."
-    },
-    {
-      "n": 38,
-      "where": "Scope: Roles",
-      "type": "role",
-      "claim": "Portal access can come from Teams Rooms Pro Manager, Site Lead, Site Technician or a configured custom portal role.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/rooms/rooms-pro-rbac",
-      "quote": "To grant access, consider assigning the users to one of the Teams Rooms Pro Management built-in roles (Teams Rooms Pro Manager, Site Lead, and Site Technician) or create a custom role.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 39,
-      "where": "Governance controls: Entra built-in roles",
-      "type": "admin-path",
-      "claim": "Entra built-in roles providing portal access are assigned in Microsoft Entra admin center rather than through the portal's role assignment interface.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/rooms/rooms-pro-rbac",
-      "quote": "In the Roles section under Settings, you can view the supported Microsoft Entra built-in roles along with their permissions and current assignments. To add or manage additional assignments, please use the Microsoft Entra Admin center.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 40,
-      "where": "front matter: licensing.model and notes; summary; Cost and licensing; rationale: cost",
+      "n": 10,
+      "where": "front matter: licensing.model and notes; Cost and licensing",
       "type": "licensing",
       "claim": "The assistant is included with Teams Rooms Pro.",
       "status": "supported",
@@ -471,7 +141,7 @@
       "fix": null
     },
     {
-      "n": 41,
+      "n": 11,
       "where": "summary; licensing.notes; Why it matters; Cost and licensing; rationale: cost",
       "type": "licensing",
       "claim": "The assistant does not require a Microsoft 365 Copilot licence.",
@@ -482,10 +152,10 @@
       "fix": null
     },
     {
-      "n": 42,
-      "where": "licensing.notes; Cost and licensing; Scope: Licence; Governance guidance; rationale: cost",
+      "n": 12,
+      "where": "summary; licensing.notes; Cost and licensing; Scope; Governance guidance",
       "type": "licensing",
-      "claim": "Learn requires a valid Teams Pro licence for the assistant, so Basic alone does not meet its stated prerequisite.",
+      "claim": "Learn lists a valid Teams Pro licence as the assistant's prerequisite.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/rooms/rooms-pro-aiassistant",
       "quote": "To use the AI assistant, ensure you meet these prerequisites a valid Teams Pro license.",
@@ -493,76 +163,10 @@
       "fix": null
     },
     {
-      "n": 43,
-      "where": "Cost and licensing: Teams Rooms Basic",
-      "type": "licensing",
-      "claim": "The Teams Rooms licence comparison includes Pro Management Portal enrollment and inventory with Basic as well as Pro.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/rooms/rooms-licensing",
-      "quote": "| - | Microsoft Teams Rooms Basic | Microsoft Teams Rooms Pro |\n| Pro Management Portal enrollment and inventory | ✔ | ✔ |",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 44,
-      "where": "Cost and licensing: Meter",
-      "type": "absence",
-      "claim": "Neither the roadmap record nor the assistant's Learn page describes a meter or usage charge for the assistant.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: '\"Teams Rooms Pro\" \"AI assistant\" pricing meter license'; read roadmap 489821 and learn.microsoft.com/microsoftteams/rooms/rooms-pro-aiassistant and rooms-licensing. The assistant page lists a valid Teams Pro license, not a usage meter.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 45,
-      "where": "controls[0].api; Governance controls table",
-      "type": "absence",
-      "claim": "No API or PowerShell operation for assigning Pro portal roles and their room scopes is documented.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: '\"Teams Rooms Pro Management\" \"role assignments\" API Graph PowerShell' and '\"Teams Rooms Pro\" \"role\" \"PowerShell\" management portal'; read rooms-pro-rbac and Graph SDK roleAssignments excerpts. No Pro portal assignment operation found.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 46,
-      "where": "controls[1].ui and .api; Why it matters; Governance controls; Open questions",
-      "type": "absence",
-      "claim": "As of December 2026 Microsoft Learn documents no tenant-wide UI or automation switch to turn this assistant off.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: 'Teams Rooms Pro Management AI assistant disable tenant setting feedback ratings controls', '\"Teams Rooms\" \"AI assistant\" \"disable\"', and '\"Teams Rooms Pro Management\" \"AI assistant\" \"settings\" disable tenant PowerShell'; read rooms-pro-aiassistant and returned settings excerpts.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 47,
-      "where": "Governance controls: feedback setting; Open questions",
-      "type": "absence",
-      "claim": "Microsoft Learn documents no setting specifically controlling this portal assistant's rating feedback.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: '\"Teams Pro Management\" \"feedback\" \"setting\"' and '\"Teams Rooms Pro Management\" \"AI assistant\" \"feedback\" policy'; read rooms-pro-aiassistant and privacy/microsoft-365/feedback/feedback-manage. The latter lists Teams Rooms, not the Pro portal assistant's ratings.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 48,
-      "where": "Governance controls: only documented control",
-      "type": "absence",
-      "claim": "Role assignment and scope are the only documented governance control shaping the assistant's returned room data.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: 'Teams Rooms Pro Management AI assistant disable tenant setting feedback ratings controls' and '\"Teams Rooms Pro Management\" \"AI assistant\" \"settings\" disable tenant PowerShell'; read rooms-pro-aiassistant and rooms-pro-rbac. No additional assistant data-boundary control found.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 49,
+      "n": 13,
       "where": "front matter: cost; rationale: cost",
       "type": "cost",
-      "claim": "Cost none is appropriate for the included capability for a tenant already licensed for Teams Rooms Pro.",
+      "claim": "The cost rating is none because the feature is available within Teams Rooms Pro.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "This feature is available with Teams Rooms Pro and does not require a Microsoft 365 Copilot license.",
@@ -570,32 +174,549 @@
       "fix": null
     },
     {
+      "n": 14,
+      "where": "front matter: defaultState; Why it matters",
+      "type": "default",
+      "claim": "The assistant is user-opt-in: portal users choose whether to open it and ask questions.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/rooms-pro-aiassistant",
+      "quote": "Log in to the Teams Pro Management Portal. Open the AI Assistant by selecting the AI assistant icon on the top right banner. Type your question in the chat window and hit enter.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 15,
+      "where": "controls[0].ui; Governance controls table",
+      "type": "admin-path",
+      "claim": "The role-scope assignment route is Teams Rooms Pro Management portal > Settings > Roles > role > Assignments > Add assignment > General settings > Members > Scope.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/rooms-pro-rbac",
+      "quote": "expand Settings > Roles. ... Select the role you want to assign. ... select Assignments > Add assignment. ... On the General settings page ... On the Members page ... On the Scope page, in the Search for room or room group box",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 16,
+      "where": "controls[0].api; Governance controls table",
+      "type": "absence",
+      "claim": "Microsoft has not documented automation for Pro portal role assignments and room scopes.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Teams Rooms Pro Management portal role assignment scope API PowerShell role management automation; \"Teams Rooms Pro\" \"role\" \"API\" assignments scope. Opened rooms-pro-rbac; results document UI assignments or unrelated Entra role APIs, not Pro portal scope automation.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 17,
+      "where": "controls[1]; Why it matters; Governance controls; Open questions",
+      "type": "absence",
+      "claim": "No tenant-wide UI or API switch to turn this assistant off is documented.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Teams Rooms Pro Management AI assistant disable tenant setting feedback ratings control license usage charge meter; \"rooms-pro-aiassistant\" \"disable\". Opened rooms-pro-aiassistant and rooms-pro-rbac; neither documents an assistant off switch.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 18,
+      "where": "controls[0].note; Governance controls",
+      "type": "role",
+      "claim": "Assigning Pro portal roles requires Global Administrator, Teams Administrator, Teams Rooms Pro Manager or a custom role with role management permissions.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/rooms-pro-rbac",
+      "quote": "To assign roles, you must be a Global Administrator/ Teams Administrator or Teams Rooms Pro Manager role or have a custom role with role management permissions.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 19,
+      "where": "controls[0].note; Risk assessment; Scope; Governance guidance; rationale: risk",
+      "type": "applicability",
+      "claim": "Assistant results respect the signed-in user's existing portal role assignment and scope.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/rooms-pro-aiassistant",
+      "quote": "The AI assistant will limit results based on the role assignment and scope of the user.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 20,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "Teams Rooms Pro Management is Microsoft's cloud management service for monitoring and managing Teams Rooms devices.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/rooms-pro-management",
+      "quote": "The Microsoft Teams Rooms Pro Management service is a cloud-based management solution that proactively monitors and updates Microsoft Teams Rooms devices and their peripherals.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 21,
+      "where": "summary; What's changing",
+      "type": "behaviour",
+      "claim": "The assistant answers product questions using the latest Teams documentation.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/rooms-pro-aiassistant",
+      "quote": "It can help you answer questions using the latest Teams documentation and provides data and insights specific to your organization’s environment.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 22,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "Knowledge queries use everyday language for what, where and how-to questions.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/rooms-pro-aiassistant",
+      "quote": "Knowledge Queries: Interact with the portal using everyday language to answer what, where, and ‘how to’ questions.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 23,
+      "where": "summary; What's changing; Risk assessment",
+      "type": "behaviour",
+      "claim": "Data queries can extract room health data.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/rooms-pro-aiassistant",
+      "quote": "Data Queries: Interact with the Assistant using everyday language to extract data on these topics: Health; Inventory",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 24,
+      "where": "summary; What's changing; Risk assessment; Governance guidance",
+      "type": "behaviour",
+      "claim": "Data queries can extract the organisation's room inventory data.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/rooms-pro-aiassistant",
+      "quote": "provides data and insights specific to your organization’s environment. ... Data Queries: ... extract data on these topics: Health; Inventory",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 25,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "Microsoft gives resolving a disk health issue as an example diagnostic prompt.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/rooms-pro-aiassistant",
+      "quote": "How do I resolve the disk health issue?",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 26,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "Microsoft gives recently enrolled rooms broken down by manufacturer and location as an example data-analysis prompt.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/rooms-pro-aiassistant",
+      "quote": "Show me how many rooms were enrolled in the last two weeks, broken down by manufacturers and locations.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 27,
+      "where": "summary; What's changing; Risk assessment; Governance guidance; rationale: risk and impact",
+      "type": "behaviour",
+      "claim": "The assistant provides information but does not yet perform actions.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/rooms-pro-aiassistant",
+      "quote": "It provides information, does NOT yet perform actions.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 28,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "Microsoft says the assistant is not officially Copilot because it does not yet meet all requirements.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/rooms-pro-aiassistant",
+      "quote": "This is not officially Copilot as it doesn’t yet meet all requirements. It is LLM chatbot AI assistance though.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 29,
+      "where": "What's changing; Why it matters",
+      "type": "admin-path",
+      "claim": "A portal user opens the assistant using its icon on the top right banner.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/rooms-pro-aiassistant",
+      "quote": "Open the AI Assistant by selecting the AI assistant icon on the top right banner.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 30,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "The assistant page's enabling steps do not contain a separate administrator setup step.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/rooms-pro-aiassistant",
+      "quote": "Log in to the Teams Pro Management Portal. Open the AI Assistant by selecting the AI assistant icon on the top right banner. Type your question in the chat window and hit enter.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 31,
+      "where": "What's changing; Scope",
+      "type": "behaviour",
+      "claim": "The assistant uses the language the user configured for the portal.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/rooms-pro-aiassistant",
+      "quote": "The AI assistant will interact in the same language configured by the user for the Pro Management portal.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 32,
+      "where": "What's changing; Scope",
+      "type": "behaviour",
+      "claim": "The assistant uses automatic translation.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/rooms-pro-aiassistant",
+      "quote": "It uses automatic translation to interact in all languages supported by the Pro Management.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 33,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "Users can rate individual responses with thumbs up or thumbs down.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/rooms-pro-aiassistant",
+      "quote": "To rate the response, select the Thumb up or Thumb down icon on the message. It is possible to rate each message individually.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 34,
+      "where": "What's changing; Why it matters; Risk assessment; Governance guidance",
+      "type": "behaviour",
+      "claim": "Rating a response sends the preceding user input to Microsoft, including details a technician typed in that input.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/rooms-pro-aiassistant",
+      "quote": "When rating the responses from the AI assistant, we capture the previous input and the response.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 35,
+      "where": "What's changing; Why it matters; Risk assessment; Governance guidance",
+      "type": "behaviour",
+      "claim": "Rating a response sends that response to Microsoft.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/rooms-pro-aiassistant",
+      "quote": "When rating the responses from the AI assistant, we capture the previous input and the response.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 36,
+      "where": "What's changing; Why it matters; Risk assessment",
+      "type": "behaviour",
+      "claim": "Microsoft uses the captured rating data for quality improvement.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/rooms-pro-aiassistant",
+      "quote": "These data are used to help make quality improvements and add capabilities in the future.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 37,
+      "where": "What's changing",
+      "type": "availability",
+      "claim": "Learn says the assistant is generally available in the Public environment.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/rooms-pro-aiassistant",
+      "quote": "Currently, the AI assistant is generally available in the following environments: Public",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 38,
+      "where": "What's changing; Scope; Open questions",
+      "type": "availability",
+      "claim": "The assistant is not currently enabled in GCC.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/rooms-pro-aiassistant",
+      "quote": "It is not currently enabled in GCC, GCC-H and Sovereign cloud environments.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 39,
+      "where": "What's changing; Scope; Open questions",
+      "type": "availability",
+      "claim": "The assistant is not currently enabled in GCC-H.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/rooms-pro-aiassistant",
+      "quote": "It is not currently enabled in GCC, GCC-H and Sovereign cloud environments.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 40,
+      "where": "What's changing; Scope; Open questions",
+      "type": "availability",
+      "claim": "The assistant is not currently enabled in Sovereign cloud environments.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/rooms-pro-aiassistant",
+      "quote": "It is not currently enabled in GCC, GCC-H and Sovereign cloud environments.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 41,
+      "where": "Why it matters; Risk assessment; Governance guidance",
+      "type": "behaviour",
+      "claim": "Assistant responses can contain mistakes.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/rooms-pro-aiassistant",
+      "quote": "Remember, AI-generated content can contain mistakes.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 42,
+      "where": "Risk assessment: Change & support",
+      "type": "behaviour",
+      "claim": "Microsoft asks users to check answers for accuracy before using them.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/rooms-pro-aiassistant",
+      "quote": "Make sure it's accurate and appropriate before using it.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 43,
+      "where": "Risk assessment: Security & identity; Scope",
+      "type": "role",
+      "claim": "Global Reader grants read-only access to the portal.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/rooms-pro-rbac",
+      "quote": "Global Reader: Read-only access to the Microsoft Teams Rooms Pro Management portal",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 44,
+      "where": "Scope: Roles",
+      "type": "role",
+      "claim": "Global Administrator is an Entra role that grants portal access.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/rooms-pro-rbac",
+      "quote": "Global Administrator: Has full access to the Microsoft Teams Rooms Pro Management portal.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 45,
+      "where": "Scope: Roles",
+      "type": "role",
+      "claim": "Teams Administrator is an Entra role that grants portal access, subject to the stated Administrative Unit exclusion.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/rooms-pro-rbac",
+      "quote": "You can assign the below MIcrosoft Entra built-in roles to groups or users to provide access to Microsoft Teams Rooms Pro management portal ... Teams Administrator",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 46,
+      "where": "Scope: Roles",
+      "type": "role",
+      "claim": "Teams Device Administrator is an Entra role that grants portal access, subject to the stated Administrative Unit exclusion.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/rooms-pro-rbac",
+      "quote": "You can assign the below MIcrosoft Entra built-in roles to groups or users to provide access to Microsoft Teams Rooms Pro management portal ... Teams Device Administrator",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 47,
+      "where": "Scope: Roles",
+      "type": "role",
+      "claim": "The Pro portal's Teams Rooms Pro Manager role grants portal access.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/rooms-pro-rbac",
+      "quote": "Teams Rooms Pro Manager: Has full access to the Microsoft Teams Rooms Pro Management portal.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 48,
+      "where": "Scope: Roles",
+      "type": "role",
+      "claim": "The Pro portal's Site Lead role grants portal access.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/rooms-pro-rbac",
+      "quote": "To grant access, consider assigning the users to one of the Teams Rooms Pro Management built-in roles (Teams Rooms Pro Manager, Site Lead, and Site Technician)",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 49,
+      "where": "Scope: Roles",
+      "type": "role",
+      "claim": "The Pro portal's Site Technician role grants portal access.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/rooms-pro-rbac",
+      "quote": "To grant access, consider assigning the users to one of the Teams Rooms Pro Management built-in roles (Teams Rooms Pro Manager, Site Lead, and Site Technician)",
+      "severity": null,
+      "fix": null
+    },
+    {
       "n": 50,
-      "where": "Governance guidance: Before rollout, Entra role review; controls",
-      "type": "consistency",
-      "claim": "The governance checklist asks readers to review Entra Global Reader and Teams Device Administrator assignments, but the controls table has no corresponding Entra assignment row.",
-      "status": "contradicted",
-      "source": "page",
-      "quote": "Check who holds Global Reader or Teams Device Administrator in Microsoft Entra\n\nThe controls table lists only Pro portal role assignment and scope, and a tenant-wide assistant off switch.",
-      "severity": "minor",
-      "fix": "The checklist step 'Check who holds Global Reader or Teams Device Administrator in Microsoft Entra' has no corresponding controls-table row. Remove this separate checklist step; do not treat the Pro portal assignment row as the Entra role assignment interface."
+      "where": "Scope: Roles",
+      "type": "role",
+      "claim": "A custom Pro portal role can grant portal access.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/rooms-pro-rbac",
+      "quote": "To grant access, consider assigning the users to one of the Teams Rooms Pro Management built-in roles ... or create a custom role.",
+      "severity": null,
+      "fix": null
     },
     {
       "n": 51,
-      "where": "front matter: defaultState; What's changing; Why it matters: If nobody acts",
-      "type": "default",
-      "claim": "The assistant is user-opt-in: an eligible portal user chooses to open and use it, with no documented administrator enablement step.",
+      "where": "Scope: Roles",
+      "type": "role",
+      "claim": "An Administrative Unit-scoped Teams Administrator assignment does not grant portal access because Administrative Units are not supported.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/rooms-pro-rbac",
+      "quote": "Teams Administrator or Teams Devices Administrator assigned to an Administrative Unit (AU), can't access the Teams Rooms Pro Management portal, as AUs aren't currently supported.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 52,
+      "where": "Scope: Roles",
+      "type": "role",
+      "claim": "An Administrative Unit-scoped Teams Device Administrator assignment does not grant portal access because Administrative Units are not supported.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/rooms-pro-rbac",
+      "quote": "Teams Administrator or Teams Devices Administrator assigned to an Administrative Unit (AU), can't access the Teams Rooms Pro Management portal, as AUs aren't currently supported.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 53,
+      "where": "Governance controls",
+      "type": "admin-path",
+      "claim": "Entra built-in role assignments giving portal access are managed in the Microsoft Entra admin center rather than in the Pro portal.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/rooms-pro-rbac",
+      "quote": "In the Roles section under Settings, you can view the supported Microsoft Entra built-in roles along with their permissions and current assignments. To add or manage additional assignments, please use the Microsoft Entra Admin center.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 54,
+      "where": "Cost and licensing: Licence",
+      "type": "licensing",
+      "claim": "The Teams Rooms licensing comparison includes Pro Management Portal enrollment and inventory under Teams Rooms Basic.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/rooms-licensing",
+      "quote": "| - | Microsoft Teams Rooms Basic | Microsoft Teams Rooms Pro |\n| Pro Management Portal enrollment and inventory | ✔ | ✔ |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 55,
+      "where": "Cost and licensing: Licence",
+      "type": "licensing",
+      "claim": "Tenants with only Teams Rooms Basic licences can access the Pro Management portal.",
+      "status": "unsupported",
+      "source": null,
+      "quote": "Searched: \"Teams Rooms Basic\" \"portal\" \"access\" \"only\". Opened rooms-licensing, enrolling-mtrp-managed-service and rooms-deploy. Basic device enrollment/inventory is listed, but no passage establishes Basic-only tenant access; deployment describes enabling the portal with a Pro licence.",
+      "severity": "blocker",
+      "fix": "Replace 'so tenants on Basic alone see the portal but do not meet the assistant's prerequisite' with 'but Basic alone does not meet the assistant's prerequisite'. The cited licensing table establishes Basic device enrollment and inventory, not Basic-only tenant access."
+    },
+    {
+      "n": 56,
+      "where": "Cost and licensing: Licence; rationale: cost",
+      "type": "licensing",
+      "claim": "Teams Rooms Basic alone does not satisfy the assistant's Pro licence prerequisite.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/rooms/rooms-pro-aiassistant",
-      "quote": "Log in to the Teams Pro Management Portal.\nOpen the AI Assistant by selecting the AI assistant icon on the top right banner.\nType your question in the chat window and hit enter.",
+      "quote": "To use the AI assistant, ensure you meet these prerequisites a valid Teams Pro license.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 57,
+      "where": "Cost and licensing: Meter",
+      "type": "absence",
+      "claim": "Neither the roadmap nor the assistant's Learn page describes a meter or usage charge.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Teams Rooms Pro Management AI assistant disable tenant setting feedback ratings control license usage charge meter; \"Teams Pro\" \"AI assistant\" license rooms scope billing. Read roadmap, rooms-pro-aiassistant and rooms-licensing; no assistant meter or usage charge is described.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 58,
+      "where": "Governance controls; Open questions",
+      "type": "absence",
+      "claim": "No setting specifically governing this portal assistant's rating feedback is documented.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Teams Pro Management\" \"AI\" \"feedback\" \"disable\". Opened rooms-pro-aiassistant and privacy/microsoft-365/feedback/feedback-manage. The latter lists Teams Rooms feedback generally but does not identify this portal assistant or establish that its ratings use those policies.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 59,
+      "where": "Governance controls",
+      "type": "absence",
+      "claim": "Role assignment and scope are the only documented controls shaping this assistant's returned results.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Teams Rooms Pro Management\" \"AI assistant\" \"controls\" \"roles\". Opened rooms-pro-aiassistant and rooms-pro-rbac. The assistant page names role assignment and scope; results describe no other assistant-specific output control.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 60,
+      "where": "Open questions: licence scope",
+      "type": "absence",
+      "claim": "The assistant's documented prerequisite does not resolve whether every scoped room needs Pro or one Pro licence in the tenant suffices.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Teams Pro\" \"AI assistant\" license rooms scope billing. Opened rooms-pro-aiassistant and rooms-licensing. The assistant prerequisite says 'a valid Teams Pro license' without specifying its room-scope or tenant-count interpretation.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 61,
+      "where": "Open questions: processing",
+      "type": "absence",
+      "claim": "The processing location for this assistant's prompts and responses is not specified.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Teams Pro Management\" \"assistant\" \"processed\"; \"Teams\" \"Pro Management\" \"AI assistant\" feedback policy retention processing. Opened rooms-pro-aiassistant and rooms-pro-management; neither specifies an assistant prompt/response processing location.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 62,
+      "where": "Open questions: retention",
+      "type": "absence",
+      "claim": "The retention period for this assistant's rated conversations is not specified.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Teams Pro Management\" \"assistant\" \"retention\" \"data\"; \"Teams\" \"Pro Management\" \"AI assistant\" feedback policy retention processing. Opened rooms-pro-aiassistant, rooms-pro-management and feedback-manage; no retention period for these rated conversations is stated.",
       "severity": null,
       "fix": null
     }
   ],
   "precheck": {
-    "at": "2026-12-03T14:17:17.734Z",
+    "at": "2026-12-03T20:08:31.190Z",
     "summary": {
-      "links": 4,
+      "links": 5,
       "unreachable": 0,
       "uiPaths": 1,
       "uiPathsWithMissingWords": 0,
@@ -620,6 +741,11 @@
         "status": 200
       },
       {
+        "url": "https://learn.microsoft.com/microsoftteams/rooms/rooms-pro-management",
+        "ok": true,
+        "status": 200
+      },
+      {
         "url": "https://www.microsoft.com/microsoft-365/roadmap?id=489821",
         "ok": true,
         "status": 200
@@ -637,12 +763,22 @@
           "Roles",
           "role",
           "Assignments",
-          "Add assignment"
+          "Add assignment",
+          "General settings",
+          "Members",
+          "Scope"
         ],
         "missing": []
       }
     ],
     "roadmapDrift": []
   },
-  "history": []
+  "history": [
+    {
+      "date": "2026-12-03",
+      "status": "held",
+      "version": 1,
+      "model": "gpt-6.1-sol"
+    }
+  ]
 }

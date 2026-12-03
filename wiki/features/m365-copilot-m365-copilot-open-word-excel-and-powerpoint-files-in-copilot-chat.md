@@ -31,9 +31,6 @@ sources:
   - title: "Microsoft Copilot overview"
     url: "https://learn.microsoft.com/copilot/plan/copilot-overview"
     kind: "learn"
-  - title: "License options for Microsoft Copilot"
-    url: "https://learn.microsoft.com/copilot/plan/copilot-license-options"
-    kind: "learn"
   - title: "Data, Privacy, and Security for Microsoft Copilot"
     url: "https://learn.microsoft.com/copilot/plan/microsoft-365-copilot-privacy"
     kind: "learn"
@@ -77,19 +74,23 @@ changes:
     note: "New briefing: cited Word, Excel, PowerPoint and PDF files now open inside Copilot Chat; no admin switch is documented."
   - date: "2026-12-03"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 0 of 49 statements contradicted, 2 unconfirmed; taken offline until corrected"
-version: 1
+  - date: "2026-12-03"
+    note: "Corrected the licensing section: removed the claim that the licence options page lists the plans eligible for Copilot Chat, and the inference that there is no spend to cap."
+  - date: "2026-12-03"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 58 statements not yet confirmed"
+version: 2
 verification:
-  status: "held"
+  status: "verified-with-gaps"
   date: "2026-12-03"
-  version: 1
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 49
-  confirmed: 47
-  unconfirmed: 2
-  contradicted: 0
-  attempts: 1
-  hash: "ac8a28c3b14c2e4cbf9904e546e87685"
+  claims: 58
+  confirmed: 57
+  unconfirmed: 0
+  contradicted: 1
+  attempts: 0
+  hash: "b699470a9a68cb734111035964a410e6"
 ---
 
 ## What's changing
@@ -124,9 +125,9 @@ The feature does not change the oversharing picture, but it makes an overshared 
 
 ## Cost and licensing
 
-**Licence.** Opening cited files in chat is part of Copilot Chat. Microsoft's [Copilot overview](https://learn.microsoft.com/copilot/plan/copilot-overview) describes Copilot Chat (Basic) as "the standalone baseline experience included with eligible Microsoft 365 licenses". The eligible plans are listed on [License options for Microsoft Copilot](https://learn.microsoft.com/copilot/plan/copilot-license-options).
+**Licence.** Opening cited files in chat is part of Copilot Chat. Microsoft's [Copilot overview](https://learn.microsoft.com/copilot/plan/copilot-overview) describes Copilot Chat (Basic) as "the standalone baseline experience included with eligible Microsoft 365 licenses".
 
-**Meter and caps.** Microsoft's [release notes](https://learn.microsoft.com/microsoft-365/copilot/release-notes) for this change publish no charge, meter or separate licence for it, so there is no spend to cap.
+**Meter and caps.** Microsoft's [release notes](https://learn.microsoft.com/microsoft-365/copilot/release-notes) for this change publish no charge, meter or separate licence for it.
 
 **Indirect costs.** User communication and helpdesk briefing. Restricted Content Discovery, the control below for keeping sites out of Copilot discovery, can be configured when the organisation is licensed for Copilot and has SharePoint Advanced Management available, according to the [Restricted Content Discovery page](https://learn.microsoft.com/sharepoint/restricted-content-discovery).
 
@@ -184,9 +185,8 @@ cost: None. Opening files in chat is part of Copilot Chat, which Microsoft descr
 impact: Medium. Every Copilot Chat user who clicks a cited file on desktop, Mac or web sees it open beside the chat; the change is limited to that click, and the mobile app and Copilot in the Office apps are unchanged.
 -->
 
-<!-- verifier-findings (2026-12-03, held; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-03, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, blocker] Cost and licensing: Licence / licensing: License options for Microsoft Copilot supplies the eligible-plan list for the included Copilot Chat baseline. | Found: Searched: "Copilot Chat" "eligible" "licenses" included. Read learn.microsoft.com/copilot/plan/copilot-license-options and copilot-overview; the former labels its tables as Microsoft Copilot prerequisite licences, not a baseline Copilot Chat eligibility list. | Fix: Remove the sentence 'The eligible plans are listed on License options for Microsoft Copilot.' That page lists prerequisites for Microsoft Copilot licensing, not an eligibility table expressly for the included Copilot Chat baseline. Keep the preceding, supported Copilot overview statement.
-- [unsupported, blocker] Cost and licensing: Meter and caps / cost: Because the release notes publish no charge or meter, there is no spend to cap. | Found: Searched: "Copilot Chat" "opening" "files" "meter". Read the release-notes entry, Copilot overview and pay-as-you-go-meters excerpt. None states that silence about this viewer means there is no spend to cap; the overview separately documents pay-as-you-go agents. | Fix: Delete ', so there is no spend to cap'. End the paragraph: 'Microsoft's release notes for this change publish no charge, meter or separate licence for it.'
+These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
+- [contradicted, minor] front matter: impact; rationale: impact / consistency: The medium impact rating fits a change to default file-opening behaviour across Copilot Chat. | Found: impact: "medium"; rationale: "Every Copilot Chat user who clicks a cited file on desktop, Mac or web sees it open beside the chat". The assessment scale defines high as "most users, or a change to default behaviour". | Fix: Set impact to high and start the impact rationale with 'High.': the verified change replaces default file-opening behaviour, which the assessment scale explicitly classifies as high impact.
 -->

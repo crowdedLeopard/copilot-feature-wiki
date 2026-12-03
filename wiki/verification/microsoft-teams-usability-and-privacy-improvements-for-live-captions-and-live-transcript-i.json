@@ -2,50 +2,33 @@
   "slug": "microsoft-teams-usability-and-privacy-improvements-for-live-captions-and-live-transcript-i",
   "roadmapId": 495454,
   "title": "Microsoft Teams: scrollable live captions, caption copying off by default and a quieter live transcript panel",
-  "status": "held",
+  "status": "verified-with-gaps",
   "date": "2026-12-03",
-  "version": 1,
+  "version": 2,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
-  "attempts": 1,
+  "attempts": 0,
   "standard": "8d9ea11d6387",
   "writerStandard": "09a7e0bf2292",
-  "verifierVerdict": "hold",
+  "verifierVerdict": "pass",
   "notes": [],
-  "hold": {
-    "reason": "failed",
-    "since": "2026-12-03",
-    "reasons": [
-      "2 blocking findings (claims 15, 29)"
-    ]
-  },
+  "hold": null,
   "counts": {
     "claims": 45,
-    "confirmed": 43,
-    "unconfirmed": 1,
-    "contradicted": 1,
-    "blocker": 2,
+    "confirmed": 45,
+    "unconfirmed": 0,
+    "contradicted": 0,
+    "blocker": 0,
     "major": 0,
     "minor": 1
   },
-  "summary": "The roadmap facts and the admin UI controls are supported. Hold the briefing because the PowerShell reference does not establish that its copy-restriction command controls captions and transcripts, and Microsoft Learn already describes caption scrollback despite the page's blanket statement that these changes are undocumented.",
+  "summary": "The briefing passes: its roadmap facts, administrative paths and PowerShell calls are supported. It appropriately distinguishes the documented organiser copy restriction from the roadmap's unexplained copy default; a minor correction should acknowledge Microsoft's differing live-caption option labels.",
   "claims": [
     {
       "n": 1,
-      "where": "front matter: products; title; What's changing",
+      "where": "front matter: status; What's changing; Scope",
       "type": "record",
-      "claim": "This roadmap item concerns Microsoft Teams meeting captions and live transcription.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "Microsoft Teams: Usability and privacy improvements for live captions and live transcript in meetings",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 2,
-      "where": "front matter: status; What's changing; Scope; Open questions",
-      "type": "record",
-      "claim": "The roadmap status is Rolling out.",
+      "claim": "The roadmap record lists the feature as Rolling out.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"status\": \"Rolling out\", \"statusKey\": \"rolling-out\"",
@@ -53,10 +36,10 @@
       "fix": null
     },
     {
-      "n": 3,
+      "n": 2,
       "where": "front matter: targetDate; What's changing; Scope; Open questions",
       "type": "record",
-      "claim": "The roadmap target is July CY2025, which has passed by the December 2026 run.",
+      "claim": "The roadmap target is July CY2025, a target already past on the run date.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"targetDate\": \"July CY2025\"",
@@ -64,10 +47,10 @@
       "fix": null
     },
     {
-      "n": 4,
+      "n": 3,
       "where": "front matter: previewDate",
       "type": "record",
-      "claim": "The record supplies no preview date.",
+      "claim": "The record gives no preview date.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"previewDate\": null",
@@ -75,10 +58,10 @@
       "fix": null
     },
     {
-      "n": 5,
+      "n": 4,
       "where": "front matter: releasePhase; What's changing; Scope",
       "type": "record",
-      "claim": "The release phases are General Availability and Targeted Release.",
+      "claim": "The roadmap lists General Availability and Targeted Release.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"releasePhase\": [\"General Availability\", \"Targeted Release\"]",
@@ -86,30 +69,19 @@
       "fix": null
     },
     {
+      "n": 5,
+      "where": "summary; front matter: platforms; What's changing; Scope; rationale: impact",
+      "type": "record",
+      "claim": "The feature is listed for Teams on Desktop and Mac.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"products\": [\"Microsoft Teams\"], \"platforms\": [\"Desktop\", \"Mac\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
       "n": 6,
-      "where": "front matter: platforms; summary; What's changing; Scope; rationale: impact",
-      "type": "record",
-      "claim": "The record lists Desktop and Mac.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"platforms\": [\"Desktop\", \"Mac\"]",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 7,
-      "where": "Scope: Platforms; Open questions",
-      "type": "record",
-      "claim": "Web, mobile and Teams Rooms are not listed in this roadmap record.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"platforms\": [\"Desktop\", \"Mac\"]",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 8,
-      "where": "front matter: clouds; Scope: Clouds",
+      "where": "front matter: clouds; Scope",
       "type": "record",
       "claim": "The record lists Worldwide (Standard Multi-Tenant), GCC, GCC High and DoD.",
       "status": "supported",
@@ -119,7 +91,7 @@
       "fix": null
     },
     {
-      "n": 9,
+      "n": 7,
       "where": "front matter: roadmapModified; What's changing",
       "type": "record",
       "claim": "The roadmap record was last modified on 9 July 2025.",
@@ -130,10 +102,10 @@
       "fix": null
     },
     {
-      "n": 10,
-      "where": "summary; What's changing; Governance guidance",
+      "n": 8,
+      "where": "title; summary; What's changing; Governance guidance",
       "type": "record",
-      "claim": "The roadmap says live captions become scrollable over earlier conversation in a larger area.",
+      "claim": "Live captions become scrollable so users can review earlier conversation over a larger area.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "Live captions are now scrollable, allowing users to review past conversation with more flexibility and over a larger surface area.",
@@ -141,10 +113,10 @@
       "fix": null
     },
     {
-      "n": 11,
-      "where": "summary; What's changing; Risk assessment; Governance guidance; rationales",
+      "n": 9,
+      "where": "title; summary; What's changing; Risk assessment; rationale: risk and impact",
       "type": "record",
-      "claim": "The roadmap says copying captions is disabled by default to protect sensitive information.",
+      "claim": "Copying captions is disabled by default to protect sensitive information.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "Next, copying captions is disabled by default to protect sensitive information and support compliance.",
@@ -152,7 +124,7 @@
       "fix": null
     },
     {
-      "n": 12,
+      "n": 10,
       "where": "summary; What's changing; Risk assessment; Governance guidance; rationale: impact",
       "type": "record",
       "claim": "The live transcript panel no longer opens automatically when a transcription-triggering feature such as recording starts.",
@@ -163,10 +135,10 @@
       "fix": null
     },
     {
-      "n": 13,
-      "where": "What's changing; Risk assessment: Change & support",
+      "n": 11,
+      "where": "What's changing; Risk assessment",
       "type": "record",
-      "claim": "With transcription enabled, opening the live transcript panel shows a banner suggesting live captions.",
+      "claim": "When transcription is enabled, opening the live transcript panel shows a banner suggesting live captions.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "Lastly, If transcription is enabled, users who attempt to open the live transcript panel will see a banner suggesting they switch to live captions for real-time comprehension.",
@@ -174,293 +146,40 @@
       "fix": null
     },
     {
-      "n": 14,
-      "where": "front matter: defaultState; summary; Why it matters",
+      "n": 12,
+      "where": "front matter: defaultState",
       "type": "default",
-      "claim": "The changed experience arrives on by default without an administrator enabling the changes.",
+      "claim": "The changed experience is on for its intended users without an administrator opting in.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "Next, copying captions is disabled by default to protect sensitive information and support compliance.",
+      "quote": "copying captions is disabled by default ... the live transcript panel won’t open automatically with features that trigger transcription",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 13,
+      "where": "summary; Why it matters",
+      "type": "record",
+      "claim": "The described default changes do not require administrator action to take effect.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "copying captions is disabled by default ... If transcription is enabled, users who attempt to open the live transcript panel will see a banner",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 14,
+      "where": "front matter: licensing.model and notes",
+      "type": "licensing",
+      "claim": "The changes are options inside licensed Teams meetings, with included licensing rather than a separately established entitlement.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/office365/servicedescriptions/teams-service-description",
+      "quote": "Microsoft Teams can be licensed as part of qualifying Microsoft 365 offerings or as a standalone SKU.",
       "severity": null,
       "fix": null
     },
     {
       "n": 15,
-      "where": "What's changing: first paragraph",
-      "type": "absence",
-      "claim": "Microsoft Learn does not describe these changes yet.",
-      "status": "contradicted",
-      "source": "https://learn.microsoft.com/officeupdates/teams-admin#october-14,-2025",
-      "quote": "Limit live captions scrollback (Compliance-safe mode): Live Captions in Microsoft Teams allow you to follow conversations in real time, making meetings more accessible and inclusive.",
-      "severity": "blocker",
-      "fix": "Replace 'Microsoft Learn does not describe these changes yet, so what follows about their behaviour is the roadmap item's description.' with 'The four changes below follow the roadmap item's description.' Learn's October 2025 release notes already describe caption scrollback; do not claim a blanket absence of Learn documentation."
-    },
-    {
-      "n": 16,
-      "where": "controls[0].ui; Governance controls table",
-      "type": "admin-path",
-      "claim": "Live captions is reached in the Teams admin center through Meetings > Meeting policies > policy > Live captions.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/meeting-transcription-captions",
-      "quote": "In the left navigation of the Teams admin center, go to Meetings > Meeting policies. ... Select the policy that you want to edit ... From the drop-down for Live captions",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 17,
-      "where": "controls[0].api; Governance controls table",
-      "type": "command",
-      "claim": "Set-CsTeamsMeetingPolicy -Identity <policy name> -LiveCaptionsEnabledType Disabled turns off live captions for policy users.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/meeting-transcription-captions",
-      "quote": "To turn off live captions for users with this policy, run the following script:\nSet-CsTeamsMeetingPolicy -Identity <policy name> -LiveCaptionsEnabledType Disabled",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 18,
-      "where": "controls[0].note; Why it matters; Scope",
-      "type": "default",
-      "claim": "Live captions defaults to Not enabled, but users can enable, represented by DisabledUserOverride.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/meeting-transcription-captions",
-      "quote": "Not enabled, but users can enable | DisabledUserOverride | This value is the default setting. Live captions are off by default, but users with this assigned policy can turn on live captions during meetings or events.",
-      "severity": "minor",
-      "fix": "After the default description, add: 'Microsoft's Accessibility guide instead labels the meeting-policy option \"Off, but organizers and co-organizers can turn them on\".' Cite the already listed https://learn.microsoft.com/microsoftteams/accessibility-guide-admin; the two cited Microsoft pages use different labels and describe different actors."
-    },
-    {
-      "n": 19,
-      "where": "controls[0].scope; Why it matters; Scope",
-      "type": "applicability",
-      "claim": "Live captions is a per-user policy controlling whether that user can turn captions on in attended meetings.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/meeting-transcription-captions",
-      "quote": "This setting is a per-user policy and applies during a meeting. This setting controls whether the Turn on live captions option is available for the user",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 20,
-      "where": "controls[0].note; Governance guidance: Before rollout",
-      "type": "applicability",
-      "claim": "Users assigned a Live captions policy of Off cannot use live captions and therefore do not encounter the caption changes.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/meeting-transcription-captions",
-      "quote": "Off | Disabled | Users with this assigned policy can't use live captions in meetings or events.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 21,
-      "where": "controls[1].ui; Governance controls table; Scope: Roles",
-      "type": "admin-path",
-      "claim": "Transcription is reached in the Teams admin center through Meetings > Meeting policies > policy > Transcription.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/meeting-transcription-captions",
-      "quote": "In the left navigation of the Teams admin center, go to Meetings > Meeting policies. ... Select the policy that you want to edit ... Toggle Transcription On or Off.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 22,
-      "where": "controls[1].api; Governance controls table",
-      "type": "command",
-      "claim": "Set-CsTeamsMeetingPolicy -Identity <policy name> -AllowTranscription $true allows meeting transcription for the policy.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/meeting-transcription-captions",
-      "quote": "Set-CsTeamsMeetingPolicy -Identity \"Your Policy Name\" -AllowTranscription $true",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 23,
-      "where": "controls[1].note; Governance controls table",
-      "type": "default",
-      "claim": "Transcription is On by default for new meeting policies.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/meeting-transcription-captions",
-      "quote": "Toggle Transcription On or Off. This setting is On by default for new policies.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 24,
-      "where": "controls[1].scope and note; Risk assessment; Governance guidance",
-      "type": "applicability",
-      "claim": "Transcription is both per-organizer and per-user and controls whether meeting transcripts can be created.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/meeting-transcription-captions",
-      "quote": "Transcription is both a per-organizer and per-user policy setting. For meetings and events to include transcripts, the organizer must have this setting turned on. The user who starts the recording or transcript must also have this setting turned on.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 25,
-      "where": "Why it matters; Risk assessment: Data exposure; Governance guidance",
-      "type": "behaviour",
-      "claim": "Teams does not save live captions.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/meeting-transcription-captions",
-      "quote": "Live captions provide real-time subtitles during the meeting, but Teams doesn't save captions.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 26,
-      "where": "Risk assessment: Data exposure",
-      "type": "behaviour",
-      "claim": "Transcripts are stored with meeting recordings in OneDrive and SharePoint.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/meeting-transcription-captions",
-      "quote": "Transcripts are stored together with meeting recordings in OneDrive and SharePoint storage.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 27,
-      "where": "Governance guidance: At rollout",
-      "type": "behaviour",
-      "claim": "Meeting transcripts provide text users can consult after a meeting.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/meeting-transcription-captions",
-      "quote": "Participants can view the transcript after the meeting along with timestamps and speaker attribution.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 28,
-      "where": "controls[2].ui; Governance controls table",
-      "type": "admin-path",
-      "claim": "The Teams admin center path is Meetings > Meeting policies > policy > Content sharing > Organizer can restrict participants from copying or forwarding meeting chat messages, live captions, and transcripts.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/manage-chat-sensitive-meetings",
-      "quote": "In the Content sharing section, set Organizer can restrict participants from copying or forwarding meeting chat messages, live captions, and transcripts to Off",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 29,
-      "where": "controls[2].api; Governance controls table; Open questions",
-      "type": "command",
-      "claim": "Set-CsTeamsMeetingPolicy -Identity <policy name> -CopyRestriction $false is the automation for the row's chat, live-caption and transcript copying control.",
-      "status": "unsupported",
-      "source": null,
-      "quote": "Searched: '\"CopyRestriction\" \"captions\"', '\"CopyRestriction\" \"meeting\"', '\"CopyRestriction\" \"Organizer\"'; read Set-CsTeamsMeetingPolicy -CopyRestriction and Manage chat for sensitive Teams meetings. The reference states meeting chat messages only, with no caption/transcript mapping.",
-      "severity": "blocker",
-      "fix": "Set controls[2].api to null and remove the -CopyRestriction identification in the first Open questions bullet. Replace the row note's cmdlet sentence with 'The PowerShell reference documents -CopyRestriction for meeting chat messages only; it does not establish automation for the caption and transcript control shown here.' The parameter exists, but its full row applicability is not documented at https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmeetingpolicy."
-    },
-    {
-      "n": 30,
-      "where": "controls[2].note; Governance controls table",
-      "type": "default",
-      "claim": "The per-organizer admin policy allowing organizers to restrict copying is On by default.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/manage-chat-sensitive-meetings",
-      "quote": "By default, this per-organizer setting is set On.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 31,
-      "where": "controls[2].note; Governance controls table",
-      "type": "command",
-      "claim": "The -CopyRestriction reference describes meeting chat messages and gives a Boolean default of TRUE.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmeetingpolicy",
-      "quote": "This parameter enables a setting that controls a meeting option which allows users to disable right-click or Ctrl+C to copy, Copy link, Forward message, and Share to Outlook for meeting chat messages. ... Default value: | TRUE",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 32,
-      "where": "controls[2].governs; Governance guidance; Governance controls",
-      "type": "applicability",
-      "claim": "The organizer option controls copying or forwarding of chat, live captions and transcripts.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/manage-chat-sensitive-meetings",
-      "quote": "As an admin, you can choose whether organizers in your organization can restrict participants from copying or forwarding meeting chat messages, live captions, transcripts, and AI-generated insights in the meeting recaps.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 33,
-      "where": "Governance controls: paragraph after table",
-      "type": "applicability",
-      "claim": "The admin policy allows or prevents organizers using copy restrictions but cannot enforce their use.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/manage-chat-sensitive-meetings",
-      "quote": "You can use the Teams admin policy to allow or prevent meeting organizers from using the Organizer can restrict participants from copying or forwarding meeting chat messages, live captions, and transcripts feature, but can't enforce the use of the feature.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 34,
-      "where": "Governance controls: paragraph after table",
-      "type": "applicability",
-      "claim": "Meeting templates or sensitivity labels can require organizers to prevent copying or forwarding chat, live captions and transcripts.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/manage-chat-sensitive-meetings",
-      "quote": "You can require organizers to prevent copying or forwarding of chat messages, live captions, and transcripts with a meeting template or sensitivity label.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 35,
-      "where": "Governance controls: paragraph after table",
-      "type": "applicability",
-      "claim": "A sensitivity label preventing clipboard copying overrides the Teams admin policy.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/manage-chat-sensitive-meetings",
-      "quote": "Meetings with a sensitivity label that prevents copying chat content to the clipboard override the Teams admin policy.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 36,
-      "where": "Governance controls: paragraph after table",
-      "type": "applicability",
-      "claim": "The prevent-copy meeting option currently applies only to live captions, transcript and recap content inside Teams.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/manage-chat-sensitive-meetings",
-      "quote": "Currently, prevent copy meeting option only applies to live captions, transcript and recap content inside of Teams.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 37,
-      "where": "controls[3]; Risk assessment; Governance controls",
-      "type": "absence",
-      "claim": "No admin UI or API is documented for caption scrolling, transcript panel auto-open or the switch-to-captions banner.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: 'Teams live captions scrolling transcript panel auto open banner admin setting PowerShell Set-CsTeamsMeetingPolicy'; read transcription/captions, sensitive-chat and release notes; searched meeting-policy reference for scroll, panel and banner.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 38,
-      "where": "controls[2].note; Why it matters; Risk assessment; Governance controls; Open questions",
-      "type": "absence",
-      "claim": "Microsoft has not identified whether the roadmap's copy-disabled default is the existing organizer option.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: 'Teams live captions scrollable copying disabled default transcript panel automatically banner admin policy 495454'; read meeting-transcription-captions, manage-chat-sensitive-meetings and Set-CsTeamsMeetingPolicy. None identifies the roadmap default with the organizer option.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 39,
-      "where": "front matter: licensing.model and notes; Cost and licensing; rationale: cost",
-      "type": "licensing",
-      "claim": "These meeting-experience changes are classified as included within the product's Teams licensing rather than assigned a separate published entitlement.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/office365/servicedescriptions/teams-service-description",
-      "quote": "Microsoft Teams can be licensed as part of qualifying Microsoft 365 offerings or as a standalone SKU. ... | Meetings | Yes | Yes | Yes | Yes | Yes | Yes |",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 40,
       "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
       "type": "licensing",
       "claim": "The Teams service description lists Meetings in Teams Business, Enterprise, GCC, GCC High, DoD and Education plans.",
@@ -471,10 +190,21 @@
       "fix": null
     },
     {
-      "n": 41,
-      "where": "Cost and licensing: Related Premium features; Open questions",
+      "n": 16,
+      "where": "front matter: licensing.notes; Cost and licensing",
+      "type": "absence",
+      "claim": "Microsoft has not published a licensing statement specific to the four roadmap changes.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Teams copying captions disabled default 495454 Teams Premium license'; read Teams service description, Plan for Teams meetings, transcription/captions guidance and Teams Premium licensing excerpts; none identifies separate licensing for these four updates.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 17,
+      "where": "Cost and licensing; Open questions",
       "type": "licensing",
-      "claim": "Plan for Teams meetings labels prevention of copying or forwarding chat, captions and transcripts as Teams Premium.",
+      "claim": "Plan for Teams meetings labels the organiser option preventing copying or forwarding chat, captions and transcripts as Teams Premium.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/plan-meetings",
       "quote": "Prevent copying or forwarding chat, captions, and transcripts (Teams Premium)",
@@ -482,8 +212,8 @@
       "fix": null
     },
     {
-      "n": 42,
-      "where": "Cost and licensing: Related Premium features",
+      "n": 18,
+      "where": "Cost and licensing",
       "type": "licensing",
       "claim": "Plan for Teams meetings labels live translated captions as Teams Premium.",
       "status": "supported",
@@ -493,47 +223,311 @@
       "fix": null
     },
     {
-      "n": 43,
-      "where": "front matter: licensing.notes; Cost and licensing: Not yet published",
+      "n": 19,
+      "where": "Cost and licensing; Open questions",
       "type": "absence",
-      "claim": "No licence statement specific to the four roadmap changes has been published.",
+      "claim": "Microsoft has not said whether the roadmap's new copy default depends on Teams Premium.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: 'Teams live captions usability privacy improvements license scrolling copying 495454'; read plan-meetings, Teams service description and transcription/captions; reviewed Teams Premium licensing comparison excerpt.",
+      "quote": "Searched: 'Teams copying captions disabled default 495454 Teams Premium license' and 'Teams copying captions default'; read Plan for Teams meetings and Premium licensing excerpts. They license the organiser restriction, not the roadmap default.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 20,
+      "where": "controls[0].ui; Governance controls",
+      "type": "admin-path",
+      "claim": "The live-caption control is at Teams admin center > Meetings > Meeting policies > policy > Live captions.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/meeting-transcription-captions",
+      "quote": "go to Meetings > Meeting policies. ... Select the policy that you want to edit ... From the drop-down for Live captions, select Not enabled, but users can enable(default value) or Off.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 21,
+      "where": "controls[0].api; Governance controls",
+      "type": "command",
+      "claim": "Set-CsTeamsMeetingPolicy -Identity <policy name> -LiveCaptionsEnabledType Disabled turns off live captions for users assigned the policy.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/meeting-transcription-captions",
+      "quote": "To turn off live captions for users with this policy, run the following script:\nSet-CsTeamsMeetingPolicy -Identity <policy name> -LiveCaptionsEnabledType Disabled",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 22,
+      "where": "controls[0].scope; Why it matters; Scope; Governance controls",
+      "type": "applicability",
+      "claim": "Live captions are controlled per user and the policy determines whether the user can turn them on.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/meeting-transcription-captions",
+      "quote": "This setting is a per-user policy and applies during a meeting. This setting controls whether the Turn on live captions option is available for the user",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 23,
+      "where": "controls[0].note; Why it matters; Scope",
+      "type": "default",
+      "claim": "The default Live captions policy is Not enabled, but users can enable (DisabledUserOverride), with captions initially off.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/meeting-transcription-captions",
+      "quote": "Not enabled, but users can enable | DisabledUserOverride | This value is the default setting. Live captions are off by default, but users with this assigned policy can turn on live captions during meetings or events.",
+      "severity": "minor",
+      "fix": "After the Scope sentence giving the default, add: \"Microsoft's accessibility guide instead places Live captions under Recording & transcription and calls the option 'Off, but organizers and co-organizers can turn them on'; the two Learn pages use different labels (https://learn.microsoft.com/microsoftteams/accessibility-guide-admin).\" Keep the path and default supported by the cited transcription and captions page."
+    },
+    {
+      "n": 24,
+      "where": "controls[0].note; Governance guidance",
+      "type": "applicability",
+      "claim": "Setting Live captions to Off prevents assigned users from using meeting captions, rather than configuring the changed caption experience.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/meeting-transcription-captions",
+      "quote": "| Off | Disabled | Users with this assigned policy can't use live captions in meetings or events. |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 25,
+      "where": "Why it matters; Risk assessment; Governance guidance",
+      "type": "behaviour",
+      "claim": "Teams does not save live captions.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/meeting-transcription-captions",
+      "quote": "Live captions provide real-time subtitles during the meeting, but Teams doesn't save captions.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 26,
+      "where": "controls[1].ui; Scope; Governance controls",
+      "type": "admin-path",
+      "claim": "The Transcription setting is at Teams admin center > Meetings > Meeting policies > policy > Transcription.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/meeting-transcription-captions",
+      "quote": "go to Meetings > Meeting policies. ... Select the policy that you want to edit or create a new one. ... Toggle Transcription On or Off.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 27,
+      "where": "controls[1].api; Governance controls",
+      "type": "command",
+      "claim": "Set-CsTeamsMeetingPolicy -Identity <policy name> -AllowTranscription $true permits transcription under the policy.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/meeting-transcription-captions",
+      "quote": "To allow specific users in your organization to transcribe, run the following commands: ... Set-CsTeamsMeetingPolicy -Identity \"Your Policy Name\" -AllowTranscription $true",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 28,
+      "where": "controls[1].scope and note; Risk assessment; Governance controls",
+      "type": "applicability",
+      "claim": "Transcription is a per-organiser and per-user policy setting that controls whether meeting transcripts can be created.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/meeting-transcription-captions",
+      "quote": "Transcription is both a per-organizer and per-user policy setting. For meetings and events to include transcripts, the organizer must have this setting turned on. The user who starts the recording or transcript must also have this setting turned on.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 29,
+      "where": "controls[1].note",
+      "type": "default",
+      "claim": "Transcription is On by default for new meeting policies.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/meeting-transcription-captions",
+      "quote": "Toggle Transcription On or Off. This setting is On by default for new policies.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 30,
+      "where": "Risk assessment: Data exposure",
+      "type": "behaviour",
+      "claim": "Transcripts are stored with meeting recordings in OneDrive and SharePoint.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/meeting-transcription-captions",
+      "quote": "Transcripts are stored together with meeting recordings in OneDrive and SharePoint storage.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 31,
+      "where": "Governance guidance: At rollout",
+      "type": "behaviour",
+      "claim": "A meeting transcript can provide text for users to consult after the meeting.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/meeting-transcription-captions",
+      "quote": "Participants can view the transcript after the meeting along with timestamps and speaker attribution.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 32,
+      "where": "controls[2].ui; Governance controls; Governance guidance",
+      "type": "admin-path",
+      "claim": "The organiser copy restriction is at Teams admin center > Meetings > Meeting policies > policy > Content sharing > Organizer can restrict participants from copying or forwarding meeting chat messages, live captions, and transcripts.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/manage-chat-sensitive-meetings",
+      "quote": "expand Meetings, and then select Meeting policies. ... Choose the policy ... In the Content sharing section, set Organizer can restrict participants from copying or forwarding meeting chat messages, live captions, and transcripts to Off",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 33,
+      "where": "controls[2].scope and note",
+      "type": "default",
+      "claim": "The per-organiser policy allowing organisers to restrict copying is On by default.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/manage-chat-sensitive-meetings",
+      "quote": "By default, this per-organizer setting is set On.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 34,
+      "where": "Governance controls; controls[2].governs",
+      "type": "applicability",
+      "claim": "The admin policy allows or prevents organisers from using the copy restriction but cannot itself enforce its use.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/manage-chat-sensitive-meetings",
+      "quote": "You can use the Teams admin policy to allow or prevent meeting organizers from using the Organizer can restrict participants from copying or forwarding meeting chat messages, live captions, and transcripts feature, but can't enforce the use of the feature.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 35,
+      "where": "Governance controls",
+      "type": "applicability",
+      "claim": "Meeting templates can require organisers to prevent copying or forwarding chat, captions and transcripts.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/manage-chat-sensitive-meetings",
+      "quote": "You can require organizers to prevent copying or forwarding of chat messages, live captions, and transcripts with a meeting template or sensitivity label.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 36,
+      "where": "Governance controls",
+      "type": "applicability",
+      "claim": "Sensitivity labels can require organisers to prevent copying or forwarding chat, captions and transcripts.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/manage-chat-sensitive-meetings",
+      "quote": "You can require organizers to prevent copying or forwarding of chat messages, live captions, and transcripts with a meeting template or sensitivity label.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 37,
+      "where": "Governance controls",
+      "type": "applicability",
+      "claim": "A meeting sensitivity label that prevents copying chat content overrides the Teams admin policy.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/manage-chat-sensitive-meetings",
+      "quote": "Meetings with a sensitivity label that prevents copying chat content to the clipboard override the Teams admin policy.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 38,
+      "where": "Governance controls",
+      "type": "applicability",
+      "claim": "The prevent-copy meeting option currently applies only to live captions, transcript and recap content inside Teams.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/manage-chat-sensitive-meetings",
+      "quote": "Currently, prevent copy meeting option only applies to live captions, transcript and recap content inside of Teams.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 39,
+      "where": "controls[2].note",
+      "type": "command",
+      "claim": "The Set-CsTeamsMeetingPolicy reference describes CopyRestriction in terms of meeting chat messages, not captions or transcripts.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmeetingpolicy",
+      "quote": "This parameter enables a setting that controls a meeting option which allows users to disable right-click or Ctrl+C to copy, Copy link, Forward message, and Share to Outlook for meeting chat messages.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 40,
+      "where": "controls[2].api",
+      "type": "absence",
+      "claim": "No automation is established in the documentation for this organiser option's caption and transcript restrictions.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Teams live captions transcripts prevent copying PowerShell CopyRestriction Graph meeting policy' and 'Set-CsTeamsMeetingPolicy copy captions CopyRestriction'; read sensitive-meetings guidance and searched the full cmdlet reference. CopyRestriction describes chat messages only.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 41,
+      "where": "controls[3].ui and api; Risk assessment; Governance controls; controls[0..1].note",
+      "type": "absence",
+      "claim": "Microsoft Learn documents no administrative setting for caption scrolling, transcript-panel auto-opening or the switch-to-captions banner.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Teams caption scrolling transcript panel automatically open banner admin policy setting', 'Teams caption scroll policy', 'Teams transcript panel banner', 'Teams transcript panel automatically policy'; read transcription/captions guidance and searched Set-CsTeamsMeetingPolicy.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 42,
+      "where": "Why it matters; Risk assessment; controls[2].note; Governance controls; Open questions",
+      "type": "absence",
+      "claim": "Microsoft has not explained whether the roadmap's caption-copy default is the existing organiser restriction or a separate behaviour.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Teams copying captions default' and 'Teams copying captions disabled default 495454 Teams Premium license'; read sensitive-meetings and transcription/captions guidance and Premium licensing excerpts. None connects the organiser restriction to the roadmap default.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 43,
+      "where": "Risk assessment: Security & identity; rationale: risk",
+      "type": "record",
+      "claim": "The roadmap item describes caption and transcript presentation changes rather than new sign-in, permissions, identity or data access.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Live captions are now scrollable ... copying captions is disabled by default ... the live transcript panel won’t open automatically ... a banner suggesting they switch to live captions",
       "severity": null,
       "fix": null
     },
     {
       "n": 44,
-      "where": "Cost and licensing: Related Premium features; Open questions",
-      "type": "absence",
-      "claim": "Microsoft has not said whether the new copy-disabled default depends on Teams Premium.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: 'Teams scrollable live captions transcript panel banner license Teams Premium copying disabled default'; read plan-meetings, manage-chat-sensitive-meetings and Premium licensing excerpt. No explicit mapping to the roadmap default.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 45,
       "where": "Scope: Clouds; Open questions",
       "type": "availability",
-      "claim": "The accessibility guide names Commercial and GCC for live captions, unlike the roadmap's additional GCC High and DoD entries.",
+      "claim": "The accessibility guide names Commercial and GCC for live-caption meetings, differing from the roadmap's inclusion of GCC High and DoD.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/accessibility-guide-admin",
       "quote": "Live captions are available for meetings held in Commercial, and the U.S. Government Community Cloud (GCC) organizations.",
       "severity": null,
       "fix": null
+    },
+    {
+      "n": 45,
+      "where": "Scope: Platforms; Open questions",
+      "type": "record",
+      "claim": "The roadmap record does not list web, mobile or Teams Rooms.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"platforms\": [\"Desktop\", \"Mac\"]",
+      "severity": null,
+      "fix": null
     }
   ],
   "precheck": {
-    "at": "2026-12-03T14:17:19.805Z",
+    "at": "2026-12-03T20:08:32.540Z",
     "summary": {
       "links": 8,
       "unreachable": 0,
       "uiPaths": 3,
       "uiPathsWithMissingWords": 0,
-      "apiCalls": 3,
+      "apiCalls": 2,
       "apiCallsNotOnPage": 0,
       "roadmapDrift": 0
     },
@@ -637,18 +631,16 @@
           "Organizer can restrict participants from copying or forwarding meeting chat messages, live captions, and transcripts"
         ],
         "missing": []
-      },
-      {
-        "index": 2,
-        "side": "api",
-        "governs": "Whether organisers can restrict participants from copying or forwarding chat, live captions and transcripts",
-        "docs": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmeetingpolicy",
-        "reachable": true,
-        "token": "Set-CsTeamsMeetingPolicy",
-        "found": true
       }
     ],
     "roadmapDrift": []
   },
-  "history": []
+  "history": [
+    {
+      "date": "2026-12-03",
+      "status": "held",
+      "version": 1,
+      "model": "gpt-6.1-sol"
+    }
+  ]
 }

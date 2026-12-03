@@ -86,26 +86,30 @@ changes:
     note: "New briefing on the planned AI-powered Initialize-Places onboarding script, with the Places Administrator role and building visibility controls."
   - date: "2026-12-03"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 3 of 76 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 1
+  - date: "2026-12-03"
+    note: "Corrected the Option 3 description (the exported script configures the directory when run) and narrowed statements about when the Places Directory changes; removed an unsupported room-list checklist step."
+  - date: "2026-12-03"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 80 statements not yet confirmed"
+version: 2
 verification:
-  status: "held"
+  status: "verified-with-gaps"
   date: "2026-12-03"
-  version: 1
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 76
-  confirmed: 73
+  claims: 80
+  confirmed: 80
   unconfirmed: 0
-  contradicted: 3
-  attempts: 1
-  hash: "84c173dcb2b17a996a9a70ba8a030dea"
+  contradicted: 0
+  attempts: 0
+  hash: "3bdee7adfa738211db25e835fe70c4f4"
 ---
 
 ## What's changing
 
 Microsoft plans a "new and improved AI-powered" version of the `Initialize-Places` PowerShell script for onboarding an organisation's rooms and workspaces to the Places Directory, the hierarchy of buildings, floors, sections, rooms and desks that Microsoft Places depends on.
 
-The `Initialize-Places` cmdlet is already documented on Microsoft Learn. It parses existing rooms and workspaces in the tenant and infers building, floor and section names, and the administrator reviews and edits them before anything is created. It runs in three options: Option 1 exports a suggested mapping file, *ResourceAccountsMapped.csv*, with a Confidence column for the inferred names; Option 2 imports the reviewed CSV and creates the hierarchy; Option 3 exports a script, *PlacesOnboardingScript.ps1*, that the administrator runs manually and which creates nothing itself. Option 1 includes only rooms and workspaces in Exchange Online that are associated with a room list and not yet parented to a floor or section. Microsoft Learn does not describe an AI component in the cmdlet at the time of writing (December 2026), so what the AI changes is known only from the roadmap description.
+The `Initialize-Places` cmdlet is already documented on Microsoft Learn. It parses existing rooms and workspaces in the tenant and infers building, floor and section names, and the administrator reviews and edits them before anything is created. It runs in three options: Option 1 exports a suggested mapping file, *ResourceAccountsMapped.csv*, with a Confidence column for the inferred names; Option 2 imports the reviewed CSV and creates the hierarchy; Option 3 exports *PlacesOnboardingScript.ps1* without changing the directory; the administrator must run that script manually to configure the directory. Option 1 includes only rooms and workspaces in Exchange Online that are associated with a room list and not yet parented to a floor or section. Microsoft Learn does not describe an AI component in the cmdlet at the time of writing (December 2026), so what the AI changes is known only from the roadmap description.
 
 The roadmap item is **In development**, with a target of **December CY2025**, for General Availability in the Worldwide (Standard Multi-Tenant) cloud on the Developer platform. The target has passed while the status is unchanged.
 
@@ -113,7 +117,7 @@ The roadmap item is **In development**, with a target of **December CY2025**, fo
 
 The hierarchy this cmdlet builds is the foundation for most of Places: Microsoft's configuration page says it enables workplace presence, building-based location, desk booking, room discovery, space analytics and wayfinding. Better inference means less hand-editing of the CSV, but a wrong building or floor name, once imported, is what users see. The Initialize-Places page says spelling differences across CSV files create additional buildings, floors or sections.
 
-Nothing happens until an administrator runs the cmdlet and imports a file. Two Microsoft pages differ on what users then see: the Initialize-Places page says uploading a CSV makes building names visible in Work plans and workplace presence, while the buildings configuration page says buildings are not visible by default and are turned on with `Set-PlacesSettings -EnableBuildings`. Treat building visibility as a setting to check, not an assumption.
+In the documented Initialize-Places workflow, Option 2 imports the reviewed CSV; alternatively, an administrator can execute the script exported by Option 3. Two Microsoft pages differ on what users then see: the Initialize-Places page says uploading a CSV makes building names visible in Work plans and workplace presence, while the buildings configuration page says buildings are not visible by default and are turned on with `Set-PlacesSettings -EnableBuildings`. Treat building visibility as a setting to check, not an assumption.
 
 ## Risk assessment
 
@@ -148,7 +152,6 @@ The same page says AI-driven features such as Copilot room booking require a Mic
 
 ### Before rollout
 - Assign the Places Administrator role to the people who will run the import, rather than Global Administrator or Exchange Administrator, which Microsoft recommends using only in exceptional cases.
-- Check room list membership in Exchange Online, since Option 1 skips rooms in no room list and leaves the building blank for rooms in two or more.
 - Check the current `-EnableBuildings` value with `Get-PlacesSettings -ReadFromPrimary`, and decide whether users should see buildings straight after import.
 - Ask Microsoft what data the AI-powered inference sends and where it is processed before running it on production room data.
 
@@ -187,18 +190,14 @@ The cmdlet itself has no documented switch: it runs only when an administrator w
 - With the December CY2025 target passed, when will the roadmap item move from In development? Watch the roadmap item and Message center.
 
 <!-- rationale
-risk: Low. It is a cmdlet an administrator runs, and the Places Directory changes only when that administrator imports a reviewed CSV file; what the AI step processes is not yet documented.
+risk: Low. It is a cmdlet an administrator runs, and the documented Initialize-Places workflow lets that administrator review inferred names before using Option 2 or manually executing the script exported by Option 3; what the AI step processes is not yet documented.
 cost: Low. Places management through PowerShell is a Core Places feature in the listed Microsoft 365 plans; the cost shown is admin time. Whether the AI-powered version needs a Microsoft Copilot licence is not yet published.
 impact: Low. Places administrators use the cmdlet; users notice only the buildings and floors it creates, in Work plans and workplace presence.
 -->
 
-<!-- verifier-findings (2026-12-03, held; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-03, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] What's changing: sentence describing Option 3 / behaviour: PlacesOnboardingScript.ps1 is run manually and creates nothing itself. | Found: You need to manually execute the PowerShell script to configure your Places Directory. | Fix: Replace the Option 3 clause with: 'Option 3 exports PlacesOnboardingScript.ps1 without changing the directory; the administrator must run that script manually to configure the directory.' The no-creation statement applies to exporting the script, not to executing it. | Source: https://learn.microsoft.com/microsoft-365/places/powershell/initialize-places
-- [contradicted, blocker] Why it matters: Nothing happens; rationale: risk / behaviour: Nothing changes in the Places Directory until an administrator runs the cmdlet and imports a reviewed CSV. | Found: Starting July 28, 2026, for tenants that haven't built any places hierarchy, Microsoft Places will automatically generate the hierarchy based on the building and floor metadata configured on room mailboxes | Fix: Replace 'Nothing happens until an administrator runs the cmdlet and imports a file' with 'In the documented Initialize-Places workflow, Option 2 imports the reviewed CSV; alternatively, an administrator can execute the script exported by Option 3.' Replace the risk rationale's 'the Places Directory changes only when that administrator imports a reviewed CSV file' with 'the documented Initialize-Places workflow lets that administrator review inferred names before using Option 2 or manually executing the script exported by Option 3'. These narrower statements do not promise that all directory changes require this workflow. | Source: https://learn.microsoft.com/microsoft-365/places/get-started/quick-setup-buildings-floors
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[0].ui; Governance controls table / admin-path: The Microsoft 365 admin center path for assigning Places Administrator is Roles > Role assignments > Exchange > Places Administrator > Assigned. | Found: Go to Roles > Role assignments. Under the Exchange tab, select Places Administrator, then go to the Assigned tab. Add users to the role. | Fix: The printed path reaches the correct tab but stops before assigning a user. Extend it to 'Roles > Role assignments > Exchange > Places Administrator > Assigned > Add users', following the cited page's instruction to add users to the role. | Source: https://learn.microsoft.com/microsoft-365/places/day-to-day-admin/enable-others-as-places-admins
-- [supported, minor] controls[0].api; Governance controls table / command: POST /v1.0/roleManagement/directory/roleAssignments creates a directory role assignment. | Found: POST https://graph.microsoft.com/v1.0/roleManagement/directory/roleAssignments; "roleDefinitionId": "c2cf284d-6c41-4e6b-afac-4b80928c9034", "principalId": "f8ca5a85-489a-49a0-b555-0a6d81e56f0d", "directoryScopeId": "/" | Fix: Keep the call unchanged and append to the row note: 'The request body uses roleDefinitionId for the Places Administrator role, principalId for the assignee, and directoryScopeId set to / for tenant-wide scope.' | Source: https://learn.microsoft.com/graph/api/rbacapplication-post-roleassignments?view=graph-rest-1.0
-- [contradicted, minor] Governance guidance: Before rollout; Governance controls table / consistency: The checklist tells administrators to check room list membership, but the controls table has no corresponding row. | Found: Check room list membership in Exchange Online ... Table rows: Who can upload Places directory data in bulk (Places Administrator role); Whether users see buildings in Work plans, Workplace presence and Places finder. | Fix: The checklist step 'Check room list membership in Exchange Online' has no controls-table row. Remove that checklist instruction; the existing room-list behavior descriptions can remain.
+- [supported, minor] controls[0].ui; Scope: Roles; Governance controls table / admin-path: The Microsoft 365 admin center route is Roles > Role assignments > Exchange > Places Administrator > Assigned. | Found: Go to Roles > Role assignments. 2. Under the Exchange tab, select Places Administrator, then go to the Assigned tab. 3. Add users to the role. | Fix: The route stops on the correct tab. Extend controls[0].ui.path and its rendered counterpart to 'Roles > Role assignments > Exchange > Places Administrator > Assigned > Add users', following https://learn.microsoft.com/microsoft-365/places/day-to-day-admin/enable-others-as-places-admins. | Source: https://learn.microsoft.com/microsoft-365/places/day-to-day-admin/enable-others-as-places-admins
+- [supported, minor] controls[0].api; Scope: Roles; Governance controls table / command: POST /v1.0/roleManagement/directory/roleAssignments creates a directory role assignment for granting Places Administrator. | Found: POST https://graph.microsoft.com/v1.0/roleManagement/directory/roleAssignments Content-type: application/json { "@odata.type": "#microsoft.graph.unifiedRoleAssignment", "roleDefinitionId": "c2cf284d-6c41-4e6b-afac-4b80928c9034", | Fix: Keep the call unchanged. Append to controls[0].note and the rendered note: 'The request body uses roleDefinitionId for the Places Administrator role, principalId for the assignee, and directoryScopeId set to / for tenant-wide scope.' These properties are documented at https://learn.microsoft.com/graph/api/rbacapplication-post-roleassignments?view=graph-rest-1.0. | Source: https://learn.microsoft.com/graph/api/rbacapplication-post-roleassignments?view=graph-rest-1.0
 -->

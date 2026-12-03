@@ -2,27 +2,33 @@
   "slug": "microsoft-viva-engage-event-broadcast-meetings-and-custom-events-with-moderated-feed-annoy",
   "roadmapId": 537280,
   "title": "Viva Engage: broadcast, meeting-based and custom events with moderated questions and anonymous posting",
-  "status": "verified-with-gaps",
-  "date": "2026-11-26",
-  "version": 2,
+  "status": "held",
+  "date": "2026-12-03",
+  "version": 3,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
-  "attempts": 0,
+  "attempts": 1,
   "standard": "8d9ea11d6387",
   "writerStandard": "09a7e0bf2292",
-  "verifierVerdict": "pass",
+  "verifierVerdict": "hold",
   "notes": [],
-  "hold": null,
-  "counts": {
-    "claims": 79,
-    "confirmed": 79,
-    "unconfirmed": 0,
-    "contradicted": 0,
-    "blocker": 0,
-    "major": 0,
-    "minor": 1
+  "hold": {
+    "reason": "failed",
+    "since": "2026-12-03",
+    "reasons": [
+      "7 blocking findings (claims 38, 49, 56, 57, 58, 59, 70)"
+    ]
   },
-  "summary": "The briefing correctly reports the December 7 legacy event creation deadline and the documented Teams controls, without presenting them as confirmed Engage controls. The updated setup requirements still support its Core licensing statements. One minor qualification remains: the Teams events PowerShell reference labels the policy as preview.",
+  "counts": {
+    "claims": 74,
+    "confirmed": 67,
+    "unconfirmed": 0,
+    "contradicted": 7,
+    "blocker": 7,
+    "major": 0,
+    "minor": 5
+  },
+  "summary": "Hold: Microsoft Support documents Engage event governance and compliance that the briefing presents as unknown. It also links Engage broadcast capacity to Teams licensing and paid capacity packs, so the blanket statements that licensing is unpublished and costs are only indirect need narrowing. The legacy event creation deadline and the four control paths and commands are supported.",
   "claims": [
     {
       "n": 1,
@@ -31,12 +37,23 @@
       "claim": "The roadmap item is Launched.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"status\": \"Launched\"",
+      "quote": "\"status\": \"Launched\", \"statusKey\": \"launched\"",
       "severity": null,
       "fix": null
     },
     {
       "n": 2,
+      "where": "front matter: releasePhase; What's changing; Scope",
+      "type": "record",
+      "claim": "The release phase is General Availability.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"releasePhase\": [\"General Availability\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 3,
       "where": "front matter: targetDate; What's changing",
       "type": "record",
       "claim": "The roadmap target is April CY2026.",
@@ -47,10 +64,32 @@
       "fix": null
     },
     {
-      "n": 3,
+      "n": 4,
+      "where": "front matter: clouds; What's changing; Scope",
+      "type": "record",
+      "claim": "Worldwide (Standard Multi-Tenant) is the only cloud listed in the record.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 5,
+      "where": "front matter: platforms; What's changing; Scope",
+      "type": "record",
+      "claim": "The listed platforms are Android, iOS and Web.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"platforms\": [\"Android\", \"iOS\", \"Web\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 6,
       "where": "front matter: previewDate",
       "type": "record",
-      "claim": "The record gives no preview date.",
+      "claim": "The roadmap record specifies no preview date.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"previewDate\": null",
@@ -58,73 +97,18 @@
       "fix": null
     },
     {
-      "n": 4,
-      "where": "front matter: releasePhase; What's changing; Scope",
-      "type": "record",
-      "claim": "The release phase is General Availability.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"releasePhase\": [\n    \"General Availability\"\n  ]",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 5,
-      "where": "front matter: clouds; What's changing; Scope",
-      "type": "record",
-      "claim": "Worldwide (Standard Multi-Tenant) is the only cloud listed in the record.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"clouds\": [\n    \"Worldwide (Standard Multi-Tenant)\"\n  ]",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 6,
-      "where": "front matter: platforms; What's changing; Scope",
-      "type": "record",
-      "claim": "Android is a listed platform.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"platforms\": [\n    \"Android\",\n    \"iOS\",\n    \"Web\"\n  ]",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 7,
-      "where": "front matter: platforms; What's changing; Scope",
+      "where": "front matter: products",
       "type": "record",
-      "claim": "iOS is a listed platform.",
+      "claim": "The roadmap product is Microsoft Viva.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"platforms\": [\n    \"Android\",\n    \"iOS\",\n    \"Web\"\n  ]",
+      "quote": "\"products\": [\"Microsoft Viva\"]",
       "severity": null,
       "fix": null
     },
     {
       "n": 8,
-      "where": "front matter: platforms; What's changing; Scope",
-      "type": "record",
-      "claim": "Web is a listed platform.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"platforms\": [\n    \"Android\",\n    \"iOS\",\n    \"Web\"\n  ]",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 9,
-      "where": "front matter: products",
-      "type": "record",
-      "claim": "The roadmap lists Microsoft Viva as the product.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"products\": [\n    \"Microsoft Viva\"\n  ]",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 10,
       "where": "front matter: roadmapModified",
       "type": "record",
       "claim": "The roadmap modification timestamp is 2026-05-18T22:30:51.",
@@ -135,10 +119,10 @@
       "fix": null
     },
     {
-      "n": 11,
+      "n": 9,
       "where": "title; summary; What's changing; rationale: risk",
       "type": "record",
-      "claim": "The roadmap adds Broadcast for large-scale produced events.",
+      "claim": "The item adds Broadcast for large-scale produced events.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "Enhancing the Engage Events experience with additional capabilities such as Broadcast for large scale produced events",
@@ -146,10 +130,10 @@
       "fix": null
     },
     {
-      "n": 12,
+      "n": 10,
       "where": "title; summary; What's changing",
       "type": "record",
-      "claim": "The roadmap adds meeting-based events.",
+      "claim": "The item adds meeting-based events.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "Meetings based Events.",
@@ -157,10 +141,10 @@
       "fix": null
     },
     {
-      "n": 13,
+      "n": 11,
       "where": "title; summary; What's changing",
       "type": "record",
-      "claim": "The roadmap includes custom events.",
+      "claim": "The roadmap item includes custom events.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "Microsoft Viva: Engage Event Broadcast, Meetings and custom events with moderated feed, annoynmous posting on web & mobile",
@@ -168,10 +152,10 @@
       "fix": null
     },
     {
-      "n": 14,
+      "n": 12,
       "where": "title; summary; What's changing; rationale: impact",
       "type": "record",
-      "claim": "Organisers receive support for moderating posted questions.",
+      "claim": "Organisers gain support for moderating posted questions and conversations.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "Organizers will have additional support for moderating the posted questions and conversations",
@@ -179,19 +163,8 @@
       "fix": null
     },
     {
-      "n": 15,
-      "where": "What's changing",
-      "type": "record",
-      "claim": "Organisers receive support for moderating posted conversations.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "Organizers will have additional support for moderating the posted questions and conversations",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 16,
-      "where": "title; summary; What's changing; Why it matters; rationales",
+      "n": 13,
+      "where": "title; summary; What's changing; rationales: risk and impact",
       "type": "record",
       "claim": "Attendees can post questions anonymously.",
       "status": "supported",
@@ -201,10 +174,10 @@
       "fix": null
     },
     {
-      "n": 17,
+      "n": 14,
       "where": "What's changing",
       "type": "record",
-      "claim": "An Events landing page gives attendees and organisers one place for the Before, During and After experience.",
+      "claim": "An Events landing page unifies the Before, During and After experience for attendees and organisers.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "An Events Landing page allows for attendees and organizers to have one place for the contiguous events experience of \"Before\", \"During\" and \"After\"",
@@ -212,21 +185,21 @@
       "fix": null
     },
     {
-      "n": 18,
-      "where": "What's changing / documentation gap",
+      "n": 15,
+      "where": "What's changing: Learn documentation absence",
       "type": "absence",
-      "claim": "Learn has no page describing the new broadcast, meeting-based and custom event capabilities together at the time of writing.",
+      "claim": "Microsoft Learn has no dedicated page describing the new broadcast, meeting and custom event capabilities.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: \"Engage events\" \"Broadcast\" \"moderation\". Read setup, service description, organize-live-event and send-calendar-invites; none describes this new capability set.",
+      "quote": "Searched: Viva Engage events broadcast meeting custom moderated anonymous licensing Teams policy enable disable default; \"Engage events\" \"moderation\" \"anonymous\". Read setup, service description, organize-live-event and send-calendar-invites; detailed new-event guides found on Microsoft Support.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 19,
-      "where": "What's changing / service description",
+      "n": 16,
+      "where": "What's changing: service description retirement date",
       "type": "date",
-      "claim": "The Viva Engage service description says live events powered by Teams Live Events retire effective April 15, 2026.",
+      "claim": "The service description says Engage retires live events powered by Teams Live Events effective April 15, 2026.",
       "status": "supported",
       "source": "https://learn.microsoft.com/office365/servicedescriptions/viva-engage-service-description/viva-engage-service-description",
       "quote": "Engage will retire live events powered by Teams Live Events effective April 15, 2026.",
@@ -234,10 +207,10 @@
       "fix": null
     },
     {
-      "n": 20,
-      "where": "What's changing / service description",
+      "n": 17,
+      "where": "What's changing: service description support window",
       "type": "date",
-      "claim": "That service description says already scheduled live events remain supported through February 28, 2027.",
+      "claim": "The service description supports already scheduled live events through February 28, 2027.",
       "status": "supported",
       "source": "https://learn.microsoft.com/office365/servicedescriptions/viva-engage-service-description/viva-engage-service-description",
       "quote": "Existing live events already scheduled will continue to be supported through February 28, 2027.",
@@ -245,30 +218,30 @@
       "fix": null
     },
     {
-      "n": 21,
-      "where": "What's changing / service description",
+      "n": 18,
+      "where": "What's changing: service description migration recommendation",
       "type": "behaviour",
-      "claim": "The service description encourages transition to Engage events powered by Teams town hall.",
+      "claim": "The service description encourages migration to Engage events powered by Teams town hall.",
       "status": "supported",
       "source": "https://learn.microsoft.com/office365/servicedescriptions/viva-engage-service-description/viva-engage-service-description",
-      "quote": "We encourage customers to transition to events in Engage powered by Teams town hall, which offer an improved experience for large-scale digital and hybrid events.",
+      "quote": "We encourage customers to transition to events in Engage powered by Teams town hall",
       "severity": null,
       "fix": null
     },
     {
-      "n": 22,
-      "where": "What's changing / MC1552394",
+      "n": 19,
+      "where": "What's changing: MC1552394 publication",
       "type": "record",
       "claim": "MC1552394 was published on 13 November 2026.",
       "status": "supported",
       "source": "Message Center post MC1552394",
-      "quote": "Published 2026-11-13; last updated 2026-11-23",
+      "quote": "Published 2026-11-13",
       "severity": null,
       "fix": null
     },
     {
-      "n": 23,
-      "where": "What's changing / MC1552394",
+      "n": 20,
+      "where": "What's changing: MC1552394 update",
       "type": "record",
       "claim": "MC1552394 was updated on 23 November 2026.",
       "status": "supported",
@@ -278,10 +251,10 @@
       "fix": null
     },
     {
-      "n": 24,
-      "where": "summary; What's changing; Why it matters; Risk assessment; rationales",
+      "n": 21,
+      "where": "summary; What's changing; Why it matters; Risk assessment; Governance guidance; rationales",
       "type": "record",
-      "claim": "The legacy live event creation option in Viva Engage is removed on December 7, 2026.",
+      "claim": "The legacy live event creation option in Engage is removed on December 7, 2026.",
       "status": "supported",
       "source": "Message Center post MC1552394",
       "quote": "December 7, 2026: The legacy live event creation option is removed from Engage.",
@@ -289,10 +262,10 @@
       "fix": null
     },
     {
-      "n": 25,
-      "where": "What's changing / legacy link",
+      "n": 22,
+      "where": "What's changing: legacy option label",
       "type": "record",
-      "claim": "The retired option appears as the link 'Want to schedule an event with the legacy live event feature? Click here.'",
+      "claim": "The legacy option appears as the link 'Want to schedule an event with the legacy live event feature? Click here.'",
       "status": "supported",
       "source": "Message Center post MC1552394",
       "quote": "the legacy option, which appears as the link \"Want to schedule an event with the legacy live event feature? Click here.\"",
@@ -300,8 +273,8 @@
       "fix": null
     },
     {
-      "n": 26,
-      "where": "What's changing; Governance guidance / Before rollout",
+      "n": 23,
+      "where": "What's changing; Governance guidance: Before rollout",
       "type": "record",
       "claim": "Previously scheduled legacy events run as planned.",
       "status": "supported",
@@ -311,10 +284,10 @@
       "fix": null
     },
     {
-      "n": 27,
-      "where": "What's changing; Governance guidance / Before rollout",
+      "n": 24,
+      "where": "What's changing; Governance guidance: Before rollout",
       "type": "record",
-      "claim": "Organisers can still create Engage events from communities and storylines.",
+      "claim": "Organisers can continue creating Engage events from communities and storylines.",
       "status": "supported",
       "source": "Message Center post MC1552394",
       "quote": "Organizers can still create all Engage event types from communities and storylines",
@@ -322,8 +295,8 @@
       "fix": null
     },
     {
-      "n": 28,
-      "where": "What's changing / Engage event types",
+      "n": 25,
+      "where": "What's changing: Broadcast events",
       "type": "record",
       "claim": "Engage Broadcast events are powered by Teams town hall.",
       "status": "supported",
@@ -333,8 +306,8 @@
       "fix": null
     },
     {
-      "n": 29,
-      "where": "What's changing / Engage event types",
+      "n": 26,
+      "where": "What's changing: Meeting events",
       "type": "record",
       "claim": "Engage Meeting events are powered by Teams webinar.",
       "status": "supported",
@@ -344,21 +317,21 @@
       "fix": null
     },
     {
-      "n": 30,
-      "where": "What's changing / Engage event types",
+      "n": 27,
+      "where": "What's changing: Async events",
       "type": "record",
-      "claim": "Async is an available Engage event type.",
+      "claim": "Async is one of the Engage event types remaining available.",
       "status": "supported",
       "source": "Message Center post MC1552394",
-      "quote": "Engage events (Broadcast, Meeting and Async) will stay available from communities and storylines",
+      "quote": "Engage events (Broadcast, Meeting and Async) will stay available",
       "severity": null,
       "fix": null
     },
     {
-      "n": 31,
-      "where": "What's changing / MC1552394",
+      "n": 28,
+      "where": "What's changing: effect on Engage events",
       "type": "record",
-      "claim": "The legacy-option retirement does not change how Engage events work.",
+      "claim": "The legacy retirement does not change how Engage events work.",
       "status": "supported",
       "source": "Message Center post MC1552394",
       "quote": "Engage events (Broadcast, Meeting and Async) will stay available from communities and storylines, with no change to how they work.",
@@ -366,32 +339,32 @@
       "fix": null
     },
     {
-      "n": 32,
-      "where": "What's changing; Governance guidance / Before rollout; front matter: action",
+      "n": 29,
+      "where": "What's changing; Governance guidance: Before rollout; front matter: action",
       "type": "record",
-      "claim": "MC1552394 gives an act-by date of 2026-12-07.",
+      "claim": "The notice sets an act-by date of 2026-12-07.",
       "status": "supported",
       "source": "Message Center post MC1552394",
-      "quote": "Act by: 2026-12-07 (11 days from today)",
+      "quote": "Act by: 2026-12-07 (4 days from today)",
       "severity": null,
       "fix": null
     },
     {
-      "n": 33,
-      "where": "Scope / affected group",
+      "n": 30,
+      "where": "Scope: affected group and service",
       "type": "record",
-      "claim": "MC1552394 affects organisers still using the legacy live event option in Microsoft Viva Engage.",
+      "claim": "MC1552394 affects Viva Engage organisers still using the legacy live event option.",
       "status": "supported",
       "source": "Message Center post MC1552394",
-      "quote": "Event organizers who still create events with the legacy live event option in Engage. - Organizers who already use Engage events won't see any change.",
+      "quote": "Event organizers who still create events with the legacy live event option in Engage. ... Microsoft Viva Engage",
       "severity": null,
       "fix": null
     },
     {
-      "n": 34,
-      "where": "Governance guidance / Before rollout",
+      "n": 31,
+      "where": "Governance guidance: Before rollout",
       "type": "record",
-      "claim": "Microsoft recommends telling legacy-option organisers about the change before December 7, 2026.",
+      "claim": "Microsoft recommends warning legacy event organisers before December 7, 2026.",
       "status": "supported",
       "source": "Message Center post MC1552394",
       "quote": "Tell organizers who use the legacy option about this change before December 7, 2026.",
@@ -399,10 +372,10 @@
       "fix": null
     },
     {
-      "n": 35,
-      "where": "summary; Governance guidance / Before rollout",
+      "n": 32,
+      "where": "summary; Why it matters; Governance guidance: Before rollout",
       "type": "record",
-      "claim": "Microsoft recommends pointing organisers to Engage events for new events.",
+      "claim": "Microsoft recommends directing organisers to Engage events for new events.",
       "status": "supported",
       "source": "Message Center post MC1552394",
       "quote": "Point organizers to Engage events for new and upcoming events.",
@@ -410,10 +383,10 @@
       "fix": null
     },
     {
-      "n": 36,
-      "where": "Governance guidance / At rollout",
+      "n": 33,
+      "where": "Governance guidance: At rollout",
       "type": "record",
-      "claim": "MC1552394 recommends updating documentation and training mentioning the legacy option.",
+      "claim": "Microsoft recommends updating documentation and training that mention the legacy option.",
       "status": "supported",
       "source": "Message Center post MC1552394",
       "quote": "Update any internal documentation, training materials or guidance that mentions the legacy live event option.",
@@ -421,65 +394,65 @@
       "fix": null
     },
     {
-      "n": 37,
-      "where": "What's changing / Teams Q&A; Governance controls",
+      "n": 34,
+      "where": "What's changing: Teams Q&A moderation",
       "type": "role",
-      "claim": "Teams event organisers can turn on Q&A moderation to review and approve questions before publication.",
+      "claim": "Teams event organisers and co-organisers can enable moderation to review and approve questions before publication.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/manage-qna-for-teams",
       "quote": "In Teams events, organizers and co-organizers can allow presenters to manage the Q&A sessions. They can also turn on moderation to review and approve questions before they appear in the Q&A feed.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 35,
+      "where": "Risk assessment: Anonymous questions; Governance controls",
+      "type": "behaviour",
+      "claim": "The organiser can enable anonymous posting in Teams Q&A.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/manage-qna-for-teams",
+      "quote": "If the meeting organizer enables anonymous posting, the questions attendees post are ingested into the organizer’s mailbox for eDiscovery.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 36,
+      "where": "What's changing: mapping Teams Q&A onto Engage feed",
+      "type": "absence",
+      "claim": "Microsoft Learn does not explain how Teams Q&A maps onto the Engage event feed.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Viva Engage Engage events licensing pricing meter broadcast town hall webinar; Viva Engage events moderation anonymous posting separate admin QnAEngagementMode AllowTownhalls policy. Read manage-qna-for-teams and Microsoft Support broadcasts-in-engage-events; the mapping is on Support.",
+      "severity": "minor",
+      "fix": "Replace the final sentence of What's changing with 'Microsoft Support says the Engage broadcast event feed appears as Q&A in Teams, with posts, comments and reactions synchronized between Engage and Teams.' Cite https://support.microsoft.com/viva/engage/broadcasts-in-engage-events."
+    },
+    {
+      "n": 37,
+      "where": "Why it matters; Risk assessment: Anonymous questions",
+      "type": "behaviour",
+      "claim": "Anonymous questions in Teams Q&A are ingested into the organiser's mailbox for eDiscovery.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/manage-qna-for-teams",
+      "quote": "If the meeting organizer enables anonymous posting, the questions attendees post are ingested into the organizer’s mailbox for eDiscovery.",
       "severity": null,
       "fix": null
     },
     {
       "n": 38,
-      "where": "What's changing / Teams Q&A",
-      "type": "role",
-      "claim": "Teams event co-organisers can turn on Q&A moderation.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/manage-qna-for-teams",
-      "quote": "In Teams events, organizers and co-organizers can allow presenters to manage the Q&A sessions. They can also turn on moderation to review and approve questions before they appear in the Q&A feed.",
-      "severity": null,
-      "fix": null
+      "where": "Open questions: anonymous identity and compliance; Risk assessment; Governance guidance: After rollout",
+      "type": "absence",
+      "claim": "Whether anonymous Engage event questions have documented identity protection and eDiscovery and retention coverage remains unknown.",
+      "status": "contradicted",
+      "source": "https://support.microsoft.com/viva/engage/organize-an-engage-event",
+      "quote": "Anonymous posts and comments are truly anonymous, which means they aren't associated with the user all through compliance and won't appear in the posting user's My posts tab.",
+      "severity": "blocker",
+      "fix": "Replace the final Open questions bullet with 'How are anonymous Engage event questions represented in eDiscovery exports and storage?' State in the anonymous-questions discussion: 'Microsoft Support says anonymous Engage event posts and comments are not associated with the user through compliance. Its Engage events overview says data storage, export, eDiscovery and retention policies follow Engage standards. The specific organiser-mailbox ingestion behaviour is not stated.' Cite https://support.microsoft.com/viva/engage/organize-an-engage-event and https://support.microsoft.com/viva/engage/engage-events-overview. Keep compliance validation as advice, not as an absence of documented coverage."
     },
     {
       "n": 39,
-      "where": "What's changing / Teams Q&A; Governance controls",
+      "where": "Risk assessment: Calendar invitations",
       "type": "behaviour",
-      "claim": "Anonymous posting in Teams Q&A is an organiser choice.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/manage-qna-for-teams",
-      "quote": "If the meeting organizer enables anonymous posting, the questions attendees post are ingested into the organizer’s mailbox for eDiscovery.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 40,
-      "where": "Why it matters; Risk assessment / Anonymous questions",
-      "type": "behaviour",
-      "claim": "Anonymous Teams Q&A questions are ingested into the organiser's mailbox for eDiscovery.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/manage-qna-for-teams",
-      "quote": "If the meeting organizer enables anonymous posting, the questions attendees post are ingested into the organizer’s mailbox for eDiscovery.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 41,
-      "where": "Risk assessment / Anonymous questions; Open questions",
-      "type": "absence",
-      "claim": "The same organiser-mailbox ingestion behaviour is not stated for anonymous Engage event questions.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: \"Viva Engage\" \"anonymous\" \"events\" identity questions. Read manage-qna-for-teams and retention-policies-viva-engage excerpts; no Engage-event anonymous mailbox mapping found.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 42,
-      "where": "Risk assessment / Calendar invitations",
-      "type": "behaviour",
-      "claim": "Engage invitations can reach subscribed internal and external community members, subject to preferences and policies.",
+      "claim": "Invitations can reach subscribed internal and external community members subject to preferences and organisational policies.",
       "status": "supported",
       "source": "https://learn.microsoft.com/viva/engage/send-calendar-invites",
       "quote": "Invitations can be delivered to subscribed internal and external community members, subject to their preferences and applicable organizational policies.",
@@ -487,8 +460,8 @@
       "fix": null
     },
     {
-      "n": 43,
-      "where": "Risk assessment / Calendar invitations",
+      "n": 40,
+      "where": "Risk assessment: Calendar invitations",
       "type": "default",
       "claim": "Send calendar invitations is off by default.",
       "status": "supported",
@@ -498,10 +471,10 @@
       "fix": null
     },
     {
-      "n": 44,
-      "where": "Risk assessment / Calendar invitations; Governance controls",
+      "n": 41,
+      "where": "Risk assessment: Calendar invitations; Governance controls",
       "type": "role",
-      "claim": "The organiser manages calendar invitations on each individual event.",
+      "claim": "The organiser controls calendar invitations per event.",
       "status": "supported",
       "source": "https://learn.microsoft.com/viva/engage/send-calendar-invites",
       "quote": "You must be an event organizer to manage event invitations. ... An event organizer must still turn on “Send calendar invitations” for the individual event.",
@@ -509,10 +482,10 @@
       "fix": null
     },
     {
-      "n": 45,
-      "where": "Risk assessment / Groups above 5,000 members",
-      "type": "behaviour",
-      "claim": "An administrator must update delivery restrictions in Microsoft Entra for invitation delivery to Microsoft 365 groups with more than 5,000 members.",
+      "n": 42,
+      "where": "Risk assessment: Groups above 5,000 members",
+      "type": "role",
+      "claim": "For Microsoft 365 groups above 5,000 members, an administrator must update delivery restrictions in Microsoft Entra to allow invitations.",
       "status": "supported",
       "source": "https://learn.microsoft.com/viva/engage/send-calendar-invites",
       "quote": "For Microsoft 365 groups with more than 5,000 members, an administrator must update the group's delivery restrictions in Microsoft Entra to allow invitation delivery.",
@@ -520,43 +493,32 @@
       "fix": null
     },
     {
-      "n": 46,
-      "where": "Risk assessment / Attendee access",
+      "n": 43,
+      "where": "Risk assessment: Attendee access",
       "type": "default",
-      "claim": "Both attendee access settings in Teams events policies default to Everyone.",
+      "claim": "Both Teams event attendee policy settings default to Everyone, permitting any user to attend.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/set-up-events",
-      "quote": "By default, both settings are set to Everyone.",
+      "quote": "By default, both settings are set to Everyone. When users with this policy create events with up to 1,000 attendees or events optimized for large audiences, any user can attend.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 47,
-      "where": "Risk assessment / Attendee access",
-      "type": "availability",
-      "claim": "With those default Teams policy values, any user can attend the corresponding Teams events.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/set-up-events",
-      "quote": "When users with this policy create events with up to 1,000 attendees or events optimized for large audiences, any user can attend.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 48,
-      "where": "Risk assessment / Attendee access",
+      "n": 44,
+      "where": "Risk assessment: Attendee access applicability caveat",
       "type": "absence",
-      "claim": "Learn does not state whether the Teams event attendee policy governs events created in Engage.",
+      "claim": "Learn does not explicitly identify whether the Teams attendee policy governs events created in Engage.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: \"Viva Engage\" \"events\" \"QnAEngagementMode\" \"AllowTownhalls\". Read set-up-events and organize-live-event; no new Engage attendee-policy mapping found.",
-      "severity": null,
-      "fix": null
+      "quote": "Searched: Viva Engage events broadcast meeting custom moderated anonymous licensing Teams policy enable disable default; \"Engage events\" \"default\" \"admin\". Read set-up-events, organize-live-event and Support broadcasts-in-engage-events and meetings-in-engage-events.",
+      "severity": "minor",
+      "fix": "Replace 'Learn does not say whether that policy governs events created in Engage' with 'Microsoft Support says Teams town hall policies and settings apply to Engage broadcasts, and Teams webinar policies govern Engage meetings; the Engage event page also follows its community or storyline access rules.' Cite https://support.microsoft.com/viva/engage/broadcasts-in-engage-events, https://support.microsoft.com/viva/engage/meetings-in-engage-events and https://support.microsoft.com/viva/engage/organize-an-engage-event. Do not equate the Teams default with public access to an Engage event page."
     },
     {
-      "n": 49,
-      "where": "Risk assessment / Autonomy & actions",
+      "n": 45,
+      "where": "Risk assessment: Autonomy & actions",
       "type": "record",
-      "claim": "The roadmap describes human moderation and posting, and describes no automated actions.",
+      "claim": "The roadmap describes user posting and moderation, not automated actions.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "Organizers will have additional support for moderating the posted questions and conversations, and attendees can post questions anonymously.",
@@ -564,32 +526,21 @@
       "fix": null
     },
     {
-      "n": 50,
-      "where": "front matter: licensing.model",
-      "type": "licensing",
-      "claim": "The included model represents the published Microsoft 365 entitlement for the surrounding Viva Engage Core product.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/viva/engage/setup",
-      "quote": "Viva Engage Core or Yammer enterprise | Engage core experiences and the Answers in Viva core experiences Examples: Communities, storyline | Microsoft 365",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 51,
+      "n": 46,
       "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
       "type": "licensing",
       "claim": "Viva Engage Core comes with Microsoft 365.",
       "status": "supported",
       "source": "https://learn.microsoft.com/viva/engage/setup",
-      "quote": "Viva Engage Core or Yammer enterprise | Engage core experiences and the Answers in Viva core experiences Examples: Communities, storyline | Microsoft 365",
+      "quote": "Viva Engage Core or Yammer enterprise | Engage core experiences and the Answers in Viva core experiences ... | Microsoft 365",
       "severity": null,
       "fix": null
     },
     {
-      "n": 52,
+      "n": 47,
       "where": "front matter: licensing.notes; Cost and licensing",
       "type": "licensing",
-      "claim": "When Viva Engage licensing is enforced, each Core user needs a Microsoft 365 license.",
+      "claim": "When Viva Engage licensing is enforced, each user needs a Microsoft 365 license.",
       "status": "supported",
       "source": "https://learn.microsoft.com/viva/engage/setup",
       "quote": "If you do enforce Viva Engage licensing, users access the Viva Engage Core experience, but each user must have the following: - a Microsoft 365 license. - a Viva Engage Core Service Plan.",
@@ -597,32 +548,32 @@
       "fix": null
     },
     {
-      "n": 53,
+      "n": 48,
       "where": "front matter: licensing.notes; Cost and licensing",
       "type": "licensing",
-      "claim": "When Viva Engage licensing is enforced, each Core user needs a Viva Engage Core Service Plan.",
+      "claim": "When Viva Engage licensing is enforced, each user needs a Viva Engage Core Service Plan.",
       "status": "supported",
       "source": "https://learn.microsoft.com/viva/engage/setup",
-      "quote": "If you do enforce Viva Engage licensing, users access the Viva Engage Core experience, but each user must have the following: - a Microsoft 365 license. - a Viva Engage Core Service Plan.",
+      "quote": "If you do enforce Viva Engage licensing ... each user must have ... a Viva Engage Core Service Plan.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 54,
+      "n": 49,
       "where": "front matter: licensing.notes; Cost and licensing; Open questions; rationale: cost",
       "type": "absence",
-      "claim": "Feature-specific licensing for the new Engage broadcast, meeting-based and custom capabilities is not yet published.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: \"Engage events\" \"license\"; Viva Engage Engage events licensing pricing broadcast webinar town hall license required. Read setup, Viva Engage service description, events-licensing and organize-live-event; only general Core, Teams events and legacy-event requirements found.",
-      "severity": null,
-      "fix": null
+      "claim": "No feature-specific licensing for the new broadcast, meeting-based and custom event capabilities is published.",
+      "status": "contradicted",
+      "source": "https://support.microsoft.com/viva/engage/broadcasts-in-engage-events",
+      "quote": "We’re aligning Engage event capacities with the latest limits introduced for Teams events. ... Learn more about the new attendee pack capacity changes here: Attendee Capacity Pack for Teams events.",
+      "severity": "blocker",
+      "fix": "Replace the blanket licensing absence in the notes, body, Open questions and cost rationale with 'Microsoft Support aligns Engage broadcast capacity with Teams events and links the Attendee Capacity Pack requirements. Capacity packs are add-on licenses for Teams Enterprise. A separate base licence specifically for Engage events is not stated in the pages read.' Cite https://support.microsoft.com/viva/engage/broadcasts-in-engage-events and https://learn.microsoft.com/microsoftteams/teams-add-on-licensing/attendee-capacity-pack."
     },
     {
-      "n": 55,
-      "where": "Cost and licensing / plan comparisons",
+      "n": 50,
+      "where": "Cost and licensing: plan comparisons",
       "type": "licensing",
-      "claim": "The Viva Engage service description refers readers to Microsoft 365 business and enterprise plan comparisons for enabling subscriptions.",
+      "claim": "The Viva Engage service description points to Microsoft 365 plan comparisons for subscriptions enabling users.",
       "status": "supported",
       "source": "https://learn.microsoft.com/office365/servicedescriptions/viva-engage-service-description/viva-engage-service-description",
       "quote": "For detailed plan information on subscriptions that enable users for Microsoft Viva Engage, see the Microsoft 365 business plan comparison and Microsoft 365 Enterprise plan comparison.",
@@ -630,10 +581,10 @@
       "fix": null
     },
     {
-      "n": 56,
-      "where": "Cost and licensing / Product Terms",
+      "n": 51,
+      "where": "Cost and licensing: licensing terms",
       "type": "licensing",
-      "claim": "The service description refers readers to the Product Terms site for licensing terms.",
+      "claim": "The service description directs readers to Product Terms for licensing terms.",
       "status": "supported",
       "source": "https://learn.microsoft.com/office365/servicedescriptions/viva-engage-service-description/viva-engage-service-description",
       "quote": "For licensing terms and conditions for products and services purchased through Microsoft Commercial Volume Licensing Programs, see the Product Terms site.",
@@ -641,21 +592,21 @@
       "fix": null
     },
     {
-      "n": 57,
-      "where": "Cost and licensing / service description",
+      "n": 52,
+      "where": "Cost and licensing: service description omission",
       "type": "absence",
-      "claim": "The Viva Engage service description itself names no licence for the new event types.",
+      "claim": "The service description itself does not name a licence for the new event types.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: \"Engage events\" \"license\". Read the complete Viva Engage service description, including Available plans, Feature availability and Licensing terms; no broadcast, meeting-based or custom-event licence is named.",
+      "quote": "Searched: \"Engage events\" \"license\"; Viva Engage Engage events licensing pricing meter broadcast town hall webinar. Read the full Viva Engage service description and setup licensing sections; the service description lists legacy Live Events, not licences for Broadcast, Meeting or Async.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 58,
-      "where": "Cost and licensing / Teams events licensing",
+      "n": 53,
+      "where": "Cost and licensing: Teams organiser licence",
       "type": "licensing",
-      "claim": "Teams event capabilities and attendee capacity vary with the organiser's licence.",
+      "claim": "Teams event capabilities and attendee capacity depend on the organiser's licence.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/events-licensing",
       "quote": "Event capabilities and attendee capacity vary based on the organizer's license.",
@@ -663,32 +614,76 @@
       "fix": null
     },
     {
-      "n": 59,
-      "where": "Cost and licensing; Open questions; rationale: cost",
+      "n": 54,
+      "where": "Cost and licensing: Teams licensing overview scope; rationale: cost",
       "type": "absence",
-      "claim": "The Teams events licensing overview does not state that its licensing applies to events created in Viva Engage.",
+      "claim": "The Teams events licensing overview does not itself mention events created in Viva Engage.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: \"Engage events\" \"license\"; Viva Engage Engage events licensing pricing broadcast webinar town hall license required. Read the complete events-licensing page and setup; neither maps the new Engage event types to Teams licence categories.",
+      "quote": "Searched: \"Engage events\" \"license\"; Viva Engage Engage events licensing pricing meter broadcast town hall webinar. Read the full Teams events licensing overview; it does not name Viva Engage. Support broadcasts-in-engage-events links Engage capacity to Teams attendee packs.",
+      "severity": "minor",
+      "fix": "After the overview-scope sentence add 'Microsoft Support nevertheless explicitly aligns Engage broadcast capacity with Teams events and links to the Attendee Capacity Pack requirements.' Cite https://support.microsoft.com/viva/engage/broadcasts-in-engage-events. Do not use the omission from the overview to imply that Teams capacity licensing is irrelevant to Engage broadcasts."
+    },
+    {
+      "n": 55,
+      "where": "Cost and licensing: meter absence",
+      "type": "absence",
+      "claim": "No consumption meter is published for the new Engage event types.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Viva Engage Engage events licensing pricing meter broadcast town hall webinar; \"Engage events\" \"license\". Read setup, service description, events-licensing, Support organize-an-engage-event and broadcasts-in-engage-events, and the attendee-capacity-pack reference; found licences, not a usage meter.",
       "severity": null,
       "fix": null
+    },
+    {
+      "n": 56,
+      "where": "Cost and licensing: charge absence",
+      "type": "absence",
+      "claim": "No charge is published for the new event types.",
+      "status": "contradicted",
+      "source": "https://learn.microsoft.com/microsoftteams/teams-add-on-licensing/attendee-capacity-pack",
+      "quote": "Teams Attendee Capacity Packs are add-on licenses for Teams Enterprise that let event organizers host events for up to 100,000 attendees.",
+      "severity": "blocker",
+      "fix": "Narrow 'No meter or charge is published for the new event types' to 'No consumption meter is stated in the pages read. Microsoft Support links Engage broadcast capacity to Teams Attendee Capacity Packs, which are paid add-on licences for larger events.' Cite https://support.microsoft.com/viva/engage/broadcasts-in-engage-events and https://learn.microsoft.com/microsoftteams/teams-add-on-licensing/attendee-capacity-pack. Do not add a monetary price."
+    },
+    {
+      "n": 57,
+      "where": "Cost and licensing: indirect cost; rationale: cost",
+      "type": "cost",
+      "claim": "The only costs shown by the sources are indirect admin, organiser and communications time.",
+      "status": "contradicted",
+      "source": "https://learn.microsoft.com/microsoftteams/teams-add-on-licensing/attendee-capacity-pack",
+      "quote": "After April 1, 2026, when your Teams Premium term expires, events with capabilities to engage with audiences that have more than 3,000 attendees require an attendee pack sized to the desired attendee capacity.",
+      "severity": "blocker",
+      "fix": "Change 'The known cost is indirect' to 'Indirect costs include admin policy checks, organiser migration and guidance updates; larger broadcasts can also require Teams Attendee Capacity Pack add-on licences.' Replace the cost rationale with 'Low for migration and events within existing licensed capacity: admin and organiser time. Larger broadcasts may require a Teams Attendee Capacity Pack add-on.' Cite https://support.microsoft.com/viva/engage/broadcasts-in-engage-events and https://learn.microsoft.com/microsoftteams/teams-add-on-licensing/attendee-capacity-pack."
+    },
+    {
+      "n": 58,
+      "where": "front matter: defaultState; Why it matters: arrival behaviour",
+      "type": "default",
+      "claim": "The availability and activation behaviour of the Engage event capability is unknown.",
+      "status": "contradicted",
+      "source": "https://support.microsoft.com/viva/engage/organize-an-engage-event",
+      "quote": "Any user can create Engage events on their storyline, and community admins can create Engage events for their community. ... Choose from the three event types: Async, Meeting, or Broadcast. Async is the default.",
+      "severity": "blocker",
+      "fix": "Set defaultState to 'user-opt-in'. Replace 'Microsoft has not stated what else happens on arrival for the broadcast, meeting-based and custom event types' with 'Organisers choose to create an Engage event: any user can create one on their own storyline, and community admins can create one for their community. Async is the default event type; broadcast or meeting is selected by enabling the corresponding toggle, subject to Teams policies.' Cite https://support.microsoft.com/viva/engage/organize-an-engage-event and https://support.microsoft.com/viva/engage/meetings-in-engage-events. Retain the separate mandatory legacy-retirement warning and act-now action."
+    },
+    {
+      "n": 59,
+      "where": "front matter: licensing.model",
+      "type": "licensing",
+      "claim": "The licensing model for all described event capabilities is included.",
+      "status": "contradicted",
+      "source": "https://learn.microsoft.com/microsoftteams/teams-add-on-licensing/attendee-capacity-pack",
+      "quote": "Teams Attendee Capacity Packs are add-on licenses for Teams Enterprise ... With Teams Enterprise, event organizers can ... Host events for up to 10,000 attendees in view-only mode (with Q&A).",
+      "severity": "blocker",
+      "fix": "Set licensing.model to 'mixed' and retain the documented Viva Engage Core requirement while qualifying the capacity-dependent add-on: 'Viva Engage Core comes with Microsoft 365; when licensing is enforced, each user needs a Microsoft 365 license and Viva Engage Core Service Plan. Engage broadcast capacity follows Teams events capacity licensing, including Attendee Capacity Pack add-ons for larger events.' Cite https://learn.microsoft.com/viva/engage/setup, https://support.microsoft.com/viva/engage/broadcasts-in-engage-events and https://learn.microsoft.com/microsoftteams/teams-add-on-licensing/attendee-capacity-pack."
     },
     {
       "n": 60,
-      "where": "Cost and licensing / meter or charge",
-      "type": "absence",
-      "claim": "No meter or charge is published for these new Engage event types at the time of writing.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Viva Engage Engage events licensing pricing broadcast webinar town hall license required. Read setup, service description and events-licensing; no new Engage event meter found.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 61,
-      "where": "controls[0].ui; Governance controls / first row",
+      "where": "controls[0].ui",
       "type": "admin-path",
-      "claim": "The Teams admin center path is Meetings > Events policies > policy > Events optimized for a large audience.",
+      "claim": "Teams admin center > Meetings > Events policies > policy > Events optimized for a large audience reaches the large-audience creation control.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/set-up-events",
       "quote": "go to Meetings > Events policies. ... Select an existing policy or create a new one. ... turn the Events optimized for a large audience toggle On or Off.",
@@ -696,43 +691,32 @@
       "fix": null
     },
     {
-      "n": 62,
-      "where": "controls[0].api; Governance controls / first row",
+      "n": 61,
+      "where": "controls[0].api",
       "type": "command",
-      "claim": "Set-CsTeamsEventsPolicy -Identity <policy name> -AllowTownhalls Disabled prevents large-audience Teams event creation.",
+      "claim": "Set-CsTeamsEventsPolicy -Identity <policy name> -AllowTownhalls Disabled disables large-audience event creation for that policy.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/set-up-events",
       "quote": "To prevent organizers with this policy from creating events optimized for large audiences, run the following command: Set-CsTeamsEventsPolicy -Identity <policy name> -AllowTownhalls Disabled",
-      "severity": "minor",
-      "fix": "Keep the command. Add to controls[0].note: 'The PowerShell reference still labels this policy as preview.' Add https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamseventspolicy?view=teams-ps to sources; it states 'Note that this policy is currently still in preview.'"
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 62,
+      "where": "controls[0].note: preview; Governance controls",
+      "type": "behaviour",
+      "claim": "The Set-CsTeamsEventsPolicy reference still labels the policy as preview.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamseventspolicy?view=teams-ps",
+      "quote": "This cmdlet allows you to configure options for customizing Teams events experiences. Note that this policy is currently still in preview.",
+      "severity": null,
+      "fix": null
     },
     {
       "n": 63,
-      "where": "controls[0].governs; Governance guidance / Before rollout; Governance controls",
-      "type": "applicability",
-      "claim": "The large-audience Teams event policy controls who can create events such as town halls.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/set-up-events",
-      "quote": "Events optimized for a large audience (On,Off) | -AllowTownhalls (Enabled,Disabled) | Controls whether users with this policy can create events optimized for large audiences, such as town halls.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 64,
-      "where": "controls[0].scope; Governance controls / first row",
-      "type": "applicability",
-      "claim": "The Teams events policy is user-level.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamseventspolicy?view=teams-ps",
-      "quote": "User-level policy for tenant admin to configure options for customizing Teams events experiences.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 65,
-      "where": "controls[0].note; Governance controls / first row",
+      "where": "controls[0].note: disabling after scheduling",
       "type": "behaviour",
-      "claim": "Switching the Teams event creation setting Off after scheduling prevents the organiser from running the event.",
+      "claim": "Turning the event creation control off after scheduling prevents the organiser from running or starting the event.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/set-up-events",
       "quote": "If you change the value to Off after a user schedules an event, they can't run or start the event.",
@@ -740,32 +724,43 @@
       "fix": null
     },
     {
-      "n": 66,
-      "where": "controls[0].note; Governance controls; rationale: risk",
-      "type": "absence",
-      "claim": "Learn does not state whether the large-audience Teams event creation control governs events created in Viva Engage.",
+      "n": 64,
+      "where": "controls[0].scope; controls[0].governs; Governance guidance",
+      "type": "applicability",
+      "claim": "The large-audience creation setting controls users assigned the Teams events policy, including town hall organisers.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: \"Viva Engage\" \"events\" \"QnAEngagementMode\" \"AllowTownhalls\". Read set-up-events, setup and organize-live-event; no new Engage creation-policy mapping found.",
+      "source": "https://learn.microsoft.com/microsoftteams/set-up-events",
+      "quote": "Controls whether users with this policy can create events optimized for large audiences, such as town halls.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 65,
+      "where": "controls[0].note: unconfirmed Engage applicability",
+      "type": "applicability",
+      "claim": "The correctly documented Teams large-audience control is presented as unconfirmed for Engage events.",
+      "status": "supported",
+      "source": "https://support.microsoft.com/viva/engage/broadcasts-in-engage-events",
+      "quote": "Because Engage broadcasts leverage Teams town halls, Microsoft Teams town hall policies determine who in your organization can create broadcast events",
+      "severity": "minor",
+      "fix": "Replace the first two sentences of controls[0].note and the rendered note with 'Teams town hall policies determine who can create Engage broadcast events, according to Microsoft Support.' Add https://support.microsoft.com/viva/engage/broadcasts-in-engage-events to sources. Retain the supported scheduling consequence and preview qualification."
+    },
+    {
+      "n": 66,
+      "where": "controls[1].ui",
+      "type": "admin-path",
+      "claim": "Teams admin center > Meetings > Meeting policies > policy > Meeting Engagement > Q&A reaches the Q&A control.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/manage-qna-for-teams",
+      "quote": "Expand Meetings ... select Meeting policies. ... select an existing policy or create a new one. ... Navigate to the Meeting Engagement section and toggle the Q&A setting On or Off.",
       "severity": null,
       "fix": null
     },
     {
       "n": 67,
-      "where": "controls[1].ui; Governance controls / second row",
-      "type": "admin-path",
-      "claim": "The Teams admin center path is Meetings > Meeting policies > policy > Meeting Engagement > Q&A.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/manage-qna-for-teams",
-      "quote": "Under Meetings, select Meeting policies. ... Either select an existing policy or create a new one. ... Navigate to the Meeting Engagement section and toggle the Q&A setting On or Off.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 68,
-      "where": "controls[1].api; Governance controls / second row",
+      "where": "controls[1].api",
       "type": "command",
-      "claim": "Set-CsTeamsMeetingPolicy -Identity Global -QnAEngagementMode Disabled prevents organisers using Q&A.",
+      "claim": "Set-CsTeamsMeetingPolicy -Identity Global -QnAEngagementMode Disabled prevents organisers under Global from using Q&A.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/manage-qna-for-teams",
       "quote": "To prevent organizers with this policy from using Q&A in meetings and events they create, use the following script: Set-CsTeamsMeetingPolicy -Identity Global -QnAEngagementMode Disabled",
@@ -773,43 +768,43 @@
       "fix": null
     },
     {
-      "n": 69,
-      "where": "controls[1].governs; Governance guidance / Before rollout; Governance controls",
+      "n": 68,
+      "where": "controls[1].scope; controls[1].governs; Governance guidance; Governance controls",
       "type": "applicability",
-      "claim": "The Teams meeting policy Q&A setting controls whether organisers can use Q&A in their meetings and events.",
+      "claim": "Teams meeting policies control whether assigned organisers can use Q&A in their meetings and events.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/manage-qna-for-teams",
-      "quote": "As an admin, you can control whether an organizer can use Q&A in their meetings and events.",
+      "quote": "As an admin, you can control whether an organizer can use Q&A in their meetings and events. ... Assign the policy to specific groups, users, or subscriptions that you want to allow or prevent from setting up Q&A.",
       "severity": null,
       "fix": null
+    },
+    {
+      "n": 69,
+      "where": "controls[1].note: unconfirmed Engage applicability",
+      "type": "applicability",
+      "claim": "The correctly documented Teams Q&A control is presented as unconfirmed for the Engage moderated feed.",
+      "status": "supported",
+      "source": "https://support.microsoft.com/viva/engage/meetings-in-engage-events",
+      "quote": "Teams meeting and webinar policies determine all meeting controls ... Viva Engage doesn't override Teams webinar policies. It layers engagement and discovery over the Teams policy.",
+      "severity": "minor",
+      "fix": "Replace controls[1].note and its rendered counterpart with 'Controls Q&A in Teams meetings and events. Engage meetings follow Teams meeting and webinar policies; the Engage feed is synchronized with Teams. Engage event moderation and anonymous engagement are organiser and co-organiser options.' Cite https://support.microsoft.com/viva/engage/meetings-in-engage-events and https://support.microsoft.com/viva/engage/organize-an-engage-event. Do not describe the Teams switch as an independent Engage feed moderation or anonymity setting."
     },
     {
       "n": 70,
-      "where": "controls[1].scope; Governance controls / second row",
-      "type": "applicability",
-      "claim": "The Q&A meeting policy control is user-scoped.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/manage-qna-for-teams",
-      "quote": "Assign the policy to specific groups, users, or subscriptions that you want to allow or prevent from setting up Q&A.",
-      "severity": null,
-      "fix": null
+      "where": "Governance controls: applicability prose; rationale: risk; Open questions: admin controls",
+      "type": "absence",
+      "claim": "Microsoft has not said which admin controls govern Engage events, so the listed Teams controls are only alternatives.",
+      "status": "contradicted",
+      "source": "https://support.microsoft.com/viva/engage/broadcasts-in-engage-events",
+      "quote": "Teams powers the live experience, including roles, controls, recording behavior, and compliance. Microsoft Teams town hall policies and settings apply.",
+      "severity": "blocker",
+      "fix": "Replace the paragraph beginning 'Both rows are Teams admin center controls' with 'Microsoft Support says Teams town hall policies and settings apply to Engage broadcasts, and Teams meeting and webinar policies govern Engage meetings. Engage adds the event page and conversation layer.' Cite https://support.microsoft.com/viva/engage/broadcasts-in-engage-events and https://support.microsoft.com/viva/engage/meetings-in-engage-events. In the risk rationale replace 'Microsoft has not said which admin controls cover Engage events' with 'Teams policies govern the live event layer while organisers manage feed engagement'. Remove the Open questions bullet asking whether those Teams policies apply."
     },
     {
       "n": 71,
-      "where": "controls[1].note; Governance controls; Open questions",
-      "type": "absence",
-      "claim": "Learn does not state whether the Teams meeting policy Q&A setting governs the moderated Engage event feed.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: \"Viva Engage\" \"events\" \"QnAEngagementMode\" \"AllowTownhalls\". Read manage-qna-for-teams and the Set-CsTeamsMeetingPolicy syntax; no Engage-feed policy mapping found.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 72,
-      "where": "Scope / Q&A prerequisite",
-      "type": "behaviour",
-      "claim": "Teams Q&A requires Office 365 Viva Engage service sign-ins to be enabled in Microsoft Entra ID.",
+      "where": "Scope: Teams Q&A prerequisite",
+      "type": "applicability",
+      "claim": "Teams Q&A requires sign-ins to the Office 365 Viva Engage service to be enabled in Microsoft Entra ID.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/manage-qna-for-teams",
       "quote": "To allow users in your organization to add Q&A to Teams meetings and events, you must confirm that sign-ins for the Office 365 Viva Engage service are enabled in Microsoft Entra ID.",
@@ -817,92 +812,48 @@
       "fix": null
     },
     {
-      "n": 73,
-      "where": "Scope / Engage prerequisite gap",
+      "n": 72,
+      "where": "Scope: Engage-specific prerequisite absence",
       "type": "absence",
-      "claim": "The Teams Q&A prerequisite is not explicitly mapped to the new Engage event feed.",
+      "claim": "A separate statement assigning the Teams Q&A sign-in prerequisite to every Engage event type is not published in the pages checked.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: \"Viva Engage\" \"events\" \"QnAEngagementMode\" \"AllowTownhalls\". Read manage-qna-for-teams prerequisites, setup and teams-viva-experiences excerpts; none describes the new Engage event feed's Q&A prerequisites.",
+      "quote": "Searched: Viva Engage events anonymous questions eDiscovery organizer mailbox sign in prerequisite Entra. Read manage-qna-for-teams, setup, Support organize-an-engage-event, broadcasts-in-engage-events, meetings-in-engage-events and async-engage-events; no all-event-type prerequisite statement found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 73,
+      "where": "Governance controls: separate admin moderation and anonymity settings",
+      "type": "absence",
+      "claim": "The checked Teams Q&A documentation does not document separate admin switches for question moderation and anonymous posting.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Teams Q&A moderation anonymous posting organizer admin separate setting; Viva Engage events moderation anonymous posting separate admin QnAEngagementMode AllowTownhalls policy. Read manage-qna-for-teams and Support organize-an-engage-event; found Q&A policy and organiser engagement choices.",
       "severity": null,
       "fix": null
     },
     {
       "n": 74,
-      "where": "Governance controls / organiser choices",
-      "type": "absence",
-      "claim": "The pages read document no separate admin setting for Teams Q&A question moderation.",
+      "where": "Governance controls: organiser choices",
+      "type": "role",
+      "claim": "Moderation and anonymous posting are organiser choices within Teams Q&A.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: Teams Q&A anonymous posting moderation administrator separate setting QnAEngagementMode. Read manage-qna-for-teams, settings-policies-reference meeting engagement excerpt and Set-CsTeamsMeetingPolicy syntax; no separate Q&A moderation policy setting found.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 75,
-      "where": "Governance controls / organiser choices",
-      "type": "absence",
-      "claim": "The pages read document no separate admin setting for anonymous posting in Teams Q&A.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Teams Q&A anonymous posting moderation administrator separate setting QnAEngagementMode. Read manage-qna-for-teams, settings-policies-reference meeting engagement excerpt and Set-CsTeamsMeetingPolicy syntax; no separate anonymous-Q&A-posting policy setting found.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 76,
-      "where": "What's changing / Teams Q&A mapping gap",
-      "type": "absence",
-      "claim": "Learn does not explain how Teams Q&A moderation maps to the moderated feed in Engage events.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: \"Engage events\" \"Broadcast\" \"moderation\"; \"Viva Engage\" \"events\" \"QnAEngagementMode\" \"AllowTownhalls\". Read manage-qna-for-teams, organize-live-event and advanced-moderation excerpts; none describes the new Engage event feed's moderation mapping.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 77,
-      "where": "front matter: defaultState",
-      "type": "default",
-      "claim": "The default state of the new Engage capabilities is not stated.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: \"Viva Engage\" \"events\" \"default\" \"broadcast\". Read roadmap, both supplied Message Center posts, setup and send-calendar-invites; none states the new event capabilities' arrival default.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 78,
-      "where": "Why it matters / arrival behaviour",
-      "type": "absence",
-      "claim": "No source states that arrival of the new broadcast, meeting-based and custom capabilities changes existing behaviour, separately from legacy-option retirement.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: \"Viva Engage\" \"events\" \"default\" \"broadcast\". Read roadmap, MC1552394, MC1480869, setup and send-calendar-invites. The legacy removal and community subscription defaults are stated separately; no automatic behaviour change for this capability set is described.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 79,
-      "where": "Open questions / Engage availability control",
-      "type": "absence",
-      "claim": "An admin switch specifically enabling, disabling or limiting creation of the new Engage event types remains undocumented in the searched Learn material.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Viva Engage events enabled default admin turn off switch broadcast meeting events. Read setup, set-up-events, organize-live-event and admin-center excerpts; only legacy-event and general Teams controls found.",
+      "source": "https://learn.microsoft.com/microsoftteams/manage-qna-for-teams",
+      "quote": "They can also turn on moderation to review and approve questions before they appear in the Q&A feed. ... If the meeting organizer enables anonymous posting",
       "severity": null,
       "fix": null
     }
   ],
   "precheck": {
-    "at": "2026-11-26T06:54:02.574Z",
+    "at": "2026-12-03T20:08:35.797Z",
     "summary": {
-      "links": 9,
-      "unreachable": 7,
+      "links": 10,
+      "unreachable": 0,
       "uiPaths": 2,
-      "uiPathsWithMissingWords": 2,
+      "uiPathsWithMissingWords": 0,
       "apiCalls": 2,
-      "apiCallsNotOnPage": 2,
+      "apiCallsNotOnPage": 0,
       "roadmapDrift": 0
     },
     "linkChecks": [
@@ -918,38 +869,43 @@
       },
       {
         "url": "https://learn.microsoft.com/viva/engage/setup",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/office365/servicedescriptions/viva-engage-service-description/viva-engage-service-description",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/microsoftteams/manage-qna-for-teams",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/microsoftteams/set-up-events",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/viva/engage/send-calendar-invites",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/microsoftteams/events-licensing",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/viva/engage/organize-live-event",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamseventspolicy?view=teams-ps",
+        "ok": true,
+        "status": 200
       }
     ],
     "controlChecks": [
@@ -958,54 +914,45 @@
         "side": "ui",
         "governs": "Who can create Teams events optimised for a large audience, such as town halls",
         "docs": "https://learn.microsoft.com/microsoftteams/set-up-events",
-        "reachable": false,
+        "reachable": true,
         "segments": [
           "Meetings",
           "Events policies",
           "Events optimized for a large audience"
         ],
-        "missing": [
-          "Meetings",
-          "Events policies",
-          "Events optimized for a large audience"
-        ]
+        "missing": []
       },
       {
         "index": 0,
         "side": "api",
         "governs": "Who can create Teams events optimised for a large audience, such as town halls",
         "docs": "https://learn.microsoft.com/microsoftteams/set-up-events",
-        "reachable": false,
+        "reachable": true,
         "token": "Set-CsTeamsEventsPolicy",
-        "found": false
+        "found": true
       },
       {
         "index": 1,
         "side": "ui",
         "governs": "Whether organisers can use Q&A, including moderated questions, in meetings and events",
         "docs": "https://learn.microsoft.com/microsoftteams/manage-qna-for-teams",
-        "reachable": false,
+        "reachable": true,
         "segments": [
           "Meetings",
           "Meeting policies",
           "Meeting Engagement",
           "Q&A"
         ],
-        "missing": [
-          "Meetings",
-          "Meeting policies",
-          "Meeting Engagement",
-          "Q&A"
-        ]
+        "missing": []
       },
       {
         "index": 1,
         "side": "api",
         "governs": "Whether organisers can use Q&A, including moderated questions, in meetings and events",
         "docs": "https://learn.microsoft.com/microsoftteams/manage-qna-for-teams",
-        "reachable": false,
+        "reachable": true,
         "token": "Set-CsTeamsMeetingPolicy",
-        "found": false
+        "found": true
       }
     ],
     "roadmapDrift": []
@@ -1019,6 +966,12 @@
     },
     {
       "date": "2026-11-24",
+      "status": "verified-with-gaps",
+      "version": 2,
+      "model": "gpt-6.1-sol"
+    },
+    {
+      "date": "2026-11-26",
       "status": "verified-with-gaps",
       "version": 2,
       "model": "gpt-6.1-sol"

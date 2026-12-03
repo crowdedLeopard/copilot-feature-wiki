@@ -1,0 +1,818 @@
+{
+  "slug": "m365-copilot-copilot-uses-enterprise-assets-hosted-on-adobe-experience-manager-when-creati",
+  "roadmapId": 516039,
+  "title": "PowerPoint for desktop: Copilot uses images from your Adobe Experience Manager Assets library when creating presentations",
+  "status": "held",
+  "date": "2026-12-03",
+  "version": 1,
+  "model": "gpt-6.1-sol",
+  "engine": "copilot",
+  "attempts": 1,
+  "standard": "8d9ea11d6387",
+  "writerStandard": "09a7e0bf2292",
+  "verifierVerdict": "hold",
+  "notes": [],
+  "hold": {
+    "reason": "failed",
+    "since": "2026-12-03",
+    "reasons": [
+      "2 blocking findings (claims 20, 45)"
+    ]
+  },
+  "counts": {
+    "claims": 60,
+    "confirmed": 58,
+    "unconfirmed": 0,
+    "contradicted": 2,
+    "blocker": 2,
+    "major": 0,
+    "minor": 1
+  },
+  "summary": "Hold: the briefing leaves staged rollout's coverage of PowerPoint in doubt even though Microsoft says it applies to all Search and Copilot experiences. It also labels automation for connection existence as undocumented despite citing Microsoft's connection-deletion API guidance. The roadmap facts, connector licensing and principal data-exposure warnings are supported.",
+  "claims": [
+    {
+      "n": 1,
+      "where": "front matter: status; What's changing",
+      "type": "record",
+      "claim": "Roadmap item 516039 is Launched.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"status\": \"Launched\", \"statusKey\": \"launched\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 2,
+      "where": "front matter: targetDate; What's changing",
+      "type": "record",
+      "claim": "The roadmap target is April CY2026.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"targetDate\": \"April CY2026\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 3,
+      "where": "front matter: previewDate",
+      "type": "record",
+      "claim": "The roadmap supplies no preview date.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"previewDate\": null",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 4,
+      "where": "front matter: releasePhase; What's changing",
+      "type": "record",
+      "claim": "The release phase is General Availability.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"releasePhase\": [\"General Availability\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 5,
+      "where": "title; front matter: platforms; What's changing; Scope",
+      "type": "record",
+      "claim": "This roadmap item covers the Desktop platform.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"platforms\": [\"Desktop\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 6,
+      "where": "front matter: clouds; What's changing; Scope",
+      "type": "record",
+      "claim": "The listed cloud is Worldwide (Standard Multi-Tenant).",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 7,
+      "where": "title; summary; What's changing",
+      "type": "record",
+      "claim": "Connecting the AEM asset library enables Copilot to create presentations using the organization's images.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Once you connect your asset library hosted on Adobe Experience Manager to Microsoft365 and Copilot, Copilot will create presentations using your organization's images.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 8,
+      "where": "What's changing; Scope: Platform and cloud",
+      "type": "date",
+      "claim": "The August 11, 2026 release notes list this feature under Windows.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/release-notes#august-11,-2026",
+      "quote": "August 11, 2026\n1. **Copilot uses enterprise assets hosted on Adobe Experience Manager when creating presentations** [Windows]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 9,
+      "where": "What's changing; Governance guidance: At rollout",
+      "type": "behaviour",
+      "claim": "Copilot in PowerPoint accesses AEM enterprise images when creating presentations in Edit mode.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/release-notes#august-11,-2026",
+      "quote": "Copilot in PowerPoint now accesses enterprise image assets hosted on Adobe Experience Manager when creating presentations in Edit mode.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 10,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "The release notes link this integration to deployment of the AEM Assets connector.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/release-notes#august-11,-2026",
+      "quote": "**Learn:**[Deploy the Adobe Experience Manager Assets connector](https://learn.microsoft.com/en-us/microsoft-365/copilot/connectors/adobe-experience-manager-assets-deployment)",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 11,
+      "where": "front matter: defaultState; summary; Why it matters",
+      "type": "default",
+      "claim": "The capability requires an administrator-configured connector, supporting admin-opt-in.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/release-notes#august-11,-2026",
+      "quote": "This integration requires connecting your Adobe Experience Manager library to Microsoft 365, ensuring secure use of approved organizational content.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 12,
+      "where": "front matter: licensing.model and notes; Cost and licensing",
+      "type": "licensing",
+      "claim": "Synced-connector Copilot grounding is included with Microsoft 365 plus the Microsoft 365 Copilot add-on.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/prerequisites",
+      "quote": "If your organization has Microsoft 365 Copilot licenses, connector grounding in Copilot is included, and no extra charges apply.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 13,
+      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
+      "type": "licensing",
+      "claim": "Microsoft 365 E7 supports synced-connector Copilot grounding and agents.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/prerequisites",
+      "quote": "| Microsoft 365 E7 | ✅ | ✅ | ✅ |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 14,
+      "where": "Cost and licensing: Licence; rationale: cost",
+      "type": "cost",
+      "claim": "Connector grounding in Copilot has no extra charge for organizations with Microsoft 365 Copilot licenses.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/prerequisites",
+      "quote": "If your organization has Microsoft 365 Copilot licenses, connector grounding in Copilot is included, and no extra charges apply.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 15,
+      "where": "Cost and licensing: Licence",
+      "type": "licensing",
+      "claim": "Microsoft 365 plus a Copilot Studio license supports agents only, not Copilot grounding, on synced connectors.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/prerequisites",
+      "quote": "| Microsoft 365 + Copilot Studio license | ✅ | Agents only (no Copilot grounding) | ❌ |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 16,
+      "where": "Cost and licensing: Licence",
+      "type": "licensing",
+      "claim": "Microsoft 365 Copilot pay-as-you-go supports agents only, not Copilot grounding, on synced connectors.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/prerequisites",
+      "quote": "| Microsoft 365 Copilot pay-as-you-go | ✅ | Agents only (no Copilot grounding) | ❌ |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 17,
+      "where": "Cost and licensing: Meter",
+      "type": "cost",
+      "claim": "Indexing synced connector data incurs no extra cost for tenants with Microsoft 365 licenses.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/prerequisites",
+      "quote": "Indexing of synced connector data incurs no extra cost for tenants with Microsoft 365 licenses.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 18,
+      "where": "front matter: licensing.notes; Cost and licensing: Not yet published; Open questions",
+      "type": "absence",
+      "claim": "No license statement specific to PowerPoint AEM images, including availability to Copilot Chat users, was found.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: PowerPoint Adobe Experience Manager license disable settings images; PowerPoint Adobe Experience Manager Copilot Chat. Read release-notes#august-11,-2026 and connectors/prerequisites; they give the feature and general grounding licensing, not this specific entitlement.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 19,
+      "where": "controls[0].ui; Governance controls table",
+      "type": "admin-path",
+      "claim": "The Microsoft 365 admin center route to deploy the connector is Copilot > Connectors > Gallery > Adobe Experience Manager Assets.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/adobe-experience-manager-assets-deployment",
+      "quote": "choose **Copilot** > **Connectors**.\n2. Choose the **Gallery** tab.\n3. From the list of available connectors, choose **Adobe Experience Manager Assets**.",
+      "severity": "minor",
+      "fix": "The path reaches the correct setup page but stops before its deployment control. Extend it to 'Copilot > Connectors > Gallery > Adobe Experience Manager Assets > Roll out > Create', following https://learn.microsoft.com/microsoft-365/copilot/connectors/adobe-experience-manager-assets-deployment; retain the note about indexing starting on Create."
+    },
+    {
+      "n": 20,
+      "where": "controls[0].api; Governance controls table and closing paragraph",
+      "type": "absence",
+      "claim": "No API operation is documented for controlling whether the connection exists.",
+      "status": "contradicted",
+      "source": "https://learn.microsoft.com/graph/api/externalconnectors-externalconnection-delete?view=graph-rest-1.0",
+      "quote": "Deletes an externalConnection object.\nDELETE /external/connections/{connectionsId}",
+      "severity": "blocker",
+      "fix": "For the existing row's connection-existence control, replace api:null with kind 'graph', call 'DELETE /v1.0/external/connections/{connectionsId}', and docs 'https://learn.microsoft.com/graph/api/externalconnectors-externalconnection-delete?view=graph-rest-1.0'. Add to its note: 'This operation deletes the connection; it does not deploy the AEM gallery connector. It requires ExternalConnection.ReadWrite.OwnedBy for an owned connection or ExternalConnection.ReadWrite.All.' Narrow the closing automation sentence to 'Microsoft Graph documents updating and deleting connections in general, but no operation was found for AEM ingestion filters, staged rollout or Copilot Visibility.'"
+    },
+    {
+      "n": 21,
+      "where": "controls[1].ui; Governance controls table; Governance guidance: At rollout",
+      "type": "admin-path",
+      "claim": "AEM content filters are under Copilot > Connectors > Gallery > Adobe Experience Manager Assets > Custom setup > Customize content settings > Content ingestion filters.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/adobe-experience-manager-assets-deployment",
+      "quote": "on the connector page in the admin center, choose **Custom setup**.\n### Customize content settings\n#### Content ingestion filters",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 22,
+      "where": "controls[1].api; Governance controls table and closing paragraph",
+      "type": "absence",
+      "claim": "No API for the AEM connector's content ingestion filters was found.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Adobe Experience Manager Assets API connector deploy filters; Adobe Experience Manager Assets ingestion Graph API. Read AEM deployment and Graph manage-connections/update references; no AEM ingestion-filter operation is documented there.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 23,
+      "where": "controls[2].ui; Governance controls table",
+      "type": "admin-path",
+      "claim": "Staged rollout is edited under Copilot > Connectors > Your Connections > connector > Staged Rollout > Edit.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/staged-rollout",
+      "quote": "go to **Copilot** > **Connectors** > **Your Connections**.\n2. Find the connector that you want to modify.\n3. In the **Staged Rollout** column, next to **Staged**, choose **Edit**.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 24,
+      "where": "controls[2].api; Governance controls table and closing paragraph",
+      "type": "absence",
+      "claim": "No API for connector staged rollout was found.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: connector staged rollout API PowerShell; site:learn.microsoft.com/graph externalConnection staged. Read connectors/staged-rollout and Graph manage-connections/update references; no connector staged-audience operation found. Entra authentication rollout results concern another feature.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 25,
+      "where": "controls[3].ui; Governance controls table",
+      "type": "admin-path",
+      "claim": "Copilot Visibility is under Copilot > Connectors > Your Connections > connection > Copilot Visibility.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-connector",
+      "quote": "Go to **Copilot** > **Connectors** > **Your Connections**.\n- Select the connection that you want to modify.\n- Under **Copilot Visibility**, select the toggle to turn the connector on or off",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 26,
+      "where": "controls[3].api; Governance controls table and closing paragraph",
+      "type": "absence",
+      "claim": "No API for the Copilot Visibility toggle was found.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Copilot Visibility API. Read connectors/manage-connector, Graph manage-connections and externalConnection update; the toggle is documented in UI, while the update reference lists configuration, description and name, not Copilot Visibility.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 27,
+      "where": "controls[0].note; Risk assessment: Security & identity; Scope; Governance controls",
+      "type": "role",
+      "claim": "Deploying the connector requires the AI administrator role in the Microsoft 365 tenant.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/adobe-experience-manager-assets-deployment",
+      "quote": "You must be an AI administrator for your organization's Microsoft 365 tenant.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 28,
+      "where": "Risk assessment: Security & identity; Cost and licensing: Indirect costs; Scope; Governance guidance",
+      "type": "behaviour",
+      "claim": "The connector uses an Adobe technical account with credentials to access published assets and metadata.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/adobe-experience-manager-assets-deployment",
+      "quote": "You have a technical account for Adobe Experience Manager Assets with credentials to access published assets and metadata.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 29,
+      "where": "Scope: Who configures it",
+      "type": "behaviour",
+      "claim": "Setup requires the AEM author and publish environment URLs.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/adobe-experience-manager-assets-deployment",
+      "quote": "Provide both the author and publish environment URLs for your Adobe Experience Manager Assets instance.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 30,
+      "where": "What's changing; Scope: Source system; Cost and licensing: Indirect costs",
+      "type": "availability",
+      "claim": "The connector supports AEM Assets (Cloud) only; Sites requires a separate connector.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/adobe-experience-manager-assets-overview",
+      "quote": "It supports only Adobe Experience Manager Assets (Cloud). Other AEM solutions such as Sites require separate connectors.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 31,
+      "where": "What's changing; Scope: Content in scope",
+      "type": "behaviour",
+      "claim": "Only published AEM assets are indexed.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/adobe-experience-manager-assets-deployment",
+      "quote": "Currently, only published assets from your AEM Assets are indexed.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 32,
+      "where": "Why it matters",
+      "type": "behaviour",
+      "claim": "The connector does not crawl AEM user identities.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/adobe-experience-manager-assets-overview",
+      "quote": "It doesn't crawl user identities or access permissions.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 33,
+      "where": "Why it matters; Risk assessment: Data exposure; rationale: risk",
+      "type": "behaviour",
+      "claim": "The connector does not crawl AEM access permissions.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/adobe-experience-manager-assets-overview",
+      "quote": "It doesn't crawl user identities or access permissions.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 34,
+      "where": "Why it matters; Risk assessment: Data exposure; Scope: Users; rationale: risk",
+      "type": "availability",
+      "claim": "Indexed published assets are visible tenant-wide through Microsoft Search and Copilot by default, with staged rollout available to restrict the audience.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/adobe-experience-manager-assets-overview",
+      "quote": "By default, all published assets indexed with the connector are visible to all Microsoft 365 users in your tenant, from Microsoft Search or Copilot. Admins can optionally stage rollout to validate with a limited audience before broad deployment",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 35,
+      "where": "Risk assessment: Data exposure; Scope: Content in scope",
+      "type": "behaviour",
+      "claim": "The connector indexes metadata across supported file types, including images.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/adobe-experience-manager-assets-overview",
+      "quote": "By default, the connector indexes metadata for published assets across all supported file types, including PDF, PNG, JPG, and others.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 36,
+      "where": "Risk assessment: Data exposure; Scope: Content in scope",
+      "type": "behaviour",
+      "claim": "Full content retrieval supports only PDF files smaller than 100 MB; other files are metadata-only.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/adobe-experience-manager-assets-overview",
+      "quote": "For PDF files smaller than 100 MB, the connector also indexes the file content. For other file types, and for PDF files that exceed 100 MB, the connector indexes only metadata.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 37,
+      "where": "controls[1].note; Risk assessment: Data exposure",
+      "type": "default",
+      "claim": "All published assets are selected for indexing by default.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/adobe-experience-manager-assets-deployment",
+      "quote": "| Content | All published assets are selected by default. |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 38,
+      "where": "controls[1].governs; Why it matters; Risk assessment; Governance guidance; rationale: risk",
+      "type": "applicability",
+      "claim": "Content ingestion filters control indexed assets using paths and metadata.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/adobe-experience-manager-assets-deployment",
+      "quote": "Content ingestion filters allow you to control which assets are indexed by defining inclusion and exclusion rules based on paths and metadata properties.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 39,
+      "where": "controls[1].note; Governance controls table",
+      "type": "behaviour",
+      "claim": "Included content paths must be exact.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/adobe-experience-manager-assets-deployment",
+      "quote": "**Content paths that should be fetched** Only exact paths are supported.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 40,
+      "where": "controls[1].note; Governance controls table",
+      "type": "behaviour",
+      "claim": "Excluded content paths use Java regular expressions.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/adobe-experience-manager-assets-deployment",
+      "quote": "**Content paths that should not be fetched** Only support input Java regular expression for paths.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 41,
+      "where": "controls[1].note; Governance controls closing paragraph",
+      "type": "behaviour",
+      "claim": "Excluded paths take priority over included paths.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/adobe-experience-manager-assets-deployment",
+      "quote": "Excluded paths take priority over included paths.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 42,
+      "where": "controls[2].note; Risk assessment: Data exposure",
+      "type": "behaviour",
+      "claim": "Staged rollout permits up to 100 users.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/staged-rollout",
+      "quote": "You can only add up to 100 users and 15 Microsoft 365 groups to the staged rollout list.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 43,
+      "where": "controls[2].note; Risk assessment: Data exposure",
+      "type": "behaviour",
+      "claim": "Staged rollout permits up to 15 Microsoft 365 groups.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/staged-rollout",
+      "quote": "You can only add up to 100 users and 15 Microsoft 365 groups to the staged rollout list.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 44,
+      "where": "controls[2].note; Governance controls; Governance guidance: At rollout",
+      "type": "applicability",
+      "claim": "Staged rollout restricts the connection's results to specified users and groups in Search and Copilot experiences.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/staged-rollout",
+      "quote": "Staged rollout settings are applicable to all Search and Copilot experiences.\nWhen the rollout finishes, only the users and groups you specified see connector data in results, depending on their permissions.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 45,
+      "where": "Governance controls closing paragraph; Open questions: staged rollout",
+      "type": "absence",
+      "claim": "Microsoft has not said whether staged rollout governs Copilot in PowerPoint.",
+      "status": "contradicted",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/staged-rollout",
+      "quote": "Staged rollout settings are applicable to all Search and Copilot experiences.",
+      "severity": "blocker",
+      "fix": "Replace the closing sentence about the two controls with 'Staged rollout settings apply to all Search and Copilot experiences. Copilot Visibility is documented as excluding the connection from Copilot Search and Copilot Chat results; its coverage of Copilot in PowerPoint is not stated.' In Open questions, replace the combined question with 'Does the Copilot Visibility toggle for the AEM Assets connection also remove its images from Copilot in PowerPoint?' Keep the existing staged-rollout source."
+    },
+    {
+      "n": 46,
+      "where": "controls[3].governs and note; Governance controls closing paragraph",
+      "type": "applicability",
+      "claim": "Copilot Visibility is documented for partner connectors and excludes their content from Copilot Search and Copilot Chat when off.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-connector",
+      "quote": "Admins can control the visibility of partner connectors in Copilot and Copilot Search via a simple toggle.\nWhen the visibility is off, the connector is excluded from all Copilot Search and Copilot Chat results and responses.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 47,
+      "where": "controls[3].note; Governance controls table",
+      "type": "behaviour",
+      "claim": "Turning off Copilot Visibility does not stop the connector from crawling.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-connector",
+      "quote": "If the connection is off, it can still crawl the data source, but the data isn't used for search results.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 48,
+      "where": "controls[3].note; Governance controls closing paragraph; Open questions",
+      "type": "absence",
+      "claim": "The documented Copilot Visibility reach does not establish whether the toggle suppresses AEM images in PowerPoint.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Copilot Visibility API; PowerPoint Adobe Experience Manager disable. Read connectors/manage-connector and the feature release-note excerpt: the visibility section specifies Copilot Search and Copilot Chat, without establishing PowerPoint image-insertion coverage.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 49,
+      "where": "controls[0].note; Risk assessment: Change & support",
+      "type": "behaviour",
+      "claim": "Indexing starts immediately when Create deploys the connection.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/adobe-experience-manager-assets-deployment",
+      "quote": "Choose **Create** to deploy the connection. The connector starts indexing published assets immediately.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 50,
+      "where": "Risk assessment: Change & support",
+      "type": "default",
+      "claim": "The default incremental crawl interval is 15 minutes.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/adobe-experience-manager-assets-deployment",
+      "quote": "Incremental crawl: The default value is every 15 minutes.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 51,
+      "where": "Risk assessment: Change & support",
+      "type": "default",
+      "claim": "The default full crawl interval is daily.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/adobe-experience-manager-assets-deployment",
+      "quote": "Full crawl: The default value is every day.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 52,
+      "where": "Risk assessment: Change & support; Governance guidance: Before rollout",
+      "type": "behaviour",
+      "claim": "The indexed metadata includes title, description, alt text and tags, supporting the advice to improve those fields.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/adobe-experience-manager-assets-deployment",
+      "quote": "The following standard properties are indexed by default.\nAltText ... Description ... title ... Tags\nTags defined in Adobe Experience Manager Assets metadata. In Adobe Experience Manager, tags are organized hierarchically.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 53,
+      "where": "What's changing; Scope: Platform and cloud",
+      "type": "record",
+      "claim": "The same feature has a separate Mac roadmap item, 516037.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Record 516037: \"title\": \"Microsoft Copilot (Microsoft 365): Copilot uses enterprise assets hosted on Adobe Experience Manager when creating presentations\"; \"platforms\": [\"Mac\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 54,
+      "where": "What's changing; Scope: Platform and cloud",
+      "type": "availability",
+      "claim": "The same feature has a separate web roadmap item, 516038.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/release-notes#august-11,-2026",
+      "quote": "**Copilot uses enterprise assets hosted on Adobe Experience Manager when creating presentations** [Web]\n**Roadmap ID:**[516038]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 55,
+      "where": "What's changing; Open questions: retrieval and unpublishing",
+      "type": "absence",
+      "claim": "No further PowerPoint-specific image selection or insertion mechanism was found in Microsoft Learn.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: PowerPoint Adobe Experience Manager select images. Read release-notes#august-11,-2026, AEM Assets overview and deployment: these describe integration, indexing and user prompts, not PowerPoint's selection or insertion-time retrieval mechanism.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 56,
+      "where": "Risk assessment: Autonomy & actions; Governance guidance: At rollout",
+      "type": "behaviour",
+      "claim": "The release notes describe a user requesting Copilot to create or enhance slides with organization images.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/release-notes#august-11,-2026",
+      "quote": "Open PowerPoint and enter Edit mode with Copilot.\nRequest Copilot to create or enhance slides using your organization's images.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 57,
+      "where": "Risk assessment: Autonomy & actions",
+      "type": "absence",
+      "claim": "The cited feature release note describes no autonomous action.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: site:learn.microsoft.com/microsoft-365/copilot/release-notes August 11, 2026 Adobe. Read the full returned feature entry, including What changed and Try this; it describes user-requested slide creation or enhancement, not autonomous action.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 58,
+      "where": "Governance guidance: After rollout",
+      "type": "behaviour",
+      "claim": "The Your Connections tab shows connection states, including Failed and Paused.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-connector",
+      "quote": "You can view the connection state for your deployed connectors on the **Your Connections** tab in the admin center. The state shows in the **Connection state** column.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 59,
+      "where": "Governance controls closing paragraph; Open questions: PowerPoint-side setting",
+      "type": "absence",
+      "claim": "No PowerPoint-specific control to turn AEM images on or off was found at the time of writing.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: PowerPoint Adobe Experience Manager license disable settings images; PowerPoint Adobe Experience Manager disable. Read the feature release-note excerpt, AEM connector deployment and manage-connector; no AEM-specific PowerPoint-side switch was found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 60,
+      "where": "Governance controls closing paragraph",
+      "type": "behaviour",
+      "claim": "Microsoft Graph documents updating and deleting connections in general.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/connecting-external-content-manage-connections",
+      "quote": "To change the display name, description, or enabled content experiences for an existing connection, you can update the connection.\nTo remove all items that were indexed via a connection, you can delete a connection.",
+      "severity": null,
+      "fix": null
+    }
+  ],
+  "precheck": {
+    "at": "2026-12-03T20:08:30.779Z",
+    "summary": {
+      "links": 9,
+      "unreachable": 0,
+      "uiPaths": 4,
+      "uiPathsWithMissingWords": 0,
+      "apiCalls": 0,
+      "apiCallsNotOnPage": 0,
+      "roadmapDrift": 0
+    },
+    "linkChecks": [
+      {
+        "url": "https://www.microsoft.com/microsoft-365/roadmap?id=516039",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoft-365/copilot/release-notes",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoft-365/copilot/connectors/adobe-experience-manager-assets-overview",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoft-365/copilot/connectors/adobe-experience-manager-assets-deployment",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoft-365/copilot/connectors/prerequisites",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/graph/connecting-external-content-manage-connections",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoft-365/copilot/connectors/staged-rollout",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-connector",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoft-365/copilot/connectors/prerequisites#licensing",
+        "ok": true,
+        "status": 200
+      }
+    ],
+    "controlChecks": [
+      {
+        "index": 0,
+        "side": "ui",
+        "governs": "Whether an Adobe Experience Manager Assets connection exists for Copilot to draw images from",
+        "docs": "https://learn.microsoft.com/microsoft-365/copilot/connectors/adobe-experience-manager-assets-deployment",
+        "reachable": true,
+        "segments": [
+          "Copilot",
+          "Connectors",
+          "Gallery",
+          "Adobe Experience Manager Assets"
+        ],
+        "missing": []
+      },
+      {
+        "index": 1,
+        "side": "ui",
+        "governs": "Which AEM assets the connection indexes, by content path and metadata",
+        "docs": "https://learn.microsoft.com/microsoft-365/copilot/connectors/adobe-experience-manager-assets-deployment",
+        "reachable": true,
+        "segments": [
+          "Copilot",
+          "Connectors",
+          "Gallery",
+          "Adobe Experience Manager Assets",
+          "Custom setup",
+          "Customize content settings",
+          "Content ingestion filters"
+        ],
+        "missing": []
+      },
+      {
+        "index": 2,
+        "side": "ui",
+        "governs": "Which users and groups see the connection's results during staged rollout",
+        "docs": "https://learn.microsoft.com/microsoft-365/copilot/connectors/staged-rollout",
+        "reachable": true,
+        "segments": [
+          "Copilot",
+          "Connectors",
+          "Your Connections",
+          "Staged Rollout",
+          "Edit"
+        ],
+        "missing": []
+      },
+      {
+        "index": 3,
+        "side": "ui",
+        "governs": "Whether a connection's data appears in Copilot Search and Copilot Chat",
+        "docs": "https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-connector",
+        "reachable": true,
+        "segments": [
+          "Copilot",
+          "Connectors",
+          "Your Connections",
+          "connection",
+          "Copilot Visibility"
+        ],
+        "missing": []
+      }
+    ],
+    "roadmapDrift": []
+  },
+  "history": []
+}
