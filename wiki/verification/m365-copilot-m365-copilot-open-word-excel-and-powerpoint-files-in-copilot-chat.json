@@ -1,0 +1,659 @@
+{
+  "slug": "m365-copilot-m365-copilot-open-word-excel-and-powerpoint-files-in-copilot-chat",
+  "roadmapId": 548641,
+  "title": "Microsoft Copilot Chat: cited Word, Excel and PowerPoint files open inside the chat",
+  "status": "held",
+  "date": "2026-12-03",
+  "version": 1,
+  "model": "gpt-6.1-sol",
+  "engine": "copilot",
+  "attempts": 1,
+  "standard": "8d9ea11d6387",
+  "writerStandard": "09a7e0bf2292",
+  "verifierVerdict": "hold",
+  "notes": [],
+  "hold": {
+    "reason": "failed",
+    "since": "2026-12-03",
+    "reasons": [
+      "2 blocking findings (claims 25, 27)"
+    ]
+  },
+  "counts": {
+    "claims": 49,
+    "confirmed": 47,
+    "unconfirmed": 2,
+    "contradicted": 0,
+    "blocker": 2,
+    "major": 0,
+    "minor": 0
+  },
+  "summary": "Hold: the briefing turns an absence of published billing details into an assurance that there is no spend to cap. It also presents a list of prerequisite licences for paid Microsoft Copilot as the eligibility list for baseline Copilot Chat. The file-opening behaviour, roadmap scope and SharePoint control instructions are supported.",
+  "claims": [
+    {
+      "n": 1,
+      "where": "front matter: status; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap item is Launched.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"status\": \"Launched\", \"statusKey\": \"launched\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 2,
+      "where": "front matter: releasePhase; What's changing; Scope",
+      "type": "record",
+      "claim": "The release phase is General Availability.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"releasePhase\": [\"General Availability\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 3,
+      "where": "front matter: targetDate; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap target is April CY2026.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"targetDate\": \"April CY2026\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 4,
+      "where": "front matter: previewDate",
+      "type": "record",
+      "claim": "The roadmap supplies no preview date.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"previewDate\": null",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 5,
+      "where": "front matter: clouds; What's changing; Scope; Open questions",
+      "type": "record",
+      "claim": "The roadmap lists Worldwide (Standard Multi-Tenant), not US Government clouds.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 6,
+      "where": "front matter: platforms; summary; What's changing; Scope; rationale: impact",
+      "type": "record",
+      "claim": "The listed platforms are Desktop, Mac and Web.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"platforms\": [\"Desktop\", \"Mac\", \"Web\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 7,
+      "where": "What's changing; Risk assessment; Scope; Governance guidance; rationale: impact",
+      "type": "record",
+      "claim": "The change is unavailable in the Microsoft 365 Copilot mobile app.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "This change is not available on the Microsfot 365 Copilot mobile app",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 8,
+      "where": "What's changing; Risk assessment; Scope; Governance guidance; rationale: impact",
+      "type": "record",
+      "claim": "The change is unavailable in Copilot in Edge, Excel, Word and PowerPoint.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "or when using Copilot in Edge, Copilot in Excel, Copilot in Word, and Copilot PowerPoint.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 9,
+      "where": "What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap title names Word, Excel and PowerPoint, not PDF.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Microsoft Copilot (Microsoft 365): Microsoft Copilot (Microsoft 365): Open Word, Excel, and PowerPoint Files in Copilot Chat",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 10,
+      "where": "title; summary; What's changing; Scope; Governance guidance",
+      "type": "behaviour",
+      "claim": "Cited Word, Excel, PowerPoint and PDF files now open inside Copilot Chat beside the conversation.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/release-notes",
+      "quote": "Now, Word, Excel, PowerPoint, and PDF files open directly within Copilot Chat, allowing users to view documents alongside their chat session.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 11,
+      "where": "summary; What's changing; Governance guidance",
+      "type": "behaviour",
+      "claim": "Previously, clicking cited content opened files in a browser tab outside Copilot.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/release-notes",
+      "quote": "Previously, clicking on cited content in Copilot opened files in a new browser tab outside of Copilot.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 12,
+      "where": "What's changing",
+      "type": "date",
+      "claim": "The release notes describe this change in the 1 July 2026 entry.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/release-notes#july-01,-2026",
+      "quote": "July 01, 2026 ... Open Word, Excel, and PowerPoint, and PDF files in Copilot Chat ... Roadmap ID: 548641",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 13,
+      "where": "What's changing",
+      "type": "date",
+      "claim": "PDFs opening inside Copilot Chat also have a 19 May 2026 release-notes entry.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/release-notes#may-19,-2026",
+      "quote": "May 19, 2026 ... When you click a PDF while using Microsoft 365 Copilot Chat, the file now opens directly within the Copilot experience.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 14,
+      "where": "What's changing; Risk assessment: Autonomy & actions",
+      "type": "behaviour",
+      "claim": "The documented user action is to click a cited file link and view it in the Copilot Chat pane.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/release-notes",
+      "quote": "In Copilot Chat, click a cited Word, Excel, or PowerPoint, or PDF file link. View the file open directly within the Copilot Chat pane.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 15,
+      "where": "What's changing; Risk assessment: Autonomy & actions; Open questions",
+      "type": "behaviour",
+      "claim": "Users can interact with the document while continuing the chat session.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/release-notes",
+      "quote": "Interact with the document while continuing your chat session.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 16,
+      "where": "front matter: defaultState; Why it matters; rationale: impact",
+      "type": "default",
+      "claim": "The changed opening behaviour is on for its intended users without an administrator enabling it.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/release-notes",
+      "quote": "Previously, clicking on cited content in Copilot opened files in a new browser tab outside of Copilot. Now, Word, Excel, PowerPoint, and PDF files open directly within Copilot Chat",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 17,
+      "where": "Why it matters; Risk assessment: Data exposure; rationale: risk",
+      "type": "behaviour",
+      "claim": "Copilot surfaces only organisational data for which the individual user has at least view permissions.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/plan/microsoft-365-copilot-privacy",
+      "quote": "Microsoft Copilot only surfaces organizational data to which individual users have at least view permissions.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 18,
+      "where": "summary; Why it matters; rationale: risk",
+      "type": "behaviour",
+      "claim": "Opening an already cited file in chat does not grant access to new organisational data.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/plan/microsoft-365-copilot-privacy",
+      "quote": "Microsoft Copilot presents only data that each individual can access using the same underlying controls for data access used in other Microsoft 365 services.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 19,
+      "where": "Risk assessment: Data exposure",
+      "type": "behaviour",
+      "claim": "Copilot honours the user's usage rights for content encrypted by Microsoft Purview Information Protection.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/plan/microsoft-365-copilot-privacy",
+      "quote": "When you have data that's encrypted by Microsoft Purview Information Protection, Microsoft Copilot honors the usage rights granted to the user.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 20,
+      "where": "Risk assessment: Data exposure; Open questions",
+      "type": "absence",
+      "claim": "The release notes do not explain how the in-chat viewer presents encrypted files.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Copilot Chat cited file viewer encrypted sensitivity labels prompt context separate price meter. Read the July and May entries at learn.microsoft.com/microsoft-365/copilot/release-notes and encryption excerpts at learn.microsoft.com/copilot/plan/architecture-data-protection-auditing.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 21,
+      "where": "Risk assessment: Security & identity",
+      "type": "absence",
+      "claim": "The release-notes description names no new permission, sign-in or account requirement for this change.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: site:learn.microsoft.com copilot cited files open chat admin setting new tab Graph policy. Opened learn.microsoft.com/microsoft-365/copilot/release-notes; the July entry describes opening cited files and names no new permission, sign-in or account.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 22,
+      "where": "Risk assessment: Autonomy & actions",
+      "type": "absence",
+      "claim": "Microsoft's description does not describe Copilot opening files autonomously.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: site:learn.microsoft.com copilot cited files open chat admin setting new tab Graph policy. Read learn.microsoft.com/microsoft-365/copilot/release-notes, July entry: its procedure starts with the user clicking a cited file.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 23,
+      "where": "Risk assessment: Autonomy & actions; Open questions",
+      "type": "absence",
+      "claim": "The release notes do not specify whether merely opening a cited file makes it context for later prompts.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Copilot Chat cited file viewer encrypted sensitivity labels prompt context separate price meter. Read learn.microsoft.com/microsoft-365/copilot/release-notes July and May entries; May describes asking PDF questions, but neither specifies automatic later-prompt context from opening.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 24,
+      "where": "front matter: licensing.model and notes; Cost and licensing: Licence; rationale: cost",
+      "type": "licensing",
+      "claim": "The opening experience is part of Copilot Chat, whose Basic baseline is included with eligible Microsoft 365 licences.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/plan/copilot-overview",
+      "quote": "Copilot Chat (Basic) is the standalone baseline experience included with eligible Microsoft 365 licenses.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 25,
+      "where": "Cost and licensing: Licence",
+      "type": "licensing",
+      "claim": "License options for Microsoft Copilot supplies the eligible-plan list for the included Copilot Chat baseline.",
+      "status": "unsupported",
+      "source": null,
+      "quote": "Searched: \"Copilot Chat\" \"eligible\" \"licenses\" included. Read learn.microsoft.com/copilot/plan/copilot-license-options and copilot-overview; the former labels its tables as Microsoft Copilot prerequisite licences, not a baseline Copilot Chat eligibility list.",
+      "severity": "blocker",
+      "fix": "Remove the sentence 'The eligible plans are listed on License options for Microsoft Copilot.' That page lists prerequisites for Microsoft Copilot licensing, not an eligibility table expressly for the included Copilot Chat baseline. Keep the preceding, supported Copilot overview statement."
+    },
+    {
+      "n": 26,
+      "where": "front matter: licensing.notes; Cost and licensing: Meter and caps; rationale: cost",
+      "type": "absence",
+      "claim": "The release-notes entry publishes no separate licence, charge or meter for opening cited files in chat.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Copilot Chat\" \"opening\" \"files\" \"meter\". Read learn.microsoft.com/microsoft-365/copilot/release-notes July entry, Copilot overview, and learn.microsoft.com/copilot/plan/pay-as-you-go-meters search excerpt; no separate cited-file-opening meter was specified.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 27,
+      "where": "Cost and licensing: Meter and caps",
+      "type": "cost",
+      "claim": "Because the release notes publish no charge or meter, there is no spend to cap.",
+      "status": "unsupported",
+      "source": null,
+      "quote": "Searched: \"Copilot Chat\" \"opening\" \"files\" \"meter\". Read the release-notes entry, Copilot overview and pay-as-you-go-meters excerpt. None states that silence about this viewer means there is no spend to cap; the overview separately documents pay-as-you-go agents.",
+      "severity": "blocker",
+      "fix": "Delete ', so there is no spend to cap'. End the paragraph: 'Microsoft's release notes for this change publish no charge, meter or separate licence for it.'"
+    },
+    {
+      "n": 28,
+      "where": "front matter: cost; rationale: cost",
+      "type": "cost",
+      "claim": "The viewer change is rated none on the basis that it is an included Copilot Chat capability.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/plan/copilot-overview",
+      "quote": "Copilot Chat (Basic) is the standalone baseline experience included with eligible Microsoft 365 licenses.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 29,
+      "where": "controls[0]; Risk assessment: Change & support; Governance controls: No feature switch",
+      "type": "absence",
+      "claim": "No feature-specific admin UI setting or API for choosing in-chat versus external cited-file opening is documented.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: site:learn.microsoft.com copilot cited files open chat admin setting new tab Graph policy; \"Copilot Chat\" \"cited\" \"new tab\" \"setting\". Read configure-copilot-admin-center, manage-copilot-chat, copilotPolicySetting and the release notes; no viewer-location switch was documented.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 30,
+      "where": "Governance controls: No feature switch",
+      "type": "absence",
+      "claim": "The cited Microsoft 365 admin-center settings page lists no setting for where cited files open.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Copilot Chat\" \"cited\" \"new tab\" \"setting\". Opened learn.microsoft.com/copilot/implement/configure-copilot-admin-center in full; its user access, data access, actions, other settings and app-experience sections list no cited-file-opening-location control.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 31,
+      "where": "Governance controls: No feature switch",
+      "type": "absence",
+      "claim": "The copilotPolicySetting supported-identifiers list has no cited-file-opening-location setting.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: site:learn.microsoft.com copilot cited files open chat admin setting new tab Graph policy. Read learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/resources/copilotpolicysetting in full; none of its five supported identifiers controls viewer location.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 32,
+      "where": "Governance controls: No feature switch; Open questions",
+      "type": "behaviour",
+      "claim": "The policy reference lists Block Copilot Access to Open Content as microsoft.copilot.blockaccesstoopenfiles.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/resources/copilotpolicysetting",
+      "quote": "microsoft.copilot.blockaccesstoopenfiles | Block Copilot Access to Open Content",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 33,
+      "where": "Governance controls: No feature switch; Open questions",
+      "type": "absence",
+      "claim": "Microsoft has not specified whether Block Copilot Access to Open Content applies to files opened inside the standalone Copilot Chat viewer.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Copilot Chat \"Block Copilot Access to Open Content\" cited files. Read copilotPolicySetting and learn.microsoft.com/graph/utcm-copilot-resources search excerpt: it describes eligible Microsoft 365 apps and unlicensed users, not files opened in the standalone chat viewer.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 34,
+      "where": "Governance controls: Removing Copilot Chat altogether",
+      "type": "applicability",
+      "claim": "Blocking Copilot through Integrated Apps is tenant-wide and can be scoped to specific users or groups.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/manage/manage-copilot-chat",
+      "quote": "Blocking Copilot through Integrated Apps is a tenant-wide control that you can scope to specific users or groups, including licensed users.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 35,
+      "where": "Governance controls: Removing Copilot Chat altogether",
+      "type": "applicability",
+      "claim": "Integrated Apps blocking removes Copilot access in the Copilot app, Teams, Outlook and chat on the web rather than just changing file-opening behaviour.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/manage/manage-copilot-chat",
+      "quote": "This setting blocks Copilot in the Microsoft Copilot app, Teams, Outlook, and Copilot Chat on the web for all users.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 36,
+      "where": "controls[1].ui; Governance guidance: Before rollout; Governance controls table",
+      "type": "admin-path",
+      "claim": "Restricted Content Discovery is enabled at SharePoint admin center > Sites > Active sites > site > Settings > Restrict content from Microsoft Copilot.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/restricted-content-discovery",
+      "quote": "In the SharePoint admin center, expand Sites and select Active sites. Select the site you want to configure. Open the Settings tab, and then turn Restrict content from Microsoft Copilot on.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 37,
+      "where": "controls[1].api; Governance controls table",
+      "type": "command",
+      "claim": "Set-SPOSite -Identity <site-url> -RestrictContentOrgWideSearch $true enables Restricted Content Discovery.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/restricted-content-discovery",
+      "quote": "Enable Restricted Content Discovery for a site ... Use PowerShell ... Set-SPOSite -Identity <site-url> -RestrictContentOrgWideSearch $true",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 38,
+      "where": "controls[1].governs; Why it matters; Risk assessment: Data exposure; Governance guidance",
+      "type": "applicability",
+      "claim": "Restricted Content Discovery limits selected SharePoint sites' content discovery in Microsoft Copilot responses during permissions review.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/restricted-content-discovery",
+      "quote": "Restricted Content Discovery helps you limit discovery of content from specific SharePoint sites, including recently interacted files, in organization-wide search results and Microsoft Copilot responses while those reviews are taking place.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 39,
+      "where": "controls[1].note; Risk assessment: Data exposure; Governance controls",
+      "type": "behaviour",
+      "claim": "Restricted Content Discovery does not change permissions or prevent direct access by users who already have permission.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/restricted-content-discovery",
+      "quote": "Restricted Content Discovery doesn't change existing permissions. Users who already have access to content can continue to access that content directly.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 40,
+      "where": "controls[1].note; Governance controls",
+      "type": "applicability",
+      "claim": "Restricted Content Discovery applies to SharePoint sites, not OneDrive sites.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/restricted-content-discovery",
+      "quote": "You can only apply this feature to SharePoint sites. It's not supported for OneDrive sites.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 41,
+      "where": "controls[1].note; Cost and licensing: Indirect costs",
+      "type": "licensing",
+      "claim": "Restricted Content Discovery requires the organisation to be licensed for Copilot and have SharePoint Advanced Management available.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/restricted-content-discovery",
+      "quote": "You can configure Restricted Content Discovery if your organization is licensed for Copilot and has SharePoint Advanced Management available.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 42,
+      "where": "controls[1].note; Scope: Roles",
+      "type": "role",
+      "claim": "By default, only SharePoint administrators can manage Restricted Content Discovery.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/restricted-content-discovery",
+      "quote": "By default, only SharePoint administrators can manage Restricted Content Discovery.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 43,
+      "where": "Governance guidance: Before rollout",
+      "type": "behaviour",
+      "claim": "Restricted Content Discovery updates can take more than a week for sites with more than 500,000 items.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/restricted-content-discovery",
+      "quote": "For sites with more than 500,000 items, an update to Restricted Content Discovery could take more than a week to fully process and reflect in search and Copilot experiences.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 44,
+      "where": "Governance guidance: At rollout",
+      "type": "command",
+      "claim": "Get-SPOSite -Identity <site-url> | Select RestrictContentOrgWideSearch checks the site's restriction status.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/restricted-content-discovery",
+      "quote": "Check Restricted Content Discovery status for a site ... Get-SPOSite -Identity <site-url> | Select RestrictContentOrgWideSearch",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 45,
+      "where": "Governance guidance: After rollout",
+      "type": "command",
+      "claim": "Start-SPORestrictedContentDiscoverabilityReport generates a report identifying restricted sites.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/restricted-content-discovery",
+      "quote": "Administrators can use PowerShell to generate reports that identify sites where Restricted Content Discovery is enabled. ... Start-SPORestrictedContentDiscoverabilityReport",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 46,
+      "where": "Governance guidance: After rollout",
+      "type": "command",
+      "claim": "Set-SPOSite -Identity <site-url> -RestrictContentOrgWideSearch $false removes the site's restriction.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/restricted-content-discovery",
+      "quote": "To disable Restricted Content Discovery for a site, open PowerShell as an administrator and run the following command: Set-SPOSite -Identity <site-url> -RestrictContentOrgWideSearch $false",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 47,
+      "where": "Governance controls: Restricted Content Discovery",
+      "type": "applicability",
+      "claim": "Restricted Content Discovery does not affect experiences operating on content already in use, such as summarising an open document.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/restricted-content-discovery",
+      "quote": "Restricted Content Discovery doesn't affect experiences that operate on content that's already in use by the user, such as summarizing an open document.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 48,
+      "where": "Governance controls: Restricted Content Discovery",
+      "type": "command",
+      "claim": "Set-SPOTenant -DelegateRestrictedContentDiscoverabilityManagement $true delegates management to site administrators.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/restricted-content-discovery",
+      "quote": "If you want site administrators to manage the setting for their own sites, enable delegation by using the following PowerShell command: Set-SPOTenant -DelegateRestrictedContentDiscoverabilityManagement $true",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 49,
+      "where": "Governance controls: Restricted Content Discovery",
+      "type": "role",
+      "claim": "Site administrators can manage Restricted Content Discovery for their sites after delegation is enabled.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/restricted-content-discovery",
+      "quote": "When delegation is enabled, site administrators can manage Restricted Content Discovery for their sites.",
+      "severity": null,
+      "fix": null
+    }
+  ],
+  "precheck": {
+    "at": "2026-12-03T14:17:19.103Z",
+    "summary": {
+      "links": 9,
+      "unreachable": 0,
+      "uiPaths": 1,
+      "uiPathsWithMissingWords": 0,
+      "apiCalls": 1,
+      "apiCallsNotOnPage": 0,
+      "roadmapDrift": 0
+    },
+    "linkChecks": [
+      {
+        "url": "https://www.microsoft.com/microsoft-365/roadmap?id=548641",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoft-365/copilot/release-notes",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/copilot/plan/copilot-overview",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/copilot/plan/copilot-license-options",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/copilot/plan/microsoft-365-copilot-privacy",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/copilot/implement/configure-copilot-admin-center",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/copilot/manage/manage-copilot-chat",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/resources/copilotpolicysetting",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/sharepoint/restricted-content-discovery",
+        "ok": true,
+        "status": 200
+      }
+    ],
+    "controlChecks": [
+      {
+        "index": 1,
+        "side": "ui",
+        "governs": "Which SharePoint sites Microsoft Copilot can discover, and so cite, content from",
+        "docs": "https://learn.microsoft.com/sharepoint/restricted-content-discovery",
+        "reachable": true,
+        "segments": [
+          "Sites",
+          "Active sites",
+          "Settings",
+          "Restrict content from Microsoft Copilot"
+        ],
+        "missing": []
+      },
+      {
+        "index": 1,
+        "side": "api",
+        "governs": "Which SharePoint sites Microsoft Copilot can discover, and so cite, content from",
+        "docs": "https://learn.microsoft.com/sharepoint/restricted-content-discovery",
+        "reachable": true,
+        "token": "Set-SPOSite",
+        "found": true
+      }
+    ],
+    "roadmapDrift": []
+  },
+  "history": []
+}

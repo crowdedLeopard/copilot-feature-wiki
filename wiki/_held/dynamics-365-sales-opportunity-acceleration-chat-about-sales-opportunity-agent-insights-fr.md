@@ -89,18 +89,20 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 74 statements confirmed"
   - date: "2026-11-26"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 82 statements confirmed"
+  - date: "2026-12-03"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 84 statements contradicted, 0 unconfirmed; taken offline until corrected"
 version: 2
 verification:
-  status: "verified"
-  date: "2026-11-26"
+  status: "held"
+  date: "2026-12-03"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 82
-  confirmed: 82
+  claims: 84
+  confirmed: 83
   unconfirmed: 0
-  contradicted: 0
-  attempts: 0
+  contradicted: 1
+  attempts: 1
   hash: "0211b149bcff82962b1a923585dae76a"
 ---
 
@@ -192,4 +194,10 @@ Microsoft Learn documents no API for either access setting at the time of writin
 risk: Low. The questions are asked in Sales agent, which Learn says surfaces only information the user has permission to access, and the related research tool is documented as read-only.
 cost: Low. Sales agent needs the licences Learn lists, and Sales Opportunity Agent draws on tenant capacity, but Microsoft has not published a meter or rate specific to asking about research in chat.
 impact: Medium. Sellers who use Sales agent in Microsoft 365 Copilot notice it; admins are affected only through access settings, licensing and agent capacity.
+-->
+
+<!-- verifier-findings (2026-12-03, held; checked by gpt-6.1-sol)
+The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [contradicted, blocker] Scope / behaviour: Only conversational chat is available when Sales agent is used inside Outlook, Word, PowerPoint, Excel and Dynamics 365. | Found: For eligible Dynamics 365 Sales users, Sales agent opens to the Home tab. Home is available wherever you use Sales agent in Microsoft 365 Copilot, on the web and in the desktop apps. | Fix: Remove the clause ', with only conversational chat available there' from Scope. Current Learn describes Home with recommended actions, upcoming meetings and chat for eligible Dynamics 365 Sales users, not a chat-only restriction: https://learn.microsoft.com/microsoft-sales-copilot/use-sales-chat#start-from-home. | Source: https://learn.microsoft.com/microsoft-sales-copilot/use-sales-chat
 -->

@@ -5,7 +5,7 @@ slug: "intelligent-recap"
 summary: "Intelligent recap is the AI summary Teams produces after meetings, events and calls: notes, tasks, chapters and markers. Administrators use licences, transcription and meeting policies to decide who gets it and how long its content is kept."
 created: "2026-11-24"
 updated: "2026-12-03"
-version: 3
+version: 4
 tags: ["intelligent-recap","teams","teams-premium","m365-copilot","teams-phone","licensing","retention","privacy"]
 covers: []
 sources:
@@ -48,7 +48,7 @@ sources:
   - title: "Set-CsTeamsMeetingPolicy"
     url: "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmeetingpolicy"
     kind: "learn"
-related: ["meeting-transcripts","meeting-policy","retention","ediscovery","teams-intelligent-recap-without-saving-transcript","teams-ai-generated-meeting-memory","microsoft-teams-delete-meeting-generated-content-in-recap"]
+related: ["meeting-transcripts","meeting-policy","retention","ediscovery","teams-premium","teams-ai-generated-meeting-memory","microsoft-teams-delete-meeting-generated-content-in-recap","microsoft-teams-enhanced-copilot-and-ai-controls-for-meetings"]
 controls:
   - governs: "Whether intelligent recap is available in meetings"
     scope: "user"
@@ -93,7 +93,7 @@ controls:
       kind: "powershell"
       call: "Set-CsTeamsMeetingPolicy -Identity <policy name> -Copilot Disabled"
       docs: "https://learn.microsoft.com/microsoftteams/copilot-teams-transcription"
-    note: "Other values: Enabled, EnabledWithTranscript, EnabledWithTranscriptDefaultOn. Recap without saving transcripts needs a policy with Copilot enabled."
+    note: "Other values: Enabled, EnabledWithTranscript, EnabledWithTranscriptDefaultOn. No-transcript recap needs a policy allowing Copilot and recap without a saved transcript, and Allow Copilot set to Only during the meeting."
   - governs: "Expiry of recap Word files for non-transcribed meetings"
     scope: "user"
     ui:
@@ -133,18 +133,22 @@ changes:
     note: "Corrected after the independent check: added the documented admin centre Intelligent recap options and per-meeting-type controls, qualified the policy switch to newly created meetings, and cited the recap management page for the switch and Word file expiry."
   - date: "2026-12-03"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 92 statements contradicted, 0 unconfirmed; taken offline until corrected"
+  - date: "2026-12-03"
+    note: "Corrected after the independent check: the no-transcript recap prerequisites now name the required Copilot mode (Copilot without a saved transcript, Allow Copilot set to Only during the meeting) rather than any Copilot-enabled policy."
+  - date: "2026-12-03"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 100 statements confirmed"
 verification:
-  status: "held"
+  status: "verified"
   date: "2026-12-03"
-  version: 3
+  version: 4
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 92
-  confirmed: 91
+  claims: 100
+  confirmed: 100
   unconfirmed: 0
-  contradicted: 1
-  attempts: 2
-  hash: "998ced60a8d2674aad1d89b970768aea"
+  contradicted: 0
+  attempts: 0
+  hash: "baf2449290bc67406e56ea6b1bc34b33"
 ---
 
 ## What it is
@@ -158,7 +162,7 @@ It is available automatically to users who hold the required licences and are co
 | Variant | What it needs | Notes |
 | --- | --- | --- |
 | Full recap for meetings, events and calls | Transcription on; recording on for speakers, topics and chapters | Meetings, events, PSTN, 1:1 and group peer-to-peer calls |
-| Recap without saving transcripts | Copilot licence for organiser and attendees; meeting policy with Copilot enabled | Scheduled meetings only; read-only Word file in the organiser's OneDrive |
+| Recap without saving transcripts | Copilot licence for organiser and attendees; a policy allowing Copilot without a saved transcript and recap without a saved transcript; Meeting options > Allow Copilot set to Only during the meeting | Scheduled meetings only; read-only Word file in the organiser's OneDrive |
 | Audio recap (preview) | Copilot licence; transcribed (or recorded) scheduled meetings | Summarises up to eight meetings |
 | Video recap | Recorded and transcribed meeting of at least 10 minutes; Copilot licence | Stored with the recording |
 
@@ -172,7 +176,7 @@ For events, only organisers, co-organisers and presenters have recap. Organisers
 
 Recap decides whether a meeting leaves behind an AI-written record, who holds it and how long it lasts. Microsoft documents it as automatically available once the licences and transcription policy are in place, so an organisation that has assigned Copilot or Teams Premium licences and enabled transcription has made full recap available for transcribed meetings.
 
-The controls pull in different directions. Turning transcription off removes full recap, yet the separate no-transcript recap still works for Copilot-licensed organisers. The meeting policy parameter `-AllowIntelligentRecap` switches intelligent recap off for newly created meetings with or without a saved transcript under that policy; existing recaps from meetings with saved transcripts are not affected. Microsoft's cmdlet reference says the setting has no effect yet (see the notes under the controls table). Decide which outcome you want before changing any one policy. See [Meeting transcripts](/concepts/meeting-transcripts/) and [Teams meeting policy](/concepts/meeting-policy/) for the policy mechanics.
+The controls pull in different directions. Turning transcription off removes full recap; no-transcript recap remains possible for Copilot-licensed organisers only when their policy allows Copilot and recap without a saved transcript, Allow Copilot is set to Only during the meeting, intelligent recap is turned on, and recording and transcription are not started. The meeting policy parameter `-AllowIntelligentRecap` switches intelligent recap off for newly created meetings with or without a saved transcript under that policy; existing recaps from meetings with saved transcripts are not affected. Microsoft's cmdlet reference says the setting has no effect yet (see the notes under the controls table). Decide which outcome you want before changing any one policy. See [Meeting transcripts](/concepts/meeting-transcripts/) and [Teams meeting policy](/concepts/meeting-policy/) for the policy mechanics.
 
 ## Cost and licensing
 
@@ -203,7 +207,7 @@ The recap pages name licences only: they state no separate meter or per-use char
 <tr><td data-label="Control"><strong>Whether intelligent recap is available in meetings</strong><br><small>User</small><br><small class="controls__note">The meeting type controls are rolling out and might not be available in your tenant yet; they apply to newly created meetings when AllowIntelligentRecap is $true. The cmdlet reference says the switch has no effect yet.</small></td><td data-label="Admin UI"><strong>Teams admin center</strong><br>Meetings › Meeting policies › policy › Copilot and other AI › Intelligent recap <a href="https://learn.microsoft.com/microsoftteams/manage-intelligent-recap-meetings" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-CsTeamsMeetingPolicy -Identity &lt;policyname&gt; -AllowIntelligentRecap $false</code> <a href="https://learn.microsoft.com/microsoftteams/manage-intelligent-recap-meetings" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Whether users can transcribe meetings, which full recap depends on</strong><br><small>User</small><br><small class="controls__note">Per-organiser and per-user setting. On by default for new policies.</small></td><td data-label="Admin UI"><strong>Teams admin center</strong><br>Meetings › Meeting policies › policy › Transcription <a href="https://learn.microsoft.com/microsoftteams/meeting-transcription-captions" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-CsTeamsMeetingPolicy -Identity &lt;policy name&gt; -AllowTranscription $true</code> <a href="https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmeetingpolicy" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Whether call transcription is allowed for 1:1 and PSTN calls</strong><br><small>User</small><br><small class="controls__note">Call transcription is off by default.</small></td><td data-label="Admin UI"><strong>Teams admin center</strong><br>Voice › Calling policies › policy › Transcription <a href="https://learn.microsoft.com/microsoftteams/call-recording-transcription-captions" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-CsTeamsCallingPolicy -Identity &lt;policy name&gt; -AllowTranscriptionForCalling $true</code> <a href="https://learn.microsoft.com/microsoftteams/call-recording-transcription-captions" rel="noopener" class="controls__docs">Learn</a></td></tr>
-<tr><td data-label="Control"><strong>Copilot in meetings and events, which sets the default transcript behaviour</strong><br><small>User</small><br><small class="controls__note">Other values: Enabled, EnabledWithTranscript, EnabledWithTranscriptDefaultOn. Recap without saving transcripts needs a policy with Copilot enabled.</small></td><td data-label="Admin UI"><strong>Teams admin center</strong><br>Meetings › Meeting policies › policy › Recording &amp; transcription › Copilot <a href="https://learn.microsoft.com/microsoftteams/copilot-teams-transcription" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-CsTeamsMeetingPolicy -Identity &lt;policy name&gt; -Copilot Disabled</code> <a href="https://learn.microsoft.com/microsoftteams/copilot-teams-transcription" rel="noopener" class="controls__docs">Learn</a></td></tr>
+<tr><td data-label="Control"><strong>Copilot in meetings and events, which sets the default transcript behaviour</strong><br><small>User</small><br><small class="controls__note">Other values: Enabled, EnabledWithTranscript, EnabledWithTranscriptDefaultOn. No-transcript recap needs a policy allowing Copilot and recap without a saved transcript, and Allow Copilot set to Only during the meeting.</small></td><td data-label="Admin UI"><strong>Teams admin center</strong><br>Meetings › Meeting policies › policy › Recording &amp; transcription › Copilot <a href="https://learn.microsoft.com/microsoftteams/copilot-teams-transcription" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-CsTeamsMeetingPolicy -Identity &lt;policy name&gt; -Copilot Disabled</code> <a href="https://learn.microsoft.com/microsoftteams/copilot-teams-transcription" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Expiry of recap Word files for non-transcribed meetings</strong><br><small>User</small><br><small class="controls__note">1 to 9999 days, or -1 for no expiration; default 120. The management page documents the parameter as effective; the cmdlet reference says it has no effect yet. Not reconciled.</small></td><td data-label="Admin UI"><strong>Teams admin center</strong><br>Meetings › Meeting policies › policy › Copilot and other AI › Set a default expiration time for Intelligent Recap .docx files for non-transcribed meetings <a href="https://learn.microsoft.com/microsoftteams/manage-intelligent-recap-meetings" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-CsTeamsMeetingPolicy -Identity &lt;policyname&gt; -IntelligentRecapDocxFileExpirationDays &lt;days&gt;</code> <a href="https://learn.microsoft.com/microsoftteams/manage-intelligent-recap-meetings" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Whether recordings and transcripts expire automatically, and after how many days</strong><br><small>User</small><br><small class="controls__note">Generally 120 days by default; max default for A1 users is 30 days. Affects only new recordings and transcripts. With expiry on, set Default expiration time (days).</small></td><td data-label="Admin UI"><strong>Teams admin center</strong><br>Meetings › Meeting policies › policy › Recording &amp; transcription › Recordings and transcriptions automatically expire <a href="https://learn.microsoft.com/microsoftteams/manage-teams-recording-expiration-policy" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-CsTeamsMeetingPolicy -Identity &lt;policy name&gt; -NewMeetingRecordingExpirationDays &lt;days&gt;</code> <a href="https://learn.microsoft.com/microsoftteams/manage-teams-recording-expiration-policy" rel="noopener" class="controls__docs">Learn</a></td></tr>
 </tbody>
@@ -232,9 +236,3 @@ Organisers can also change the Copilot option per meeting, depending on the poli
 - Does `-AllowIntelligentRecap` also switch off recap for calls? Microsoft's page says it disables recap for meetings; calls are not mentioned.
 - Why does the Teams Premium admin page say admins cannot turn intelligent meeting recap on or off when the cmdlet exists? Microsoft has not reconciled the two.
 - Is there a recap-specific storage charge? Microsoft's recap pages publish none.
-
-<!-- verifier-findings (2026-12-03, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] What it is: Variants, no-transcript row; controls[3].note; Why it matters / applicability: The no-transcript guidance specifies a Copilot-enabled policy and says the experience still works for Copilot-licensed organisers when transcription is off, without qualifying the Copilot mode. | Found: Set Meeting recording to Off, set Transcription to Off, and set Copilot to On (instead of On with saved transcript required). | Fix: In the no-transcript variant row and controls[3].note, replace 'meeting policy with Copilot enabled' / 'a policy with Copilot enabled' with 'a policy allowing Copilot without a saved transcript and recap without a saved transcript; Meeting options > Allow Copilot set to Only during the meeting'. Replace the second sentence of Why it matters' second paragraph with: 'Turning transcription off removes full recap; no-transcript recap remains possible for Copilot-licensed organisers only when their policy allows Copilot and recap without a saved transcript, Allow Copilot is set to Only during the meeting, intelligent recap is turned on, and recording and transcription are not started.' These are the prerequisites at https://learn.microsoft.com/microsoftteams/intelligent-recap-without-saving-transcripts#prerequisites. | Source: https://learn.microsoft.com/microsoftteams/intelligent-recap-without-saving-transcripts
--->

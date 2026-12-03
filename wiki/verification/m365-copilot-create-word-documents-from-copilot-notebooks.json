@@ -4,10 +4,10 @@
   "title": "Copilot Notebooks: create a Word document from a notebook's content and references",
   "status": "held",
   "date": "2026-12-03",
-  "version": 1,
+  "version": 2,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
-  "attempts": 1,
+  "attempts": 2,
   "standard": "8d9ea11d6387",
   "writerStandard": "09a7e0bf2292",
   "verifierVerdict": "hold",
@@ -16,25 +16,91 @@
     "reason": "failed",
     "since": "2026-12-03",
     "reasons": [
-      "1 blocking finding (claim 20)"
+      "1 blocking finding (claim 39)"
     ]
   },
   "counts": {
-    "claims": 52,
-    "confirmed": 51,
+    "claims": 54,
+    "confirmed": 52,
     "unconfirmed": 0,
-    "contradicted": 1,
+    "contradicted": 2,
     "blocker": 1,
     "major": 0,
     "minor": 2
   },
-  "summary": "Hold: the briefing says sensitivity-label inheritance is unconfirmed for this document-generation path, although Microsoft's release notes describe automatic inheritance for files generated with Microsoft 365 Copilot without excluding Notebooks. The roadmap facts and both documented control routes check out; the storage discussion also needs to acknowledge Microsoft's conflicting documentation.",
+  "summary": "Hold: the storage-quota statement omits legacy notebooks, which Microsoft says consume the organisation's SharePoint quota rather than the user's OneDrive allowance. The document-creation steps, sensitivity-label statements and governance routes are supported; Microsoft's conflicting storage descriptions also need acknowledging.",
   "claims": [
     {
       "n": 1,
+      "where": "title; summary; What's changing; Risk assessment; rationale: risk",
+      "type": "record",
+      "claim": "Copilot Notebooks generates Word documents using notebook content and references.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Copilot Notebooks allows users to generate Word documents using the content and references gathered in a notebook.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 2,
+      "where": "What's changing",
+      "type": "record",
+      "claim": "Copilot drafts a structured document grounded in the notebook's context.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Copilot drafts a structured document grounded in the notebook’s context",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 3,
+      "where": "What's changing; Risk assessment; Governance guidance",
+      "type": "behaviour",
+      "claim": "The generated draft opens in Word for the user to edit.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/release-notes",
+      "quote": "The draft opens in Word for further editing, reducing manual compilation steps.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 4,
+      "where": "What's changing; Risk assessment; Governance guidance; rationale: impact",
+      "type": "admin-path",
+      "claim": "Users open a notebook in Copilot Notebooks and select Create > Document to generate the document.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/release-notes",
+      "quote": "Open your notebook in Copilot Notebooks.\n    - Click 'Create' and 'Document' from the dropdown menu.\n    - Edit the generated document in Word to finalize content further.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 5,
+      "where": "What's changing",
+      "type": "absence",
+      "claim": "Beyond the release notes, Microsoft Learn does not describe this document-creation option.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Copilot Notebooks Create Document Word disable policy Graph setting generated document storage save licence meter; Copilot Notebooks Word document generation identity autonomous automatic action. Read release-notes, cpcn-admin-configuration, cpcn-requirements and cpcn-storage.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 6,
+      "where": "What's changing; Risk assessment; Cost and licensing; Open questions; rationale: risk",
+      "type": "absence",
+      "claim": "Microsoft has not published where the Word document generated from a notebook is saved or whose quota it consumes.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Copilot Notebooks\" \"Word\" \"saved\"; Copilot Notebooks Create Document Word disable policy Graph setting generated document storage save licence meter. Opened cpcn-storage and release-notes; results for Word agents do not identify this Notebooks operation.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 7,
       "where": "front matter: status; What's changing",
       "type": "record",
-      "claim": "The roadmap item is Launched.",
+      "claim": "The roadmap status is Launched.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"status\": \"Launched\", \"statusKey\": \"launched\"",
@@ -42,10 +108,10 @@
       "fix": null
     },
     {
-      "n": 2,
+      "n": 8,
       "where": "front matter: targetDate; What's changing",
       "type": "record",
-      "claim": "The roadmap target is May CY2026.",
+      "claim": "The roadmap target date is May CY2026.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"targetDate\": \"May CY2026\"",
@@ -53,7 +119,7 @@
       "fix": null
     },
     {
-      "n": 3,
+      "n": 9,
       "where": "front matter: previewDate; What's changing",
       "type": "record",
       "claim": "The roadmap preview date is March CY2026.",
@@ -64,10 +130,10 @@
       "fix": null
     },
     {
-      "n": 4,
+      "n": 10,
       "where": "front matter: clouds; What's changing; Scope",
       "type": "record",
-      "claim": "The roadmap lists Worldwide (Standard Multi-Tenant) only.",
+      "claim": "Worldwide (Standard Multi-Tenant) is the only cloud listed in the roadmap record.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\"]",
@@ -75,10 +141,10 @@
       "fix": null
     },
     {
-      "n": 5,
+      "n": 11,
       "where": "front matter: platforms; What's changing; Scope",
       "type": "record",
-      "claim": "The roadmap platforms are Desktop and Web.",
+      "claim": "The roadmap lists Desktop and Web.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"platforms\": [\"Desktop\", \"Web\"]",
@@ -86,7 +152,7 @@
       "fix": null
     },
     {
-      "n": 6,
+      "n": 12,
       "where": "front matter: releasePhase",
       "type": "record",
       "claim": "The roadmap release phases are General Availability and Preview.",
@@ -97,7 +163,7 @@
       "fix": null
     },
     {
-      "n": 7,
+      "n": 13,
       "where": "front matter: products",
       "type": "record",
       "claim": "The roadmap products are Microsoft 365, OneNote, Microsoft 365 app and Microsoft Copilot (Microsoft 365).",
@@ -108,76 +174,32 @@
       "fix": null
     },
     {
-      "n": 8,
-      "where": "front matter: roadmapModified",
-      "type": "record",
-      "claim": "The roadmap record was modified at 2026-06-24T23:15:55.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"modified\": \"2026-06-24T23:15:55\"",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 9,
-      "where": "title; summary; What's changing; Risk assessment; rationale",
-      "type": "record",
-      "claim": "Copilot Notebooks generates a structured Word document grounded in the notebook's content and references.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "Copilot Notebooks allows users to generate Word documents using the content and references gathered in a notebook. Copilot drafts a structured document grounded in the notebook's context",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 10,
-      "where": "What's changing; Why it matters; Risk assessment; Governance guidance",
-      "type": "behaviour",
-      "claim": "The generated draft opens in Word for the user to edit.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/release-notes",
-      "quote": "The draft opens in Word for further editing, reducing manual compilation steps.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 11,
-      "where": "What's changing; Risk assessment: Autonomy & actions; Governance guidance",
-      "type": "admin-path",
-      "claim": "The user opens a notebook in Copilot Notebooks and selects Create > Document to generate the draft.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/release-notes",
-      "quote": "Open your notebook in Copilot Notebooks.\nClick 'Create' and 'Document' from the dropdown menu.\nEdit the generated document in Word to finalize content further.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 12,
+      "n": 14,
       "where": "What's changing",
       "type": "date",
-      "claim": "The release notes list the feature in the July 01, 2026 entry.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/release-notes#july-01,-2026",
-      "quote": "## July 01, 2026\nCreate Word documents from Copilot Notebooks [Windows, Web]",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 13,
-      "where": "What's changing; Scope: Platforms; rationale: impact",
-      "type": "availability",
-      "claim": "The release notes list the feature for Windows and Web.",
+      "claim": "The release notes list this feature in the July 01, 2026 entry.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/release-notes",
-      "quote": "Create Word documents from Copilot Notebooks [Windows, Web]",
+      "quote": "## July 01, 2026\nUpdates released between June 17, 2026, and July 01, 2026.\nCreate Word documents from Copilot Notebooks",
       "severity": null,
       "fix": null
     },
     {
-      "n": 14,
-      "where": "What's changing; Scope: Rollout",
+      "n": 15,
+      "where": "What's changing; Scope; rationale: impact",
+      "type": "availability",
+      "claim": "The release notes list Windows and Web for this feature.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/release-notes",
+      "quote": "**Create Word documents from Copilot Notebooks** [Windows, Web]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 16,
+      "where": "What's changing; Scope",
       "type": "behaviour",
-      "claim": "Copilot features roll out gradually to a subset of tenant users before expanding across the organisation.",
+      "claim": "Microsoft describes Copilot features as rolling out gradually within a tenant.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/release-notes",
       "quote": "Copilot features are introduced using a safe deployment model, gradually rolling out to a subset of users within a tenant before expanding across the organization.",
@@ -185,43 +207,21 @@
       "fix": null
     },
     {
-      "n": 15,
-      "where": "What's changing",
-      "type": "absence",
-      "claim": "Beyond the release notes, Microsoft Learn does not describe this specific notebook-to-Word option.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Copilot Notebooks create Word document admin policy disable document creation Graph setting; Copilot Notebooks generated Word document saved storage OneDrive quota. Read release-notes, cpcn-admin-configuration, cpcn-requirements, cpcn-storage and utcm-copilot-resources.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 16,
-      "where": "What's changing; Risk assessment; Cost and licensing; Open questions; rationale: risk",
-      "type": "absence",
-      "claim": "Microsoft has not published the generated Word document's save location or whose storage quota it uses.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Copilot Notebooks generated Word document saved storage OneDrive quota. Read cpcn-storage and cpcn-requirements and the notebook-to-Word release note; results about Word agents and Copilot Studio describe different generation paths.",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 17,
       "where": "Why it matters",
       "type": "behaviour",
-      "claim": "The resulting Word document can be shared and stored as a document apart from the notebook.",
+      "claim": "The generated result is a Word file that can be stored and shared apart from the notebook.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/sharepoint/intro-to-file-collaboration#key-features",
-      "quote": "users would write a document in Word. Then they would switch to Outlook to share the document as an attachment. Or they would open a browser to upload the document to a SharePoint site.",
-      "severity": "minor",
-      "fix": "Add https://learn.microsoft.com/sharepoint/intro-to-file-collaboration to sources for the statement that Word documents can be shared and stored independently."
+      "source": "https://learn.microsoft.com/sharepoint/intro-to-file-collaboration",
+      "quote": "In the Office apps, users can easily open files saved in Microsoft 365 and save documents to OneDrive. Learn more about working together on Office documents.",
+      "severity": null,
+      "fix": null
     },
     {
       "n": 18,
-      "where": "Why it matters; Risk assessment: Data exposure; Open questions",
+      "where": "Why it matters; Risk assessment; Governance controls: Labels",
       "type": "applicability",
-      "claim": "The release notes say files generated with Microsoft 365 Copilot automatically receive the highest sensitivity label detected in their source data.",
+      "claim": "Microsoft's release notes say files generated with Microsoft 365 Copilot automatically receive the highest sensitivity label detected in their source data.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/release-notes",
       "quote": "When generating files with Microsoft 365 Copilot, sensitivity labels are automatically applied based on the highest label detected in the source data to protect organizational data.",
@@ -230,9 +230,20 @@
     },
     {
       "n": 19,
-      "where": "Why it matters; Risk assessment: Data exposure",
+      "where": "Why it matters; Risk assessment; Governance controls: Labels",
       "type": "behaviour",
-      "claim": "The Purview page's sensitivity-label inheritance section names Copilot in Word, PowerPoint and Outlook, not Notebooks.",
+      "claim": "Users receive a notification if Copilot cannot apply a sensitivity label.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/release-notes",
+      "quote": "If Copilot cannot apply a label, users receive a clear notification to address the missing label before sharing or storing the file.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 20,
+      "where": "Why it matters",
+      "type": "behaviour",
+      "claim": "The Purview Copilot page lists sensitivity-label inheritance for Copilot in Word, PowerPoint and Outlook.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/ai-m365-copilot",
       "quote": "Copilot in Word, Copilot in PowerPoint, and Copilot in Outlook support sensitivity label inheritance for newly created content.",
@@ -240,24 +251,13 @@
       "fix": null
     },
     {
-      "n": 20,
-      "where": "Why it matters; Risk assessment; Governance controls: Labels; Open questions; rationale: risk",
-      "type": "absence",
-      "claim": "Microsoft has not confirmed that sensitivity-label inheritance covers Word documents generated from Copilot Notebooks.",
-      "status": "contradicted",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/release-notes",
-      "quote": "When generating files with Microsoft 365 Copilot, sensitivity labels are automatically applied based on the highest label detected in the source data to protect organizational data.",
-      "severity": "blocker",
-      "fix": "Replace assertions that inheritance is unconfirmed or in doubt with: 'Microsoft's release notes say files generated with Microsoft 365 Copilot automatically receive the highest sensitivity label detected in their source data. If Copilot cannot apply a label, users receive a notification. Test the generated document's label before sharing.' Retain the factual observation that the Purview page names Word, PowerPoint and Outlook, but do not infer an exclusion for Notebooks. Remove the corresponding inheritance open question and remove 'or confirmed that the label inheritance documented for Copilot in Word, PowerPoint and Outlook covers it' from the risk rationale."
-    },
-    {
       "n": 21,
       "where": "front matter: defaultState; Why it matters; rationale: impact",
       "type": "default",
-      "claim": "The option is user-opt-in: an eligible Notebooks user chooses to generate a document.",
+      "claim": "Document creation is user-opt-in for people who can access Copilot Notebooks.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/release-notes",
-      "quote": "Open your notebook in Copilot Notebooks.\nClick 'Create' and 'Document' from the dropdown menu.",
+      "quote": "Open your notebook in Copilot Notebooks.\n    - Click 'Create' and 'Document' from the dropdown menu.",
       "severity": null,
       "fix": null
     },
@@ -265,21 +265,21 @@
       "n": 22,
       "where": "Why it matters",
       "type": "default",
-      "claim": "Notebooks remain available when the Cloud Policy setting is not configured.",
+      "claim": "Notebooks creation and integration remain available when the Cloud Policy setting is not configured.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/loop/cpcn-admin-configuration",
-      "quote": "Not configured: Copilot Pages and Copilot Notebooks creation and integration are available to the users.",
+      "quote": "**Not configured**: Copilot Pages and Copilot Notebooks creation and integration are available to the users.",
       "severity": null,
       "fix": null
     },
     {
       "n": 23,
-      "where": "Risk assessment: Security & identity",
+      "where": "controls[1]; summary; Why it matters; Open questions",
       "type": "absence",
-      "claim": "No new identity model is described for this document-generation option.",
+      "claim": "Microsoft documents no separate admin UI or API switch for Word-document creation from a notebook.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Copilot Notebooks create Word document automatic autonomous identity. Read the notebook-to-Word release-note entry, cpcn-requirements and cpcn-compliance-summary; no new identity model for this option was described.",
+      "quote": "Searched: \"Copilot Notebooks\" \"Word\" \"policy\" \"Graph\"; Copilot Notebooks Create Document Word disable policy Graph setting generated document storage save licence meter. Opened cpcn-admin-configuration and utcm-copilot-resources; only the Pages/Notebooks-wide setting was documented.",
       "severity": null,
       "fix": null
     },
@@ -287,7 +287,7 @@
       "n": 24,
       "where": "Risk assessment: Security & identity",
       "type": "applicability",
-      "claim": "Conditional Access applies at app level to the entire Microsoft Copilot app.",
+      "claim": "Conditional Access for Pages and Notebooks applies only at the whole Microsoft Copilot app level.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/loop/cpcn-compliance-summary",
       "quote": "Conditional Access: Only applies at the app level. Because Copilot Pages and Copilot Notebooks are features of the Microsoft Copilot app, Conditional Access applies to the entire app at m365.cloud.microsoft.",
@@ -296,31 +296,53 @@
     },
     {
       "n": 25,
-      "where": "Risk assessment: Security & identity; Governance guidance",
+      "where": "Risk assessment: Security & identity",
       "type": "applicability",
-      "claim": "Microsoft's compliance summary lists Information Barriers as unsupported for Copilot Pages and Copilot Notebooks.",
+      "claim": "Microsoft's compliance summary lists Information Barriers as unsupported for Pages and Notebooks.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/loop/cpcn-compliance-summary",
-      "quote": "Information Barriers | ❌ Not supported",
+      "quote": "**Information Barriers** | ❌ Not supported",
       "severity": null,
       "fix": null
     },
     {
       "n": 26,
-      "where": "Risk assessment: Change & support; Governance controls",
-      "type": "behaviour",
-      "claim": "Disabling the Notebooks creation setting hides the Notebooks module in the Microsoft Copilot app.",
+      "where": "Risk assessment: Security & identity",
+      "type": "absence",
+      "claim": "Microsoft describes no new identity model for this operation.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/loop/cpcn-admin-configuration",
-      "quote": "the Notebooks module is hidden, preventing users from accessing existing Notebooks through the Copilot App.",
+      "source": null,
+      "quote": "Searched: Copilot Notebooks Word document generation identity autonomous automatic action. Opened release-notes and cpcn-compliance-summary; the document-generation instructions describe the user's Create > Document action, not a new identity.",
       "severity": null,
       "fix": null
     },
     {
       "n": 27,
-      "where": "Risk assessment: Change & support; Governance controls",
+      "where": "Risk assessment: Autonomy & actions",
+      "type": "absence",
+      "claim": "Microsoft describes no document-creation action taken without the user.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Copilot Notebooks Word document generation identity autonomous automatic action. Read the release-notes feature entry: the user opens a notebook, clicks Create and Document, then edits in Word; no unattended action is described.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 28,
+      "where": "Risk assessment: Change & support; Governance controls: One switch",
       "type": "behaviour",
-      "claim": "Notebook sharing links stop working when creation is disabled by this policy.",
+      "claim": "Disabling the Notebooks creation policy hides the Notebooks module in the Microsoft Copilot app.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/loop/cpcn-admin-configuration",
+      "quote": "The Pages module is visible in the Microsoft Copilot app, but the Notebooks module is hidden, preventing users from accessing existing Notebooks through the Copilot App.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 29,
+      "where": "Risk assessment: Change & support; Governance controls: One switch",
+      "type": "behaviour",
+      "claim": "Notebook sharing links stop working when creation is disabled.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/loop/cpcn-admin-configuration",
       "quote": "Sharing links to Copilot Notebooks don't work when creation is disabled via the policy in this article.",
@@ -328,10 +350,10 @@
       "fix": null
     },
     {
-      "n": 28,
-      "where": "Risk assessment: Change & support; Governance controls",
+      "n": 30,
+      "where": "Risk assessment: Change & support; Governance controls: One switch",
       "type": "behaviour",
-      "claim": "Disabling the setting does not delete existing items.",
+      "claim": "Disabling creation does not delete existing Pages or Notebooks.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/loop/cpcn-admin-configuration",
       "quote": "Existing Copilot Pages and Notebooks aren't deleted.",
@@ -339,32 +361,32 @@
       "fix": null
     },
     {
-      "n": 29,
+      "n": 31,
       "where": "front matter: licensing.model; Cost and licensing; rationale: cost",
       "type": "licensing",
-      "claim": "The licensing model is included because this is an option inside Copilot Notebooks and takes its product-level licensing requirement.",
+      "claim": "The licensing model is included within the licence required for Copilot Notebooks.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/loop/cpcn-requirements",
-      "quote": "Copilot Notebooks\nUsers need the Microsoft Copilot or Copilot Chat license.",
+      "quote": "### Copilot Notebooks\nUsers need the Microsoft Copilot or Copilot Chat license.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 30,
-      "where": "Cost and licensing: Licence",
+      "n": 32,
+      "where": "front matter: licensing.notes; Cost and licensing",
       "type": "licensing",
-      "claim": "The requirements table lists the Copilot Notebooks licence as Microsoft Copilot license.",
+      "claim": "The requirements table names a Microsoft Copilot licence for Copilot Notebooks.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/loop/cpcn-requirements",
-      "quote": "Copilot Notebooks license | Microsoft Copilot license",
+      "quote": "**Copilot Notebooks license** | Microsoft Copilot license",
       "severity": null,
       "fix": null
     },
     {
-      "n": 31,
-      "where": "front matter: licensing.notes; Cost and licensing; Scope; rationale: cost",
+      "n": 33,
+      "where": "front matter: licensing.notes; Cost and licensing; Open questions; rationale: cost",
       "type": "licensing",
-      "claim": "The requirements page's prose says Notebooks users need the Microsoft Copilot or Copilot Chat licence.",
+      "claim": "The requirements page's prose says users need the Microsoft Copilot or Copilot Chat licence.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/loop/cpcn-requirements",
       "quote": "Users need the Microsoft Copilot or Copilot Chat license.",
@@ -372,10 +394,10 @@
       "fix": null
     },
     {
-      "n": 32,
+      "n": 34,
       "where": "front matter: licensing.notes; Cost and licensing; Open questions; rationale: cost",
       "type": "licensing",
-      "claim": "The Tenant Configuration Management page instead says Copilot Notebooks require a Microsoft 365 Copilot licence.",
+      "claim": "The Tenant Configuration Management page instead says Notebooks require a Microsoft 365 Copilot licence.",
       "status": "supported",
       "source": "https://learn.microsoft.com/graph/utcm-copilot-resources",
       "quote": "Copilot Notebooks also require a Microsoft 365 Copilot license.",
@@ -383,18 +405,40 @@
       "fix": null
     },
     {
-      "n": 33,
-      "where": "front matter: licensing.notes; Cost and licensing: Meter; rationale: cost",
+      "n": 35,
+      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
       "type": "absence",
-      "claim": "No licence, meter or price specific to creating Word documents from a notebook is published.",
+      "claim": "No licence specific to the Word-document creation option is published in the requirements page or release notes.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Copilot Notebooks create Word documents license pricing meter. Read cpcn-requirements, utcm-copilot-resources and the notebook-to-Word release note; search results give general Copilot licensing or different document-generation features, not a feature-specific charge.",
+      "quote": "Searched: \"Copilot Notebooks\" \"Word\" \"license\" \"price\". Opened cpcn-requirements, utcm-copilot-resources and release-notes; the Notebooks product requirement is stated, but no licence specific to Create > Document is given.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 34,
+      "n": 36,
+      "where": "Cost and licensing: Meter; rationale: cost",
+      "type": "absence",
+      "claim": "The requirements page and release notes publish no meter specific to creating Word documents from notebooks.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Copilot Notebooks Create Document Word disable policy Graph setting generated document storage save licence meter; \"Copilot Notebooks\" \"Word\" \"license\" \"price\". Read cpcn-requirements and the release-notes feature entry; neither names a feature-specific meter.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 37,
+      "where": "Cost and licensing: Meter; rationale: cost",
+      "type": "absence",
+      "claim": "The requirements page and release notes publish no price specific to creating Word documents from notebooks.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Copilot Notebooks\" \"Word\" \"license\" \"price\". Opened cpcn-requirements and release-notes; neither states a price for this option. General Copilot licence search results do not publish a separate Notebooks Word-generation price.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 38,
       "where": "Cost and licensing: Indirect costs",
       "type": "behaviour",
       "claim": "The storage page says Pages and Notebooks are stored in OneDrive for Business.",
@@ -402,24 +446,24 @@
       "source": "https://learn.microsoft.com/microsoft-365/loop/cpcn-storage",
       "quote": "Pages and Notebooks are stored in OneDrive for Business: the same visible file system where Word, Excel, and PowerPoint files live.",
       "severity": "minor",
-      "fix": "Replace the storage sentence with: 'The storage page says Pages and Notebooks are stored in OneDrive for Business and count against the user's OneDrive limit, except items created before November 2025, which remain in SharePoint Embedded and use the organisation's SharePoint quota. However, the requirements, admin policies and compliance summary pages describe Pages and Notebooks generally as using SharePoint Embedded and the organisation's SharePoint quota.' The conflicting pages are https://learn.microsoft.com/microsoft-365/loop/cpcn-requirements, https://learn.microsoft.com/microsoft-365/loop/cpcn-admin-configuration and https://learn.microsoft.com/microsoft-365/loop/cpcn-compliance-summary. Retain the separate statement that the generated Word file's save location is not published."
+      "fix": "Add: 'The storage page distinguishes legacy Pages and Notebooks created before November 2025, which remain in SharePoint Embedded. The requirements, admin policies and compliance summary pages still describe Pages and Notebooks generally as using SharePoint Embedded.' Cite https://learn.microsoft.com/microsoft-365/loop/cpcn-storage and https://learn.microsoft.com/microsoft-365/loop/cpcn-requirements for the disagreement."
     },
     {
-      "n": 35,
+      "n": 39,
       "where": "Cost and licensing: Indirect costs",
       "type": "cost",
-      "claim": "The storage page says Pages and Notebooks count against the user's OneDrive storage limit.",
-      "status": "supported",
+      "claim": "Pages and Notebooks count against the user's OneDrive storage limit, without a legacy-content qualification.",
+      "status": "contradicted",
       "source": "https://learn.microsoft.com/microsoft-365/loop/cpcn-storage",
-      "quote": "Quota | Counts against user's OneDrive storage limit",
-      "severity": null,
-      "fix": null
+      "quote": "Copilot Pages and Copilot Notebooks created before November 2025 continue to be stored in the user-owned SharePoint Embedded container.\nAll legacy Copilot Pages and legacy Copilot Notebooks count against your organization's SharePoint storage quota.",
+      "severity": "blocker",
+      "fix": "Qualify the quota sentence: 'The storage page says current Pages and Notebooks count against the user's OneDrive storage limit; legacy Pages and Notebooks created before November 2025 instead count against the organisation's SharePoint storage quota.' Keep the generated Word file's storage location and quota explicitly unresolved. Source: https://learn.microsoft.com/microsoft-365/loop/cpcn-storage."
     },
     {
-      "n": 36,
+      "n": 40,
       "where": "Scope: Users",
       "type": "availability",
-      "claim": "Users whose OneDrive creation is disabled cannot create Copilot Notebooks regardless of the Cloud Policy setting.",
+      "claim": "Users whose OneDrive creation is disabled cannot create Notebooks regardless of the Cloud Policy setting.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/loop/cpcn-admin-configuration",
       "quote": "If your organization disabled the creation of OneDrive, regardless of the setting noted here, these people in your organization can't create Copilot Pages or Copilot Notebooks.",
@@ -427,10 +471,10 @@
       "fix": null
     },
     {
-      "n": 37,
+      "n": 41,
       "where": "Scope: Roles; Governance controls: Graph route",
       "type": "role",
-      "claim": "AI Administrator is the least-privileged signed-in-user role for remediation and applyOnce on the Copilot resources.",
+      "claim": "AI Administrator is the least-privileged signed-in user role for Copilot-resource remediation and applyOnce.",
       "status": "supported",
       "source": "https://learn.microsoft.com/graph/utcm-copilot-resources",
       "quote": "AI Administrator is the least-privileged role for the signed-in user for remediation and applyOnce; don't assign that user-role requirement to the service principal.",
@@ -438,54 +482,43 @@
       "fix": null
     },
     {
-      "n": 38,
-      "where": "controls[0].ui",
+      "n": 42,
+      "where": "controls[0].ui; Governance guidance",
       "type": "admin-path",
       "claim": "The Microsoft 365 Apps admin center path is Customization > Policy Management > policy configuration > Choose the scope > Configure Settings > Create and view Copilot Pages and Copilot Notebooks.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/loop/cpcn-admin-configuration",
-      "quote": "Select Customization from the left pane.\nSelect Policy Management.\nCreate a new policy configuration or edit an existing one.\nFrom the Choose the scope dropdown list\nIn Configure Settings\nCreate and view Copilot Pages and Copilot Notebooks",
+      "quote": "Select Customization from the left pane.\nSelect Policy Management.\nCreate a new policy configuration or edit an existing one.\nFrom the Choose the scope dropdown list, choose either All users or select the group",
       "severity": null,
       "fix": null
     },
     {
-      "n": 39,
+      "n": 43,
       "where": "controls[0].api",
       "type": "command",
-      "claim": "POST /beta/admin/configurationManagement/configurationMonitors applies the desired-state baseline when mode is applyOnce.",
+      "claim": "POST /beta/admin/configurationManagement/configurationMonitors can apply the Notebooks policy using the row's applyOnce baseline.",
       "status": "supported",
       "source": "https://learn.microsoft.com/graph/api/configurationmanagement-post-configurationmonitors?view=graph-rest-beta",
-      "quote": "applies a desired-state baseline once in applyOnce mode.\nPOST https://graph.microsoft.com/beta/admin/configurationManagement/configurationMonitors",
+      "quote": "Create a new configurationMonitor object that runs periodically in the background at a scheduled frequency to detect configuration drift in monitorOnly mode, or applies a desired-state baseline once in applyOnce mode.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 40,
-      "where": "controls[0].note; Governance controls: Graph route",
-      "type": "availability",
-      "claim": "The Tenant Configuration Management Copilot resource route is in preview.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/graph/utcm-copilot-resources",
-      "quote": "This article lists the Copilot resource types supported in preview for monitoring and snapshots through the Tenant Configuration Management (TCM) APIs in Microsoft Graph beta.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 41,
+      "n": 44,
       "where": "controls[0].note",
       "type": "command",
-      "claim": "The baseline resourceType is microsoft.copilot.copilotpagesnotebooks.",
+      "claim": "The baseline resourceType for this setting is microsoft.copilot.copilotpagesnotebooks.",
       "status": "supported",
       "source": "https://learn.microsoft.com/graph/utcm-copilot-resources",
-      "quote": "\"resourceType\": \"microsoft.copilot.copilotpagesnotebooks\"",
+      "quote": "\"resourceType\": \"microsoft.copilot.copilotpagesnotebooks\",\n  \"resourceVersion\": 1,\n  \"properties\": {\n    \"value\": \"1\"\n  }",
       "severity": null,
       "fix": null
     },
     {
-      "n": 42,
+      "n": 45,
       "where": "controls[0].note",
       "type": "command",
-      "claim": "The resource's value property takes string values \"0\" to disable and \"1\" to enable the setting.",
+      "claim": "The setting's value property accepts the strings 0 and 1.",
       "status": "supported",
       "source": "https://learn.microsoft.com/graph/utcm-copilot-resources",
       "quote": "value | Write | String | Allows or prevents creating and viewing Copilot Pages and Copilot Notebooks through Microsoft 365 Copilot Chat and Copilot Actions. 0 disables the setting; 1 enables the setting.",
@@ -493,54 +526,54 @@
       "fix": null
     },
     {
-      "n": 43,
+      "n": 46,
       "where": "controls[0].note",
       "type": "command",
-      "claim": "The request-body mode property accepts applyOnce to apply the baseline.",
+      "claim": "The monitor request body's mode property can be set to applyOnce to apply the baseline.",
       "status": "supported",
       "source": "https://learn.microsoft.com/graph/api/configurationmanagement-post-configurationmonitors?view=graph-rest-beta",
-      "quote": "mode | monitorMode | The monitor mode. The possible values are: monitorOnly, applyOnce, unknownFutureValue.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 44,
-      "where": "controls[0].note",
-      "type": "default",
-      "claim": "The configuration monitor's mode defaults to monitorOnly.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/graph/api/configurationmanagement-post-configurationmonitors?view=graph-rest-beta",
-      "quote": "Optional; defaults to monitorOnly.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 45,
-      "where": "controls[0].note; Governance controls: Graph route",
-      "type": "applicability",
-      "claim": "TCM supports these settings only in tenant-level policies in the Microsoft 365 Apps admin center.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/graph/utcm-copilot-resources",
-      "quote": "TCM supports these settings only in tenant-level policies in the Microsoft 365 Apps admin center.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 46,
-      "where": "Governance controls: Graph route",
-      "type": "behaviour",
-      "claim": "If the setting is configured in a group-level policy, monitoring, snapshots, remediation and applyOnce fail for that resource.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/graph/utcm-copilot-resources",
-      "quote": "ensure that the target setting isn't configured in any group-level policy in that admin center. If it is, monitoring, snapshots, remediation, and applyOnce fail for that resource.",
+      "quote": "An active applyOnce monitor runs in the background on behalf of the signed-in administrator and then becomes inactive.",
       "severity": null,
       "fix": null
     },
     {
       "n": 47,
-      "where": "Governance controls: One switch for all of Notebooks",
+      "where": "controls[0].note",
+      "type": "default",
+      "claim": "The monitor mode defaults to monitorOnly.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/api/configurationmanagement-post-configurationmonitors?view=graph-rest-beta",
+      "quote": "mode | monitorMode | The monitor mode. The possible values are: monitorOnly, applyOnce, unknownFutureValue. Optional; defaults to monitorOnly.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 48,
+      "where": "controls[0].note; Governance controls: Graph route",
+      "type": "applicability",
+      "claim": "The preview TCM route supports these Copilot settings only in tenant-level policies.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/utcm-copilot-resources",
+      "quote": "The 20 Copilot resources are Office Cloud Policy Service (OCPS) settings. TCM supports these settings only in tenant-level policies in the Microsoft 365 Apps admin center.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 49,
+      "where": "Governance controls: Graph route",
       "type": "behaviour",
-      "claim": "A policy change takes up to 90 minutes to apply when policy configurations already existed.",
+      "claim": "Monitoring, snapshots, remediation and applyOnce fail if the target setting is configured in a group-level policy.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/utcm-copilot-resources",
+      "quote": "Before using TCM, ensure that the target setting isn't configured in any group-level policy in that admin center. If it is, monitoring, snapshots, remediation, and applyOnce fail for that resource.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 50,
+      "where": "Governance controls: One switch",
+      "type": "behaviour",
+      "claim": "A policy change takes up to 90 minutes when policy configurations already existed.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/loop/cpcn-admin-configuration",
       "quote": "If there were existing policy configurations before the change, the change takes up to 90 minutes to be reflected.",
@@ -548,10 +581,10 @@
       "fix": null
     },
     {
-      "n": 48,
-      "where": "Governance controls: One switch for all of Notebooks",
+      "n": 51,
+      "where": "Governance controls: One switch",
       "type": "behaviour",
-      "claim": "A policy change takes up to 24 hours to apply when no policy configuration existed.",
+      "claim": "A policy change takes up to 24 hours when no policy configuration existed before.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/loop/cpcn-admin-configuration",
       "quote": "If there were no policy configurations before the change, the change takes up to 24 hours to be reflected.",
@@ -559,18 +592,7 @@
       "fix": null
     },
     {
-      "n": 49,
-      "where": "Governance guidance: Before rollout; At rollout",
-      "type": "behaviour",
-      "claim": "Cloud Policy supports a two-group priority pattern to disable the setting for targeted users while enabling it for everyone else.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/loop/cpcn-admin-configuration",
-      "quote": "set Group A (the targeted users) to Disabled at the lower priority, and Group B (All users) to Enabled at the higher priority.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 50,
+      "n": 52,
       "where": "Governance guidance: At rollout",
       "type": "applicability",
       "claim": "Microsoft's compliance summary advises considering disabling Pages and Notebooks where Information Barriers are required.",
@@ -581,32 +603,32 @@
       "fix": null
     },
     {
-      "n": 51,
-      "where": "controls[1].ui; controls[1].api; summary; Why it matters; Open questions",
-      "type": "absence",
-      "claim": "No separate admin UI setting or API switch is documented for Word-document creation without disabling Notebooks as a whole.",
+      "n": 53,
+      "where": "Governance guidance: Before rollout; At rollout",
+      "type": "behaviour",
+      "claim": "Cloud Policy supports a two-group priority pattern to disable the setting for a target group while leaving it enabled for everyone else.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: Copilot Notebooks create Word document admin policy disable document creation Graph setting; \"Copilot Notebooks\" \"Document\" \"disable\" \"API\". Read cpcn-admin-configuration and all resource names in utcm-copilot-resources; no separate notebook-to-Word switch found.",
+      "source": "https://learn.microsoft.com/microsoft-365/loop/cpcn-admin-configuration",
+      "quote": "set Group A (the targeted users) to Disabled at the lower priority, and Group B (All users) to Enabled at the higher priority.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 52,
-      "where": "Risk assessment: Autonomy & actions",
-      "type": "absence",
-      "claim": "Microsoft describes no action taken without the user for this option.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Copilot Notebooks create Word document automatic autonomous identity. Read the notebook-to-Word release-note entry and roadmap description; they describe user-selected creation followed by editing in Word, not autonomous execution.",
-      "severity": null,
-      "fix": null
+      "n": 54,
+      "where": "front matter: action",
+      "type": "consistency",
+      "claim": "The prepare action fits a capability that the briefing describes as user-opt-in.",
+      "status": "contradicted",
+      "source": "page",
+      "quote": "action: \"prepare\"; defaultState: \"user-opt-in\". The body says users \"choose whether to use it\"; the verified release-note steps require the user to select Create > Document.",
+      "severity": "minor",
+      "fix": "Set action to 'review': the standard assigns review to an optional capability that changes nothing until a user chooses it, and no source states that this option replaces existing behaviour."
     }
   ],
   "precheck": {
-    "at": "2026-12-03T09:48:22.001Z",
+    "at": "2026-12-03T14:17:17.949Z",
     "summary": {
-      "links": 9,
+      "links": 10,
       "unreachable": 0,
       "uiPaths": 1,
       "uiPathsWithMissingWords": 0,
@@ -651,6 +673,11 @@
         "status": 200
       },
       {
+        "url": "https://learn.microsoft.com/sharepoint/intro-to-file-collaboration",
+        "ok": true,
+        "status": 200
+      },
+      {
         "url": "https://www.microsoft.com/microsoft-365/roadmap?id=558934",
         "ok": true,
         "status": 200
@@ -690,5 +717,12 @@
     ],
     "roadmapDrift": []
   },
-  "history": []
+  "history": [
+    {
+      "date": "2026-12-03",
+      "status": "held",
+      "version": 1,
+      "model": "gpt-6.1-sol"
+    }
+  ]
 }

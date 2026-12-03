@@ -1,0 +1,749 @@
+{
+  "slug": "outlook-copilot-provides-coaching-feedback-in-chat-as-you-draft-edit-and-format-emails",
+  "roadmapId": 559418,
+  "title": "Outlook: Copilot coaching on email drafts moves into Copilot chat, with suggestions applied one by one",
+  "status": "held",
+  "date": "2026-12-03",
+  "version": 1,
+  "model": "gpt-6.1-sol",
+  "engine": "copilot",
+  "attempts": 1,
+  "standard": "8d9ea11d6387",
+  "writerStandard": "09a7e0bf2292",
+  "verifierVerdict": "hold",
+  "notes": [],
+  "hold": {
+    "reason": "failed",
+    "since": "2026-12-03",
+    "reasons": [
+      "2 blocking findings (claims 47, 51)"
+    ]
+  },
+  "counts": {
+    "claims": 51,
+    "confirmed": 49,
+    "unconfirmed": 1,
+    "contradicted": 1,
+    "blocker": 2,
+    "major": 0,
+    "minor": 3
+  },
+  "summary": "Hold: the briefing overstates what the Integrated Apps controls govern, despite acknowledging that their effect on coaching is unconfirmed. Its audit guidance also treats Outlook as the AppHost for Outlook interactions generally, whereas Microsoft documents additional Outlook host values that such filtering would miss.",
+  "claims": [
+    {
+      "n": 1,
+      "where": "front matter: status; summary; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap item is Launched.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"status\": \"Launched\", \"statusKey\": \"launched\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 2,
+      "where": "front matter: releasePhase; What's changing",
+      "type": "record",
+      "claim": "The release phase is General Availability.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"releasePhase\": [\"General Availability\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 3,
+      "where": "front matter: targetDate; What's changing",
+      "type": "record",
+      "claim": "The roadmap target is May CY2026.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"targetDate\": \"May CY2026\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 4,
+      "where": "front matter: previewDate",
+      "type": "record",
+      "claim": "The roadmap supplies no preview date.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"previewDate\": null",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 5,
+      "where": "front matter: clouds; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap lists Worldwide (Standard Multi-Tenant).",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 6,
+      "where": "front matter: platforms; summary; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap lists Android, Desktop, iOS, Mac and Web.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"platforms\": [\"Android\", \"Desktop\", \"iOS\", \"Mac\", \"Web\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 7,
+      "where": "front matter: products",
+      "type": "record",
+      "claim": "The roadmap products are Outlook and Microsoft Copilot (Microsoft 365).",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"products\": [\"Outlook\", \"Microsoft Copilot (Microsoft 365)\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 8,
+      "where": "front matter: roadmapModified",
+      "type": "record",
+      "claim": "The roadmap modification timestamp is 2026-06-18T23:00:06.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"modified\": \"2026-06-18T23:00:06\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 9,
+      "where": "title; summary; What's changing; Why it matters; rationale: impact",
+      "type": "behaviour",
+      "claim": "Outlook email coaching feedback now appears in Copilot chat.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/release-notes",
+      "quote": "Copilot now provides coaching feedback on email drafts via chat and can apply suggestions directly to your message in Outlook.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 10,
+      "where": "title; summary; What's changing; Risk assessment; rationale: risk and impact",
+      "type": "behaviour",
+      "claim": "Users choose individual suggestions for Copilot to apply.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/release-notes",
+      "quote": "Users have the option to choose which suggestions are applied, and Copilot updates your email in place.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 11,
+      "where": "What's changing; Why it matters",
+      "type": "behaviour",
+      "claim": "Users can refine coaching suggestions through chat.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/release-notes",
+      "quote": "Now, Copilot chat offers the suggestions and users can choose which suggestions to apply, further refine those suggestions and Copilot chat will update the email content in place.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 12,
+      "where": "summary; What's changing; Risk assessment; rationale: risk",
+      "type": "behaviour",
+      "claim": "Copilot updates the email draft in place.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/release-notes",
+      "quote": "Users have the option to choose which suggestions are applied, and Copilot updates your email in place.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 13,
+      "where": "What's changing; Why it matters; Risk assessment; Governance guidance; rationale: impact",
+      "type": "behaviour",
+      "claim": "Previously, coaching feedback appeared in the canvas and automatic application applied all suggestions at once.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/release-notes",
+      "quote": "Previously, Outlook users obtained coaching feedback in canvas and could only apply all suggestions at once.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 14,
+      "where": "What's changing; Governance guidance: At rollout",
+      "type": "behaviour",
+      "claim": "Microsoft's new coaching instructions say to compose an email and click Get Coaching to open the chat pane.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/release-notes",
+      "quote": "Open Outlook and start composing a new email. ... Click Get Coaching. 3 The Copilot chat pane automatically opens with coaching suggestions.",
+      "severity": "minor",
+      "fix": "Add: 'Microsoft's Support article still describes Copilot > Coaching by Copilot and Apply all suggestions, rather than the chat flow described in the release notes.' Cite https://support.microsoft.com/office/email-coaching-with-copilot-in-outlook-91a3cd56-1586-4a31-85c7-2eb8cdb02405."
+    },
+    {
+      "n": 15,
+      "where": "front matter: defaultState; What's changing",
+      "type": "default",
+      "claim": "Coaching is user-opt-in: the user starts the experience.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/release-notes",
+      "quote": "Open Outlook and start composing a new email. ... Click Get Coaching. 3 The Copilot chat pane automatically opens with coaching suggestions.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 16,
+      "where": "What's changing; Scope",
+      "type": "date",
+      "claim": "The release notes list the feature under August 11, 2026, covering updates between July 28 and August 11, 2026.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/release-notes",
+      "quote": "August 11, 2026\nUpdates released between July 28, 2026, and August 11, 2026.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 17,
+      "where": "What's changing; Scope",
+      "type": "availability",
+      "claim": "The release notes list Android, Windows, iOS, Mac and Web for this feature.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/release-notes",
+      "quote": "Outlook: Copilot provides coaching feedback in chat as you draft, edit, and format emails [Android, Windows, iOS, Mac, Web]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 18,
+      "where": "Why it matters; rationale: impact",
+      "type": "behaviour",
+      "claim": "This replaces the existing coaching experience rather than requiring administrators to introduce a separate capability.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/release-notes",
+      "quote": "Previously, Outlook users obtained coaching feedback in canvas and could only apply all suggestions at once. Now, Copilot chat offers the suggestions",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 19,
+      "where": "Risk assessment: Data exposure",
+      "type": "record",
+      "claim": "The roadmap describes coaching the user's draft and names no new data source.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Copilot now provides coaching feedback on email drafts via chat and can apply suggestions directly to your message in Outlook.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 20,
+      "where": "Risk assessment: Data exposure",
+      "type": "behaviour",
+      "claim": "Personal data collected from connected experiences in Microsoft 365 is not used to train LLMs, including Copilot's.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/plan/microsoft-365-copilot-privacy",
+      "quote": "Your personal data collected from the use of connected experiences in Microsoft 365 isn’t used to train large language models (LLMs), including those used by Microsoft Copilot.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 21,
+      "where": "Risk assessment: Security & identity",
+      "type": "record",
+      "claim": "The roadmap describes no new connector, permission or sign-in.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Copilot now provides coaching feedback on email drafts via chat and can apply suggestions directly to your message in Outlook. Users have the option to choose which suggestions are applied, and Copilot updates your email in place.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 22,
+      "where": "Risk assessment: Autonomy & actions; Governance guidance: At rollout",
+      "type": "behaviour",
+      "claim": "The user decides when to send the coached email.",
+      "status": "supported",
+      "source": "https://support.microsoft.com/office/email-coaching-with-copilot-in-outlook-91a3cd56-1586-4a31-85c7-2eb8cdb02405",
+      "quote": "Once you're satisfied, send your email.",
+      "severity": "minor",
+      "fix": "Add https://support.microsoft.com/office/email-coaching-with-copilot-in-outlook-91a3cd56-1586-4a31-85c7-2eb8cdb02405 to sources for the statement that the user sends the email."
+    },
+    {
+      "n": 23,
+      "where": "front matter: licensing.model; Cost and licensing; rationale: cost",
+      "type": "licensing",
+      "claim": "The included licensing model rests on Microsoft's listing of Outlook coaching in Microsoft 365 Copilot (Basic).",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/plan/copilot-overview",
+      "quote": "Microsoft 365 Copilot (Basic) ... In-app features you can use: ... Outlook: Draft emails, summarize threads, and use the coaching tips to improve clarity, sentiment and tone",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 24,
+      "where": "Cost and licensing: Licence",
+      "type": "licensing",
+      "claim": "Microsoft 365 Copilot (Basic) describes users without the Copilot add-on license who can access in-app Copilot capabilities.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/plan/copilot-overview",
+      "quote": "Microsoft 365 Copilot (Basic) refers to users without the Copilot add-on license, but who have access to Copilot capabilities inside apps (for example, Word or Excel).",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 25,
+      "where": "Cost and licensing: Licence; Open questions",
+      "type": "licensing",
+      "claim": "The overview says Microsoft 365 Copilot (Basic) does not include full chat integration.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/plan/copilot-overview",
+      "quote": "It doesn't include full chat integration.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 26,
+      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
+      "type": "licensing",
+      "claim": "Microsoft 365 Copilot (Premium) is the add-on licensed experience and includes everything in Basic.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/plan/copilot-overview",
+      "quote": "Microsoft 365 Copilot (Premium) is the full add-on licensed experience (some features are subject to fair use limits), which includes everything in Microsoft 365 Copilot (Basic)",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 27,
+      "where": "front matter: licensing.notes; Cost and licensing: Limits",
+      "type": "licensing",
+      "claim": "The overview says some Copilot features are subject to fair use limits.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/plan/copilot-overview",
+      "quote": "Some features are subject to fair use limits.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 28,
+      "where": "front matter: licensing.notes; Cost and licensing: Licence; Open questions",
+      "type": "absence",
+      "claim": "Microsoft has not published a licensing clarification specific to the new chat-based coaching flow.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Outlook Copilot coaching chat license Basic Premium billing meter; coaching chat license Outlook. Read Copilot overview and release-notes entry 559418; neither distinguishes entitlement for the new coaching flow.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 29,
+      "where": "Cost and licensing: Meter; front matter: cost; rationale: cost",
+      "type": "absence",
+      "claim": "The release notes and overview publish no coaching-specific meter or charge.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Outlook Copilot coaching chat license Basic Premium billing meter. Read overview, full feature release-note excerpt and pay-as-you-go meters search result; no coaching-specific meter or charge is stated.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 30,
+      "where": "controls[0].ui; Governance controls table",
+      "type": "admin-path",
+      "claim": "The app block control is at Microsoft 365 admin center > Settings > Integrated Apps > Available Apps > app > Block app.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/admin/manage/teams-apps-work-on-outlook-and-m365",
+      "quote": "Select Settings, and then select Integrated Apps. ... Select the Available Apps list. ... Select an app from the Available Apps list to open the overview pane. ... Select Block app.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 31,
+      "where": "controls[0].api; Governance controls table",
+      "type": "absence",
+      "claim": "No automation equivalent is documented for blocking the built-in Copilot app through Integrated Apps.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Microsoft Graph API integrated apps Copilot block app availability specific users groups; Copilot app Integrated Graph block API. Read Integrated Apps and Manage Copilot Chat; Graph results concern extensibility/package APIs, not this built-in app control.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 32,
+      "where": "controls[1].ui; Governance controls table",
+      "type": "admin-path",
+      "claim": "App availability is set through Settings > Integrated Apps > Available Apps > app > Users > Specific users/group in the organization can install.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/admin/manage/teams-apps-work-on-outlook-and-m365",
+      "quote": "Select Settings, then select Integrated Apps. ... Select the Available Apps list. ... select the app ... select the Users tab ... Specific users/group in the organization can install",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 33,
+      "where": "controls[1].api; Governance controls table",
+      "type": "absence",
+      "claim": "No automation equivalent is documented for scoping self-install availability of the built-in Copilot app in Integrated Apps.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Microsoft Graph API integrated apps Copilot block app availability specific users groups; Integrated apps API availability Copilot. Read Integrated Apps, Manage Copilot Chat and Graph search excerpts; no operation sets this app's self-install availability.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 34,
+      "where": "controls[0].note; controls[1].note; Scope: Roles",
+      "type": "role",
+      "claim": "The cited Integrated Apps controls are available only to Global Admins.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/admin/manage/teams-apps-work-on-outlook-and-m365",
+      "quote": "The following controls on the integrated apps portal in the Microsoft 365 Admin Center are only available to Global Admins.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 35,
+      "where": "controls[0].note; Governance controls: Integrated Apps",
+      "type": "applicability",
+      "claim": "Blocking the Copilot app through Integrated Apps blocks that app in Outlook, including for licensed Copilot users.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/manage/manage-copilot-chat",
+      "quote": "If you block the Copilot app using the Integrated app control, you block the Copilot app tenant-wide across the Microsoft Copilot app, Outlook, and the web, including for users assigned a Microsoft 365 Copilot license.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 36,
+      "where": "controls[1].note; Governance controls: Integrated Apps",
+      "type": "behaviour",
+      "claim": "The self-install availability setting does not affect apps already deployed by an administrator.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/admin/manage/teams-apps-work-on-outlook-and-m365",
+      "quote": "The availability setting of an app doesn't impact any admin deployed apps. The availability setting only allows you to control which end users can install and use these apps on their own.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 37,
+      "where": "controls[2].ui; Governance controls table",
+      "type": "admin-path",
+      "claim": "Group Policy Management exposes Allow the use of connected experiences in Office that analyze content under User Configuration > Policies > Administrative Templates > Microsoft Office 2016 > Privacy > Trust Center.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/privacy/manage-privacy-controls",
+      "quote": "all these policy settings are located under User Configuration\\Policies\\Administrative Templates\\Microsoft Office 2016\\Privacy\\Trust Center. ... Allow the use of connected experiences in Office that analyze content",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 38,
+      "where": "controls[2].api; controls[2].note; Governance controls table",
+      "type": "command",
+      "claim": "The policy can be disabled with usercontentdisabled = 2 under HKEY_CURRENT_USER\\Software\\Policies\\Microsoft\\office\\16.0\\common\\privacy; 1 enables it.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/privacy/manage-privacy-controls",
+      "quote": "Allow the use of connected experiences in Office that analyze content | UserContentDisabled | 1=Enabled 2=Disabled ... [HKEY_CURRENT_USER\\Software\\Policies\\Microsoft\\office\\16.0\\common\\privacy]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 39,
+      "where": "controls[2].note; Governance controls table",
+      "type": "default",
+      "claim": "Connected experiences that analyze content remain available when this policy is not configured.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/privacy/manage-privacy-controls",
+      "quote": "If you don’t configure this policy setting, these connected experiences will be available to your users.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 40,
+      "where": "controls[2].note; Governance guidance: Before rollout; Governance controls: Connected experiences",
+      "type": "applicability",
+      "claim": "Disabling connected experiences that analyze content makes Copilot unavailable in Excel, OneNote, Outlook, PowerPoint and Word on Windows, Mac, iOS and Android.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/plan/microsoft-365-copilot-privacy",
+      "quote": "If you turn off connected experiences that analyze your content ... Microsoft Copilot features won't be available ... Excel ... OneNote ... Outlook ... PowerPoint ... Word ... running the most current version of these apps on Windows, Mac, iOS, or Android devices.",
+      "severity": "minor",
+      "fix": "Add 'when running the most current version of these apps' to the cross-platform applicability sentence and controls[2].note, retaining the existing privacy-page citation."
+    },
+    {
+      "n": 41,
+      "where": "Governance controls: Connected experiences",
+      "type": "behaviour",
+      "claim": "Microsoft also documents Cloud Policy for configuring these policy settings.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/privacy/manage-privacy-controls",
+      "quote": "These policy settings can be implemented by using either Group Policy or Cloud Policy.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 42,
+      "where": "Governance controls: Connected experiences",
+      "type": "availability",
+      "claim": "The privacy page's device list for this Copilot restriction does not include Outlook on the web.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/plan/microsoft-365-copilot-privacy",
+      "quote": "This applies to when you're running the most current version of these apps on Windows, Mac, iOS, or Android devices.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 43,
+      "where": "controls[3]; summary; Why it matters; Risk assessment; Governance controls; Open questions",
+      "type": "absence",
+      "claim": "No separate administrative UI or automation switch for Outlook coaching is documented as of December 2026.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Outlook Copilot coaching Get Coaching disable admin policy PowerShell coaching chat; Outlook coaching policy disable. Read configure-copilot-admin-center, Manage Copilot Chat, policy-management excerpts; searched Set-OwaMailboxPolicy text for Copilot and coach (no matches).",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 44,
+      "where": "Governance controls: Integrated Apps; Open questions",
+      "type": "absence",
+      "claim": "Microsoft does not state whether blocking or scoping the Copilot app removes the Get Coaching button.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Outlook Get Coaching block Integrated; Outlook Copilot coaching Get Coaching disable admin policy PowerShell coaching chat. Read Manage Copilot Chat, Integrated Apps and coaching release-note text; no Get Coaching button effect is specified.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 45,
+      "where": "controls[4].ui; Governance controls table",
+      "type": "admin-path",
+      "claim": "The cited audit page directs administrators to Audit > Activities – operation names in the Microsoft Purview portal.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/audit-copilot",
+      "quote": "Access Copilot audit logs by using the Microsoft Purview portal and selecting Audit. ... use the Activities – operation names field in the Microsoft Purview portal",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 46,
+      "where": "controls[4].api; Governance controls table",
+      "type": "command",
+      "claim": "Search-UnifiedAuditLog -StartDate <date> -EndDate <date> -RecordType CopilotInteraction searches Copilot interaction records.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/search-unifiedauditlog",
+      "quote": "Search-UnifiedAuditLog -EndDate <ExDateTime> -StartDate <ExDateTime> ... [-RecordType <AuditRecordType>] ... The RecordType parameter filters the log entries by record type.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 47,
+      "where": "controls[4].note; Governance controls table; Governance guidance: After rollout",
+      "type": "behaviour",
+      "claim": "Outlook interactions carry AppHost Outlook.",
+      "status": "contradicted",
+      "source": "https://learn.microsoft.com/purview/audit-copilot",
+      "quote": "OutlookOnCanvas | Copilot inline in Outlook compose. ... OutlookSidepane | Copilot in Outlook side pane. ... This value explicitly captures that side pane interaction.",
+      "severity": "blocker",
+      "fix": "Replace 'Outlook interactions carry AppHost Outlook' with 'Microsoft documents Outlook, OutlookOnCanvas and OutlookSidepane AppHost values; the mapping specific to chat-based coaching is not stated.' In After rollout, replace 'with AppHost Outlook' with 'using the documented Outlook-related AppHost values'. Retain https://learn.microsoft.com/purview/audit-copilot."
+    },
+    {
+      "n": 48,
+      "where": "controls[4].note; Governance controls: Audit",
+      "type": "applicability",
+      "claim": "Microsoft Copilot interaction auditing is part of Audit (Standard).",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/audit-copilot",
+      "quote": "The system automatically logs these activities as part of Audit (Standard).",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 49,
+      "where": "Governance controls: Audit",
+      "type": "default",
+      "claim": "No extra configuration is needed for Copilot interaction auditing where organizational auditing is enabled.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/audit-copilot",
+      "quote": "If your organization enables auditing, you don't need to take extra steps to configure auditing support for Copilot and AI applications.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 50,
+      "where": "Governance guidance: After rollout; controls[4].api",
+      "type": "behaviour",
+      "claim": "CopilotInteraction is a documented audit record type for Copilot interaction events.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/office/office-365-management-api/office-365-management-activity-api-schema",
+      "quote": "| 261 | CopilotInteraction | Copilot interaction events. |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 51,
+      "where": "Risk assessment: Change & support; Governance controls introduction; rationale: risk",
+      "type": "applicability",
+      "claim": "The Integrated Apps controls act on Copilot in Outlook as a whole and are established controls over the new coaching experience.",
+      "status": "unsupported",
+      "source": null,
+      "quote": "Searched: Outlook Get Coaching block Integrated; Outlook Copilot coaching Get Coaching disable admin policy PowerShell coaching chat. Read Manage Copilot Chat and Integrated Apps: they establish control of the Copilot app/Chat, not all Outlook Copilot features or coaching.",
+      "severity": "blocker",
+      "fix": "Replace the Risk assessment sentence about rows 1 to 3 with 'Integrated Apps governs the Copilot app and Copilot Chat in Outlook; its effect on Get Coaching is not stated. The connected-experiences policy governs Copilot features in the supported Outlook apps.' Replace 'The controls that reach it are broader' with 'The documented controls below have broader scopes; their documented reach is described separately.' In the risk rationale replace 'the existing Copilot controls for Outlook still apply' with 'Microsoft documents broader connected-experiences controls for Copilot features in Outlook'. Retain the Manage Copilot Chat and privacy-page citations."
+    }
+  ],
+  "precheck": {
+    "at": "2026-12-03T14:17:23.990Z",
+    "summary": {
+      "links": 12,
+      "unreachable": 0,
+      "uiPaths": 4,
+      "uiPathsWithMissingWords": 0,
+      "apiCalls": 2,
+      "apiCallsNotOnPage": 1,
+      "roadmapDrift": 0
+    },
+    "linkChecks": [
+      {
+        "url": "https://www.microsoft.com/microsoft-365/roadmap?id=559418",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoft-365/copilot/release-notes",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/copilot/plan/copilot-overview",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/copilot/plan/microsoft-365-copilot-privacy",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/copilot/manage/manage-copilot-chat",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/copilot/implement/configure-copilot-admin-center",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/powershell/module/exchangepowershell/set-owamailboxpolicy",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/office/office-365-management-api/office-365-management-activity-api-schema",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoft-365/admin/manage/teams-apps-work-on-outlook-and-m365",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoft-365-apps/privacy/manage-privacy-controls",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/purview/audit-copilot",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/powershell/module/exchangepowershell/search-unifiedauditlog",
+        "ok": true,
+        "status": 200
+      }
+    ],
+    "controlChecks": [
+      {
+        "index": 0,
+        "side": "ui",
+        "governs": "Whether the Copilot app, which provides Copilot Chat in Outlook, is blocked for the organisation",
+        "docs": "https://learn.microsoft.com/microsoft-365/admin/manage/teams-apps-work-on-outlook-and-m365",
+        "reachable": true,
+        "segments": [
+          "Settings",
+          "Integrated Apps",
+          "Available Apps",
+          "Block app"
+        ],
+        "missing": []
+      },
+      {
+        "index": 1,
+        "side": "ui",
+        "governs": "Which users can self-install and use the Copilot app in Outlook",
+        "docs": "https://learn.microsoft.com/microsoft-365/admin/manage/teams-apps-work-on-outlook-and-m365",
+        "reachable": true,
+        "segments": [
+          "Settings",
+          "Integrated Apps",
+          "Available Apps",
+          "Users",
+          "Specific users/group in the organization can install"
+        ],
+        "missing": []
+      },
+      {
+        "index": 2,
+        "side": "ui",
+        "governs": "Whether Copilot features in Office apps, Outlook included, are available (connected experiences that analyse content)",
+        "docs": "https://learn.microsoft.com/microsoft-365-apps/privacy/manage-privacy-controls",
+        "reachable": true,
+        "segments": [
+          "User Configuration",
+          "Policies",
+          "Administrative Templates",
+          "Microsoft Office 2016",
+          "Privacy",
+          "Trust Center",
+          "Allow the use of connected experiences in Office that analyze content"
+        ],
+        "missing": []
+      },
+      {
+        "index": 2,
+        "side": "api",
+        "governs": "Whether Copilot features in Office apps, Outlook included, are available (connected experiences that analyse content)",
+        "docs": "https://learn.microsoft.com/microsoft-365-apps/privacy/manage-privacy-controls",
+        "reachable": true,
+        "token": "HKEY_CURRENT_USER\\Software\\Policies\\Microsoft\\office\\16.0\\common\\privacy usercontentdisabled",
+        "found": false
+      },
+      {
+        "index": 4,
+        "side": "ui",
+        "governs": "Audit search for Copilot interactions, Outlook included",
+        "docs": "https://learn.microsoft.com/purview/audit-copilot",
+        "reachable": true,
+        "segments": [
+          "Audit",
+          "Activities – operation names"
+        ],
+        "missing": []
+      },
+      {
+        "index": 4,
+        "side": "api",
+        "governs": "Audit search for Copilot interactions, Outlook included",
+        "docs": "https://learn.microsoft.com/powershell/module/exchangepowershell/search-unifiedauditlog",
+        "reachable": true,
+        "token": "Search-UnifiedAuditLog",
+        "found": true
+      }
+    ],
+    "roadmapDrift": []
+  },
+  "history": []
+}

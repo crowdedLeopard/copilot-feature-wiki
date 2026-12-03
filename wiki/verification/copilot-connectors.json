@@ -4,7 +4,7 @@
   "roadmapId": null,
   "title": "Copilot connectors: how does outside data reach Copilot, and who can see it?",
   "status": "verified-with-gaps",
-  "date": "2026-11-29",
+  "date": "2026-12-03",
   "version": 2,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
@@ -15,15 +15,15 @@
   "notes": [],
   "hold": null,
   "counts": {
-    "claims": 127,
-    "confirmed": 127,
+    "claims": 126,
+    "confirmed": 126,
     "unconfirmed": 0,
     "contradicted": 0,
     "blocker": 0,
     "major": 0,
     "minor": 3
   },
-  "summary": "The documented connector models, licensing, permissions and governance controls are supported by Microsoft documentation checked on 29 November 2026. Minor corrections should acknowledge the differing custom-connector administrator requirement, add the source for the Power Platform distinction and complete the usage-report path.",
+  "summary": "The connector models, licensing, permissions and documented controls are supported by Microsoft's documentation, including the updated federated connector guidance. Minor corrections should acknowledge differing role guidance, complete the report navigation and cite the source distinguishing Power Platform connectors.",
   "claims": [
     {
       "n": 1,
@@ -38,20 +38,9 @@
     },
     {
       "n": 2,
-      "where": "summary",
+      "where": "summary; What it is",
       "type": "behaviour",
-      "claim": "Administrators govern which connector sources, users and permissions apply.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-federated-connectors",
-      "quote": "Use Agent and plugin access to allow or block connectors in bulk by publisher type, User access to set which users can use connectors, and connector-level settings to enable, disable, or stage individual connectors.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 3,
-      "where": "What it is: models and comparison table",
-      "type": "behaviour",
-      "claim": "Synced connectors index external content into Microsoft Graph and Microsoft 365.",
+      "claim": "Synced connectors index external content into Microsoft Graph.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/overview",
       "quote": "Synced connectors crawl and index content from external sources into Microsoft Graph.",
@@ -59,10 +48,21 @@
       "fix": null
     },
     {
-      "n": 4,
-      "where": "What it is: models",
+      "n": 3,
+      "where": "summary; What it is",
       "type": "behaviour",
-      "claim": "Federated connectors use Model Context Protocol.",
+      "claim": "Federated connectors fetch data from the source in real time.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/federated-connectors-overview",
+      "quote": "Federated connectors use MCP to access data in real time, so Copilot can retrieve up-to-date information directly from external systems.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 4,
+      "where": "What it is",
+      "type": "behaviour",
+      "claim": "Federated connectors use Model Context Protocol (MCP).",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/federated-connectors-overview",
       "quote": "Use Model Context Protocol (MCP) to fetch data in real time.",
@@ -71,20 +71,9 @@
     },
     {
       "n": 5,
-      "where": "What it is: models and comparison table",
+      "where": "summary; What it is",
       "type": "behaviour",
-      "claim": "Federated connectors fetch source data in real time at query time.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/overview",
-      "quote": "Federated connectors: Data remains in the source system and is fetched in real time when users query Copilot or Search.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 6,
-      "where": "What it is: models",
-      "type": "behaviour",
-      "claim": "Federated connectors do not index the external data into Microsoft 365.",
+      "claim": "Federated connectors do not index external data into Microsoft 365.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/federated-connectors-overview",
       "quote": "Don't index external data into Microsoft 365.",
@@ -92,30 +81,30 @@
       "fix": null
     },
     {
-      "n": 7,
+      "n": 6,
       "where": "What it is: distinction from Power Platform connectors",
       "type": "behaviour",
       "claim": "Copilot connectors are distinct from Power Platform connectors.",
       "status": "supported",
       "source": "https://learn.microsoft.com/plugins/plugin-type-connectors",
       "quote": "This model is distinct from indexing content with a synced Copilot connector or retrieving it through a federated Copilot connector.",
-      "severity": "minor",
-      "fix": "Add https://learn.microsoft.com/plugins/plugin-type-connectors to sources with the title 'Copilot connectors as plugin capabilities'."
-    },
-    {
-      "n": 8,
-      "where": "What it is: comparison table, Setup",
-      "type": "behaviour",
-      "claim": "Administrators configure tenant-configured synced connectors.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/overview",
-      "quote": "Microsoft offers two configuration options for synced connectors - Tenant configuration which admins configure and self-serve configuration which users configure.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 9,
-      "where": "What it is: comparison table, Setup",
+      "n": 7,
+      "where": "What it is: comparison table, tenant setup",
+      "type": "behaviour",
+      "claim": "Administrators configure tenant-configured synced connectors.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/overview",
+      "quote": "Synced connectors support organization-level use, with admins configuring and managing connections in the Microsoft 365 admin center.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 8,
+      "where": "What it is: comparison table, self-serve setup",
       "type": "behaviour",
       "claim": "Administrators enable self-serve synced connectors.",
       "status": "supported",
@@ -125,43 +114,21 @@
       "fix": null
     },
     {
-      "n": 10,
-      "where": "What it is: comparison table, Setup",
+      "n": 9,
+      "where": "What it is: comparison table, self-serve setup",
       "type": "behaviour",
       "claim": "Users authenticate to self-serve synced connectors.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/overview",
-      "quote": "Synced connectors support self-serve configuration, with admins enabling the connector and users authenticating to it.",
+      "quote": "Connect using the user's own identity, credentials, and consent — not admin credentials.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 11,
-      "where": "What it is: comparison table, Setup",
+      "n": 10,
+      "where": "What it is: comparison table, custom synced connectors",
       "type": "behaviour",
-      "claim": "Administrators enable federated connectors.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/federated-connectors-overview",
-      "quote": "An admin must enable the connector and make it available to users.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 12,
-      "where": "What it is: comparison table, Setup",
-      "type": "behaviour",
-      "claim": "Users authenticate to federated connectors where authentication is required.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/set-up-custom-federated-connectors",
-      "quote": "No Auth | Users don't need to authenticate. | None",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 13,
-      "where": "What it is: comparison table, Custom connectors",
-      "type": "availability",
-      "claim": "Custom tenant-configured synced connectors are supported.",
+      "claim": "Tenant-configured synced connectors support custom connectors.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/overview",
       "quote": "You can build custom synced connectors to ingest your business data.",
@@ -169,21 +136,10 @@
       "fix": null
     },
     {
-      "n": 14,
-      "where": "What it is: comparison table, Custom connectors",
-      "type": "availability",
-      "claim": "The overview does not support custom self-serve synced connectors.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/overview",
-      "quote": "| Custom connectors | Yes | No | No |",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 15,
-      "where": "What it is: comparison table, Custom connectors; Open questions",
+      "n": 11,
+      "where": "What it is: comparison table, custom self-serve connectors",
       "type": "behaviour",
-      "claim": "The overview comparison table says No for custom federated connectors.",
+      "claim": "The overview table does not support custom connectors for self-serve configuration.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/overview",
       "quote": "| Custom connectors | Yes | No | No |",
@@ -191,19 +147,30 @@
       "fix": null
     },
     {
-      "n": 16,
-      "where": "What it is: comparison table, Custom connectors",
-      "type": "availability",
-      "claim": "Microsoft separately documents setup of custom federated connectors.",
+      "n": 12,
+      "where": "What it is: comparison table, custom federated connectors",
+      "type": "behaviour",
+      "claim": "The overview table says No for custom federated connectors.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/overview",
+      "quote": "| Custom connectors | Yes | No | No |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 13,
+      "where": "What it is: comparison table, custom federated connectors",
+      "type": "behaviour",
+      "claim": "Custom federated connector setup is documented separately.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/set-up-custom-federated-connectors",
-      "quote": "By using custom federated connectors, you can bring this data into Microsoft 365 Copilot by using Model Context Protocol (MCP)",
+      "quote": "A custom federated connector starts with a Model Context Protocol (MCP) server that exposes tools for Microsoft 365 Copilot to access data or take actions in your internal systems.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 17,
-      "where": "What it is: synced connector mechanism",
+      "n": 14,
+      "where": "What it is: synced connection definition",
       "type": "behaviour",
       "claim": "A synced connector defines a connection to an external data source.",
       "status": "supported",
@@ -213,8 +180,8 @@
       "fix": null
     },
     {
-      "n": 18,
-      "where": "What it is: synced connector mechanism",
+      "n": 15,
+      "where": "What it is: ingestion",
       "type": "behaviour",
       "claim": "Synced connectors ingest items through the Microsoft Graph connectors API.",
       "status": "supported",
@@ -224,41 +191,41 @@
       "fix": null
     },
     {
+      "n": 16,
+      "where": "What it is: indexed items",
+      "type": "behaviour",
+      "claim": "An indexed item includes content.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/overview",
+      "quote": "Each item includes content, metadata (like title and URL), and an access control list (ACL) that enforces permissions.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 17,
+      "where": "What it is: indexed items",
+      "type": "behaviour",
+      "claim": "An indexed item includes metadata.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/overview",
+      "quote": "Each item includes content, metadata (like title and URL), and an access control list (ACL) that enforces permissions.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 18,
+      "where": "What it is: indexed items",
+      "type": "behaviour",
+      "claim": "An indexed item includes an access control list identifying permitted access.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/overview",
+      "quote": "Each item includes content, metadata (like title and URL), and an access control list (ACL) that enforces permissions.",
+      "severity": null,
+      "fix": null
+    },
+    {
       "n": 19,
-      "where": "What it is: synced connector mechanism",
-      "type": "behaviour",
-      "claim": "Each ingested item carries content.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/overview",
-      "quote": "Each item includes content, metadata (like title and URL), and an access control list (ACL) that enforces permissions.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 20,
-      "where": "What it is: synced connector mechanism",
-      "type": "behaviour",
-      "claim": "Each ingested item carries metadata.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/overview",
-      "quote": "Each item includes content, metadata (like title and URL), and an access control list (ACL) that enforces permissions.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 21,
-      "where": "What it is: synced connector mechanism",
-      "type": "behaviour",
-      "claim": "Each item carries an ACL describing access permissions.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/overview",
-      "quote": "Each item includes content, metadata (like title and URL), and an access control list (ACL) that enforces permissions.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 22,
-      "where": "What it is: source permissions; Why it matters; controls[4].note",
+      "where": "What it is; Why it matters",
       "type": "applicability",
       "claim": "Only people with access to this data source makes the connector respect source ACLs.",
       "status": "supported",
@@ -268,9 +235,9 @@
       "fix": null
     },
     {
-      "n": 23,
-      "where": "What it is: source permissions; Why it matters; What to check",
-      "type": "behaviour",
+      "n": 20,
+      "where": "What it is; Why it matters; What to check",
+      "type": "applicability",
       "claim": "Visible to everyone grants access to all users in the organisation.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-access-permissions",
@@ -279,19 +246,19 @@
       "fix": null
     },
     {
-      "n": 24,
-      "where": "What it is: synchronisation",
+      "n": 21,
+      "where": "What it is: continuous sync",
       "type": "behaviour",
       "claim": "Synced connectors periodically check for changes.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/overview",
-      "quote": "Continuous sync - Connectors periodically check for changes. New, updated, or deleted content is reflected in the index.",
+      "quote": "Connectors periodically check for changes. New, updated, or deleted content is reflected in the index.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 25,
-      "where": "What it is: synchronisation",
+      "n": 22,
+      "where": "What it is: sync configuration",
       "type": "behaviour",
       "claim": "Administrators can configure sync frequency.",
       "status": "supported",
@@ -301,8 +268,8 @@
       "fix": null
     },
     {
-      "n": 26,
-      "where": "What it is: synchronisation",
+      "n": 23,
+      "where": "What it is: sync configuration",
       "type": "behaviour",
       "claim": "Administrators can trigger full crawls.",
       "status": "supported",
@@ -312,9 +279,9 @@
       "fix": null
     },
     {
-      "n": 27,
+      "n": 24,
       "where": "What it is: prebuilt connectors",
-      "type": "availability",
+      "type": "behaviour",
       "claim": "Microsoft offers over 100 prebuilt connectors.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/overview",
@@ -323,8 +290,8 @@
       "fix": null
     },
     {
-      "n": 28,
-      "where": "What it is: custom synced development",
+      "n": 25,
+      "where": "What it is: custom connector development",
       "type": "behaviour",
       "claim": "Building a custom synced connector requires a developer to define a schema.",
       "status": "supported",
@@ -334,10 +301,10 @@
       "fix": null
     },
     {
-      "n": 29,
-      "where": "What it is: custom synced development",
+      "n": 26,
+      "where": "What it is: custom connector development",
       "type": "behaviour",
-      "claim": "Custom synced development includes registering the connection in Microsoft Entra ID.",
+      "claim": "Custom synced connector development includes Microsoft Entra ID registration.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/overview",
       "quote": "Building a custom connector requires a developer to define a schema, register the connection in Microsoft Entra ID, and write code to pull and push data.",
@@ -345,8 +312,8 @@
       "fix": null
     },
     {
-      "n": 30,
-      "where": "What it is: custom synced development",
+      "n": 27,
+      "where": "What it is: custom connector development",
       "type": "behaviour",
       "claim": "Building a custom synced connector requires code.",
       "status": "supported",
@@ -356,65 +323,65 @@
       "fix": null
     },
     {
-      "n": 31,
-      "where": "What it is: federated identity; Risks and limits: write tools",
+      "n": 28,
+      "where": "What it is: federated identity; comparison table",
       "type": "behaviour",
-      "claim": "Authenticated federated queries and actions run using the user's identity.",
+      "claim": "Federated connectors use the user's identity for authenticated sources.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/federated-connectors-overview",
-      "quote": "Actions run in the third-party service on behalf of the user and are limited by that user's permissions.",
+      "quote": "Users authenticate by using their own credentials when prompted to connect to the data sources.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 29,
+      "where": "What it is: federated permissions; Risks and limits",
+      "type": "behaviour",
+      "claim": "Federated connector access and actions are limited by the user's source permissions.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/federated-connectors-overview",
+      "quote": "Copilot only accesses data the user already has permission to see and makes changes the user is already permitted to make.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 30,
+      "where": "What it is: federated write tools",
+      "type": "behaviour",
+      "claim": "Federated connectors can create data where the connector provides the tools.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/federated-connectors-overview",
+      "quote": "Where a connector provides the tools, Copilot can also create, update, or delete data in the connected system on the user's behalf.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 31,
+      "where": "What it is: federated write tools",
+      "type": "behaviour",
+      "claim": "Federated connectors can update data where the connector provides the tools.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/federated-connectors-overview",
+      "quote": "Where a connector provides the tools, Copilot can also create, update, or delete data in the connected system on the user's behalf.",
       "severity": null,
       "fix": null
     },
     {
       "n": 32,
-      "where": "What it is: federated permissions; Risks and limits: write tools",
-      "type": "applicability",
-      "claim": "Authenticated federated access and changes are limited by the user's source permissions.",
+      "where": "What it is: federated write tools",
+      "type": "behaviour",
+      "claim": "Federated connectors can delete data where the connector provides the tools.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/federated-connectors-overview",
-      "quote": "The authenticated user's identity and permissions in the source system govern tool access. Users can only access information they're authorized to view and change data they're authorized to modify.",
+      "quote": "Where a connector provides the tools, Copilot can also create, update, or delete data in the connected system on the user's behalf.",
       "severity": null,
       "fix": null
     },
     {
       "n": 33,
-      "where": "What it is: federated actions; Risks and limits",
-      "type": "behaviour",
-      "claim": "A federated connector can create data where it provides the appropriate tool.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/federated-connectors-overview",
-      "quote": "Where a connector provides the tools, Copilot can also create, update, or delete data in the connected system on the user's behalf.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 34,
-      "where": "What it is: federated actions; Risks and limits",
-      "type": "behaviour",
-      "claim": "A federated connector can update data where it provides the appropriate tool.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/federated-connectors-overview",
-      "quote": "Where a connector provides the tools, Copilot can also create, update, or delete data in the connected system on the user's behalf.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 35,
-      "where": "What it is: federated actions; Risks and limits",
-      "type": "behaviour",
-      "claim": "A federated connector can delete data where it provides the appropriate tool.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/federated-connectors-overview",
-      "quote": "Where a connector provides the tools, Copilot can also create, update, or delete data in the connected system on the user's behalf.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 36,
-      "where": "What it is: federated actions; Risks and limits",
+      "where": "What it is: approval; Risks and limits",
       "type": "default",
-      "claim": "Tools that create, update or delete data initially require explicit user approval.",
+      "claim": "Tools that create, update or delete initially require user approval.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/federated-connectors-overview",
       "quote": "Tools that create, update, or delete data initially require the user's explicit approval.",
@@ -422,32 +389,43 @@
       "fix": null
     },
     {
+      "n": 34,
+      "where": "What it is: approval; Risks and limits",
+      "type": "behaviour",
+      "claim": "Users can choose Allow for conversation for a write-capable tool.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/federated-connectors-overview",
+      "quote": "Allow for conversation | Runs the action and doesn't ask again for this tool for the rest of the current conversation.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 35,
+      "where": "What it is: approval; Risks and limits",
+      "type": "behaviour",
+      "claim": "Users can choose Always allow for a write-capable tool.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/federated-connectors-overview",
+      "quote": "Always allow | Runs the action and doesn't ask again for this tool until the user changes the setting or the publisher changes the tool.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 36,
+      "where": "What it is: approval; Risks and limits",
+      "type": "behaviour",
+      "claim": "Allow for conversation and Always allow apply to an individual tool.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/federated-connectors-overview",
+      "quote": "Always allow and Allow for conversation apply to the individual tool, not to the whole connector.",
+      "severity": null,
+      "fix": null
+    },
+    {
       "n": 37,
-      "where": "What it is: federated actions; Risks and limits",
-      "type": "behaviour",
-      "claim": "Users can choose Allow for conversation for an individual tool.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/federated-connectors-overview",
-      "quote": "Always allow and Allow for conversation apply to the individual tool, not to the whole connector. Users can decide which tools to allow.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 38,
-      "where": "What it is: federated actions; Risks and limits",
-      "type": "behaviour",
-      "claim": "Users can choose Always allow for an individual tool.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/federated-connectors-overview",
-      "quote": "Always allow and Allow for conversation apply to the individual tool, not to the whole connector. Users can decide which tools to allow.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 39,
       "where": "What it is: agents and MCP",
       "type": "applicability",
-      "claim": "Federated connectors are a way agents use MCP tools.",
+      "claim": "Federated connectors are a way for agents to reach tools through MCP.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/federated-connectors-overview",
       "quote": "Microsoft 365 Copilot supports federated Copilot connectors in the following experiences:\n\n- Microsoft 365 Copilot Chat\n- Agents",
@@ -455,7 +433,7 @@
       "fix": null
     },
     {
-      "n": 40,
+      "n": 38,
       "where": "What it is: people data",
       "type": "behaviour",
       "claim": "Copilot connectors for people data bring profile data into Microsoft 365.",
@@ -466,10 +444,10 @@
       "fix": null
     },
     {
-      "n": 41,
-      "where": "Why it matters: oversharing",
+      "n": 39,
+      "where": "Why it matters: oversharing warning",
       "type": "behaviour",
-      "claim": "Microsoft warns that granting access to Everyone can overshare sensitive content.",
+      "claim": "Microsoft warns that granting Everyone access can overshare sensitive content.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-access-permissions",
       "quote": "Incorrect access permission settings, such as granting access to Everyone, can lead to oversharing of sensitive content.",
@@ -477,52 +455,41 @@
       "fix": null
     },
     {
-      "n": 42,
-      "where": "Why it matters: layered availability",
+      "n": 40,
+      "where": "Why it matters: layered availability; controls[0]",
       "type": "applicability",
-      "claim": "Federated availability requires an allowed publisher type or an individual admin override.",
+      "claim": "Publisher-type settings govern federated connector availability, including future connectors.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/federated-connectors-overview",
-      "quote": "The connector's publisher type is allowed in Agent and plugin access, or an admin turned on the connector individually.",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-federated-connectors",
+      "quote": "Turn off all connectors of a publisher type (Microsoft, your organization, or external publishers) in a single step.\n- Apply that choice automatically to future connectors of that type.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 41,
+      "where": "Why it matters; controls[1]; Governance controls",
+      "type": "applicability",
+      "claim": "User access sets a maximum population that federated connector staging cannot widen.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-federated-connectors",
+      "quote": "Only these users can use any connector. Connector staging can narrow but not widen this population.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 42,
+      "where": "Why it matters; controls[2]; What to check",
+      "type": "applicability",
+      "claim": "Per-connector staged rollout determines which users or groups receive a federated connector.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-federated-connectors",
+      "quote": "Which users or groups get an individual connector, within the User access population.",
       "severity": null,
       "fix": null
     },
     {
       "n": 43,
-      "where": "Why it matters: layered availability",
-      "type": "behaviour",
-      "claim": "A federated connector must be enabled for a user to see it.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/federated-connectors-overview",
-      "quote": "A user sees a federated connector in Copilot only when all of the following are true:\n\n- The connector's publisher type is allowed in Agent and plugin access, or an admin turned on the connector individually.\n- The connector is enabled.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 44,
-      "where": "Why it matters: layered availability",
-      "type": "applicability",
-      "claim": "The user must be included in User access to see a federated connector.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/federated-connectors-overview",
-      "quote": "The user is included in User access.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 45,
-      "where": "Why it matters: layered availability",
-      "type": "applicability",
-      "claim": "The user must be included in the federated connector's staged rollout.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/federated-connectors-overview",
-      "quote": "The user is included in the connector's staged rollout.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 46,
-      "where": "Why it matters; Risks and limits: licence",
+      "where": "Why it matters; Risks and limits: federated licensing",
       "type": "licensing",
       "claim": "A user needs a Microsoft 365 Copilot licence to see a federated connector.",
       "status": "supported",
@@ -532,19 +499,30 @@
       "fix": null
     },
     {
-      "n": 47,
-      "where": "Why it matters; What to check: User access",
+      "n": 44,
+      "where": "Why it matters; What to check",
       "type": "default",
       "claim": "User access defaults to All users.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-federated-connectors",
-      "quote": "| All users (default) | Connector-level staging decides who gets each connector. New connectors are available to all users. |",
+      "quote": "All users (default) | Connector-level staging decides who gets each connector. New connectors are available to all users.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 48,
-      "where": "Cost and licensing",
+      "n": 45,
+      "where": "Why it matters: enabled connector",
+      "type": "behaviour",
+      "claim": "A federated connector must be enabled as well as meeting its audience, publisher and licence conditions.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/federated-connectors-overview",
+      "quote": "The connector's publisher type is allowed in Agent and plugin access, or an admin turned on the connector individually.\n- The connector is enabled.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 46,
+      "where": "Cost and licensing: indexing",
       "type": "cost",
       "claim": "Indexing synced connector data incurs no extra cost for tenants with Microsoft 365 licences.",
       "status": "supported",
@@ -554,10 +532,32 @@
       "fix": null
     },
     {
+      "n": 47,
+      "where": "Cost and licensing: Microsoft 365 any plan",
+      "type": "licensing",
+      "claim": "Microsoft 365 any plan supports synced connectors in Microsoft Search.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/prerequisites",
+      "quote": "| Microsoft 365 (any plan) | ✅ | ❌ | ❌ |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 48,
+      "where": "Cost and licensing: Microsoft 365 any plan",
+      "type": "licensing",
+      "claim": "Microsoft 365 alone does not provide synced connector Copilot grounding or agent entitlement.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/prerequisites",
+      "quote": "| Microsoft 365 (any plan) | ✅ | ❌ | ❌ |",
+      "severity": null,
+      "fix": null
+    },
+    {
       "n": 49,
       "where": "Cost and licensing: Microsoft 365 any plan",
       "type": "licensing",
-      "claim": "Microsoft 365 on any plan supports synced connectors in Microsoft Search.",
+      "claim": "Microsoft 365 alone does not provide federated connectors.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/prerequisites",
       "quote": "| Microsoft 365 (any plan) | ✅ | ❌ | ❌ |",
@@ -566,23 +566,23 @@
     },
     {
       "n": 50,
-      "where": "Cost and licensing: Microsoft 365 any plan",
+      "where": "Cost and licensing: Copilot add-on",
       "type": "licensing",
-      "claim": "Microsoft 365 alone does not cover synced connector Copilot grounding or agents.",
+      "claim": "Microsoft 365 plus Microsoft 365 Copilot supports synced connectors in Microsoft Search.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/prerequisites",
-      "quote": "| Microsoft 365 (any plan) | ✅ | ❌ | ❌ |",
+      "quote": "| Microsoft 365 + Microsoft 365 Copilot add-on | ✅ | ✅ | ✅ |",
       "severity": null,
       "fix": null
     },
     {
       "n": 51,
-      "where": "Cost and licensing: Microsoft 365 any plan",
+      "where": "Cost and licensing: Copilot add-on",
       "type": "licensing",
-      "claim": "Microsoft 365 alone does not support federated connectors.",
+      "claim": "Microsoft 365 plus Microsoft 365 Copilot supports synced connector Copilot grounding.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/prerequisites",
-      "quote": "| Microsoft 365 (any plan) | ✅ | ❌ | ❌ |",
+      "quote": "| Microsoft 365 + Microsoft 365 Copilot add-on | ✅ | ✅ | ✅ |",
       "severity": null,
       "fix": null
     },
@@ -590,7 +590,7 @@
       "n": 52,
       "where": "Cost and licensing: Copilot add-on",
       "type": "licensing",
-      "claim": "Microsoft 365 plus the Microsoft 365 Copilot add-on supports synced connectors in Microsoft Search.",
+      "claim": "Microsoft 365 plus Microsoft 365 Copilot supports synced connectors for agents.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/prerequisites",
       "quote": "| Microsoft 365 + Microsoft 365 Copilot add-on | ✅ | ✅ | ✅ |",
@@ -599,31 +599,9 @@
     },
     {
       "n": 53,
-      "where": "Cost and licensing: Copilot add-on",
+      "where": "Cost and licensing: Copilot add-on; What to check",
       "type": "licensing",
-      "claim": "Microsoft 365 plus the Copilot add-on supports synced connector Copilot grounding.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/prerequisites",
-      "quote": "| Microsoft 365 + Microsoft 365 Copilot add-on | ✅ | ✅ | ✅ |",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 54,
-      "where": "Cost and licensing: Copilot add-on",
-      "type": "licensing",
-      "claim": "Microsoft 365 plus the Copilot add-on supports synced connectors in agents.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/prerequisites",
-      "quote": "| Microsoft 365 + Microsoft 365 Copilot add-on | ✅ | ✅ | ✅ |",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 55,
-      "where": "Cost and licensing: Copilot add-on; Risks and limits",
-      "type": "licensing",
-      "claim": "Microsoft 365 plus the Copilot add-on supports federated connectors.",
+      "claim": "Microsoft 365 plus Microsoft 365 Copilot supports federated connectors.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/prerequisites",
       "quote": "Federated Copilot connectors are available only to tenants and users with a Microsoft 365 Copilot add-on license (or Microsoft 365 E7).",
@@ -631,7 +609,7 @@
       "fix": null
     },
     {
-      "n": 56,
+      "n": 54,
       "where": "Cost and licensing: Microsoft 365 E7",
       "type": "licensing",
       "claim": "Microsoft 365 E7 supports synced connectors in Microsoft Search.",
@@ -642,7 +620,7 @@
       "fix": null
     },
     {
-      "n": 57,
+      "n": 55,
       "where": "Cost and licensing: Microsoft 365 E7",
       "type": "licensing",
       "claim": "Microsoft 365 E7 supports synced connector Copilot grounding.",
@@ -653,10 +631,10 @@
       "fix": null
     },
     {
-      "n": 58,
+      "n": 56,
       "where": "Cost and licensing: Microsoft 365 E7",
       "type": "licensing",
-      "claim": "Microsoft 365 E7 supports synced connectors in agents.",
+      "claim": "Microsoft 365 E7 supports synced connectors for agents.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/prerequisites",
       "quote": "| Microsoft 365 E7 | ✅ | ✅ | ✅ |",
@@ -664,7 +642,7 @@
       "fix": null
     },
     {
-      "n": 59,
+      "n": 57,
       "where": "Cost and licensing: Microsoft 365 E7; What to check",
       "type": "licensing",
       "claim": "Microsoft 365 E7 supports federated connectors.",
@@ -675,10 +653,32 @@
       "fix": null
     },
     {
+      "n": 58,
+      "where": "Cost and licensing: Copilot Studio",
+      "type": "licensing",
+      "claim": "Microsoft 365 plus Copilot Studio supports synced connectors in Microsoft Search.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/prerequisites",
+      "quote": "| Microsoft 365 + Copilot Studio license | ✅ | Agents only (no Copilot grounding) | ❌ |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 59,
+      "where": "Cost and licensing: Copilot Studio",
+      "type": "licensing",
+      "claim": "Microsoft 365 plus Copilot Studio supports synced connector data in agents.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/prerequisites",
+      "quote": "| Microsoft 365 + Copilot Studio license | ✅ | Agents only (no Copilot grounding) | ❌ |",
+      "severity": null,
+      "fix": null
+    },
+    {
       "n": 60,
       "where": "Cost and licensing: Copilot Studio",
       "type": "licensing",
-      "claim": "Microsoft 365 plus a Copilot Studio licence supports synced connectors in Microsoft Search.",
+      "claim": "The Copilot Studio licensing route does not provide Copilot grounding.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/prerequisites",
       "quote": "| Microsoft 365 + Copilot Studio license | ✅ | Agents only (no Copilot grounding) | ❌ |",
@@ -687,29 +687,7 @@
     },
     {
       "n": 61,
-      "where": "Cost and licensing: Copilot Studio",
-      "type": "licensing",
-      "claim": "Microsoft 365 plus a Copilot Studio licence supports synced connectors in agents.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/prerequisites",
-      "quote": "| Microsoft 365 + Copilot Studio license | ✅ | Agents only (no Copilot grounding) | ❌ |",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 62,
-      "where": "Cost and licensing: Copilot Studio",
-      "type": "licensing",
-      "claim": "The Copilot Studio licensing route does not support synced connector Copilot grounding.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/prerequisites",
-      "quote": "| Microsoft 365 + Copilot Studio license | ✅ | Agents only (no Copilot grounding) | ❌ |",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 63,
-      "where": "Cost and licensing: Copilot Studio; Risks and limits",
+      "where": "Cost and licensing; Risks and limits: Copilot Studio",
       "type": "licensing",
       "claim": "Federated connectors are not supported with Copilot Studio licences.",
       "status": "supported",
@@ -719,7 +697,7 @@
       "fix": null
     },
     {
-      "n": 64,
+      "n": 62,
       "where": "Cost and licensing: pay-as-you-go",
       "type": "licensing",
       "claim": "Microsoft 365 Copilot pay-as-you-go supports synced connectors in Microsoft Search.",
@@ -730,30 +708,30 @@
       "fix": null
     },
     {
+      "n": 63,
+      "where": "Cost and licensing: pay-as-you-go",
+      "type": "licensing",
+      "claim": "Microsoft 365 Copilot pay-as-you-go supports synced connector data in agents.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/prerequisites",
+      "quote": "| Microsoft 365 Copilot pay-as-you-go | ✅ | Agents only (no Copilot grounding) | ❌ |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 64,
+      "where": "Cost and licensing: pay-as-you-go",
+      "type": "licensing",
+      "claim": "The Microsoft 365 Copilot pay-as-you-go licensing route does not provide Copilot grounding.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/prerequisites",
+      "quote": "| Microsoft 365 Copilot pay-as-you-go | ✅ | Agents only (no Copilot grounding) | ❌ |",
+      "severity": null,
+      "fix": null
+    },
+    {
       "n": 65,
-      "where": "Cost and licensing: pay-as-you-go",
-      "type": "licensing",
-      "claim": "Microsoft 365 Copilot pay-as-you-go supports synced connectors in agents.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/prerequisites",
-      "quote": "| Microsoft 365 Copilot pay-as-you-go | ✅ | Agents only (no Copilot grounding) | ❌ |",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 66,
-      "where": "Cost and licensing: pay-as-you-go",
-      "type": "licensing",
-      "claim": "Microsoft 365 Copilot pay-as-you-go does not support synced connector Copilot grounding.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/prerequisites",
-      "quote": "| Microsoft 365 Copilot pay-as-you-go | ✅ | Agents only (no Copilot grounding) | ❌ |",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 67,
-      "where": "Cost and licensing: pay-as-you-go; Risks and limits",
+      "where": "Cost and licensing; Risks and limits: pay-as-you-go",
       "type": "licensing",
       "claim": "Federated connectors are not supported with Microsoft 365 Copilot pay-as-you-go.",
       "status": "supported",
@@ -763,10 +741,10 @@
       "fix": null
     },
     {
-      "n": 68,
-      "where": "Cost and licensing: included grounding",
+      "n": 66,
+      "where": "Cost and licensing: grounding charges",
       "type": "cost",
-      "claim": "Where an organisation has Microsoft 365 Copilot licences, connector grounding in Copilot is included without extra charges.",
+      "claim": "Connector grounding is included without extra charges where the organisation has Microsoft 365 Copilot licences.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/prerequisites",
       "quote": "If your organization has Microsoft 365 Copilot licenses, connector grounding in Copilot is included, and no extra charges apply.",
@@ -774,8 +752,8 @@
       "fix": null
     },
     {
-      "n": 69,
-      "where": "Cost and licensing: advanced features",
+      "n": 67,
+      "where": "Cost and licensing: semantic search",
       "type": "licensing",
       "claim": "Advanced features such as semantic search require at least one Microsoft 365 Copilot licence in the tenant.",
       "status": "supported",
@@ -785,10 +763,10 @@
       "fix": null
     },
     {
-      "n": 70,
-      "where": "Cost and licensing: billing reference",
+      "n": 68,
+      "where": "Cost and licensing: agent billing reference",
       "type": "cost",
-      "claim": "Microsoft directs readers to the Copilot Studio billing page for usage billing rates.",
+      "claim": "Microsoft directs readers to its Copilot Studio billing page for usage billing rates.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/prerequisites",
       "quote": "For information about usage billing rates, see Billing rates and management.",
@@ -796,8 +774,8 @@
       "fix": null
     },
     {
-      "n": 71,
-      "where": "Risks and limits: permissions; controls[4].note",
+      "n": 69,
+      "where": "Risks and limits: fixed permissions; controls[4].note",
       "type": "behaviour",
       "claim": "Updating a configured connection's access-permission setting after creation is not supported.",
       "status": "supported",
@@ -807,19 +785,19 @@
       "fix": null
     },
     {
-      "n": 72,
-      "where": "Risks and limits: permissions; controls[4].note",
+      "n": 70,
+      "where": "Risks and limits: fixing permissions; controls[4].note",
       "type": "behaviour",
-      "claim": "Correcting the permission choice requires deleting and recreating the connection using Custom setup.",
+      "claim": "Fixing an incorrect Visible to everyone setting requires deletion and recreation using Custom setup.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-access-permissions",
-      "quote": "In the connector pane, choose Delete to delete the existing connection.\nRecreate the connection using the Custom setup flow and explicitly configure access permissions.",
+      "quote": "In the connector pane, choose Delete to delete the existing connection.\n2. Recreate the connection using the Custom setup flow and explicitly configure access permissions.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 73,
-      "where": "Risks and limits: deletion; controls[5].governs",
+      "n": 71,
+      "where": "Risks and limits: deleting data; controls[5]",
       "type": "behaviour",
       "claim": "Deleting a synced connection removes all items indexed through it.",
       "status": "supported",
@@ -829,32 +807,32 @@
       "fix": null
     },
     {
+      "n": 72,
+      "where": "Risks and limits: clearing publisher types",
+      "type": "behaviour",
+      "claim": "Clearing a publisher type leaves existing connectors visible in Your connections.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-federated-connectors",
+      "quote": "When you clear an option, existing connectors of that type remain visible to admins in Copilot connectors > Your connections",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 73,
+      "where": "Risks and limits: clearing publisher types",
+      "type": "behaviour",
+      "claim": "Clearing a publisher type sets its existing connectors' staged rollout to No users.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-federated-connectors",
+      "quote": "their staged rollout is set to No users.",
+      "severity": null,
+      "fix": null
+    },
+    {
       "n": 74,
-      "where": "Risks and limits: publisher types",
+      "where": "Risks and limits: precedence; Why it matters",
       "type": "behaviour",
-      "claim": "Clearing a publisher type leaves its existing connectors visible to administrators in Your connections.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-federated-connectors",
-      "quote": "When you clear an option, existing connectors of that type remain visible to admins in Copilot connectors > Your connections, but their staged rollout is set to No users.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 75,
-      "where": "Risks and limits: publisher types",
-      "type": "behaviour",
-      "claim": "Clearing a publisher type sets existing connectors of that type to staged rollout No users.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-federated-connectors",
-      "quote": "Clearing a type sets that type's connectors' staged rollout to No users.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 76,
-      "where": "Risks and limits: publisher types",
-      "type": "behaviour",
-      "claim": "An individual connector setting takes precedence over bulk Agent and plugin access.",
+      "claim": "An individual connector setting takes precedence over the bulk publisher setting.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-federated-connectors",
       "quote": "A setting you make on an individual connector takes precedence over the bulk Agent and plugin access setting. User access always applies.",
@@ -862,10 +840,10 @@
       "fix": null
     },
     {
-      "n": 77,
+      "n": 75,
       "where": "Risks and limits: visibility",
       "type": "behaviour",
-      "claim": "A connector can still crawl its source when Copilot Visibility is off.",
+      "claim": "A connection can continue crawling while Copilot Visibility is off.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-connector",
       "quote": "If the connection is off, it can still crawl the data source, but the data isn't used for search results.",
@@ -873,43 +851,43 @@
       "fix": null
     },
     {
+      "n": 76,
+      "where": "Risks and limits: visibility; controls[3]",
+      "type": "applicability",
+      "claim": "Turning off Copilot Visibility excludes the connector from Copilot Search results and responses.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-connector",
+      "quote": "When the visibility is off, the connector is excluded from all Copilot Search and Copilot Chat results and responses.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 77,
+      "where": "Risks and limits: visibility; controls[3]",
+      "type": "applicability",
+      "claim": "Turning off Copilot Visibility excludes the connector from Copilot Chat results and responses.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-connector",
+      "quote": "When the visibility is off, the connector is excluded from all Copilot Search and Copilot Chat results and responses.",
+      "severity": null,
+      "fix": null
+    },
+    {
       "n": 78,
-      "where": "Risks and limits: visibility; controls[3].governs",
-      "type": "applicability",
-      "claim": "Turning Copilot Visibility off excludes the connection from Copilot Search results and responses.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-connector",
-      "quote": "When the visibility is off, the connector is excluded from all Copilot Search and Copilot Chat results and responses.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 79,
-      "where": "Risks and limits: visibility; controls[3].governs",
-      "type": "applicability",
-      "claim": "Turning Copilot Visibility off excludes the connection from Copilot Chat results and responses.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-connector",
-      "quote": "When the visibility is off, the connector is excluded from all Copilot Search and Copilot Chat results and responses.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 80,
       "where": "Risks and limits: visibility; controls[3].note",
       "type": "applicability",
       "claim": "Copilot Visibility does not affect declarative agents and their data.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-connector",
-      "quote": "The default behavior is visible by default, with changes syncing automatically with search, without affecting declarative agents and their data.",
+      "quote": "without affecting declarative agents and their data.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 81,
-      "where": "Risks and limits: visibility",
+      "n": 79,
+      "where": "Risks and limits: visibility propagation",
       "type": "behaviour",
-      "claim": "Visibility changes can take up to 30 minutes to propagate.",
+      "claim": "Copilot Visibility changes can take up to 30 minutes to propagate.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-connector",
       "quote": "After you update the visibility settings at the connection level, allow up to 30 minutes for the changes to propagate across all Copilot experiences.",
@@ -917,10 +895,10 @@
       "fix": null
     },
     {
-      "n": 82,
+      "n": 80,
       "where": "Risks and limits: write tools",
       "type": "behaviour",
-      "claim": "Write, update and delete tools are part of a federated connector and are not enabled separately.",
+      "claim": "Federated write, update and delete tools are part of the connector and are not enabled separately.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/federated-connectors-overview",
       "quote": "Write, update, and delete tools are part of the connector and aren't enabled separately.",
@@ -928,10 +906,10 @@
       "fix": null
     },
     {
-      "n": 83,
+      "n": 81,
       "where": "Risks and limits: failed crawls",
       "type": "behaviour",
-      "claim": "When connection failures prevent reliable delete detection, items not rediscovered for 28 days are removed from the index.",
+      "claim": "When failures prevent reliable delete detection, items not rediscovered for 28 days are removed from the index.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-connector",
       "quote": "If connection failures prevent delete detection from running reliably, items that aren't rediscovered during crawls for 28 days are automatically removed from the Microsoft 365 index to maintain compliance.",
@@ -939,32 +917,32 @@
       "fix": null
     },
     {
-      "n": 84,
-      "where": "Risks and limits: failed crawls",
+      "n": 82,
+      "where": "Risks and limits: permanent failures",
       "type": "behaviour",
-      "claim": "A permanent crawl failure marks the connection Failed.",
+      "claim": "A permanent crawl failure is shown as Failed.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-connector",
-      "quote": "If a permanent failure occurs, the connection is marked as Failed, and notifications are sent to the service health dashboard under the Issues section for your organization to act on.",
+      "quote": "If a permanent failure occurs, the connection is marked as Failed",
       "severity": null,
       "fix": null
     },
     {
-      "n": 85,
-      "where": "Risks and limits: failed crawls",
+      "n": 83,
+      "where": "Risks and limits: permanent failures",
       "type": "behaviour",
       "claim": "Permanent crawl failures generate service health notifications.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-connector",
-      "quote": "If a permanent failure occurs, the connection is marked as Failed, and notifications are sent to the service health dashboard under the Issues section for your organization to act on.",
+      "quote": "notifications are sent to the service health dashboard under the Issues section for your organization to act on.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 86,
+      "n": 84,
       "where": "Risks and limits: shared settings; controls[0].note",
       "type": "applicability",
-      "claim": "Agent and plugin access and User access also govern agents and plugins, not just federated connectors.",
+      "claim": "Agent and plugin access and User access also govern agents and plugins beyond connectors.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-federated-connectors",
       "quote": "Agent and plugin access controls which types of agents and plugins, including connectors and MCP servers, are available in your organization.",
@@ -972,10 +950,10 @@
       "fix": null
     },
     {
-      "n": 87,
-      "where": "controls[0].ui",
+      "n": 85,
+      "where": "controls[0].ui; Governance controls table; What to check",
       "type": "admin-path",
-      "claim": "Publisher-type availability, including future federated connectors, is controlled at Microsoft 365 admin center > Agents > Settings > Agent and plugin access.",
+      "claim": "Publisher types are controlled in Microsoft 365 admin center > Agents > Settings > Agent and plugin access.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-federated-connectors",
       "quote": "In the Microsoft 365 admin center, go to Agents > Settings > Agent and plugin access.",
@@ -983,10 +961,10 @@
       "fix": null
     },
     {
-      "n": 88,
-      "where": "controls[0].api",
+      "n": 86,
+      "where": "controls[0].api; Governance controls table",
       "type": "command",
-      "claim": "POST /beta/admin/configurationManagement/configurationMonitors applies a publisher-type baseline when mode is applyOnce.",
+      "claim": "POST /beta/admin/configurationManagement/configurationMonitors can apply a desired-state baseline.",
       "status": "supported",
       "source": "https://learn.microsoft.com/graph/api/configurationmanagement-post-configurationmonitors?view=graph-rest-beta",
       "quote": "POST https://graph.microsoft.com/beta/admin/configurationManagement/configurationMonitors",
@@ -994,10 +972,21 @@
       "fix": null
     },
     {
-      "n": 89,
+      "n": 87,
+      "where": "controls[0].note; controls[1].note",
+      "type": "behaviour",
+      "claim": "The Tenant Configuration Management API shown is a preview API.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/utcm-agent-resources",
+      "quote": "This article lists the Agent resource types supported in preview for monitoring and snapshots through the Tenant Configuration Management (TCM) APIs in Microsoft Graph beta.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 88,
       "where": "controls[0].note; controls[1].note",
       "type": "command",
-      "claim": "The preview configurationMonitor API uses mode applyOnce to apply the baseline once.",
+      "claim": "Setting mode to applyOnce applies the baseline once rather than merely monitoring it.",
       "status": "supported",
       "source": "https://learn.microsoft.com/graph/api/configurationmanagement-post-configurationmonitors?view=graph-rest-beta",
       "quote": "Create a new configurationMonitor object that runs periodically in the background at a scheduled frequency to detect configuration drift in monitorOnly mode, or applies a desired-state baseline once in applyOnce mode.",
@@ -1005,7 +994,7 @@
       "fix": null
     },
     {
-      "n": 90,
+      "n": 89,
       "where": "controls[0].note",
       "type": "command",
       "claim": "The publisher-type baseline resourceType is microsoft.agent.allowedagenttypes.",
@@ -1016,10 +1005,10 @@
       "fix": null
     },
     {
-      "n": 91,
+      "n": 90,
       "where": "controls[0].note",
       "type": "command",
-      "claim": "The allowedagenttypes valueObject property areMicrosoftAppsAllowed sets Microsoft-published availability.",
+      "claim": "The publisher baseline's valueObject contains areMicrosoftAppsAllowed.",
       "status": "supported",
       "source": "https://learn.microsoft.com/graph/utcm-agent-resources",
       "quote": "areMicrosoftAppsAllowed | Write | Boolean | Indicates whether apps, agents, and plugins built by Microsoft are allowed.",
@@ -1027,10 +1016,10 @@
       "fix": null
     },
     {
-      "n": 92,
+      "n": 91,
       "where": "controls[0].note",
       "type": "command",
-      "claim": "The allowedagenttypes valueObject property areTenantScopedAppsAllowed sets organisation-published availability.",
+      "claim": "The publisher baseline's valueObject contains areTenantScopedAppsAllowed.",
       "status": "supported",
       "source": "https://learn.microsoft.com/graph/utcm-agent-resources",
       "quote": "areTenantScopedAppsAllowed | Write | Boolean | Indicates whether apps, agents, and plugins built by the organization are allowed.",
@@ -1038,10 +1027,10 @@
       "fix": null
     },
     {
-      "n": 93,
+      "n": 92,
       "where": "controls[0].note",
       "type": "command",
-      "claim": "The allowedagenttypes valueObject property areISVAppsAllowed sets external-publisher availability.",
+      "claim": "The publisher baseline's valueObject contains areISVAppsAllowed.",
       "status": "supported",
       "source": "https://learn.microsoft.com/graph/utcm-agent-resources",
       "quote": "areISVAppsAllowed | Write | Boolean | Indicates whether apps, agents, and plugins built by external publishers are allowed.",
@@ -1049,21 +1038,21 @@
       "fix": null
     },
     {
-      "n": 94,
+      "n": 93,
       "where": "controls[0].note",
       "type": "role",
-      "claim": "AI Administrator is the least-privileged signed-in user role for the Agent resource applyOnce API.",
+      "claim": "AI Administrator is the user role for applying the publisher-type baseline.",
       "status": "supported",
       "source": "https://learn.microsoft.com/graph/utcm-agent-resources",
-      "quote": "AI Administrator is the least-privileged role for the signed-in user for remediation and applyOnce; don't assign that user-role requirement to the service principal.",
+      "quote": "For remediation and applyOnce, AI Administrator is the least-privileged Microsoft Entra role for the signed-in user.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 95,
-      "where": "controls[1].ui",
+      "n": 94,
+      "where": "controls[1].ui; Governance controls table; What to check",
       "type": "admin-path",
-      "claim": "The tenant-wide user ceiling is at Microsoft 365 admin center > Agents > Settings > User access.",
+      "claim": "User access is at Microsoft 365 admin center > Agents > Settings > User access.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-federated-connectors",
       "quote": "User access | Agents > Settings > User access | Tenant-wide ceiling on who can use any agent or plugin, including MOS connector packages.",
@@ -1071,21 +1060,21 @@
       "fix": null
     },
     {
-      "n": 96,
-      "where": "controls[1].api",
+      "n": 95,
+      "where": "controls[1].api; Governance controls table",
       "type": "command",
-      "claim": "POST /beta/admin/configurationManagement/configurationMonitors applies a User access baseline in applyOnce mode.",
+      "claim": "POST /beta/admin/configurationManagement/configurationMonitors with applyOnce can apply a user-access baseline.",
       "status": "supported",
       "source": "https://learn.microsoft.com/graph/api/configurationmanagement-post-configurationmonitors?view=graph-rest-beta",
-      "quote": "POST https://graph.microsoft.com/beta/admin/configurationManagement/configurationMonitors",
+      "quote": "An active applyOnce monitor runs in the background on behalf of the signed-in administrator and then becomes inactive.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 97,
+      "n": 96,
       "where": "controls[1].note",
       "type": "command",
-      "claim": "The User access baseline resourceType is microsoft.agent.useraccess.",
+      "claim": "The user-access baseline resourceType is microsoft.agent.useraccess.",
       "status": "supported",
       "source": "https://learn.microsoft.com/graph/utcm-agent-resources",
       "quote": "\"resourceType\": \"microsoft.agent.useraccess\"",
@@ -1093,32 +1082,32 @@
       "fix": null
     },
     {
-      "n": 98,
+      "n": 97,
       "where": "controls[1].note",
       "type": "command",
-      "claim": "properties.valueObject.userAssignmentCategory accepts everyone or noOne for User access.",
+      "claim": "properties.valueObject.userAssignmentCategory accepts everyone or noOne.",
       "status": "supported",
       "source": "https://learn.microsoft.com/graph/utcm-agent-resources",
-      "quote": "userAssignmentCategory | Write | String | Specifies whether all users or no users can access agents and plugins. | everyone, noOne |",
+      "quote": "userAssignmentCategory | Write | String | Specifies whether all users or no users can access agents and plugins. | everyone, noOne",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 98,
+      "where": "controls[1].note",
+      "type": "behaviour",
+      "claim": "The admin centre also offers Specific users or groups for User access.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-federated-connectors",
+      "quote": "Specific users or groups | Only these users can use any connector. Connector staging can narrow but not widen this population.",
       "severity": null,
       "fix": null
     },
     {
       "n": 99,
-      "where": "controls[1].note",
-      "type": "behaviour",
-      "claim": "The User access admin UI also offers Specific users or groups.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-federated-connectors",
-      "quote": "| Specific users or groups | Only these users can use any connector. Connector staging can narrow but not widen this population. |",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 100,
-      "where": "controls[2].ui",
+      "where": "controls[2].ui; Governance controls table; What to check",
       "type": "admin-path",
-      "claim": "Individual federated connector staging is reached at Microsoft 365 admin center > Copilot > Connectors > Your connections > connector > Staged rollout.",
+      "claim": "Federated staging is at Microsoft 365 admin center > Copilot > Connectors > Your connections > connector > Staged rollout.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-federated-connectors",
       "quote": "Staged rollout | Copilot > Connectors > Your connections > Staged rollout | Which users or groups get an individual connector, within the User access population.",
@@ -1126,21 +1115,21 @@
       "fix": null
     },
     {
-      "n": 101,
-      "where": "controls[2].api; Governance controls: API gaps",
+      "n": 100,
+      "where": "controls[2].api; Governance controls prose; Open questions",
       "type": "absence",
-      "claim": "Microsoft Learn documents no per-federated-connector enable, disable or staged-rollout API at the time of writing.",
+      "claim": "No API is documented for individual federated connector enable, disable or staged rollout.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: 'site:learn.microsoft.com/graph Copilot connector staged rollout enable disable API'; opened Manage federated connector availability, Set up custom federated connectors, and Supported Agent resources for TCM. No per-connector enable, disable or staging API.",
+      "quote": "Searched: federated connectors enable disable staged rollout Microsoft Graph API; site:learn.microsoft.com/graph federated connector staged API. Opened manage-federated-connectors, set-up-custom-federated-connectors, utcm-agent-resources and externalConnection beta; no matching operation.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 102,
+      "n": 101,
       "where": "controls[2].note",
       "type": "admin-path",
-      "claim": "Individual federated connector Enable and Disable controls are on Copilot > Connectors > Your connections.",
+      "claim": "Enable and Disable are available on the federated Your connections page.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-federated-connectors",
       "quote": "Enable / Disable | Copilot > Connectors > Your connections | Turns an individual connector on or pauses it without removing configuration.",
@@ -1148,32 +1137,32 @@
       "fix": null
     },
     {
-      "n": 103,
-      "where": "controls[3].ui",
+      "n": 102,
+      "where": "controls[3].ui; Governance controls table; What to check",
       "type": "admin-path",
       "claim": "Copilot Visibility is at Microsoft 365 admin center > Copilot > Connectors > Your Connections > connection > Copilot Visibility.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-connector",
-      "quote": "Go to Copilot > Connectors > Your Connections.\nSelect the connection that you want to modify.\nUnder Copilot Visibility, select the toggle to turn the connector on or off, and choose Save.",
+      "quote": "Go to Copilot > Connectors > Your Connections.\n- Select the connection that you want to modify.\n- Under Copilot Visibility, select the toggle to turn the connector on or off",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 103,
+      "where": "controls[3].api; Governance controls prose; Open questions",
+      "type": "absence",
+      "claim": "Microsoft Learn documents no API equivalent to the Copilot Visibility toggle.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: externalConnection Copilot visibility API enabledContentExperiences; Copilot Visibility API PowerShell. Opened manage-connector, externalConnection beta and Update externalConnection v1.0; none documents an operation for this Copilot Search/Chat toggle.",
       "severity": null,
       "fix": null
     },
     {
       "n": 104,
-      "where": "controls[3].api; Governance controls: API gaps",
-      "type": "absence",
-      "claim": "Microsoft Learn documents no API for the Copilot Visibility toggle at the time of writing.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: 'site:learn.microsoft.com/graph externalConnection Copilot Visibility API isEnabled contentExperience permissions'; opened Manage connector connections, Create, update, and delete connections in Microsoft Graph, and Update externalConnection. No visibility-toggle operation.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 105,
       "where": "controls[3].note",
       "type": "applicability",
-      "claim": "The connection-management page describes Copilot Visibility for partner connectors.",
+      "claim": "The cited visibility instructions describe partner connectors.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-connector",
       "quote": "Admins can control the visibility of partner connectors in Copilot and Copilot Search via a simple toggle.",
@@ -1181,32 +1170,32 @@
       "fix": null
     },
     {
-      "n": 106,
-      "where": "controls[4].ui",
+      "n": 105,
+      "where": "controls[4].ui; Governance controls table; What to check",
       "type": "admin-path",
-      "claim": "Connection permissions can be reviewed at Microsoft 365 admin center > Copilot > Connectors > Your Connections > connector > Permissions.",
+      "claim": "Permissions are viewed at Microsoft 365 admin center > Copilot > Connectors > Your Connections > connector > Permissions.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-access-permissions",
-      "quote": "Go to Copilot > Connectors > Your Connections.\nSelect the connector you want to review to open the details pane.\nUnder Permissions, you can view the permissions set for the connector.",
+      "quote": "go to Copilot > Connectors > Your Connections.\n2. Select the connector you want to review to open the details pane.\n3. Under Permissions, you can view the permissions set for the connector.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 106,
+      "where": "controls[4].api; Governance controls prose",
+      "type": "absence",
+      "claim": "No API is documented for the connection-level source-permissions versus Visible to everyone setup setting.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: connector Permissions Visible to everyone API configuration; externalConnection permissions everyone. Opened manage-access-permissions, Update externalConnection and externalConnection beta. Item ACL APIs do not document this connection-level setup setting.",
       "severity": null,
       "fix": null
     },
     {
       "n": 107,
-      "where": "controls[4].api; Governance controls: API gaps",
-      "type": "absence",
-      "claim": "Microsoft Learn documents no API for the configured connection's source-ACL versus Visible to everyone permission setting.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: 'site:learn.microsoft.com Copilot connectors permission model Visible to everyone API connection access permissions'; opened Manage access permissions for connectors and Update externalConnection. No API for this connection-level setting; item ACLs are a different control.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 108,
-      "where": "controls[5].ui",
+      "where": "controls[5].ui; Governance controls table",
       "type": "admin-path",
-      "claim": "A connection is deleted at Microsoft 365 admin center > Copilot > Connectors > Your Connections > connector > Delete.",
+      "claim": "Delete is at Microsoft 365 admin center > Copilot > Connectors > Your Connections > connector > Delete.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-access-permissions",
       "quote": "In the connector pane, choose Delete to delete the existing connection.",
@@ -1214,21 +1203,21 @@
       "fix": null
     },
     {
-      "n": 109,
-      "where": "controls[5].api",
+      "n": 108,
+      "where": "controls[5].api; Governance controls table",
       "type": "command",
-      "claim": "DELETE /v1.0/external/connections/{connectionsId} deletes an externalConnection and its indexed items.",
+      "claim": "DELETE /v1.0/external/connections/{connectionsId} deletes an external connection.",
       "status": "supported",
       "source": "https://learn.microsoft.com/graph/api/externalconnectors-externalconnection-delete",
-      "quote": "Deletes an externalConnection object.\nDELETE /external/connections/{connectionsId}\nDELETE https://graph.microsoft.com/v1.0/external/connections/contosohr",
+      "quote": "DELETE /external/connections/{connectionsId}\n\nDELETE https://graph.microsoft.com/v1.0/external/connections/contosohr",
       "severity": null,
       "fix": null
     },
     {
-      "n": 110,
-      "where": "controls[5].note; Governance controls: Graph scope",
-      "type": "applicability",
-      "claim": "The Graph connections API manages only connections the caller created or was explicitly authorised to manage.",
+      "n": 109,
+      "where": "controls[5].note; Governance controls prose",
+      "type": "behaviour",
+      "claim": "The Graph connections API manages only connections the caller created or was authorised to manage.",
       "status": "supported",
       "source": "https://learn.microsoft.com/graph/connecting-external-content-manage-connections",
       "quote": "You can only view and manage the connections that you created or were explicitly authorized to manage.",
@@ -1236,31 +1225,31 @@
       "fix": null
     },
     {
-      "n": 111,
-      "where": "controls[6].ui",
+      "n": 110,
+      "where": "controls[6].ui; Governance controls table; What to check",
       "type": "admin-path",
-      "claim": "The Connectors usage report is at Microsoft 365 admin center > Reports > Usage > Microsoft Copilot > Connectors.",
+      "claim": "The usage report is at Microsoft 365 admin center > Reports > Usage > Microsoft Copilot > Connectors.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/admin/activity-reports/microsoft-365-copilot-connectors-usage",
-      "quote": "Select Usage.\nOn the Usage page, under Reports, select Microsoft Copilot, and then select Connectors.",
+      "quote": "On the Usage page, under Reports, select Microsoft Copilot, and then select Connectors.",
       "severity": "minor",
-      "fix": "Use 'Reports > Usage > Reports > Microsoft Copilot > Connectors' in controls[6].ui.path and its rendered table row to include the Reports heading on the Usage page. The current selectable steps are correct."
+      "fix": "Set controls[6].ui.path and the rendered path to 'Reports > Usage > Reports > Microsoft Copilot > Connectors' to include the Reports heading within Usage. The existing selectable steps are correct."
     },
     {
-      "n": 112,
+      "n": 111,
       "where": "controls[6].api",
       "type": "absence",
-      "claim": "Microsoft Learn documents no API for the connector-specific usage report.",
+      "claim": "No API equivalent of the Copilot Connectors usage report is documented.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: 'Microsoft 365 Copilot Connectors usage report API Graph get connector usage reports'; opened the Connectors usage report and read getMicrosoft365CopilotUsageUserDetail search excerpts. The general Copilot report API has app usage fields, not this connector report.",
+      "quote": "Searched: Copilot connectors usage report Microsoft Graph API; site:learn.microsoft.com/graph Copilot connectors report API usage get. Read the connector report and Copilot usage API search excerpts; general Copilot user reports do not supply this connector report.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 113,
-      "where": "controls[6].note; What to check: report",
-      "type": "availability",
+      "n": 112,
+      "where": "controls[6].note; What to check",
+      "type": "behaviour",
       "claim": "The Copilot Connectors usage report is in public preview.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/admin/activity-reports/microsoft-365-copilot-connectors-usage",
@@ -1269,10 +1258,10 @@
       "fix": null
     },
     {
-      "n": 114,
+      "n": 113,
       "where": "controls[6].note",
       "type": "role",
-      "claim": "The usage report uses the roles documented for usage reports generally.",
+      "claim": "The connector report uses the roles documented for usage reports generally.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/admin/activity-reports/microsoft-365-copilot-connectors-usage",
       "quote": "For information about the roles needed to view usage reports, see \"Before you begin\" in Microsoft 365 admin center usage reports overview",
@@ -1280,43 +1269,32 @@
       "fix": null
     },
     {
-      "n": 115,
+      "n": 114,
       "where": "Governance controls: configuring and deploying roles",
       "type": "role",
-      "claim": "Configuring and deploying Copilot connectors requires AI administrator.",
+      "claim": "Configuring and deploying connectors requires the AI administrator role.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/prerequisites",
       "quote": "To configure and deploy Copilot connectors, you must be an AI administrator in the Microsoft 365 admin center.",
       "severity": "minor",
-      "fix": "Replace the clause with 'The prerequisites page requires AI administrator to configure and deploy connectors; the custom federated setup page instead permits Global Administrator or AI Administrator.' Both sources are already cited; the differing requirement is at https://learn.microsoft.com/microsoft-365/copilot/connectors/set-up-custom-federated-connectors."
+      "fix": "Replace the clause with 'The prerequisites page requires AI administrator to configure and deploy connectors; the custom federated setup page instead permits Global Administrator or AI Administrator.' The differing guidance is at https://learn.microsoft.com/microsoft-365/copilot/connectors/set-up-custom-federated-connectors, already cited."
+    },
+    {
+      "n": 115,
+      "where": "Governance controls: managing federated availability",
+      "type": "role",
+      "claim": "Managing federated connector availability requires Global Administrator or Search Administrator according to its management page.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-federated-connectors",
+      "quote": "To manage federated connectors, you need one of the following administrator roles:\n\n- Global Administrator\n- Search Administrator",
+      "severity": null,
+      "fix": null
     },
     {
       "n": 116,
-      "where": "Governance controls: managing federated availability",
-      "type": "role",
-      "claim": "Global Administrator is one of the roles allowed to manage federated connector availability.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-federated-connectors",
-      "quote": "To manage federated connectors, you need one of the following administrator roles:\n\n- Global Administrator\n- Search Administrator",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 117,
-      "where": "Governance controls: managing federated availability",
-      "type": "role",
-      "claim": "Search Administrator is one of the roles allowed to manage federated connector availability.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-federated-connectors",
-      "quote": "To manage federated connectors, you need one of the following administrator roles:\n\n- Global Administrator\n- Search Administrator",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 118,
-      "where": "Governance controls: propagation",
+      "where": "Governance controls: availability propagation",
       "type": "behaviour",
-      "claim": "Federated connector availability changes can take up to 10 minutes to reach Microsoft 365 experiences.",
+      "claim": "Federated availability changes can take up to 10 minutes to reach Microsoft 365 experiences.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-federated-connectors",
       "quote": "Changes can take up to 10 minutes to take effect across Microsoft 365 experiences.",
@@ -1324,19 +1302,8 @@
       "fix": null
     },
     {
-      "n": 119,
-      "where": "Governance controls: controls stack; controls[2].note",
-      "type": "applicability",
-      "claim": "User access sets the maximum federated connector population, which connector staging can narrow but not widen.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-federated-connectors",
-      "quote": "Only these users can use any connector. Connector staging can narrow but not widen this population.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 120,
-      "where": "Governance controls: controls stack",
+      "n": 117,
+      "where": "Governance controls: Installed for",
       "type": "applicability",
       "claim": "Installed for does not apply to federated connectors.",
       "status": "supported",
@@ -1346,8 +1313,8 @@
       "fix": null
     },
     {
-      "n": 121,
-      "where": "Governance controls: controls stack",
+      "n": 118,
+      "where": "Governance controls: agent sharing",
       "type": "applicability",
       "claim": "Agent sharing settings do not apply to federated connectors.",
       "status": "supported",
@@ -1357,8 +1324,8 @@
       "fix": null
     },
     {
-      "n": 122,
-      "where": "Governance controls: Tools blocking",
+      "n": 119,
+      "where": "Governance controls: tool blocking",
       "type": "admin-path",
       "claim": "Microsoft 365 admin center > Agents > Tools offers tool-level and connector-level blocking.",
       "status": "supported",
@@ -1368,10 +1335,10 @@
       "fix": null
     },
     {
-      "n": 123,
-      "where": "Governance controls: auditing",
+      "n": 120,
+      "where": "Governance controls: audit",
       "type": "applicability",
-      "claim": "Administrators can audit federated connector activity in Microsoft Purview.",
+      "claim": "Federated connector activity can be audited in Microsoft Purview.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/federated-connectors-overview",
       "quote": "Can read data and, where a connector provides the tools, create, update, or delete data with the user's approval. Admins can audit activity in Microsoft Purview.",
@@ -1379,21 +1346,10 @@
       "fix": null
     },
     {
-      "n": 124,
-      "where": "What to check: usage report",
+      "n": 121,
+      "where": "Open questions: overview discrepancy",
       "type": "behaviour",
-      "claim": "The Connectors usage report shows which connections Copilot used.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/admin/activity-reports/microsoft-365-copilot-connectors-usage",
-      "quote": "Connections used by Copilot shows the total number of active Copilot Connector connections that were used when Copilot Chat or Copilot Search generated a response to a user's query that was grounded on content from a Copilot connector.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 125,
-      "where": "Open questions: conflicting descriptions",
-      "type": "behaviour",
-      "claim": "The connectors overview still describes federated connectors as read-only, unlike the federated overview's documented write tools.",
+      "claim": "The general overview still describes federated connectors as read-only, unlike the specialised overview.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/overview",
       "quote": "Federated connectors are read-only; they can search and fetch content but can't write data back.",
@@ -1401,10 +1357,10 @@
       "fix": null
     },
     {
-      "n": 126,
-      "where": "Open questions: conflicting descriptions",
+      "n": 122,
+      "where": "Open questions: overview date",
       "type": "date",
-      "claim": "The connectors overview says write actions will be available starting early October 2026.",
+      "claim": "The general overview says write actions start in early October 2026.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/overview",
       "quote": "Write actions will be available starting early October 2026.",
@@ -1412,19 +1368,52 @@
       "fix": null
     },
     {
-      "n": 127,
-      "where": "Open questions: API plans",
+      "n": 123,
+      "where": "Open questions: User access and synced grounding",
       "type": "absence",
-      "claim": "Microsoft has not documented plans for a per-connector enable, disable or staging API or a Copilot Visibility API.",
+      "claim": "The cited User access guidance does not establish whether No users stops synced content grounding Copilot.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: 'Copilot federated connectors per connector enable disable staged rollout Copilot Visibility API planned'; opened Manage federated connector availability, Set up custom federated connectors and Manage connector connections; searched Graph references. No published API plan found.",
+      "quote": "Searched: User access synced connectors grounding. Read manage-federated-connectors, federated-connectors-overview, prerequisites and returned synced-connector guidance; User access is described for agents/plugins and federated packages, not synced grounding.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 124,
+      "where": "What it is: distinction from Power Platform connectors; sources",
+      "type": "behaviour",
+      "claim": "The distinction from Power Platform connectors is supported by a Microsoft page missing from the sources.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/plugins/plugin-type-connectors",
+      "quote": "This model is distinct from indexing content with a synced Copilot connector or retrieving it through a federated Copilot connector.",
+      "severity": "minor",
+      "fix": "Add https://learn.microsoft.com/plugins/plugin-type-connectors to sources with the title 'Copilot connectors as plugin capabilities'."
+    },
+    {
+      "n": 125,
+      "where": "What it is: comparison table, federated setup",
+      "type": "behaviour",
+      "claim": "An administrator enables a federated connector before users can use it.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/federated-connectors-overview",
+      "quote": "An admin must enable the connector and make it available to users.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 126,
+      "where": "What to check: connector usage report",
+      "type": "behaviour",
+      "claim": "The Connectors usage report shows which connections Copilot used.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/admin/activity-reports/microsoft-365-copilot-connectors-usage",
+      "quote": "Connection ID | The connector's unique ID",
       "severity": null,
       "fix": null
     }
   ],
   "precheck": {
-    "at": "2026-11-29T14:19:26.580Z",
+    "at": "2026-12-03T14:17:28.494Z",
     "summary": {
       "links": 12,
       "unreachable": 0,
@@ -1633,6 +1622,12 @@
     },
     {
       "date": "2026-11-22",
+      "status": "verified-with-gaps",
+      "version": 2,
+      "model": "gpt-6.1-sol"
+    },
+    {
+      "date": "2026-11-29",
       "status": "verified-with-gaps",
       "version": 2,
       "model": "gpt-6.1-sol"

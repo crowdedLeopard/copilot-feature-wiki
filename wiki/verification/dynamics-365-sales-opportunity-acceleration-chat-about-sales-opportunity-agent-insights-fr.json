@@ -2,99 +2,50 @@
   "slug": "dynamics-365-sales-opportunity-acceleration-chat-about-sales-opportunity-agent-insights-fr",
   "roadmapId": 576814,
   "title": "Dynamics 365 Sales: ask Sales agent about opportunity research in Microsoft 365 Copilot",
-  "status": "verified",
-  "date": "2026-11-26",
+  "status": "held",
+  "date": "2026-12-03",
   "version": 2,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
-  "attempts": 0,
+  "attempts": 1,
   "standard": "8d9ea11d6387",
   "writerStandard": "09a7e0bf2292",
-  "verifierVerdict": "pass",
+  "verifierVerdict": "hold",
   "notes": [],
-  "hold": null,
+  "hold": {
+    "reason": "failed",
+    "since": "2026-12-03",
+    "reasons": [
+      "1 blocking finding (claim 65)"
+    ]
+  },
   "counts": {
-    "claims": 82,
-    "confirmed": 82,
+    "claims": 84,
+    "confirmed": 83,
     "unconfirmed": 0,
-    "contradicted": 0,
-    "blocker": 0,
+    "contradicted": 1,
+    "blocker": 1,
     "major": 0,
     "minor": 0
   },
-  "summary": "The briefing passes: its roadmap facts, access controls and licensing statements are supported. The cited Microsoft pages opened successfully, and the briefing correctly distinguishes the documented research tool and underlying agent consumption from details not published for this particular chat feature.",
+  "summary": "Hold: the briefing says only conversational chat is available inside the Microsoft 365 and Dynamics 365 apps, but current Learn documentation also describes Home with recommendations and upcoming meetings for eligible users. The roadmap details, access-control paths and licensing alternatives are supported.",
   "claims": [
     {
       "n": 1,
-      "where": "front matter: products",
+      "where": "front matter: status; summary; What's changing",
       "type": "record",
-      "claim": "The roadmap lists Microsoft Copilot (Microsoft 365) and Dynamics 365 Sales.",
+      "claim": "The roadmap lists the feature as Launched.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"products\": [\"Microsoft Copilot (Microsoft 365)\", \"Dynamics 365 Sales\"]",
+      "quote": "\"status\": \"Launched\"",
       "severity": null,
       "fix": null
     },
     {
       "n": 2,
-      "where": "title; summary; What's changing",
-      "type": "record",
-      "claim": "Sellers can ask Sales agent about opportunity research.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "Ask questions in context: Ask about opportunity research from Sales agent.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 3,
-      "where": "summary; What's changing",
-      "type": "record",
-      "claim": "The capability starts with concise, action-oriented insights.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "Start concise, go deeper on demand: Begin with action-oriented insights",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 4,
-      "where": "What's changing",
-      "type": "record",
-      "claim": "Sellers can request deeper analysis when needed.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "then request deeper analysis only when needed.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 5,
-      "where": "front matter: status; summary; What's changing",
-      "type": "record",
-      "claim": "The roadmap status is Launched.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"status\": \"Launched\", \"statusKey\": \"launched\"",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 6,
-      "where": "front matter: previewDate; What's changing",
-      "type": "record",
-      "claim": "The preview date is June CY2026.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"previewDate\": \"June CY2026\"",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 7,
       "where": "front matter: targetDate; What's changing",
       "type": "record",
-      "claim": "The target date is July CY2026.",
+      "claim": "The roadmap target date is July CY2026.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"targetDate\": \"July CY2026\"",
@@ -102,10 +53,21 @@
       "fix": null
     },
     {
-      "n": 8,
-      "where": "front matter: releasePhase; What's changing; Scope",
+      "n": 3,
+      "where": "front matter: previewDate; What's changing",
       "type": "record",
-      "claim": "The release phases are General Availability and Preview.",
+      "claim": "The roadmap preview date is June CY2026.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"previewDate\": \"June CY2026\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 4,
+      "where": "front matter: releasePhase; What's changing; Scope; Open questions",
+      "type": "record",
+      "claim": "The record lists General Availability and Preview without assigning either phase to a particular part of the experience.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"releasePhase\": [\"General Availability\", \"Preview\"]",
@@ -113,18 +75,7 @@
       "fix": null
     },
     {
-      "n": 9,
-      "where": "front matter: platforms; What's changing; Scope",
-      "type": "record",
-      "claim": "The roadmap lists the Web platform.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"platforms\": [\"Web\"]",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 10,
+      "n": 5,
       "where": "front matter: clouds; What's changing; Scope",
       "type": "record",
       "claim": "The roadmap lists Worldwide (Standard Multi-Tenant).",
@@ -135,10 +86,65 @@
       "fix": null
     },
     {
-      "n": 11,
-      "where": "Why it matters; Scope",
+      "n": 6,
+      "where": "front matter: platforms; What's changing; Scope",
       "type": "record",
-      "claim": "The record describes the capability as enabled by admins/makers/marketers for end users.",
+      "claim": "The roadmap lists the Web platform.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"platforms\": [\"Web\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 7,
+      "where": "front matter: products",
+      "type": "record",
+      "claim": "The roadmap associates this item with Microsoft Copilot (Microsoft 365) and Dynamics 365 Sales.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"products\": [\"Microsoft Copilot (Microsoft 365)\", \"Dynamics 365 Sales\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 8,
+      "where": "title; summary; What's changing",
+      "type": "record",
+      "claim": "Sellers can ask Sales agent questions about opportunity research.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Ask questions in context: Ask about opportunity research from Sales agent.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 9,
+      "where": "summary; What's changing",
+      "type": "record",
+      "claim": "The experience begins with concise, action-oriented insights.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Start concise, go deeper on demand: Begin with action-oriented insights",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 10,
+      "where": "What's changing",
+      "type": "record",
+      "claim": "Sellers can request deeper analysis when needed.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "then request deeper analysis only when needed.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 11,
+      "where": "front matter: defaultState; Why it matters; Scope",
+      "type": "default",
+      "claim": "This roadmap capability is admin-opt-in, described as enabled by admins/makers/marketers for end users.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "Enabled for:\n\nEnabled by admins/makers/marketers for end users",
@@ -147,20 +153,9 @@
     },
     {
       "n": 12,
-      "where": "front matter: defaultState",
-      "type": "default",
-      "claim": "The feature's default state is admin-opt-in.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "Enabled by admins/makers/marketers for end users",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 13,
       "where": "What's changing",
       "type": "record",
-      "claim": "The roadmap title identifies the insights as sales opportunity agent insights.",
+      "claim": "The roadmap title identifies the insights as Sales Opportunity Agent insights.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "Dynamics 365 Sales: Opportunity acceleration - Chat about sales opportunity agent insights from inside Sales agent",
@@ -168,46 +163,57 @@
       "fix": null
     },
     {
-      "n": 14,
+      "n": 13,
       "where": "What's changing",
       "type": "record",
-      "claim": "The roadmap description does not specify how Sales agent retrieves the research.",
+      "claim": "The roadmap description does not specify the research retrieval mechanism.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "Ask questions in context: Ask about opportunity research from Sales agent.",
+      "quote": "Ask questions in context: Ask about opportunity research from Sales agent.\n- Start concise, go deeper on demand: Begin with action-oriented insights, then request deeper analysis only when needed.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 14,
+      "where": "What's changing",
+      "type": "absence",
+      "claim": "There is no dedicated Microsoft Learn page identifying this roadmap item itself.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Sales agent opportunity research chat insights identity meter rate 576814; \"Sales agent\" \"opportunity research\" \"chat\". Opened Use Sales agent, Set up Sales agent, Sales agent FAQ and Opportunity research; none identifies roadmap item 576814.",
       "severity": null,
       "fix": null
     },
     {
       "n": 15,
-      "where": "Scope; Open questions",
-      "type": "record",
-      "claim": "The roadmap does not identify which parts are preview and which are generally available.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"releasePhase\": [\"General Availability\", \"Preview\"]",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 16,
-      "where": "What's changing; changes: first briefing",
-      "type": "absence",
-      "claim": "Microsoft Learn has no page explicitly describing this roadmap item itself.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: \"Chat about sales opportunity agent insights\"; Sales agent opportunity research chat insights switch identity billing rate 576814. Opened use-sales-chat, sales-opportunity-agent and get_opportunity_research; none explicitly identifies this roadmap item.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 17,
       "where": "What's changing",
       "type": "behaviour",
       "claim": "Sales Opportunity Agent was previously known as Opportunity Research Agent.",
       "status": "supported",
       "source": "https://learn.microsoft.com/dynamics365/sales/sales-opportunity-agent",
-      "quote": "Sales Opportunity Agent (previously known as Opportunity Research Agent) in Dynamics 365 Sales",
+      "quote": "Sales Opportunity Agent (previously known as Opportunity Research Agent)",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 16,
+      "where": "What's changing; Risk assessment: Data exposure",
+      "type": "behaviour",
+      "claim": "Sales Opportunity Agent synthesises CRM data.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/dynamics365/sales/sales-opportunity-agent",
+      "quote": "The agent synthesizes insights from CRM, emails, meetings, and web research to give you a comprehensive view of your deal.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 17,
+      "where": "What's changing; Risk assessment: Data exposure",
+      "type": "behaviour",
+      "claim": "Sales Opportunity Agent draws on emails.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/dynamics365/sales/sales-opportunity-agent",
+      "quote": "By consolidating CRM updates, email threads, meeting intelligence, and real-time web research, the agent provides actionable insights in one place.",
       "severity": null,
       "fix": null
     },
@@ -215,7 +221,7 @@
       "n": 18,
       "where": "What's changing; Risk assessment: Data exposure",
       "type": "behaviour",
-      "claim": "Sales Opportunity Agent synthesises insights from CRM, emails, meetings and web research.",
+      "claim": "Sales Opportunity Agent draws on meetings.",
       "status": "supported",
       "source": "https://learn.microsoft.com/dynamics365/sales/sales-opportunity-agent",
       "quote": "The agent synthesizes insights from CRM, emails, meetings, and web research to give you a comprehensive view of your deal.",
@@ -224,9 +230,20 @@
     },
     {
       "n": 19,
+      "where": "What's changing; Risk assessment: Data exposure",
+      "type": "behaviour",
+      "claim": "Sales Opportunity Agent draws on web research.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/dynamics365/sales/sales-opportunity-agent",
+      "quote": "By consolidating CRM updates, email threads, meeting intelligence, and real-time web research, the agent provides actionable insights in one place.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 20,
       "where": "What's changing",
       "type": "behaviour",
-      "claim": "The Opportunity research tool retrieves persisted Sales Opportunity Agent research for an opportunity.",
+      "claim": "The Dynamics 365 Sales Opportunity research tool retrieves persisted Sales Opportunity Agent research for an opportunity.",
       "status": "supported",
       "source": "https://learn.microsoft.com/dynamics365/developer/reference/mcp-tools/get_opportunity_research",
       "quote": "The assistant retrieves persisted opportunity research from the Sales Opportunity Agent result API",
@@ -234,10 +251,10 @@
       "fix": null
     },
     {
-      "n": 20,
-      "where": "What's changing; Risk assessment: Data exposure; Change & support",
+      "n": 21,
+      "where": "What's changing; Risk assessment: Data exposure",
       "type": "behaviour",
-      "claim": "The research includes deal overview, account, competitor, stakeholder, historical-pattern and custom insight sections when available.",
+      "claim": "The report can contain deal overview, account, competitor, stakeholder, historical-pattern and custom insight sections.",
       "status": "supported",
       "source": "https://learn.microsoft.com/dynamics365/developer/reference/mcp-tools/get_opportunity_research",
       "quote": "including deal overview, account, competitor, stakeholder, historical-pattern, and custom insight sections when available.",
@@ -245,35 +262,24 @@
       "fix": null
     },
     {
-      "n": 21,
-      "where": "What's changing; Open questions",
-      "type": "absence",
-      "claim": "Microsoft has not explicitly identified the Opportunity research tool as the implementation of this roadmap item.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: \"Chat about sales opportunity agent insights\"; \"opportunity research\" \"Sales agent\" \"chat\" billing meter identity switch. Opened use-sales-chat and get_opportunity_research; the tool is documented, but neither links it explicitly to this roadmap item.",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 22,
-      "where": "What's changing",
+      "where": "What's changing; Risk assessment: Change & support",
       "type": "behaviour",
-      "claim": "Sales agent is a chat interface in Microsoft 365 Copilot.",
+      "claim": "The research sections are returned only when available.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-sales-copilot/use-sales-chat",
-      "quote": "The Sales agent is an AI-powered chat interface that you can use to interact with your sales data by using natural language.",
+      "source": "https://learn.microsoft.com/dynamics365/developer/reference/mcp-tools/get_opportunity_research",
+      "quote": "including deal overview, account, competitor, stakeholder, historical-pattern, and custom insight sections when available.",
       "severity": null,
       "fix": null
     },
     {
       "n": 23,
-      "where": "What's changing; Governance guidance: At rollout",
-      "type": "admin-path",
-      "claim": "Users open Microsoft 365 Copilot and select Agents then Sales.",
+      "where": "What's changing; Open questions",
+      "type": "absence",
+      "claim": "Microsoft has not explicitly identified this tool as the implementation of the roadmap item.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-sales-copilot/use-sales-chat",
-      "quote": "Open Microsoft 365 Copilot.\nUnder Agents, select Sales.",
+      "source": null,
+      "quote": "Searched: \"Sales agent\" \"opportunity research\" \"chat\"; Sales agent opportunity research chat insights identity meter rate 576814. Opened Opportunity research, Use Sales agent and Set up Sales agent; no explicit mapping to this roadmap item.",
       "severity": null,
       "fix": null
     },
@@ -281,15 +287,59 @@
       "n": 24,
       "where": "What's changing",
       "type": "behaviour",
-      "claim": "Sales agent supports summaries of accounts, opportunities and leads.",
+      "claim": "Sales agent is a conversational interface within Microsoft 365 Copilot.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-sales-copilot/use-sales-chat",
-      "quote": "Use the Sales agent to get a summary of an account, opportunity, or lead",
+      "source": "https://learn.microsoft.com/microsoft-sales-copilot/set-up-sales-chat",
+      "quote": "The Sales agent is a conversational agent available within Microsoft 365 Copilot.",
       "severity": null,
       "fix": null
     },
     {
       "n": 25,
+      "where": "What's changing; Governance guidance: At rollout",
+      "type": "admin-path",
+      "claim": "Users open Microsoft 365 Copilot and select Agents > Sales.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-sales-copilot/use-sales-chat",
+      "quote": "1. Open Microsoft 365 Copilot.\n2. Under Agents, select Sales.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 26,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "Sales agent supports opportunity summaries.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-sales-copilot/use-sales-chat",
+      "quote": "Get me the summary of opportunity `<opportunity name>`.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 27,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "Sales agent supports account summaries.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-sales-copilot/use-sales-chat",
+      "quote": "Get me the summary of account `<account name>`.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 28,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "Sales agent supports lead summaries.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-sales-copilot/use-sales-chat",
+      "quote": "Get me the summary of lead `<lead name>`.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 29,
       "where": "What's changing",
       "type": "behaviour",
       "claim": "Sales agent supports catching up on past customer meetings.",
@@ -300,7 +350,7 @@
       "fix": null
     },
     {
-      "n": 26,
+      "n": 30,
       "where": "What's changing",
       "type": "behaviour",
       "claim": "Sales agent supports CRM information look-ups.",
@@ -311,10 +361,10 @@
       "fix": null
     },
     {
-      "n": 27,
+      "n": 31,
       "where": "What's changing; Governance guidance: After rollout",
       "type": "behaviour",
-      "claim": "The research tool documentation illustrates current capabilities and warns that tool names and behaviour can change.",
+      "claim": "The research-tool documentation illustrates current capabilities and warns that tool names and behaviour can change.",
       "status": "supported",
       "source": "https://learn.microsoft.com/dynamics365/developer/reference/mcp-tools/get_opportunity_research",
       "quote": "The tools and examples in this documentation illustrate current capabilities. Tool names, descriptions, parameters, response formats, and available functionality can change over time.",
@@ -322,10 +372,10 @@
       "fix": null
     },
     {
-      "n": 28,
+      "n": 32,
       "where": "licensing.notes; Why it matters; Cost and licensing; rationale: cost",
       "type": "cost",
-      "claim": "Sales Opportunity Agent consumes capacity assigned to the tenant to process opportunities.",
+      "claim": "Sales Opportunity Agent consumes the capacity assigned to the tenant when processing records.",
       "status": "supported",
       "source": "https://learn.microsoft.com/dynamics365/sales/sales-opportunity-agent",
       "quote": "The Sales Opportunity Agent uses the capacity assigned to your tenant to process records.",
@@ -333,21 +383,186 @@
       "fix": null
     },
     {
-      "n": 29,
-      "where": "Why it matters",
-      "type": "default",
-      "claim": "Sales agent access is turned on for all users by default.",
+      "n": 33,
+      "where": "front matter: licensing.model",
+      "type": "licensing",
+      "claim": "The mixed licensing model reflects Sales agent user entitlements together with the underlying Sales Opportunity Agent's consumption capacity.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-sales-copilot/access-settings",
-      "quote": "By default, Sales agent is turned on for all users. You can choose to restrict access to specific security groups or turn off the feature entirely.",
+      "source": "https://learn.microsoft.com/dynamics365/sales/sales-opportunity-agent",
+      "quote": "The Sales Opportunity Agent uses the capacity assigned to your tenant to process records. You can set up either prepaid capacity or pay-as-you-go capacity for the agent.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 30,
+      "n": 34,
+      "where": "licensing.notes; Cost and licensing: Licence; Scope; Governance guidance",
+      "type": "licensing",
+      "claim": "One Sales agent licensing option is Microsoft 365 Copilot access plus access to Dynamics 365 Sales or Salesforce, giving CRM data and Microsoft 365 Graph grounding.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-sales-copilot/use-sales-chat",
+      "quote": "An appropriate license to access Microsoft 365 Copilot and access to Dynamics 365 Sales or Salesforce | CRM data and Microsoft 365 Graph grounding",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 35,
+      "where": "licensing.notes; Cost and licensing: Licence; Scope; Governance guidance",
+      "type": "licensing",
+      "claim": "Dynamics 365 Sales Enterprise or Premium access without Microsoft 365 Copilot gives CRM-only Sales agent access.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-sales-copilot/use-sales-chat",
+      "quote": "Dynamics 365 Sales Enterprise or Premium access, without a Microsoft 365 Copilot license | CRM data only",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 36,
+      "where": "Cost and licensing: Licence; Governance guidance: Before rollout",
+      "type": "licensing",
+      "claim": "Microsoft 365 Copilot licensing is required for Graph-grounded data such as Outlook emails and Teams meetings.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-sales-copilot/use-sales-chat",
+      "quote": "Microsoft 365 Graph grounded data includes Outlook emails, Teams meetings, Teams messages, and people information stored in Microsoft Graph. A Microsoft 365 Copilot license is required for Sales agent to access this data.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 37,
+      "where": "Cost and licensing: Licence",
+      "type": "licensing",
+      "claim": "The FAQ still says Microsoft 365 Copilot licensing is required, unlike the CRM-only option in the use and setup pages.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-sales-copilot/sales-m365-copilot-faq",
+      "quote": "Why do I get a message saying I don't have the right license?\n\nYou must have a Microsoft 365 Copilot license to access Sales agent.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 38,
+      "where": "Cost and licensing: Meter",
+      "type": "cost",
+      "claim": "Sales Opportunity Agent supports prepaid capacity or pay-as-you-go capacity.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/dynamics365/sales/sales-opportunity-agent",
+      "quote": "You can set up either prepaid capacity or pay-as-you-go capacity for the agent.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 39,
+      "where": "Why it matters; Cost and licensing: Meter",
+      "type": "cost",
+      "claim": "Sales Opportunity Agent consumption scales with the number of opportunities in scope.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/dynamics365/sales/sales-opportunity-agent",
+      "quote": "After the initial run, capacity consumption scales with the number of opportunities in scope and how often insights are refreshed",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 40,
+      "where": "Why it matters; Cost and licensing: Meter",
+      "type": "cost",
+      "claim": "Sales Opportunity Agent consumption scales with insight refresh frequency.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/dynamics365/sales/sales-opportunity-agent",
+      "quote": "how often insights are refreshed (based on your configured refresh schedule and opportunity changes).",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 41,
+      "where": "Cost and licensing: Meter",
+      "type": "behaviour",
+      "claim": "Narrowing the opportunity scope in the agent configuration settings manages usage.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/dynamics365/sales/sales-opportunity-agent",
+      "quote": "To manage usage, narrow the opportunity scope and adjust refresh frequency in the agent configuration settings.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 42,
+      "where": "Cost and licensing: Meter",
+      "type": "behaviour",
+      "claim": "Adjusting refresh frequency in the agent configuration settings manages usage.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/dynamics365/sales/sales-opportunity-agent",
+      "quote": "To manage usage, narrow the opportunity scope and adjust refresh frequency in the agent configuration settings.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 43,
+      "where": "Cost and licensing: Meter",
+      "type": "cost",
+      "claim": "The Dynamics 365 Sales billing page describes Copilot Studio messages as the billing units for selected agent capabilities.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/dynamics365/sales/copilot-consumption-based-billing",
+      "quote": "These capabilities use Microsoft Copilot Studio messages for AI interactions and tasks, like retrieving information and responding to prompts. Messages are the billing units that measure usage.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 44,
+      "where": "Cost and licensing: Meter",
+      "type": "cost",
+      "claim": "The Dynamics 365 Sales billing page says the AI capability becomes unavailable when quota is depleted until more capacity is added.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/dynamics365/sales/copilot-consumption-based-billing",
+      "quote": "When the quota is depleted, the AI capability is unavailable until more capacity is added.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 45,
+      "where": "licensing.notes; Cost and licensing: Meter; Open questions; rationale: cost",
+      "type": "absence",
+      "claim": "A meter or rate specific to asking Sales agent chat questions about opportunity research is not published.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Sales agent\" \"opportunity research\" billing rate credits. Opened Sales Opportunity Agent overview and Sales consumption-based billing; read Copilot Studio Billing rates and management search excerpts. No research-chat-specific meter or rate was stated.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 46,
+      "where": "Cost and licensing: Indirect cost",
+      "type": "behaviour",
+      "claim": "Sales agent uses Dataverse search to query Dynamics 365 CRM data.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-sales-copilot/set-up-sales-chat",
+      "quote": "For Dynamics 365, Sales agent uses Dataverse search to query CRM data.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 47,
+      "where": "Cost and licensing: Indirect cost",
+      "type": "cost",
+      "claim": "Enabling Dataverse search can increase storage usage because indexes are created for searchable tables.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-sales-copilot/set-up-sales-chat",
+      "quote": "Enabling Dataverse search can increase storage usage because indexes are created for searchable tables.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 48,
+      "where": "Why it matters",
+      "type": "default",
+      "claim": "The environment-level Sales agent access documentation says Sales agent is turned on for all users by default.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-sales-copilot/access-settings",
+      "quote": "By default, Sales agent is turned on for all users.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 49,
       "where": "Why it matters; Governance guidance: Before rollout",
       "type": "default",
-      "claim": "Auto-installed users are blocked in Microsoft 365 Copilot by default.",
+      "claim": "Tenant access defaults block automatically installed users in Microsoft 365 Copilot.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-sales-copilot/access-settings-apps",
       "quote": "Microsoft 365 Copilot | Auto-installed users are blocked. Other eligible users have access.",
@@ -355,106 +570,40 @@
       "fix": null
     },
     {
-      "n": 31,
-      "where": "Risk assessment: Data exposure",
-      "type": "applicability",
-      "claim": "The Opportunity research tool requires read access to Dynamics 365 Sales opportunities.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/dynamics365/developer/reference/mcp-tools/get_opportunity_research",
-      "quote": "This tool requires read access to Dynamics 365 Sales opportunities and Sales Opportunity Agent research results for the selected environment.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 32,
-      "where": "Risk assessment: Data exposure",
-      "type": "applicability",
-      "claim": "The Opportunity research tool requires read access to research results in the selected environment.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/dynamics365/developer/reference/mcp-tools/get_opportunity_research",
-      "quote": "This tool requires read access to Dynamics 365 Sales opportunities and Sales Opportunity Agent research results for the selected environment.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 33,
-      "where": "Risk assessment: Data exposure; rationale: risk",
-      "type": "applicability",
-      "claim": "Sales agent only surfaces information the user has permission to access.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-sales-copilot/use-sales-chat",
-      "quote": "Sales agent only surfaces information you have permission to access. Results depend on the data available in your Microsoft 365 environment.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 34,
-      "where": "controls[0].note; Risk assessment: Data exposure",
-      "type": "applicability",
-      "claim": "Tenant access settings do not install apps or grant CRM data access.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-sales-copilot/access-settings-apps",
-      "quote": "These settings control access only. They don't install apps, assign licenses, connect to a CRM environment, or grant access to CRM data.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 35,
-      "where": "Risk assessment: Data exposure",
-      "type": "applicability",
-      "claim": "Assigned CRM security roles and privileges bound which CRM data a seller can access.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-sales-copilot/access-settings-apps",
-      "quote": "Users can access only the CRM environments, records, tables, and fields permitted by their assigned security roles and privileges.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 36,
+      "n": 50,
       "where": "Risk assessment: Security & identity",
-      "type": "applicability",
-      "claim": "Sales agent access is evaluated per application using Microsoft Entra security groups.",
+      "type": "behaviour",
+      "claim": "Sales agent evaluates access per application using Microsoft Entra security groups and the Restrict auto-installed users setting.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-sales-copilot/access-settings-apps",
-      "quote": "For each, you can turn access on or off and use Microsoft Entra security groups to control who has access.",
+      "quote": "For each, you can turn access on or off and use Microsoft Entra security groups to control who has access. For Sales agent, you can also restrict users who received it through automatic installation.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 37,
-      "where": "Risk assessment: Security & identity; Governance guidance",
-      "type": "applicability",
-      "claim": "Restrict auto-installed users is part of Sales agent access evaluation.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-sales-copilot/access-settings-apps",
-      "quote": "If the user received Sales agent through automatic installation and Restrict auto-installed users is selected, access is blocked.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 38,
+      "n": 51,
       "where": "controls[0].note; Risk assessment: Security & identity; Governance controls",
       "type": "role",
       "claim": "Tenant access settings require Global Administrator, Exchange Administrator or Power Platform Administrator.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-sales-copilot/access-settings-apps",
-      "quote": "You must have one of the following Microsoft Entra roles:\nGlobal Administrator\nExchange Administrator\nPower Platform Administrator",
+      "quote": "You must have one of the following Microsoft Entra roles:\n- Global Administrator\n- Exchange Administrator\n- Power Platform Administrator",
       "severity": null,
       "fix": null
     },
     {
-      "n": 39,
+      "n": 52,
       "where": "Risk assessment: Security & identity",
       "type": "absence",
-      "claim": "Microsoft has not documented the specific identity this chat feature uses to read persisted research.",
+      "claim": "Microsoft has not specified the identity this roadmap chat capability uses to read persisted research.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: \"get_opportunity_research\" authentication identity permissions; Sales agent opportunity research chat insights switch identity billing rate 576814. Opened get_opportunity_research, use-sales-chat and set-up-sales-chat; no feature-specific execution identity stated.",
+      "quote": "Searched: \"Sales agent\" \"research\" \"user identity\"; \"get_opportunity_research\" identity authentication user. Opened Opportunity research, Use Sales agent, Set up Sales agent and Sales agent FAQ; no explicit persisted-research caller identity was stated.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 40,
+      "n": 53,
       "where": "Risk assessment: Autonomy & actions; rationale: risk",
       "type": "behaviour",
       "claim": "The Opportunity research tool is read-only and does not modify records.",
@@ -465,43 +614,32 @@
       "fix": null
     },
     {
-      "n": 41,
+      "n": 54,
       "where": "Risk assessment: Autonomy & actions",
       "type": "behaviour",
-      "claim": "The research tool documentation suggests drafting a follow-up email as a subsequent prompt.",
+      "claim": "The research-tool documentation suggests drafting a follow-up email as a subsequent prompt.",
       "status": "supported",
       "source": "https://learn.microsoft.com/dynamics365/developer/reference/mcp-tools/get_opportunity_research",
-      "quote": "After the response appears, you can continue with prompts like:\nGet account research for this opportunity\nGet competitor research for this opportunity\nShow stakeholders for this deal\nDraft a follow-up email",
+      "quote": "After the response appears, you can continue with prompts like:\n- Get account research for this opportunity\n- Get competitor research for this opportunity\n- Show stakeholders for this deal\n- Draft a follow-up email",
       "severity": null,
       "fix": null
     },
     {
-      "n": 42,
+      "n": 55,
       "where": "Risk assessment: Autonomy & actions",
       "type": "absence",
-      "claim": "Whether this particular roadmap feature can take actions is not stated.",
+      "claim": "Microsoft does not state whether the particular roadmap research-question capability takes actions.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: \"Chat about sales opportunity agent insights\"; \"opportunity research\" \"chat\" \"enable\". Read roadmap, use-sales-chat and get_opportunity_research: general Sales agent CRM updates are documented, but actions of this particular research feature are not identified.",
+      "quote": "Searched: \"Sales agent\" \"opportunity research\" \"chat\". Opened Opportunity research, Use Sales agent and Sales chat overview. The research tool is read-only; general Sales agent CRM updates are documented, but no action behaviour is attributed to this roadmap item.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 43,
+      "n": 56,
       "where": "Risk assessment: Change & support",
       "type": "behaviour",
-      "claim": "Disabling a user's Sales agent access does not remove the installed agent from view.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-sales-copilot/access-settings-apps",
-      "quote": "Disabling access doesn't remove or uninstall Sales agent.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 44,
-      "where": "Risk assessment: Change & support",
-      "type": "behaviour",
-      "claim": "A user blocked from Sales agent in Microsoft 365 Copilot sees an administrator-disabled message.",
+      "claim": "When tenant access is disabled, installed Sales agent remains visible in Microsoft 365 Copilot but displays an administrator-disabled message.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-sales-copilot/access-settings-apps",
       "quote": "Microsoft 365 Copilot | Sales agent remains visible but displays an administrator-disabled message.",
@@ -509,186 +647,54 @@
       "fix": null
     },
     {
-      "n": 45,
-      "where": "front matter: licensing.model",
-      "type": "licensing",
-      "claim": "The licensing model is mixed, combining Sales agent entitlement and underlying Sales Opportunity Agent capacity.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/dynamics365/sales/sales-opportunity-agent",
-      "quote": "The Sales Opportunity Agent uses the capacity assigned to your tenant to process records. You can set up either prepaid capacity or pay-as-you-go capacity for the agent.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 46,
-      "where": "licensing.notes; Cost and licensing: Licence; Scope",
-      "type": "licensing",
-      "claim": "Microsoft 365 Copilot licensing together with Dynamics 365 Sales or Salesforce access provides CRM data and Graph grounding.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-sales-copilot/use-sales-chat",
-      "quote": "An appropriate license to access Microsoft 365 Copilot and access to Dynamics 365 Sales or Salesforce | CRM data and Microsoft 365 Graph grounding",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 47,
-      "where": "licensing.notes; Cost and licensing: Licence; Scope",
-      "type": "licensing",
-      "claim": "Dynamics 365 Sales Enterprise or Premium access without Microsoft 365 Copilot licensing provides CRM data only.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-sales-copilot/use-sales-chat",
-      "quote": "Dynamics 365 Sales Enterprise or Premium access, without a Microsoft 365 Copilot license | CRM data only",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 48,
-      "where": "Cost and licensing: Licence; Governance guidance: Before rollout",
-      "type": "licensing",
-      "claim": "Access to Graph-grounded information such as Outlook emails and Teams meetings requires a Microsoft 365 Copilot licence.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-sales-copilot/use-sales-chat",
-      "quote": "Microsoft 365 Graph grounded data includes Outlook emails, Teams meetings, Teams messages, and people information stored in Microsoft Graph. A Microsoft 365 Copilot license is required for Sales agent to access this data.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 49,
-      "where": "Cost and licensing: Licence",
-      "type": "licensing",
-      "claim": "The Sales agent FAQ still requires Microsoft 365 Copilot licensing, unlike the CRM-only option on the use and setup pages.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-sales-copilot/sales-m365-copilot-faq",
-      "quote": "You must have a Microsoft 365 Copilot license to access Sales agent.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 50,
-      "where": "Cost and licensing: Meter",
-      "type": "cost",
-      "claim": "Sales Opportunity Agent can use prepaid capacity.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/dynamics365/sales/sales-opportunity-agent",
-      "quote": "You can set up either prepaid capacity or pay-as-you-go capacity for the agent.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 51,
-      "where": "Cost and licensing: Meter",
-      "type": "cost",
-      "claim": "Sales Opportunity Agent can use pay-as-you-go capacity.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/dynamics365/sales/sales-opportunity-agent",
-      "quote": "You can set up either prepaid capacity or pay-as-you-go capacity for the agent.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 52,
-      "where": "Cost and licensing: Meter",
-      "type": "cost",
-      "claim": "Sales Opportunity Agent consumption scales with the number of opportunities in scope.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/dynamics365/sales/sales-opportunity-agent",
-      "quote": "After the initial run, capacity consumption scales with the number of opportunities in scope and how often insights are refreshed",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 53,
-      "where": "Cost and licensing: Meter",
-      "type": "cost",
-      "claim": "Sales Opportunity Agent consumption scales with insight refresh frequency.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/dynamics365/sales/sales-opportunity-agent",
-      "quote": "how often insights are refreshed (based on your configured refresh schedule and opportunity changes).",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 54,
-      "where": "Cost and licensing: Meter",
-      "type": "applicability",
-      "claim": "Narrowing the opportunity scope in agent configuration manages usage.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/dynamics365/sales/sales-opportunity-agent",
-      "quote": "To manage usage, narrow the opportunity scope and adjust refresh frequency in the agent configuration settings.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 55,
-      "where": "Cost and licensing: Meter",
-      "type": "applicability",
-      "claim": "Adjusting refresh frequency in agent configuration manages usage.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/dynamics365/sales/sales-opportunity-agent",
-      "quote": "To manage usage, narrow the opportunity scope and adjust refresh frequency in the agent configuration settings.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 56,
-      "where": "Cost and licensing: Meter",
-      "type": "cost",
-      "claim": "Dynamics 365 Sales bills the documented agent capabilities in Copilot Studio messages.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/dynamics365/sales/copilot-consumption-based-billing",
-      "quote": "These capabilities use Microsoft Copilot Studio messages for AI interactions and tasks, like retrieving information and responding to prompts. Messages are the billing units that measure usage.",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 57,
-      "where": "Cost and licensing: Meter",
-      "type": "cost",
-      "claim": "The documented AI capability becomes unavailable when quota is depleted until capacity is added.",
+      "where": "Risk assessment: Change & support; Scope; Governance controls",
+      "type": "behaviour",
+      "claim": "Sales Chat must be enabled and configured for the user's CRM environment.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/dynamics365/sales/copilot-consumption-based-billing",
-      "quote": "When the quota is depleted, the AI capability is unavailable until more capacity is added.",
+      "source": "https://learn.microsoft.com/microsoft-sales-copilot/access-settings-apps",
+      "quote": "Environment-level Sales chat access | Sales chat must be enabled and configured for the CRM environment.",
       "severity": null,
       "fix": null
     },
     {
       "n": 58,
-      "where": "licensing.notes; Cost and licensing: Meter; Open questions; rationale: cost",
-      "type": "absence",
-      "claim": "A rate specific to asking opportunity research questions in Sales agent chat is not published.",
+      "where": "Risk assessment: Data exposure; rationale: risk",
+      "type": "behaviour",
+      "claim": "Sales agent only surfaces information the user has permission to access.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: \"Sales agent\" \"opportunity research\" \"billing\"; \"Sales agent\" \"Microsoft 365 Copilot\" \"consumption\" pricing. Read use-sales-chat, Sales Opportunity Agent capacity usage, Dynamics 365 consumption billing and Sales agent consumption-billing search excerpt; no research-chat rate.",
+      "source": "https://learn.microsoft.com/microsoft-sales-copilot/use-sales-chat",
+      "quote": "Sales agent only surfaces information you have permission to access. Results depend on the data available in your Microsoft 365 environment.",
       "severity": null,
       "fix": null
     },
     {
       "n": 59,
-      "where": "Cost and licensing: Indirect cost",
-      "type": "behaviour",
-      "claim": "Sales agent uses Dataverse search for Dynamics 365 CRM queries.",
+      "where": "controls[0].note; Risk assessment: Data exposure; Governance controls",
+      "type": "applicability",
+      "claim": "Tenant access settings do not grant access to CRM data.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-sales-copilot/set-up-sales-chat",
-      "quote": "For Dynamics 365, Sales agent uses Dataverse search to query CRM data.",
+      "source": "https://learn.microsoft.com/microsoft-sales-copilot/access-settings-apps",
+      "quote": "Tenant access settings don't grant access to CRM data and don't override licensing, environment, or security requirements.",
       "severity": null,
       "fix": null
     },
     {
       "n": 60,
-      "where": "Cost and licensing: Indirect cost",
-      "type": "cost",
-      "claim": "Enabling Dataverse search can increase storage usage through searchable-table indexes.",
+      "where": "Risk assessment: Data exposure",
+      "type": "applicability",
+      "claim": "CRM security roles and privileges bound the CRM data a seller can access through Sales agent.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-sales-copilot/set-up-sales-chat",
-      "quote": "Enabling Dataverse search can increase storage usage because indexes are created for searchable tables.",
+      "source": "https://learn.microsoft.com/microsoft-sales-copilot/access-settings-apps",
+      "quote": "Users can access only the CRM environments, records, tables, and fields permitted by their assigned security roles and privileges.",
       "severity": null,
       "fix": null
     },
     {
       "n": 61,
       "where": "Scope",
-      "type": "availability",
-      "claim": "Sales agent installation is a prerequisite.",
+      "type": "behaviour",
+      "claim": "Sales agent must be installed before use.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-sales-copilot/use-sales-chat",
       "quote": "To use it, you need to have the Sales agent installed",
@@ -698,74 +704,52 @@
     {
       "n": 62,
       "where": "Scope",
-      "type": "availability",
-      "claim": "Users must be signed in to their CRM through Sales agent.",
+      "type": "behaviour",
+      "claim": "The user must be signed in to the CRM through Sales agent.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-sales-copilot/use-sales-chat",
-      "quote": "and be signed in to your CRM system from the Sales agent in either Outlook or Teams.",
+      "quote": "be signed in to your CRM system from the Sales agent in either Outlook or Teams.",
       "severity": null,
       "fix": null
     },
     {
       "n": 63,
-      "where": "Scope; Risk assessment: Change & support",
-      "type": "availability",
-      "claim": "Sales Chat must be enabled in Access settings.",
+      "where": "Scope",
+      "type": "role",
+      "claim": "Users need appropriate CRM privileges to access data through Sales agent.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-sales-copilot/set-up-sales-chat",
-      "quote": "Sales Chat must be turned on in Access settings.",
+      "quote": "Appropriate privileges must be assigned to admins and users in the CRM system to set up and access the data",
       "severity": null,
       "fix": null
     },
     {
       "n": 64,
-      "where": "Scope; Risk assessment: Change & support",
+      "where": "Scope",
       "type": "availability",
-      "claim": "Sales Chat must be configured for the user's CRM environment.",
+      "claim": "Learn marks Sales agent chat access within Outlook, Word, PowerPoint, Excel and Dynamics 365 as preview.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-sales-copilot/access-settings-apps",
-      "quote": "Sales chat must be enabled and configured for the CRM environment.",
+      "source": "https://learn.microsoft.com/microsoft-sales-copilot/use-sales-chat",
+      "quote": "The following capabilities are in preview:\n- Sales agent chat is also accessible in Microsoft 365 Copilot within Outlook, Word, PowerPoint, Excel, and Dynamics 365.",
       "severity": null,
       "fix": null
     },
     {
       "n": 65,
       "where": "Scope",
-      "type": "role",
-      "claim": "Users need appropriate CRM privileges to access Sales agent data.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-sales-copilot/set-up-sales-chat",
-      "quote": "Appropriate privileges must be assigned to admins and users in the CRM system to set up and access the data.",
-      "severity": null,
-      "fix": null
+      "type": "behaviour",
+      "claim": "Only conversational chat is available when Sales agent is used inside Outlook, Word, PowerPoint, Excel and Dynamics 365.",
+      "status": "contradicted",
+      "source": "https://learn.microsoft.com/microsoft-sales-copilot/use-sales-chat",
+      "quote": "For eligible Dynamics 365 Sales users, Sales agent opens to the Home tab. Home is available wherever you use Sales agent in Microsoft 365 Copilot, on the web and in the desktop apps.",
+      "severity": "blocker",
+      "fix": "Remove the clause ', with only conversational chat available there' from Scope. Current Learn describes Home with recommended actions, upcoming meetings and chat for eligible Dynamics 365 Sales users, not a chat-only restriction: https://learn.microsoft.com/microsoft-sales-copilot/use-sales-chat#start-from-home."
     },
     {
       "n": 66,
       "where": "Scope",
       "type": "availability",
-      "claim": "Sales agent use embedded in Outlook, Word, PowerPoint, Excel and Dynamics 365 is marked preview.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-sales-copilot/use-sales-chat",
-      "quote": "The following capabilities are in preview:\nSales agent is also accessible in Microsoft 365 Copilot within Outlook, Word, PowerPoint, Excel, and Dynamics 365.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 67,
-      "where": "Scope",
-      "type": "behaviour",
-      "claim": "Only conversational chat is available in those embedded experiences.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-sales-copilot/use-sales-chat",
-      "quote": "However, only conversational chat capabilities are available in these embedded experiences. Meeting preparation features aren't accessible in these locations.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 68,
-      "where": "Scope",
-      "type": "availability",
-      "claim": "The Dynamics 365 Sales page describes accessing Sales agent from the Sales Hub app.",
+      "claim": "The Dynamics 365 Sales documentation describes opening Sales agent from the Sales Hub app.",
       "status": "supported",
       "source": "https://learn.microsoft.com/dynamics365/sales/use-sales-agent-microsoft365-copilot",
       "quote": "Access the Sales agent in Microsoft 365 Copilot from within the Sales Hub app",
@@ -773,32 +757,32 @@
       "fix": null
     },
     {
-      "n": 69,
-      "where": "controls[0].ui; Governance controls table; Governance guidance: Before rollout",
+      "n": 67,
+      "where": "controls[0].ui; Governance controls table",
       "type": "admin-path",
-      "claim": "Tenant access is configured in the Sales app in Outlook or Teams through Sales > Settings > Tenant > Access settings > Allow access to Sales agent > Sales agent > Microsoft 365 Copilot.",
+      "claim": "The tenant access control is in Sales agent administrator settings in Outlook or Teams at Sales > Settings > Tenant > Access settings > Allow access to Sales agent > Sales agent > Microsoft 365 Copilot.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-sales-copilot/access-settings-apps",
-      "quote": "Under Tenant, select Access settings.\nSelect Allow access to Sales agent.\nIn the Sales agent pane, locate the application you want to configure:\nMicrosoft 365 Copilot",
+      "quote": "Under Tenant, select Access settings.\nSelect Allow access to Sales agent.\nIn the Sales agent pane, locate the application you want to configure:\n- Microsoft 365 Copilot: Allows access to the Sales agent in Microsoft 365 Copilot.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 70,
+      "n": 68,
       "where": "controls[0].api; Governance controls",
       "type": "absence",
-      "claim": "No API for the tenant Sales agent access setting is documented.",
+      "claim": "No API operation is documented for the tenant Sales agent application-access setting.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: \"Sales agent\" \"access settings\" \"API\"; \"Sales agent\" \"tenant\" \"access settings\" \"Graph\" API PowerShell; Sales agent tenant access settings Sales Chat API Dataverse table Allow access Restrict auto-installed users. Opened access-settings-apps and administrator-settings-sales-app.",
+      "quote": "Searched: \"Sales agent\" \"Restrict auto-installed users\" API PowerShell Graph; Sales agent Allow access Sales Chat tenant access settings API Dataverse entity reference PowerShell. Opened Access settings apps and Sales Agent Configuration/V2 references; no matching setting operation.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 71,
+      "n": 69,
       "where": "controls[1].ui; Governance controls table",
       "type": "admin-path",
-      "claim": "Environment Sales Chat access is configured in the Sales app in Outlook or Teams through Sales > Settings > Environment > Access settings > Allow access to Sales Chat.",
+      "claim": "Environment Sales Chat access is configured in Sales agent administrator settings in Outlook or Teams at Sales > Settings > Environment > Access settings > Allow access to Sales Chat.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-sales-copilot/access-settings",
       "quote": "Open the Sales agent administrator settings.\nUnder Environment, select Access settings.\nSelect Allow access to Sales Chat.\nIn the Allow access to Sales Chat pane, turn on or off the toggle.",
@@ -806,18 +790,29 @@
       "fix": null
     },
     {
-      "n": 72,
+      "n": 70,
       "where": "controls[1].api; Governance controls",
       "type": "absence",
-      "claim": "No API for the environment Sales Chat access setting is documented.",
+      "claim": "No API operation is documented for the environment-level Allow access to Sales Chat setting.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: \"Sales Chat\" \"access\" \"API\" \"msdyn\"; \"Sales Chat\" \"settings\" \"table\" \"reference\"; \"Sales agent\" \"access settings\" \"API\". Opened access-settings and set-up-sales-chat; results did not identify a table or operation for this setting.",
+      "quote": "Searched: \"Sales Chat\" \"access\" \"API\" \"settings\"; \"Sales Chat\" \"access settings\" \"Dataverse\" \"API\". Opened Access settings and Sales Agent Configuration/V2 entity references; no documented operation or property mapped to this switch.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 73,
+      "n": 71,
+      "where": "controls[0].note; Governance controls",
+      "type": "behaviour",
+      "claim": "Tenant access settings control access but do not install the application.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-sales-copilot/access-settings-apps",
+      "quote": "These settings control access only. They don't install apps, assign licenses, connect to a CRM environment, or grant access to CRM data.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 72,
       "where": "controls[1].note; Governance controls",
       "type": "role",
       "claim": "Dynamics 365 environment administrator settings require System Administrator or System Customizer.",
@@ -828,10 +823,10 @@
       "fix": null
     },
     {
-      "n": 74,
+      "n": 73,
       "where": "Governance controls",
-      "type": "availability",
-      "claim": "Administrator settings are visible only when signed in with administrator credentials to Sales agent in Outlook or Teams.",
+      "type": "role",
+      "claim": "Administrator settings are visible only with administrator sign-in in Outlook or Teams.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-sales-copilot/administrator-settings-sales-app",
       "quote": "Administrator settings are visible only when you sign in with administrator credentials to the Sales agent in Outlook or Teams.",
@@ -839,10 +834,10 @@
       "fix": null
     },
     {
-      "n": 75,
+      "n": 74,
       "where": "Governance controls",
       "type": "applicability",
-      "claim": "Tenant access settings do not override environment Sales Chat access, installation, licensing or CRM privileges.",
+      "claim": "Tenant access settings do not override environment Sales Chat access, app installation, licensing or CRM privileges.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-sales-copilot/access-settings-apps",
       "quote": "Tenant access settings don't override other Sales agent requirements.\nEnvironment-level Sales chat access\nApp installation and enablement\nLicensing\nCRM connection and privileges",
@@ -850,10 +845,10 @@
       "fix": null
     },
     {
-      "n": 76,
+      "n": 75,
       "where": "controls[1].note; Governance controls",
       "type": "behaviour",
-      "claim": "Turning off environment Sales Chat leaves the installed agent visible and allows responses without Sales data.",
+      "claim": "Turning off environment Sales Chat leaves the installed agent visible and able to respond, but responses exclude Sales data.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-sales-copilot/access-settings",
       "quote": "users who have Sales agent installed will still see Sales as an agent in Microsoft 365 Copilot. They can still ask questions and get responses, but the responses will not include any Sales data.",
@@ -861,32 +856,32 @@
       "fix": null
     },
     {
-      "n": 77,
+      "n": 76,
       "where": "Governance controls",
       "type": "behaviour",
-      "claim": "The FAQ's end-user answer instead says users denied Sales Chat access will not receive responses.",
+      "claim": "The FAQ's end-user answer instead says users whose administrator disabled Sales Chat will not receive query responses.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-sales-copilot/sales-m365-copilot-faq",
-      "quote": "In this case, you might still see Sales as an agent in Microsoft 365 Copilot, but you won't receive responses to your queries.",
+      "quote": "This message appears if your CRM administrator has disabled access to Sales Chat from Access settings. In this case, you might still see Sales as an agent in Microsoft 365 Copilot, but you won't receive responses to your queries.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 77,
+      "where": "Governance controls; Open questions",
+      "type": "absence",
+      "claim": "Microsoft Learn documents no switch specific to asking opportunity-research questions in chat.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Sales agent\" \"opportunity research\" \"enable\" \"chat\". Opened Set up Sales agent, Use Sales agent, both access-settings pages and Opportunity research. Found general chat controls and separate recommended-actions enablement, not a research-question-specific switch.",
       "severity": null,
       "fix": null
     },
     {
       "n": 78,
-      "where": "Why it matters; Governance controls; Open questions",
-      "type": "absence",
-      "claim": "No switch specific to opportunity research in chat is documented.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Sales agent opportunity research chat insights switch identity billing rate 576814; \"opportunity research\" \"chat\" \"enable\". Opened access-settings, access-settings-apps, set-up-sales-chat and get_opportunity_research; none specifies a research-chat switch.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 79,
       "where": "Governance controls",
-      "type": "applicability",
-      "claim": "Agent capacity is allocated through the Power Platform admin center.",
+      "type": "behaviour",
+      "claim": "Agent prepaid capacity is allocated through the Power Platform admin center.",
       "status": "supported",
       "source": "https://learn.microsoft.com/dynamics365/sales/copilot-consumption-based-billing",
       "quote": "Assign prepaid capacity to the Power Platform environment using the Power Platform admin center (customer or reseller).",
@@ -894,10 +889,10 @@
       "fix": null
     },
     {
-      "n": 80,
+      "n": 79,
       "where": "Governance guidance: At rollout",
       "type": "applicability",
-      "claim": "Microsoft's pilot tip recommends using Allow access groups and clearing Restrict auto-installed users.",
+      "claim": "Microsoft's tenant pilot tip recommends clearing Restrict auto-installed users and using Allow access groups.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-sales-copilot/access-settings-apps",
       "quote": "When you pilot Sales agent with an allow list, clear Restrict auto-installed users, and then use groups under Allow access to limit the pilot to selected users.",
@@ -905,21 +900,54 @@
       "fix": null
     },
     {
-      "n": 81,
-      "where": "rationale: cost; Open questions",
-      "type": "absence",
-      "claim": "Microsoft has not identified a meter specific to asking opportunity research questions in Sales agent chat.",
+      "n": 80,
+      "where": "Why it matters",
+      "type": "record",
+      "claim": "The roadmap does not identify a feature-specific switch.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: \"Sales agent\" \"opportunity research\" \"billing\"; \"Sales agent\" \"Microsoft 365 Copilot\" \"consumption\" pricing. Read Dynamics 365 consumption billing, Sales Opportunity Agent overview, use-sales-chat and Sales agent billing excerpt; no research-chat-specific meter identified.",
+      "source": "roadmap record",
+      "quote": "Enabled for:\n\nEnabled by admins/makers/marketers for end users",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 81,
+      "where": "Risk assessment: Data exposure",
+      "type": "role",
+      "claim": "The Opportunity research tool requires read access to Dynamics 365 Sales opportunities in the selected environment.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/dynamics365/developer/reference/mcp-tools/get_opportunity_research",
+      "quote": "This tool requires read access to Dynamics 365 Sales opportunities and Sales Opportunity Agent research results for the selected environment.",
       "severity": null,
       "fix": null
     },
     {
       "n": 82,
+      "where": "Risk assessment: Data exposure",
+      "type": "role",
+      "claim": "The Opportunity research tool requires read access to Sales Opportunity Agent research results in the selected environment.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/dynamics365/developer/reference/mcp-tools/get_opportunity_research",
+      "quote": "This tool requires read access to Dynamics 365 Sales opportunities and Sales Opportunity Agent research results for the selected environment.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 83,
+      "where": "controls[0].ui; controls[1].ui",
+      "type": "admin-path",
+      "claim": "The shared entry to administrator settings in Outlook or Teams is Sales > Settings.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-sales-copilot/administrator-settings-sales-app",
+      "quote": "You can access the administrator settings in the Sales agent in Outlook and Teams.\nOn the left navigation pane, select Sales.\nSelect the Settings tab.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 84,
       "where": "controls[1].governs; Governance controls table",
       "type": "applicability",
-      "claim": "Environment Sales Chat access can be allowed for all users or restricted to specific security groups.",
+      "claim": "Environment Sales Chat access can be restricted to security groups.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-sales-copilot/access-settings",
       "quote": "If you turn on the toggle, you can choose to allow access for all users or only for specific security groups.",
@@ -928,12 +956,12 @@
     }
   ],
   "precheck": {
-    "at": "2026-11-26T05:27:21.009Z",
+    "at": "2026-12-03T14:17:29.340Z",
     "summary": {
       "links": 11,
-      "unreachable": 10,
+      "unreachable": 0,
       "uiPaths": 2,
-      "uiPathsWithMissingWords": 2,
+      "uiPathsWithMissingWords": 0,
       "apiCalls": 0,
       "apiCallsNotOnPage": 0,
       "roadmapDrift": 0
@@ -946,53 +974,53 @@
       },
       {
         "url": "https://learn.microsoft.com/microsoft-sales-copilot/use-sales-chat",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/dynamics365/sales/use-sales-agent-microsoft365-copilot",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/microsoft-sales-copilot/set-up-sales-chat",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/dynamics365/sales/sales-opportunity-agent",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/dynamics365/developer/reference/mcp-tools/get_opportunity_research",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/dynamics365/sales/copilot-consumption-based-billing",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/microsoft-sales-copilot/administrator-settings-sales-app",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/microsoft-sales-copilot/sales-m365-copilot-faq",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/microsoft-sales-copilot/access-settings-apps",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/microsoft-sales-copilot/access-settings",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       }
     ],
     "controlChecks": [
@@ -1001,7 +1029,7 @@
         "side": "ui",
         "governs": "Which users and apps can use Sales agent, including in Microsoft 365 Copilot",
         "docs": "https://learn.microsoft.com/microsoft-sales-copilot/access-settings-apps",
-        "reachable": false,
+        "reachable": true,
         "segments": [
           "Sales",
           "Settings",
@@ -1010,33 +1038,21 @@
           "Sales agent",
           "Microsoft 365 Copilot"
         ],
-        "missing": [
-          "Sales",
-          "Settings",
-          "Access settings",
-          "Allow access to Sales agent",
-          "Sales agent",
-          "Microsoft 365 Copilot"
-        ]
+        "missing": []
       },
       {
         "index": 1,
         "side": "ui",
         "governs": "Whether Sales Chat is available in a CRM environment, and to which security groups",
         "docs": "https://learn.microsoft.com/microsoft-sales-copilot/access-settings",
-        "reachable": false,
+        "reachable": true,
         "segments": [
           "Sales",
           "Settings",
           "Access settings",
           "Allow access to Sales Chat"
         ],
-        "missing": [
-          "Sales",
-          "Settings",
-          "Access settings",
-          "Allow access to Sales Chat"
-        ]
+        "missing": []
       }
     ],
     "roadmapDrift": []
@@ -1050,6 +1066,12 @@
     },
     {
       "date": "2026-11-21",
+      "status": "verified",
+      "version": 2,
+      "model": "gpt-6.1-sol"
+    },
+    {
+      "date": "2026-11-26",
       "status": "verified",
       "version": 2,
       "model": "gpt-6.1-sol"

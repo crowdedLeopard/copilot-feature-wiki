@@ -1,0 +1,1100 @@
+{
+  "slug": "sharepoint-site-attestation",
+  "roadmapId": 494159,
+  "title": "SharePoint: site attestation policies ask owners to confirm sites are still needed",
+  "status": "held",
+  "date": "2026-12-03",
+  "version": 1,
+  "model": "gpt-6.1-sol",
+  "engine": "copilot",
+  "attempts": 1,
+  "standard": "8d9ea11d6387",
+  "writerStandard": "09a7e0bf2292",
+  "verifierVerdict": "hold",
+  "notes": [],
+  "hold": {
+    "reason": "failed",
+    "since": "2026-12-03",
+    "reasons": [
+      "5 blocking findings (claims 23, 26, 27, 28, 74)"
+    ]
+  },
+  "counts": {
+    "claims": 84,
+    "confirmed": 77,
+    "unconfirmed": 0,
+    "contradicted": 7,
+    "blocker": 5,
+    "major": 0,
+    "minor": 5
+  },
+  "summary": "Hold: the policy creation paths omit the Open button needed to reach Create a policy, and the briefing overstates both archive charges and the need for owners to act before access can be reduced. Most policy settings and licensing statements are supported, but Microsoft's conflicting reactivation-fee documentation also needs to be acknowledged.",
+  "claims": [
+    {
+      "n": 1,
+      "where": "front matter: status; What's changing; Open questions",
+      "type": "record",
+      "claim": "The roadmap status is In development.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"status\": \"In development\", \"statusKey\": \"in-development\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 2,
+      "where": "front matter: targetDate; What's changing; Open questions",
+      "type": "record",
+      "claim": "The roadmap target is August CY2025.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"targetDate\": \"August CY2025\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 3,
+      "where": "front matter: previewDate",
+      "type": "record",
+      "claim": "The roadmap gives no preview date.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"previewDate\": null",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 4,
+      "where": "front matter: releasePhase",
+      "type": "record",
+      "claim": "The roadmap release phase is General Availability.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"releasePhase\": [ \"General Availability\" ]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 5,
+      "where": "front matter: clouds; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap lists Worldwide (Standard Multi-Tenant).",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"clouds\": [ \"Worldwide (Standard Multi-Tenant)\" ]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 6,
+      "where": "front matter: platforms; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap platform is Web.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"platforms\": [ \"Web\" ]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 7,
+      "where": "front matter: roadmapModified",
+      "type": "record",
+      "claim": "The roadmap record was modified on 2025-06-23T23:15:26.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"modified\": \"2025-06-23T23:15:26\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 8,
+      "where": "title; summary; What's changing; Risk assessment",
+      "type": "behaviour",
+      "claim": "Site attestation requests recurring confirmation that sites remain needed and their ownership, membership, permissions and sharing remain appropriate.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/request-site-attestations",
+      "quote": "These policies request reviews from site owners or site administrators, who confirm whether a site is still needed and whether its ownership, membership, permissions, and sharing settings remain appropriate.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 9,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "Site attestation is the third lifecycle policy type alongside site ownership and inactive site policies.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/site-lifecycle-management",
+      "quote": "Site lifecycle management includes three policy types that address different governance scenarios.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 10,
+      "where": "front matter: defaultState; summary; Why it matters; rationale: risk",
+      "type": "default",
+      "claim": "The control is admin-opt-in: enforcement depends on a SharePoint administrator creating and configuring a policy.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/request-site-attestations",
+      "quote": "As a SharePoint administrator, go to the SharePoint admin center and sign in. ... On the Finish step, specify whether to test your policy or activate it immediately.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 11,
+      "where": "controls[0].note; What's changing; Scope",
+      "type": "role",
+      "claim": "A SharePoint administrator creates the policy in the SharePoint admin center.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/request-site-attestations",
+      "quote": "As a SharePoint administrator, go to the SharePoint admin center and sign in.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 12,
+      "where": "front matter: licensing.model",
+      "type": "licensing",
+      "claim": "The licensing model is mixed, combining SharePoint Advanced Management entitlement with consumption billing for the optional archive action.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/archive/archive-setup",
+      "quote": "Microsoft 365 Archive follows a pay-as-you-go model, and is configured through the Microsoft 365 admin center.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 13,
+      "where": "Cost and licensing: Licence; front matter: licensing.notes",
+      "type": "licensing",
+      "claim": "Qualifying base subscriptions include Office 365 E3, E5 or A5 and Microsoft 365 E1, E3, E5 or A5.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/sharepoint-advanced-management-prerequisites",
+      "quote": "Your organization must have one of the following base licenses:\n- Office 365 E3, E5, or A5\n- Microsoft 365 E1, E3, E5, or A5",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 14,
+      "where": "front matter: licensing.notes; Cost and licensing; Governance guidance; rationale: cost",
+      "type": "licensing",
+      "claim": "Assigning at least one Microsoft Copilot licence to a user provides the relevant SharePoint Advanced Management entitlement.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/sharepoint-advanced-management-prerequisites",
+      "quote": "At least one user in your organization is assigned a Microsoft Copilot license. (The user doesn't need to be a SharePoint administrator.)",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 15,
+      "where": "front matter: licensing.notes; Cost and licensing; Governance guidance; rationale: cost",
+      "type": "licensing",
+      "claim": "SharePoint K, P1 or P2 with the SharePoint Advanced Management Plan 1 add-on is another entitlement route.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/sharepoint-advanced-management-prerequisites",
+      "quote": "Your subscription includes SharePoint K, P1, or P2, and your organization purchases the SharePoint Advanced Management Plan 1 add-on.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 16,
+      "where": "front matter: licensing.notes; Cost and licensing; Governance guidance; rationale: cost",
+      "type": "licensing",
+      "claim": "Microsoft 365 E7 is another SharePoint Advanced Management entitlement route.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/sharepoint-advanced-management-prerequisites",
+      "quote": "Your organization has Microsoft 365 E7, also known as The Frontier Suite.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 17,
+      "where": "What's changing; Cost and licensing",
+      "type": "licensing",
+      "claim": "The Copilot licensing table includes site attestation in both simulation and active mode.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/sharepoint-advanced-management-features-copilot-license",
+      "quote": "| Site attestation policy (simulation mode) ... | Yes | Yes | Yes | Yes |\n| Site attestation policy (active mode) | Yes | Yes | Yes | Yes |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 18,
+      "where": "What's changing; Scope: Clouds",
+      "type": "availability",
+      "claim": "The Learn licensing table lists site attestation for Microsoft Copilot WW, GCC, GCC-H and DoD.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/sharepoint-advanced-management-features-copilot-license",
+      "quote": "| Feature | Microsoft Copilot (WW) | Microsoft Copilot (GCC) | Microsoft Copilot (GCC-H) | Microsoft Copilot (DoD) |\n... Site attestation policy (active mode) ... | Yes | Yes | Yes | Yes |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 19,
+      "where": "front matter: licensing.notes; Cost and licensing: Meter; rationale: cost",
+      "type": "cost",
+      "claim": "Microsoft 365 Archive uses pay-as-you-go billing based on gigabytes archived.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/archive/archive-setup",
+      "quote": "Microsoft 365 Archive is billed based on the number of gigabytes (GB) archived.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 20,
+      "where": "controls[3].note; Cost and licensing: Meter",
+      "type": "cost",
+      "claim": "Archive requires a pay-as-you-go billing connection to an Azure subscription.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/archive/archive-setup",
+      "quote": "Before you can use Microsoft 365 Archive, you must first link your Azure subscription in pay-as-you-go billing.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 21,
+      "where": "Cost and licensing: Meter; Governance guidance: Before rollout",
+      "type": "cost",
+      "claim": "The Archive billing-policy setup offers an optional budget and alerts.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/archive/archive-setup",
+      "quote": "On the Budget page, optionally set a budget and alerts, and then select Next.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 22,
+      "where": "front matter: cost; rationale: cost",
+      "type": "cost",
+      "claim": "Variable is the cost rating because the archive action can incur metered pay-as-you-go storage charges.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/archive/archive-pricing",
+      "quote": "Storage consumption is charged at a per-GB monthly rate. This meter is charged only when archived storage plus active storage in SharePoint exceeds the included or licensed allocated SharePoint storage capacity limit of the tenant.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 23,
+      "where": "Why it matters: second paragraph",
+      "type": "cost",
+      "claim": "Moving a site to Microsoft 365 Archive starts to incur archive charges.",
+      "status": "contradicted",
+      "source": "https://learn.microsoft.com/microsoft-365/archive/archive-pricing",
+      "quote": "In other words, there's no additional storage cost for archived sites or files if the tenant hasn't consumed its already licensed storage quota.",
+      "severity": "blocker",
+      "fix": "Replace 'it later moves to Microsoft 365 Archive and starts to incur archive charges' with 'it later moves to Microsoft 365 Archive, where storage charges apply only when the tenant's combined active and archived SharePoint storage exceeds its licensed storage quota'. Cite https://learn.microsoft.com/microsoft-365/archive/archive-pricing."
+    },
+    {
+      "n": 24,
+      "where": "controls[4].note; Cost and licensing: Meter; Governance guidance: After rollout",
+      "type": "cost",
+      "claim": "Reactivation after seven days is charged, so reactivating within seven days avoids a reactivation charge.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/microsoft.online.sharepoint.powershell/set-spositearchivestate",
+      "quote": "For seven days after the operation, the site will remain in a \"RecentlyArchived\" state, where any reactivations will be free and instantaneous. If a site is reactivated after seven days, any reactivations will be charged and will take time.",
+      "severity": "minor",
+      "fix": "The cited cmdlet reference supports this, but https://learn.microsoft.com/microsoft-365/archive/archive-pricing says SharePoint reactivation fees were eliminated on March 31, 2025. Replace the fee statements with 'The cmdlet reference still describes charges after seven days, but Archive pricing says SharePoint reactivation fees were eliminated on March 31, 2025.' Cite both pages. Replace the seven-day cost-avoidance checklist bullet with 'Reactivate wrongly archived sites promptly to restore access.'"
+    },
+    {
+      "n": 25,
+      "where": "Cost and licensing: Meter",
+      "type": "behaviour",
+      "claim": "Reactivating a fully archived site can take time.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/microsoft.online.sharepoint.powershell/set-spositearchivestate",
+      "quote": "If the site is reactivated from the \"FullyArchived\" state, it may take time for it to be reactivated.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 26,
+      "where": "controls[0].ui; Governance controls table",
+      "type": "admin-path",
+      "claim": "Policy mode is reached through Policies > Site lifecycle management > Site attestation policies > Create a policy > Finish > Policy mode.",
+      "status": "contradicted",
+      "source": "https://learn.microsoft.com/sharepoint/request-site-attestations",
+      "quote": "Under Site attestation policies, select Open. Then select Create a policy.",
+      "severity": "blocker",
+      "fix": "Insert the required Open button: 'Policies > Site lifecycle management > Site attestation policies > Open > Create a policy > Finish > Policy mode' in controls[0].ui.path and the corresponding rendered table cell."
+    },
+    {
+      "n": 27,
+      "where": "controls[1].ui; Governance controls table",
+      "type": "admin-path",
+      "claim": "Policy scope is reached through Policies > Site lifecycle management > Site attestation policies > Create a policy > Set policy scope.",
+      "status": "contradicted",
+      "source": "https://learn.microsoft.com/sharepoint/request-site-attestations",
+      "quote": "Under Site attestation policies, select Open. Then select Create a policy.",
+      "severity": "blocker",
+      "fix": "Insert the required Open button: 'Policies > Site lifecycle management > Site attestation policies > Open > Create a policy > Set policy scope' in controls[1].ui.path and the corresponding rendered table cell."
+    },
+    {
+      "n": 28,
+      "where": "controls[2].ui; Governance controls table",
+      "type": "admin-path",
+      "claim": "Policy configuration is reached through Policies > Site lifecycle management > Site attestation policies > Create a policy > Configure policy.",
+      "status": "contradicted",
+      "source": "https://learn.microsoft.com/sharepoint/request-site-attestations",
+      "quote": "Under Site attestation policies, select Open. Then select Create a policy.",
+      "severity": "blocker",
+      "fix": "Insert the required Open button: 'Policies > Site lifecycle management > Site attestation policies > Open > Create a policy > Configure policy' in controls[2].ui.path and the corresponding rendered table cell."
+    },
+    {
+      "n": 29,
+      "where": "controls[3].ui; Governance controls table",
+      "type": "admin-path",
+      "claim": "Archive is enabled in the Microsoft 365 admin center through Billing > Pay-as-you-go > Services > Microsoft 365 Archive > Connect a policy > Connection status.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/archive/archive-setup",
+      "quote": "go to Billing > Pay-as-you-go. ... go to the Services tab and find Microsoft 365 Archive. Select Connect a policy, turn on the Connection status toggle for the billing policy, and then select Save.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 30,
+      "where": "controls[3].note",
+      "type": "admin-path",
+      "claim": "Tenants using the earlier Archive setup flow use Settings > Org settings > Pay-as-you-go services.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/archive/archive-setup",
+      "quote": "For tenants that use Settings > Org settings > Pay-as-you-go services to turn on Archive, turn it off in the same location:",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 31,
+      "where": "controls[4].ui; Governance controls table",
+      "type": "admin-path",
+      "claim": "A site is reactivated in the SharePoint admin center through Sites > Archived sites > site > Reactivate.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/request-site-attestations",
+      "quote": "To unarchive a site in SharePoint admin center, expand Sites and select Archived sites. Select the site you want to unarchive and select Reactivate.",
+      "severity": "minor",
+      "fix": "Keep the cited feature-page path, but add: 'Microsoft's Archive management article instead describes Active sites > site > Archive > Reactivate; its route differs from the attestation feature page.' Cite https://learn.microsoft.com/microsoft-365/archive/archive-manage, which prints that alternative route."
+    },
+    {
+      "n": 32,
+      "where": "controls[4].api; Governance controls table",
+      "type": "command",
+      "claim": "Microsoft.Online.SharePoint.PowerShell supports Set-SPOSiteArchiveState -Identity <site-url> -ArchiveState Active to reactivate a site.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/microsoft.online.sharepoint.powershell/set-spositearchivestate",
+      "quote": "Set-SPOSiteArchiveState ... [-Identity] <SpoSitePipeBind> ... [-ArchiveState] <SPOArchiveState> ... Valid values are Archived, Active. ... This example triggers the reactivation of a site.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 33,
+      "where": "controls[0].api; Governance controls",
+      "type": "absence",
+      "claim": "No PowerShell or Microsoft Graph operation is documented for setting site attestation policy mode.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'SharePoint site attestation policy PowerShell Microsoft Graph create configure simulation scope recipients'; read request-site-attestations and searched the Microsoft.Online.SharePoint.PowerShell module index for attest and lifecycle. No attestation policy-mode operation found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 34,
+      "where": "controls[1].api; Governance controls",
+      "type": "absence",
+      "claim": "No PowerShell or Microsoft Graph operation is documented for setting site attestation policy scope.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'SharePoint site attestation policy PowerShell Microsoft Graph create configure simulation scope recipients'; read request-site-attestations and searched the Microsoft.Online.SharePoint.PowerShell module index for attest and lifecycle. No attestation scope operation found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 35,
+      "where": "controls[2].api; Governance controls",
+      "type": "absence",
+      "claim": "No PowerShell or Microsoft Graph operation is documented for site attestation frequency, recipients or enforcement configuration.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'SharePoint site attestation policy PowerShell Microsoft Graph create configure simulation scope recipients' and '\"site attestation\" \"Microsoft Graph\" \"PowerShell\"'; read feature page and searched SPO module index. Results concerned file archive policies or identity attestation.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 36,
+      "where": "controls[3].api",
+      "type": "absence",
+      "claim": "No PowerShell or Microsoft Graph operation is documented for enabling the Microsoft 365 Archive service billing connection.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Microsoft 365 Archive enable tenant PowerShell API Set-SPOTenant EnableArchive billing policy'; read archive-setup and archive-manage, and searched SPO module index for archive and billing. Found per-site and file controls, not service enablement.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 37,
+      "where": "controls[0].note; What's changing; Risk assessment; rationale: impact",
+      "type": "behaviour",
+      "claim": "Active mode runs monthly, generates reports, sends notifications and can apply configured enforcement.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/request-site-attestations",
+      "quote": "Active mode – Runs monthly, generates reports, sends notifications, and can apply enforcement actions based on policy configuration.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 38,
+      "where": "controls[0].note; What's changing; Governance guidance",
+      "type": "behaviour",
+      "claim": "Simulation runs once and produces a report without ongoing enforcement.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/site-lifecycle-management",
+      "quote": "Simulation mode – Runs the policy once and generates a report without ongoing enforcement.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 39,
+      "where": "What's changing; Cost and licensing: Indirect costs",
+      "type": "behaviour",
+      "claim": "Attestation frequency can be set to 3, 6 or 12 months.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/request-site-attestations",
+      "quote": "Choose how often you want the sites to be attested (3 months, 6 months, and 12 months).",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 40,
+      "where": "What's changing; Scope: Who is asked",
+      "type": "behaviour",
+      "claim": "The policy can ask site owners, site admins or both to attest.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/request-site-attestations",
+      "quote": "Identify who is responsible for attesting the site (site owners, site admins, or both).",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 41,
+      "where": "controls[1].note; What's changing",
+      "type": "behaviour",
+      "claim": "A CSV scope can contain up to 10,000 site URLs.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/request-site-attestations",
+      "quote": "Upload a CSV file with a list of up to 10,000 URLs",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 42,
+      "where": "controls[1].note; What's changing; Governance guidance",
+      "type": "behaviour",
+      "claim": "Sites can be selected at scale by template, sensitivity label, creation source and retention status.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/request-site-attestations",
+      "quote": "Choose the sites to include in the policy based on:\n- Site templates\n- Creation sources\n- Sensitivity labels\n- Whether to include sites under retention policies and retention holds",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 43,
+      "where": "controls[1].note; What's changing; Governance guidance",
+      "type": "behaviour",
+      "claim": "Exclude sites accepts up to 100 site URLs.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/request-site-attestations",
+      "quote": "To exclude specific sites, add the site URLs of up to 100 sites in the Exclude sites section while configuring the policy.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 44,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "Recently attested sites are skipped.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/request-site-attestations",
+      "quote": "Recently attested sites are skipped.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 45,
+      "where": "What's changing; Open questions",
+      "type": "behaviour",
+      "claim": "Newly created sites are skipped under a grace period.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/request-site-attestations",
+      "quote": "Newly created sites are skipped (because a grace period applies).",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 46,
+      "where": "controls[2].note; What's changing; Why it matters; Risk assessment; rationale: risk",
+      "type": "behaviour",
+      "claim": "Enforcement follows three monthly attestation notifications without a response.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/request-site-attestations",
+      "quote": "For sites that are unattested after three monthly notifications, you can choose to either do nothing or take one of the following enforcement actions.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 47,
+      "where": "controls[2].note; What's changing; Governance guidance",
+      "type": "behaviour",
+      "claim": "The available actions are Do nothing, Read-only access and Archive sites after mandatory read-only period.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/request-site-attestations",
+      "quote": "Do nothing ... Read-only access ... Archive sites after mandatory read-only period",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 48,
+      "where": "summary; What's changing; Why it matters; Risk assessment; rationales",
+      "type": "behaviour",
+      "claim": "The Read-only access action makes sites read-only when recipients do not attest during the notification period.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/request-site-attestations",
+      "quote": "If the notification recipients don't mark the site as attested during this period, the site goes into read-only mode.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 49,
+      "where": "controls[2].note; What's changing; Risk assessment",
+      "type": "behaviour",
+      "claim": "The archive action first imposes a configurable read-only period of 3, 6, 9 or 12 months and then archives the site.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/request-site-attestations",
+      "quote": "then the site goes into a read-only mode for a configurable duration (3, 6, 9, or 12 months). After the configured number of months, the site gets archived through Microsoft 365 Archive.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 50,
+      "where": "controls[3].governs; Cost and licensing; Governance controls",
+      "type": "applicability",
+      "claim": "The policy archive action depends on Microsoft 365 Archive being enabled for the tenant.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/request-site-attestations",
+      "quote": "Archival is subject to the tenant enabling Microsoft 365 Archive in the Microsoft 365 admin center.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 51,
+      "where": "Why it matters",
+      "type": "behaviour",
+      "claim": "The downloadable report records who last attested a site and when.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/request-site-attestations",
+      "quote": "| Last attested by | Email address of the person who last attested the site |\n| Last attestation date (UTC) | Date when the site was last attested |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 52,
+      "where": "Risk assessment: Data exposure",
+      "type": "behaviour",
+      "claim": "The detailed CSV report includes all site owner and site admin email addresses.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/request-site-attestations",
+      "quote": "| Email address of site owners | Email addresses of all site owners |\n... | Email address of site admins | Email addresses of all site admins |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 53,
+      "where": "Risk assessment: Data exposure",
+      "type": "behaviour",
+      "claim": "The detailed report includes each site's sensitivity label.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/request-site-attestations",
+      "quote": "| Sensitivity label | Sensitivity label assigned to the site |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 54,
+      "where": "Risk assessment: Data exposure",
+      "type": "behaviour",
+      "claim": "The detailed report includes site storage consumption.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/request-site-attestations",
+      "quote": "| Storage used (GB) | Storage consumed by the site |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 55,
+      "where": "Risk assessment: Data exposure",
+      "type": "behaviour",
+      "claim": "The detailed report includes the site's last activity date.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/request-site-attestations",
+      "quote": "| Last activity date (UTC) | Date of last activity detected across SharePoint site and connected workloads |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 56,
+      "where": "Risk assessment: Security & identity",
+      "type": "behaviour",
+      "claim": "Policy notification emails use Outlook Actionable Messages.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/site-lifecycle-management",
+      "quote": "Policy notifications use Outlook Actionable Messages, so recipients can complete governance actions directly from email.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 57,
+      "where": "Risk assessment: Security & identity; Governance guidance",
+      "type": "behaviour",
+      "claim": "Without email customization, default notifications come from noreply@sharepoint.com.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/request-site-attestations",
+      "quote": "If you don't configure email customization for a policy, the system continues to send default emails from noreply@sharepoint.com.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 58,
+      "where": "Scope: Who configures; Governance guidance",
+      "type": "role",
+      "claim": "Configuring the custom sender domain requires a Global Administrator.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/request-site-attestations",
+      "quote": "Only someone who has the Global Administrator role can configure domain settings in the Microsoft 365 admin center.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 59,
+      "where": "Risk assessment: Security & identity",
+      "type": "behaviour",
+      "claim": "Excluding users or groups from notification recipients does not exclude their sites from policy evaluation.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/request-site-attestations",
+      "quote": "Excluding a user or group doesn't change site permissions or ownership, and doesn't exclude the site from lifecycle policy evaluation",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 60,
+      "where": "Scope: Who is asked",
+      "type": "behaviour",
+      "claim": "The notification exclusion list permits up to 100 user or group entries.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/request-site-attestations",
+      "quote": "You can add up to 100 entries to the exclusion list. ... Each entry can be an individual user, a Microsoft 365 Group, or a security group",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 61,
+      "where": "Risk assessment: Autonomy & actions",
+      "type": "behaviour",
+      "claim": "Disabling or deleting a policy stops its future notifications and enforcement actions.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/site-lifecycle-management",
+      "quote": "Disabling or deleting a policy stops future activities from that policy, including notifications and enforcement actions.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 62,
+      "where": "Risk assessment: Autonomy & actions",
+      "type": "behaviour",
+      "claim": "Disabling or deleting a policy does not automatically reverse its previously applied actions.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/site-lifecycle-management",
+      "quote": "It doesn't automatically reverse previously applied actions.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 63,
+      "where": "controls[4].note; Why it matters; Risk assessment: Change & support; rationale: risk",
+      "type": "role",
+      "claim": "Site owners cannot unlock read-only sites themselves and must contact a tenant admin.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/request-site-attestations",
+      "quote": "Site owners can't remove a site from read-only mode. They must contact the tenant admin to remove read-only mode.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 64,
+      "where": "Risk assessment: Change & support; Scope: Sites",
+      "type": "behaviour",
+      "claim": "A site placed in read-only mode by one lifecycle policy type is excluded from other policy types.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/site-lifecycle-management",
+      "quote": "If a policy places the site in a read-only (locked) state, the site is no longer included in the scope of other policies.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 65,
+      "where": "Scope: Who configures",
+      "type": "role",
+      "claim": "Setting up Microsoft 365 Archive requires a SharePoint Administrator or Global Administrator.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/archive/archive-setup",
+      "quote": "You must be a SharePoint Administrator or Global Administrator to be able to access the Microsoft 365 admin center and set up Microsoft 365 Archive.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 66,
+      "where": "Scope: Sites",
+      "type": "behaviour",
+      "claim": "The policy supports classic, communication, group-connected without Teams, team sites without a Microsoft 365 group and Teams-connected site templates.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/request-site-attestations",
+      "quote": "Classic sites\n- Communication sites\n- Group connected sites without teams\n- Team sites without Microsoft 365 group\n- Teams-connected sites",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 67,
+      "where": "Scope: Sites",
+      "type": "behaviour",
+      "claim": "No-access sites are evaluated but receive no enforcement action.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/request-site-attestations",
+      "quote": "No access (fully locked) sites:\n- Included in scope, but the policy takes no enforcement action",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 68,
+      "where": "Scope: Clouds",
+      "type": "availability",
+      "claim": "GCC High and DoD require a one-time administrator approval of the lifecycle actionable-message provider.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/request-site-attestations",
+      "quote": "GCC High and DoD tenants require explicit administrator approval of the actionable message provider before it can send interactive email messages.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 69,
+      "where": "Governance controls: prose",
+      "type": "admin-path",
+      "claim": "Existing policy configuration is edited by selecting the policy and Edit configuration.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/request-site-attestations",
+      "quote": "To customize emails for existing policies, follow these steps:\n1. Select an existing policy.\n2. Select Edit configuration.\n3. Find the email customization option.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 70,
+      "where": "Governance guidance: After rollout; Governance controls: prose",
+      "type": "admin-path",
+      "claim": "A tenant admin removes read-only mode from the Active sites page by selecting the site and Unlock.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/request-site-attestations",
+      "quote": "To remove a site from read-only mode in the SharePoint admin center, go to the Active sites page, select the site, and then select Unlock from the site page panel.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 71,
+      "where": "Governance controls: prose",
+      "type": "behaviour",
+      "claim": "Microsoft recommends avoiding overlapping scopes for policies of the same type.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/site-lifecycle-management",
+      "quote": "We recommend that policies of the same type don't have overlapping scopes.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 72,
+      "where": "Governance controls: prose",
+      "type": "behaviour",
+      "claim": "For overlapping policies of the same type, a notification within 30 days suppresses another notification while the site remains uncertified, with status Notified by another policy.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/site-lifecycle-management",
+      "quote": "If a notification was sent within the last 30 days from any policy of that type, and the site remains uncertified, no further notifications are sent and the policy execution report shows the site's status as \"Notified by another policy.\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 73,
+      "where": "Open questions: PowerShell support",
+      "type": "command",
+      "claim": "Microsoft has PowerShell support for creating and reporting on inactive files policies.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/archive/manage-inactive-files",
+      "quote": "New-SPOFileArchivePolicy -Name \"TenantInactiveFilesPreview\" ... Get-SPOFileArchivePolicyReport -PolicyId $policyId",
+      "severity": "minor",
+      "fix": "Add https://learn.microsoft.com/microsoft-365/archive/manage-inactive-files to sources for the statement that inactive files policies already have PowerShell creation and reporting support."
+    },
+    {
+      "n": 74,
+      "where": "Risk assessment: Data exposure",
+      "type": "applicability",
+      "claim": "Overshared access is reduced only when owners act on their review, despite the policy's archive enforcement action.",
+      "status": "contradicted",
+      "source": "https://learn.microsoft.com/microsoft-365/archive/archive-end-user",
+      "quote": "End users cannot directly access archived content. When a user tries to access archived content, they see a message indicating that either the site or the file is archived.",
+      "severity": "blocker",
+      "fix": "Remove the clause 'so overshared access is reduced only when owners act on what they review'. Retain the supported statement that the policy asks owners to review members, permissions and sharing and has read-only and archive enforcement actions."
+    },
+    {
+      "n": 75,
+      "where": "front matter: risk; rationale: risk",
+      "type": "consistency",
+      "claim": "Medium risk is justified by what happens only after an administrator opts into an enforcing policy.",
+      "status": "contradicted",
+      "source": "page",
+      "quote": "risk: \"medium\"; rationale: 'Left alone it changes nothing, but an Active policy ... locks business sites'; the scale defines low as 'nothing happens until an admin opts in'.",
+      "severity": "minor",
+      "fix": "Set risk to low and use the rationale: 'Low. Nothing changes until a SharePoint administrator creates an Active policy; an enforcing policy can then make unattested sites read-only or archive them.'"
+    },
+    {
+      "n": 76,
+      "where": "Governance guidance versus Governance controls",
+      "type": "consistency",
+      "claim": "The governance checklist's controls are all represented in the controls table.",
+      "status": "contradicted",
+      "source": "page",
+      "quote": "Checklist: 'with a budget', 'set up a custom sender domain', and 'Unlock' on 'Active sites'. The five rows cover policy mode, site scope, attestation configuration, Archive enablement and reactivation.",
+      "severity": "minor",
+      "fix": "The budget-setting, custom-sender-domain and read-only Unlock checklist steps have no corresponding control rows. Remove those configuration instructions from the checklist, retaining the already documented descriptions in the body; do not add rows in this correction."
+    },
+    {
+      "n": 77,
+      "where": "controls[4].note; Risk assessment: Change & support",
+      "type": "role",
+      "claim": "Only tenant admins can reactivate an archived site.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/request-site-attestations",
+      "quote": "Only tenant admins can reactivate an archived site.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 78,
+      "where": "Why it matters",
+      "type": "behaviour",
+      "claim": "Inactive site policies use detected activity, unlike attestation policies' explicit review.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/site-lifecycle-management",
+      "quote": "Unlike inactive site policies, which focus on detected activity, site attestation policies request an explicit review from designated site owners or site administrators.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 79,
+      "where": "Risk assessment: Data exposure; Governance guidance: After rollout",
+      "type": "behaviour",
+      "claim": "The detailed attestation report can be downloaded as a CSV.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/request-site-attestations",
+      "quote": "Select the Download detailed report option to download the report in CSV containing the following details for each of the sites identified due for attestation:",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 80,
+      "where": "Governance guidance: At rollout; Governance guidance: After rollout",
+      "type": "behaviour",
+      "claim": "Policy reporting identifies sites with no one to notify.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/request-site-attestations",
+      "quote": "The panel outlines the numbers of:\n- Sites to attest\n- Sites that didn't have anyone to notify",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 81,
+      "where": "Cost and licensing: Licence",
+      "type": "licensing",
+      "claim": "The attestation feature page points to the SharePoint Advanced Management prerequisites as its requirements.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/request-site-attestations",
+      "quote": "Requirements for a site attestation policy\n\nSee SharePoint Advanced Management prerequisites.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 82,
+      "where": "Risk assessment: Security & identity; Governance guidance: Before rollout",
+      "type": "behaviour",
+      "claim": "A custom sender domain can be configured for policy email customization.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/request-site-attestations",
+      "quote": "Sender | You must configure a custom domain in the Microsoft 365 admin center before you can use the email customization feature.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 83,
+      "where": "Governance controls: prose",
+      "type": "behaviour",
+      "claim": "Attestation scope, policy options and policy mode are configured within the policy-creation wizard.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/request-site-attestations",
+      "quote": "on the Set policy scope page ... On the Configure policy step, specify the following options: ... On the Finish step, specify whether to test your policy or activate it immediately.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 84,
+      "where": "Governance guidance: After rollout",
+      "type": "behaviour",
+      "claim": "Policy reporting identifies sites that remain unattested.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/request-site-attestations",
+      "quote": "The policy execution report lists unattested sites as unactioned by the site owner. You can download this report and filter out sites marked as unactioned.",
+      "severity": null,
+      "fix": null
+    }
+  ],
+  "precheck": {
+    "at": "2026-12-03T14:17:23.383Z",
+    "summary": {
+      "links": 8,
+      "unreachable": 0,
+      "uiPaths": 5,
+      "uiPathsWithMissingWords": 0,
+      "apiCalls": 1,
+      "apiCallsNotOnPage": 0,
+      "roadmapDrift": 0
+    },
+    "linkChecks": [
+      {
+        "url": "https://www.microsoft.com/microsoft-365/roadmap?id=494159",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/sharepoint/request-site-attestations",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/sharepoint/site-lifecycle-management",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/sharepoint/sharepoint-advanced-management-prerequisites",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/sharepoint/sharepoint-advanced-management-features-copilot-license",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoft-365/archive/archive-setup",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/powershell/module/microsoft.online.sharepoint.powershell/set-spositearchivestate",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/sharepoint/request-site-attestations#removing-sites-from-read-only-mode",
+        "ok": true,
+        "status": 200
+      }
+    ],
+    "controlChecks": [
+      {
+        "index": 0,
+        "side": "ui",
+        "governs": "Whether a site attestation policy only reports (Simulation) or sends requests and enforces (Active)",
+        "docs": "https://learn.microsoft.com/sharepoint/request-site-attestations",
+        "reachable": true,
+        "segments": [
+          "Policies",
+          "Site lifecycle management",
+          "Site attestation policies",
+          "Create a policy",
+          "Finish",
+          "Policy mode"
+        ],
+        "missing": []
+      },
+      {
+        "index": 1,
+        "side": "ui",
+        "governs": "Which sites a policy asks to be attested, and which are excluded",
+        "docs": "https://learn.microsoft.com/sharepoint/request-site-attestations",
+        "reachable": true,
+        "segments": [
+          "Policies",
+          "Site lifecycle management",
+          "Site attestation policies",
+          "Create a policy",
+          "Set policy scope"
+        ],
+        "missing": []
+      },
+      {
+        "index": 2,
+        "side": "ui",
+        "governs": "Attestation frequency, who attests, excluded recipients and the action on unattested sites",
+        "docs": "https://learn.microsoft.com/sharepoint/request-site-attestations",
+        "reachable": true,
+        "segments": [
+          "Policies",
+          "Site lifecycle management",
+          "Site attestation policies",
+          "Create a policy",
+          "Configure policy"
+        ],
+        "missing": []
+      },
+      {
+        "index": 3,
+        "side": "ui",
+        "governs": "Whether Microsoft 365 Archive is turned on, which the archive action depends on",
+        "docs": "https://learn.microsoft.com/microsoft-365/archive/archive-setup",
+        "reachable": true,
+        "segments": [
+          "Billing",
+          "Pay-as-you-go",
+          "Services",
+          "Microsoft 365 Archive",
+          "Connect a policy",
+          "Connection status"
+        ],
+        "missing": []
+      },
+      {
+        "index": 4,
+        "side": "ui",
+        "governs": "Reactivating a site that the policy archived",
+        "docs": "https://learn.microsoft.com/sharepoint/request-site-attestations",
+        "reachable": true,
+        "segments": [
+          "Sites",
+          "Archived sites",
+          "Reactivate"
+        ],
+        "missing": []
+      },
+      {
+        "index": 4,
+        "side": "api",
+        "governs": "Reactivating a site that the policy archived",
+        "docs": "https://learn.microsoft.com/powershell/module/microsoft.online.sharepoint.powershell/set-spositearchivestate",
+        "reachable": true,
+        "token": "Set-SPOSiteArchiveState",
+        "found": true
+      }
+    ],
+    "roadmapDrift": []
+  },
+  "history": []
+}

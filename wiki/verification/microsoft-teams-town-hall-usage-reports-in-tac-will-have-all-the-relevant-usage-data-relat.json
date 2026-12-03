@@ -1,0 +1,903 @@
+{
+  "slug": "microsoft-teams-town-hall-usage-reports-in-tac-will-have-all-the-relevant-usage-data-relat",
+  "roadmapId": 486706,
+  "title": "Microsoft Teams: fuller town hall usage data in the Teams admin center usage reports",
+  "status": "held",
+  "date": "2026-12-03",
+  "version": 1,
+  "model": "gpt-6.1-sol",
+  "engine": "copilot",
+  "attempts": 1,
+  "standard": "8d9ea11d6387",
+  "writerStandard": "09a7e0bf2292",
+  "verifierVerdict": "hold",
+  "notes": [],
+  "hold": {
+    "reason": "failed",
+    "since": "2026-12-03",
+    "reasons": [
+      "3 blocking findings (claims 49, 53, 58)"
+    ]
+  },
+  "counts": {
+    "claims": 70,
+    "confirmed": 64,
+    "unconfirmed": 3,
+    "contradicted": 3,
+    "blocker": 3,
+    "major": 2,
+    "minor": 2
+  },
+  "summary": "Hold: the capacity-pack requirement omits Microsoft's exception for unexpired legacy Teams Premium licences. The page also overstates which reporting roles can see names and asserts that no report switch exists without documentation establishing that.",
+  "claims": [
+    {
+      "n": 1,
+      "where": "What's changing, first paragraph",
+      "type": "record",
+      "claim": "Some per-town-hall columns and data were missing when town hall was released.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "When Town hall was released, there were some columns/data related to each Town hall event that were missing in the TAC usage reports for IT Admins.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 2,
+      "where": "title; summary; What's changing; rationales",
+      "type": "record",
+      "claim": "Microsoft is adding the relevant missing town hall usage data to the Teams admin center reports for administrators.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Now all the relevant usage related data are added to the town hall usage reports available in the TAC portal for Admins.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 3,
+      "where": "front matter: status; What's changing",
+      "type": "record",
+      "claim": "The roadmap status is Rolling out.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"status\": \"Rolling out\", \"statusKey\": \"rolling-out\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 4,
+      "where": "front matter: releasePhase; What's changing",
+      "type": "record",
+      "claim": "The release phase is General Availability.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"releasePhase\": [\"General Availability\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 5,
+      "where": "front matter: clouds; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap lists Worldwide (Standard Multi-Tenant).",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 6,
+      "where": "front matter: platforms; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap platform is Web.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"platforms\": [\"Web\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 7,
+      "where": "front matter: targetDate; What's changing",
+      "type": "record",
+      "claim": "The roadmap target is June CY2025, which has passed as of this run.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"targetDate\": \"June CY2025\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 8,
+      "where": "front matter: previewDate",
+      "type": "record",
+      "claim": "The roadmap publishes no preview date.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"previewDate\": null",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 9,
+      "where": "front matter: roadmapModified; What's changing",
+      "type": "record",
+      "claim": "The roadmap record was last modified in June 2025.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"modified\": \"2025-06-03T23:15:26\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 10,
+      "where": "front matter: defaultState; summary; Why it matters",
+      "type": "default",
+      "claim": "The change adds data to existing administrator reports without an administrator having to enable the additional data.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Now all the relevant usage related data are added to the town hall usage reports available in the TAC portal for Admins.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 11,
+      "where": "front matter: licensing.model; Cost and licensing; rationale: cost",
+      "type": "licensing",
+      "claim": "The licensing model is unknown because no licence specific to the admin report is published.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/office365/servicedescriptions/teams-service-description",
+      "quote": "Microsoft Teams can be licensed as part of qualifying Microsoft 365 offerings or as a standalone SKU.",
+      "severity": "minor",
+      "fix": "Set licensing.model to included under the standard's rule for a new option inside a licensed product. Use: 'Teams is licensed as part of qualifying Microsoft 365 offerings or as a standalone SKU; no licence specific to this admin report is published.' Cite https://learn.microsoft.com/office365/servicedescriptions/teams-service-description. Retain the low cost rating and the uncertainty about report-specific pricing."
+    },
+    {
+      "n": 12,
+      "where": "front matter: licensing.notes; Cost and licensing",
+      "type": "absence",
+      "claim": "The Teams events usage report page names no licence requirement for the report.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Teams events usage report license pricing meter export report enable disable switch town hall 486706 columns' and '\"Teams events usage report\" \"license\" \"price\"'. Opened the full events usage report, reporting reference, events licensing and Teams service description pages.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 13,
+      "where": "front matter: licensing.notes; Cost and licensing",
+      "type": "absence",
+      "claim": "The events licensing overview lists organiser capabilities by licence without listing the admin usage report.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: '\"Teams events usage report\" \"license\" \"price\"'. Opened the full Teams events licensing overview and compared its foundational and advanced feature tables with the admin report page; no admin usage report entitlement is listed.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 14,
+      "where": "controls[0].ui; rendered Governance controls",
+      "type": "admin-path",
+      "claim": "The concealment setting is at Microsoft 365 admin center > Settings > Org Settings > Services > Reports > Display concealed user, group, and site names in all reports.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/teams-analytics-and-reports/teams-reporting-reference",
+      "quote": "In Microsoft 365 admin center, go to the Settings > Org Settings, and under Services tab, choose Reports. Select Reports, and then choose to Display concealed user, group, and site names in all reports.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 15,
+      "where": "controls[0].api; rendered Governance controls",
+      "type": "command",
+      "claim": "PATCH /v1.0/admin/reportSettings updates the tenant reporting setting.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/api/adminreportsettings-update",
+      "quote": "Update tenant-level settings for Microsoft 365 reports. PATCH https://graph.microsoft.com/v1.0/admin/reportSettings",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 16,
+      "where": "controls[0].note; Governance controls",
+      "type": "role",
+      "claim": "Changing the concealed-names setting in the UI requires Global administrator.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/teams-analytics-and-reports/teams-reporting-reference",
+      "quote": "To make the identifiable information in usage reports anonymous, you have to be a Global administrator.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 17,
+      "where": "controls[0].note; controls[0].governs",
+      "type": "behaviour",
+      "claim": "The Graph request body property displayConcealedNames controls whether reports conceal user information.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/api/adminreportsettings-update",
+      "quote": "displayConcealedNames | Boolean | If set to true, all reports conceal user information such as usernames, groups, and sites. If false, all reports show identifiable information.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 18,
+      "where": "controls[0].note; Risk assessment: Data exposure; Open questions",
+      "type": "behaviour",
+      "claim": "The reporting reference's concealment note names the user activity, device usage and Teams usage reports.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/teams-analytics-and-reports/teams-reporting-reference",
+      "quote": "Enabling this setting de-identifies user, group, and site name information in the Teams user activity report, Teams device usage report, and Teams usage report.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 19,
+      "where": "controls[0].note; Risk assessment: Data exposure; Open questions",
+      "type": "absence",
+      "claim": "Whether concealed names specifically affect the events usage report is not documented.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Teams events usage report conceal organizer names displayConcealedNames anonymize'. Read the reporting reference, events report, Graph update reference and Microsoft 365 usage overview excerpt; the latter says only some Teams admin center reports follow the setting.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 20,
+      "where": "controls[0].scope; Risk assessment: Data exposure; Governance controls",
+      "type": "applicability",
+      "claim": "The tenant concealment setting is described as applying to usage reports in both the Microsoft 365 and Teams admin centers.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/teams-analytics-and-reports/teams-reporting-reference",
+      "quote": "This setting gets applied both to the usage reports in Microsoft 365 admin center as well as Teams admin center.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 21,
+      "where": "Governance controls, closing paragraph",
+      "type": "applicability",
+      "claim": "The setting also applies to Microsoft 365 usage reports in Microsoft Graph and Power BI.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/teams-analytics-and-reports/teams-reporting-reference",
+      "quote": "This setting also applies to Microsoft 365 usage reports in Microsoft 365 admin center, Microsoft Graph, and Power BI.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 22,
+      "where": "controls[1].ui; rendered Governance controls",
+      "type": "admin-path",
+      "claim": "The town hall creation control is at Teams admin center > Meetings > Events policies > policy > Events optimized for a large audience.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/set-up-events",
+      "quote": "go to Meetings > Events policies. Select an existing policy or create a new one. ... For events optimized for large audiences, such as town halls, turn the Events optimized for a large audience toggle On or Off.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 23,
+      "where": "controls[1].api; rendered Governance controls",
+      "type": "command",
+      "claim": "Set-CsTeamsEventsPolicy -Identity <policy name> -AllowTownhalls Disabled prevents organisers with the policy from creating events optimised for large audiences.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/set-up-events",
+      "quote": "To prevent organizers with this policy from creating events optimized for large audiences, run the following command: Set-CsTeamsEventsPolicy -Identity <policy name> -AllowTownhalls Disabled",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 24,
+      "where": "controls[1].governs, scope and note; Governance guidance: After rollout",
+      "type": "applicability",
+      "claim": "The Events optimized for a large audience control governs which users with the policy can create town halls.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/set-up-events",
+      "quote": "Events optimized for a large audience (On,Off) | -AllowTownhalls (Enabled,Disabled) | Controls whether users with this policy can create events optimized for large audiences, such as town halls.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 25,
+      "where": "controls[1].note; Governance controls",
+      "type": "applicability",
+      "claim": "The Events policies row is a control over event creation rather than the usage report's content.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/set-up-events",
+      "quote": "Use the Teams admin center or PowerShell to manage who can schedule and run events in your organization. The following table lists the Teams events policy settings that control this behavior.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 26,
+      "where": "What's changing; Why it matters; Scope: Events covered",
+      "type": "behaviour",
+      "claim": "The Teams events usage report provides an organisation-wide activity overview of events created in the organisation.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/teams-analytics-and-reports/teams-events-usage-report",
+      "quote": "The Teams events usage report in the Microsoft Teams admin center provides an activity overview of events created in your organization.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 27,
+      "where": "What's changing; Scope: Where",
+      "type": "admin-path",
+      "claim": "The report is reached through Teams admin center > Analytics & reports > Usage reports > View reports > Teams events usage reports.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/teams-analytics-and-reports/teams-events-usage-report",
+      "quote": "In the left navigation of the Teams admin center, go to Analytics & reports > Usage reports. On the View reports tab, under Report, select Teams events usage reports.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 28,
+      "where": "What's changing, report columns",
+      "type": "behaviour",
+      "claim": "The report includes an Event ID column.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/teams-analytics-and-reports/teams-events-usage-report",
+      "quote": "Event ID is the unique ID of the event.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 29,
+      "where": "What's changing, report columns",
+      "type": "behaviour",
+      "claim": "The report includes an Event Title column.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/teams-analytics-and-reports/teams-events-usage-report",
+      "quote": "Event Title is the name that the organizer created for the event.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 30,
+      "where": "What's changing, report columns",
+      "type": "behaviour",
+      "claim": "The report includes a Status column.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/teams-analytics-and-reports/teams-events-usage-report",
+      "quote": "Status shows whether the event is scheduled or completed .",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 31,
+      "where": "What's changing, report columns",
+      "type": "behaviour",
+      "claim": "The report includes Start Time (UTC).",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/teams-analytics-and-reports/teams-events-usage-report",
+      "quote": "Start Time (UTC) refers to the start date and time of the event.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 32,
+      "where": "What's changing, report columns",
+      "type": "behaviour",
+      "claim": "The report includes End Time (UTC).",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/teams-analytics-and-reports/teams-events-usage-report",
+      "quote": "End Time (UTC) refers to the end date and time of the event.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 33,
+      "where": "What's changing; Why it matters; Risk assessment; Governance guidance",
+      "type": "behaviour",
+      "claim": "The Organizer column identifies the event organiser by name.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/teams-analytics-and-reports/teams-events-usage-report",
+      "quote": "Organizer is the name of the organizer.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 34,
+      "where": "What's changing; Why it matters; Risk assessment: Data exposure",
+      "type": "behaviour",
+      "claim": "The Co-Organizers column identifies event co-organisers by name.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/teams-analytics-and-reports/teams-events-usage-report",
+      "quote": "Co-Organizers is the name of the event co-organizers.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 35,
+      "where": "What's changing; Why it matters; Risk assessment; Governance guidance",
+      "type": "behaviour",
+      "claim": "The Presenters column identifies event presenters by name.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/teams-analytics-and-reports/teams-events-usage-report",
+      "quote": "Presenters is the name of the event presenters.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 36,
+      "where": "What's changing, report columns",
+      "type": "behaviour",
+      "claim": "The report includes Event Access Type.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/teams-analytics-and-reports/teams-events-usage-report",
+      "quote": "Event Access Type specifies whether event access was in org or public.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 37,
+      "where": "What's changing; Why it matters; Risk assessment: Data exposure",
+      "type": "behaviour",
+      "claim": "The report includes per-event Total Attendees.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/teams-analytics-and-reports/teams-events-usage-report",
+      "quote": "Total Attendees is the unique number of users that attended the event.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 38,
+      "where": "What's changing, report columns",
+      "type": "behaviour",
+      "claim": "The report includes Registration Enabled.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/teams-analytics-and-reports/teams-events-usage-report",
+      "quote": "Registration Enabled indicates whether registration was enabled for the event.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 39,
+      "where": "What's changing, report columns",
+      "type": "behaviour",
+      "claim": "The report includes Discoverable.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/teams-analytics-and-reports/teams-events-usage-report",
+      "quote": "Discoverable indicates whether the event was discoverable.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 40,
+      "where": "What's changing; Why it matters",
+      "type": "behaviour",
+      "claim": "The Recording column shows whether the event was recorded.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/teams-analytics-and-reports/teams-events-usage-report",
+      "quote": "Recording shows whether the event was recorded irrespective of the organizer's settings.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 41,
+      "where": "What's changing; Risk assessment: Data exposure",
+      "type": "behaviour",
+      "claim": "The report includes Recording views for the event recording.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/teams-analytics-and-reports/teams-events-usage-report",
+      "quote": "Recording views is the total number of views for the recording.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 42,
+      "where": "What's changing, report columns",
+      "type": "behaviour",
+      "claim": "The RTMP column indicates whether an external application or device produced the event.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/teams-analytics-and-reports/teams-events-usage-report",
+      "quote": "RTMP shows whether RTMP was On or Off for the event. When On, the organizer used an external application or device to produce the event.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 43,
+      "where": "What's changing; Governance guidance: After rollout",
+      "type": "behaviour",
+      "claim": "The report shows up to 100 events matching the query criteria.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/teams-analytics-and-reports/teams-events-usage-report",
+      "quote": "The report shows up to 100 events that match the current report criteria. To see more events, apply date filters to reduce the list size.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 44,
+      "where": "What's changing, column visibility",
+      "type": "behaviour",
+      "claim": "Visibility of Recording, Recording views, Total Attendees and RTMP requires that the event has started.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/teams-analytics-and-reports/teams-events-usage-report",
+      "quote": "Visibility of specific report columns—including Recording, Recording Views, Total Attendees, and RTMP—is subject to the following criteria: The event must have started.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 45,
+      "where": "What's changing; Risk assessment: Change & support",
+      "type": "behaviour",
+      "claim": "Those columns require at least three participants.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/teams-analytics-and-reports/teams-events-usage-report",
+      "quote": "There must be a minimum of three participants (that is, participant count ≥ 3).",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 46,
+      "where": "What's changing; Risk assessment: Change & support",
+      "type": "behaviour",
+      "claim": "Those columns require an event duration of at least 900 seconds, or 15 minutes.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/teams-analytics-and-reports/teams-events-usage-report",
+      "quote": "The event must run for at least 900 seconds (15 minutes).",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 47,
+      "where": "What's changing; Risk assessment: Change & support; Governance guidance: At rollout",
+      "type": "behaviour",
+      "claim": "Those columns can take up to 28 hours after the event ends to appear.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/teams-analytics-and-reports/teams-events-usage-report",
+      "quote": "These columns might take up to 28 hours after the event ends to appear in the usage report.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 48,
+      "where": "What's changing; Open questions, first bullet",
+      "type": "absence",
+      "claim": "Learn does not identify which listed columns this particular roadmap item added.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: '\"486706\" \"columns\"' and 'Teams events usage report license pricing meter export report enable disable switch town hall 486706 columns'. Read the full events report and reporting reference; neither attributes individual columns to this roadmap item.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 49,
+      "where": "Governance controls: 'The report itself has no switch'",
+      "type": "absence",
+      "claim": "The report itself has no switch.",
+      "status": "unsupported",
+      "source": null,
+      "quote": "Searched: '\"Teams events usage report\" \"enable\" \"disable\"' and '\"Teams events usage report\" \"PowerShell\" \"disable\"'. Read events usage report, reporting reference and events policy documentation; none establishes that no switch exists.",
+      "severity": "blocker",
+      "fix": "Replace 'The report itself has no switch: it is read by any administrator whose role opens Teams admin center reports.' with 'No report-specific enable or disable switch is documented in the sources checked as of December 2026.' The search supports an absence of documentation, not the categorical absence of a control."
+    },
+    {
+      "n": 50,
+      "where": "Why it matters, first paragraph",
+      "type": "date",
+      "claim": "Teams live events retired on June 30, 2026.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/teams-analytics-and-reports/teams-live-event-usage-report",
+      "quote": "Teams live events retired on June 30, 2026. Events scheduled before June 30, 2026 are supported through February 28, 2027.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 51,
+      "where": "Why it matters, first paragraph",
+      "type": "behaviour",
+      "claim": "The live event usage report provided event-level figures for live events.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/teams-analytics-and-reports/teams-live-event-usage-report",
+      "quote": "As an admin, you can view usage information, including event status, start time, views, and production type for each event.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 52,
+      "where": "Why it matters, first paragraph",
+      "type": "behaviour",
+      "claim": "Organisers' attendance reports cover events they create.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/events-licensing",
+      "quote": "Attendance reports | Organizers can view and download the attendance report for events they create.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 53,
+      "where": "Why it matters: 'whoever holds a role that opens it'; Governance controls",
+      "type": "role",
+      "claim": "Every administrator with a role that opens the report sees who runs every event in the tenant.",
+      "status": "contradicted",
+      "source": "https://learn.microsoft.com/microsoftteams/teams-analytics-and-reports/teams-reporting-reference",
+      "quote": "To access the reports, you must be assigned one of the following roles: Teams or Skype for Business administrator. Global reader (only tenant-level aggregate and no per-user or team data).",
+      "severity": "blocker",
+      "fix": "Replace 'so whoever holds a role that opens it sees who runs every event in the tenant' with 'so review access held by Teams administrators; Global readers are restricted to tenant-level aggregate data, with no per-user or team data.' Remove the equivalent universal-access wording in Governance controls. Do not equate opening reporting with unrestricted access to names."
+    },
+    {
+      "n": 54,
+      "where": "Risk assessment: Security & identity; Scope; Governance controls",
+      "type": "role",
+      "claim": "The reporting reference names Teams or Skype for Business administrator as a reporting access role.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/teams-analytics-and-reports/teams-reporting-reference",
+      "quote": "To access the reports, you must be assigned one of the following roles: Teams or Skype for Business administrator.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 55,
+      "where": "Risk assessment: Security & identity; Scope; Governance controls",
+      "type": "role",
+      "claim": "Global reader reporting access is limited to tenant-level aggregate data, without per-user or team data.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/teams-analytics-and-reports/teams-reporting-reference",
+      "quote": "Global reader (only tenant-level aggregate and no per-user or team data).",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 56,
+      "where": "Risk assessment: Autonomy & actions",
+      "type": "behaviour",
+      "claim": "The report is read-only and takes no action on events or recordings.",
+      "status": "unsupported",
+      "source": null,
+      "quote": "Searched: '\"Teams events usage report\" \"read-only\" \"export\"'. Read the full events report and reporting reference; they document viewing information, not an explicit read-only or no-actions guarantee.",
+      "severity": "major",
+      "fix": "Replace 'No change: the report is read-only and takes no action on events or recordings.' with 'Microsoft documents the report as a way for administrators to view event usage information.'"
+    },
+    {
+      "n": 57,
+      "where": "Cost and licensing: Meter; rationale: cost",
+      "type": "absence",
+      "claim": "No meter is documented specifically for this report as of December 2026.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: '\"Teams events usage report\" \"meter\"' and '\"Teams events usage report\" \"license\" \"price\"'. Opened events usage report, reporting reference, events licensing and Teams service description; none publishes a report-specific billing meter.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 58,
+      "where": "Cost and licensing: Indirect costs",
+      "type": "licensing",
+      "claim": "Town halls with engagement for more than 3,000 attendees require Attendee Capacity Pack add-on licences without exception.",
+      "status": "contradicted",
+      "source": "https://learn.microsoft.com/microsoftteams/events-licensing",
+      "quote": "Organizers with an active Teams Premium license purchased before April 1, 2026, can continue to host events for up to 100,000 attendees until their current Teams Premium term ends.",
+      "severity": "blocker",
+      "fix": "Replace the capacity-pack sentence with: 'Events with engagement for more than 3,000 attendees require Attendee Capacity Pack add-on licences, except that organisers with an active Teams Premium licence purchased before April 1, 2026 can continue hosting events for up to 100,000 attendees until their current term ends; this concerns running events, not reporting on them.' Source: https://learn.microsoft.com/microsoftteams/events-licensing."
+    },
+    {
+      "n": 59,
+      "where": "Scope: Where",
+      "type": "behaviour",
+      "claim": "A predefined 7-day report date range is available.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/teams-analytics-and-reports/teams-events-usage-report",
+      "quote": "Under Date range, select a predefined range of 7 days or 28 days, or set a custom range.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 60,
+      "where": "Scope: Where; Governance guidance: At rollout",
+      "type": "behaviour",
+      "claim": "A predefined 28-day report date range is available.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/teams-analytics-and-reports/teams-events-usage-report",
+      "quote": "Under Date range, select a predefined range of 7 days or 28 days, or set a custom range.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 61,
+      "where": "Scope: Where; Governance guidance: After rollout",
+      "type": "behaviour",
+      "claim": "A custom date range can show data up to 90 days before and after the current date.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/teams-analytics-and-reports/teams-events-usage-report",
+      "quote": "You can set a range to show data up to 90 days before and after the current date.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 62,
+      "where": "Scope: Where",
+      "type": "behaviour",
+      "claim": "The report can be filtered by participant.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/teams-analytics-and-reports/teams-events-usage-report",
+      "quote": "Under Search by participant (optional), search for and choose a specific person.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 63,
+      "where": "Scope: Where",
+      "type": "behaviour",
+      "claim": "The report can be filtered by the participant's role.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/teams-analytics-and-reports/teams-events-usage-report",
+      "quote": "Under Role of participant, specify whether that person is an organizer or co-organizer, presenter, or attendee.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 64,
+      "where": "Scope: Clouds",
+      "type": "availability",
+      "claim": "The Learn reporting reference lists the Teams events usage report as available in Public.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/teams-analytics-and-reports/teams-reporting-reference",
+      "quote": "Report | Public | GCC | GCCH | DoD ... Teams events usage report | Yes | No | No | No",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 65,
+      "where": "Scope: Clouds",
+      "type": "availability",
+      "claim": "The Learn reporting reference lists the Teams events usage report as unavailable in GCC.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/teams-analytics-and-reports/teams-reporting-reference",
+      "quote": "Report | Public | GCC | GCCH | DoD ... Teams events usage report | Yes | No | No | No",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 66,
+      "where": "Scope: Clouds",
+      "type": "availability",
+      "claim": "The Learn reporting reference lists the Teams events usage report as unavailable in GCC High.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/teams-analytics-and-reports/teams-reporting-reference",
+      "quote": "Report | Public | GCC | GCCH | DoD ... Teams events usage report | Yes | No | No | No",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 67,
+      "where": "Scope: Clouds",
+      "type": "availability",
+      "claim": "The Learn reporting reference lists the Teams events usage report as unavailable in DoD.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/teams-analytics-and-reports/teams-reporting-reference",
+      "quote": "Report | Public | GCC | GCCH | DoD ... Teams events usage report | Yes | No | No | No",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 68,
+      "where": "Scope: Events covered; Open questions",
+      "type": "absence",
+      "claim": "The report documentation does not explain how a town hall row is distinguished from a webinar row.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: '\"Teams events usage report\" \"town halls\" \"webinars\"' and 'Teams events usage report Microsoft Graph export API town hall webinar distinguish'. Read the report and reporting reference; event planning results explain event policies, not report-row classification.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 69,
+      "where": "Cost and licensing: Indirect costs; Governance guidance: After rollout",
+      "type": "behaviour",
+      "claim": "Administrators can export this events usage report to preserve history.",
+      "status": "unsupported",
+      "source": null,
+      "quote": "Searched: '\"Teams events usage report\" \"export\"', '\"Teams events usage report\" \"read-only\" \"export\"', and Graph export query. Read the report and reporting reference; export instructions found concern other reports, not this report.",
+      "severity": "major",
+      "fix": "Remove 'and export' from the indirect-cost sentence. Replace the final After rollout bullet with 'If you need history, confirm how to retain the figures: the report shows up to 100 events per query and ranges up to 90 days either side of the current date.' Do not promise an export operation that these sources do not document."
+    },
+    {
+      "n": 70,
+      "where": "Governance guidance: Before rollout; Governance controls",
+      "type": "consistency",
+      "claim": "The checklist asks readers to review Teams administrator role membership, but the controls table has no corresponding role-membership control.",
+      "status": "contradicted",
+      "source": "page",
+      "quote": "Before rollout: 'Check who holds the Teams administrator role'. The controls table lists only report-name concealment and Events optimized for a large audience.",
+      "severity": "minor",
+      "fix": "The first Before rollout step's role-membership review has no control row. This is the checklist/table coverage mismatch; do not add an unverified role-management path or command as part of this correction."
+    }
+  ],
+  "precheck": {
+    "at": "2026-12-03T14:17:19.470Z",
+    "summary": {
+      "links": 7,
+      "unreachable": 0,
+      "uiPaths": 2,
+      "uiPathsWithMissingWords": 0,
+      "apiCalls": 2,
+      "apiCallsNotOnPage": 0,
+      "roadmapDrift": 0
+    },
+    "linkChecks": [
+      {
+        "url": "https://learn.microsoft.com/microsoftteams/teams-analytics-and-reports/teams-events-usage-report",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoftteams/teams-analytics-and-reports/teams-reporting-reference",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoftteams/events-licensing",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoftteams/teams-analytics-and-reports/teams-live-event-usage-report",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://www.microsoft.com/microsoft-365/roadmap?id=486706",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/graph/api/adminreportsettings-update",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoftteams/set-up-events",
+        "ok": true,
+        "status": 200
+      }
+    ],
+    "controlChecks": [
+      {
+        "index": 0,
+        "side": "ui",
+        "governs": "Whether user names are concealed in usage reports across the tenant",
+        "docs": "https://learn.microsoft.com/microsoftteams/teams-analytics-and-reports/teams-reporting-reference",
+        "reachable": true,
+        "segments": [
+          "Settings",
+          "Org Settings",
+          "Services",
+          "Reports",
+          "Display concealed user, group, and site names in all reports"
+        ],
+        "missing": []
+      },
+      {
+        "index": 0,
+        "side": "api",
+        "governs": "Whether user names are concealed in usage reports across the tenant",
+        "docs": "https://learn.microsoft.com/graph/api/adminreportsettings-update",
+        "reachable": true,
+        "token": "/v1.0/admin/reportSettings",
+        "found": true
+      },
+      {
+        "index": 1,
+        "side": "ui",
+        "governs": "Whether organisers can create events optimised for a large audience (town halls)",
+        "docs": "https://learn.microsoft.com/microsoftteams/set-up-events",
+        "reachable": true,
+        "segments": [
+          "Meetings",
+          "Events policies",
+          "Events optimized for a large audience"
+        ],
+        "missing": []
+      },
+      {
+        "index": 1,
+        "side": "api",
+        "governs": "Whether organisers can create events optimised for a large audience (town halls)",
+        "docs": "https://learn.microsoft.com/microsoftteams/set-up-events",
+        "reachable": true,
+        "token": "Set-CsTeamsEventsPolicy",
+        "found": true
+      }
+    ],
+    "roadmapDrift": []
+  },
+  "history": []
+}

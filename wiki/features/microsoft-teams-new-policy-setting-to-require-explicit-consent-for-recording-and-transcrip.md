@@ -40,6 +40,9 @@ sources:
   - title: "Introduction to Teams recording"
     url: "https://learn.microsoft.com/microsoftteams/teams-recording-policy"
     kind: "learn"
+  - title: "Overview- Recording and transcription for Teams meetings, events, and calls"
+    url: "https://learn.microsoft.com/microsoftteams/recording-transcription-overview"
+    kind: "learn"
   - title: "Whether meetings, group calls and audio conferencing require participant consent (existing meeting policy control) (PowerShell)"
     url: "https://learn.microsoft.com/microsoftteams/meeting-recording"
     kind: "learn"
@@ -107,19 +110,23 @@ changes:
     note: "Corrected: replaced the claim that the feature takes no action beyond muting and prompting with Learn's description of the mute, camera and content-sharing changes and the consent audit record."
   - date: "2026-12-03"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 54 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 3
+  - date: "2026-12-03"
+    note: "Corrected the Global calling policy scope: it applies to users without a custom calling policy, not to everyone, per Learn's recording and transcription overview."
+  - date: "2026-12-03"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 55 statements confirmed"
+version: 4
 verification:
-  status: "held"
+  status: "verified"
   date: "2026-12-03"
-  version: 3
+  version: 4
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 54
-  confirmed: 53
+  claims: 55
+  confirmed: 55
   unconfirmed: 0
-  contradicted: 1
-  attempts: 3
-  hash: "5a9ed78f239a1e4aa8504ca56cdcf01d"
+  contradicted: 0
+  attempts: 0
+  hash: "44f45869c98ef163ecf3b0056ace0b3f"
 ---
 
 ## What's changing
@@ -175,7 +182,7 @@ If nobody acts, the setting stays at its documented default of Disabled and 1:1 
 ## Governance guidance
 
 ### Before rollout
-- Decide with legal and compliance whether 1:1 calls need recorded consent, and for which users: everyone through the Global calling policy, or a custom calling policy for roles such as HR.
+- Decide with legal and compliance whether 1:1 calls need recorded consent, and for which users: users without a custom calling policy through the Global calling policy, or a custom calling policy for roles such as HR.
 - Check the **Cloud recording for calling** and **Transcription** settings in each calling policy, and the meeting policy's **Require participant agreement for recording and transcription** setting, so that calls and meetings behave the same way.
 - Update Teams Phone devices used for 1:1 calls to the latest application version, as Learn requires.
 - Brief the helpdesk on the mute, the Yes or No prompt, and the view-only state that follows a No.
@@ -215,10 +222,4 @@ The calling policy setting covers 1:1 VoIP and PSTN calls; group calls and audio
 risk: Low. The setting is a new control whose documented default is Disabled, so 1:1 call recording and transcription carry on as today until an admin turns it on.
 cost: Low. It is a Teams calling policy setting; Microsoft Learn names no add-on licence or meter for it. The cost is admin time, user communication and helpdesk questions.
 impact: Low. Nobody notices until an admin enables it; then people called by users with that policy are muted until they agree when recording or transcription starts.
--->
-
-<!-- verifier-findings (2026-12-03, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] Governance guidance: Before rollout, first bullet / applicability: Setting the Global calling policy applies the consent requirement to everyone. | Found: When you make changes to the Global policy, they apply to everyone in your organization, except for users with an assigned custom meeting or calling policy. | Fix: Replace 'everyone through the Global calling policy' with 'users without a custom calling policy through the Global calling policy'. Cite https://learn.microsoft.com/microsoftteams/recording-transcription-overview for that scope. | Source: https://learn.microsoft.com/microsoftteams/recording-transcription-overview
 -->

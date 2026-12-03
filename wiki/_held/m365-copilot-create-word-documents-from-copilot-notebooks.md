@@ -43,6 +43,9 @@ sources:
   - title: "Use Microsoft Purview to manage data security & compliance for Microsoft 365 Copilot & Microsoft 365 Copilot Chat"
     url: "https://learn.microsoft.com/purview/ai-m365-copilot"
     kind: "learn"
+  - title: "Intro to file collaboration in Microsoft 365, powered by SharePoint"
+    url: "https://learn.microsoft.com/sharepoint/intro-to-file-collaboration"
+    kind: "learn"
   - title: "Microsoft 365 Roadmap item 558934"
     url: "https://www.microsoft.com/microsoft-365/roadmap?id=558934"
     kind: "roadmap"
@@ -77,19 +80,23 @@ changes:
     note: "New briefing: Word documents drafted from Copilot Notebooks, the Notebooks Cloud Policy setting and its Graph route, and the open labelling and storage questions."
   - date: "2026-12-03"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 52 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 1
+  - date: "2026-12-03"
+    note: "Corrected the sensitivity-label statements: the release notes say Copilot-generated files receive the highest label in their source data, with a notification if no label can be applied."
+  - date: "2026-12-03"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 2 of 54 statements contradicted, 0 unconfirmed; taken offline until corrected"
+version: 2
 verification:
   status: "held"
   date: "2026-12-03"
-  version: 1
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 52
-  confirmed: 51
+  claims: 54
+  confirmed: 52
   unconfirmed: 0
-  contradicted: 1
-  attempts: 1
-  hash: "9d1c1091800ab81d2099e4877bfc1e39"
+  contradicted: 2
+  attempts: 2
+  hash: "c0a5223741d918e62be906d9a30cb39c"
 ---
 
 ## What's changing
@@ -102,7 +109,7 @@ The roadmap item is marked Launched, with a preview date of March CY2026 and a t
 
 ## Why it matters
 
-The option turns material a user has gathered in a notebook into an ordinary Word file, which can then be shared and stored like any other document, apart from the notebook. The governance question is less whether users may do this, since it is part of Notebooks, than what protection the new file carries. Microsoft's release notes say that when files are generated with Microsoft 365 Copilot, sensitivity labels are applied based on the highest label detected in the source data; the Purview page for Copilot lists label inheritance for Copilot in Word, PowerPoint and Outlook and does not name Notebooks. Test this before telling users they can rely on it.
+The option turns material a user has gathered in a notebook into an ordinary Word file, which can then be shared and stored like any other document, apart from the notebook. The governance question is less whether users may do this, since it is part of Notebooks, than what protection the new file carries. Microsoft's release notes say files generated with Microsoft 365 Copilot automatically receive the highest sensitivity label detected in their source data. If Copilot cannot apply a label, users receive a notification. Test the generated document's label before sharing. The Purview page for Copilot lists label inheritance for Copilot in Word, PowerPoint and Outlook.
 
 If nobody acts, users who can use Copilot Notebooks get the option and choose whether to use it: the Notebooks Cloud Policy setting leaves Notebooks available when it is not configured, and Microsoft documents no separate switch for creating documents.
 
@@ -110,7 +117,7 @@ If nobody acts, users who can use Copilot Notebooks get the option and choose wh
 
 **Data exposure**
 - The draft copies notebook content and references into a new Word file. Microsoft has not documented where it is saved, so check in a pilot before deciding whether your OneDrive and SharePoint retention and sharing settings cover it.
-- Label inheritance for this path is in doubt: the release notes describe labels applied from the highest label in the source data for files generated with Microsoft 365 Copilot, while the Purview page names Copilot in Word, PowerPoint and Outlook. An unlabelled draft built from labelled references would lose the source's protection.
+- Microsoft's release notes say files generated with Microsoft 365 Copilot automatically receive the highest sensitivity label detected in their source data. If Copilot cannot apply a label, users receive a notification. Test the generated document's label before sharing.
 
 **Security & identity**
 - No new identity model is described. Conditional Access applies only at app level, to the entire Microsoft Copilot app, and Microsoft's compliance summary lists Information Barriers as not supported for Copilot Pages and Copilot Notebooks.
@@ -168,17 +175,16 @@ If nobody acts, users who can use Copilot Notebooks get the option and choose wh
 
 **Graph route.** Tenant Configuration Management is in preview and supports these settings only in tenant-level policies; if the setting is configured in a group-level policy, monitoring, snapshots, remediation and applyOnce fail. AI Administrator is the least-privileged role for the signed-in user for remediation and applyOnce.
 
-**Labels.** Whether the draft carries a sensitivity label depends on label inheritance, which Microsoft has not confirmed for this path; see [sensitivity labels](/concepts/sensitivity-labels/).
+**Labels.** Microsoft's release notes say files generated with Microsoft 365 Copilot automatically receive the highest sensitivity label detected in their source data. If Copilot cannot apply a label, users receive a notification. Test the generated document's label before sharing; see [sensitivity labels](/concepts/sensitivity-labels/).
 
 ## Open questions
 
 - Where is a Word document generated from a notebook saved, and whose storage quota does it count against? Watch the Copilot Pages and Copilot Notebooks storage page.
-- Does the draft inherit the highest-priority sensitivity label from the notebook's references, as the release notes describe for files generated with Microsoft 365 Copilot? Watch the Purview page for Microsoft 365 Copilot.
 - Does Copilot Notebooks, and so this option, need Microsoft 365 Copilot, or is the Copilot Chat licence the requirements page names enough?
 - Will Microsoft add a setting to turn off document creation without disabling Notebooks? Watch Message center and the admin policies page.
 
 <!-- rationale
-risk: Medium. Copilot writes notebook content into a new Word file, and Microsoft has not said where that file is saved or confirmed that the label inheritance documented for Copilot in Word, PowerPoint and Outlook covers it.
+risk: Medium. Copilot writes notebook content into a new Word file, and Microsoft has not said where that file is saved.
 cost: Low. The option sits inside Copilot Notebooks, which needs a Microsoft Copilot or Copilot Chat licence (one page says Microsoft 365 Copilot). Microsoft publishes no licence, meter or price specific to this option.
 impact: Medium. People who use Copilot Notebooks on Windows and the web see a new Create > Document option; it does not reach users who have no access to Notebooks.
 -->
@@ -186,8 +192,8 @@ impact: Medium. People who use Copilot Notebooks on Windows and the web see a ne
 <!-- verifier-findings (2026-12-03, held; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] Why it matters; Risk assessment; Governance controls: Labels; Open questions; rationale: risk / absence: Microsoft has not confirmed that sensitivity-label inheritance covers Word documents generated from Copilot Notebooks. | Found: When generating files with Microsoft 365 Copilot, sensitivity labels are automatically applied based on the highest label detected in the source data to protect organizational data. | Fix: Replace assertions that inheritance is unconfirmed or in doubt with: 'Microsoft's release notes say files generated with Microsoft 365 Copilot automatically receive the highest sensitivity label detected in their source data. If Copilot cannot apply a label, users receive a notification. Test the generated document's label before sharing.' Retain the factual observation that the Purview page names Word, PowerPoint and Outlook, but do not infer an exclusion for Notebooks. Remove the corresponding inheritance open question and remove 'or confirmed that the label inheritance documented for Copilot in Word, PowerPoint and Outlook covers it' from the risk rationale. | Source: https://learn.microsoft.com/microsoft-365/copilot/release-notes
+- [contradicted, blocker] Cost and licensing: Indirect costs / cost: Pages and Notebooks count against the user's OneDrive storage limit, without a legacy-content qualification. | Found: Copilot Pages and Copilot Notebooks created before November 2025 continue to be stored in the user-owned SharePoint Embedded container. All legacy Copilot Pages and legacy Copilot Notebooks count against your organization's SharePoint storage quota. | Fix: Qualify the quota sentence: 'The storage page says current Pages and Notebooks count against the user's OneDrive storage limit; legacy Pages and Notebooks created before November 2025 instead count against the organisation's SharePoint storage quota.' Keep the generated Word file's storage location and quota explicitly unresolved. Source: https://learn.microsoft.com/microsoft-365/loop/cpcn-storage. | Source: https://learn.microsoft.com/microsoft-365/loop/cpcn-storage
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Why it matters / behaviour: The resulting Word document can be shared and stored as a document apart from the notebook. | Found: users would write a document in Word. Then they would switch to Outlook to share the document as an attachment. Or they would open a browser to upload the document to a SharePoint site. | Fix: Add https://learn.microsoft.com/sharepoint/intro-to-file-collaboration to sources for the statement that Word documents can be shared and stored independently. | Source: https://learn.microsoft.com/sharepoint/intro-to-file-collaboration#key-features
-- [supported, minor] Cost and licensing: Indirect costs / behaviour: The storage page says Pages and Notebooks are stored in OneDrive for Business. | Found: Pages and Notebooks are stored in OneDrive for Business: the same visible file system where Word, Excel, and PowerPoint files live. | Fix: Replace the storage sentence with: 'The storage page says Pages and Notebooks are stored in OneDrive for Business and count against the user's OneDrive limit, except items created before November 2025, which remain in SharePoint Embedded and use the organisation's SharePoint quota. However, the requirements, admin policies and compliance summary pages describe Pages and Notebooks generally as using SharePoint Embedded and the organisation's SharePoint quota.' The conflicting pages are https://learn.microsoft.com/microsoft-365/loop/cpcn-requirements, https://learn.microsoft.com/microsoft-365/loop/cpcn-admin-configuration and https://learn.microsoft.com/microsoft-365/loop/cpcn-compliance-summary. Retain the separate statement that the generated Word file's save location is not published. | Source: https://learn.microsoft.com/microsoft-365/loop/cpcn-storage
+- [supported, minor] Cost and licensing: Indirect costs / behaviour: The storage page says Pages and Notebooks are stored in OneDrive for Business. | Found: Pages and Notebooks are stored in OneDrive for Business: the same visible file system where Word, Excel, and PowerPoint files live. | Fix: Add: 'The storage page distinguishes legacy Pages and Notebooks created before November 2025, which remain in SharePoint Embedded. The requirements, admin policies and compliance summary pages still describe Pages and Notebooks generally as using SharePoint Embedded.' Cite https://learn.microsoft.com/microsoft-365/loop/cpcn-storage and https://learn.microsoft.com/microsoft-365/loop/cpcn-requirements for the disagreement. | Source: https://learn.microsoft.com/microsoft-365/loop/cpcn-storage
+- [contradicted, minor] front matter: action / consistency: The prepare action fits a capability that the briefing describes as user-opt-in. | Found: action: "prepare"; defaultState: "user-opt-in". The body says users "choose whether to use it"; the verified release-note steps require the user to select Create > Document. | Fix: Set action to 'review': the standard assigns review to an optional capability that changes nothing until a user chooses it, and no source states that this option replaces existing behaviour.
 -->

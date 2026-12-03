@@ -3,7 +3,7 @@
   "roadmapId": 566867,
   "title": "Planner: local custom fields on plan tasks",
   "status": "verified-with-gaps",
-  "date": "2026-11-29",
+  "date": "2026-12-03",
   "version": 2,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
@@ -14,24 +14,24 @@
   "notes": [],
   "hold": null,
   "counts": {
-    "claims": 84,
-    "confirmed": 84,
+    "claims": 79,
+    "confirmed": 79,
     "unconfirmed": 0,
     "contradicted": 0,
     "blocker": 0,
     "major": 0,
     "minor": 1
   },
-  "summary": "The briefing passes: its rollout, licensing, limits and governance paths are supported by the supplied Microsoft notice, roadmap record and current Learn documentation. One clarification is needed: Planner's compliance page qualifies eDiscovery support by plan type and container, while the notice describes coverage without those qualifications. The cited Learn pages opened successfully; the pre-check's HTTP 429 responses did not establish broken links.",
+  "summary": "The briefing passes: the roadmap facts, licensing statements and administrative controls are supported. Add the qualification from Microsoft's Planner compliance documentation: unlike the notice's broad eDiscovery statement, that page limits eDiscovery and history support to basic plans contained by groups.",
   "claims": [
     {
       "n": 1,
-      "where": "title; summary; What's changing",
+      "where": "title; summary; What's changing; Why it matters",
       "type": "record",
-      "claim": "Planner lets users add their own custom fields or columns to tasks in a plan.",
+      "claim": "Planner provides user-defined custom fields on tasks in a plan.",
       "status": "supported",
-      "source": "Message Center post MC1492955",
-      "quote": "We are introducing Custom Fields in Microsoft Planner, enabling users to tailor plans to match the way their teams work.",
+      "source": "roadmap record",
+      "quote": "Custom Fields let you tailor your plans to match the way your team works.",
       "severity": null,
       "fix": null
     },
@@ -39,7 +39,7 @@
       "n": 2,
       "where": "summary; What's changing; Governance guidance",
       "type": "record",
-      "claim": "The five available field types are Text, Number, Date, Yes/No and Choice.",
+      "claim": "The five field types are Text, Number, Date, Yes/No and Choice.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "Add Text, Number, Date, Yes/No, and Choice fields to capture the information that matters most.",
@@ -114,7 +114,205 @@
     },
     {
       "n": 9,
-      "where": "front matter: status; What's changing; changes",
+      "where": "What's changing; Why it matters; Governance guidance",
+      "type": "record",
+      "claim": "MC1492955 gives a limit of 10 custom fields per plan.",
+      "status": "supported",
+      "source": "Message Center post MC1492955",
+      "quote": "Inform users about the supported field types, the limit of 10 fields per plan",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 10,
+      "where": "What's changing",
+      "type": "record",
+      "claim": "MC1492955 says field names can be up to 255 characters.",
+      "status": "supported",
+      "source": "Message Center post MC1492955",
+      "quote": "field names can be up to 255 characters.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 11,
+      "where": "What's changing; Governance guidance",
+      "type": "record",
+      "claim": "MC1492955 describes Choice fields as single-select.",
+      "status": "supported",
+      "source": "Message Center post MC1492955",
+      "quote": "Choice fields are single-select and can contain 2 to 25 colored options.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 12,
+      "where": "What's changing; Governance guidance",
+      "type": "record",
+      "claim": "MC1492955 gives a range of 2 to 25 options for a Choice field.",
+      "status": "supported",
+      "source": "Message Center post MC1492955",
+      "quote": "Choice fields are single-select and can contain 2 to 25 colored options.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 13,
+      "where": "What's changing",
+      "type": "record",
+      "claim": "MC1492955 describes Choice options as coloured.",
+      "status": "supported",
+      "source": "Message Center post MC1492955",
+      "quote": "Choice fields are single-select and can contain 2 to 25 colored options.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 14,
+      "where": "licensing.notes; What's changing; Cost and licensing; Scope; rationale: impact",
+      "type": "record",
+      "claim": "MC1492955 says Planner Premium P1, P3 or P5 users can create custom fields.",
+      "status": "supported",
+      "source": "Message Center post MC1492955",
+      "quote": "Users with a Planner Premium P1, P3, or P5 license will be able to create, edit, and manage Custom Fields and their values.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 15,
+      "where": "What's changing; Risk assessment: Security & identity; Governance controls",
+      "type": "record",
+      "claim": "MC1492955 says Planner Premium P1, P3 or P5 users can edit and manage field definitions.",
+      "status": "supported",
+      "source": "Message Center post MC1492955",
+      "quote": "Users with a Planner Premium P1, P3, or P5 license will be able to create, edit, and manage Custom Fields and their values.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 16,
+      "where": "What's changing; Risk assessment: Security & identity; Governance controls",
+      "type": "record",
+      "claim": "MC1492955 says Planner Premium P1, P3 or P5 users can edit and manage field values.",
+      "status": "supported",
+      "source": "Message Center post MC1492955",
+      "quote": "Users with a Planner Premium P1, P3, or P5 license will be able to create, edit, and manage Custom Fields and their values.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 17,
+      "where": "summary; What's changing; Risk assessment; Cost and licensing; Scope; rationale: impact",
+      "type": "record",
+      "claim": "MC1492955 gives Microsoft 365 users read-only access to custom fields and values.",
+      "status": "supported",
+      "source": "Message Center post MC1492955",
+      "quote": "Users with a Microsoft 365 license can view Custom Fields and values as read-only and export them but cannot create or edit them.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 18,
+      "where": "What's changing; Risk assessment: Data exposure; Scope; rationale: impact",
+      "type": "record",
+      "claim": "MC1492955 says Microsoft 365 read-only users can export custom fields and values.",
+      "status": "supported",
+      "source": "Message Center post MC1492955",
+      "quote": "Users with a Microsoft 365 license can view Custom Fields and values as read-only and export them but cannot create or edit them.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 19,
+      "where": "What's changing; Cost and licensing; Scope",
+      "type": "record",
+      "claim": "MC1492955 says Microsoft 365 licensing alone does not permit creating custom fields.",
+      "status": "supported",
+      "source": "Message Center post MC1492955",
+      "quote": "Users with a Microsoft 365 license can view Custom Fields and values as read-only and export them but cannot create or edit them.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 20,
+      "where": "What's changing; Cost and licensing; Scope; rationale: impact",
+      "type": "record",
+      "claim": "MC1492955 says Microsoft 365 licensing alone does not permit editing custom fields and values.",
+      "status": "supported",
+      "source": "Message Center post MC1492955",
+      "quote": "Users with a Microsoft 365 license can view Custom Fields and values as read-only and export them but cannot create or edit them.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 21,
+      "where": "summary; What's changing; Why it matters; rationale: risk",
+      "type": "record",
+      "claim": "MC1492955 describes custom fields as optional.",
+      "status": "supported",
+      "source": "Message Center post MC1492955",
+      "quote": "This feature is optional.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 22,
+      "where": "What's changing; Why it matters; Scope; rationale: risk",
+      "type": "record",
+      "claim": "Existing plans are unaffected unless users add custom fields.",
+      "status": "supported",
+      "source": "Message Center post MC1492955",
+      "quote": "Existing plans are not affected unless users add Custom Fields.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 23,
+      "where": "summary; What's changing; Scope; controls[0].note; Governance controls",
+      "type": "record",
+      "claim": "MC1492955 says enabling custom fields requires no tenant-level configuration or admin setup.",
+      "status": "supported",
+      "source": "Message Center post MC1492955",
+      "quote": "No tenant-level configuration or admin setup is required to enable Custom Fields.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 24,
+      "where": "What's changing; Why it matters; Risk assessment: Change & support; Governance guidance",
+      "type": "record",
+      "claim": "Deleting a custom field is permanent and cannot be undone.",
+      "status": "supported",
+      "source": "Message Center post MC1492955",
+      "quote": "Advise users that deleting a custom field or choice option is permanent and cannot be undone",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 25,
+      "where": "What's changing; Why it matters; Risk assessment: Change & support; Governance guidance",
+      "type": "record",
+      "claim": "Deleting a choice option is permanent and cannot be undone.",
+      "status": "supported",
+      "source": "Message Center post MC1492955",
+      "quote": "Advise users that deleting a custom field or choice option is permanent and cannot be undone",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 26,
+      "where": "What's changing; Risk assessment: Change & support",
+      "type": "record",
+      "claim": "Deleting a choice option clears the values that used it.",
+      "status": "supported",
+      "source": "Message Center post MC1492955",
+      "quote": "deleting a choice option clears affected values.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 27,
+      "where": "front matter: status; What's changing",
       "type": "record",
       "claim": "The roadmap status is Launched.",
       "status": "supported",
@@ -124,7 +322,7 @@
       "fix": null
     },
     {
-      "n": 10,
+      "n": 28,
       "where": "front matter: targetDate; What's changing",
       "type": "record",
       "claim": "The roadmap target is October CY2026.",
@@ -135,7 +333,7 @@
       "fix": null
     },
     {
-      "n": 11,
+      "n": 29,
       "where": "front matter: releasePhase; What's changing",
       "type": "record",
       "claim": "The roadmap release phase is General Availability.",
@@ -146,10 +344,10 @@
       "fix": null
     },
     {
-      "n": 12,
+      "n": 30,
       "where": "front matter: clouds; What's changing; Scope",
       "type": "record",
-      "claim": "The roadmap lists Worldwide (Standard Multi-Tenant) only and lists no US Government cloud.",
+      "claim": "The roadmap lists Worldwide (Standard Multi-Tenant) as its only cloud.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\"]",
@@ -157,7 +355,7 @@
       "fix": null
     },
     {
-      "n": 13,
+      "n": 31,
       "where": "front matter: platforms; What's changing; Scope",
       "type": "record",
       "claim": "The roadmap platforms are Desktop, Mac and Web.",
@@ -168,10 +366,10 @@
       "fix": null
     },
     {
-      "n": 14,
+      "n": 32,
       "where": "front matter: previewDate",
       "type": "record",
-      "claim": "The roadmap specifies no preview date.",
+      "claim": "The roadmap supplies no preview date.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"previewDate\": null",
@@ -179,211 +377,13 @@
       "fix": null
     },
     {
-      "n": 15,
-      "where": "front matter: roadmapModified",
-      "type": "record",
-      "claim": "The roadmap modification timestamp is 2026-11-06T23:04:41.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"modified\": \"2026-11-06T23:04:41\"",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 16,
-      "where": "What's changing; Why it matters; Governance guidance",
-      "type": "record",
-      "claim": "Microsoft's notice limits custom fields to 10 per plan.",
-      "status": "supported",
-      "source": "Message Center post MC1492955",
-      "quote": "Inform users about the supported field types, the limit of 10 fields per plan",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 17,
-      "where": "What's changing",
-      "type": "record",
-      "claim": "Field names can be up to 255 characters.",
-      "status": "supported",
-      "source": "Message Center post MC1492955",
-      "quote": "field names can be up to 255 characters.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 18,
-      "where": "What's changing; Governance guidance",
-      "type": "record",
-      "claim": "Choice fields are single-select.",
-      "status": "supported",
-      "source": "Message Center post MC1492955",
-      "quote": "Choice fields are single-select and can contain 2 to 25 colored options.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 19,
-      "where": "What's changing; Governance guidance",
-      "type": "record",
-      "claim": "Choice fields can contain 2 to 25 options.",
-      "status": "supported",
-      "source": "Message Center post MC1492955",
-      "quote": "Choice fields are single-select and can contain 2 to 25 colored options.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 20,
-      "where": "What's changing",
-      "type": "record",
-      "claim": "Choice options are coloured.",
-      "status": "supported",
-      "source": "Message Center post MC1492955",
-      "quote": "Choice fields are single-select and can contain 2 to 25 colored options.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 21,
-      "where": "summary; licensing.notes; What's changing; Cost and licensing; Scope; rationale",
-      "type": "licensing",
-      "claim": "MC1492955 says Planner Premium P1, P3 or P5 users can create custom fields.",
-      "status": "supported",
-      "source": "Message Center post MC1492955",
-      "quote": "Users with a Planner Premium P1, P3, or P5 license will be able to create, edit, and manage Custom Fields and their values.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 22,
-      "where": "What's changing; Risk assessment; Cost and licensing; Scope; controls[1]",
-      "type": "licensing",
-      "claim": "MC1492955 says Planner Premium P1, P3 or P5 users can edit custom fields and values.",
-      "status": "supported",
-      "source": "Message Center post MC1492955",
-      "quote": "Users with a Planner Premium P1, P3, or P5 license will be able to create, edit, and manage Custom Fields and their values.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 23,
-      "where": "What's changing",
-      "type": "licensing",
-      "claim": "MC1492955 says Planner Premium P1, P3 or P5 users can manage custom fields and values.",
-      "status": "supported",
-      "source": "Message Center post MC1492955",
-      "quote": "Users with a Planner Premium P1, P3, or P5 license will be able to create, edit, and manage Custom Fields and their values.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 24,
-      "where": "summary; licensing.notes; What's changing; Risk assessment; Cost and licensing; Scope; rationale",
-      "type": "licensing",
-      "claim": "Microsoft 365 users have read-only access to custom fields and values.",
-      "status": "supported",
-      "source": "Message Center post MC1492955",
-      "quote": "Users with a Microsoft 365 license can view Custom Fields and values as read-only and export them but cannot create or edit them.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 25,
-      "where": "What's changing; Risk assessment; Scope; rationale: impact",
-      "type": "record",
-      "claim": "Microsoft 365 read-only users can export custom fields and values.",
-      "status": "supported",
-      "source": "Message Center post MC1492955",
-      "quote": "Users with a Microsoft 365 license can view Custom Fields and values as read-only and export them but cannot create or edit them.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 26,
-      "where": "What's changing; Cost and licensing; Scope",
-      "type": "licensing",
-      "claim": "Microsoft 365 read-only users cannot create custom fields.",
-      "status": "supported",
-      "source": "Message Center post MC1492955",
-      "quote": "Users with a Microsoft 365 license can view Custom Fields and values as read-only and export them but cannot create or edit them.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 27,
-      "where": "What's changing; Risk assessment; Cost and licensing; Scope; rationale: impact",
-      "type": "licensing",
-      "claim": "Microsoft 365 read-only users cannot edit custom fields or values.",
-      "status": "supported",
-      "source": "Message Center post MC1492955",
-      "quote": "Users with a Microsoft 365 license can view Custom Fields and values as read-only and export them but cannot create or edit them.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 28,
-      "where": "summary; What's changing; Why it matters; rationale: risk",
-      "type": "record",
-      "claim": "Microsoft describes custom fields as optional.",
-      "status": "supported",
-      "source": "Message Center post MC1492955",
-      "quote": "This feature is optional. Existing plans are not affected unless users add Custom Fields.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 29,
-      "where": "What's changing; Why it matters; Scope; rationale: risk",
-      "type": "record",
-      "claim": "Existing plans are unaffected unless users add custom fields.",
-      "status": "supported",
-      "source": "Message Center post MC1492955",
-      "quote": "This feature is optional. Existing plans are not affected unless users add Custom Fields.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 30,
-      "where": "summary; What's changing; Why it matters; Scope; controls[0].note; Governance controls",
-      "type": "record",
-      "claim": "MC1492955 says no tenant-level configuration or admin setup is required to enable custom fields.",
-      "status": "supported",
-      "source": "Message Center post MC1492955",
-      "quote": "No tenant-level configuration or admin setup is required to enable Custom Fields.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 31,
-      "where": "What's changing; Why it matters; Risk assessment; Governance guidance",
-      "type": "record",
-      "claim": "Deleting a custom field is permanent and cannot be undone.",
-      "status": "supported",
-      "source": "Message Center post MC1492955",
-      "quote": "Advise users that deleting a custom field or choice option is permanent and cannot be undone",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 32,
-      "where": "What's changing; Risk assessment; Governance guidance",
-      "type": "record",
-      "claim": "Deleting a choice option is permanent and cannot be undone.",
-      "status": "supported",
-      "source": "Message Center post MC1492955",
-      "quote": "Advise users that deleting a custom field or choice option is permanent and cannot be undone",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 33,
-      "where": "What's changing; Risk assessment",
+      "where": "What's changing",
       "type": "record",
-      "claim": "Deleting a choice option clears values that used that option.",
+      "claim": "MC1492955 was published on 2026-10-09.",
       "status": "supported",
       "source": "Message Center post MC1492955",
-      "quote": "deleting a choice option clears affected values.",
+      "quote": "Published 2026-10-09; last updated 2026-10-09",
       "severity": null,
       "fix": null
     },
@@ -391,10 +391,10 @@
       "n": 34,
       "where": "What's changing; Scope",
       "type": "record",
-      "claim": "MC1492955 gives the Worldwide General Availability rollout start as late October 2026.",
+      "claim": "MC1492955 gives late October 2026 as the beginning of the Worldwide rollout.",
       "status": "supported",
       "source": "Message Center post MC1492955",
-      "quote": "General Availability (Worldwide): Rollout begins in late October 2026 and is expected to complete by early November 2026.",
+      "quote": "General Availability (Worldwide): Rollout begins in late October 2026",
       "severity": null,
       "fix": null
     },
@@ -402,73 +402,51 @@
       "n": 35,
       "where": "What's changing; Scope",
       "type": "record",
-      "claim": "MC1492955 gives expected Worldwide rollout completion as early November 2026.",
+      "claim": "MC1492955 expects the Worldwide rollout to complete by early November 2026.",
       "status": "supported",
       "source": "Message Center post MC1492955",
-      "quote": "General Availability (Worldwide): Rollout begins in late October 2026 and is expected to complete by early November 2026.",
+      "quote": "is expected to complete by early November 2026.",
       "severity": null,
       "fix": null
     },
     {
       "n": 36,
-      "where": "What's changing",
-      "type": "record",
-      "claim": "MC1492955 was published on 2026-10-09.",
+      "where": "What's changing; Open questions",
+      "type": "absence",
+      "claim": "No dedicated Microsoft Learn admin page for local custom fields was found.",
       "status": "supported",
-      "source": "Message Center post MC1492955",
-      "quote": "Published 2026-10-09; last updated 2026-10-09; Microsoft's end date 2026-12-11",
+      "source": null,
+      "quote": "Searched: site:learn.microsoft.com/planner \"custom fields\" \"admin\"; \"Planner\" \"custom fields\" \"administrator\". Read Planner for admins, service description and customFieldDefinition reference; found licensing and API details, not a dedicated admin page.",
       "severity": null,
       "fix": null
     },
     {
       "n": 37,
-      "where": "What's changing; Open questions",
-      "type": "absence",
-      "claim": "At the time of writing in November 2026, Learn has no dedicated admin page for Planner local custom fields.",
+      "where": "Why it matters; Risk assessment: Data exposure",
+      "type": "record",
+      "claim": "Custom field names and values are stored as plan and task data.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: Planner local custom fields tenant admin configuration switch PowerShell Set-PlannerConfiguration customFieldDefinition permissions roles documentation; opened Planner for admins, service description and Graph customFieldDefinition. No dedicated admin page found.",
+      "source": "Message Center post MC1492955",
+      "quote": "Custom field names and values that users create on tasks (up to 10 fields per plan) are stored as part of plan/task data.",
       "severity": null,
       "fix": null
     },
     {
       "n": 38,
-      "where": "Why it matters; Risk assessment",
+      "where": "Risk assessment: Data exposure; Governance guidance",
       "type": "record",
-      "claim": "Custom field names are stored as part of plan and task data.",
+      "claim": "Text custom fields let users enter their own information.",
       "status": "supported",
-      "source": "Message Center post MC1492955",
-      "quote": "Custom field names and values that users create on tasks (up to 10 fields per plan) are stored as part of plan/task data.",
+      "source": "roadmap record",
+      "quote": "Add Text, Number, Date, Yes/No, and Choice fields to capture the information that matters most.",
       "severity": null,
       "fix": null
     },
     {
       "n": 39,
-      "where": "Why it matters; Risk assessment",
-      "type": "record",
-      "claim": "Custom field values are stored as part of plan and task data.",
-      "status": "supported",
-      "source": "Message Center post MC1492955",
-      "quote": "Custom field names and values that users create on tasks (up to 10 fields per plan) are stored as part of plan/task data.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 40,
       "where": "Risk assessment: Data exposure",
-      "type": "behaviour",
-      "claim": "Text fields let users enter their own content, which creates the stated risk of sensitive information being entered.",
-      "status": "supported",
-      "source": "Message Center post MC1492955",
-      "quote": "Users can add Text, Number, Date, Yes/No, and Choice fields to capture information that matters to their workflows",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 41,
-      "where": "Risk assessment; Governance guidance",
       "type": "record",
-      "claim": "Microsoft recommends reminding users to follow the organisation's data-handling policies.",
+      "claim": "MC1492955 recommends reminding users of their organisation's data-handling policies.",
       "status": "supported",
       "source": "Message Center post MC1492955",
       "quote": "Remind users to follow your organization's data-handling policies.",
@@ -476,13 +454,35 @@
       "fix": null
     },
     {
-      "n": 42,
-      "where": "Risk assessment; rationale: risk",
+      "n": 40,
+      "where": "Risk assessment: Data exposure; rationale: risk",
       "type": "record",
-      "claim": "The notice says Unified Audit Log covers custom field data.",
+      "claim": "MC1492955 says Unified Audit Log covers custom field data.",
+      "status": "supported",
+      "source": "Message Center post MC1492955",
+      "quote": "Existing compliance capabilities cover custom field data, including Unified Audit Log",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 41,
+      "where": "Risk assessment: Data exposure; rationale: risk",
+      "type": "record",
+      "claim": "MC1492955 says eDiscovery covers custom field data.",
       "status": "supported",
       "source": "Message Center post MC1492955",
       "quote": "Existing compliance capabilities cover custom field data, including Unified Audit Log, eDiscovery, Microsoft Information Protection through inherited plan-level labels, and Data Lifecycle Management.",
+      "severity": "minor",
+      "fix": "After the notice's compliance statement, add: \"However, Microsoft's Planner compliance page says Purview eDiscovery and history are supported for basic plans contained by groups; premium plans and non-group plans are not currently supported.\" Cite https://learn.microsoft.com/planner/planner-security-privacy-compliance and add it to sources. Keep the notice attribution; the Learn page states: \"Purview eDiscovery and history are supported for basic plans contained by groups. Premium plans and non-group plans aren't currently supported.\""
+    },
+    {
+      "n": 42,
+      "where": "Risk assessment: Data exposure; rationale: risk",
+      "type": "record",
+      "claim": "MC1492955 says Microsoft Information Protection covers custom field data through inherited plan-level labels.",
+      "status": "supported",
+      "source": "Message Center post MC1492955",
+      "quote": "Microsoft Information Protection through inherited plan-level labels",
       "severity": null,
       "fix": null
     },
@@ -490,40 +490,18 @@
       "n": 43,
       "where": "Risk assessment: Data exposure; rationale: risk",
       "type": "record",
-      "claim": "The notice says eDiscovery covers custom field data.",
+      "claim": "MC1492955 says Data Lifecycle Management covers custom field data.",
       "status": "supported",
       "source": "Message Center post MC1492955",
-      "quote": "Existing compliance capabilities cover custom field data, including Unified Audit Log, eDiscovery, Microsoft Information Protection through inherited plan-level labels, and Data Lifecycle Management.",
-      "severity": "minor",
-      "fix": "After the notice's compliance statement, add: 'However, Microsoft's Planner compliance page says Purview eDiscovery and history are supported for basic plans contained by groups, and that premium plans and non-group plans are not currently supported.' Cite https://learn.microsoft.com/planner/planner-security-privacy-compliance and add it to sources. Retain the attribution to MC1492955 rather than silently choosing between the notice and Learn."
+      "quote": "Custom field data follows the existing task/plan lifecycle (deleted when the task/plan is deleted).",
+      "severity": null,
+      "fix": null
     },
     {
       "n": 44,
-      "where": "Risk assessment: Data exposure; rationale: risk",
-      "type": "record",
-      "claim": "The notice says Microsoft Information Protection covers custom field data through inherited plan-level labels.",
-      "status": "supported",
-      "source": "Message Center post MC1492955",
-      "quote": "Existing compliance capabilities cover custom field data, including Unified Audit Log, eDiscovery, Microsoft Information Protection through inherited plan-level labels, and Data Lifecycle Management.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 45,
-      "where": "Risk assessment: Data exposure; rationale: risk",
-      "type": "record",
-      "claim": "The notice says Data Lifecycle Management covers custom field data.",
-      "status": "supported",
-      "source": "Message Center post MC1492955",
-      "quote": "Existing compliance capabilities cover custom field data, including Unified Audit Log, eDiscovery, Microsoft Information Protection through inherited plan-level labels, and Data Lifecycle Management.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 46,
       "where": "Risk assessment: Data exposure",
       "type": "record",
-      "claim": "Field values can be exported using Export to Excel.",
+      "claim": "Custom field values can be exported using Export to Excel.",
       "status": "supported",
       "source": "Message Center post MC1492955",
       "quote": "Users can view, edit, and export custom field values (Export to Excel)",
@@ -531,10 +509,10 @@
       "fix": null
     },
     {
-      "n": 47,
+      "n": 45,
       "where": "Risk assessment: Security & identity",
       "type": "record",
-      "claim": "Microsoft's notice says the change does not modify Conditional Access policies.",
+      "claim": "The notice says the feature does not modify Conditional Access policies.",
       "status": "supported",
       "source": "Message Center post MC1492955",
       "quote": "Conditional Access policies- No.",
@@ -542,10 +520,10 @@
       "fix": null
     },
     {
-      "n": 48,
+      "n": 46,
       "where": "Risk assessment: Security & identity",
       "type": "record",
-      "claim": "Microsoft's notice says the change does not modify DLP policies or enforcement.",
+      "claim": "The notice says the feature does not modify DLP policies or enforcement.",
       "status": "supported",
       "source": "Message Center post MC1492955",
       "quote": "Data Loss Prevention (DLP) policies or enforcement- No.",
@@ -553,10 +531,10 @@
       "fix": null
     },
     {
-      "n": 49,
+      "n": 47,
       "where": "Risk assessment: Security & identity",
       "type": "record",
-      "claim": "Microsoft's notice says the change does not modify encryption methods or key management.",
+      "claim": "The notice says the feature does not change encryption methods or key management.",
       "status": "supported",
       "source": "Message Center post MC1492955",
       "quote": "Encryption methods or key management- No. Data uses existing service encryption.",
@@ -564,32 +542,10 @@
       "fix": null
     },
     {
-      "n": 50,
-      "where": "Governance controls: prose",
-      "type": "record",
-      "claim": "Custom field edits are logged in Task History.",
-      "status": "supported",
-      "source": "Message Center post MC1492955",
-      "quote": "Custom field edits are logged in Task History and flow to the Unified Audit Log.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 51,
-      "where": "Governance controls: prose; controls[2]",
-      "type": "record",
-      "claim": "Custom field edit activity flows to the Unified Audit Log and can be monitored there like other task edits.",
-      "status": "supported",
-      "source": "Message Center post MC1492955",
-      "quote": "Existing Purview and admin reporting continue to work; custom field activity appears in audit logs like other task edits.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 52,
+      "n": 48,
       "where": "Risk assessment: Autonomy & actions",
       "type": "record",
-      "claim": "The user-driven premise of the autonomy assessment is that users create and fill in these fields.",
+      "claim": "The described custom-field capability consists of user-created and user-maintained fields rather than autonomous actions.",
       "status": "supported",
       "source": "Message Center post MC1492955",
       "quote": "Users with a Planner Premium P1, P3, or P5 license will be able to create, edit, and manage Custom Fields and their values.",
@@ -597,8 +553,19 @@
       "fix": null
     },
     {
-      "n": 53,
-      "where": "licensing.notes; Cost and licensing; summary",
+      "n": 49,
+      "where": "licensing.notes; Cost and licensing",
+      "type": "licensing",
+      "claim": "The service description lists Local custom fields as View only with Planner included in Microsoft 365.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/office365/servicedescriptions/microsoft-planner-service-description",
+      "quote": "| Feature name | Microsoft Planner Included in Microsoft 365 | Planner Plan 1 | Planner and Project Plan 3 | Microsoft 365 Copilot |\n| Local custom fields | View only | Yes | Yes | Yes |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 50,
+      "where": "summary; licensing.notes; Cost and licensing",
       "type": "licensing",
       "claim": "The service description lists Local custom fields as Yes for Planner Plan 1.",
       "status": "supported",
@@ -608,8 +575,8 @@
       "fix": null
     },
     {
-      "n": 54,
-      "where": "licensing.notes; Cost and licensing; summary",
+      "n": 51,
+      "where": "summary; licensing.notes; Cost and licensing",
       "type": "licensing",
       "claim": "The service description lists Local custom fields as Yes for Planner and Project Plan 3.",
       "status": "supported",
@@ -619,10 +586,10 @@
       "fix": null
     },
     {
-      "n": 55,
-      "where": "licensing.notes; Risk assessment; Cost and licensing; Open questions",
+      "n": 52,
+      "where": "licensing.notes; Risk assessment: Change & support; Cost and licensing; Open questions",
       "type": "licensing",
-      "claim": "The service description also lists Local custom fields as Yes for Microsoft 365 Copilot.",
+      "claim": "The service description also lists Local custom fields as Yes for Microsoft 365 Copilot, unlike the notice's Planner-only list.",
       "status": "supported",
       "source": "https://learn.microsoft.com/office365/servicedescriptions/microsoft-planner-service-description",
       "quote": "| Feature name | Microsoft Planner Included in Microsoft 365 | Planner Plan 1 | Planner and Project Plan 3 | Microsoft 365 Copilot |\n| Local custom fields | View only | Yes | Yes | Yes |",
@@ -630,18 +597,7 @@
       "fix": null
     },
     {
-      "n": 56,
-      "where": "Risk assessment: Change & support; Cost and licensing; Governance guidance; Open questions",
-      "type": "licensing",
-      "claim": "The licensing sources name different creator entitlements: the service description includes Microsoft 365 Copilot, whereas MC1492955 names Planner Premium P1, P3 and P5.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/office365/servicedescriptions/microsoft-planner-service-description",
-      "quote": "| Feature name | Microsoft Planner Included in Microsoft 365 | Planner Plan 1 | Planner and Project Plan 3 | Microsoft 365 Copilot |\n| Local custom fields | View only | Yes | Yes | Yes |",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 57,
+      "n": 53,
       "where": "Cost and licensing",
       "type": "date",
       "claim": "Planner and Project Plan 5 reached end of sale on May 1, 2026.",
@@ -652,87 +608,32 @@
       "fix": null
     },
     {
-      "n": 58,
+      "n": 54,
       "where": "Cost and licensing",
       "type": "licensing",
       "claim": "Plan 5 includes all Planner and Project Plan 3 capabilities.",
       "status": "supported",
       "source": "https://learn.microsoft.com/office365/servicedescriptions/microsoft-planner-service-description",
-      "quote": "Plan 5 includes all Planner and Project Plan 3 capabilities, plus the following:",
+      "quote": "Plan 5 includes all Planner and Project Plan 3 capabilities",
       "severity": null,
       "fix": null
     },
     {
-      "n": 59,
+      "n": 55,
       "where": "Cost and licensing",
       "type": "absence",
-      "claim": "The cited pages name no meter for local custom fields.",
+      "claim": "The cited pages name no separate meter or separate charge for custom fields.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Planner local custom fields pricing meter charge audit operation creation deletion documentation; site:learn.microsoft.com/planner \"custom fields\" \"price\" \"meter\". Opened service description, Planner for admins, trials and Graph customFieldDefinition; no field-specific meter found.",
+      "quote": "Searched: Planner local custom fields pricing meter charge license; \"Planner\" \"local custom fields\" pricing. Read the service description, trials/licensing, Planner admin and cited control/API pages and MC1492955; no separate field charge or field meter was stated.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 60,
-      "where": "Cost and licensing",
-      "type": "absence",
-      "claim": "The cited pages name no separate charge for custom fields.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Planner local custom fields pricing meter charge audit operation creation deletion documentation; site:learn.microsoft.com/planner \"custom fields\" \"price\" \"meter\". Opened service description and Planner licensing/trial pages; no separate custom-field fee stated.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 61,
-      "where": "Scope",
-      "type": "absence",
-      "claim": "Learn names no specific administrative role for managing Planner local custom fields.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: site:learn.microsoft.com/planner \"local custom fields\" administrator role tenant settings. Opened Planner for admins, Planner security/privacy/compliance and Graph customFieldDefinition. No custom-field administrative role found.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 62,
-      "where": "Scope",
-      "type": "record",
-      "claim": "MC1492955 names licence entitlements but no administrative role for managing custom fields.",
-      "status": "supported",
-      "source": "Message Center post MC1492955",
-      "quote": "Users with a Planner Premium P1, P3, or P5 license will be able to create, edit, and manage Custom Fields and their values.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 63,
-      "where": "Governance guidance: After rollout; Open questions",
-      "type": "record",
-      "claim": "MC1492955 promises an update with new documentation.",
-      "status": "supported",
-      "source": "Message Center post MC1492955",
-      "quote": "We will update this post with new documentation.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 64,
-      "where": "front matter: licensing.model",
-      "type": "licensing",
-      "claim": "The mixed licensing model reflects Microsoft 365 read-only entitlement and additional licensed capabilities for field creators and editors.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/office365/servicedescriptions/microsoft-planner-service-description",
-      "quote": "| Feature name | Microsoft Planner Included in Microsoft 365 | Planner Plan 1 | Planner and Project Plan 3 | Microsoft 365 Copilot |\n| Local custom fields | View only | Yes | Yes | Yes |",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 65,
+      "n": 56,
       "where": "front matter: cost; Cost and licensing; rationale: cost",
       "type": "cost",
-      "claim": "Medium cost is consistent with licences for the subset of users who need creation and editing beyond Microsoft 365 read-only access.",
+      "claim": "A medium cost rating reflects qualifying licences for field creators beyond Microsoft 365 read-only access.",
       "status": "supported",
       "source": "https://learn.microsoft.com/office365/servicedescriptions/microsoft-planner-service-description",
       "quote": "Microsoft Planner includes capabilities available through Microsoft 365 and Office 365 suites, with additional capabilities available through Planner Plan 1, Planner and Project Plan 3 subscriptions, and Microsoft 365 Copilot, depending on licensing.",
@@ -740,10 +641,21 @@
       "fix": null
     },
     {
-      "n": 66,
-      "where": "front matter: defaultState; What's changing; Why it matters; Scope",
+      "n": 57,
+      "where": "front matter: licensing.model",
+      "type": "licensing",
+      "claim": "The mixed licensing model reflects Microsoft 365 viewing entitlements and additional licensed authoring entitlements.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/office365/servicedescriptions/microsoft-planner-service-description",
+      "quote": "| Feature name | Microsoft Planner Included in Microsoft 365 | Planner Plan 1 | Planner and Project Plan 3 | Microsoft 365 Copilot |\n| Local custom fields | View only | Yes | Yes | Yes |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 58,
+      "where": "front matter: defaultState; summary; Why it matters; Scope",
       "type": "default",
-      "claim": "User-opt-in correctly describes an optional capability that changes existing plans only when users add fields.",
+      "claim": "The default state is user-opt-in: users choose to add custom fields rather than existing plans changing automatically.",
       "status": "supported",
       "source": "Message Center post MC1492955",
       "quote": "This feature is optional. Existing plans are not affected unless users add Custom Fields.",
@@ -751,74 +663,63 @@
       "fix": null
     },
     {
-      "n": 67,
+      "n": 59,
       "where": "controls[0].ui; controls[0].api; Governance controls; Open questions",
       "type": "absence",
-      "claim": "No tenant-wide switch specific to Planner custom fields is documented on either the admin UI or automation surface.",
+      "claim": "No tenant-level switch specific to custom fields is documented on the admin UI or automation surface.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Planner custom fields tenant enable disable local custom fields admin switch; Planner local custom fields tenant admin configuration switch PowerShell Set-PlannerConfiguration customFieldDefinition permissions roles documentation. Opened Planner admin, disable and Graph field pages.",
+      "quote": "Searched: \"Planner\" \"custom fields\" \"tenant\"; \"Planner\" \"custom fields\" disable Graph PowerShell. Read Planner for admins, disable-planner, service description and customFieldDefinition; found no field-specific tenant switch.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 68,
-      "where": "controls[1].ui; Governance guidance: Before rollout; rendered controls table",
+      "n": 60,
+      "where": "Scope",
+      "type": "absence",
+      "claim": "Microsoft Learn names no role specifically for managing local custom fields.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Planner local custom fields manage permissions roles plan owner; \"Planner\" \"custom fields\" \"administrator\". Read Planner for admins, service description and Planner security/privacy/compliance; the latter says there are no special administrative roles for Planner.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 61,
+      "where": "controls[1].ui; Governance guidance: Before rollout; Governance controls",
       "type": "admin-path",
-      "claim": "The licence-request path is Microsoft 365 admin center > Billing > Licenses > Requests > request > Select a product.",
+      "claim": "Post-trial licence requests are managed at Microsoft 365 admin center > Billing > Licenses > Requests > request > Select a product.",
       "status": "supported",
       "source": "https://learn.microsoft.com/planner/understand-planner-trial-and-license-assignments",
-      "quote": "You can accept or deny each request using the Licenses tab located under Billing. Within the Requests tab, you can see all the submitted requests ... Select a request and then choose from an available license via the drop-down menu under Select a product.",
+      "quote": "using the Licenses tab located under Billing. Within the Requests tab, you can see all the submitted requests ... Select a request and then choose from an available license via the drop-down menu under Select a product.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 69,
-      "where": "controls[1].api; rendered controls table",
+      "n": 62,
+      "where": "controls[1].api; controls[1].note; Governance controls",
       "type": "command",
-      "claim": "POST /v1.0/users/{id | userPrincipalName}/assignLicense assigns licences to a user.",
+      "claim": "POST /v1.0/users/{id | userPrincipalName}/assignLicense assigns user licences, with addLicenses identifying licences to add.",
       "status": "supported",
       "source": "https://learn.microsoft.com/graph/api/user-assignlicense",
-      "quote": "Add or remove licenses for the user to enable or disable their use of Microsoft cloud offerings that the company has licenses to.\nPOST /users/{id | userPrincipalName}/assignLicense\nPOST https://graph.microsoft.com/v1.0/me/assignLicense",
+      "quote": "POST /users/{id | userPrincipalName}/assignLicense\naddLicenses ... objects that specify the licenses to add.\nPOST https://graph.microsoft.com/v1.0/me/assignLicense",
       "severity": null,
       "fix": null
     },
     {
-      "n": 70,
-      "where": "controls[1].note; Governance guidance: Before rollout",
-      "type": "behaviour",
-      "claim": "The cited licence-request UI instructions cover requests following a Planner and Project Plan 3 trial.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/planner/understand-planner-trial-and-license-assignments",
-      "quote": "At the end of the 30-day trial, they can request a Planner and Project Plan 3 license from their Microsoft 365 administrator.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 71,
-      "where": "controls[1].note; rendered controls table",
-      "type": "command",
-      "claim": "The assignLicense request body uses addLicenses to identify licences to add, with skuId identifying the SKU.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/graph/api/user-assignlicense",
-      "quote": "addLicenses ... A collection of assignedLicense objects that specify the licenses to add.\n\"addLicenses\": [\n        {\n            \"disabledPlans\": [\n                \"8a256a2b-b617-496d-b51b-e76466e88db0\"\n            ],\n            \"skuId\": \"84a661c4-e949-4bd2-a560-ed7766fcaf2b\"",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 72,
-      "where": "controls[2].ui; Governance guidance: After rollout; rendered controls table",
+      "n": 63,
+      "where": "controls[2].ui; Governance guidance: After rollout; Governance controls",
       "type": "admin-path",
-      "claim": "Audit log search is reached in the Microsoft Purview portal through Audit > Search.",
+      "claim": "The audit search page is Microsoft Purview portal > Audit > Search.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/audit-search",
-      "quote": "Sign in to the Microsoft Purview portal.\nSelect the Audit solution card. If the Audit solution card isn't displayed, select View all solutions and then select Audit from the Core section.\nOn the Search page, configure the following search criteria as applicable:",
+      "quote": "Sign in to the Microsoft Purview portal.\nSelect the Audit solution card.\nOn the Search page, configure the following search criteria as applicable",
       "severity": null,
       "fix": null
     },
     {
-      "n": 73,
-      "where": "controls[2].api; rendered controls table",
+      "n": 64,
+      "where": "controls[2].api; Governance controls",
       "type": "command",
       "claim": "Search-UnifiedAuditLog is the PowerShell operation for searching the unified audit log.",
       "status": "supported",
@@ -828,10 +729,10 @@
       "fix": null
     },
     {
-      "n": 74,
-      "where": "controls[2].note; Governance controls: prose",
+      "n": 65,
+      "where": "controls[2].note; Governance controls",
       "type": "role",
-      "claim": "Searching the audit log in the Microsoft Purview portal requires Audit Logs or View-Only Audit Logs.",
+      "claim": "Audit searches require Audit Logs or View-Only Audit Logs permissions.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/audit-search",
       "quote": "You must be assigned the Audit Logs or View-Only Audit Logs roles in the Microsoft Purview portal to search the audit log.",
@@ -839,10 +740,10 @@
       "fix": null
     },
     {
-      "n": 75,
-      "where": "controls[2].note; rendered controls table",
+      "n": 66,
+      "where": "controls[2].note; Governance controls",
       "type": "command",
-      "claim": "Search-UnifiedAuditLog must be run in Exchange Online PowerShell.",
+      "claim": "Search-UnifiedAuditLog is run in Exchange Online PowerShell.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/audit-search",
       "quote": "You have to run this cmdlet in Exchange Online PowerShell.",
@@ -850,10 +751,10 @@
       "fix": null
     },
     {
-      "n": 76,
-      "where": "controls[2].note; Governance controls: prose",
+      "n": 67,
+      "where": "controls[2].note; Governance controls",
       "type": "behaviour",
-      "claim": "Audit search retrieves records for monitoring; it is not a restriction on custom fields.",
+      "claim": "Audit search retrieves records rather than restricting custom-field use.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/audit-search",
       "quote": "Search in Microsoft Purview Audit (Standard) and Audit (Premium) gives your organization access to critical audit log event data so you can gain insight and further investigate user activities.",
@@ -861,32 +762,32 @@
       "fix": null
     },
     {
-      "n": 77,
-      "where": "controls[3].ui; rendered controls table",
+      "n": 68,
+      "where": "controls[3].ui; Governance controls",
       "type": "admin-path",
-      "claim": "The organisation-wide Planner app block path is Teams admin center > Teams apps > Manage apps > Planner > Block.",
+      "claim": "The Teams-level Planner block control is Teams admin center > Teams apps > Manage apps > Planner > Block.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/manage-planner-app",
-      "quote": "In the left pane of the Teams admin center, go to Teams apps > Manage apps.\nTo turn off Planner for your organization, search for the Planner app, select it, and then select Block.",
+      "quote": "In the left pane of the Teams admin center, go to Teams apps > Manage apps. ... To turn off Planner for your organization, search for the Planner app, select it, and then select Block.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 78,
-      "where": "controls[3].api; rendered controls table",
+      "n": 69,
+      "where": "controls[3].api; Governance controls",
       "type": "command",
-      "claim": "Set-PlannerConfiguration -IsPlannerAllowed $false is the documented PowerShell call for turning off Planner.",
+      "claim": "Set-PlannerConfiguration -IsPlannerAllowed $false turns off Planner within the cited command's documented scope.",
       "status": "supported",
       "source": "https://learn.microsoft.com/planner/disable-planner",
-      "quote": "If you're a global admin and you want to turn off Microsoft Planner for your organization, you can use Windows PowerShell.\nSet-PlannerConfiguration -IsPlannerAllowed $false",
+      "quote": "Turn off Planner for your organization using PowerShell\nSet-PlannerConfiguration -IsPlannerAllowed $false",
       "severity": null,
       "fix": null
     },
     {
-      "n": 79,
-      "where": "controls[3].note; rendered controls table",
+      "n": 70,
+      "where": "controls[3].note; Governance controls",
       "type": "role",
-      "claim": "The Planner organisation-wide PowerShell control requires a global admin.",
+      "claim": "The cited Planner-off PowerShell procedure is for a global admin.",
       "status": "supported",
       "source": "https://learn.microsoft.com/planner/disable-planner",
       "quote": "If you're a global admin and you want to turn off Microsoft Planner for your organization, you can use Windows PowerShell.",
@@ -894,32 +795,43 @@
       "fix": null
     },
     {
-      "n": 80,
-      "where": "Governance controls: final paragraph; controls[3]",
+      "n": 71,
+      "where": "controls[3].governs; controls[3].note; Governance controls",
+      "type": "applicability",
+      "claim": "The last row supplies broad Planner availability controls rather than controls specific to custom fields.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/planner/disable-planner",
+      "quote": "If you're a global admin and you want to turn off Microsoft Planner for your organization, you can use Windows PowerShell.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 72,
+      "where": "Governance controls",
       "type": "applicability",
       "claim": "The Teams admin center Block action covers the Planner app in Teams.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/manage-planner-app",
-      "quote": "You can turn off or turn on the app at the org level on the Manage apps page in the Teams admin center.",
+      "quote": "Planner is enabled by default for all Teams users in your organization. You can turn off or turn on the app at the org level on the Manage apps page in the Teams admin center.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 81,
-      "where": "Governance controls: final paragraph; controls[3].note",
+      "n": 73,
+      "where": "Governance controls",
       "type": "applicability",
-      "claim": "The Planner PowerShell disable page applies to basic plans in the Planner app in Teams and Web.",
+      "claim": "The Planner-off PowerShell page covers basic plans in the Planner app in Teams and Web.",
       "status": "supported",
       "source": "https://learn.microsoft.com/planner/disable-planner",
-      "quote": "This article applies to:\n- Basic plans in the Planner app in Teams and Web",
+      "quote": "This article applies to:\nBasic plans in the Planner app in Teams and Web",
       "severity": null,
       "fix": null
     },
     {
-      "n": 82,
-      "where": "Governance controls: final paragraph; controls[3].note",
+      "n": 74,
+      "where": "Governance controls",
       "type": "applicability",
-      "claim": "The Planner PowerShell disable page applies to all plans in other Planner endpoints.",
+      "claim": "The Planner-off PowerShell page covers all plans in other Planner endpoints.",
       "status": "supported",
       "source": "https://learn.microsoft.com/planner/disable-planner",
       "quote": "All plans in other Planner endpoints (including Planner mobile, and Planner connectors).",
@@ -927,37 +839,70 @@
       "fix": null
     },
     {
-      "n": 83,
-      "where": "controls[3].governs; controls[3].note; Governance controls: final paragraph",
-      "type": "applicability",
-      "claim": "The last row offers coarse Planner availability controls, not controls specifically documented for custom fields.",
+      "n": 75,
+      "where": "Governance controls; Governance guidance: After rollout",
+      "type": "record",
+      "claim": "MC1492955 says custom-field edits are logged in Task History and flow to the Unified Audit Log.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/manage-planner-app",
-      "quote": "You can turn off or turn on the app at the org level on the Manage apps page in the Teams admin center.",
+      "source": "Message Center post MC1492955",
+      "quote": "Custom field edits are logged in Task History and flow to the Unified Audit Log.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 84,
-      "where": "sources; Open questions",
-      "type": "behaviour",
-      "claim": "Microsoft Graph has a beta customFieldDefinition resource for plan-level custom fields.",
+      "n": 76,
+      "where": "Governance guidance: After rollout; Open questions",
+      "type": "record",
+      "claim": "MC1492955 says Microsoft will update the post with new documentation.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/graph/api/resources/customfielddefinition?view=graph-rest-beta",
-      "quote": "A custom field defined on a plan, used to capture structured, plan-specific data on tasks. Choice options for single-choice and multiple-choice fields are contained under choiceOptions; values are set per task via customFieldValue.",
+      "source": "Message Center post MC1492955",
+      "quote": "We will update this post with new documentation.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 77,
+      "where": "front matter: roadmapModified",
+      "type": "record",
+      "claim": "The roadmap record's modification timestamp is 2026-11-06T23:04:41.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"modified\": \"2026-11-06T23:04:41\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 78,
+      "where": "Scope",
+      "type": "record",
+      "claim": "The roadmap record lists no US Government cloud.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 79,
+      "where": "Scope",
+      "type": "record",
+      "claim": "MC1492955 names licences but no administrative role for managing custom fields.",
+      "status": "supported",
+      "source": "Message Center post MC1492955",
+      "quote": "Users with a Planner Premium P1, P3, or P5 license will be able to create, edit, and manage Custom Fields and their values.",
       "severity": null,
       "fix": null
     }
   ],
   "precheck": {
-    "at": "2026-11-29T09:25:41.447Z",
+    "at": "2026-12-03T14:17:27.366Z",
     "summary": {
       "links": 10,
-      "unreachable": 7,
+      "unreachable": 0,
       "uiPaths": 3,
-      "uiPathsWithMissingWords": 2,
+      "uiPathsWithMissingWords": 0,
       "apiCalls": 3,
-      "apiCallsNotOnPage": 2,
+      "apiCallsNotOnPage": 1,
       "roadmapDrift": 0
     },
     "linkChecks": [
@@ -973,18 +918,18 @@
       },
       {
         "url": "https://learn.microsoft.com/office365/servicedescriptions/microsoft-planner-service-description",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/planner/planner-for-admins",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/planner/understand-planner-trial-and-license-assignments",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/purview/audit-search",
@@ -993,23 +938,23 @@
       },
       {
         "url": "https://learn.microsoft.com/microsoftteams/manage-planner-app",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/planner/disable-planner",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/graph/api/resources/customfielddefinition?view=graph-rest-beta",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/graph/api/user-assignlicense",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       }
     ],
     "controlChecks": [
@@ -1018,7 +963,7 @@
         "side": "ui",
         "governs": "Which users hold a licence that allows creating and editing custom fields",
         "docs": "https://learn.microsoft.com/planner/understand-planner-trial-and-license-assignments",
-        "reachable": false,
+        "reachable": true,
         "segments": [
           "Billing",
           "Licenses",
@@ -1026,20 +971,14 @@
           "request",
           "Select a product"
         ],
-        "missing": [
-          "Billing",
-          "Licenses",
-          "Requests",
-          "request",
-          "Select a product"
-        ]
+        "missing": []
       },
       {
         "index": 1,
         "side": "api",
         "governs": "Which users hold a licence that allows creating and editing custom fields",
         "docs": "https://learn.microsoft.com/graph/api/user-assignlicense",
-        "reachable": false,
+        "reachable": true,
         "token": "/v1.0/users/{id",
         "found": false
       },
@@ -1069,28 +1008,23 @@
         "side": "ui",
         "governs": "Whether Planner is available to the organisation (coarse alternative; not specific to custom fields)",
         "docs": "https://learn.microsoft.com/microsoftteams/manage-planner-app",
-        "reachable": false,
+        "reachable": true,
         "segments": [
           "Teams apps",
           "Manage apps",
           "Planner",
           "Block"
         ],
-        "missing": [
-          "Teams apps",
-          "Manage apps",
-          "Planner",
-          "Block"
-        ]
+        "missing": []
       },
       {
         "index": 3,
         "side": "api",
         "governs": "Whether Planner is available to the organisation (coarse alternative; not specific to custom fields)",
         "docs": "https://learn.microsoft.com/planner/disable-planner",
-        "reachable": false,
+        "reachable": true,
         "token": "Set-PlannerConfiguration",
-        "found": false
+        "found": true
       }
     ],
     "roadmapDrift": []
@@ -1105,6 +1039,12 @@
     {
       "date": "2026-11-22",
       "status": "verified",
+      "version": 2,
+      "model": "gpt-6.1-sol"
+    },
+    {
+      "date": "2026-11-29",
+      "status": "verified-with-gaps",
       "version": 2,
       "model": "gpt-6.1-sol"
     }

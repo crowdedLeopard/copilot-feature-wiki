@@ -1,0 +1,561 @@
+{
+  "slug": "microsoft-teams-external-group-chat-policy-enforcements-for-max-two-orgs",
+  "roadmapId": 490566,
+  "title": "Microsoft Teams: bilateral chat policy limits external group chats to two organisations",
+  "status": "verified-with-gaps",
+  "date": "2026-12-03",
+  "version": 1,
+  "model": "gpt-6.1-sol",
+  "engine": "copilot",
+  "attempts": 0,
+  "standard": "8d9ea11d6387",
+  "writerStandard": "09a7e0bf2292",
+  "verifierVerdict": "pass",
+  "notes": [],
+  "hold": null,
+  "counts": {
+    "claims": 38,
+    "confirmed": 36,
+    "unconfirmed": 2,
+    "contradicted": 0,
+    "blocker": 0,
+    "major": 2,
+    "minor": 2
+  },
+  "summary": "The documented controls, default and roadmap details support publication. Remove the unsupported assurances about data being read or shared, describe the existing Teams licensing entitlement rather than marking it unknown, and complete the external-domain configuration path.",
+  "claims": [
+    {
+      "n": 1,
+      "where": "front matter: status; What's changing",
+      "type": "record",
+      "claim": "The roadmap status is Rolling out.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"status\": \"Rolling out\", \"statusKey\": \"rolling-out\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 2,
+      "where": "front matter: releasePhase; What's changing",
+      "type": "record",
+      "claim": "The release phase is General Availability.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"releasePhase\": [\"General Availability\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 3,
+      "where": "front matter: targetDate; What's changing",
+      "type": "record",
+      "claim": "The roadmap target is June CY2025.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"targetDate\": \"June CY2025\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 4,
+      "where": "front matter: previewDate",
+      "type": "record",
+      "claim": "The roadmap supplies no preview date.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"previewDate\": null",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 5,
+      "where": "front matter: clouds; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap lists Worldwide (Standard Multi-Tenant), GCC, GCC High and DoD.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\", \"GCC\", \"GCC High\", \"DoD\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 6,
+      "where": "front matter: platforms; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap lists Android, Desktop, iOS, Mac and Web.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"platforms\": [\"Android\", \"Desktop\", \"iOS\", \"Mac\", \"Web\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 7,
+      "where": "front matter: products",
+      "type": "record",
+      "claim": "The roadmap product is Microsoft Teams.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"products\": [\"Microsoft Teams\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 8,
+      "where": "front matter: roadmapModified",
+      "type": "record",
+      "claim": "The roadmap record was modified at 2025-06-03T23:15:26.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"modified\": \"2025-06-03T23:15:26\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 9,
+      "where": "title; summary; What's changing; controls[0].governs",
+      "type": "behaviour",
+      "claim": "A bilateral chat policy limits external group chats to a maximum of two organisations.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/bilateral-chat-enforcement",
+      "quote": "In this article, you'll learn to set up a bilateral chat policy and restrict external group chats to a maximum of two organizations for users who are assigned the policy.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 10,
+      "where": "What's changing; Why it matters",
+      "type": "behaviour",
+      "claim": "The policy allows chatting with internal users and users in one other organisation.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/bilateral-chat-enforcement",
+      "quote": "organizations can now limit users' chat ability to only chat other internal users and users in one other organization.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 11,
+      "where": "summary; Scope; controls[0].note; Governance controls; rationale: impact",
+      "type": "applicability",
+      "claim": "The restriction applies to users assigned the policy.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/bilateral-chat-enforcement",
+      "quote": "Once your external access and bilateral policy is set up, users with the policy can only be in external group chats with a maximum of two organizations.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 12,
+      "where": "summary; What's changing; Risk assessment; controls[1].note; rationale: impact",
+      "type": "behaviour",
+      "claim": "Users under the policy are removed from existing external group chats with more than two organisations.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/bilateral-chat-enforcement",
+      "quote": "Users under the policy are also removed from existing external group chats with more than two organizations.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 13,
+      "where": "What's changing; Scope; Risk assessment; controls[0].note",
+      "type": "applicability",
+      "claim": "The policy does not apply to meetings.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/bilateral-chat-enforcement",
+      "quote": "This policy doesn't apply to meetings, meeting chats, or channels.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 14,
+      "where": "What's changing; Scope; Risk assessment; controls[0].note",
+      "type": "applicability",
+      "claim": "The policy does not apply to meeting chats.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/bilateral-chat-enforcement",
+      "quote": "This policy doesn't apply to meetings, meeting chats, or channels.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 15,
+      "where": "What's changing; Scope; Risk assessment; controls[0].note",
+      "type": "applicability",
+      "claim": "The policy does not apply to channels.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/bilateral-chat-enforcement",
+      "quote": "This policy doesn't apply to meetings, meeting chats, or channels.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 16,
+      "where": "Risk assessment; Scope; controls[2].note; Governance controls",
+      "type": "applicability",
+      "claim": "External access must first be set up and turned on.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/bilateral-chat-enforcement",
+      "quote": "To set up a bilateral chat policy, you must first have external access set up and turned on.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 17,
+      "where": "What's changing; Why it matters; controls[0].note; rationale: risk",
+      "type": "default",
+      "claim": "The default value of FederatedBilateralChats is False.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/new-csexternalaccesspolicy",
+      "quote": "### -FederatedBilateralChats\n| Type: | Boolean |\n| Default value: | False |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 18,
+      "where": "front matter: defaultState; summary; Why it matters; rationale: risk",
+      "type": "default",
+      "claim": "The control is admin-opt-in and does not start enforcing without administrative configuration.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/bilateral-chat-enforcement",
+      "quote": "Turn on the setting for Communication with Teams and Skype for Business users from trusted organizations in group chats is limited to two orgs max.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 19,
+      "where": "controls[0].ui; Governance guidance; Governance controls",
+      "type": "admin-path",
+      "claim": "The Teams admin center creation path is External access > Policies > Add > Communication with Teams and Skype for Business users from trusted organizations in group chats is limited to two orgs max.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/bilateral-chat-enforcement",
+      "quote": "expand External access and select Policies.\n3. On the Policies page, select Add.\n4. Turn on the setting for Communication with Teams and Skype for Business users from trusted organizations in group chats is limited to two orgs max.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 20,
+      "where": "controls[0].api; What's changing; Governance guidance",
+      "type": "command",
+      "claim": "New-CsExternalAccessPolicy -Identity <policy name> -FederatedBilateralChats $True creates the bilateral policy in Teams PowerShell.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/bilateral-chat-enforcement",
+      "quote": "Create the policy: New-CsExternalAccessPolicy -Identity EnableBilateral -FederatedBilateralChats $True",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 21,
+      "where": "controls[1].ui; Governance guidance",
+      "type": "admin-path",
+      "claim": "The Teams admin center assignment path is External access > Policies > policy > Assign users.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/bilateral-chat-enforcement",
+      "quote": "On the External access Policies pages, select your newly created policy.\n2. Select Assign users.\n3. Select the users to assign the policy to.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 22,
+      "where": "controls[1].api; Governance guidance",
+      "type": "command",
+      "claim": "Grant-CsExternalAccessPolicy -PolicyName <policy name> -Identity <email address> assigns the policy.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/bilateral-chat-enforcement",
+      "quote": "Assign the policy to a user / DL: Grant-CsExternalAccessPolicy -PolicyName EnableBilateral -Identity [email address]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 23,
+      "where": "controls[1].note; Scope; Governance guidance",
+      "type": "applicability",
+      "claim": "The bilateral policy page describes assigning the policy to a user or distribution list.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/bilateral-chat-enforcement",
+      "quote": "Assign the policy to a user / DL: Grant-CsExternalAccessPolicy -PolicyName EnableBilateral -Identity [email address]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 24,
+      "where": "controls[2].ui; Governance guidance; Governance controls",
+      "type": "admin-path",
+      "claim": "Organisation-level domain controls are reached through Users > External access > Teams and Skype for Business users in external organizations in the Teams admin center.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/trusted-organizations-external-meetings-chat",
+      "quote": "In the Teams admin center, go to Users > External access.\n2. Next to Teams and Skype for Business users in external organizations, choose Allow only specific external domains.\n3. Select Add external domains.",
+      "severity": "minor",
+      "fix": "The path reaches the correct section but stops before its domain control. Set controls[2].ui.path and the rendered table path to 'Users > External access > Teams and Skype for Business users in external organizations > Allow only specific external domains > Add external domains', as documented at https://learn.microsoft.com/microsoftteams/trusted-organizations-external-meetings-chat."
+    },
+    {
+      "n": 25,
+      "where": "controls[2].api",
+      "type": "command",
+      "claim": "Set-CsTenantFederationConfiguration -AllowFederatedUsers $true enables organisation-level federation with other Teams organisations.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/trusted-organizations-external-meetings-chat",
+      "quote": "Trusted organizations can be configured by using the Set-CsTenantFederationConfiguration cmdlet.\n| Allow or prevent meetings and chat with other Teams organizations and Skype for Business | -AllowFederatedUsers |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 26,
+      "where": "Governance controls",
+      "type": "applicability",
+      "claim": "Both the organisation setting and a user policy must allow external access for a user to use it.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/trusted-organizations-external-meetings-chat",
+      "quote": "For a user to use external access, both the organization setting and a user policy must allow it.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 27,
+      "where": "Risk assessment; controls[2].governs; Governance controls",
+      "type": "applicability",
+      "claim": "Tenant external access settings determine which external domains the organisation trusts for chat and meetings.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/trusted-organizations-external-meetings-chat",
+      "quote": "For meetings and chat with other Microsoft 365 organizations, you can specify which domains you want to trust. By default, all external domains are allowed.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 28,
+      "where": "Why it matters",
+      "type": "behaviour",
+      "claim": "Microsoft says organisations have always been able to limit users' chats to internal users.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/bilateral-chat-enforcement",
+      "quote": "While organizations have always been able to limit users' chats to only other internal users",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 29,
+      "where": "Governance controls",
+      "type": "command",
+      "claim": "Set-CsExternalAccessPolicy takes FederatedBilateralChats to modify an existing policy.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csexternalaccesspolicy",
+      "quote": "Enables you to modify the properties of an existing external access policy.\n[-FederatedBilateralChats <Boolean>]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 30,
+      "where": "Governance guidance: At rollout",
+      "type": "command",
+      "claim": "Get-CsUserPolicyAssignment can verify the assignment.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/bilateral-chat-enforcement",
+      "quote": "Verify the policy was assigned: Get-CsUserPolicyAssignment -Identity [email address]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 31,
+      "where": "front matter: licensing.notes; Cost and licensing",
+      "type": "licensing",
+      "claim": "The bilateral chat policy page lists external access as its only prerequisite and names no licence.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/bilateral-chat-enforcement",
+      "quote": "## Prerequisites\nTo set up a bilateral chat policy, you must first have external access set up and turned on.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 32,
+      "where": "front matter: licensing.notes; Cost and licensing",
+      "type": "licensing",
+      "claim": "Teams deployment guidance says Teams is provided as part of many Microsoft 365 licences and points to the service description for licensing requirements.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/deploy-chat-teams-channels-microsoft-teams-landing-page",
+      "quote": "Teams is provided as part of many Microsoft 365 licenses.\nTo learn about licensing requirements, read Microsoft Teams service description.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 33,
+      "where": "Cost and licensing; front matter: licensing.notes; rationale: cost",
+      "type": "absence",
+      "claim": "No licence, add-on or meter specific to this bilateral setting is published.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Teams bilateral chat policy licensing license add-on meter FederatedBilateralChats. Opened bilateral-chat-enforcement, Teams service description, deployment guidance and Microsoft Teams add-on licenses; none names a bilateral-specific entitlement or meter.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 34,
+      "where": "front matter: licensing.model",
+      "type": "licensing",
+      "claim": "The licensing model is unknown despite published product-level Teams licensing.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/office365/servicedescriptions/teams-service-description",
+      "quote": "Microsoft Teams can be licensed as part of qualifying Microsoft 365 offerings or as a standalone SKU.",
+      "severity": "minor",
+      "fix": "Set licensing.model to 'included'. Replace licensing.notes with 'Teams can be licensed as part of qualifying Microsoft 365 offerings or as a standalone SKU. No licence, add-on or meter specific to the bilateral chat setting is published at the time of writing (December 2026).' Cite https://learn.microsoft.com/office365/servicedescriptions/teams-service-description in sources."
+    },
+    {
+      "n": 35,
+      "where": "Risk assessment: Data exposure",
+      "type": "behaviour",
+      "claim": "No new data is read.",
+      "status": "unsupported",
+      "source": null,
+      "quote": "Searched: Teams bilateral chat policy removed users notification other chat members data shared; \"bilateral\" \"chat\" \"data\" \"read\" \"shared\". Opened bilateral-chat-enforcement and New-/Set-CsExternalAccessPolicy; they describe restrictions, not data-read behaviour.",
+      "severity": "major",
+      "fix": "Remove 'No new data is read or shared.' Keep the following documented description of the restriction."
+    },
+    {
+      "n": 36,
+      "where": "Risk assessment: Data exposure",
+      "type": "behaviour",
+      "claim": "No new data is shared.",
+      "status": "unsupported",
+      "source": null,
+      "quote": "Searched: Teams bilateral chat policy removed users notification other chat members data shared; \"bilateral\" \"chat\" \"data\" \"read\" \"shared\". Opened bilateral-chat-enforcement and New-/Set-CsExternalAccessPolicy; none states this data-sharing assurance.",
+      "severity": "major",
+      "fix": "Remove 'No new data is read or shared.' Keep the following documented description of the restriction."
+    },
+    {
+      "n": 37,
+      "where": "Risk assessment: Autonomy & actions; Open questions",
+      "type": "absence",
+      "claim": "Microsoft Learn does not describe what removed users or remaining chat members see when bilateral enforcement removes a user.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Teams bilateral chat policy removed users notification other chat members data shared. Read bilateral-chat-enforcement and New-/Set-CsExternalAccessPolicy: removal is documented; the system message described concerns attempted creation or addition, not removal.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 38,
+      "where": "Open questions: users and groups",
+      "type": "record",
+      "claim": "The roadmap describes applying bilateral chat policy to users and groups.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Allow tenant admins to control bilateral chat policy and apply it to users and groups.",
+      "severity": null,
+      "fix": null
+    }
+  ],
+  "precheck": {
+    "at": "2026-12-03T14:17:18.295Z",
+    "summary": {
+      "links": 6,
+      "unreachable": 0,
+      "uiPaths": 3,
+      "uiPathsWithMissingWords": 0,
+      "apiCalls": 3,
+      "apiCallsNotOnPage": 0,
+      "roadmapDrift": 0
+    },
+    "linkChecks": [
+      {
+        "url": "https://learn.microsoft.com/microsoftteams/bilateral-chat-enforcement",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csexternalaccesspolicy",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/powershell/module/microsoftteams/new-csexternalaccesspolicy",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoftteams/trusted-organizations-external-meetings-chat",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoftteams/deploy-chat-teams-channels-microsoft-teams-landing-page",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://www.microsoft.com/microsoft-365/roadmap?id=490566",
+        "ok": true,
+        "status": 200
+      }
+    ],
+    "controlChecks": [
+      {
+        "index": 0,
+        "side": "ui",
+        "governs": "Whether users under an external access policy are limited to external group chats with at most two organisations",
+        "docs": "https://learn.microsoft.com/microsoftteams/bilateral-chat-enforcement",
+        "reachable": true,
+        "segments": [
+          "External access",
+          "Policies",
+          "Add",
+          "Communication with Teams and Skype for Business users from trusted organizations in group chats is limited to two orgs max"
+        ],
+        "missing": []
+      },
+      {
+        "index": 0,
+        "side": "api",
+        "governs": "Whether users under an external access policy are limited to external group chats with at most two organisations",
+        "docs": "https://learn.microsoft.com/microsoftteams/bilateral-chat-enforcement",
+        "reachable": true,
+        "token": "New-CsExternalAccessPolicy",
+        "found": true
+      },
+      {
+        "index": 1,
+        "side": "ui",
+        "governs": "Which users the bilateral chat policy applies to",
+        "docs": "https://learn.microsoft.com/microsoftteams/bilateral-chat-enforcement",
+        "reachable": true,
+        "segments": [
+          "External access",
+          "Policies",
+          "Assign users"
+        ],
+        "missing": []
+      },
+      {
+        "index": 1,
+        "side": "api",
+        "governs": "Which users the bilateral chat policy applies to",
+        "docs": "https://learn.microsoft.com/microsoftteams/bilateral-chat-enforcement",
+        "reachable": true,
+        "token": "Grant-CsExternalAccessPolicy",
+        "found": true
+      },
+      {
+        "index": 2,
+        "side": "ui",
+        "governs": "Whether users can chat and meet with other Teams organisations, and which domains (external access, the prerequisite)",
+        "docs": "https://learn.microsoft.com/microsoftteams/trusted-organizations-external-meetings-chat",
+        "reachable": true,
+        "segments": [
+          "Users",
+          "External access",
+          "Teams and Skype for Business users in external organizations"
+        ],
+        "missing": []
+      },
+      {
+        "index": 2,
+        "side": "api",
+        "governs": "Whether users can chat and meet with other Teams organisations, and which domains (external access, the prerequisite)",
+        "docs": "https://learn.microsoft.com/microsoftteams/trusted-organizations-external-meetings-chat",
+        "reachable": true,
+        "token": "Set-CsTenantFederationConfiguration",
+        "found": true
+      }
+    ],
+    "roadmapDrift": []
+  },
+  "history": []
+}

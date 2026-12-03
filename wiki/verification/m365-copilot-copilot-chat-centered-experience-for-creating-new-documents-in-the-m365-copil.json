@@ -1,0 +1,607 @@
+{
+  "slug": "m365-copilot-copilot-chat-centered-experience-for-creating-new-documents-in-the-m365-copil",
+  "roadmapId": 500632,
+  "title": "Microsoft Copilot app on iPhone and iPad: create documents by describing them to Copilot Chat in Create",
+  "status": "verified-with-gaps",
+  "date": "2026-12-03",
+  "version": 1,
+  "model": "gpt-6.1-sol",
+  "engine": "copilot",
+  "attempts": 0,
+  "standard": "8d9ea11d6387",
+  "writerStandard": "09a7e0bf2292",
+  "verifierVerdict": "pass",
+  "notes": [],
+  "hold": null,
+  "counts": {
+    "claims": 46,
+    "confirmed": 44,
+    "unconfirmed": 1,
+    "contradicted": 1,
+    "blocker": 0,
+    "major": 1,
+    "minor": 1
+  },
+  "summary": "Pass: the roadmap details, documented controls and general licensing statements are supported. The comparison with earlier Create screens is unverified, and the checklist asks administrators to configure saving restrictions that have no corresponding controls-table row.",
+  "claims": [
+    {
+      "n": 1,
+      "where": "front matter: status; summary; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap item is Launched.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"status\": \"Launched\", \"statusKey\": \"launched\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 2,
+      "where": "front matter: releasePhase; What's changing; Scope",
+      "type": "record",
+      "claim": "The release phase is General Availability.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"releasePhase\": [\"General Availability\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 3,
+      "where": "front matter: targetDate; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap target is September CY2025.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"targetDate\": \"September CY2025\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 4,
+      "where": "front matter: platforms; What's changing; Risk assessment: Change & support; Scope",
+      "type": "record",
+      "claim": "iOS is the only platform listed for this roadmap item.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"platforms\": [\"iOS\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 5,
+      "where": "front matter: clouds; What's changing; Scope",
+      "type": "record",
+      "claim": "Worldwide (Standard Multi-Tenant) is the cloud listed in the roadmap record.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 6,
+      "where": "What's changing: final sentence",
+      "type": "record",
+      "claim": "US Government clouds are not listed for this item.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 7,
+      "where": "front matter: previewDate",
+      "type": "record",
+      "claim": "The record gives no preview date.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"previewDate\": null",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 8,
+      "where": "front matter: roadmapModified",
+      "type": "record",
+      "claim": "The roadmap modification timestamp is 2026-06-09T23:15:32.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"modified\": \"2026-06-09T23:15:32\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 9,
+      "where": "title; summary; What's changing; Scope; Governance guidance; rationale: impact",
+      "type": "record",
+      "claim": "Create in the Microsoft 365 Copilot app on iPhone and iPad offers chat-centred document creation from a descriptive prompt.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "In the Create experience in the Microsoft 365 Copilot app on iPhone and iPad, users will see a chat-centered experience to create documents, enabling them to describe the document they want to create in a prompt.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 10,
+      "where": "What's changing: first paragraph; Why it matters; Risk assessment: Change & support; Governance guidance",
+      "type": "behaviour",
+      "claim": "The chat prompt replaces previous Create screens used to start documents.",
+      "status": "unsupported",
+      "source": null,
+      "quote": "Searched: '\"Create\" \"Copilot\" \"iPhone\" \"previous\"' and '\"Create\" \"iPhone\" \"documents\" \"Copilot\" \"chat-centered\"'; opened 2025 Copilot release notes and searched for 'Create experience', 'chat.centered', 'describe the document' and '500632'; no matching history.",
+      "severity": "major",
+      "fix": "Remove 'rather than through the previous Create screens' from What's changing. Replace 'Expect questions from users who learned the earlier Create screens' with 'Expect questions about the prompt-first flow'; remove the 'Users who know the earlier Create screens' sentence in Change & support; replace the At rollout screenshot bullet with 'Update mobile how-to guides to describe the prompt-first flow.'"
+    },
+    {
+      "n": 11,
+      "where": "title; summary; What's changing; Scope; Governance controls",
+      "type": "behaviour",
+      "claim": "The Microsoft 365 Copilot app is now called Microsoft Copilot.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/plan/copilot-overview",
+      "quote": "The Microsoft 365 Copilot app is now called Microsoft Copilot",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 12,
+      "where": "What's changing: second paragraph",
+      "type": "absence",
+      "claim": "Microsoft Learn does not yet describe this specific chat-centred Create experience on iPhone and iPad.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: '\"500632\"' and '\"Create\" \"iPhone\" \"documents\" \"Copilot\" \"chat-centered\"'; opened Copilot settings, overview and 2025 release notes; searched the release notes for 500632, chat.centered, Create experience and describe the document, without matches.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 13,
+      "where": "What's changing: second paragraph",
+      "type": "record",
+      "claim": "The roadmap does not identify the document types produced.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "users will see a chat-centered experience to create documents, enabling them to describe the document they want to create in a prompt.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 14,
+      "where": "What's changing: second paragraph",
+      "type": "record",
+      "claim": "The roadmap does not identify where the finished document is saved.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "users will see a chat-centered experience to create documents, enabling them to describe the document they want to create in a prompt.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 15,
+      "where": "What's changing: second paragraph",
+      "type": "record",
+      "claim": "The roadmap does not say what happens to previously created documents.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "users will see a chat-centered experience to create documents, enabling them to describe the document they want to create in a prompt.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 16,
+      "where": "front matter: defaultState; Why it matters; rationale: impact",
+      "type": "default",
+      "claim": "The redesigned Create experience reaches its existing iPhone and iPad users without an administrator enabling it.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "In the Create experience in the Microsoft 365 Copilot app on iPhone and iPad, users will see a chat-centered experience to create documents",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 17,
+      "where": "controls[0]; summary; Why it matters; Governance controls; Open questions",
+      "type": "absence",
+      "claim": "No separate tenant UI switch or API for turning this chat-centred Create experience on or off is documented.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Copilot Create iPhone iPad chat centered documents admin disable settings API default'; opened configure-copilot-admin-center: 'Built-in Create features aren't configured individually.' Search also found mobile app configuration, not a separate Create switch.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 18,
+      "where": "controls[0].note; Scope: Configuration; Governance controls; Open questions",
+      "type": "behaviour",
+      "claim": "Microsoft's settings page says built-in Create features are not configured individually.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/implement/configure-copilot-admin-center",
+      "quote": "Built-in Create features aren't configured individually.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 19,
+      "where": "front matter: licensing.model; rationale: cost",
+      "type": "licensing",
+      "claim": "The licensing model is included, based on the existing Copilot Chat entitlement rather than a published separate entitlement for this UI change.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/plan/copilot-overview",
+      "quote": "Copilot Chat (Basic) is the standalone baseline experience included with eligible Microsoft 365 licenses.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 20,
+      "where": "front matter: licensing.notes; Cost and licensing: Licence; rationale: cost",
+      "type": "licensing",
+      "claim": "Copilot Chat (Basic) is included with eligible Microsoft 365 licenses.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/plan/copilot-overview",
+      "quote": "Copilot Chat (Basic) is the standalone baseline experience included with eligible Microsoft 365 licenses.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 21,
+      "where": "front matter: licensing.notes; Cost and licensing: Licence",
+      "type": "availability",
+      "claim": "Copilot Chat (Basic) can be accessed through the Microsoft Copilot mobile app.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/plan/copilot-overview",
+      "quote": "You can access Copilot Chat (Basic) through: ... Microsoft Copilot app (web, desktop, mobile)",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 22,
+      "where": "Cost and licensing: Licence",
+      "type": "licensing",
+      "claim": "Microsoft 365 Copilot (Premium) is an add-on licensed experience.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/plan/copilot-overview",
+      "quote": "Microsoft 365 Copilot (Premium) is the full add-on licensed experience",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 23,
+      "where": "Risk assessment: Data exposure",
+      "type": "behaviour",
+      "claim": "The overview says Copilot Chat (Basic) can use organisational content explicitly provided with a prompt.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/plan/copilot-overview",
+      "quote": "Copilot Chat can use organizational content, but you must explicitly provide that content with your prompt.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 24,
+      "where": "front matter: licensing.notes; Cost and licensing: Licence; Open questions",
+      "type": "absence",
+      "claim": "Microsoft has not published whether this particular Create flow differs between Basic and Premium users.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Copilot Create iOS iPhone document chat licensing Premium Basic credits meter' and '\"Create\" \"Copilot\" \"iOS\" \"license\"'; read Copilot overview and license-options excerpts; neither identifies tier differences for this particular Create flow.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 25,
+      "where": "Cost and licensing: Meter; rationale: cost",
+      "type": "absence",
+      "claim": "No separate licence, meter or credit rate specific to this Create UI change is published.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Copilot Create iOS iPhone document chat licensing Premium Basic credits meter'; read Copilot overview, license-options excerpts and pay-as-you-go-meters; meters describe agents and custom Copilot usage, not this built-in Create UI change.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 26,
+      "where": "Cost and licensing: Meter",
+      "type": "cost",
+      "claim": "Some Copilot Chat features are subject to fair use limits.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/plan/copilot-overview",
+      "quote": "Some features are subject to fair use limits.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 27,
+      "where": "Risk assessment: Data exposure",
+      "type": "behaviour",
+      "claim": "Users can supply work content in their Copilot Chat prompts, including by typing or pasting it.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/plan/copilot-overview",
+      "quote": "To use organizational content with Copilot Chat: Copy and paste content, upload a file, or select a file when creating your prompt.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 28,
+      "where": "Risk assessment: Data exposure; Open questions",
+      "type": "absence",
+      "claim": "Microsoft has not documented what this specific Create flow can read beyond the prompt.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Copilot Create iPhone iPad chat documents saved storage format organizational content sign in' and 'Microsoft Copilot Create iOS iPhone document prompts data sources connectors autonomous actions sign-in changes'; read overview and searched 2025 release notes; no feature-specific statement.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 29,
+      "where": "Risk assessment: Data exposure; Governance guidance: After rollout; Open questions",
+      "type": "absence",
+      "claim": "The storage destination for this particular Create flow is not documented.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Copilot Create iPhone iPad chat documents saved storage format organizational content sign in' and '\"Copilot\" \"Create\" \"iOS\" \"saved\"'; opened settings, overview and 2025 release notes; no destination or file format for this flow was found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 30,
+      "where": "Why it matters; Risk assessment: Data exposure; controls[1].note; Governance controls",
+      "type": "applicability",
+      "claim": "Microsoft Copilot on iOS supports app-wide Intune core app protection settings rather than a Create-only policy.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/intune/app-management/ref-protected-apps",
+      "quote": "| Microsoft Copilot | [iOS](https://apps.apple.com/app/microsoft-office/id541164041) | ✔ | ✔ see [Office app config](configuration/configure-microsoft-365-mobile) | ✔ | N/A | ✔ Supported for v2.72 or later | ✖ | ✔ | ✖ |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 31,
+      "where": "controls[1].ui; Governance controls table; Governance guidance: Before rollout",
+      "type": "admin-path",
+      "claim": "Microsoft Intune admin center > Apps > Protection > Create policy > iOS/iPadOS > Apps > Target policy to selects the apps an iOS/iPadOS policy targets.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/intune/app-management/protection/create-policy",
+      "quote": "Select Apps > Protection. ... Select Create policy and select either iOS/iPadOS or Android. ... Select Next to display the Apps page. ... In the Target policy to dropdown box, choose to target your app protection policy",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 32,
+      "where": "controls[1].api; Governance controls table",
+      "type": "command",
+      "claim": "POST /v1.0/deviceAppManagement/managedAppPolicies/{managedAppPolicyId}/targetApps sets the apps targeted by a managed app policy.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/api/intune-mam-managedapppolicy-targetapps?view=graph-rest-1.0",
+      "quote": "POST https://graph.microsoft.com/v1.0/deviceAppManagement/managedAppPolicies/{managedAppPolicyId}/targetApps",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 33,
+      "where": "controls[1].note; Governance controls table",
+      "type": "command",
+      "claim": "The targetApps request body uses the apps property.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/api/intune-mam-managedapppolicy-targetapps?view=graph-rest-1.0",
+      "quote": "The following table shows the parameters that can be used with this action. ... apps | managedMobileApp collection",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 34,
+      "where": "controls[1].note; Governance controls table",
+      "type": "behaviour",
+      "claim": "Data protection restrictions are configured after the Apps page rather than through app targeting itself.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/intune/app-management/protection/create-policy",
+      "quote": "Select Next to display the Data protection page. This page provides settings for data loss prevention (DLP) controls, including cut, copy, paste, and save-as restrictions.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 35,
+      "where": "controls[1].note; Governance controls table and prose",
+      "type": "behaviour",
+      "claim": "An app protection policy must be assigned to a group of users to take effect.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/intune/app-management/protection/create-policy",
+      "quote": "The Assignments page allows you to assign the app protection policy to groups of users. You must apply the policy to a group of users to have the policy take effect.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 36,
+      "where": "Governance controls: prose; Open questions",
+      "type": "behaviour",
+      "claim": "Intune's general policy guidance considers a newly created file personal, so this briefing does not assume generated Create files are protected org data.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/intune/app-management/protection/create-policy",
+      "quote": "These policy settings are enforced only when using apps in the work context. When end users use the app to do a personal task, they aren't affected by these policies. When you create a new file, it's considered a personal file.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 37,
+      "where": "Governance controls: final sentence",
+      "type": "licensing",
+      "claim": "Using the Microsoft Graph API for Intune requires an active Intune tenant license.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/api/intune-mam-managedapppolicy-targetapps?view=graph-rest-1.0",
+      "quote": "The Microsoft Graph API for Intune requires an active Intune license for the tenant.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 38,
+      "where": "Risk assessment: Security & identity",
+      "type": "absence",
+      "claim": "No sign-in or identity change specific to this in-app Create flow is documented.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Microsoft Copilot Create iOS iPhone document prompts data sources connectors autonomous actions sign-in changes' and 'Copilot Create iPhone iPad chat documents saved storage format organizational content sign in'; read app overview excerpts and roadmap; no Create-specific sign-in change.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 39,
+      "where": "Risk assessment: Autonomy & actions; rationale: risk",
+      "type": "record",
+      "claim": "The roadmap describes user-prompted document creation and no action taken without the user.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "users will see a chat-centered experience to create documents, enabling them to describe the document they want to create in a prompt.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 40,
+      "where": "Scope: Configuration",
+      "type": "behaviour",
+      "claim": "The documented Create configuration makes organisation brand kits available using Cloud Policy.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/implement/configure-copilot-admin-center",
+      "quote": "To make organization brand kits available in Create, set up the applicable Cloud Policy.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 41,
+      "where": "Governance guidance: Before rollout; Governance controls table",
+      "type": "consistency",
+      "claim": "The governance checklist's instruction to configure saving org-data copies is represented in the controls table.",
+      "status": "contradicted",
+      "source": "page",
+      "quote": "Checklist: 'whether users may save copies of org data ... and set that in the app protection policy.' Table: 'Which apps an iOS/iPadOS app protection policy targets'; note: 'Data protection settings are set on later pages'.",
+      "severity": "minor",
+      "fix": "Remove the Before rollout bullet beginning 'Decide, for unmanaged iPhones and iPads'. It directs readers to set Save copies of org data, but the table only documents app targeting; retain the existing After rollout instruction to test document classification."
+    },
+    {
+      "n": 42,
+      "where": "rationale: risk",
+      "type": "absence",
+      "claim": "Microsoft has not documented a new data source specific to this Create redesign.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Microsoft Copilot Create iOS iPhone document prompts data sources connectors autonomous actions sign-in changes'; read Copilot overview and settings; searched 2025 release notes for this feature; no feature-specific new data source found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 43,
+      "where": "rationale: risk",
+      "type": "absence",
+      "claim": "Microsoft has not documented a new connector specific to this Create redesign.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Microsoft Copilot Create iOS iPhone document prompts data sources connectors autonomous actions sign-in changes'; read Copilot overview and settings; searched 2025 release notes for this feature; no feature-specific new connector found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 44,
+      "where": "Open questions: first bullet",
+      "type": "absence",
+      "claim": "The output file format of documents produced by this particular Create flow remains undocumented.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Copilot Create iPhone iPad chat documents saved storage format organizational content sign in' and '\"Copilot\" \"Create\" \"iOS\" \"saved\"'; opened settings, overview and 2025 release notes; no file format for this flow found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 45,
+      "where": "Risk assessment: Data exposure; Governance guidance: Before rollout; Governance controls",
+      "type": "applicability",
+      "claim": "Microsoft Copilot on iOS supports Save copies of org data restrictions on where work or school data can be saved.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/intune/app-management/ref-protected-apps",
+      "quote": "The Save copies of org data setting in the app protection policy controls where users can save work or school account data. ... | Microsoft Copilot | [iOS](https://apps.apple.com/app/microsoft-office/id541164041)",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 46,
+      "where": "Risk assessment: Data exposure; Governance guidance: Before rollout",
+      "type": "applicability",
+      "claim": "Intune app protection can protect supported apps on unmanaged or personal devices.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/intune/app-management/protection/create-policy",
+      "quote": "App protection policies can apply to apps that run on devices that might or might not be managed by Intune. ... unmanaged devices protected with only Intune app protection policies. Unmanaged devices are often known as bring your own devices (BYOD).",
+      "severity": null,
+      "fix": null
+    }
+  ],
+  "precheck": {
+    "at": "2026-12-03T14:17:11.905Z",
+    "summary": {
+      "links": 6,
+      "unreachable": 0,
+      "uiPaths": 1,
+      "uiPathsWithMissingWords": 0,
+      "apiCalls": 1,
+      "apiCallsNotOnPage": 0,
+      "roadmapDrift": 0
+    },
+    "linkChecks": [
+      {
+        "url": "https://www.microsoft.com/microsoft-365/roadmap?id=500632",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/copilot/implement/configure-copilot-admin-center",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/copilot/plan/copilot-overview",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/intune/app-management/ref-protected-apps",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/intune/app-management/protection/create-policy",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/graph/api/intune-mam-managedapppolicy-targetapps?view=graph-rest-1.0",
+        "ok": true,
+        "status": 200
+      }
+    ],
+    "controlChecks": [
+      {
+        "index": 1,
+        "side": "ui",
+        "governs": "Which apps an iOS/iPadOS app protection policy targets, such as Microsoft Copilot",
+        "docs": "https://learn.microsoft.com/intune/app-management/protection/create-policy",
+        "reachable": true,
+        "segments": [
+          "Apps",
+          "Protection",
+          "Create policy",
+          "iOS/iPadOS",
+          "Apps",
+          "Target policy to"
+        ],
+        "missing": []
+      },
+      {
+        "index": 1,
+        "side": "api",
+        "governs": "Which apps an iOS/iPadOS app protection policy targets, such as Microsoft Copilot",
+        "docs": "https://learn.microsoft.com/graph/api/intune-mam-managedapppolicy-targetapps?view=graph-rest-1.0",
+        "reachable": true,
+        "token": "/v1.0/deviceAppManagement/managedAppPolicies",
+        "found": true
+      }
+    ],
+    "roadmapDrift": []
+  },
+  "history": []
+}

@@ -107,15 +107,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 58 statements not yet confirmed"
   - date: "2026-11-29"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 64 statements not yet confirmed"
+  - date: "2026-12-03"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 55 statements not yet confirmed"
 version: 3
 verification:
   status: "verified-with-gaps"
-  date: "2026-11-29"
+  date: "2026-12-03"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 64
-  confirmed: 64
+  claims: 55
+  confirmed: 55
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -216,8 +218,8 @@ cost: Variable. SharePoint agent usage by users without a Microsoft Copilot lice
 impact: Low. The roadmap describes use in Teams mobile group chats and meetings, and Microsoft has not said who sees it first or whether it appears by default.
 -->
 
-<!-- verifier-findings (2026-11-29, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-03, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] licensing.notes; controls[2].note; Cost and licensing; rationale: cost / licensing: Users without a Microsoft Copilot license can be covered by SharePoint agents pay-as-you-go billing. | Found: For users who aren't assigned with a Microsoft Copilot license, you can control user access to agents through pay-as-you-go billing. | Fix: In licensing.notes, controls[2].note, Cost and licensing and the cost rationale, narrow the general wording to: 'For existing .agent files, users without a Microsoft Copilot licence can be covered by SharePoint agents pay-as-you-go billing.' The already-cited https://learn.microsoft.com/sharepoint/upgrade-sharepoint-agents qualifies the access page: 'SharePoint Agents pay-as-you-go only applies to .agent files. The upgraded agents follow the capabilities and licensing model for agents in Microsoft Copilot app.' Keep the existing .agent-specific Copilot Studio invoice statement unchanged. | Source: https://learn.microsoft.com/sharepoint/manage-access-agents-in-sharepoint
+- [supported, minor] licensing.notes; controls[2].note; Cost and licensing; rationale: cost / licensing: Users without a Microsoft Copilot licence can be covered by SharePoint agents pay-as-you-go billing. | Found: For users who aren't assigned with a Microsoft Copilot license, you can control user access to agents through pay-as-you-go billing. | Fix: In licensing.notes, controls[2].note, Cost and licensing and the cost rationale, qualify this as: 'For existing .agent files, users without a Microsoft Copilot licence can be covered by SharePoint agents pay-as-you-go billing.' The already-cited https://learn.microsoft.com/sharepoint/upgrade-sharepoint-agents states: 'SharePoint Agents pay-as-you-go only applies to .agent files. The upgraded agents follow the capabilities and licensing model for agents in Microsoft Copilot app.' Preserve the existing .agent-specific Copilot Studio invoice statement. | Source: https://learn.microsoft.com/sharepoint/manage-access-agents-in-sharepoint
 -->

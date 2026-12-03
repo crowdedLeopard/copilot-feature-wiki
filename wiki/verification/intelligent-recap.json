@@ -3,39 +3,33 @@
   "kind": "concept",
   "roadmapId": null,
   "title": "Intelligent recap: what Teams generates after a meeting or call, and what controls it",
-  "status": "held",
+  "status": "verified",
   "date": "2026-12-03",
-  "version": 3,
+  "version": 4,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
-  "attempts": 2,
+  "attempts": 0,
   "standard": "8d9ea11d6387",
   "writerStandard": "09a7e0bf2292",
-  "verifierVerdict": "hold",
+  "verifierVerdict": "pass",
   "notes": [],
-  "hold": {
-    "reason": "failed",
-    "since": "2026-12-03",
-    "reasons": [
-      "1 blocking finding (claim 20)"
-    ]
-  },
+  "hold": null,
   "counts": {
-    "claims": 92,
-    "confirmed": 91,
+    "claims": 100,
+    "confirmed": 100,
     "unconfirmed": 0,
-    "contradicted": 1,
-    "blocker": 1,
+    "contradicted": 0,
+    "blocker": 0,
     "major": 0,
     "minor": 0
   },
-  "summary": "Hold: the no-transcript recap guidance omits the required Copilot mode. Merely enabling Copilot is not sufficient: the policy must allow use without a saved transcript and the meeting must use Only during the meeting, rather than the enforced saved-transcript mode.",
+  "summary": "The page passes: Microsoft's documentation supports the controls, licensing, prerequisites and storage statements. The page preserves the required Copilot mode for recap without a saved transcript and explicitly reports the conflicting Microsoft guidance about policy effectiveness and audio recap licensing.",
   "claims": [
     {
       "n": 1,
       "where": "controls[0].ui",
       "type": "admin-path",
-      "claim": "Intelligent recap is under Teams admin center > Meetings > Meeting policies > policy > Copilot and other AI > Intelligent recap.",
+      "claim": "Meeting recap options are at Teams admin center > Meetings > Meeting policies > policy > Copilot and other AI > Intelligent recap.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/manage-intelligent-recap-meetings",
       "quote": "go to Meetings > Meeting policies. 2. Select the policy you want to change. 3. Under Copilot and other AI, choose one of the Intelligent recap options",
@@ -46,7 +40,7 @@
       "n": 2,
       "where": "controls[0].api",
       "type": "command",
-      "claim": "Set-CsTeamsMeetingPolicy -Identity <policyname> -AllowIntelligentRecap $false turns off recap for both meeting types.",
+      "claim": "Set-CsTeamsMeetingPolicy -Identity <policyname> -AllowIntelligentRecap $false turns off intelligent recap for both meeting types, subject to the disclosed documentation conflict.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/manage-intelligent-recap-meetings",
       "quote": "To turn off intelligent recap for both meeting types, use the Set-CsTeamsMeetingPolicy cmdlet and set -AllowIntelligentRecap to $false.",
@@ -57,10 +51,10 @@
       "n": 3,
       "where": "controls[1].ui",
       "type": "admin-path",
-      "claim": "Meeting transcription is controlled at Teams admin center > Meetings > Meeting policies > policy > Transcription.",
+      "claim": "Meeting transcription is at Teams admin center > Meetings > Meeting policies > policy > Transcription.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/meeting-transcription-captions",
-      "quote": "Toggle Transcription On or Off. This setting is On by default for new policies.",
+      "quote": "go to Meetings > Meeting policies. ... Select the policy that you want to edit or create a new one. ... Toggle Transcription On or Off.",
       "severity": null,
       "fix": null
     },
@@ -79,7 +73,7 @@
       "n": 5,
       "where": "controls[2].ui",
       "type": "admin-path",
-      "claim": "Call transcription is controlled at Teams admin center > Voice > Calling policies > policy > Transcription.",
+      "claim": "Call transcription is at Teams admin center > Voice > Calling policies > policy > Transcription.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/call-recording-transcription-captions",
       "quote": "select Voice > Calling policies. 2. Select the policy you want to modify. 3. Turn Transcription to On.",
@@ -93,7 +87,7 @@
       "claim": "Set-CsTeamsCallingPolicy -Identity <policy name> -AllowTranscriptionForCalling $true enables call transcription.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/call-recording-transcription-captions",
-      "quote": "Set-CsTeamsCallingPolicy -Identity Global -AllowTranscriptionForCalling $true",
+      "quote": "For example, this script enables transcription for the global policy: Set-CsTeamsCallingPolicy -Identity Global -AllowTranscriptionForCalling $true",
       "severity": null,
       "fix": null
     },
@@ -101,7 +95,7 @@
       "n": 7,
       "where": "controls[3].ui",
       "type": "admin-path",
-      "claim": "Copilot is under Teams admin center > Meetings > Meeting policies > policy > Recording & transcription > Copilot.",
+      "claim": "Copilot is at Teams admin center > Meetings > Meeting policies > policy > Recording & transcription > Copilot.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/copilot-teams-transcription",
       "quote": "go to Meetings > Meeting policies. 2. Select an existing policy or create a new one. 3. Go to the Recording & transcription section and find the Copilot setting.",
@@ -123,7 +117,7 @@
       "n": 9,
       "where": "controls[4].ui",
       "type": "admin-path",
-      "claim": "The recap .docx expiry setting is under Teams admin center > Meetings > Meeting policies > policy > Copilot and other AI.",
+      "claim": "Recap Word-file expiry is at Teams admin center > Meetings > Meeting policies > policy > Copilot and other AI > Set a default expiration time for Intelligent Recap .docx files for non-transcribed meetings.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/manage-intelligent-recap-meetings",
       "quote": "Under Copilot and other AI, next to Set a default expiration time for Intelligent Recap .docx files for non-transcribed meetings, enter the number of days that documents are retained.",
@@ -134,10 +128,10 @@
       "n": 10,
       "where": "controls[4].api",
       "type": "command",
-      "claim": "Set-CsTeamsMeetingPolicy -Identity <policyname> -IntelligentRecapDocxFileExpirationDays <days> sets recap Word-file expiry.",
+      "claim": "Set-CsTeamsMeetingPolicy -Identity <policyname> -IntelligentRecapDocxFileExpirationDays <days> sets recap Word-file expiry, subject to the disclosed documentation conflict.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/manage-intelligent-recap-meetings",
-      "quote": "Set-CsTeamsMeetingPolicy -Identity \"SalesMeetingPolicy\" -IntelligentRecapDocxFileExpirationDays 180",
+      "quote": "Use the Set-CsTeamsMeetingPolicy cmdlet with the -IntelligentRecapDocxFileExpirationDays parameter.",
       "severity": null,
       "fix": null
     },
@@ -145,7 +139,7 @@
       "n": 11,
       "where": "controls[5].ui",
       "type": "admin-path",
-      "claim": "Recordings and transcriptions automatically expire is under Teams admin center > Meetings > Meeting policies > policy > Recording & transcription.",
+      "claim": "Automatic recording and transcript expiry is at Teams admin center > Meetings > Meeting policies > policy > Recording & transcription > Recordings and transcriptions automatically expire.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/manage-teams-recording-expiration-policy",
       "quote": "You can turn off the Recordings and transcriptions automatically expire setting in the Teams admin center under Meetings > Meeting policies > Recording & transcription.",
@@ -156,16 +150,16 @@
       "n": 12,
       "where": "controls[5].api",
       "type": "command",
-      "claim": "Set-CsTeamsMeetingPolicy -Identity <policy name> -NewMeetingRecordingExpirationDays <days> sets recording and transcript expiration time.",
+      "claim": "Set-CsTeamsMeetingPolicy -Identity <policy name> -NewMeetingRecordingExpirationDays <days> sets the recording and transcript expiration time.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/manage-teams-recording-expiration-policy",
-      "quote": "Set-CsTeamsMeetingPolicy -Identity <policy name> -NewMeetingRecordingExpirationDays <days>",
+      "quote": "To set the expiration time using PowerShell, run the following command: Set-CsTeamsMeetingPolicy -Identity <policy name> -NewMeetingRecordingExpirationDays <days>",
       "severity": null,
       "fix": null
     },
     {
       "n": 13,
-      "where": "controls[0].note; Governance controls",
+      "where": "controls[0].note",
       "type": "availability",
       "claim": "Meeting-type recap controls are rolling out and might not yet be available in a tenant.",
       "status": "supported",
@@ -176,7 +170,7 @@
     },
     {
       "n": 14,
-      "where": "controls[0].note; Governance controls",
+      "where": "controls[0].note",
       "type": "applicability",
       "claim": "Meeting-type controls apply to newly created meetings when AllowIntelligentRecap is $true.",
       "status": "supported",
@@ -189,10 +183,10 @@
       "n": 15,
       "where": "controls[0].note; Why it matters; Governance controls",
       "type": "behaviour",
-      "claim": "The cmdlet reference says AllowIntelligentRecap has no effect yet, in conflict with the management page.",
+      "claim": "The cmdlet reference says AllowIntelligentRecap has no effect yet, unlike the management page's effective-switch instructions.",
       "status": "supported",
       "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmeetingpolicy",
-      "quote": "### -AllowIntelligentRecap\n\nNote\n\nThis feature has not been fully released yet, so the setting will have no effect. Controls whether Intelligent Recap is allowed for the user's meetings.",
+      "quote": "This feature has not been fully released yet, so the setting will have no effect. Controls whether Intelligent Recap is allowed for the user's meetings.",
       "severity": null,
       "fix": null
     },
@@ -200,7 +194,7 @@
       "n": 16,
       "where": "controls[1].note; Governance controls",
       "type": "applicability",
-      "claim": "Meeting transcription is per-organiser and per-user, requiring permission for both the organiser and the person starting transcription.",
+      "claim": "Meeting transcription is per-organiser and per-user, so both the organiser and the person starting transcription need permission.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/meeting-transcription-captions",
       "quote": "Transcription is both a per-organizer and per-user policy setting. For meetings and events to include transcripts, the organizer must have this setting turned on. The user who starts the recording or transcript must also have this setting turned on.",
@@ -236,26 +230,15 @@
       "claim": "Other Copilot policy values are Enabled, EnabledWithTranscript and EnabledWithTranscriptDefaultOn.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/copilot-teams-transcription",
-      "quote": "On | Enabled\nOn with saved transcript required | EnabledWithTranscript\nOn with transcript saved by default | EnabledWithTranscriptDefaultOn",
+      "quote": "On | Enabled ... On with saved transcript required | EnabledWithTranscript ... On with transcript saved by default | EnabledWithTranscriptDefaultOn",
       "severity": null,
       "fix": null
     },
     {
       "n": 20,
-      "where": "What it is: Variants, no-transcript row; controls[3].note; Why it matters",
-      "type": "applicability",
-      "claim": "The no-transcript guidance specifies a Copilot-enabled policy and says the experience still works for Copilot-licensed organisers when transcription is off, without qualifying the Copilot mode.",
-      "status": "contradicted",
-      "source": "https://learn.microsoft.com/microsoftteams/intelligent-recap-without-saving-transcripts",
-      "quote": "Set Meeting recording to Off, set Transcription to Off, and set Copilot to On (instead of On with saved transcript required).",
-      "severity": "blocker",
-      "fix": "In the no-transcript variant row and controls[3].note, replace 'meeting policy with Copilot enabled' / 'a policy with Copilot enabled' with 'a policy allowing Copilot without a saved transcript and recap without a saved transcript; Meeting options > Allow Copilot set to Only during the meeting'. Replace the second sentence of Why it matters' second paragraph with: 'Turning transcription off removes full recap; no-transcript recap remains possible for Copilot-licensed organisers only when their policy allows Copilot and recap without a saved transcript, Allow Copilot is set to Only during the meeting, intelligent recap is turned on, and recording and transcription are not started.' These are the prerequisites at https://learn.microsoft.com/microsoftteams/intelligent-recap-without-saving-transcripts#prerequisites."
-    },
-    {
-      "n": 21,
       "where": "controls[4].note",
       "type": "behaviour",
-      "claim": "Recap Word-file expiry accepts 1 to 9999 days.",
+      "claim": "Recap Word-file expiry accepts values from 1 to 9999 days.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/manage-intelligent-recap-meetings",
       "quote": "You can specify a value from 1 to 9999 days, or -1 for no expiration.",
@@ -263,7 +246,7 @@
       "fix": null
     },
     {
-      "n": 22,
+      "n": 21,
       "where": "controls[4].note",
       "type": "behaviour",
       "claim": "A recap Word-file expiry value of -1 means no expiration.",
@@ -274,10 +257,10 @@
       "fix": null
     },
     {
-      "n": 23,
-      "where": "controls[4].note; Risks and limits: Recap files expire",
+      "n": 22,
+      "where": "controls[4].note; Risks and limits",
       "type": "default",
-      "claim": "No-transcript AI summary Word documents expire after 120 days by default.",
+      "claim": "No-transcript recap Word documents expire after 120 days by default.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/manage-intelligent-recap-meetings",
       "quote": "Teams stores AI summary documents in the Meetings folder of the meeting organizer's OneDrive. By default, they expire after 120 days.",
@@ -285,19 +268,19 @@
       "fix": null
     },
     {
-      "n": 24,
+      "n": 23,
       "where": "controls[4].note; Governance controls",
       "type": "behaviour",
-      "claim": "The cmdlet reference says IntelligentRecapDocxFileExpirationDays has no effect yet, unlike the management page.",
+      "claim": "The cmdlet reference says IntelligentRecapDocxFileExpirationDays has no effect yet, unlike the management page's expiry instructions.",
       "status": "supported",
       "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmeetingpolicy",
-      "quote": "### -IntelligentRecapDocxFileExpirationDays\n\nNote\n\nThis feature has not been fully released yet, so the setting will have no effect.",
+      "quote": "This feature has not been fully released yet, so the setting will have no effect. This setting controls how many days the intelligent recap docx file is stored before it expires. The default value is 120.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 25,
-      "where": "controls[5].note; Risks and limits: Recap files expire",
+      "n": 24,
+      "where": "controls[5].note; Risks and limits",
       "type": "default",
       "claim": "Meeting recordings and transcripts generally default to expiration after 120 days.",
       "status": "supported",
@@ -307,9 +290,9 @@
       "fix": null
     },
     {
-      "n": 26,
-      "where": "controls[5].note; Risks and limits: Recap files expire",
-      "type": "default",
+      "n": 25,
+      "where": "controls[5].note; Risks and limits",
+      "type": "behaviour",
       "claim": "The maximum default recording and transcript expiration time for A1 users is 30 days.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/manage-teams-recording-expiration-policy",
@@ -318,8 +301,8 @@
       "fix": null
     },
     {
-      "n": 27,
-      "where": "controls[5].note; Risks and limits: Recap files expire",
+      "n": 26,
+      "where": "controls[5].note; Risks and limits",
       "type": "applicability",
       "claim": "Changes to recording and transcript default expiry affect only newly created recordings and transcripts.",
       "status": "supported",
@@ -329,7 +312,7 @@
       "fix": null
     },
     {
-      "n": 28,
+      "n": 27,
       "where": "controls[5].note",
       "type": "admin-path",
       "claim": "With automatic expiry on, admins can set Default expiration time in days.",
@@ -340,7 +323,7 @@
       "fix": null
     },
     {
-      "n": 29,
+      "n": 28,
       "where": "summary; What it is",
       "type": "behaviour",
       "claim": "Intelligent recap generates AI meeting notes.",
@@ -351,7 +334,7 @@
       "fix": null
     },
     {
-      "n": 30,
+      "n": 29,
       "where": "summary; What it is",
       "type": "behaviour",
       "claim": "Intelligent recap generates recommended tasks.",
@@ -362,7 +345,7 @@
       "fix": null
     },
     {
-      "n": 31,
+      "n": 30,
       "where": "summary; What it is",
       "type": "behaviour",
       "claim": "Intelligent recap includes speaker timeline markers.",
@@ -373,10 +356,10 @@
       "fix": null
     },
     {
-      "n": 32,
+      "n": 31,
       "where": "summary; What it is",
       "type": "behaviour",
-      "claim": "Intelligent recap includes meeting chapters and topic navigation.",
+      "claim": "Intelligent recap includes chapters and topic navigation.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/intelligent-recap-calls-meetings",
       "quote": "Meeting chapters divide the meeting into chapters, and meeting topics that allow your users to jump to a point in the meeting when a certain topic was discussed.",
@@ -384,9 +367,9 @@
       "fix": null
     },
     {
-      "n": 33,
-      "where": "What it is: opening paragraph",
-      "type": "admin-path",
+      "n": 32,
+      "where": "What it is",
+      "type": "behaviour",
       "claim": "Users reach meeting recap through the Recap tab in the Teams calendar and chat.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/intelligent-recap-calls-meetings",
@@ -395,9 +378,9 @@
       "fix": null
     },
     {
-      "n": 34,
-      "where": "What it is: opening paragraph",
-      "type": "admin-path",
+      "n": 33,
+      "where": "What it is",
+      "type": "behaviour",
       "claim": "Users reach call recap through a Recap button.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/intelligent-recap-calls-meetings",
@@ -406,8 +389,8 @@
       "fix": null
     },
     {
-      "n": 35,
-      "where": "What it is: second paragraph; Why it matters: first paragraph",
+      "n": 34,
+      "where": "What it is; Why it matters",
       "type": "default",
       "claim": "Recap is automatically available to eligible licensed users under the required policies.",
       "status": "supported",
@@ -417,10 +400,21 @@
       "fix": null
     },
     {
+      "n": 35,
+      "where": "What it is",
+      "type": "behaviour",
+      "claim": "Intelligent recap is built from meeting transcript data.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/privacy/intelligent-recap",
+      "quote": "AI-generated notes | Understand key points from the discussion | Meeting transcript",
+      "severity": null,
+      "fix": null
+    },
+    {
       "n": 36,
-      "where": "What it is: second paragraph and Variants; controls[1].governs",
+      "where": "What it is: Variants; controls[1].governs",
       "type": "applicability",
-      "claim": "Full meeting recap, and recap for calls and events, requires a saved transcript.",
+      "claim": "A saved transcript is required for full meeting recap and for recap in calls and events.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/intelligent-recap-calls-meetings",
       "quote": "A saved transcript is required for intelligent recap in calls and events, and for the full intelligent recap experience in meetings.",
@@ -429,7 +423,7 @@
     },
     {
       "n": 37,
-      "where": "What it is: Variants; Risks and limits: Transcription off",
+      "where": "What it is: Variants; Risks and limits",
       "type": "behaviour",
       "claim": "Turning recording off removes the recording, speakers, topics and chapters from meeting recap.",
       "status": "supported",
@@ -440,18 +434,29 @@
     },
     {
       "n": 38,
-      "where": "What it is: opening paragraph and Variants",
+      "where": "What it is: Variants",
       "type": "availability",
-      "claim": "Recap supports meetings, events, PSTN calls, and 1:1 and group peer-to-peer calls.",
+      "claim": "Intelligent recap supports meetings and events.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/intelligent-recap-calls-meetings",
-      "quote": "Meetings: Meetings scheduled in the Teams client, meetings scheduled in Outlook, meet now, and events. Audio recap is only available for scheduled meetings. - Calls: PSTN, 1:1, group peer-to-peer",
+      "quote": "Meetings: Meetings scheduled in the Teams client, meetings scheduled in Outlook, meet now, and events.",
       "severity": null,
       "fix": null
     },
     {
       "n": 39,
-      "where": "What it is: Variants; Cost and licensing",
+      "where": "What it is: Variants",
+      "type": "availability",
+      "claim": "Intelligent recap supports PSTN, 1:1 and group peer-to-peer calls.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/intelligent-recap-calls-meetings",
+      "quote": "Calls: PSTN, 1:1, group peer-to-peer",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 40,
+      "where": "What it is: Variants; Why it matters; Cost and licensing",
       "type": "licensing",
       "claim": "The organiser needs a Copilot licence for recap without saving transcripts.",
       "status": "supported",
@@ -461,8 +466,8 @@
       "fix": null
     },
     {
-      "n": 40,
-      "where": "What it is: Variants; Risks and limits: Audience limits",
+      "n": 41,
+      "where": "What it is: Variants; Risks and limits",
       "type": "licensing",
       "claim": "Attendees need a Copilot licence to view a no-transcript summary.",
       "status": "supported",
@@ -472,8 +477,8 @@
       "fix": null
     },
     {
-      "n": 41,
-      "where": "What it is: Variants, no-transcript row",
+      "n": 42,
+      "where": "What it is: Variants",
       "type": "availability",
       "claim": "No-transcript recap is for scheduled meetings only.",
       "status": "supported",
@@ -483,8 +488,8 @@
       "fix": null
     },
     {
-      "n": 42,
-      "where": "What it is: Variants, no-transcript row",
+      "n": 43,
+      "where": "What it is: Variants",
       "type": "behaviour",
       "claim": "The no-transcript summary is a read-only Word document.",
       "status": "supported",
@@ -494,8 +499,8 @@
       "fix": null
     },
     {
-      "n": 43,
-      "where": "What it is: Variants, no-transcript row; Cost and licensing",
+      "n": 44,
+      "where": "What it is: Variants; Cost and licensing",
       "type": "behaviour",
       "claim": "The no-transcript summary is stored in the organiser's OneDrive.",
       "status": "supported",
@@ -505,10 +510,65 @@
       "fix": null
     },
     {
-      "n": 44,
-      "where": "What it is: Variants, audio row; Cost and licensing",
+      "n": 45,
+      "where": "controls[3].note; What it is: Variants; Why it matters",
+      "type": "applicability",
+      "claim": "No-transcript recap requires a policy allowing Copilot without a saved transcript and intelligent recap for meetings without a saved transcript.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/intelligent-recap-without-saving-transcripts",
+      "quote": "The organizer's assigned Teams meeting policy allows Copilot without a saved transcript and intelligent recap for meetings without a saved transcript.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 46,
+      "where": "controls[3].note; What it is: Variants; Why it matters",
+      "type": "applicability",
+      "claim": "No-transcript recap requires Meeting options > Allow Copilot to be set to Only during the meeting.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/intelligent-recap-without-saving-transcripts",
+      "quote": "In Meeting options, Allow Copilot is set to Only during the meeting.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 47,
+      "where": "Why it matters",
+      "type": "applicability",
+      "claim": "No-transcript recap requires intelligent recap to be turned on for the meeting.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/intelligent-recap-without-saving-transcripts",
+      "quote": "Intelligent recap is turned on for the meeting.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 48,
+      "where": "Why it matters",
+      "type": "applicability",
+      "claim": "Recording must not be started for no-transcript recap.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/intelligent-recap-without-saving-transcripts",
+      "quote": "Recording and transcription aren't started, either automatically or manually.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 49,
+      "where": "Why it matters",
+      "type": "applicability",
+      "claim": "Persistent transcription must not be started for no-transcript recap.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/intelligent-recap-without-saving-transcripts",
+      "quote": "Recording and transcription aren't started, either automatically or manually.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 50,
+      "where": "What it is: Variants; Cost and licensing",
       "type": "licensing",
-      "claim": "The recap prerequisites and Meeting Recaps app licensing require Copilot for audio recap.",
+      "claim": "The recap prerequisites require a Copilot licence for audio recap.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/intelligent-recap-calls-meetings",
       "quote": "For audio recap, you must assign a Microsoft Copilot license.",
@@ -516,9 +576,9 @@
       "fix": null
     },
     {
-      "n": 45,
-      "where": "What it is: Variants, audio row",
-      "type": "availability",
+      "n": 51,
+      "where": "What it is: Variants",
+      "type": "applicability",
       "claim": "Audio recap is generated for transcribed or recorded scheduled meetings.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/intelligent-recap-calls-meetings",
@@ -527,8 +587,8 @@
       "fix": null
     },
     {
-      "n": 46,
-      "where": "What it is: Variants, audio row",
+      "n": 52,
+      "where": "What it is: Variants",
       "type": "behaviour",
       "claim": "An audio recap can summarise up to eight meetings.",
       "status": "supported",
@@ -538,8 +598,8 @@
       "fix": null
     },
     {
-      "n": 47,
-      "where": "What it is: Variants, audio row; Risks and limits: Preview parts",
+      "n": 53,
+      "where": "What it is: Variants; Risks and limits",
       "type": "availability",
       "claim": "Audio recap is in public preview.",
       "status": "supported",
@@ -549,10 +609,10 @@
       "fix": null
     },
     {
-      "n": 48,
-      "where": "What it is: Variants, video row",
+      "n": 54,
+      "where": "What it is: Variants",
       "type": "applicability",
-      "claim": "Video recap requires a recorded and transcribed meeting.",
+      "claim": "Video recap requires a recorded meeting.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/intelligent-recap-calls-meetings",
       "quote": "Video recap creates narrated highlights from recorded and transcribed meetings.",
@@ -560,8 +620,19 @@
       "fix": null
     },
     {
-      "n": 49,
-      "where": "What it is: Variants, video row",
+      "n": 55,
+      "where": "What it is: Variants",
+      "type": "applicability",
+      "claim": "Video recap requires a transcribed meeting.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/intelligent-recap-calls-meetings",
+      "quote": "Video recap creates narrated highlights from recorded and transcribed meetings.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 56,
+      "where": "What it is: Variants",
       "type": "behaviour",
       "claim": "Video recap requires a meeting at least 10 minutes long.",
       "status": "supported",
@@ -571,10 +642,10 @@
       "fix": null
     },
     {
-      "n": 50,
-      "where": "What it is: Variants, video row; Cost and licensing",
+      "n": 57,
+      "where": "What it is: Variants; Cost and licensing",
       "type": "licensing",
-      "claim": "The Meeting Recaps app page requires a Copilot licence for AI-generated recap experiences including video and audio recap.",
+      "claim": "Video recap requires a Copilot licence.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/manage-meeting-recaps-app",
       "quote": "AI-generated recap experiences, including audio recap and video recap, require a Microsoft Copilot license.",
@@ -582,10 +653,10 @@
       "fix": null
     },
     {
-      "n": 51,
-      "where": "What it is: Variants, video row",
+      "n": 58,
+      "where": "What it is: Variants",
       "type": "behaviour",
-      "claim": "Video recap is stored with the original recording.",
+      "claim": "Video recap data is stored with the original recording.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/intelligent-recap-calls-meetings",
       "quote": "Video recap data is stored as part of the original Teams meeting recording file in OneDrive or SharePoint.",
@@ -593,7 +664,7 @@
       "fix": null
     },
     {
-      "n": 52,
+      "n": 59,
       "where": "What it is: Where the content lives; Cost and licensing",
       "type": "behaviour",
       "claim": "AI-generated meeting notes are stored in an Exchange folder in participants' mailboxes.",
@@ -604,7 +675,7 @@
       "fix": null
     },
     {
-      "n": 53,
+      "n": 60,
       "where": "What it is: Where the content lives; Cost and licensing",
       "type": "behaviour",
       "claim": "AI-generated meeting tasks are stored in an Exchange folder in participants' mailboxes.",
@@ -615,7 +686,7 @@
       "fix": null
     },
     {
-      "n": 54,
+      "n": 61,
       "where": "What it is: Where the content lives; Cost and licensing",
       "type": "behaviour",
       "claim": "Chapters and topics are stored in OneDrive or SharePoint with the recording.",
@@ -626,10 +697,10 @@
       "fix": null
     },
     {
-      "n": 55,
+      "n": 62,
       "where": "What it is: Where the content lives",
       "type": "applicability",
-      "claim": "Microsoft says the listed notes, tasks, chapters and topics follow the meeting recording retention policy.",
+      "claim": "Microsoft states that the listed notes, tasks, chapters and topics follow the meeting recording retention policy.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/privacy/intelligent-recap",
       "quote": "All the features listed in the table follow the meeting recording retention policy.",
@@ -637,9 +708,9 @@
       "fix": null
     },
     {
-      "n": 56,
+      "n": 63,
       "where": "What it is: Where the content lives",
-      "type": "availability",
+      "type": "role",
       "claim": "For events, recap is available only to organisers, co-organisers and presenters.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/intelligent-recap-calls-meetings",
@@ -648,10 +719,10 @@
       "fix": null
     },
     {
-      "n": 57,
+      "n": 64,
       "where": "What it is: Where the content lives",
       "type": "behaviour",
-      "claim": "Users can share a meeting recap with external attendees through Outlook.",
+      "claim": "A meeting recap can be shared with external attendees through Outlook.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/intelligent-recap-calls-meetings",
       "quote": "To share the recap via Outlook with specified external attendees, after the meeting, in the Recap tab, users can select Share > Share via Outlook.",
@@ -659,8 +730,8 @@
       "fix": null
     },
     {
-      "n": 58,
-      "where": "Why it matters; Risks and limits: AllowIntelligentRecap",
+      "n": 65,
+      "where": "Why it matters; Risks and limits",
       "type": "applicability",
       "claim": "Intelligent recap policy changes apply to newly created meetings.",
       "status": "supported",
@@ -670,8 +741,8 @@
       "fix": null
     },
     {
-      "n": 59,
-      "where": "Why it matters; Risks and limits: AllowIntelligentRecap",
+      "n": 66,
+      "where": "Why it matters; Risks and limits",
       "type": "behaviour",
       "claim": "Existing recaps from meetings with saved transcripts are unaffected by recap policy changes.",
       "status": "supported",
@@ -681,10 +752,10 @@
       "fix": null
     },
     {
-      "n": 60,
+      "n": 67,
       "where": "Risks and limits: AllowIntelligentRecap",
       "type": "behaviour",
-      "claim": "The intelligent recap option is unavailable in Meeting options when the policy turns it off.",
+      "claim": "The intelligent recap option is unavailable in Meeting options when policy turns it off.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/manage-intelligent-recap-meetings",
       "quote": "The intelligent recap option isn't available in Meeting options for meetings where the policy turns it off.",
@@ -692,8 +763,8 @@
       "fix": null
     },
     {
-      "n": 61,
-      "where": "Cost and licensing: first paragraph",
+      "n": 68,
+      "where": "Cost and licensing",
       "type": "licensing",
       "claim": "Users need a Microsoft 365 subscription including Teams, or a no-Teams subscription plus a separate Teams licence.",
       "status": "supported",
@@ -703,30 +774,41 @@
       "fix": null
     },
     {
-      "n": 62,
-      "where": "Cost and licensing: first paragraph",
+      "n": 69,
+      "where": "Cost and licensing",
       "type": "licensing",
-      "claim": "Intelligent text recap requires Teams Premium or Copilot in addition to the base Teams entitlement.",
+      "claim": "Intelligent recap requires Teams Premium or Copilot in addition to the base Teams entitlement.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/manage-meeting-recaps-app",
-      "quote": "Intelligent text recap requires a Teams Premium or Microsoft Copilot license.",
+      "source": "https://learn.microsoft.com/microsoftteams/intelligent-recap-calls-meetings",
+      "quote": "You must assign a Teams Premium license or Microsoft Copilot license to your users.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 63,
-      "where": "Cost and licensing: first paragraph",
+      "n": 70,
+      "where": "Cost and licensing",
       "type": "licensing",
-      "claim": "The Teams AI overview also lists audio recap under Teams Premium, disagreeing with the Copilot requirement on the recap pages.",
+      "claim": "The AI overview lists audio recap among Teams Premium features, unlike the recap prerequisites' Copilot requirement.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/copilot-ai-agents-overview",
-      "quote": "## AI features included with Teams Premium\n\nIntelligent call recap, intelligent meeting recap, and audio recap",
+      "quote": "## AI features included with Teams Premium ... Intelligent call recap, intelligent meeting recap, and audio recap",
       "severity": null,
       "fix": null
     },
     {
-      "n": 64,
-      "where": "Cost and licensing: second paragraph",
+      "n": 71,
+      "where": "Cost and licensing",
+      "type": "licensing",
+      "claim": "The Meeting Recaps app page also requires Copilot for audio recap.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/manage-meeting-recaps-app",
+      "quote": "AI-generated recap experiences, including audio recap and video recap, require a Microsoft Copilot license.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 72,
+      "where": "Cost and licensing",
       "type": "licensing",
       "claim": "PSTN recap users additionally need a Teams Phone licence.",
       "status": "supported",
@@ -736,10 +818,10 @@
       "fix": null
     },
     {
-      "n": 65,
-      "where": "Cost and licensing: second paragraph",
+      "n": 73,
+      "where": "Cost and licensing",
       "type": "licensing",
-      "claim": "The recap prerequisites also require a calling plan for PSTN users.",
+      "claim": "The recap prerequisites require a calling plan for PSTN users.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/intelligent-recap-calls-meetings",
       "quote": "For Public Switched Telephone Network (PSTN) calls, you must also assign a Teams Phone license and have a calling plan for your users.",
@@ -747,54 +829,32 @@
       "fix": null
     },
     {
-      "n": 66,
-      "where": "Cost and licensing: third paragraph",
+      "n": 74,
+      "where": "Cost and licensing",
       "type": "absence",
-      "claim": "The recap pages do not publish a separate recap meter.",
+      "claim": "The recap pages state licences but publish no separate recap meter, per-use charge or prices.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: \"intelligent recap\" \"pricing\" \"meter\" storage; \"intelligent recap\" \"per-use\" \"charge\". Read intelligent-recap-calls-meetings, manage-meeting-recaps-app, manage-intelligent-recap-meetings and intelligent-recap-without-saving-transcripts; no recap meter stated.",
+      "quote": "Searched: 'Teams intelligent recap separate price meter per use charge storage charge'; opened https://learn.microsoft.com/microsoftteams/intelligent-recap-calls-meetings and the cited recap management, privacy, no-transcript and Meeting Recaps app pages. No separate recap meter or price stated.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 67,
-      "where": "Cost and licensing: third paragraph",
+      "n": 75,
+      "where": "Cost and licensing; Open questions",
       "type": "absence",
-      "claim": "The recap pages do not state a separate per-use charge.",
+      "claim": "The recap pages publish no recap-specific storage charge.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: \"intelligent recap\" \"per-use\" \"charge\". Read intelligent-recap-calls-meetings, manage-meeting-recaps-app, manage-intelligent-recap-meetings and intelligent-recap-without-saving-transcripts; licence requirements, not a per-use charge, are stated.",
+      "quote": "Searched: 'Teams intelligent recap separate price meter per use charge storage charge'; opened https://learn.microsoft.com/microsoftteams/privacy/intelligent-recap and the cited recap overview, management and no-transcript pages. No recap-specific storage charge stated.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 68,
-      "where": "Cost and licensing: third paragraph",
-      "type": "absence",
-      "claim": "The recap pages themselves publish no prices.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: \"intelligent recap\" \"pricing\" \"meter\" storage. Read intelligent-recap-calls-meetings, manage-meeting-recaps-app, manage-intelligent-recap-meetings and intelligent-recap-without-saving-transcripts; these pages state licence names but no prices.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 69,
-      "where": "Cost and licensing: third paragraph; Open questions",
-      "type": "absence",
-      "claim": "Microsoft's recap pages publish no recap-specific storage charge.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: \"intelligent recap\" \"storage charge\"; \"intelligent recap\" \"pricing\" \"meter\" storage. Read the recap prerequisites, privacy, management and no-transcript pages; storage locations are stated, but no recap-specific storage charge.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 70,
-      "where": "Risks and limits: Transcription off",
+      "n": 76,
+      "where": "Why it matters; Risks and limits",
       "type": "applicability",
-      "claim": "The Teams Premium admin page says Transcription Off removes intelligent meeting recap for users with that policy.",
+      "claim": "Turning meeting transcription off removes full intelligent meeting recap for users with that policy.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/enhanced-teams-experience",
       "quote": "If you toggle the Transcription setting to Off in your Meeting policies, intelligent meeting recap isn't available for users with this policy.",
@@ -802,7 +862,7 @@
       "fix": null
     },
     {
-      "n": 71,
+      "n": 77,
       "where": "Risks and limits: Organiser-level Copilot Off",
       "type": "behaviour",
       "claim": "When organisers turn off Copilot for a meeting or event, recording is also turned off.",
@@ -813,7 +873,7 @@
       "fix": null
     },
     {
-      "n": 72,
+      "n": 78,
       "where": "Risks and limits: Organiser-level Copilot Off",
       "type": "behaviour",
       "claim": "When organisers turn off Copilot for a meeting or event, transcription is also turned off.",
@@ -824,7 +884,7 @@
       "fix": null
     },
     {
-      "n": 73,
+      "n": 79,
       "where": "Risks and limits: Meeting memory",
       "type": "availability",
       "claim": "Meeting memory is in preview.",
@@ -835,7 +895,7 @@
       "fix": null
     },
     {
-      "n": 74,
+      "n": 80,
       "where": "Risks and limits: Meeting memory",
       "type": "availability",
       "claim": "Meeting memory is available only to organisations in the Teams TAP program.",
@@ -846,7 +906,7 @@
       "fix": null
     },
     {
-      "n": 75,
+      "n": 81,
       "where": "Risks and limits: Meeting memory",
       "type": "default",
       "claim": "Meeting memory generation is on by default for eligible organisations.",
@@ -857,10 +917,10 @@
       "fix": null
     },
     {
-      "n": 76,
+      "n": 82,
       "where": "Risks and limits: Meeting memory",
       "type": "behaviour",
-      "claim": "Deleting or expiring a transcript or recording does not automatically delete meeting memory.",
+      "claim": "Meeting memory is not automatically deleted when the transcript or recording is deleted or expires.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/ai-archive-teams-meetings",
       "quote": "Meeting memory won't automatically be deleted if the transcript or recording is deleted or expired.",
@@ -868,9 +928,9 @@
       "fix": null
     },
     {
-      "n": 77,
+      "n": 83,
       "where": "Risks and limits: Audience limits",
-      "type": "availability",
+      "type": "role",
       "claim": "No-transcript summaries are accessible only to eligible attendees in the organiser's organisation.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/intelligent-recap-without-saving-transcripts",
@@ -879,9 +939,9 @@
       "fix": null
     },
     {
-      "n": 78,
+      "n": 84,
       "where": "Risks and limits: Audience limits",
-      "type": "availability",
+      "type": "role",
       "claim": "Guests and external attendees cannot access no-transcript summaries.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/intelligent-recap-without-saving-transcripts",
@@ -890,7 +950,7 @@
       "fix": null
     },
     {
-      "n": 79,
+      "n": 85,
       "where": "Risks and limits: Preview parts",
       "type": "availability",
       "claim": "Multilingual recap is in public preview.",
@@ -901,7 +961,7 @@
       "fix": null
     },
     {
-      "n": 80,
+      "n": 86,
       "where": "Risks and limits: Compliance",
       "type": "applicability",
       "claim": "No-transcript summary documents support Microsoft Purview eDiscovery.",
@@ -912,7 +972,7 @@
       "fix": null
     },
     {
-      "n": 81,
+      "n": 87,
       "where": "Risks and limits: Compliance",
       "type": "applicability",
       "claim": "No-transcript summary documents support Microsoft Purview legal hold.",
@@ -923,8 +983,8 @@
       "fix": null
     },
     {
-      "n": 82,
-      "where": "Governance controls: first paragraph",
+      "n": 88,
+      "where": "Governance controls",
       "type": "applicability",
       "claim": "Meeting policies can be assigned to individual users or groups.",
       "status": "supported",
@@ -934,10 +994,10 @@
       "fix": null
     },
     {
-      "n": 83,
-      "where": "Governance controls: meeting-type paragraph",
+      "n": 89,
+      "where": "Governance controls: meeting-type controls",
       "type": "admin-path",
-      "claim": "Only for transcribed meetings is an Intelligent recap option under the stated Teams meeting-policy path.",
+      "claim": "Only for transcribed meetings is an Intelligent recap option under Teams admin center > Meetings > Meeting policies > policy > Copilot and other AI.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/manage-intelligent-recap-meetings",
       "quote": "Under Copilot and other AI, choose one of the Intelligent recap options: For all meetings, Only for transcribed meetings, or Off.",
@@ -945,10 +1005,10 @@
       "fix": null
     },
     {
-      "n": 84,
-      "where": "Governance controls: meeting-type paragraph",
+      "n": 90,
+      "where": "Governance controls: meeting-type controls",
       "type": "behaviour",
-      "claim": "Only for transcribed meetings turns recap off for meetings without saved transcripts.",
+      "claim": "Only for transcribed meetings turns recap off for meetings without a saved transcript.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/manage-intelligent-recap-meetings",
       "quote": "Only for transcribed meetings | Off. Organizers can't turn it on. | On by default. Organizers can turn it off.",
@@ -956,10 +1016,10 @@
       "fix": null
     },
     {
-      "n": 85,
-      "where": "Governance controls: meeting-type paragraph",
+      "n": 91,
+      "where": "Governance controls: meeting-type controls",
       "type": "default",
-      "claim": "Only for transcribed meetings leaves recap on by default for transcribed meetings.",
+      "claim": "Only for transcribed meetings leaves recap on by default for meetings with saved transcripts.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/manage-intelligent-recap-meetings",
       "quote": "Only for transcribed meetings | Off. Organizers can't turn it on. | On by default. Organizers can turn it off.",
@@ -967,8 +1027,8 @@
       "fix": null
     },
     {
-      "n": 86,
-      "where": "Governance controls: meeting-type paragraph",
+      "n": 92,
+      "where": "Governance controls: meeting-type controls",
       "type": "command",
       "claim": "IntelligentRecapForEphemeralMeetings independently configures recap for meetings without saved transcripts.",
       "status": "supported",
@@ -978,8 +1038,8 @@
       "fix": null
     },
     {
-      "n": 87,
-      "where": "Governance controls: meeting-type paragraph",
+      "n": 93,
+      "where": "Governance controls: meeting-type controls",
       "type": "command",
       "claim": "IntelligentRecapForTranscribedMeetings independently configures recap for meetings with saved transcripts.",
       "status": "supported",
@@ -989,10 +1049,10 @@
       "fix": null
     },
     {
-      "n": 88,
-      "where": "Governance controls: documentation conflict; Open questions",
+      "n": 94,
+      "where": "Governance controls; Open questions",
       "type": "behaviour",
-      "claim": "The Teams Premium page answers No, contact support for assistance to whether admins can turn intelligent meeting recap on or off.",
+      "claim": "The Teams Premium page answers No, contact support for assistance to whether admins can turn intelligent meeting recap on or off, unlike the management page's policy controls.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/enhanced-teams-experience",
       "quote": "Intelligent meeting recap | No, contact support for assistance.",
@@ -1000,9 +1060,9 @@
       "fix": null
     },
     {
-      "n": 89,
-      "where": "Governance controls: summary deletion",
-      "type": "behaviour",
+      "n": 95,
+      "where": "Governance controls",
+      "type": "role",
       "claim": "Meeting organisers can delete an AI summary from the Recap tab.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/intelligent-recap-without-saving-transcripts",
@@ -1011,41 +1071,63 @@
       "fix": null
     },
     {
-      "n": 90,
-      "where": "Governance controls: summary deletion",
+      "n": 96,
+      "where": "Governance controls",
       "type": "absence",
-      "claim": "No admin switch governing organisers' ability to delete an AI summary is documented.",
+      "claim": "An admin switch for organiser deletion of AI summaries is not documented.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Teams AI summary delete recap administrator policy switch OneDrive; Teams \"AI summary\" \"delete\" \"admin\" \"policy\". Read no-transcript recap FAQ, recap management and Set-CsTeamsMeetingPolicy reference; no switch controlling organiser summary deletion found.",
+      "quote": "Searched: 'Teams intelligent recap delete AI summary administrator policy disable deletion'; opened https://learn.microsoft.com/microsoftteams/intelligent-recap-without-saving-transcripts and the recap management page. No switch controlling organiser deletion documented.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 91,
-      "where": "Governance controls: final paragraph; What to check",
+      "n": 97,
+      "where": "Governance controls",
       "type": "behaviour",
       "claim": "Organisers can change their meeting's Copilot option depending on the assigned policy value.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/copilot-teams-transcription",
-      "quote": "On | Enabled | When organizers with this policy create meetings and events, Copilot's default value in their meeting options is Only during the meeting. Organizers can change this value to During and after the meeting, and Off.",
+      "quote": "On with saved transcript required | EnabledWithTranscript | This is the default value. When organizers with this policy create meetings and events, Copilot's default value in their meeting options is During and after the meeting. This option is enforced; organizers can't change this value.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 92,
-      "where": "Open questions: call recap switch",
+      "n": 98,
+      "where": "Open questions",
       "type": "absence",
-      "claim": "The documented AllowIntelligentRecap operation is for meetings, without a documented operation for switching off call recap through that parameter.",
+      "claim": "The management page describes AllowIntelligentRecap for meetings but does not state whether it switches off recap for calls.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: AllowIntelligentRecap calls calling policy. Read recap management (APPLIES TO excludes Calls), Set-CsTeamsMeetingPolicy AllowIntelligentRecap (user's meetings), and call recording/transcription guidance; no call-recap operation for that parameter documented.",
+      "quote": "Searched: 'AllowIntelligentRecap calling policy calls disable recap'; opened https://learn.microsoft.com/microsoftteams/manage-intelligent-recap-meetings and the cited call configuration and recap overview pages. No call applicability stated for AllowIntelligentRecap.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 99,
+      "where": "controls[2].governs; What to check",
+      "type": "applicability",
+      "claim": "Calling-policy transcription controls apply to PSTN and 1:1 peer-to-peer calls, separately from meeting transcription.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/intelligent-recap-calls-meetings",
+      "quote": "PSTN, 1:1 peer-to-peer Voice over Internet Protocol (VoIP) calls: To turn on transcription, see Configure call recording, transcription, and captions in Teams.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 100,
+      "where": "Cost and licensing",
+      "type": "behaviour",
+      "claim": "PSTN calls are calls made through a phone number.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/intelligent-recap-calls-meetings",
+      "quote": "PSTN calls are made and received using a phone number.",
       "severity": null,
       "fix": null
     }
   ],
   "precheck": {
-    "at": "2026-12-03T09:48:21.821Z",
+    "at": "2026-12-03T14:17:13.644Z",
     "summary": {
       "links": 13,
       "unreachable": 0,
@@ -1279,6 +1361,12 @@
       "date": "2026-12-03",
       "status": "held",
       "version": 2,
+      "model": "gpt-6.1-sol"
+    },
+    {
+      "date": "2026-12-03",
+      "status": "held",
+      "version": 3,
       "model": "gpt-6.1-sol"
     }
   ]

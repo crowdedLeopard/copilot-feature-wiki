@@ -4,8 +4,8 @@ title: "SharePoint agents: who can use them, what they can read and how they are
 slug: "sharepoint-agents"
 summary: "SharePoint agents are AI agents that answer from the content of SharePoint sites and libraries. Administrators decide who may use them (licence or pay-as-you-go), which sites they can draw on, and how usage is reported."
 created: "2026-11-25"
-updated: "2026-11-25"
-version: 2
+updated: "2026-12-03"
+version: 3
 tags: ["sharepoint-agents","agents","copilot-in-sharepoint","copilot-chat","agent-governance","cost-management","admin-controls"]
 covers: []
 sources:
@@ -48,6 +48,9 @@ sources:
   - title: "Start-SPOAuditDataCollectionForActivityInsights"
     url: "https://learn.microsoft.com/powershell/module/microsoft.online.sharepoint.powershell/start-spoauditdatacollectionforactivityinsights?view=sharepoint-ps"
     kind: "learn"
+  - title: "Microsoft Copilot reporting options for admins"
+    url: "https://learn.microsoft.com/copilot/manage/copilot-admin-reports"
+    kind: "learn"
 related: ["restricted-content-discovery","copilot-credits","agent-registry","m365-admin-center-agent-level-pay-as-you-go-controls","sharepoint-sharepoint-agent-usage-statistics-across-all-sharepoint-sites","sharepoint-chat-one-on-one-with-sharepoint-agents-in-teams"]
 controls:
   - governs: "Which users can use SharePoint agents through their Copilot licence"
@@ -65,10 +68,10 @@ controls:
     scope: "group"
     ui:
       surface: "Microsoft 365 admin center"
-      path: "Copilot > Billing and usage > Pay-as-you-go services > SharePoint agents > billing policy"
+      path: "Copilot > Billing and usage > Pay-as-you-go services > SharePoint agents > Manage billing policy connections > billing policy"
       docs: "https://learn.microsoft.com/sharepoint/sharepoint-agents-azure-billing"
     api: null
-    note: "The policy is selected in Manage billing policy connections. The Copilot-node set-up page enters at Copilot > Cost management > Classic Billing & usage and sets Connection status to Connected."
+    note: "Applies only to legacy .agent files. The Copilot-node set-up page enters at Copilot > Cost management > Classic Billing & usage and sets Connection status to Connected."
   - governs: "Whether an agent is blocked for the whole organisation"
     scope: "agent"
     ui:
@@ -111,7 +114,7 @@ controls:
       docs: "https://learn.microsoft.com/powershell/module/microsoft.online.sharepoint.powershell/start-spoauditdatacollectionforactivityinsights?view=sharepoint-ps"
     note: "Reports can be generated 24 hours after it is enabled. The cmdlet reference makes -ReportEntity mandatory and labels the Copilot-agents scenario Private Preview; the SharePoint page omits the parameter."
 confidence: "medium"
-dependents: 9
+dependents: 10
 changes:
   - date: "2026-11-25"
     note: "New concept page on SharePoint agents: access, billing, discovery limits, blocking and reporting, with the .agent format retirement."
@@ -123,18 +126,22 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 95 statements not yet confirmed"
   - date: "2026-12-03"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 2 of 96 statements contradicted, 0 unconfirmed; taken offline until corrected"
+  - date: "2026-12-03"
+    note: "Limited SharePoint agents pay-as-you-go to legacy .agent files and noted that unlicensed use of upgraded agents moves to Copilot app pay-as-you-go; removed the post-upgrade access question; completed the billing-policy path; qualified the audit-search role by page."
+  - date: "2026-12-03"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 90 statements confirmed"
 verification:
-  status: "held"
+  status: "verified"
   date: "2026-12-03"
-  version: 2
+  version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 96
-  confirmed: 94
+  claims: 90
+  confirmed: 90
   unconfirmed: 0
-  contradicted: 2
-  attempts: 1
-  hash: "47c618edf7607d1c5ee6cb0fdce38716"
+  contradicted: 0
+  attempts: 0
+  hash: "4a7ca2649b3e9f08b8be85262da03d80"
 ---
 
 ## What it is
@@ -155,13 +162,13 @@ There are three questions an administrator can ask of it, and each has a differe
 
 Because an agent answers from whatever the asking user can already open, it turns existing permissions into a search-and-summarise surface. A site that is shared too widely becomes easier to draw from. The controls that matter are therefore permissions, which decide what an agent can read for each user, and Restricted Content Discovery, which limits tenant-wide discovery of a site's content and removes AI entry points but does not change permissions or stop Copilot from summarising an already-open document, rather than a switch on the agent itself.
 
-The licence decides who may ask. Agents in SharePoint don't require activation; Learn says access is managed through Copilot licence assignment or, where pay-as-you-go billing is set up, through the security group on the billing policy. Where neither is managed, the unlicensed-user route is a metered charge, so billing set-up is part of governing the mechanism.
+The licence decides who may ask. Agents in SharePoint don't require activation; Learn says access is managed through Copilot licence assignment or, where pay-as-you-go billing is set up, through the security group on the billing policy. For legacy `.agent` files, the unlicensed-user route is a metered charge, so billing set-up is part of governing the mechanism; usage of upgraded agents by unlicensed users is consolidated under Copilot app pay-as-you-go.
 
 ## Cost and licensing
 
 **Licence.** Learn states that users with a Microsoft Copilot licence can use agents in SharePoint. Interactive use of generative answers, tenant graph grounding and agent actions by authenticated Microsoft Copilot users in Microsoft 365 apps and services is included at no extra cost.
 
-**Pay-as-you-go.** Users without a Copilot licence can use SharePoint agents through an Azure resource, which is used whenever such a user uses a SharePoint agent. The billing page gives these rates:
+**Pay-as-you-go.** For legacy `.agent` files, users without a Copilot licence can use SharePoint agents through an Azure resource, which is used whenever such a user uses a SharePoint agent. SharePoint Agents pay-as-you-go applies only to `.agent` files; usage of upgraded agents by unlicensed users is consolidated under Copilot app pay-as-you-go. The billing page gives these rates for legacy `.agent` billing:
 
 | Feature | Rate for autonomous use |
 | --- | --- |
@@ -193,7 +200,7 @@ Each interaction uses 12 messages to answer one complex prompt. Tenant graph gro
 <thead><tr><th>Control</th><th>Admin UI</th><th>API and automation</th></tr></thead>
 <tbody>
 <tr><td data-label="Control"><strong>Which users can use SharePoint agents through their Copilot licence</strong><br><small>User</small><br><small class="controls__note">Turning it off also disables Copilot in OneDrive and SharePoint page authoring for that user. The disabledPlans property on an addLicenses entry turns service plans off; removeLicenses is required and can be empty.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Billing › Licenses › user or group › Microsoft Copilot for SharePoint <a href="https://learn.microsoft.com/sharepoint/manage-access-agents-in-sharepoint" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>Microsoft Graph</strong><br><code>POST https://graph.microsoft.com/v1.0/users/{id}/assignLicense</code> <a href="https://learn.microsoft.com/graph/api/user-assignlicense?view=graph-rest-1.0" rel="noopener" class="controls__docs">Learn</a></td></tr>
-<tr><td data-label="Control"><strong>Which unlicensed users can use SharePoint agents, via a pay-as-you-go billing policy and the users it covers</strong><br><small>Group</small><br><small class="controls__note">The policy is selected in Manage billing policy connections. The Copilot-node set-up page enters at Copilot &gt; Cost management &gt; Classic Billing &amp; usage and sets Connection status to Connected.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Copilot › Billing and usage › Pay-as-you-go services › SharePoint agents › billing policy <a href="https://learn.microsoft.com/sharepoint/sharepoint-agents-azure-billing" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
+<tr><td data-label="Control"><strong>Which unlicensed users can use SharePoint agents, via a pay-as-you-go billing policy and the users it covers</strong><br><small>Group</small><br><small class="controls__note">Applies only to legacy .agent files. The Copilot-node set-up page enters at Copilot &gt; Cost management &gt; Classic Billing &amp; usage and sets Connection status to Connected.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Copilot › Billing and usage › Pay-as-you-go services › SharePoint agents › Manage billing policy connections › billing policy <a href="https://learn.microsoft.com/sharepoint/sharepoint-agents-azure-billing" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
 <tr><td data-label="Control"><strong>Whether an agent is blocked for the whole organisation</strong><br><small>Agent</small><br><small class="controls__note">For agents created with SharePoint it affects Copilot Chat only. The API is beta and needs a Microsoft Agent 365 licence.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Agents › All agents › select an agent › Block <a href="https://learn.microsoft.com/microsoft-agent-365/admin/agent-actions" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>Microsoft Graph</strong><br><code>POST https://graph.microsoft.com/beta/copilot/admin/catalog/packages/{id}/block</code> <a href="https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/package/copilotpackage-block" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Whether a site's content is discoverable by Microsoft Copilot and its agent features show</strong><br><small>Site</small><br><small class="controls__note">Does not change permissions. SharePoint sites only. See the Restricted Content Discovery concept page.</small></td><td data-label="Admin UI"><strong>SharePoint admin center</strong><br>Sites › Active sites › select the site › Settings › Restrict content from Microsoft Copilot <a href="https://learn.microsoft.com/sharepoint/restricted-content-discovery" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-SPOSite -Identity &lt;site-url&gt; -RestrictContentOrgWideSearch $true</code> <a href="https://learn.microsoft.com/sharepoint/restricted-content-discovery" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>The Agent Insights report on agents across SharePoint and OneDrive sites</strong><br><small>Tenant</small><br><small class="controls__note">Needs the SharePoint Advanced Management add-on or a Microsoft Copilot licence. Report periods are 1, 7, 14 or 28 days.</small></td><td data-label="Admin UI"><strong>SharePoint admin center</strong><br>Reports › Agent Insights › Create a report › Report duration <a href="https://learn.microsoft.com/sharepoint/insights-on-sharepoint-agents" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Start-SPOCopilotAgentInsightsReport -ReportPeriodInDays &lt;28&gt;</code> <a href="https://learn.microsoft.com/sharepoint/insights-on-sharepoint-agents" rel="noopener" class="controls__docs">Learn</a></td></tr>
@@ -201,7 +208,7 @@ Each interaction uses 12 messages to answer one complex prompt. Tenant graph gro
 </tbody>
 </table>
 
-**Roles.** Tenant admins and AI admins manage agents in the Microsoft 365 admin center. SharePoint administrators run Agent Insights. The Restricted Content Discovery page says that only SharePoint administrators manage it by default, with delegation to site administrators available through `Set-SPOTenant -DelegateRestrictedContentDiscoverabilityManagement $true`. Purview audit search for agent creation and usage needs at least Compliance admin permissions.
+**Roles.** Tenant admins and AI admins manage agents in the Microsoft 365 admin center. SharePoint administrators run Agent Insights. The Restricted Content Discovery page says that only SharePoint administrators manage it by default, with delegation to site administrators available through `Set-SPOTenant -DelegateRestrictedContentDiscoverabilityManagement $true`. The [SharePoint monitoring page](https://learn.microsoft.com/sharepoint/monitor-agent-usage) lists at least Compliance admin permissions for tracking agent creation and usage; Microsoft's [general Copilot reporting page](https://learn.microsoft.com/copilot/manage/copilot-admin-reports) instead lists Audit Reader for searching Purview audit logs.
 
 **How they interact.** Licence or billing policy decides who may use agents; permissions decide what they can read; Restricted Content Discovery limits tenant-wide discovery of the site's content and removes AI entry points, but does not change permissions or stop Copilot from summarising an already-open document. The block API takes only delegated permission CopilotPackages.ReadWrite.All and is in beta.
 
@@ -218,15 +225,4 @@ Each interaction uses 12 messages to answer one complex prompt. Tenant graph gro
 ## Open questions
 
 - Will blocking an agent in All agents extend to OneDrive, SharePoint and Teams? Learn says it doesn't yet apply there.
-- How will access and costs be controlled per agent once agents move to Microsoft Copilot Agent Builder and the Agent Chat web part?
 - Is there a PowerShell or API route to create or connect a pay-as-you-go billing policy for SharePoint agents? The pages read describe the admin centre steps only.
-
-<!-- verifier-findings (2026-12-03, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] Cost and licensing: Pay-as-you-go; Why it matters; Open questions / licensing: The SharePoint agents Azure-resource billing route described on the page applies whenever an unlicensed user uses a SharePoint agent, with post-upgrade cost control left open. | Found: SharePoint Agents pay-as-you-go only applies to .agent files. The upgraded agents follow the capabilities and licensing model for agents in Microsoft Copilot app. | Fix: Begin the Pay-as-you-go paragraph with 'For legacy .agent files, users without a Copilot licence can use SharePoint agents through an Azure resource.' Qualify its following rates as legacy .agent billing. Add 'SharePoint Agents pay-as-you-go applies only to .agent files; usage of upgraded agents by unlicensed users is consolidated under Copilot app pay-as-you-go.' Use that statement instead of treating post-upgrade billing as wholly undocumented in Open questions. Source: https://learn.microsoft.com/sharepoint/upgrade-sharepoint-agents. | Source: https://learn.microsoft.com/sharepoint/upgrade-sharepoint-agents
-- [contradicted, blocker] Open questions: access and costs after upgrade / absence: How access will be controlled per agent after the move to Microsoft Copilot Agent Builder and the Agent Chat web part is still an open documentation question. | Found: After the upgrade, the Microsoft Copilot Agent Builder agent uses agent-level sharing to share with people, groups, and email addresses, but not to SharePoint groups. | Fix: Remove the access portion of this open question. The existing Risks and limits sentence already states where sharing is managed; if retaining an explanation here, use 'Upgraded agents use agent-level sharing in Microsoft Copilot Agent Builder, not SharePoint site permissions. Organisation-wide access can carry over; otherwise the upgraded agent is private until the owner shares it.' Source: https://learn.microsoft.com/sharepoint/upgrade-sharepoint-agents. | Source: https://learn.microsoft.com/sharepoint/upgrade-sharepoint-agents
-These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[1].ui / admin-path: Copilot > Billing and usage > Pay-as-you-go services > SharePoint agents > billing policy reaches the policy connection. | Found: Choose SharePoint agents from the list of apps and services. The Manage billing policy connections pane appears. Select the billing policy to connect it to the SharePoint agent service. | Fix: In controls[1].ui.path and the rendered table, use 'Copilot > Billing and usage > Pay-as-you-go services > SharePoint agents > Manage billing policy connections > billing policy'. This adds the automatically opened pane, not a missing navigation choice. | Source: https://learn.microsoft.com/sharepoint/sharepoint-agents-azure-billing
-- [supported, minor] Governance controls: Roles / role: Purview audit search for agent creation and usage needs at least Compliance admin permissions. | Found: Users with at least Compliance admin permissions with access to Purview can track agent creation and usage details. | Fix: Replace the sentence with 'The SharePoint monitoring page lists at least Compliance admin permissions for tracking agent creation and usage; Microsoft's general Copilot reporting page instead lists Audit Reader for searching Purview audit logs.' Cite https://learn.microsoft.com/sharepoint/monitor-agent-usage and add https://learn.microsoft.com/copilot/manage/copilot-admin-reports to sources; its Access requirements table says 'Audit Reader: Searches the audit logs.' | Source: https://learn.microsoft.com/sharepoint/monitor-agent-usage
--->

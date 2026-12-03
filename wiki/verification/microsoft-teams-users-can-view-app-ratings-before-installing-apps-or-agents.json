@@ -1,0 +1,778 @@
+{
+  "slug": "microsoft-teams-users-can-view-app-ratings-before-installing-apps-or-agents",
+  "roadmapId": 483356,
+  "title": "Microsoft Teams: app and agent links in chat show a preview card with user ratings and an Add button",
+  "status": "held",
+  "date": "2026-12-03",
+  "version": 1,
+  "model": "gpt-6.1-sol",
+  "engine": "copilot",
+  "attempts": 1,
+  "standard": "8d9ea11d6387",
+  "writerStandard": "09a7e0bf2292",
+  "verifierVerdict": "hold",
+  "notes": [],
+  "hold": {
+    "reason": "failed",
+    "since": "2026-12-03",
+    "reasons": [
+      "5 blocking findings (claims 25, 26, 32, 43, 54)"
+    ]
+  },
+  "counts": {
+    "claims": 56,
+    "confirmed": 51,
+    "unconfirmed": 2,
+    "contradicted": 3,
+    "blocker": 5,
+    "major": 0,
+    "minor": 2
+  },
+  "summary": "Hold: the briefing treats installing an app as granting every permission it requests, although Microsoft distinguishes installation from consent. It also says agent licensing requirements are unpublished despite documented capability-based requirements, and makes unsupported claims about whether Cloud Policy suppresses the new card. The Cloud Policy control links to instructions that do not name the setting.",
+  "claims": [
+    {
+      "n": 1,
+      "where": "title; summary; What's changing; Cost and licensing; rationale: impact",
+      "type": "record",
+      "claim": "Teams app and Microsoft 365 Copilot agent links shared in chat receive a new preview card in Teams.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "We have improved user options for sharing a link for a Teams app or a Microsoft 365 Copilot agent in a chat. Links to apps and agents will have a new preview card",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 2,
+      "where": "title; summary; What's changing; Why it matters",
+      "type": "record",
+      "claim": "The preview card shows user ratings before installation.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Links to apps and agents will have a new preview card with user ratings for users to consider before installing apps or agents in Teams",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 3,
+      "where": "title; summary; What's changing; Risk assessment; Governance guidance",
+      "type": "record",
+      "claim": "The card's Add action installs the app or agent.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "clear actions like Add (which installs the app or agent) and View detail.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 4,
+      "where": "summary; What's changing",
+      "type": "record",
+      "claim": "The card includes a View detail action.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "clear actions like Add (which installs the app or agent) and View detail.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 5,
+      "where": "front matter: licensing.notes; What's changing; Cost and licensing",
+      "type": "record",
+      "claim": "Sharing Copilot agent links does not require a Microsoft 365 Copilot licence.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "A Microsoft 365 Copilot license is not required to share Copilot agent links",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 6,
+      "where": "front matter: licensing.notes; What's changing; Cost and licensing; Scope; rationale: cost",
+      "type": "record",
+      "claim": "Installing and using the agent may require a Microsoft 365 Copilot licence.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "A Microsoft 365 Copilot license is not required to share Copilot agent links but may be required to install and use the agent.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 7,
+      "where": "front matter: status; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap status is Rolling out.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"status\": \"Rolling out\", \"statusKey\": \"rolling-out\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 8,
+      "where": "front matter: targetDate; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap target is May CY2025.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"targetDate\": \"May CY2025\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 9,
+      "where": "front matter: previewDate",
+      "type": "record",
+      "claim": "The roadmap supplies no preview date.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"previewDate\": null",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 10,
+      "where": "front matter: releasePhase; What's changing; Scope",
+      "type": "record",
+      "claim": "The release phases are General Availability and Targeted Release.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"releasePhase\": [ \"General Availability\", \"Targeted Release\" ]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 11,
+      "where": "front matter: platforms; What's changing; Scope; rationale: impact",
+      "type": "record",
+      "claim": "The listed platforms are Desktop and Mac.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"platforms\": [ \"Desktop\", \"Mac\" ]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 12,
+      "where": "front matter: clouds; What's changing; Scope",
+      "type": "record",
+      "claim": "The listed cloud is Worldwide (Standard Multi-Tenant).",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"clouds\": [ \"Worldwide (Standard Multi-Tenant)\" ]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 13,
+      "where": "front matter: roadmapModified",
+      "type": "record",
+      "claim": "The roadmap record was modified on 2025-05-28T23:15:12.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"modified\": \"2025-05-28T23:15:12\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 14,
+      "where": "front matter: defaultState; What's changing; Why it matters; Open questions",
+      "type": "absence",
+      "claim": "Microsoft has not stated whether the new ratings card appears without admin action.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Teams 483356 app agent link preview card ratings Add default rollout license charge; \"Teams\" \"app link\" previews \"default\". Read roadmap, Teams privacy overview and settings reference; none states the new ratings card's rollout default.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 15,
+      "where": "What's changing",
+      "type": "absence",
+      "claim": "Microsoft Learn does not yet describe the specific new ratings card.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Teams\" \"483356\"; Teams 483356 app agent link preview card ratings Add default rollout license charge. Read Teams privacy overview and returned excerpts; they describe app previews and ratings separately, not this new card.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 16,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "The Teams app link previews service attaches an adaptive-card preview when a sent URL maps to an app in the Teams store.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/privacy/teams-privacy-oce-overview",
+      "quote": "The Teams app link previews service generates a preview snippet of the app's adaptive card and attaches it under the URL when a user sends a URL string that maps to the app in the Teams store.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 17,
+      "where": "What's changing; Why it matters; rationale: risk",
+      "type": "applicability",
+      "claim": "App link previews honour tenant admin and user settings for apps.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/privacy/teams-privacy-oce-overview",
+      "quote": "Tenant admin and user settings for apps would be honored.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 18,
+      "where": "What's changing; Why it matters; Scope; Governance guidance",
+      "type": "behaviour",
+      "claim": "Teams app ratings are powered by Microsoft AppSource and reflect user reviews rather than an organisation's approval.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/privacy/teams-privacy-oce-overview",
+      "quote": "Ratings and reviews allow Teams users to provide feedback about their experience with using a Teams app. ... The ratings are powered by Microsoft AppSource",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 19,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "Users can rate only apps they have installed.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/privacy/teams-privacy-oce-overview",
+      "quote": "Users are only allowed to provide ratings and reviews for apps they’ve installed",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 20,
+      "where": "What's changing; Scope",
+      "type": "behaviour",
+      "claim": "The apps eligible for user ratings are publicly available apps from Microsoft or other companies.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/privacy/teams-privacy-oce-overview",
+      "quote": "only for apps that are publicly available from Microsoft or other companies.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 21,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "All Teams users can view ratings and reviews on the app's details page.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/privacy/teams-privacy-oce-overview",
+      "quote": "All Teams users can view these ratings and reviews on the details page for the app.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 22,
+      "where": "What's changing; Scope; Open questions",
+      "type": "behaviour",
+      "claim": "Custom apps built for the organisation have no ratings and reviews.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/platform/concepts/deploy-and-publish/appsource/post-publish/overview",
+      "quote": "Ratings and reviews aren't available for custom apps that are built for your organization.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 23,
+      "where": "Why it matters; Governance guidance",
+      "type": "behaviour",
+      "claim": "Teams app ratings use stars.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/platform/concepts/deploy-and-publish/appsource/post-publish/overview",
+      "quote": "Users can rate apps from one to five stars on Microsoft Teams Store and offer feedback (review) on their usage experiences.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 24,
+      "where": "Risk assessment: Data exposure",
+      "type": "behaviour",
+      "claim": "The link previews service requests the service URL as the user types to unfurl a card.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/privacy/teams-privacy-oce-overview",
+      "quote": "If the URLP setting is turned on, this service makes a request to the service URL as the user is typing the message to unfurl a card preview.",
+      "severity": "minor",
+      "fix": "Replace the sentence with: 'If the URLP setting is turned on, the Teams app link previews service makes a request to the service URL as the user types to unfurl a card preview.' This preserves the source's condition without identifying URLP with a different policy."
+    },
+    {
+      "n": 25,
+      "where": "Risk assessment: Data exposure",
+      "type": "applicability",
+      "claim": "Whether the new ratings card is generated is governed by optional connected experiences and the Cloud Policy row.",
+      "status": "unsupported",
+      "source": null,
+      "quote": "Searched: Teams app agent ratings preview card disable optional connected experiences sign-in permissions changes. Read Teams privacy and Cloud Policy overviews; they describe the general service, not the new ratings card's generation or suppression.",
+      "severity": "blocker",
+      "fix": "Replace 'Whether the card is generated is tied to optional connected experiences, which the Cloud Policy row governs.' with 'Cloud Policy governs the optional Teams app link previews service; Microsoft has not documented its effect on the new ratings card.'"
+    },
+    {
+      "n": 26,
+      "where": "Risk assessment: Data exposure",
+      "type": "behaviour",
+      "claim": "Installing an app or agent through Add gives it whatever access the app requests.",
+      "status": "contradicted",
+      "source": "https://learn.microsoft.com/microsoftteams/app-permissions",
+      "quote": "When you add the app to Teams, it gains access to some basic capabilities that might include access to basic information. When you grant consent, the app receives access to some data of user and organization or both",
+      "severity": "blocker",
+      "fix": "Replace the sentence with: 'Adding an app to Teams grants some basic capabilities; access to user or organisational data through requested permissions depends on consent.' Cite https://learn.microsoft.com/microsoftteams/app-permissions."
+    },
+    {
+      "n": 27,
+      "where": "Risk assessment: Security & identity",
+      "type": "absence",
+      "claim": "No sign-in or app-permission change is documented for this card.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Teams\" \"app link\" \"permissions\" \"preview\"; Teams app agent ratings preview card disable optional connected experiences sign-in permissions changes. Read roadmap, Teams privacy overview and app-permissions; no card-specific permission or sign-in change found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 28,
+      "where": "Risk assessment: Security & identity",
+      "type": "admin-path",
+      "claim": "An app's details page in Teams admin center has a Security and Compliance tab displaying certification status and publisher attestation.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/manage-apps",
+      "quote": "A new Security and Compliance tab on each app’s details page displays its certification status, publisher attestation, and key security attributes",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 29,
+      "where": "Risk assessment: Change & support; Governance guidance",
+      "type": "behaviour",
+      "claim": "Users can request unavailable apps from the Teams client and administrators can allow them.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/manage-apps",
+      "quote": "From within the Teams client, your users can request you to allow the agents and apps that aren't available for them. You receive notifications and can allow it.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 30,
+      "where": "front matter: licensing.model and notes; Cost and licensing; rationale: cost",
+      "type": "licensing",
+      "claim": "The card is an included Teams client option, with Teams provided as part of many Microsoft 365 licences.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/deploy-chat-teams-channels-microsoft-teams-landing-page",
+      "quote": "Teams is provided as part of many Microsoft 365 licenses.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 31,
+      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
+      "type": "absence",
+      "claim": "Microsoft publishes no licence or charge specific to the preview card.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Teams 483356 app agent link preview card ratings Add default rollout license charge; \"Teams\" \"app\" \"preview card\" ratings \"license\". Read Teams deployment page, Teams service description and privacy overview; no card-specific licence or charge found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 32,
+      "where": "Cost and licensing: Copilot agents",
+      "type": "absence",
+      "claim": "Microsoft has not published which agents shared this way need a Microsoft 365 Copilot licence.",
+      "status": "contradicted",
+      "source": "https://learn.microsoft.com/plugins/prerequisites#agent-capabilities-and-licensing-models",
+      "quote": "| Custom knowledge: Teams messages | ❌ | ❌ | ✅ |\n| Custom knowledge: Teams meetings | ❌ | ❌ | ✅ |",
+      "severity": "blocker",
+      "fix": "Remove 'Microsoft has not published which agents shared this way need it.' Microsoft publishes capability-based agent licensing requirements; the sharing route does not establish an exception. Retain the preceding, correctly attributed roadmap sentence."
+    },
+    {
+      "n": 33,
+      "where": "controls[0].ui; Governance controls table",
+      "type": "admin-path",
+      "claim": "Teams admin center > Teams apps > Manage apps > app > Allow or Block controls an app's organisation-wide allowed or blocked state.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/manage-apps",
+      "quote": "Sign in to the Teams admin center and access Teams apps > Manage apps. ... Select the app on the Manage apps page and select Allow or Block option.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 34,
+      "where": "controls[0].api; Governance controls table; Governance guidance",
+      "type": "command",
+      "claim": "The MicrosoftTeams cmdlet Update-M365TeamsApp -Id <app-id> -IsBlocked <Boolean> changes the app's tenant state.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/update-m365teamsapp",
+      "quote": "Update-M365TeamsApp\n    -Id <String>\n    [-IsBlocked <Boolean>]\n... -IsBlocked\nThe state of the app in the tenant.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 35,
+      "where": "controls[0].note; Scope: Roles; Governance controls",
+      "type": "role",
+      "claim": "Teams Administrator is the role for managing apps in Teams admin center.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/manage-apps",
+      "quote": "To use Teams admin center, you must have a Teams Administrator role. Some admins with a higher privilege role can accomplish agent and app governance tasks",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 36,
+      "where": "summary; controls[0].note; Why it matters; Risk assessment; rationale: risk",
+      "type": "applicability",
+      "claim": "App availability and allowed or blocked state determine which apps or agents users can add, including through shared links.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/app-centric-management",
+      "quote": "Whatever method you use, you can manage access to apps for individual users, supported groups, or everyone in the organization. You have complete control over who can or can't add apps in your organization.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 37,
+      "where": "controls[1].ui; Governance controls table; Governance guidance",
+      "type": "admin-path",
+      "claim": "The app availability control is reached through Manage apps > app > Users and groups > Select to manage who this app is installed for or available to in your organization > Availability > Edit availability > Available to.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/app-centric-management",
+      "quote": "Select the Users and groups tab. ... Under Select to manage who this app is installed for or available to in your organization, select Availability. ... Select Edit availability. ... Select the required option from Available to menu.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 38,
+      "where": "controls[1].api; Governance controls table; Governance guidance",
+      "type": "command",
+      "claim": "Update-M365TeamsApp -Id <app id> -AppAssignmentType Everyone sets app availability to Everyone.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/update-m365teamsapp",
+      "quote": "Update-M365TeamsApp -Id 4c4ec2e8-4a2c-4bce-8d8f-00fc664a4e5b -AppAssignmentType Everyone\n... Updates the availability value for Bookings app (App ID 4c4ec2e8-4a2c-4bce-8d8f-00fc664a4e5b) to Everyone.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 39,
+      "where": "controls[1].note; Governance controls table",
+      "type": "command",
+      "claim": "The AppAssignmentType reference allows Everyone, UsersandGroups and Noone.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/update-m365teamsapp",
+      "quote": "-AppAssignmentType\nApp availability type.\n... Parameter sets\n(Everyone\n... UsersandGroups\n... Noone)",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 40,
+      "where": "controls[1].note; Governance guidance: At rollout",
+      "type": "behaviour",
+      "claim": "App availability changes take up to 24 hours to take effect.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/app-centric-management",
+      "quote": "It takes up to 24 hours for the availability changes to take effect.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 41,
+      "where": "Governance guidance: At rollout",
+      "type": "behaviour",
+      "claim": "In rare cases availability changes take up to six days to reach clients.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/app-centric-management",
+      "quote": "In rare cases, it might take up to six days for the changes to reflect in the client.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 42,
+      "where": "controls[1].governs; Governance controls table",
+      "type": "behaviour",
+      "claim": "Per-app access can be Everyone, Specific users or groups, or No one, for apps and Copilot agents.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/app-centric-management",
+      "quote": "This functionality lets you specify which users and groups can use each app or a copilot agent ... Everyone ... Specific users or groups ... No one",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 43,
+      "where": "controls[2].ui; Governance controls table",
+      "type": "admin-path",
+      "claim": "The linked Cloud Policy overview documents the route through Customization > Policy Management > Create > Configure Settings to Allow the use of additional optional connected experiences in Office.",
+      "status": "contradicted",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/admin-center/overview-cloud-policy",
+      "quote": "On the Configure Settings page, select the policies that you want to include in the policy configuration. You can search for the policy by name, or you can create a custom filter.",
+      "severity": "blocker",
+      "fix": "The route is supported across the Cloud Policy overview and the already-cited Teams privacy page, but the row's docs URL never names its final control. Set controls[2].ui.docs and its table link to https://learn.microsoft.com/microsoftteams/privacy/teams-privacy-oce-overview. Expand the path to 'Customization > Policy Management > Create > Choose the scope > Configure Settings > Allow the use of additional optional connected experiences in Office' to include the scope-selection page."
+    },
+    {
+      "n": 44,
+      "where": "controls[2].api; Governance controls table",
+      "type": "absence",
+      "claim": "No API or automation operation is documented for configuring this Cloud Policy setting.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Cloud Policy service API PowerShell create update policy configuration optional connected experiences; \"Cloud Policy\" \"API\" \"policy configurations\". Read Cloud Policy overview and returned audit schema excerpt; neither documents a setting-write operation.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 45,
+      "where": "controls[2].scope; Governance controls table",
+      "type": "behaviour",
+      "claim": "Cloud Policy configurations can target groups.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/admin-center/overview-cloud-policy",
+      "quote": "On the Choose the scope page, determine whether the policy configuration applies to all users, specific groups, or to users who anonymously access documents using Office for the web.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 46,
+      "where": "controls[2].governs; Governance guidance; Governance controls",
+      "type": "applicability",
+      "claim": "Cloud Policy's Allow the use of additional optional connected experiences in Office setting governs optional Teams experiences, including ratings and app link previews.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/privacy/teams-privacy-oce-overview",
+      "quote": "If you're an admin, you can give or restrict your users' ability to use optional connected experiences. ... configuring the Allow the use of additional optional connected experiences in Office policy setting.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 47,
+      "where": "controls[2].note; Governance guidance; Governance controls",
+      "type": "applicability",
+      "claim": "The same optional connected experiences setting governs Word, Excel and PowerPoint.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/privacy/teams-privacy-oce-overview",
+      "quote": "This is the same policy setting that controls whether optional connected experiences are available to your users in Microsoft 365 Apps, such as Word, Excel, and PowerPoint.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 48,
+      "where": "controls[2].note; Governance controls table; Open questions",
+      "type": "absence",
+      "claim": "The setting's specific effect on the new ratings card, including whether it removes the rating or the card, is not documented.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Teams app agent ratings preview card disable optional connected experiences sign-in permissions changes. Read Teams privacy and Cloud Policy overviews; they cover the general experiences but do not describe the new card or its response to this policy.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 49,
+      "where": "Governance controls",
+      "type": "admin-path",
+      "claim": "Users permitted optional connected experiences can choose whether to use them at Settings > Privacy in Teams.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/privacy/teams-privacy-oce-overview",
+      "quote": "If your admin has given you the ability to use optional connected experiences in Teams, you can go to Settings > Privacy in Teams and choose whether you want to use optional connected experiences.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 50,
+      "where": "Governance guidance: Before rollout",
+      "type": "admin-path",
+      "claim": "Administrators can export the agent and app catalogue as CSV from Teams apps > Manage apps.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/manage-apps",
+      "quote": "Export agent and app catalog as CSV\nAs an admin, you can export the entire agent and app catalog for your org from the Teams admin center.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 51,
+      "where": "Governance controls",
+      "type": "applicability",
+      "claim": "Tenants migrated to unified app management can also allow or block apps under Integrated apps in Microsoft 365 admin center.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/manage-apps",
+      "quote": "If your organization is migrated to unified app management, allow or block the agent or app in Teams admin center or under the Integrated apps page in Microsoft 365 admin center.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 52,
+      "where": "Governance controls",
+      "type": "behaviour",
+      "claim": "The manage-apps page says allowing an app requires all applicable settings to allow it, whereas one blocking setting is enough.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/manage-apps",
+      "quote": "To allow an agent or app, you must do all of the following settings. To block an agent or app, use any one of the following settings:",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 53,
+      "where": "Governance controls",
+      "type": "applicability",
+      "claim": "Org-wide app settings on Manage apps can block all third-party apps at once.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/manage-apps",
+      "quote": "To block all third-party agents and apps, open the Org-wide app settings on the Manage apps page and disallow the use of third-party apps.",
+      "severity": "minor",
+      "fix": "The cited page supports this, but https://learn.microsoft.com/microsoftteams/app-centric-management says the bulk control does not override app-level configurations and excludes individually saved assignments. Replace the sentence with: 'Org-wide app settings on the Manage apps page controls bulk availability of third-party apps, but does not override app-level configurations.' Cite the app-centric-management page."
+    },
+    {
+      "n": 54,
+      "where": "Governance controls",
+      "type": "applicability",
+      "claim": "None of the listed controls switches the new ratings card itself off.",
+      "status": "unsupported",
+      "source": null,
+      "quote": "Searched: \"Teams\" \"app ratings\" \"disable\"; Teams app agent ratings preview card disable optional connected experiences sign-in permissions changes. Read Teams privacy and Cloud Policy overviews; neither establishes that these controls cannot suppress the new card.",
+      "severity": "blocker",
+      "fix": "Replace 'None of these rows switches the card itself off.' with 'Microsoft has not documented whether these controls suppress the new ratings card.' This agrees with the row note and Open questions instead of asserting an unverified negative effect."
+    },
+    {
+      "n": 55,
+      "where": "Why it matters",
+      "type": "absence",
+      "claim": "No source states that the card's arrival changes existing app availability settings.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Teams 483356 app agent link preview card ratings Add default rollout license charge; \"Teams\" \"483356\". Read roadmap, Teams privacy overview and app-centric-management; no card-triggered change to existing assignments is stated.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 56,
+      "where": "Risk assessment: Autonomy & actions",
+      "type": "record",
+      "claim": "The described installation action is user-triggered through Add rather than autonomous.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "user ratings for users to consider before installing apps or agents in Teams and clear actions like Add (which installs the app or agent)",
+      "severity": null,
+      "fix": null
+    }
+  ],
+  "precheck": {
+    "at": "2026-12-03T14:17:20.561Z",
+    "summary": {
+      "links": 9,
+      "unreachable": 0,
+      "uiPaths": 3,
+      "uiPathsWithMissingWords": 1,
+      "apiCalls": 2,
+      "apiCallsNotOnPage": 0,
+      "roadmapDrift": 0
+    },
+    "linkChecks": [
+      {
+        "url": "https://www.microsoft.com/microsoft-365/roadmap?id=483356",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoftteams/privacy/teams-privacy-oce-overview",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoftteams/platform/concepts/deploy-and-publish/appsource/post-publish/overview",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoftteams/manage-apps",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoftteams/app-centric-management",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/powershell/module/microsoftteams/update-m365teamsapp",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoft-365-apps/admin-center/overview-cloud-policy",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoftteams/settings-policies-reference",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoftteams/deploy-chat-teams-channels-microsoft-teams-landing-page",
+        "ok": true,
+        "status": 200
+      }
+    ],
+    "controlChecks": [
+      {
+        "index": 0,
+        "side": "ui",
+        "governs": "Whether an individual app or agent is allowed or blocked for the organisation",
+        "docs": "https://learn.microsoft.com/microsoftteams/manage-apps",
+        "reachable": true,
+        "segments": [
+          "Teams apps",
+          "Manage apps",
+          "Allow or Block"
+        ],
+        "missing": []
+      },
+      {
+        "index": 0,
+        "side": "api",
+        "governs": "Whether an individual app or agent is allowed or blocked for the organisation",
+        "docs": "https://learn.microsoft.com/powershell/module/microsoftteams/update-m365teamsapp",
+        "reachable": true,
+        "token": "Update-M365TeamsApp",
+        "found": true
+      },
+      {
+        "index": 1,
+        "side": "ui",
+        "governs": "Which users and groups can use each app or agent (Everyone, Specific users or groups, No one)",
+        "docs": "https://learn.microsoft.com/microsoftteams/app-centric-management",
+        "reachable": true,
+        "segments": [
+          "Teams apps",
+          "Manage apps",
+          "Users and groups",
+          "Select to manage who this app is installed for or available to in your organization",
+          "Availability",
+          "Edit availability",
+          "Available to"
+        ],
+        "missing": []
+      },
+      {
+        "index": 1,
+        "side": "api",
+        "governs": "Which users and groups can use each app or agent (Everyone, Specific users or groups, No one)",
+        "docs": "https://learn.microsoft.com/powershell/module/microsoftteams/update-m365teamsapp",
+        "reachable": true,
+        "token": "Update-M365TeamsApp",
+        "found": true
+      },
+      {
+        "index": 2,
+        "side": "ui",
+        "governs": "Whether users may use optional connected experiences, which include Teams app ratings and app link previews",
+        "docs": "https://learn.microsoft.com/microsoft-365-apps/admin-center/overview-cloud-policy",
+        "reachable": true,
+        "segments": [
+          "Customization",
+          "Policy Management",
+          "Create",
+          "Configure Settings",
+          "Allow the use of additional optional connected experiences in Office"
+        ],
+        "missing": [
+          "Allow the use of additional optional connected experiences in Office"
+        ]
+      }
+    ],
+    "roadmapDrift": []
+  },
+  "history": []
+}

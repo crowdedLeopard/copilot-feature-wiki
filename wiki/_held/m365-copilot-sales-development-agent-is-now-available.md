@@ -138,18 +138,20 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 122 statements not yet confirmed"
   - date: "2026-11-28"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 104 statements not yet confirmed"
+  - date: "2026-12-03"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 4 of 101 statements contradicted, 1 unconfirmed; taken offline until corrected"
 version: 3
 verification:
-  status: "verified-with-gaps"
-  date: "2026-11-28"
+  status: "held"
+  date: "2026-12-03"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 104
-  confirmed: 103
-  unconfirmed: 0
-  contradicted: 1
-  attempts: 0
+  claims: 101
+  confirmed: 96
+  unconfirmed: 1
+  contradicted: 4
+  attempts: 1
   hash: "df9c2a168b60643e19230195864c1814"
 ---
 
@@ -254,9 +256,14 @@ cost: Variable. Microsoft publishes Copilot Credit billing for the agent's resou
 impact: Medium. Sales managers who create instances and the prospects who receive outreach notice it; admins choose which users or groups can create instances.
 -->
 
-<!-- verifier-findings (2026-11-28, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-03, held; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [contradicted, blocker] Cost and licensing / admin-path: Enabling the Agent 365 public preview requires purchasing an Agent 365 SKU. | Found: In Microsoft 365 admin center, navigate to Agents > Overview and select Try now in the banner and I agree to the Terms of Service. ... Next, navigate to Billing > Licenses and confirm you see 25 active licenses for Microsoft 365 Frontier for AI Teammates. | Fix: Replace the sentence beginning 'To enable the Agent 365 public preview' with: 'To enable Agent 365 Frontier, a Global Administrator goes to Microsoft 365 admin center > Agents > Overview > Try now > I agree, then confirms 25 active Microsoft 365 Frontier for AI Teammates licenses under Billing > Licenses.' Cite https://learn.microsoft.com/microsoft-agent-365/frontier. | Source: https://learn.microsoft.com/microsoft-agent-365/frontier
+- [unsupported, blocker] Cost and licensing / cost: The Agent 365 preview enrollment SKU has a published price of $0. | Found: Searched: Agent 365 public preview "$0" "SKU" purchase 25. Opened Agent 365 Frontier and Microsoft 365 Resources for Agents; reviewed returned Agent 365 service-description excerpts. No current passage states a $0 enrollment SKU price. | Fix: Remove '$0 Agent 365 SKU' and the purchase instruction. Use the enrollment sentence specified for the preceding claim, without asserting a SKU price.
+- [contradicted, blocker] Cost and licensing / licensing: Frontier licenses are assigned per agent instance, without stating the exception for blueprints that reach Public Preview. | Found: What agent blueprints are not leveraging the Microsoft 365 Frontier for AI teammates license? ... Any agent blueprint experience that reaches Public Preview leverages Microsoft 365 resources for agents instead of the Frontier license. | Fix: Immediately after the sentence about per-instance Frontier licensing and per-user GA licensing, add: 'Blueprint experiences that reach Public Preview use Microsoft 365 Resources for Agents instead of the Frontier license.' Cite https://learn.microsoft.com/microsoft-agent-365/frontier; do not present the 25 Frontier licenses as the resource entitlement for Sales Development agent Public Preview. | Source: https://learn.microsoft.com/microsoft-agent-365/frontier
+- [contradicted, blocker] Cost and licensing; rationale: cost / date: The resource service description lists Sales Development agent Frontier Public availability as December 1, 2026. | Found: Feature | Autopilot | Sales Development Agent and Service Agent | Copilot Studio ... Public Preview availability | November 30, 2026 | December 3, 2026 | December 3, 2026 | Fix: Replace the date-bearing sentence in Cost and licensing with: 'The resource service description lists Public Preview availability for Frontier customers as December 3, 2026, with consumption billing beginning on availability; these terms apply to Public Preview.' In rationale: cost, replace 'Frontier Public availability of December 1, 2026' with 'Public Preview availability for Frontier customers of December 3, 2026'. | Source: https://learn.microsoft.com/office365/servicedescriptions/office-365-platform-service-description/microsoft-365-resources-for-agents
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[2].ui; controls[2].note; Governance controls / admin-path: The printed Anthropic path reaches its audience control. | Found: You must be a member of the AI Administrator or Global Administrator role ... under Available subprocessors for your organization, select Anthropic ... Under Choose who can access Anthropic models for Copilot and generative AI experiences, select your users or groups | Fix: Include the omitted heading in controls[2].ui.path and its rendered table path: 'Copilot > Settings > View all > AI providers operating as Microsoft subprocessors > Available subprocessors for your organization > Anthropic > Choose who can access Anthropic models for Copilot and generative AI experiences'. | Source: https://learn.microsoft.com/microsoft-365/copilot/connect-to-ai-subprocessor
-- [contradicted, minor] Governance guidance: Before rollout; Governance controls / consistency: The checklist refers to send-time settings that have no controls-table row. | Found: Agree with sales leaders the outreach rules to apply ... the send-time guide documents configurable days and hours ... The send-time settings that the Before rollout checklist refers to ... have no row in this table. | Fix: Remove the Before rollout bullet beginning 'Agree with sales leaders the outreach rules to apply' and the final Governance controls sentence about its missing row. Keep the documented send-time comparison in Risk assessment; do not add a control row.
+- [supported, minor] controls[2].ui; Governance controls / admin-path: The printed Copilot > Settings > View all > AI providers operating as Microsoft subprocessors > Anthropic > Choose who can access Anthropic models for Copilot and generative AI experiences path reaches the audience control. | Found: under Available subprocessors for your organization, select Anthropic ... Under Choose who can access Anthropic models for Copilot and generative AI experiences, select your users or groups | Fix: Include the omitted heading in controls[2].ui.path and the rendered table: 'Copilot > Settings > View all > AI providers operating as Microsoft subprocessors > Available subprocessors for your organization > Anthropic > Choose who can access Anthropic models for Copilot and generative AI experiences'. | Source: https://learn.microsoft.com/microsoft-365/copilot/connect-to-ai-subprocessor
+- [contradicted, minor] Governance guidance: Before rollout; Governance controls / consistency: The rollout checklist refers readers to send-time settings that have no corresponding controls-table row. | Found: Agree with sales leaders the outreach rules to apply ... the send-time guide documents configurable days and hours ... The send-time settings that the Before rollout checklist refers to are documented on their own Learn page and have no row in this table. | Fix: Remove the Before rollout bullet beginning 'Agree with sales leaders the outreach rules to apply' and the final Governance controls sentence about its missing row. Retain the send-time comparison in Risk assessment; do not add a control row.
 -->

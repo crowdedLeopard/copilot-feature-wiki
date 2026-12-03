@@ -3,7 +3,7 @@
   "roadmapId": 555881,
   "title": "PowerPoint on desktop: attach and reference an image when creating a presentation with Copilot Agent Mode",
   "status": "verified",
-  "date": "2026-11-28",
+  "date": "2026-12-03",
   "version": 2,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
@@ -14,43 +14,32 @@
   "notes": [],
   "hold": null,
   "counts": {
-    "claims": 51,
-    "confirmed": 51,
+    "claims": 48,
+    "confirmed": 48,
     "unconfirmed": 0,
     "contradicted": 0,
     "blocker": 0,
     "major": 0,
     "minor": 0
   },
-  "summary": "The briefing passes: the roadmap facts, image-reference workflow, licence-assignment path and PowerShell command are supported. Its licensing and feature-specific control gaps remain appropriately qualified, and the documented connected-experience restriction is accurately described.",
+  "summary": "The briefing is supported by the roadmap records and current Microsoft documentation. The licence-assignment path and PowerShell command are documented, and targeted searches found no image-attachment-specific administrator switch, licence tier or meter.",
   "claims": [
     {
       "n": 1,
-      "where": "front matter: products; title; What's changing",
+      "where": "title; summary; What's changing; Risk assessment",
       "type": "record",
-      "claim": "The feature belongs to PowerPoint.",
+      "claim": "The roadmap describes attaching and referencing an image when creating a presentation with Copilot using Agent Mode in PowerPoint.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"products\": [\"PowerPoint\", \"Microsoft Copilot (Microsoft 365)\"]",
+      "quote": "You can now attach and reference an image when creating a presentation with Copilot using Agent Mode in PowerPoint.",
       "severity": null,
       "fix": null
     },
     {
       "n": 2,
-      "where": "front matter: products; summary",
-      "type": "record",
-      "claim": "The roadmap lists Microsoft Copilot (Microsoft 365) as a product.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"products\": [\"PowerPoint\", \"Microsoft Copilot (Microsoft 365)\"]",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 3,
       "where": "front matter: status; summary; What's changing; Why it matters; Scope",
       "type": "record",
-      "claim": "Roadmap item 555881 is Launched.",
+      "claim": "The roadmap status is Launched.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"status\": \"Launched\", \"statusKey\": \"launched\"",
@@ -58,7 +47,7 @@
       "fix": null
     },
     {
-      "n": 4,
+      "n": 3,
       "where": "front matter: targetDate; What's changing",
       "type": "record",
       "claim": "The roadmap target date is July CY2026.",
@@ -69,10 +58,10 @@
       "fix": null
     },
     {
-      "n": 5,
+      "n": 4,
       "where": "front matter: releasePhase; What's changing; Scope",
       "type": "record",
-      "claim": "The roadmap release phase is General Availability.",
+      "claim": "The release phase is General Availability.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"releasePhase\": [\"General Availability\"]",
@@ -80,10 +69,10 @@
       "fix": null
     },
     {
-      "n": 6,
+      "n": 5,
       "where": "front matter: clouds; What's changing; Scope",
       "type": "record",
-      "claim": "The roadmap lists the Worldwide (Standard Multi-Tenant) cloud.",
+      "claim": "The roadmap lists Worldwide (Standard Multi-Tenant).",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\"]",
@@ -91,10 +80,10 @@
       "fix": null
     },
     {
-      "n": 7,
+      "n": 6,
       "where": "front matter: platforms; title; What's changing; Scope",
       "type": "record",
-      "claim": "The roadmap platform for this item is Desktop.",
+      "claim": "Roadmap item 555881 lists the Desktop platform.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"platforms\": [\"Desktop\"]",
@@ -102,10 +91,10 @@
       "fix": null
     },
     {
-      "n": 8,
+      "n": 7,
       "where": "front matter: previewDate",
       "type": "record",
-      "claim": "The roadmap record gives no preview date.",
+      "claim": "The roadmap supplies no preview date.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"previewDate\": null",
@@ -113,7 +102,7 @@
       "fix": null
     },
     {
-      "n": 9,
+      "n": 8,
       "where": "front matter: roadmapModified",
       "type": "record",
       "claim": "The roadmap modification timestamp is 2026-09-22T22:57:16.",
@@ -124,43 +113,32 @@
       "fix": null
     },
     {
-      "n": 10,
-      "where": "title; summary; What's changing; Risk assessment: Autonomy & actions",
+      "n": 9,
+      "where": "front matter: products",
       "type": "record",
-      "claim": "The roadmap says users can attach and reference an image when creating a presentation using Agent Mode in PowerPoint.",
+      "claim": "The record lists PowerPoint and Microsoft Copilot (Microsoft 365) as its products.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "You can now attach and reference an image when creating a presentation with Copilot using Agent Mode in PowerPoint.",
+      "quote": "\"products\": [\"PowerPoint\", \"Microsoft Copilot (Microsoft 365)\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 10,
+      "where": "What's changing",
+      "type": "date",
+      "claim": "Microsoft Learn lists this feature under October 27, 2026.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/release-notes",
+      "quote": "October 27, 2026\nUpdates released between October 13, 2026, and October 27, 2026.",
       "severity": null,
       "fix": null
     },
     {
       "n": 11,
-      "where": "summary; What's changing; Why it matters",
-      "type": "behaviour",
-      "claim": "Copilot in PowerPoint can now reference attached images during presentation creation.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/release-notes",
-      "quote": "Copilot in PowerPoint now allows users to reference attached images during presentation creation.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 12,
-      "where": "What's changing",
-      "type": "date",
-      "claim": "The release notes list this feature under October 27, 2026.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/release-notes",
-      "quote": "## October 27, 2026",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 13,
       "where": "What's changing",
       "type": "behaviour",
-      "claim": "The release-note feature title is Attach and reference an image when creating a presentation with Copilot in PowerPoint.",
+      "claim": "The release-note title is Attach and reference an image when creating a presentation with Copilot in PowerPoint.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/release-notes",
       "quote": "Attach and reference an image when creating a presentation with Copilot in PowerPoint",
@@ -168,10 +146,10 @@
       "fix": null
     },
     {
-      "n": 14,
+      "n": 12,
       "where": "What's changing; Risk assessment: Change & support; Scope",
       "type": "availability",
-      "claim": "The release note lists Windows, Web and Mac for the feature.",
+      "claim": "The release note lists Windows, Web and Mac.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/release-notes",
       "quote": "Attach and reference an image when creating a presentation with Copilot in PowerPoint [Windows, Web, Mac]",
@@ -179,10 +157,10 @@
       "fix": null
     },
     {
-      "n": 15,
-      "where": "What's changing; Scope; Governance guidance",
+      "n": 13,
+      "where": "What's changing; Scope",
       "type": "behaviour",
-      "claim": "The release note associates the feature with roadmap IDs 555890, 555881 and 555882.",
+      "claim": "The release note associates this feature with roadmap IDs 555890, 555881 and 555882.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/release-notes",
       "quote": "Roadmap ID:\n555890\n555881\n555882",
@@ -190,10 +168,21 @@
       "fix": null
     },
     {
-      "n": 16,
+      "n": 14,
+      "where": "What's changing; Why it matters; Governance guidance; rationale: risk",
+      "type": "behaviour",
+      "claim": "Users enter a prompt and attach their chosen image in the Copilot pane when creating a presentation.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/release-notes",
+      "quote": "Open PowerPoint and start a new presentation.\nUse the Copilot pane to enter a prompt and attach an image you want to use in your presentation.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 15,
       "where": "What's changing",
       "type": "behaviour",
-      "claim": "The release note says image referencing previously was not supported.",
+      "claim": "The release note says image referencing was previously unsupported.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/release-notes",
       "quote": "Previously, image referencing was not supported, limiting content to text only.",
@@ -201,32 +190,10 @@
       "fix": null
     },
     {
-      "n": 17,
-      "where": "What's changing; Governance guidance: At rollout",
-      "type": "behaviour",
-      "claim": "The documented workflow uses the Copilot pane to enter a prompt.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/release-notes",
-      "quote": "Use the Copilot pane to enter a prompt and attach an image you want to use in your presentation.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 18,
-      "where": "What's changing; Risk assessment: Data exposure; Governance guidance; rationale: risk and impact",
-      "type": "behaviour",
-      "claim": "The user chooses and attaches the image to use in the presentation.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/release-notes",
-      "quote": "Use the Copilot pane to enter a prompt and attach an image you want to use in your presentation.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 19,
+      "n": 16,
       "where": "Risk assessment: Autonomy & actions",
       "type": "behaviour",
-      "claim": "The release-note workflow ends with the user reviewing generated slides incorporating the referenced image.",
+      "claim": "The release note describes generated slides incorporating the referenced image for the user to review.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/release-notes",
       "quote": "Review the generated slides that incorporate the referenced image.",
@@ -234,21 +201,21 @@
       "fix": null
     },
     {
-      "n": 20,
+      "n": 17,
       "where": "What's changing; Open questions",
       "type": "absence",
-      "claim": "The release-note entry for this feature does not mention Agent Mode.",
+      "claim": "This feature's release-note entry does not mention Agent Mode.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Agent Mode in the complete October 27 image-reference entry in Microsoft 365 Copilot release notes; the entry describes the Copilot pane and attached images but does not use that term.",
+      "quote": "Searched: Agent Mode in the complete image-referencing entry at https://learn.microsoft.com/microsoft-365/copilot/release-notes; the entry describes the Copilot pane without naming a mode.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 21,
+      "n": 18,
       "where": "What's changing; Scope; Governance guidance",
       "type": "record",
-      "claim": "Roadmap item 555882 tracks the Web platform separately.",
+      "claim": "Roadmap item 555882 separately covers Web.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "Item 555882: \"platforms\": [\"Web\"]",
@@ -256,10 +223,10 @@
       "fix": null
     },
     {
-      "n": 22,
-      "where": "What's changing; Risk assessment: Change & support",
+      "n": 19,
+      "where": "What's changing",
       "type": "record",
-      "claim": "Roadmap item 555882 has a target date of July CY2026.",
+      "claim": "Roadmap item 555882 has a July CY2026 target.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "Item 555882: \"targetDate\": \"July CY2026\"",
@@ -267,10 +234,10 @@
       "fix": null
     },
     {
-      "n": 23,
-      "where": "What's changing; Scope; Open questions",
+      "n": 20,
+      "where": "What's changing; Scope; Open questions; Governance guidance",
       "type": "record",
-      "claim": "Roadmap item 555890 tracks the Mac platform separately.",
+      "claim": "Roadmap item 555890 separately covers Mac.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "Item 555890: \"platforms\": [\"Mac\"]",
@@ -278,87 +245,76 @@
       "fix": null
     },
     {
-      "n": 24,
+      "n": 21,
       "where": "What's changing; Risk assessment: Change & support",
       "type": "record",
-      "claim": "Roadmap item 555890 has a target date of April CY2026.",
+      "claim": "Roadmap item 555890 has an April CY2026 target, different from Desktop and Web.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "Item 555890: \"targetDate\": \"April CY2026\"",
+      "quote": "Item 555890: \"targetDate\": \"April CY2026\"; items 555881 and 555882: \"targetDate\": \"July CY2026\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 22,
+      "where": "What's changing",
+      "type": "record",
+      "claim": "All three roadmap items have the same Launched status.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Items 555881, 555882 and 555890 each state \"status\": \"Launched\".",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 23,
+      "where": "What's changing",
+      "type": "record",
+      "claim": "All three roadmap items list the same Worldwide (Standard Multi-Tenant) cloud.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Items 555881, 555882 and 555890 each state \"clouds\": [\"Worldwide (Standard Multi-Tenant)\"].",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 24,
+      "where": "What's changing",
+      "type": "record",
+      "claim": "All three roadmap items list the same General Availability phase.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Items 555881, 555882 and 555890 each state \"releasePhase\": [\"General Availability\"].",
       "severity": null,
       "fix": null
     },
     {
       "n": 25,
-      "where": "What's changing",
-      "type": "record",
-      "claim": "All three platform-specific roadmap items have the same Launched status.",
+      "where": "front matter: defaultState; rationale: impact",
+      "type": "default",
+      "claim": "Image referencing is a user-opt-in capability: the user chooses to attach an image.",
       "status": "supported",
-      "source": "roadmap record",
-      "quote": "Items 555881, 555882 and 555890 each contain \"status\": \"Launched\".",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/release-notes",
+      "quote": "Use the Copilot pane to enter a prompt and attach an image you want to use in your presentation.",
       "severity": null,
       "fix": null
     },
     {
       "n": 26,
-      "where": "What's changing",
-      "type": "record",
-      "claim": "All three platform-specific roadmap items list the same Worldwide (Standard Multi-Tenant) cloud.",
+      "where": "summary; Why it matters; Governance controls; Open questions",
+      "type": "absence",
+      "claim": "No feature-specific administrator setting or required administrative action for attaching images is documented.",
       "status": "supported",
-      "source": "roadmap record",
-      "quote": "Items 555881, 555882 and 555890 each contain \"clouds\": [\"Worldwide (Standard Multi-Tenant)\"].",
+      "source": null,
+      "quote": "Searched: PowerPoint Agent Mode attached images administrator setting default enabled; PowerPoint Copilot image attachment policy. Read release-notes and configure-copilot-admin-center; no feature-specific switch or required admin action found.",
       "severity": null,
       "fix": null
     },
     {
       "n": 27,
-      "where": "What's changing",
-      "type": "record",
-      "claim": "All three platform-specific roadmap items list General Availability as the release phase.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "Items 555881, 555882 and 555890 each contain \"releasePhase\": [\"General Availability\"].",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 28,
-      "where": "summary; Governance controls; Open questions",
-      "type": "absence",
-      "claim": "No feature-specific administrator setting for image attachment is documented.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Copilot PowerPoint attach reference image Agent Mode admin disable image attachment policy. Read release notes and Configure Microsoft Copilot settings; image generation and general access controls do not document an image-attachment switch.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 29,
-      "where": "summary; Why it matters",
-      "type": "absence",
-      "claim": "The feature documentation specifies no administrator action to enable image referencing.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Copilot PowerPoint attach reference image Agent Mode admin disable image attachment policy. Read the roadmap, release-note entry and Copilot admin settings; the feature's steps are user actions, with no feature-specific administrator enablement action.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 30,
-      "where": "front matter: defaultState; What's changing; Why it matters; rationale: impact",
-      "type": "default",
-      "claim": "The default state is user-opt-in: users choose to attach an image when creating a presentation.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Copilot PowerPoint attach reference image Agent Mode admin disable image attachment policy; read release notes and Copilot admin settings. \"Use the Copilot pane to enter a prompt and attach an image you want to use in your presentation.\" No attachment-specific switch found.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 31,
-      "where": "front matter: licensing.notes; Cost and licensing; controls[0].governs; rationale: cost",
+      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
       "type": "licensing",
-      "claim": "The Microsoft 365 Copilot add-on licence gives users the full Copilot experience in PowerPoint.",
+      "claim": "The Copilot overview says the Microsoft 365 Copilot add-on licence gives access to the full Copilot experience in Word, Excel, PowerPoint and OneNote.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/plan/copilot-overview",
       "quote": "You have the Microsoft 365 Copilot add-on license with access to the full experience of Copilot in Word, Excel, PowerPoint, and OneNote.",
@@ -366,10 +322,10 @@
       "fix": null
     },
     {
-      "n": 32,
+      "n": 28,
       "where": "Cost and licensing; Scope",
       "type": "licensing",
-      "claim": "Users without the add-on licence can have Copilot in PowerPoint through the Microsoft 365 Copilot (Basic) experience.",
+      "claim": "The overview also documents Copilot access in these apps without the add-on under Microsoft 365 Copilot (Basic).",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/plan/copilot-overview",
       "quote": "You don't have the Microsoft 365 Copilot add-on license but can use Copilot in Word, Excel, PowerPoint, and OneNote.",
@@ -377,7 +333,7 @@
       "fix": null
     },
     {
-      "n": 33,
+      "n": 29,
       "where": "Cost and licensing; Scope",
       "type": "licensing",
       "claim": "Chat experiences in Word, Excel and PowerPoint vary with the user's licence and tenant configuration.",
@@ -388,10 +344,43 @@
       "fix": null
     },
     {
-      "n": 34,
-      "where": "front matter: licensing.model; Why it matters; Cost and licensing; rationale: cost",
+      "n": 30,
+      "where": "front matter: licensing.notes; Cost and licensing; Open questions; rationale: cost",
+      "type": "absence",
+      "claim": "Which licence tier specifically includes image referencing is not yet published.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: PowerPoint image referencing license Basic Premium pricing. Read copilot-overview, copilot-license-options, microsoft-copilot-requirements and the feature release note; none assigns this specific option to a tier.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 31,
+      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
+      "type": "absence",
+      "claim": "No price specific to this feature is published, and neither its roadmap record nor its release note names one.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Copilot PowerPoint attach reference image licensing pricing credits presentation. Read copilot-overview, copilot-license-options, the roadmap record and the feature release-note entry; no feature-specific price found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 32,
+      "where": "Cost and licensing; rationale: cost",
+      "type": "absence",
+      "claim": "No meter is documented specifically for this image-referencing feature.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: PowerPoint image referencing meter; Copilot PowerPoint attach reference image licensing pricing credits presentation. Read the feature release note, copilot-overview and copilot-license-options; no meter covering this in-app image option found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 33,
+      "where": "front matter: licensing.model",
       "type": "licensing",
-      "claim": "The licensing model is included as a new option inside the existing licensed Copilot in PowerPoint experience, not a separately documented feature licence.",
+      "claim": "The included model describes an option within licensed Copilot in PowerPoint rather than a separately licensed product.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/plan/copilot-overview",
       "quote": "You have the Microsoft 365 Copilot add-on license with access to the full experience of Copilot in Word, Excel, PowerPoint, and OneNote.",
@@ -399,54 +388,10 @@
       "fix": null
     },
     {
-      "n": 35,
-      "where": "front matter: licensing.notes; Cost and licensing; Open questions; rationale: cost",
-      "type": "absence",
-      "claim": "Microsoft has not published which licence tier specifically includes attached-image referencing during presentation creation.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Copilot PowerPoint reference attached images presentation license Basic add-on pricing meter Agent Mode. Read release notes, Copilot overview and requirements. Basic lists creation and adding images, not this referencing feature; Copilot-app Agents are a different experience.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 36,
-      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
-      "type": "absence",
-      "claim": "No price specific to image referencing is published in the roadmap or Microsoft documentation checked.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: PowerPoint Copilot attached image referencing consumption credits meter pricing. Read roadmap, release notes, Copilot overview and usage-based billing overview; no feature-specific price found.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 37,
-      "where": "Cost and licensing; rationale: cost",
-      "type": "absence",
-      "claim": "No meter for this image-reference feature is documented at the time of writing in November 2026.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: PowerPoint Copilot attached image referencing consumption credits meter pricing. Read release notes, Copilot overview and Understand usage-based billing and cost management for Copilot Credits. None names a meter for attaching and referencing an image in PowerPoint.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 38,
-      "where": "controls[0].scope; Governance controls",
-      "type": "applicability",
-      "claim": "The documented licence-assignment control applies to user accounts.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/admin/manage/assign-licenses-to-users",
-      "quote": "You can assign or unassign licenses for users in the Microsoft 365 admin center on either the Active users page, or on the Licenses page.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 39,
-      "where": "controls[0].ui",
+      "n": 34,
+      "where": "controls[0].ui; Governance controls",
       "type": "admin-path",
-      "claim": "Licence assignment is available in the Microsoft 365 admin center under Billing > Licenses > product > Assign licenses.",
+      "claim": "Licences can be assigned in Microsoft 365 admin center through Billing > Licenses > product > Assign licenses.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/admin/manage/assign-licenses-to-users",
       "quote": "In the admin center, go to the Billing > Licenses page.\nSelect a product.\nOn the product details page, select Assign licenses.",
@@ -454,10 +399,10 @@
       "fix": null
     },
     {
-      "n": 40,
-      "where": "controls[0].api",
+      "n": 35,
+      "where": "controls[0].api; Governance controls",
       "type": "command",
-      "claim": "Set-MgUserLicense -UserId $userUPN -AddLicenses @{SkuId = \"<SkuId>\"} -RemoveLicenses @() assigns the specified licence to a user.",
+      "claim": "The printed Set-MgUserLicense command assigns the specified SKU to the user through Microsoft Graph PowerShell.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/enterprise/assign-licenses-to-user-accounts-with-microsoft-365-powershell",
       "quote": "To assign a license to a user, use the following command in PowerShell.\nSet-MgUserLicense -UserId $userUPN -AddLicenses @{SkuId = \"<SkuId>\"} -RemoveLicenses @()",
@@ -465,10 +410,10 @@
       "fix": null
     },
     {
-      "n": 41,
+      "n": 36,
       "where": "controls[0].note; Governance controls",
       "type": "role",
-      "claim": "Assigning licences requires at least the License Administrator or User Administrator role.",
+      "claim": "Assigning licences requires at least License Administrator or User Administrator.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/admin/manage/assign-licenses-to-users",
       "quote": "You must be at least a License or User Administrator to assign licenses.",
@@ -476,32 +421,120 @@
       "fix": null
     },
     {
-      "n": 42,
-      "where": "controls[0].note; Governance controls",
+      "n": 37,
+      "where": "controls[0].scope; Governance controls",
       "type": "applicability",
-      "claim": "The table's control assigns the Copilot licence rather than switching image attachment on or off separately.",
+      "claim": "The licence-assignment control can operate at user scope.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/enterprise/assign-licenses-to-user-accounts-with-microsoft-365-powershell",
-      "quote": "To assign a license to a user, use the following command in PowerShell.\nSet-MgUserLicense -UserId $userUPN -AddLicenses @{SkuId = \"<SkuId>\"} -RemoveLicenses @()",
+      "source": "https://learn.microsoft.com/microsoft-365/admin/manage/assign-licenses-to-users",
+      "quote": "You can assign or unassign licenses for users in the Microsoft 365 admin center on either the Active users page, or on the Licenses page.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 43,
+      "n": 38,
+      "where": "controls[0].governs; controls[0].note; Governance controls; Governance guidance",
+      "type": "applicability",
+      "claim": "The row manages possession of a Copilot licence granting PowerPoint access, not an image-attachment-only switch.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/plan/copilot-overview",
+      "quote": "You have the Microsoft 365 Copilot add-on license with access to the full experience of Copilot in Word, Excel, PowerPoint, and OneNote.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 39,
       "where": "Governance controls",
       "type": "applicability",
       "claim": "Turning off connected experiences that analyze content on organizational devices makes Copilot features unavailable in PowerPoint and the other listed apps.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/plan/microsoft-365-copilot-privacy",
-      "quote": "If you turn off connected experiences that analyze your content on devices in your organization, Microsoft Copilot features won't be available to your users in the following apps:\n- Excel\n- OneNote\n- Outlook\n- PowerPoint\n- Word",
+      "quote": "If you turn off connected experiences that analyze your content on devices in your organization, Microsoft Copilot features won't be available to your users in the following apps:\nExcel\nOneNote\nOutlook\nPowerPoint\nWord",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 40,
+      "where": "Risk assessment: Security & identity",
+      "type": "absence",
+      "claim": "The feature's release note describes no new permission requirement for attaching an image.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Copilot PowerPoint image attachment minimum build administrator permissions sign in. Read the complete October 27 image-referencing entry at release-notes; no new permission is specified.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 41,
+      "where": "Risk assessment: Security & identity",
+      "type": "absence",
+      "claim": "The feature's release note describes no new identity step for attaching an image.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Copilot PowerPoint image attachment minimum build administrator permissions sign in. Read the complete October 27 image-referencing entry at release-notes; it specifies no new identity step.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 42,
+      "where": "Risk assessment: Security & identity",
+      "type": "absence",
+      "claim": "The feature's release note describes no new sign-in step for attaching an image.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Copilot PowerPoint image attachment minimum build administrator permissions sign in. Read the complete October 27 image-referencing entry at release-notes; its steps contain no new sign-in requirement.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 43,
+      "where": "Risk assessment: Autonomy & actions; Open questions",
+      "type": "absence",
+      "claim": "Microsoft has not described additional Agent Mode image-processing mechanics beyond referencing an image in generated slides.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Copilot PowerPoint attach image reference Agent Mode how images used. Read the roadmap and feature release note; results on Studio attachments and agents in the Copilot app concern different products.",
       "severity": null,
       "fix": null
     },
     {
       "n": 44,
+      "where": "Scope",
+      "type": "absence",
+      "claim": "The roadmap record and this feature's release note state no minimum PowerPoint build.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Copilot PowerPoint image attachment minimum build administrator permissions sign in. Read the roadmap record and complete October 27 image-referencing release-note entry; neither specifies a minimum build.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 45,
+      "where": "Scope",
+      "type": "absence",
+      "claim": "The roadmap record and this feature's release note state no administrator role required to use image referencing.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Copilot PowerPoint image attachment minimum build administrator permissions sign in. Read the roadmap record and full feature release-note entry; neither specifies an administrator role for using image referencing.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 46,
+      "where": "Scope; Open questions",
+      "type": "record",
+      "claim": "The record does not define whether its Desktop label includes both Windows and Mac.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"platforms\": [\"Desktop\"]; \"description\": \"You can now attach and reference an image when creating a presentation with Copilot using Agent Mode in PowerPoint.\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 47,
       "where": "Risk assessment: Data exposure; rationale: risk",
       "type": "behaviour",
-      "claim": "The release note says this update does not alter security or privacy controls.",
+      "claim": "The release note says the update does not alter security or privacy controls.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/release-notes",
       "quote": "This update improves content integration without altering security or privacy controls.",
@@ -509,85 +542,19 @@
       "fix": null
     },
     {
-      "n": 45,
-      "where": "Risk assessment: Security & identity",
-      "type": "absence",
-      "claim": "The release-note entry describes no new permission for attaching an image.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: PowerPoint Copilot attach reference image minimum build administrator permission sign-in. Read the complete release-note entry and Copilot requirements; the image-reference entry specifies no new permission.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 46,
-      "where": "Risk assessment: Security & identity",
-      "type": "absence",
-      "claim": "The release-note entry describes no new identity or sign-in step for attaching an image.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: PowerPoint Copilot attach reference image minimum build administrator permission sign-in. Read the complete release-note entry and Copilot requirements; no new identity or sign-in step appears in the feature entry.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 47,
-      "where": "Risk assessment: Autonomy & actions; Open questions",
-      "type": "absence",
-      "claim": "Microsoft has not described image-specific Agent Mode handling beyond the documented image-reference and slide-generation workflow.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: PowerPoint Copilot attached image Agent Mode processing how images used generate slides. Read the release-note entry; results for other products or image generation do not describe this feature's Agent Mode handling beyond referencing images and reviewing generated slides.",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 48,
-      "where": "Scope",
-      "type": "absence",
-      "claim": "Neither the roadmap record nor the feature's release-note entry states a minimum PowerPoint build.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: PowerPoint Copilot attach reference image minimum build administrator permission sign-in. Read roadmap and release-note entry; neither states a minimum build. The release-notes introduction gives general Current Channel and gradual-deployment context, not a feature build number.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 49,
-      "where": "Scope",
-      "type": "absence",
-      "claim": "The roadmap and release-note entry specify no administrator role required to use the feature.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: PowerPoint Copilot attach reference image minimum build administrator permission sign-in. Read roadmap and the release-note entry; neither specifies an administrator role for using image referencing. Licence-assignment roles are separately documented.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 50,
-      "where": "Scope; Open questions",
-      "type": "record",
-      "claim": "The record does not define whether Desktop includes both Windows and Mac.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"platforms\": [\"Desktop\"]\n\"description\": \"You can now attach and reference an image when creating a presentation with Copilot using Agent Mode in PowerPoint.\"",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 51,
       "where": "Why it matters; rationale: impact",
       "type": "absence",
-      "claim": "The checked sources say nothing about changed existing behaviour for users who do not attach an image.",
+      "claim": "No source says this update changes existing behaviour for users who do not attach an image.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Copilot PowerPoint image referencing new presentation existing behavior users do not attach image. Read roadmap, release-note entry and Copilot overview; no source found says this image-reference update changes the workflow of users who do not attach images.",
+      "quote": "Searched: PowerPoint Copilot image referencing update existing behavior users not attach images. Read the roadmap and full feature release-note entry; no change for non-attaching users is described.",
       "severity": null,
       "fix": null
     }
   ],
   "precheck": {
-    "at": "2026-11-28T03:50:41.918Z",
+    "at": "2026-12-03T14:17:32.130Z",
     "summary": {
       "links": 8,
       "unreachable": 0,
@@ -675,6 +642,12 @@
     },
     {
       "date": "2026-11-21",
+      "status": "verified",
+      "version": 2,
+      "model": "gpt-6.1-sol"
+    },
+    {
+      "date": "2026-11-28",
       "status": "verified",
       "version": 2,
       "model": "gpt-6.1-sol"

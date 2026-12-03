@@ -102,18 +102,20 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 97 statements confirmed"
   - date: "2026-11-28"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 91 statements not yet confirmed"
+  - date: "2026-12-03"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 2 of 98 statements contradicted, 1 unconfirmed; taken offline until corrected"
 version: 3
 verification:
-  status: "verified-with-gaps"
-  date: "2026-11-28"
+  status: "held"
+  date: "2026-12-03"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 91
-  confirmed: 91
-  unconfirmed: 0
-  contradicted: 0
-  attempts: 0
+  claims: 98
+  confirmed: 95
+  unconfirmed: 1
+  contradicted: 2
+  attempts: 1
   hash: "938daa4956d8bae291a354ecda7832a8"
 ---
 
@@ -217,8 +219,13 @@ cost: Variable. Microsoft publishes Copilot Credit billing for Sales Development
 impact: Low. Only the sales managers who create agent instances and the Salesforce users who authorise the connection work with it directly; admins notice it through activation and blocking.
 -->
 
-<!-- verifier-findings (2026-11-28, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-03, held; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [unsupported, blocker] Cost and licensing: Licence and Meter; Open questions, first bullet / licensing: The activation page describes purchasing a $0 Agent 365 SKU for the public preview. | Found: Searched: "Sales Development" "Agent 365" "$0" "25"; "Agent 365" "$0" SKU "25" license. Opened activate-agent, microsoft-agent-365/frontier, and Microsoft 365 Resources for Agents; no current passage states the claimed $0 purchase. | Fix: Remove the sentence beginning 'For the Agent 365 public preview it describes purchasing a $0 Agent 365 SKU' from Licence, remove 'The $0 Agent 365 SKU above is the activation page's preview guidance' from Meter, and remove 'and will the $0 Agent 365 SKU remain?' from the first Open questions bullet. The current activation page at https://learn.microsoft.com/dynamics365/sales/sales-dev-agent/activate-agent does not state this price or purchase.
+- [contradicted, blocker] Cost and licensing: Licence / licensing: The preview SKU's 25-instance licence covers the Sales Development agent preview. | Found: Any agent blueprint experience that reaches Public Preview leverages Microsoft 365 resources for agents instead of the Frontier license. | Fix: Remove the assertion that the SKU includes a licence for 25 Sales Development agent instances. The current Frontier FAQ at https://learn.microsoft.com/microsoft-agent-365/frontier says Public Preview blueprint experiences use Microsoft 365 resources for agents instead of the Frontier licence; retain the resource consumption billing already described in Meter. | Source: https://learn.microsoft.com/microsoft-agent-365/frontier
+- [contradicted, blocker] front matter: licensing.notes; Cost and licensing: Meter; rationale: cost / date: Copilot Credit billing for Sales Development Agent resources begins December 1, 2026. | Found: Public Preview availability | November 30, 2026 | December 3, 2026 | December 3, 2026 | Availability is for Frontier customers only. Consumption billing begins when each product becomes available. | Fix: Replace every billing-start occurrence of 'December 1, 2026' with 'December 3, 2026' in licensing.notes, both sentences of Cost and licensing: Meter, and rationale: cost. The Sales Development Agent and Service Agent column at https://learn.microsoft.com/office365/servicedescriptions/office-365-platform-service-description/microsoft-365-resources-for-agents now gives December 3, 2026 and says billing begins on product availability. | Source: https://learn.microsoft.com/office365/servicedescriptions/office-365-platform-service-description/microsoft-365-resources-for-agents
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[0].ui; Governance controls table / admin-path: The audience control is reached through Microsoft 365 admin center > Agents > All Agents > Sales Development (Frontier) > Activate. | Found: In the Microsoft 365 admin center, go to Agents > All Agents. Search for Sales Development (Frontier), and then select Activate. Choose the users or groups that can create Sales Development agent instances. | Fix: Extend controls[0].ui.path and its rendered copy to 'Agents > All Agents > Sales Development (Frontier) > Activate > users or groups'. In the row note add: 'Choose the users or groups that can create instances, then apply a policy template that allows instance creation and includes Microsoft Teams.' See https://learn.microsoft.com/dynamics365/sales/sales-dev-agent/activate-agent. | Source: https://learn.microsoft.com/dynamics365/sales/sales-dev-agent/activate-agent
+- [supported, minor] controls[0].ui; Governance controls table / admin-path: The audience control is reached through Agents > All Agents > Sales Development (Frontier) > Activate in Microsoft 365 admin center. | Found: Search for Sales Development (Frontier), and then select Activate. Choose the users or groups that can create Sales Development agent instances. | Fix: Extend controls[0].ui.path and its rendered copy to 'Agents > All Agents > Sales Development (Frontier) > Activate > users or groups'. Add to the row note: 'Choose the users or groups that can create instances, then apply a policy template that allows instance creation and includes Microsoft Teams.' See https://learn.microsoft.com/dynamics365/sales/sales-dev-agent/activate-agent. | Source: https://learn.microsoft.com/dynamics365/sales/sales-dev-agent/activate-agent
+- [supported, minor] Scope: Who, final sentence / role: Only a Global Administrator can enable the Agent 365 Frontier preview. | Found: Only a global admin for the tenant can enable Agent 365 Frontier | Fix: Add https://learn.microsoft.com/microsoft-agent-365/frontier to sources for the sentence 'The Global Administrator role is needed to enable the Agent 365 public preview.' That requirement is stated on the Frontier enrollment page, not the current Sales Development activation page. | Source: https://learn.microsoft.com/microsoft-agent-365/frontier
 -->
