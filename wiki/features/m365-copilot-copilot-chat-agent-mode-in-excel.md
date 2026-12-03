@@ -106,10 +106,12 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 65 statements not yet confirmed"
   - date: "2026-12-01"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 63 statements not yet confirmed"
+  - date: "2026-12-03"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 63 statements not yet confirmed"
 version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-01"
+  date: "2026-12-03"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
@@ -215,9 +217,9 @@ cost: Low. The roadmap item places Agent Mode in Microsoft 365 subscriptions wit
 impact: Medium. Excel users who open Copilot, typically finance and analyst roles, see a new way to have Copilot change their workbooks; users who never open the Copilot pane notice nothing.
 -->
 
-<!-- verifier-findings (2026-12-01, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-03, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Governance controls / applicability: The table's Group Policy path is the Windows management route. | Found: To configure these privacy controls for your users that are using Office on Windows devices in your organization, you can use Group Policy or Cloud Policy. | Fix: Add https://learn.microsoft.com/microsoft-365-apps/privacy/products-versions-privacy-controls to sources for the statement that the Group Policy route is for Windows. | Source: https://learn.microsoft.com/microsoft-365-apps/privacy/products-versions-privacy-controls#office-on-windows-devices
-- [supported, minor] Risk assessment: Data exposure / behaviour: Microsoft's overview says EU traffic stays within the EU Data Boundary. | Found: EU traffic stays within the EU Data Boundary, while worldwide traffic can be sent to the EU and other countries or regions for LLM processing. | Fix: Retain the attribution to the overview and add: 'Microsoft's privacy page qualifies this: models provided by Anthropic as a subprocessor are currently excluded from the EU Data Boundary.' Cite https://learn.microsoft.com/copilot/plan/microsoft-365-copilot-privacy. The Excel FAQ confirms that Copilot in Excel supports Anthropic models. | Source: https://learn.microsoft.com/copilot/plan/copilot-overview
+- [supported, minor] Risk assessment: Data exposure / behaviour: Microsoft's overview says EU traffic stays within the EU Data Boundary. | Found: EU traffic stays within the EU Data Boundary, while worldwide traffic can be sent to the EU and other countries or regions for LLM processing. | Fix: Retain the attribution to the overview and add: 'Microsoft's privacy page qualifies this: models provided by Anthropic as a subprocessor are currently excluded from the EU Data Boundary.' Cite https://learn.microsoft.com/copilot/plan/microsoft-365-copilot-privacy. The cited Excel FAQ confirms support for Anthropic models. | Source: https://learn.microsoft.com/copilot/plan/copilot-overview
+- [supported, minor] Governance controls / applicability: The table's Group Policy route is the Windows management route. | Found: To configure these privacy controls for your users that are using Office on Windows devices in your organization, you can use Group Policy or Cloud Policy. | Fix: Add https://learn.microsoft.com/microsoft-365-apps/privacy/products-versions-privacy-controls to sources for the statement that the Group Policy route is for Windows. | Source: https://learn.microsoft.com/microsoft-365-apps/privacy/products-versions-privacy-controls
 -->

@@ -67,8 +67,8 @@ controls:
     note: "AI Administrator or Global Administrator. Sets who can create instances, not who can copy a configuration. Beta request sets agentManagerScope, needs policyTemplateId; API needs an Agent 365 licence. Preview."
 confidence: "medium"
 created: "2026-11-20"
-updated: "2026-11-20"
-roadmapModified: "2026-10-16T17:39:50"
+updated: "2026-12-03"
+roadmapModified: "2026-12-02T23:58:27"
 changes:
   - date: "2026-11-20"
     note: "New briefing on copying a Sales Development agent's configuration between agents; Learn documents the preview steps, and no admin switch is documented."
@@ -84,19 +84,23 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 66 statements not yet confirmed"
   - date: "2026-11-27"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 80 statements not yet confirmed"
-version: 3
+  - date: "2026-12-03"
+    note: "Corrected after verification: the controls notes now say the Graph activate action is a reviewed beta contract whose availability depends on the schema and backend release."
+  - date: "2026-12-03"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 65 statements contradicted, 0 unconfirmed; taken offline until corrected"
+version: 4
 verification:
-  status: "verified-with-gaps"
-  date: "2026-11-27"
-  version: 3
+  status: "held"
+  date: "2026-12-03"
+  version: 4
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 80
-  confirmed: 80
+  claims: 65
+  confirmed: 64
   unconfirmed: 0
-  contradicted: 0
-  attempts: 0
-  hash: "c493e7b4b9c7f19c9d7e9168d90b8678"
+  contradicted: 1
+  attempts: 1
+  hash: "b56189a4f5c11c27dcfad515b4cb715b"
 ---
 
 ## What's changing
@@ -175,7 +179,7 @@ The roadmap item lists the Worldwide (Standard Multi-Tenant) cloud and the Web p
 </tbody>
 </table>
 
-No tenant-wide switch for exporting or importing a configuration is documented, so the first row is a gap, not a setting. Activation of the Sales Development agent decides which users or groups can create agent instances. It does not govern the export or import itself, and the Learn page names being a manager or owner of both agents as the condition for copying. The activation steps need the AI Administrator or Global Administrator role in the Microsoft 365 admin center.
+No tenant-wide switch for exporting or importing a configuration is documented, so the first row is a gap, not a setting. Activation of the Sales Development agent decides which users or groups can create agent instances. It does not govern the export or import itself, and the Learn page names being a manager or owner of both agents as the condition for copying. The activation steps need the AI Administrator or Global Administrator role in the Microsoft 365 admin center. The Graph activate action's reference describes it as a reviewed beta contract: availability depends on the matching schema and backend release, and API-review approval isn't evidence of deployed availability.
 
 ## Open questions
 
@@ -190,8 +194,8 @@ cost: Variable. Microsoft publishes consumption billing via Copilot Credits for 
 impact: Low. Per the Learn page, those who manage both agents carry out the copy; sellers notice only that a new agent starts with the same playbook and settings.
 -->
 
-<!-- verifier-findings (2026-11-27, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-03, held; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[1].api; controls[1].note; Governance controls / command: POST /beta/copilot/admin/catalog/packages/{id}/activate is the documented beta action for activating a template for users or groups allowed to create instances. | Found: POST https://graph.microsoft.com/beta/copilot/admin/catalog/packages/{id}/activate This reference describes the reviewed beta contract. Availability depends on the matching schema and backend release; API-review approval isn't evidence of deployed availability. | Fix: Append to controls[1].note and the rendered row note: 'This is a reviewed beta contract; availability depends on the matching schema and backend release, not API-review approval.' The qualification is stated at https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/package/copilotpackageactivationresult-activate. | Source: https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/package/copilotpackageactivationresult-activate
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [contradicted, blocker] Cost and licensing; rationale: cost / date: The service description lists December 1, 2026 as Sales Development Agent public preview availability and the start of consumption billing. | Found: Public Preview availability | November 30, 2026 | December 3, 2026 | December 3, 2026 Consumption billing begins when each product becomes available. | Fix: Replace 'December 1, 2026' with 'December 3, 2026' in Cost and licensing and the cost rationale. The service description's Sales Development Agent and Service Agent column gives December 3, 2026; its footnote says consumption billing begins when each product becomes available. | Source: https://learn.microsoft.com/office365/servicedescriptions/office-365-platform-service-description/microsoft-365-resources-for-agents
 -->

@@ -88,15 +88,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 57 statements not yet confirmed"
   - date: "2026-12-02"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 60 statements not yet confirmed"
+  - date: "2026-12-03"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 63 statements not yet confirmed"
 version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-02"
+  date: "2026-12-03"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 60
-  confirmed: 59
+  claims: 63
+  confirmed: 62
   unconfirmed: 0
   contradicted: 1
   attempts: 0
@@ -195,10 +197,10 @@ cost: Low. Microsoft publishes no separate charge for the redirect; browser DLP 
 impact: Medium. Only users who are in scope of a Purview DLP policy for AI apps in Edge for Business, and who hit a block, see the new option.
 -->
 
-<!-- verifier-findings (2026-12-02, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-03, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[1].ui; Governance controls table / admin-path: The printed Microsoft Purview portal path reaches the unmanaged-AI browser rule's Restrict browser and network activities action. | Found: On the Define policy settings page, the Create or customize advanced DLP rules option should already be selected. On the Customize advanced DLP rules page, select + Create rule. Under Actions, add an action with these values: Restrict browser and network activities | Fix: Complete controls[1].ui.path and the corresponding table path as: Data loss prevention > Policies > + Create policy > Inline web traffic > Custom > Custom policy > + Add cloud apps > Adaptive app scopes > All unmanaged AI apps > Edge for Business > Define policy settings > Create or customize advanced DLP rules > Customize advanced DLP rules > + Create rule > Actions > Restrict browser and network activities > Text sent to or shared with cloud or AI apps > Block. The omitted headings and already-selected wizard option do not change the route. | Source: https://learn.microsoft.com/purview/dlp-create-policy-block-to-ai-via-edge
-- [supported, minor] Governance guidance: After rollout / behaviour: DLP matches during generative AI interactions can be reviewed in activity explorer. | Found: After your policies are deployed, you can view generative AI events in the activity explorer and in audit logs. Examples of such events include: Data Loss Prevention (DLP) rules matched during user interactions with a generative AI site | Fix: Remove the After rollout bullet beginning 'Review DLP rule matches for the browser in activity explorer'. This removes the claim relying on an uncited source and the checklist instruction without a corresponding controls-table row, without adding a control. | Source: https://learn.microsoft.com/copilot/manage/manage-generative-ai-apps
-- [contradicted, minor] Governance guidance: After rollout; Governance controls / consistency: The governance checklist directs readers to review browser and Copilot DLP matches, but the controls table has no monitoring row. | Found: Review DLP rule matches for the browser in activity explorer, filtering by enforcement plane set to browser, alongside Copilot DLP matches. The table covers only the redirect offer, unmanaged-AI prompt blocking and Copilot prompt blocking. | Fix: Remove the After rollout bullet 'Review DLP rule matches for the browser in activity explorer, filtering by enforcement plane set to browser, alongside Copilot DLP matches.' It has no monitoring row in the existing controls table.
+- [supported, minor] controls[1].ui; Governance controls table / admin-path: The printed Purview portal path reaches the unmanaged-AI browser rule's Restrict browser and network activities control. | Found: On the Define policy settings page, the Create or customize advanced DLP rules option should already be selected. ... On the Customize advanced DLP rules page, select + Create rule. ... Under Actions, add an action ... Restrict browser and network activities | Fix: Complete controls[1].ui.path and its rendered table path as: Data loss prevention > Policies > + Create policy > Inline web traffic > Custom > Custom policy > + Add cloud apps > Adaptive app scopes > All unmanaged AI apps > Edge for Business > Define policy settings > Create or customize advanced DLP rules > Customize advanced DLP rules > + Create rule > Actions > Restrict browser and network activities > Text sent to or shared with cloud or AI apps > Block. The omitted headings and already-selected wizard option are minor omissions, not wrong navigation. | Source: https://learn.microsoft.com/purview/dlp-create-policy-block-to-ai-via-edge
+- [supported, minor] Governance guidance: After rollout / behaviour: AI-interaction DLP matches can be reviewed in activity explorer. | Found: After your policies are deployed, you can view generative AI events in the activity explorer and in audit logs. Examples of such events include: ... Data Loss Prevention (DLP) rules matched during user interactions with a generative AI site | Fix: Remove the After rollout bullet 'Review DLP rule matches for the browser in activity explorer, filtering by enforcement plane set to browser, alongside Copilot DLP matches.' The browser filter is supported by the cited browser-DLP article, but the general AI-match statement relies on https://learn.microsoft.com/copilot/manage/manage-generative-ai-apps, which is not cited. Removing the bullet also resolves the missing monitoring-table row without adding coverage. | Source: https://learn.microsoft.com/copilot/manage/manage-generative-ai-apps
+- [contradicted, minor] Governance guidance: After rollout; Governance controls / consistency: The checklist instructs readers to review DLP matches in activity explorer, but the controls table contains no monitoring control. | Found: Review DLP rule matches for the browser in activity explorer, filtering by enforcement plane set to browser, alongside Copilot DLP matches. ... The table covers the redirect offer, unmanaged-AI prompt blocking and Copilot prompt blocking. | Fix: Remove the After rollout bullet 'Review DLP rule matches for the browser in activity explorer, filtering by enforcement plane set to browser, alongside Copilot DLP matches.' It directs the reader to a control that has no row in the existing table.
 -->

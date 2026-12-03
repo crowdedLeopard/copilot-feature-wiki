@@ -106,15 +106,17 @@ changes:
     note: "Corrected Why it matters: removed the claim that Copilot previously only suggested changes; it now describes Edit with Copilot as multi-step workbook updates through chat, per the March 10, 2026 release notes."
   - date: "2026-11-26"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 58 statements not yet confirmed"
+  - date: "2026-12-03"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 55 statements not yet confirmed"
 version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-11-26"
+  date: "2026-12-03"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 58
-  confirmed: 58
+  claims: 55
+  confirmed: 55
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -213,9 +215,9 @@ cost: Medium. Microsoft's Copilot service description lists Edit with Copilot as
 impact: Medium. Licensed Excel users, typically finance and analyst roles, see a new way of working in the Copilot pane; unlicensed users are not in scope.
 -->
 
-<!-- verifier-findings (2026-11-26, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-03, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Scope: Claude models / default: Claude models are disabled by default for customers within the EU Data Boundary and in the UK. | Found: Customers within the EU Data Boundary and customers in the UK have Claude models disabled by default. The linked apps-only page also states: This setting is enabled by default for tenants in the EU, EFTA, and UK that were created after March 25, 2026. | Fix: Keep the cited general default but add: 'Microsoft's apps-only guidance separately says the All users for Microsoft 365 apps only option is enabled by default for EU/EFTA and UK tenants created after March 25, 2026; administrators of older tenants should check their setting.' Cite https://learn.microsoft.com/copilot/implement/copilot-anthropic-apps. This reports both Microsoft descriptions rather than implying the general default settles every Excel tenant's setting. | Source: https://learn.microsoft.com/copilot/implement/connect-to-ai-subprocessor
-- [supported, minor] controls[2].ui; rendered controls table / admin-path: The printed Purview route reaches the Microsoft Copilot, Copilot Chat, and Copilot Cowork location when creating a custom DLP policy. | Found: Go to Data Loss Prevention > Policies and select + Create policy. Select the Custom template, then Custom policy. On the Locations page, set the Microsoft Copilot, Copilot Chat, and Copilot Cowork location to on. | Fix: The path stops at selecting the location, before configuring the rule. Extend it to 'Data Loss Prevention > Policies > Create policy > Custom > Custom policy > Locations > Microsoft Copilot, Copilot Chat, and Copilot Cowork > rule > Content contains > Sensitivity labels'. Keep the note naming the rule action 'Prevent Copilot and Cowork from processing content', as documented at https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about. | Source: https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about
+- [supported, minor] controls[2].ui; rendered controls table / admin-path: The printed Purview route reaches the Copilot location when creating a custom DLP policy. | Found: Go to **Data Loss Prevention** > **Policies** and select **+ Create policy**. ... Select the **Custom** template, then **Custom policy**. ... On the **Locations** page, set the **Microsoft Copilot, Copilot Chat, and Copilot Cowork** location to on. | Fix: The route stops on the right policy page but before its rule. Extend it to 'Data Loss Prevention > Policies > Create policy > Custom > Custom policy > Locations > Microsoft Copilot, Copilot Chat, and Copilot Cowork > rule > Content contains > Sensitivity labels'. Keep the existing note naming 'Prevent Copilot and Cowork from processing content'. Source: https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about. | Source: https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about
+- [supported, minor] Scope: Claude models / default: The general Anthropic guidance says Claude is disabled by default for EU Data Boundary and UK customers. | Found: Customers within the EU Data Boundary and customers in the UK have Claude models disabled by default. | Fix: Keep the cited general default, but add: 'Microsoft's apps-only guidance separately says the All users for Microsoft 365 apps only setting is enabled by default for EU, EFTA and UK tenants created after March 25, 2026; administrators of older tenants should check their setting.' Cite https://learn.microsoft.com/copilot/implement/copilot-anthropic-apps, which states this exception. | Source: https://learn.microsoft.com/copilot/implement/connect-to-ai-subprocessor
 -->

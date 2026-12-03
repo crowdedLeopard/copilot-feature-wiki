@@ -109,7 +109,7 @@ controls:
     note: "UI path activates the default policy (Global or Billing administrator). The request body sets periodLimit and perUserLimit. Beta API."
 confidence: "medium"
 created: "2026-11-27"
-updated: "2026-11-27"
+updated: "2026-12-03"
 roadmapModified: "2026-07-13T23:07:14"
 changes:
   - date: "2026-11-27"
@@ -122,19 +122,23 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 72 statements not yet confirmed"
   - date: "2026-12-02"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 79 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 2
+  - date: "2026-12-03"
+    note: "Corrected reconciliation advice: Cost Management shows operational credit usage, not an invoice, and financial totals are reconciled against the monthly billing record, not usage dashboards."
+  - date: "2026-12-03"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 80 statements confirmed"
+version: 3
 verification:
-  status: "held"
-  date: "2026-12-02"
-  version: 2
+  status: "verified"
+  date: "2026-12-03"
+  version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 79
-  confirmed: 78
+  claims: 80
+  confirmed: 80
   unconfirmed: 0
-  contradicted: 1
-  attempts: 1
-  hash: "ea470387b18866929f1a5660714dc530"
+  contradicted: 0
+  attempts: 0
+  hash: "63b6ae5dba77b6f8a7e31613b5f27c50"
 ---
 
 ## What's changing
@@ -151,7 +155,7 @@ The roadmap item is **Launched** (General Availability), with a target of June C
 
 This puts AI spend in front of line managers: a manager with a large enough team can see how many credits their group uses and which policies are close to their limit. That helps budget owners, but it also exposes usage patterns per team, and with Identification turned on Microsoft says the dashboards can surface named employees. If nobody acts, eligible managers, global-partition analysts and Global Administrators have access by default.
 
-The figures are not the bill. Microsoft says the dashboard's credit information "is for reference only" and points to the Microsoft 365 admin center for official charges, so finance teams should reconcile against Cost Management rather than the dashboard.
+The figures are not the bill. Microsoft says the dashboard's credit information "is for reference only" and points to the Microsoft 365 admin center for official charges, so finance teams should reconcile financial totals against the monthly billing record, not usage dashboards ([Usage-based billing: What you see in the Microsoft 365 admin center vs. your Azure bill](https://learn.microsoft.com/copilot/implement/usage-based-billing-compare-dashboard-views)).
 
 ## Risk assessment
 
@@ -174,7 +178,7 @@ The figures are not the bill. Microsoft says the dashboard's credit information 
 - **Licence to view:** Viva Insights manager and advanced analysis experiences require applicable Viva Insights licensing; Microsoft Copilot plans include these experiences for employees assigned a Copilot licence ([Environment requirements for Viva Insights](https://learn.microsoft.com/viva/insights/advanced/setup-maint/environment-requirements)). Microsoft has not published a separate licence specific to the Consumption Dashboard.
 - **Meter:** the dashboard reports Copilot Credits, the currency for usage-based billing. Cowork is listed as "Copilot license required" among the services managed by usage-based billing, alongside the Work IQ API for custom apps and agents. Cowork and Work IQ API usage is metered in Copilot Credits.
 - **Cap:** spending policies set in Cost Management limit credits per policy and per user each month (controls table, spending policy row). Microsoft says that when users hit a limited policy budget they lose access to agents and services until credits reset on the first of the month, and that a policy uses prepaid credits before pay-as-you-go.
-- **Indirect:** admin time to set manager access and the exclusion list, and to reconcile dashboard figures with Cost Management.
+- **Indirect:** admin time to set manager access and the exclusion list, and to reconcile financial totals against the monthly billing record.
 
 ## Scope
 
@@ -193,13 +197,13 @@ The figures are not the bill. Microsoft says the dashboard's credit information 
 - Confirm usage-based billing is active under Microsoft 365 admin center > Copilot > Cost Management, since the roadmap says Cowork and the Work IQ API need it.
 
 ### At rollout
-- Tell managers who gain access that the figures are for reference only and that official charges are in Cost Management.
+- Tell managers who gain access that the figures are for reference only and that Cost Management shows operational credit usage, not an invoice.
 - Restrict the Viva Insights web app for any group that should see no Copilot Analytics at all, knowing that this switches off the whole app for them.
 - Brief the Billing administrator on which spending policies the dashboard reports against.
 
 ### After rollout
 - Review the spending-policy breakdown monthly and adjust policy and per-user limits in Cost Management where users are near their limit.
-- Reconcile dashboard totals with Cost Management before using them in budget reports.
+- Reconcile financial totals against the monthly billing record before using them in budget reports.
 - Watch the Learn page for leader access to tenant-wide data, which this release leaves out.
 
 ## Governance controls
@@ -233,10 +237,4 @@ The figures are not the bill. Microsoft says the dashboard's credit information 
 risk: Medium. It is on by default for managers whose team meets the minimum team size, Insights Analysts with global partition access and Global Administrators, and shows team-level Copilot Credit spend; Manager settings and the exclusion list govern who sees what.
 cost: Low. Microsoft has not published a separate licence specific to the dashboard. Cowork and Work IQ API usage is billed in Copilot Credits. The cost the sources show for the dashboard is admin time deciding who sees the data.
 impact: Medium. Managers, Insights analysts and Global Administrators get a new dashboard; Microsoft's page says consumption insights are currently available only to those roles.
--->
-
-<!-- verifier-findings (2026-12-02, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] Governance guidance: At rollout; Why it matters; Governance guidance: After rollout / cost: Official charges are in Microsoft 365 Copilot Cost Management, making that usage dashboard the financial reconciliation reference. | Found: Everything in this view is expressed in Copilot Credits, not currency. ... Use the monthly billing record for reconciliation, not the usage dashboards. | Fix: In At rollout, replace 'official charges are in Cost Management' with 'Cost Management shows operational credit usage, not an invoice'. In Why it matters, replace the advice after 'so' with 'finance teams should reconcile financial totals against the monthly billing record, not usage dashboards'. In After rollout, replace 'Reconcile dashboard totals with Cost Management before using them in budget reports' with 'Reconcile financial totals against the monthly billing record before using them in budget reports'. Retain the dashboard-page attribution and cite the already-listed https://learn.microsoft.com/copilot/implement/usage-based-billing-compare-dashboard-views for the distinction. | Source: https://learn.microsoft.com/copilot/implement/usage-based-billing-compare-dashboard-views
 -->

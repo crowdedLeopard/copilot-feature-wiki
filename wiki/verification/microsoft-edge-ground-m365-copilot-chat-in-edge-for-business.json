@@ -3,7 +3,7 @@
   "roadmapId": 499423,
   "title": "Microsoft Edge: Microsoft 365 Copilot Chat answers from open tabs and YouTube videos",
   "status": "verified-with-gaps",
-  "date": "2026-12-01",
+  "date": "2026-12-03",
   "version": 2,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
@@ -14,29 +14,62 @@
   "notes": [],
   "hold": null,
   "counts": {
-    "claims": 62,
-    "confirmed": 62,
+    "claims": 69,
+    "confirmed": 69,
     "unconfirmed": 0,
     "contradicted": 0,
     "blocker": 0,
     "major": 0,
     "minor": 5
   },
-  "summary": "The roadmap, licensing overview and Edge policy references support the briefing's core claims and controls. Minor corrections should preserve existing user choices in the default-state wording, clarify the documented DLP blocking conditions and acknowledge Microsoft's updated product name.",
+  "summary": "The roadmap facts, licensing and administrative controls are supported, including the cloud configuration path on the updated Microsoft page. Minor corrections should qualify the default-access and DLP wording, acknowledge the older single-tab support guidance, complete one policy path and update the product name.",
   "claims": [
     {
       "n": 1,
-      "where": "front matter: status; What's changing",
+      "where": "title; summary; What's changing; Why it matters; Risk assessment; rationale: risk",
       "type": "record",
-      "claim": "Roadmap item 499423 is Launched.",
+      "claim": "Copilot Chat in Edge for Business can answer questions grounded in multiple open browser tabs.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"status\": \"Launched\", \"statusKey\": \"launched\"",
+      "quote": "Get relevant answers and insights about your open browser tabs and YouTube videos directly from the Edge side pane",
       "severity": null,
       "fix": null
     },
     {
       "n": 2,
+      "where": "title; summary; What's changing; Governance guidance",
+      "type": "record",
+      "claim": "The feature provides answers and insights about YouTube videos.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Get relevant answers and insights about your open browser tabs and YouTube videos directly from the Edge side pane",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 3,
+      "where": "summary; What's changing; Scope",
+      "type": "record",
+      "claim": "The experience is in the Edge side pane.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "directly from the Edge side pane",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 4,
+      "where": "front matter: status; What's changing",
+      "type": "record",
+      "claim": "The roadmap status is Launched.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"status\": \"Launched\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 5,
       "where": "front matter: releasePhase; What's changing",
       "type": "record",
       "claim": "The release phase is General Availability.",
@@ -47,7 +80,7 @@
       "fix": null
     },
     {
-      "n": 3,
+      "n": 6,
       "where": "front matter: targetDate; What's changing",
       "type": "record",
       "claim": "The roadmap target is October CY2026.",
@@ -58,7 +91,7 @@
       "fix": null
     },
     {
-      "n": 4,
+      "n": 7,
       "where": "front matter: previewDate",
       "type": "record",
       "claim": "The record gives no preview date.",
@@ -69,7 +102,7 @@
       "fix": null
     },
     {
-      "n": 5,
+      "n": 8,
       "where": "front matter: clouds; What's changing; Scope",
       "type": "record",
       "claim": "The roadmap lists Worldwide (Standard Multi-Tenant).",
@@ -80,10 +113,10 @@
       "fix": null
     },
     {
-      "n": 6,
+      "n": 9,
       "where": "front matter: platforms; What's changing; Scope",
       "type": "record",
-      "claim": "The roadmap platform is Web.",
+      "claim": "The roadmap lists the Web platform.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"platforms\": [\"Web\"]",
@@ -91,43 +124,21 @@
       "fix": null
     },
     {
-      "n": 7,
-      "where": "front matter: products, roadmapModified",
-      "type": "record",
-      "claim": "The record associates Microsoft Edge and Microsoft Copilot (Microsoft 365) with this item, modified October 30, 2026.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"modified\": \"2026-10-30T22:08:34\"; \"products\": [\"Microsoft Edge\", \"Microsoft Copilot (Microsoft 365)\"]",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 8,
-      "where": "title; summary; What's changing; Governance guidance",
-      "type": "record",
-      "claim": "Copilot Chat in the Edge side pane provides answers and insights about open browser tabs.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "Get relevant answers and insights about your open browser tabs and YouTube videos directly from the Edge side pane",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 9,
-      "where": "title; summary; What's changing; Governance guidance",
-      "type": "record",
-      "claim": "The feature also grounds answers in open YouTube videos.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "Get relevant answers and insights about your open browser tabs and YouTube videos directly from the Edge side pane",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 10,
+      "where": "front matter: products",
+      "type": "record",
+      "claim": "The roadmap associates this item with Microsoft Edge and Microsoft Copilot (Microsoft 365).",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"products\": [\"Microsoft Edge\", \"Microsoft Copilot (Microsoft 365)\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 11,
       "where": "What's changing: release-notes paragraph",
       "type": "date",
-      "claim": "Version 146.0.3856.72 is dated March 20, 2026.",
+      "claim": "The cited Stable release notes identify version 146.0.3856.72 as March 20, 2026.",
       "status": "supported",
       "source": "https://learn.microsoft.com/deployedge/microsoft-edge-relnote-archive-stable-channel",
       "quote": "Version 146.0.3856.72: March 20, 2026 (Stable)",
@@ -135,32 +146,21 @@
       "fix": null
     },
     {
-      "n": 11,
-      "where": "What's changing: release-notes paragraph",
+      "n": 12,
+      "where": "What's changing: existing single-page capability",
       "type": "behaviour",
-      "claim": "Those release notes describe extending existing single-page access to contextual questions about the user's open window.",
+      "claim": "The release notes describe multi-tab questions as extending an existing capability restricted to the open page.",
       "status": "supported",
       "source": "https://learn.microsoft.com/deployedge/microsoft-edge-relnote-archive-stable-channel",
       "quote": "Microsoft 365 Copilot Chat in Edge will soon be able to answer contextual questions about a user's open window. This extends the existing capability which can only access the open page.",
       "severity": "minor",
-      "fix": "After the release-notes paragraph, add: 'The page-content support guide still describes contextual grounding in terms of the currently viewed tab, while the release notes describe the multi-tab extension.' Both https://learn.microsoft.com/deployedge/edge-learnmore-copilot-page-summary-results and the cited release notes are already sources."
-    },
-    {
-      "n": 12,
-      "where": "What's changing: release-notes paragraph; Risk assessment: Change & support",
-      "type": "behaviour",
-      "claim": "The multi-tab extension respects existing user settings.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-relnote-archive-stable-channel",
-      "quote": "All existing user settings and policies and DLP considerations will continue to be respected",
-      "severity": null,
-      "fix": null
+      "fix": "Add after the release-notes paragraph: 'The page-content support guide still describes contextual grounding in terms of the currently viewed tab, while the release notes describe the multi-tab extension.' The differing guide is already cited: https://learn.microsoft.com/deployedge/edge-learnmore-copilot-page-summary-results."
     },
     {
       "n": 13,
-      "where": "What's changing; Governance controls",
-      "type": "applicability",
-      "claim": "Existing policies and DLP considerations continue to govern the multi-tab extension.",
+      "where": "What's changing; Risk assessment: Change & support",
+      "type": "behaviour",
+      "claim": "Existing user settings continue to be respected by the multi-tab extension.",
       "status": "supported",
       "source": "https://learn.microsoft.com/deployedge/microsoft-edge-relnote-archive-stable-channel",
       "quote": "All existing user settings and policies and DLP considerations will continue to be respected",
@@ -169,9 +169,31 @@
     },
     {
       "n": 14,
-      "where": "What's changing: release-notes paragraph",
+      "where": "What's changing; Why it matters; Governance controls",
+      "type": "applicability",
+      "claim": "The multi-tab extension continues to respect existing page-access policies.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-relnote-archive-stable-channel",
+      "quote": "Microsoft 365 Copilot Chat access to page content will soon extend to work across multiple open tabs ... All existing user settings and policies and DLP considerations will continue to be respected",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 15,
+      "where": "What's changing: multi-tab release notes",
+      "type": "applicability",
+      "claim": "Existing DLP considerations continue to be respected by the multi-tab extension.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-relnote-archive-stable-channel",
+      "quote": "All existing user settings and policies and DLP considerations will continue to be respected",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 16,
+      "where": "What's changing: YouTube release notes",
       "type": "date",
-      "claim": "Version 153.0.4234.32 is dated September 10, 2026.",
+      "claim": "The cited YouTube Summarize release is Edge 153.0.4234.32, dated September 10, 2026.",
       "status": "supported",
       "source": "https://learn.microsoft.com/deployedge/microsoft-edge-relnote-archive-stable-channel",
       "quote": "Version 153.0.4234.32: September 10, 2026 (Stable) - Main Release",
@@ -179,10 +201,10 @@
       "fix": null
     },
     {
-      "n": 15,
-      "where": "What's changing: release-notes paragraph",
+      "n": 17,
+      "where": "What's changing: YouTube release notes",
       "type": "behaviour",
-      "claim": "Eligible Edge for Business users get a Summarize toggle in the YouTube video hover overlay.",
+      "claim": "Eligible Edge for Business users receive a Summarize toggle in the YouTube video hover overlay.",
       "status": "supported",
       "source": "https://learn.microsoft.com/deployedge/microsoft-edge-relnote-archive-stable-channel",
       "quote": "For eligible Microsoft Edge for Business users, the YouTube video hover overlay now includes a Summarize toggle.",
@@ -190,10 +212,10 @@
       "fix": null
     },
     {
-      "n": 16,
-      "where": "What's changing: release-notes paragraph",
+      "n": 18,
+      "where": "What's changing: YouTube release notes",
       "type": "behaviour",
-      "claim": "Selecting Summarize opens Copilot Chat to summarize the video.",
+      "claim": "Selecting the YouTube toggle opens Copilot Chat to summarize the video.",
       "status": "supported",
       "source": "https://learn.microsoft.com/deployedge/microsoft-edge-relnote-archive-stable-channel",
       "quote": "Selecting it opens Microsoft 365 Copilot Chat to summarize the video.",
@@ -201,8 +223,8 @@
       "fix": null
     },
     {
-      "n": 17,
-      "where": "What's changing; Governance controls",
+      "n": 19,
+      "where": "What's changing; Governance controls: YouTube applicability",
       "type": "applicability",
       "claim": "The YouTube toggle respects the organization's Copilot page-context policy.",
       "status": "supported",
@@ -212,54 +234,32 @@
       "fix": null
     },
     {
-      "n": 18,
-      "where": "What's changing: release-notes paragraph",
-      "type": "behaviour",
-      "claim": "The YouTube toggle's availability respects user consent.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-relnote-archive-stable-channel",
-      "quote": "Availability respects the organization’s Copilot page-context policy, user consent, and data loss prevention protections.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 19,
-      "where": "What's changing: release-notes paragraph",
-      "type": "applicability",
-      "claim": "The YouTube toggle respects DLP protections.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-relnote-archive-stable-channel",
-      "quote": "Availability respects the organization’s Copilot page-context policy, user consent, and data loss prevention protections.",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 20,
-      "where": "controls[0].ui; Governance controls table",
-      "type": "admin-path",
-      "claim": "The page-context policy is under Administrative Templates > Microsoft Edge with the long policy label printed in the row.",
+      "where": "What's changing: YouTube availability",
+      "type": "behaviour",
+      "claim": "YouTube Summarize availability respects user consent.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/edgeentracopilotpagecontext",
-      "quote": "GP name: Control Copilot access to Microsoft Edge page content, browsing history, and video transcript for Entra account user profiles when using Copilot in the Microsoft Edge sidepane; GP path (Mandatory): Administrative Templates/Microsoft Edge",
-      "severity": "minor",
-      "fix": "Move the parent route already given in the note into controls[0].ui.path and the matching table cell: 'Computer Configuration or User Configuration > Policies > Administrative Templates > Microsoft Edge > Control Copilot access to Microsoft Edge page content, browsing history, and video transcript for Entra account user profiles when using Copilot in the Microsoft Edge sidepane'. The parent route is documented at the already cited https://learn.microsoft.com/deployedge/configure-microsoft-edge."
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-relnote-archive-stable-channel",
+      "quote": "Availability respects the organization’s Copilot page-context policy, user consent, and data loss prevention protections.",
+      "severity": null,
+      "fix": null
     },
     {
       "n": 21,
-      "where": "controls[0].api; Governance controls table",
-      "type": "command",
-      "claim": "The Boolean REG_DWORD EdgeEntraCopilotPageContext under SOFTWARE\\Policies\\Microsoft\\Edge configures page-context access, with zero disabling and one enabling.",
+      "where": "What's changing: YouTube availability",
+      "type": "applicability",
+      "claim": "YouTube Summarize availability respects DLP protections.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/edgeentracopilotpagecontext",
-      "quote": "Data type: Boolean; Path (Mandatory): SOFTWARE\\Policies\\Microsoft\\Edge; Value name: EdgeEntraCopilotPageContext; Value type: REG_DWORD; Example registry value: 0x00000001",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-relnote-archive-stable-channel",
+      "quote": "Availability respects the organization’s Copilot page-context policy, user consent, and data loss prevention protections.",
       "severity": null,
       "fix": null
     },
     {
       "n": 22,
-      "where": "controls[0].governs; What's changing; Governance controls; rationale: risk",
+      "where": "controls[0].governs; What's changing; Governance controls",
       "type": "applicability",
-      "claim": "EdgeEntraCopilotPageContext controls access to page content, browsing history and video transcripts in the Edge side pane.",
+      "claim": "EdgeEntraCopilotPageContext governs Copilot's access to page content in the Edge side pane.",
       "status": "supported",
       "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/edgeentracopilotpagecontext",
       "quote": "This policy controls whether Copilot in the Microsoft Edge side pane can access page content, browsing history, and video transcript.",
@@ -268,95 +268,29 @@
     },
     {
       "n": 23,
-      "where": "controls[0].scope; Risk assessment: Security & identity; Scope",
+      "where": "controls[0].governs; What's changing; rationale: risk",
       "type": "applicability",
-      "claim": "The page-context policy applies per profile to Microsoft Entra users using Copilot in the side pane.",
+      "claim": "EdgeEntraCopilotPageContext also governs browsing-history access.",
       "status": "supported",
       "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/edgeentracopilotpagecontext",
-      "quote": "This policy applies only to users who are signed in to Microsoft Edge with a Microsoft Entra account and are using Copilot in the side pane.",
+      "quote": "This policy controls whether Copilot in the Microsoft Edge side pane can access page content, browsing history, and video transcript.",
       "severity": null,
       "fix": null
     },
     {
       "n": 24,
-      "where": "Risk assessment: Security & identity; Scope; Governance controls",
+      "where": "controls[0].governs; What's changing; rationale: risk",
       "type": "applicability",
-      "claim": "The page-context policy does not apply to Microsoft account profiles, including personal profiles on the same device.",
+      "claim": "EdgeEntraCopilotPageContext also governs video-transcript access.",
       "status": "supported",
       "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/edgeentracopilotpagecontext",
-      "quote": "Applies to a profile that is signed in with a Microsoft account: No",
+      "quote": "This includes page summarization, video summarization, sharing an image with Copilot from the context menu (\"Ask Copilot about this image\"), and other contextual queries.",
       "severity": null,
       "fix": null
     },
     {
       "n": 25,
-      "where": "controls[0].note; Risk assessment: Change & support",
-      "type": "behaviour",
-      "claim": "The page-context policy supports mandatory enforcement but not recommended configuration.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/edgeentracopilotpagecontext",
-      "quote": "Can be mandatory: Yes; Can be recommended: No",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 26,
-      "where": "Risk assessment: Change & support",
-      "type": "behaviour",
-      "claim": "Mandatory policy overrides user preferences and prevents users changing the managed setting.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/deployedge/configure-microsoft-edge",
-      "quote": "Mandatory policies override user preferences and prevent the user from changing the policy settings.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 27,
-      "where": "controls[0].note; Scope: Platforms",
-      "type": "availability",
-      "claim": "The page-context policy is supported on Windows from version 130.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/edgeentracopilotpagecontext",
-      "quote": "Windows: ≥ 130",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 28,
-      "where": "controls[0].note; Scope: Platforms",
-      "type": "availability",
-      "claim": "The page-context policy is supported on macOS from version 130.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/edgeentracopilotpagecontext",
-      "quote": "macOS: ≥ 130",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 29,
-      "where": "Scope: Platforms",
-      "type": "availability",
-      "claim": "The page-context policy is not supported on Android or iOS.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/edgeentracopilotpagecontext",
-      "quote": "Android: Not supported; iOS: Not supported",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 30,
-      "where": "controls[0].note; Risk assessment: Change & support",
-      "type": "behaviour",
-      "claim": "Disabling page-context access also disables M365LinksAutoOpenCopilotEnabled.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/edgeentracopilotpagecontext",
-      "quote": "This also disables the M365LinksAutoOpenCopilotEnabled feature, because Copilot requires page content access to provide contextual insights for Microsoft 365 links.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 31,
-      "where": "What's changing; Risk assessment: Data exposure",
+      "where": "Risk assessment: Data exposure; Governance guidance",
       "type": "behaviour",
       "claim": "Disabling the policy prevents access to page content, browsing history and video transcripts.",
       "status": "supported",
@@ -366,43 +300,43 @@
       "fix": null
     },
     {
-      "n": 32,
-      "where": "Risk assessment: Autonomy & actions; rationale: risk",
+      "n": 26,
+      "where": "controls[0].note; Risk assessment: Change & support",
       "type": "behaviour",
-      "claim": "With access enabled, Copilot accesses contextual content when users initiate queries in the side pane or from Edge.",
+      "claim": "Disabling the policy also disables M365LinksAutoOpenCopilotEnabled.",
       "status": "supported",
       "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/edgeentracopilotpagecontext",
-      "quote": "If you enable this policy, Copilot can access page content, browsing history, and video transcript when users initiate contextual queries in the side pane or from Edge.",
+      "quote": "This also disables the M365LinksAutoOpenCopilotEnabled feature, because Copilot requires page content access to provide contextual insights for Microsoft 365 links.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 33,
-      "where": "front matter: defaultState; summary; What's changing; Scope",
+      "n": 27,
+      "where": "front matter: defaultState; summary; What's changing; Scope; rationale: risk",
       "type": "default",
-      "claim": "Page-context access is on by default outside the EU when the policy is unconfigured.",
+      "claim": "Page access is enabled by default outside the EU when the policy is unconfigured.",
       "status": "supported",
       "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/edgeentracopilotpagecontext",
-      "quote": "If you don't configure this policy: Access is enabled by default in non-EU regions.",
+      "quote": "If you don't configure this policy: ... Access is enabled by default in non-EU regions.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 34,
+      "n": 28,
       "where": "What's changing; Why it matters; Scope; Governance guidance",
       "type": "default",
-      "claim": "Page-context access is off by default in EU regions when the policy is unconfigured.",
+      "claim": "Page access is disabled by default in EU regions when the policy is unconfigured.",
       "status": "supported",
       "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/edgeentracopilotpagecontext",
-      "quote": "If you don't configure this policy: Access is disabled by default in EU regions.",
+      "quote": "If you don't configure this policy: ... Access is disabled by default in EU regions.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 35,
+      "n": 29,
       "where": "What's changing; Why it matters; Governance controls",
       "type": "behaviour",
-      "claim": "Users can turn page-context access on or off in Edge settings if the policy is unconfigured.",
+      "claim": "Users can turn page access on or off in Edge settings if the policy is unconfigured.",
       "status": "supported",
       "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/edgeentracopilotpagecontext",
       "quote": "If you don't configure this policy: ... Users can turn this setting on or off in Microsoft Edge settings.",
@@ -410,19 +344,8 @@
       "fix": null
     },
     {
-      "n": 36,
-      "where": "Why it matters: works on arrival; rationale: impact",
-      "type": "default",
-      "claim": "Outside the EU the feature works on arrival unless policy is set, and every Entra-signed-in Edge for Business user gets page-content access by default.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-relnote-archive-stable-channel",
-      "quote": "All existing user settings and policies and DLP considerations will continue to be respected",
-      "severity": "minor",
-      "fix": "Replace 'Outside the EU this works on arrival unless the page-context policy has been set' with 'Outside the EU access is enabled by default when the page-context policy is unconfigured, while existing user settings continue to be respected'. Replace the impact rationale with 'High. Page-content access is enabled by default outside the EU when the policy is unconfigured, while existing user settings continue to be respected.'"
-    },
-    {
-      "n": 37,
-      "where": "What's changing; Scope: Out of scope",
+      "n": 30,
+      "where": "What's changing; Why it matters; Risk assessment",
       "type": "behaviour",
       "claim": "Page-content access supports intranet sites such as SharePoint.",
       "status": "supported",
@@ -432,7 +355,7 @@
       "fix": null
     },
     {
-      "n": 38,
+      "n": 31,
       "where": "What's changing",
       "type": "behaviour",
       "claim": "Page-content access supports public sites.",
@@ -443,8 +366,8 @@
       "fix": null
     },
     {
-      "n": 39,
-      "where": "What's changing; Why it matters; Risk assessment: Data exposure",
+      "n": 32,
+      "where": "What's changing; Why it matters; Risk assessment",
       "type": "behaviour",
       "claim": "Page-content access supports Outlook Web App.",
       "status": "supported",
@@ -454,8 +377,8 @@
       "fix": null
     },
     {
-      "n": 40,
-      "where": "What's changing; Why it matters; Risk assessment: Data exposure",
+      "n": 33,
+      "where": "What's changing; Why it matters; Risk assessment",
       "type": "behaviour",
       "claim": "Page-content access supports PDFs.",
       "status": "supported",
@@ -465,65 +388,164 @@
       "fix": null
     },
     {
-      "n": 41,
-      "where": "What's changing; Scope: Out of scope; Open questions",
+      "n": 34,
+      "where": "What's changing; Scope; Open questions",
       "type": "behaviour",
-      "claim": "Office documents, including Office documents embedded in SharePoint, are not supported for page-content access.",
+      "claim": "The page-content support guide lists Office documents as unsupported.",
       "status": "supported",
       "source": "https://learn.microsoft.com/deployedge/edge-learnmore-copilot-page-summary-results",
-      "quote": "Embedded Office docs in SharePoint aren't supported; Office Documents | Copilot access to page content isn't supported",
+      "quote": "Office Documents | Copilot access to page content isn't supported",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 35,
+      "where": "What's changing; Scope",
+      "type": "behaviour",
+      "claim": "Office documents embedded in SharePoint are listed as unsupported.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/edge-learnmore-copilot-page-summary-results",
+      "quote": "Embedded Office docs in SharePoint aren't supported",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 36,
+      "where": "controls[0].scope; Risk assessment: Security & identity; Scope; Governance controls",
+      "type": "applicability",
+      "claim": "The page-context policy applies to Entra-signed-in Edge users using Copilot in the side pane.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/edgeentracopilotpagecontext",
+      "quote": "This policy applies only to users who are signed in to Microsoft Edge with a Microsoft Entra account and are using Copilot in the side pane.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 37,
+      "where": "Risk assessment: Security & identity; Scope",
+      "type": "applicability",
+      "claim": "The policy does not apply to Microsoft-account profiles, including personal profiles on the same device.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/edgeentracopilotpagecontext",
+      "quote": "Applies to a profile that is signed in with a Microsoft account: No",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 38,
+      "where": "controls[0].note",
+      "type": "behaviour",
+      "claim": "The page-context policy supports mandatory configuration but not recommended configuration.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/edgeentracopilotpagecontext",
+      "quote": "Can be mandatory: Yes\nCan be recommended: No",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 39,
+      "where": "Risk assessment: Change & support",
+      "type": "behaviour",
+      "claim": "Mandatory policy prevents users from changing the managed page-access setting.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/configure-microsoft-edge",
+      "quote": "Mandatory policies override user preferences and prevent the user from changing the policy settings.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 40,
+      "where": "Risk assessment: Change & support",
+      "type": "behaviour",
+      "claim": "Users' existing choice to switch off page access is respected unless mandatory policy overrides it.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-relnote-archive-stable-channel",
+      "quote": "All existing user settings and policies and DLP considerations will continue to be respected",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 41,
+      "where": "controls[0].note; Scope",
+      "type": "availability",
+      "claim": "The page-context policy supports Windows from version 130.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/edgeentracopilotpagecontext",
+      "quote": "Windows: ≥ 130",
       "severity": null,
       "fix": null
     },
     {
       "n": 42,
-      "where": "Why it matters; Risk assessment: Data exposure",
-      "type": "behaviour",
-      "claim": "The expanded capability permits a contextual question across multiple open tabs containing supported page types.",
+      "where": "controls[0].note; Scope",
+      "type": "availability",
+      "claim": "The page-context policy supports macOS from version 130.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-relnote-archive-stable-channel",
-      "quote": "Microsoft 365 Copilot Chat access to page content will soon extend to work across multiple open tabs. Microsoft 365 Copilot Chat in Edge will soon be able to answer contextual questions about a user's open window.",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/edgeentracopilotpagecontext",
+      "quote": "macOS: ≥ 130",
       "severity": null,
       "fix": null
     },
     {
       "n": 43,
-      "where": "Why it matters; Risk assessment: Data exposure; Governance controls; rationale: risk",
-      "type": "applicability",
-      "claim": "The page-context policy reference says pages protected by DLP policies cannot be read even when page access is enabled.",
+      "where": "Scope: Platforms",
+      "type": "availability",
+      "claim": "The page-context policy is unsupported on Android.",
       "status": "supported",
       "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/edgeentracopilotpagecontext",
-      "quote": "Copilot can't access page content on pages protected by data loss prevention (DLP) policies, even if this policy is enabled.",
-      "severity": "minor",
-      "fix": "Keep the attributed policy-reference statement, but replace the unqualified DLP sentence in Why it matters and the DLP bullet in Risk assessment with: 'The page-content support guide documents blocking for specified DLP policy values, including Purview Endpoint DLP Copy, Print or Save Webpage As set to Block or override, and specified Intune MAM or Purview DLP operations set to Block.' The already cited https://learn.microsoft.com/deployedge/edge-learnmore-copilot-page-summary-results gives these conditions rather than saying every DLP policy blocks access."
+      "quote": "Android: Not supported",
+      "severity": null,
+      "fix": null
     },
     {
       "n": 44,
-      "where": "controls[1].ui; Governance controls table",
-      "type": "admin-path",
-      "claim": "The cloud control is at Microsoft 365 admin center > Settings > Microsoft Edge > Copilot > Access to browser context.",
+      "where": "Scope: Platforms",
+      "type": "availability",
+      "claim": "The page-context policy is unsupported on iOS.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-management-service-copilot-features",
-      "quote": "In the Microsoft Edge management service, select the Copilot tab, then use each dropdown to select Enabled or Disabled ... Access to browser context",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/edgeentracopilotpagecontext",
+      "quote": "iOS: Not supported",
       "severity": null,
       "fix": null
     },
     {
       "n": 45,
-      "where": "controls[1].governs; Governance guidance: At rollout",
-      "type": "applicability",
-      "claim": "Access to browser context controls Microsoft 365 Copilot Chat's use of browser context such as page content.",
+      "where": "controls[0].ui; Governance controls table",
+      "type": "admin-path",
+      "claim": "The page-context policy is under Administrative Templates > Microsoft Edge with the long label printed in the row.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-management-service-copilot-features",
-      "quote": "Access to browser context: Allows Microsoft 365 Copilot Chat to use a user’s browser context, such as page content, to provide contextual responses.",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/edgeentracopilotpagecontext",
+      "quote": "GP name: Control Copilot access to Microsoft Edge page content, browsing history, and video transcript for Entra account user profiles when using Copilot in the Microsoft Edge sidepane\nGP path (Mandatory): Administrative Templates/Microsoft Edge",
+      "severity": "minor",
+      "fix": "Move the parent route already in the note into controls[0].ui.path and the matching table cell: 'Computer Configuration or User Configuration > Policies > Administrative Templates > Microsoft Edge > Control Copilot access to Microsoft Edge page content, browsing history, and video transcript for Entra account user profiles when using Copilot in the Microsoft Edge sidepane'. The parent route is documented at the already cited https://learn.microsoft.com/deployedge/configure-microsoft-edge."
+    },
+    {
+      "n": 46,
+      "where": "controls[0].api; Governance controls table",
+      "type": "command",
+      "claim": "The policy can be set using the EdgeEntraCopilotPageContext REG_DWORD under SOFTWARE\\Policies\\Microsoft\\Edge, with Boolean zero disabling and one enabling access.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/edgeentracopilotpagecontext",
+      "quote": "Data type: Boolean; Path (Mandatory): SOFTWARE\\Policies\\Microsoft\\Edge; Value name: EdgeEntraCopilotPageContext; Value type: REG_DWORD; Example registry value: 0x00000001",
       "severity": null,
       "fix": null
     },
     {
-      "n": 46,
+      "n": 47,
+      "where": "controls[1].ui; Governance controls table; Governance guidance",
+      "type": "admin-path",
+      "claim": "Microsoft 365 admin center > Settings > Microsoft Edge > Copilot > Access to browser context controls browser-context access.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-management-service-copilot-features",
+      "quote": "In the Microsoft Edge management service, select the Copilot tab, then use each dropdown to select Enabled or Disabled ... Access to browser context: Allows Microsoft 365 Copilot Chat to use a user’s browser context, such as page content, to provide contextual responses.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 48,
       "where": "controls[1].scope",
       "type": "applicability",
-      "claim": "Edge management service configuration can be assigned to groups.",
+      "claim": "Cloud configuration can be assigned to groups.",
       "status": "supported",
       "source": "https://learn.microsoft.com/deployedge/microsoft-edge-management-service",
       "quote": "Each configuration policy can be assigned to multiple Microsoft Entra groups, and a group can be assigned to multiple configuration policies.",
@@ -531,21 +553,21 @@
       "fix": null
     },
     {
-      "n": 47,
+      "n": 49,
       "where": "controls[1].api; Governance controls table",
       "type": "absence",
-      "claim": "No automation operation is documented for setting Access to browser context through the Edge management service itself.",
+      "claim": "An API for setting Access to browser context through the Edge management service is not yet documented.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Microsoft Edge management service configuration policies Microsoft Graph API Access to browser context automation. Read configuring Copilot features, configuration policies and Graph Edge API overview; Graph results cover IE site lists, not this cloud setting.",
+      "quote": "Searched: Edge management service Access to browser context API Microsoft Graph configuration policy; Edge management service API Copilot beta. Read the Copilot-features and management-service guides and Graph Edge API overview excerpt; no cloud-setting operation found.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 48,
+      "n": 50,
       "where": "controls[1].note; Scope: Clouds",
       "type": "availability",
-      "claim": "The Microsoft Edge management service is not available to GCC-plan customers.",
+      "claim": "The Edge management service is unavailable to customers with GCC plans.",
       "status": "supported",
       "source": "https://learn.microsoft.com/deployedge/microsoft-edge-management-service",
       "quote": "The Microsoft Edge management service is currently not available to customers with GCC plans.",
@@ -553,7 +575,7 @@
       "fix": null
     },
     {
-      "n": 49,
+      "n": 51,
       "where": "controls[1].note; Governance controls",
       "type": "behaviour",
       "claim": "Device GPO or MDM policy overrides conflicting Edge management service policy by default.",
@@ -564,7 +586,7 @@
       "fix": null
     },
     {
-      "n": 50,
+      "n": 52,
       "where": "controls[1].note; Governance controls",
       "type": "behaviour",
       "claim": "EdgeManagementPolicyOverridesPlatformPolicy can reverse platform-policy precedence.",
@@ -575,10 +597,10 @@
       "fix": null
     },
     {
-      "n": 51,
+      "n": 53,
       "where": "Scope: Roles; Governance guidance; Governance controls",
       "type": "role",
-      "claim": "Accessing the Edge management service requires the Microsoft Edge Administrator role.",
+      "claim": "The Edge management service requires the Microsoft Edge Administrator role.",
       "status": "supported",
       "source": "https://learn.microsoft.com/deployedge/microsoft-edge-management-service",
       "quote": "You must be a Microsoft Edge Administrator to access the experience in Microsoft 365 Admin Center (Note: GDAP roles are currently not fully supported).",
@@ -586,95 +608,95 @@
       "fix": null
     },
     {
-      "n": 52,
+      "n": 54,
       "where": "controls[2].ui; Governance controls table",
       "type": "admin-path",
-      "claim": "The toolbar policy is under Computer Configuration or User Configuration > Policies > Administrative Templates > Microsoft Edge > Control whether Microsoft 365 Copilot Chat shows in the Microsoft Edge for Business toolbar.",
+      "claim": "The toolbar-icon policy is under Computer Configuration or User Configuration > Policies > Administrative Templates > Microsoft Edge with the printed policy label.",
       "status": "supported",
       "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/microsoft365copilotchaticonenabled",
-      "quote": "GP name: Control whether Microsoft 365 Copilot Chat shows in the Microsoft Edge for Business toolbar; GP path (Mandatory): Administrative Templates/Microsoft Edge",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 53,
-      "where": "controls[2].api; Governance controls table",
-      "type": "command",
-      "claim": "The REG_DWORD Microsoft365CopilotChatIconEnabled under SOFTWARE\\Policies\\Microsoft\\Edge hides the icon when disabled with zero.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/microsoft365copilotchaticonenabled",
-      "quote": "If the policy is disabled: Copilot doesn't appear in the toolbar. Data type: Boolean. Path (Mandatory): SOFTWARE\\Policies\\Microsoft\\Edge; Value name: Microsoft365CopilotChatIconEnabled; Value type: REG_DWORD",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 54,
-      "where": "controls[2].governs, scope; Cost and licensing; Governance controls",
-      "type": "applicability",
-      "claim": "Microsoft365CopilotChatIconEnabled controls toolbar-icon visibility per Entra profile for licensed and unlicensed Copilot users accessing the side pane.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/microsoft365copilotchaticonenabled",
-      "quote": "For users in an Entra ID Microsoft Edge profile, this policy controls whether the Microsoft 365 Copilot Chat icon is shown in the Microsoft Edge for Business toolbar for Microsoft 365 Copilot licensed and unlicensed users.",
+      "quote": "GP name: Control whether Microsoft 365 Copilot Chat shows in the Microsoft Edge for Business toolbar\nGP path (Mandatory): Administrative Templates/Microsoft Edge",
       "severity": null,
       "fix": null
     },
     {
       "n": 55,
-      "where": "controls[2].note",
-      "type": "availability",
-      "claim": "The toolbar-icon policy is supported on Windows and macOS from version 139.",
+      "where": "controls[2].api; Governance controls table",
+      "type": "command",
+      "claim": "Setting the Microsoft365CopilotChatIconEnabled REG_DWORD to Boolean zero under SOFTWARE\\Policies\\Microsoft\\Edge hides the icon.",
       "status": "supported",
       "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/microsoft365copilotchaticonenabled",
-      "quote": "Windows: ≥ 139; macOS: ≥ 139",
+      "quote": "If the policy is disabled: Copilot doesn't appear in the toolbar. ... Data type: Boolean; Path (Mandatory): SOFTWARE\\Policies\\Microsoft\\Edge; Value name: Microsoft365CopilotChatIconEnabled; Value type: REG_DWORD",
       "severity": null,
       "fix": null
     },
     {
       "n": 56,
-      "where": "controls[2].note; Governance controls",
-      "type": "absence",
-      "claim": "The toolbar-icon policy reference does not describe that policy as controlling page-content access.",
+      "where": "controls[2].note; Governance controls: toolbar-icon paragraph",
+      "type": "behaviour",
+      "claim": "The toolbar-icon reference describes icon visibility, not page-content authorization.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: Microsoft365CopilotChatIconEnabled page content access. Read its complete policy reference and EdgeEntraCopilotPageContext; the former controls icon visibility and the latter controls access to page content.",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/microsoft365copilotchaticonenabled",
+      "quote": "this policy controls whether the Microsoft 365 Copilot Chat icon is shown in the Microsoft Edge for Business toolbar",
       "severity": null,
       "fix": null
     },
     {
       "n": 57,
-      "where": "front matter: licensing.model; Cost and licensing; rationale: cost; front matter: cost",
-      "type": "licensing",
-      "claim": "Copilot Chat (Basic), including its Edge entry point, is included with eligible Microsoft 365 licences, supporting included licensing and no incremental licence cost.",
+      "where": "controls[2].note",
+      "type": "availability",
+      "claim": "The toolbar-icon policy supports Windows from version 139.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/copilot/plan/copilot-overview",
-      "quote": "Copilot Chat (Basic) is the standalone baseline experience included with eligible Microsoft 365 licenses. ... Copilot Chat in Edge (select the Copilot icon in the upper-right corner of the Edge browser).",
-      "severity": "minor",
-      "fix": "In the title, summary and narrative references to the current product, use 'Microsoft Copilot Chat' instead of 'Microsoft 365 Copilot Chat'. Preserve the roadmap title, policy names, policy labels and historical release-note quotations. The updated cited overview states: 'The Microsoft 365 Copilot Chat app is now called Microsoft Copilot Chat.' Licensing remains included."
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/microsoft365copilotchaticonenabled",
+      "quote": "Windows: ≥ 139",
+      "severity": null,
+      "fix": null
     },
     {
       "n": 58,
-      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
-      "type": "absence",
-      "claim": "Microsoft publishes no licence, price or meter specific to multi-tab or YouTube grounding.",
+      "where": "controls[2].note",
+      "type": "availability",
+      "claim": "The toolbar-icon policy supports macOS from version 139.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: Microsoft 365 Copilot Chat Edge multi tab YouTube grounding license pricing meter; Microsoft Copilot Chat Edge multi-tab YouTube grounding specific license cost price. Read Copilot overview, Edge release notes and policy references; no feature-specific charge was stated.",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/microsoft365copilotchaticonenabled",
+      "quote": "macOS: ≥ 139",
       "severity": null,
       "fix": null
     },
     {
       "n": 59,
-      "where": "Cost and licensing",
-      "type": "behaviour",
-      "claim": "The Copilot overview documents summarizing website content and some document types displayed in Edge.",
+      "where": "controls[2].scope; Cost and licensing",
+      "type": "applicability",
+      "claim": "The toolbar-icon policy applies to Entra-profile side-pane users with and without a Microsoft 365 Copilot license.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/copilot/plan/copilot-overview",
-      "quote": "Use Copilot Chat to summarize website content and some document types displayed in Edge.",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/microsoft365copilotchaticonenabled",
+      "quote": "For users in an Entra ID Microsoft Edge profile, this policy controls whether the Microsoft 365 Copilot Chat icon is shown ... for Microsoft 365 Copilot licensed and unlicensed users. This policy only applies when users are accessing Copilot in the sidepane.",
       "severity": null,
       "fix": null
     },
     {
       "n": 60,
+      "where": "front matter: licensing.model; licensing.notes; cost; Cost and licensing; rationale: cost",
+      "type": "licensing",
+      "claim": "Copilot Chat (Basic) is included with eligible Microsoft 365 licenses, supporting included licensing and no incremental license cost.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/plan/copilot-overview",
+      "quote": "Copilot Chat (Basic) is the standalone baseline experience included with eligible Microsoft 365 licenses.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 61,
+      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
+      "type": "licensing",
+      "claim": "The included Basic experience has an Edge entry point for summarizing website content and supported document types.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/plan/copilot-overview",
+      "quote": "Copilot Chat in Edge (select the Copilot icon in the upper-right corner of the Edge browser). Use Copilot Chat to summarize website content and some document types displayed in Edge.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 62,
       "where": "Cost and licensing",
       "type": "licensing",
       "claim": "Some Copilot Chat features are subject to fair use limits.",
@@ -685,10 +707,43 @@
       "fix": null
     },
     {
-      "n": 61,
+      "n": 63,
+      "where": "front matter: licensing.notes",
+      "type": "absence",
+      "claim": "No license requirement specific to multi-tab or YouTube grounding is published.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Microsoft Edge Copilot Chat multiple tabs YouTube grounding license pricing meter limits single page setting; Copilot multi-tab license YouTube. Read Copilot overview, Edge policy references and Stable release notes; no feature-specific license requirement found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 64,
+      "where": "Cost and licensing; rationale: cost",
+      "type": "absence",
+      "claim": "No meter or price specific to multi-tab or YouTube grounding is published.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Microsoft Edge Copilot Chat multiple tabs YouTube grounding license pricing meter limits single page setting; Copilot multi-tab license YouTube. Read Copilot overview and Stable release notes, and licensing search excerpts; no meter or price for this capability found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 65,
+      "where": "Risk assessment: Autonomy & actions",
+      "type": "absence",
+      "claim": "Microsoft describes this grounding change as reading content for user-initiated contextual queries, not as taking actions on pages.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Copilot open tabs limit actions Edge. Read EdgeEntraCopilotPageContext and Stable release notes. Action-taking search results describe separate Copilot Cowork browser use, not this multi-tab and YouTube grounding change.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 66,
       "where": "Governance guidance: After rollout",
       "type": "admin-path",
-      "claim": "An administrator can inspect applied policies at edge://policy.",
+      "claim": "Opening edge://policy on a client device shows applied policies.",
       "status": "supported",
       "source": "https://learn.microsoft.com/deployedge/configure-microsoft-edge",
       "quote": "On a target client device, open Microsoft Edge and go to edge://policy to see all policies that are applied.",
@@ -696,24 +751,46 @@
       "fix": null
     },
     {
-      "n": 62,
-      "where": "Risk assessment: Autonomy & actions",
-      "type": "absence",
-      "claim": "Microsoft describes no page-taking action performed by this tab and video grounding feature.",
+      "n": 67,
+      "where": "Why it matters; Risk assessment: Data exposure; Governance controls; rationale: risk",
+      "type": "applicability",
+      "claim": "The policy reference says Copilot cannot read DLP-protected pages even when page access is enabled.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: Microsoft Edge Copilot Chat page content summarization read-only actions grounding. Read page-content guide, page-context policy and release notes; they describe contextual queries and summaries. Cowork browser actions are a separate feature, not this grounding change.",
-      "severity": null,
-      "fix": null
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/edgeentracopilotpagecontext",
+      "quote": "Copilot can't access page content on pages protected by data loss prevention (DLP) policies, even if this policy is enabled.",
+      "severity": "minor",
+      "fix": "Keep the attributed policy-reference statement, but replace the unqualified DLP sentence in Why it matters and the DLP bullet in Risk assessment with: 'The page-content support guide documents blocking for specified DLP policy values, including Purview Endpoint DLP Copy, Print or Save Webpage As set to Block or override, and specified Intune MAM or Purview DLP operations set to Block.' The already cited https://learn.microsoft.com/deployedge/edge-learnmore-copilot-page-summary-results specifies these conditions rather than saying every DLP policy blocks access."
+    },
+    {
+      "n": 68,
+      "where": "Why it matters: works on arrival; rationale: impact",
+      "type": "default",
+      "claim": "Outside the EU, unconfigured policy enables page access by default, described as working on arrival for every Entra-signed-in Edge for Business user.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/edgeentracopilotpagecontext",
+      "quote": "If you don't configure this policy: Access is enabled by default in non-EU regions. ... Users can turn this setting on or off in Microsoft Edge settings.",
+      "severity": "minor",
+      "fix": "Replace 'Outside the EU this works on arrival unless the page-context policy has been set' with 'Outside the EU access is enabled by default when the page-context policy is unconfigured, while existing user settings continue to be respected'. Replace the impact rationale with 'High. Page-content access is enabled by default outside the EU when the policy is unconfigured, while existing user settings continue to be respected.' The cited Stable release notes explicitly preserve existing user settings."
+    },
+    {
+      "n": 69,
+      "where": "title; summary; current-product references throughout the narrative",
+      "type": "behaviour",
+      "claim": "The current chat product is named Microsoft 365 Copilot Chat.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/plan/copilot-overview",
+      "quote": "The Microsoft 365 Copilot Chat app is now called Microsoft Copilot Chat.",
+      "severity": "minor",
+      "fix": "Use 'Microsoft Copilot Chat' instead of 'Microsoft 365 Copilot Chat' in the title, summary and narrative references to the current product. Preserve the roadmap title, policy identifiers, policy labels and historical release-note quotations."
     }
   ],
   "precheck": {
-    "at": "2026-12-01T05:53:41.497Z",
+    "at": "2026-12-03T02:10:01.392Z",
     "summary": {
       "links": 9,
-      "unreachable": 6,
+      "unreachable": 0,
       "uiPaths": 3,
-      "uiPathsWithMissingWords": 3,
+      "uiPathsWithMissingWords": 2,
       "apiCalls": 2,
       "apiCallsNotOnPage": 2,
       "roadmapDrift": 0
@@ -726,8 +803,8 @@
       },
       {
         "url": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/edgeentracopilotpagecontext",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/deployedge/microsoft-edge-relnote-archive-stable-channel",
@@ -736,18 +813,18 @@
       },
       {
         "url": "https://learn.microsoft.com/deployedge/edge-learnmore-copilot-page-summary-results",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/copilot/plan/copilot-overview",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/deployedge/microsoft-edge-management-service-copilot-features",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/deployedge/microsoft-edge-management-service",
@@ -756,13 +833,13 @@
       },
       {
         "url": "https://learn.microsoft.com/deployedge/configure-microsoft-edge",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/microsoft365copilotchaticonenabled",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       }
     ],
     "controlChecks": [
@@ -771,24 +848,20 @@
         "side": "ui",
         "governs": "Whether Copilot in the Edge side pane can read page content, browsing history and video transcripts",
         "docs": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/edgeentracopilotpagecontext",
-        "reachable": false,
+        "reachable": true,
         "segments": [
           "Administrative Templates",
           "Microsoft Edge",
           "Control Copilot access to Microsoft Edge page content, browsing history, and video transcript for Entra account user profiles when using Copilot in the Microsoft Edge sidepane"
         ],
-        "missing": [
-          "Administrative Templates",
-          "Microsoft Edge",
-          "Control Copilot access to Microsoft Edge page content, browsing history, and video transcript for Entra account user profiles when using Copilot in the Microsoft Edge sidepane"
-        ]
+        "missing": []
       },
       {
         "index": 0,
         "side": "api",
         "governs": "Whether Copilot in the Edge side pane can read page content, browsing history and video transcripts",
         "docs": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/edgeentracopilotpagecontext",
-        "reachable": false,
+        "reachable": true,
         "token": "Registry: SOFTWARE\\Policies\\Microsoft\\Edge,",
         "found": false
       },
@@ -797,7 +870,7 @@
         "side": "ui",
         "governs": "Whether Microsoft 365 Copilot Chat may use browser context such as page content, set from the cloud",
         "docs": "https://learn.microsoft.com/deployedge/microsoft-edge-management-service-copilot-features",
-        "reachable": false,
+        "reachable": true,
         "segments": [
           "Settings",
           "Microsoft Edge",
@@ -805,10 +878,7 @@
           "Access to browser context"
         ],
         "missing": [
-          "Settings",
-          "Microsoft Edge",
-          "Copilot",
-          "Access to browser context"
+          "Settings"
         ]
       },
       {
@@ -816,7 +886,7 @@
         "side": "ui",
         "governs": "Whether the Microsoft 365 Copilot Chat icon shows in the Edge for Business toolbar",
         "docs": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/microsoft365copilotchaticonenabled",
-        "reachable": false,
+        "reachable": true,
         "segments": [
           "Computer Configuration or User Configuration",
           "Policies",
@@ -825,11 +895,7 @@
           "Control whether Microsoft 365 Copilot Chat shows in the Microsoft Edge for Business toolbar"
         ],
         "missing": [
-          "Computer Configuration or User Configuration",
-          "Policies",
-          "Administrative Templates",
-          "Microsoft Edge",
-          "Control whether Microsoft 365 Copilot Chat shows in the Microsoft Edge for Business toolbar"
+          "Computer Configuration or User Configuration"
         ]
       },
       {
@@ -837,7 +903,7 @@
         "side": "api",
         "governs": "Whether the Microsoft 365 Copilot Chat icon shows in the Edge for Business toolbar",
         "docs": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/microsoft365copilotchaticonenabled",
-        "reachable": false,
+        "reachable": true,
         "token": "Registry: SOFTWARE\\Policies\\Microsoft\\Edge,",
         "found": false
       }
@@ -853,6 +919,12 @@
     },
     {
       "date": "2026-11-27",
+      "status": "verified-with-gaps",
+      "version": 2,
+      "model": "gpt-6.1-sol"
+    },
+    {
+      "date": "2026-12-01",
       "status": "verified-with-gaps",
       "version": 2,
       "model": "gpt-6.1-sol"

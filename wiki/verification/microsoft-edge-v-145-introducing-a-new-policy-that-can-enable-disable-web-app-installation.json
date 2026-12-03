@@ -2,47 +2,30 @@
   "slug": "microsoft-edge-v-145-introducing-a-new-policy-that-can-enable-disable-web-app-installation",
   "roadmapId": 542183,
   "title": "Microsoft Edge: policy to stop users installing web apps from the browser",
-  "status": "held",
-  "date": "2026-12-02",
-  "version": 1,
+  "status": "verified",
+  "date": "2026-12-03",
+  "version": 2,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
-  "attempts": 1,
+  "attempts": 0,
   "standard": "8d9ea11d6387",
   "writerStandard": "09a7e0bf2292",
-  "verifierVerdict": "hold",
+  "verifierVerdict": "pass",
   "notes": [],
-  "hold": {
-    "reason": "failed",
-    "since": "2026-12-02",
-    "reasons": [
-      "2 blocking findings (claims 42, 48)"
-    ]
-  },
+  "hold": null,
   "counts": {
     "claims": 48,
-    "confirmed": 45,
-    "unconfirmed": 1,
-    "contradicted": 2,
-    "blocker": 2,
-    "major": 1,
+    "confirmed": 48,
+    "unconfirmed": 0,
+    "contradicted": 0,
+    "blocker": 0,
+    "major": 0,
     "minor": 0
   },
-  "summary": "Hold for two overbroad statements: Edge management service policies do not always lose to device policies, and installed web apps do not necessarily open outside the browser window. The policy controls, default behaviour and roadmap details are supported, but Microsoft does not substantiate the assertion that the policy reads no data.",
+  "summary": "The briefing passes: the roadmap facts, policy controls and default behaviour agree with Microsoft's documentation. The references confirm the restart requirement, personal-profile exclusion and force-install exception; targeted searches found no policy-specific licensing, meter or explanation of previously installed apps.",
   "claims": [
     {
       "n": 1,
-      "where": "title; summary; What's changing; changes",
-      "type": "behaviour",
-      "claim": "Edge 145 introduces WebAppInstallByUserEnabled to control user installation of web apps through the browser.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-relnote-archive-stable-channel",
-      "quote": "Introducing a new policy that can enable/disable web app installation from the browser. Admins can control whether users can install web apps through the browser using the WebAppInstallByUserEnabled policy.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 2,
       "where": "front matter: status; What's changing",
       "type": "record",
       "claim": "The roadmap status is Launched.",
@@ -53,7 +36,7 @@
       "fix": null
     },
     {
-      "n": 3,
+      "n": 2,
       "where": "front matter: releasePhase; What's changing",
       "type": "record",
       "claim": "The roadmap release phase is General Availability.",
@@ -64,7 +47,7 @@
       "fix": null
     },
     {
-      "n": 4,
+      "n": 3,
       "where": "front matter: targetDate; What's changing",
       "type": "record",
       "claim": "The roadmap target is February CY2026.",
@@ -75,10 +58,10 @@
       "fix": null
     },
     {
-      "n": 5,
+      "n": 4,
       "where": "front matter: previewDate",
       "type": "record",
-      "claim": "The roadmap record supplies no preview date.",
+      "claim": "The roadmap supplies no preview date.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"previewDate\": null",
@@ -86,7 +69,7 @@
       "fix": null
     },
     {
-      "n": 6,
+      "n": 5,
       "where": "front matter: clouds; What's changing; Scope",
       "type": "record",
       "claim": "The roadmap lists Worldwide (Standard Multi-Tenant).",
@@ -97,13 +80,24 @@
       "fix": null
     },
     {
-      "n": 7,
+      "n": 6,
       "where": "front matter: platforms; What's changing",
       "type": "record",
       "claim": "The roadmap platform is Web.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"platforms\": [\"Web\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 7,
+      "where": "front matter: products; title",
+      "type": "record",
+      "claim": "The feature belongs to Microsoft Edge.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"products\": [\"Microsoft Edge\"]",
       "severity": null,
       "fix": null
     },
@@ -120,20 +114,75 @@
     },
     {
       "n": 9,
-      "where": "front matter: defaultState; summary; Why it matters; rationales; Risk assessment: Autonomy",
-      "type": "default",
-      "claim": "The new restriction is admin-opt-in: leaving the policy unconfigured permits user installation rather than automatically restricting it.",
+      "where": "title; summary; What's changing; controls[0].governs",
+      "type": "behaviour",
+      "claim": "WebAppInstallByUserEnabled controls whether users can install web apps through Edge.",
       "status": "supported",
       "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/webappinstallbyuserenabled",
-      "quote": "If you enable or don’t configure this policy, users can install web apps through the browser.",
+      "quote": "This policy controls whether users can install web apps through Microsoft Edge.",
       "severity": null,
       "fix": null
     },
     {
       "n": 10,
+      "where": "summary; What's changing",
+      "type": "date",
+      "claim": "The Stable release notes introduce the policy in version 145.0.3800.58, dated February 14, 2026.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-relnote-archive-stable-channel#version-1450380058-february-14,-2026-stable",
+      "quote": "Version 145.0.3800.58: February 14, 2026 (Stable)\nIntroducing a new policy that can enable/disable web app installation from the browser",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 11,
+      "where": "summary; What's changing; Scope; controls[0].note",
+      "type": "availability",
+      "claim": "The policy supports Windows from Edge 145.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/webappinstallbyuserenabled",
+      "quote": "Windows: ≥ 145",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 12,
+      "where": "summary; What's changing; Scope; controls[0].note",
+      "type": "availability",
+      "claim": "The policy supports macOS from Edge 145.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/webappinstallbyuserenabled",
+      "quote": "macOS: ≥ 145",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 13,
+      "where": "What's changing; Scope",
+      "type": "availability",
+      "claim": "The policy is not supported on Android.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/webappinstallbyuserenabled",
+      "quote": "Android: Not supported",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 14,
+      "where": "What's changing; Scope",
+      "type": "availability",
+      "claim": "The policy is not supported on iOS.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/webappinstallbyuserenabled",
+      "quote": "iOS: Not supported",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 15,
       "where": "What's changing",
       "type": "behaviour",
-      "claim": "Enabling WebAppInstallByUserEnabled permits user installation of web apps.",
+      "claim": "Enabling the policy permits users to install web apps through the browser.",
       "status": "supported",
       "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/webappinstallbyuserenabled",
       "quote": "If you enable or don’t configure this policy, users can install web apps through the browser.",
@@ -141,21 +190,32 @@
       "fix": null
     },
     {
-      "n": 11,
-      "where": "What's changing; summary; controls[0].note; Governance guidance; rationale: impact",
-      "type": "behaviour",
-      "claim": "Disabling WebAppInstallByUserEnabled prevents users installing web apps through the browser.",
+      "n": 16,
+      "where": "front matter: defaultState; summary; What's changing; Why it matters; Risk assessment; rationale",
+      "type": "default",
+      "claim": "The control is admin-opt-in: left unconfigured, it does not restrict user installation of web apps.",
       "status": "supported",
       "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/webappinstallbyuserenabled",
-      "quote": "If you disable this policy, users can’t install web apps through the browser, and the \"apps\" data type is excluded from synchronization.",
+      "quote": "If you enable or don’t configure this policy, users can install web apps through the browser.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 12,
+      "n": 17,
+      "where": "What's changing; controls[0].note; Governance guidance; Governance controls; rationale: impact",
+      "type": "behaviour",
+      "claim": "Disabling the policy prevents user installation of web apps through the browser.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/webappinstallbyuserenabled",
+      "quote": "If you disable this policy, users can’t install web apps through the browser",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 18,
       "where": "What's changing; Risk assessment: Data exposure",
       "type": "behaviour",
-      "claim": "Disabling the policy excludes the apps data type from Edge synchronization.",
+      "claim": "Disabling the policy excludes the apps data type from synchronisation.",
       "status": "supported",
       "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/webappinstallbyuserenabled",
       "quote": "If you disable this policy, users can’t install web apps through the browser, and the \"apps\" data type is excluded from synchronization.",
@@ -163,10 +223,10 @@
       "fix": null
     },
     {
-      "n": 13,
-      "where": "What's changing; controls[0].note; Risk assessment; Governance guidance; Governance controls; rationale",
+      "n": 19,
+      "where": "What's changing; Risk assessment; Governance guidance; Governance controls; controls[0].note",
       "type": "behaviour",
-      "claim": "The policy does not refresh dynamically and its changes take effect only after a browser restart.",
+      "claim": "The policy does not refresh dynamically and changes take effect only after a browser restart.",
       "status": "supported",
       "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/webappinstallbyuserenabled",
       "quote": "This policy doesn't support dynamic refresh. Changes to this policy, whether enabled, disabled, or not configured, take effect only after the browser is restarted.",
@@ -174,8 +234,8 @@
       "fix": null
     },
     {
-      "n": 14,
-      "where": "controls[0].scope; controls[0].note; What's changing; Scope; Governance controls",
+      "n": 20,
+      "where": "What's changing; Scope; controls[0].scope; controls[0].note; Governance controls",
       "type": "applicability",
       "claim": "WebAppInstallByUserEnabled applies per profile.",
       "status": "supported",
@@ -185,10 +245,10 @@
       "fix": null
     },
     {
-      "n": 15,
-      "where": "controls[0].note; What's changing; Risk assessment; Scope; Governance controls; Open questions",
+      "n": 21,
+      "where": "What's changing; Risk assessment; Scope; controls[0].note; Governance controls; Open questions",
       "type": "applicability",
-      "claim": "WebAppInstallByUserEnabled does not apply to profiles signed in with a Microsoft account.",
+      "claim": "WebAppInstallByUserEnabled does not apply to a profile signed in with a Microsoft account.",
       "status": "supported",
       "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/webappinstallbyuserenabled",
       "quote": "Applies to a profile that is signed in with a Microsoft account: No",
@@ -196,52 +256,41 @@
       "fix": null
     },
     {
-      "n": 16,
-      "where": "summary; controls[0].note; What's changing; Scope; Governance guidance",
-      "type": "availability",
-      "claim": "WebAppInstallByUserEnabled is supported on Windows starting with Edge 145.",
+      "n": 22,
+      "where": "What's changing; Why it matters; Risk assessment; Scope; controls[1].note; Governance guidance",
+      "type": "applicability",
+      "claim": "Apps specified by WebAppInstallForceList install regardless of WebAppInstallByUserEnabled.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/webappinstallbyuserenabled",
-      "quote": "Windows: ≥ 145",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/webappinstallforcelist",
+      "quote": "The 'WebAppInstallByUserEnabled' policy doesn't affect this policy. Web apps specified by this policy are installed regardless of the 'WebAppInstallByUserEnabled' policy setting.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 17,
-      "where": "summary; controls[0].note; What's changing; Scope; Governance guidance",
-      "type": "availability",
-      "claim": "WebAppInstallByUserEnabled is supported on macOS starting with Edge 145.",
+      "n": 23,
+      "where": "controls[0].ui; What's changing; Governance guidance; rendered controls table",
+      "type": "admin-path",
+      "claim": "The Group Policy control is Administrative Templates > Microsoft Edge > Enable User Web App Install From Browser.",
       "status": "supported",
       "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/webappinstallbyuserenabled",
-      "quote": "macOS: ≥ 145",
+      "quote": "GP name: Enable User Web App Install From Browser\nGP path (Mandatory): Administrative Templates/Microsoft Edge",
       "severity": null,
       "fix": null
     },
     {
-      "n": 18,
-      "where": "What's changing; Scope",
-      "type": "availability",
-      "claim": "WebAppInstallByUserEnabled is not supported on Android.",
+      "n": 24,
+      "where": "controls[0].api; Governance guidance; rendered controls table",
+      "type": "command",
+      "claim": "The registry setting is WebAppInstallByUserEnabled, a REG_DWORD value under SOFTWARE\\Policies\\Microsoft\\Edge.",
       "status": "supported",
       "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/webappinstallbyuserenabled",
-      "quote": "Android: Not supported",
+      "quote": "Path (Mandatory): SOFTWARE\\Policies\\Microsoft\\Edge\nValue name: WebAppInstallByUserEnabled\nValue type: REG\\_DWORD",
       "severity": null,
       "fix": null
     },
     {
-      "n": 19,
-      "where": "What's changing; Scope",
-      "type": "availability",
-      "claim": "WebAppInstallByUserEnabled is not supported on iOS.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/webappinstallbyuserenabled",
-      "quote": "iOS: Not supported",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 20,
-      "where": "controls[0].note; Scope",
+      "n": 25,
+      "where": "Scope: Policy type; controls[0].note",
       "type": "behaviour",
       "claim": "WebAppInstallByUserEnabled can be configured as a mandatory policy.",
       "status": "supported",
@@ -251,8 +300,8 @@
       "fix": null
     },
     {
-      "n": 21,
-      "where": "controls[0].note; Scope",
+      "n": 26,
+      "where": "Scope: Policy type; controls[0].note",
       "type": "behaviour",
       "claim": "WebAppInstallByUserEnabled cannot be configured as a recommended policy.",
       "status": "supported",
@@ -262,10 +311,10 @@
       "fix": null
     },
     {
-      "n": 22,
-      "where": "Scope",
-      "type": "admin-path",
-      "claim": "The Group Policy template file for WebAppInstallByUserEnabled is MSEdge.admx.",
+      "n": 27,
+      "where": "Scope: Policy type",
+      "type": "behaviour",
+      "claim": "The Group Policy ADMX file is MSEdge.admx.",
       "status": "supported",
       "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/webappinstallbyuserenabled",
       "quote": "GP ADMX file name: MSEdge.admx",
@@ -273,32 +322,32 @@
       "fix": null
     },
     {
-      "n": 23,
-      "where": "controls[0].ui; What's changing; Governance guidance; Governance controls table",
-      "type": "admin-path",
-      "claim": "The Group Policy path is Administrative Templates > Microsoft Edge > Enable User Web App Install From Browser.",
+      "n": 28,
+      "where": "controls[0].note; Scope; Governance guidance",
+      "type": "command",
+      "claim": "The macOS preference key is WebAppInstallByUserEnabled.",
       "status": "supported",
       "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/webappinstallbyuserenabled",
-      "quote": "GP name: Enable User Web App Install From Browser\nGP path (Mandatory): Administrative Templates/Microsoft Edge",
+      "quote": "Mac information and settings\nPreference Key name: WebAppInstallByUserEnabled",
       "severity": null,
       "fix": null
     },
     {
-      "n": 24,
-      "where": "controls[0].api; Governance controls table",
+      "n": 29,
+      "where": "Governance guidance: At rollout",
       "type": "command",
-      "claim": "The Windows registry setting is WebAppInstallByUserEnabled, type REG_DWORD, under SOFTWARE\\Policies\\Microsoft\\Edge.",
+      "claim": "Setting the macOS WebAppInstallByUserEnabled preference to false disables the policy.",
       "status": "supported",
       "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/webappinstallbyuserenabled",
-      "quote": "Path (Mandatory): SOFTWARE\\Policies\\Microsoft\\Edge\nPath (Recommended): N/A\nValue name: WebAppInstallByUserEnabled\nValue type: REG_DWORD",
+      "quote": "Data type\nBoolean\nMac information and settings\nPreference Key name: WebAppInstallByUserEnabled\nExample value:\n<false/>",
       "severity": null,
       "fix": null
     },
     {
-      "n": 25,
-      "where": "controls[0].note; Governance guidance: At rollout; Governance controls table",
+      "n": 30,
+      "where": "controls[0].note; Governance guidance: At rollout",
       "type": "command",
-      "claim": "The Disabled setting is represented by registry value 0x00000000.",
+      "claim": "The registry value 0x00000000 corresponds to Disabled.",
       "status": "supported",
       "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/webappinstallbyuserenabled",
       "quote": "Example value\nDisabled\nExample registry value\n0x00000000",
@@ -306,30 +355,30 @@
       "fix": null
     },
     {
-      "n": 26,
-      "where": "controls[0].note; Scope; Governance guidance: At rollout",
+      "n": 31,
+      "where": "controls[1].ui; Governance guidance; rendered controls table",
+      "type": "admin-path",
+      "claim": "The force-install control is Group Policy > Administrative Templates > Microsoft Edge > Configure list of force-installed Web Apps.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/webappinstallforcelist",
+      "quote": "GP name: Configure list of force-installed Web Apps\nGP path (Mandatory): Administrative Templates/Microsoft Edge",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 32,
+      "where": "controls[1].api; rendered controls table",
       "type": "command",
-      "claim": "On macOS, the WebAppInstallByUserEnabled preference key can be set to false to disable the policy.",
+      "claim": "The registry setting is WebAppInstallForceList, a REG_SZ value under SOFTWARE\\Policies\\Microsoft\\Edge.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/webappinstallbyuserenabled",
-      "quote": "Preference Key name: WebAppInstallByUserEnabled\nExample value:\n<false/>",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/webappinstallforcelist",
+      "quote": "Path (Mandatory): SOFTWARE\\Policies\\Microsoft\\Edge\nValue name: WebAppInstallForceList\nValue type: REG\\_SZ",
       "severity": null,
       "fix": null
     },
     {
-      "n": 27,
-      "where": "controls[1].note; What's changing; Why it matters; Risk assessment; Scope; Governance guidance; controls",
-      "type": "applicability",
-      "claim": "WebAppInstallByUserEnabled does not block apps deployed through WebAppInstallForceList.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/webappinstallbyuserenabled",
-      "quote": "This policy doesn't affect the 'WebAppInstallForceList' policy. Web apps specified by that policy are installed regardless of this policy setting.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 28,
-      "where": "controls[1].governs; controls[1].note; Risk assessment: Autonomy; Governance controls",
+      "n": 33,
+      "where": "controls[1].governs; Risk assessment: Autonomy & actions; Governance controls",
       "type": "behaviour",
       "claim": "WebAppInstallForceList silently installs the apps administrators list without user interaction.",
       "status": "supported",
@@ -339,10 +388,10 @@
       "fix": null
     },
     {
-      "n": 29,
-      "where": "controls[1].note; Governance controls table",
+      "n": 34,
+      "where": "controls[1].note; rendered controls table",
       "type": "behaviour",
-      "claim": "Users cannot uninstall apps installed through WebAppInstallForceList.",
+      "claim": "Users cannot uninstall web apps installed through WebAppInstallForceList.",
       "status": "supported",
       "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/webappinstallforcelist",
       "quote": "Users can't turn off the policy or uninstall these web apps.",
@@ -350,18 +399,7 @@
       "fix": null
     },
     {
-      "n": 30,
-      "where": "controls[1].note; What's changing",
-      "type": "behaviour",
-      "claim": "WebAppInstallForceList is an existing control predating Edge 145.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/webappinstallforcelist",
-      "quote": "Supported versions\nWindows: ≥ 80\nmacOS: ≥ 80",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 31,
+      "n": 35,
       "where": "controls[1].note; Governance controls",
       "type": "behaviour",
       "claim": "WebAppInstallForceList supports dynamic policy refresh.",
@@ -372,7 +410,7 @@
       "fix": null
     },
     {
-      "n": 32,
+      "n": 36,
       "where": "controls[1].scope; controls[1].note; Governance controls",
       "type": "applicability",
       "claim": "WebAppInstallForceList applies per profile.",
@@ -383,10 +421,10 @@
       "fix": null
     },
     {
-      "n": 33,
+      "n": 37,
       "where": "Governance controls",
       "type": "applicability",
-      "claim": "WebAppInstallForceList does not apply to profiles signed in with a Microsoft account.",
+      "claim": "WebAppInstallForceList does not apply to a profile signed in with a Microsoft account.",
       "status": "supported",
       "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/webappinstallforcelist",
       "quote": "Applies to a profile that is signed in with a Microsoft account: No",
@@ -394,73 +432,51 @@
       "fix": null
     },
     {
-      "n": 34,
-      "where": "controls[1].ui; Governance guidance; Governance controls table",
-      "type": "admin-path",
-      "claim": "The Group Policy path is Administrative Templates > Microsoft Edge > Configure list of force-installed Web Apps.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/webappinstallforcelist",
-      "quote": "GP name: Configure list of force-installed Web Apps\nGP path (Mandatory): Administrative Templates/Microsoft Edge",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 35,
-      "where": "controls[1].api; Governance controls table",
-      "type": "command",
-      "claim": "The Windows registry setting is WebAppInstallForceList, type REG_SZ, under SOFTWARE\\Policies\\Microsoft\\Edge.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/webappinstallforcelist",
-      "quote": "Path (Mandatory): SOFTWARE\\Policies\\Microsoft\\Edge\nPath (Recommended): N/A\nValue name: WebAppInstallForceList\nValue type: REG_SZ",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 36,
-      "where": "What's changing",
-      "type": "behaviour",
-      "claim": "The Stable release notes list WebAppInstallByUserEnabled as a new policy in version 145.0.3800.58.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-relnote-archive-stable-channel",
-      "quote": "Version 145.0.3800.58: February 14, 2026 (Stable)\nPolicy Updates\nNew policies\nWebAppInstallByUserEnabled - Enable User Web App Install From Browser",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 37,
-      "where": "What's changing",
-      "type": "date",
-      "claim": "The Stable release notes date version 145.0.3800.58 to February 14, 2026.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-relnote-archive-stable-channel",
-      "quote": "Version 145.0.3800.58: February 14, 2026 (Stable)",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 38,
-      "where": "front matter: licensing.notes; Cost and licensing",
-      "type": "absence",
-      "claim": "The WebAppInstallByUserEnabled reference page names no licence.",
+      "where": "What's changing; controls[1].note",
+      "type": "behaviour",
+      "claim": "WebAppInstallForceList is an existing control predating the new Edge 145 policy.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: '\"WebAppInstallByUserEnabled\" \"license\"'. Opened the full WebAppInstallByUserEnabled policy reference; its behaviour, supported features, Windows settings and Mac settings name no licence.",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/webappinstallforcelist",
+      "quote": "Supported versions\nWindows: ≥ 80\nmacOS: ≥ 80",
       "severity": null,
       "fix": null
     },
     {
       "n": 39,
-      "where": "front matter: licensing.model; licensing.notes; Cost and licensing; rationale: cost",
-      "type": "absence",
-      "claim": "Licensing specific to WebAppInstallByUserEnabled is not published, so the model is unknown.",
+      "where": "Why it matters",
+      "type": "behaviour",
+      "claim": "Installed web apps can open in a separate window.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: '\"WebAppInstallByUserEnabled\" \"license\"', '\"Microsoft Edge for Business\" \"licensing\"'. Opened WebAppInstallByUserEnabled, Microsoft Edge for Business and Edge management service; no policy-specific entitlement was stated.",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/webappinstallforcelist",
+      "quote": "{\"create_desktop_shortcut\": true, \"default_launch_container\": \"window\", \"url\": \"https://www.contoso.com/maps\"}",
       "severity": null,
       "fix": null
     },
     {
       "n": 40,
+      "where": "front matter: licensing.model; licensing.notes; Cost and licensing; rationale: cost",
+      "type": "absence",
+      "claim": "No policy-specific licensing requirement is published, so the licensing model is unknown.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: WebAppInstallByUserEnabled licensing license pricing; Microsoft Edge policies license free management service pricing. Read policy reference, management-service prerequisites and Edge enterprise FAQ; no entitlement for this policy found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 41,
+      "where": "front matter: licensing.notes; Cost and licensing",
+      "type": "absence",
+      "claim": "The WebAppInstallByUserEnabled reference page names no licence.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: WebAppInstallByUserEnabled licensing. Opened https://learn.microsoft.com/deployedge/microsoft-edge-policies/webappinstallbyuserenabled in full; it lists supported versions, behaviour and configuration but no licence.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 42,
       "where": "front matter: licensing.notes; Cost and licensing",
       "type": "licensing",
       "claim": "Creating an Intune-type configuration policy in the Edge management service requires an Intune licence.",
@@ -471,54 +487,32 @@
       "fix": null
     },
     {
-      "n": 41,
+      "n": 43,
       "where": "Cost and licensing; rationale: cost",
       "type": "absence",
-      "claim": "No meter is documented for WebAppInstallByUserEnabled.",
+      "claim": "No meter is documented for this policy.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: '\"WebAppInstallByUserEnabled\" licensing price meter'. Opened its policy reference, Microsoft Edge for Business and Edge management service; no meter for this policy was stated. Search results about Power Platform meters did not concern Edge.",
+      "quote": "Searched: WebAppInstallByUserEnabled licensing meter; Microsoft Edge WebAppInstallByUserEnabled pricing meter. Read policy reference, Edge management-service page and enterprise FAQ; none documents a meter for this policy.",
       "severity": null,
       "fix": null
-    },
-    {
-      "n": 42,
-      "where": "Why it matters: opening sentence",
-      "type": "behaviour",
-      "claim": "Installed web apps open outside the normal browser window.",
-      "status": "contradicted",
-      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/webappinstallforcelist",
-      "quote": "default_launch_container (for how the web app opens—a new tab is the default)",
-      "severity": "blocker",
-      "fix": "Replace 'Installed web apps open outside the normal browser window' with 'Installed web apps can open in a separate window'. The cited WebAppInstallForceList reference documents both tab and window launch containers, so a separate window is not universal."
-    },
-    {
-      "n": 43,
-      "where": "Risk assessment: Data exposure",
-      "type": "behaviour",
-      "claim": "The policy reads no data.",
-      "status": "unsupported",
-      "source": null,
-      "quote": "Searched: '\"WebAppInstallByUserEnabled\" \"data\"'. Opened the full policy reference and the Stable release-note entry; they describe installation and synchronization behaviour, not a guarantee that the policy reads no data.",
-      "severity": "major",
-      "fix": "Remove 'No change: the policy reads no data.' Keep the following supported sentence about excluding the apps data type from synchronization."
     },
     {
       "n": 44,
       "where": "Risk assessment: Change & support; Open questions",
       "type": "absence",
-      "claim": "Microsoft has not documented what disabling this policy does to web apps that users already installed.",
+      "claim": "Microsoft has not documented what disabling this policy does to web apps users already installed.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: '\"WebAppInstallByUserEnabled\" \"installed\"', '\"WebAppInstallByUserEnabled\" \"existing\"'. Opened the policy reference, WebAppInstallForceList and Stable release notes; none states whether disabling this policy removes or stops existing user-installed apps.",
+      "quote": "Searched: \"WebAppInstallByUserEnabled\" \"existing\"; Microsoft Edge WebAppInstallByUserEnabled existing installed web apps removed disabled. Read policy reference and force-install reference; neither states the fate of previously user-installed apps.",
       "severity": null,
       "fix": null
     },
     {
       "n": 45,
-      "where": "Governance controls: closing paragraph",
+      "where": "Governance controls",
       "type": "behaviour",
-      "claim": "The Microsoft Edge management service can deploy Edge settings from the Microsoft 365 admin center.",
+      "claim": "The Microsoft Edge management service can deploy browser settings from the Microsoft 365 admin center.",
       "status": "supported",
       "source": "https://learn.microsoft.com/deployedge/microsoft-edge-management-service",
       "quote": "The Microsoft Edge management service is a platform in the Microsoft 365 admin center that enables admins to easily configure Microsoft Edge browser settings for their organization.",
@@ -527,9 +521,9 @@
     },
     {
       "n": 46,
-      "where": "Governance controls: closing paragraph",
+      "where": "Governance controls",
       "type": "admin-path",
-      "claim": "The Edge management service is accessed in the Microsoft 365 admin center at Settings > Microsoft Edge.",
+      "claim": "The Edge management service is reached through Microsoft 365 admin center > Settings > Microsoft Edge.",
       "status": "supported",
       "source": "https://learn.microsoft.com/deployedge/microsoft-edge-management-service",
       "quote": "Go to the Microsoft 365 admin center and sign in.\nIn the main left navigation bar, go to Settings > Microsoft Edge.",
@@ -538,9 +532,9 @@
     },
     {
       "n": 47,
-      "where": "Governance controls: closing paragraph",
+      "where": "Governance controls",
       "type": "role",
-      "claim": "Accessing the Edge management service experience requires the Microsoft Edge Administrator role.",
+      "claim": "Accessing the Edge management service requires the Microsoft Edge Administrator role.",
       "status": "supported",
       "source": "https://learn.microsoft.com/deployedge/microsoft-edge-management-service",
       "quote": "You must be a Microsoft Edge Administrator to access the experience in Microsoft 365 Admin Center (Note: GDAP roles are currently not fully supported).",
@@ -549,18 +543,18 @@
     },
     {
       "n": 48,
-      "where": "Governance controls: closing paragraph",
+      "where": "Governance controls",
       "type": "behaviour",
-      "claim": "Edge management service settings are overridden by conflicting Group Policy or MDM policy on the device.",
-      "status": "contradicted",
+      "claim": "By default, conflicting Group Policy or MDM policy on the device overrides Edge management service settings.",
+      "status": "supported",
       "source": "https://learn.microsoft.com/deployedge/microsoft-edge-management-service",
-      "quote": "If you want the Microsoft Edge management service policy to override MDM/GPM policy you can set the override in the EdgeManagementPolicyOverridesPlatformPolicy policy.",
-      "severity": "blocker",
-      "fix": "Replace 'its settings are overridden by a conflicting Group Policy or MDM policy on the device' with 'by default, its settings are overridden by a conflicting Group Policy or MDM policy on the device'. The cited page documents an explicit policy-source precedence override."
+      "quote": "Any policies you apply with Microsoft Edge management service will be overridden if they conflict with an existing Group Policy Object (GPO) or Mobile Device Management (MDM) policy that's set on the device.",
+      "severity": null,
+      "fix": null
     }
   ],
   "precheck": {
-    "at": "2026-12-02T20:10:19.504Z",
+    "at": "2026-12-03T02:09:50.167Z",
     "summary": {
       "links": 5,
       "unreachable": 0,
@@ -645,5 +639,12 @@
     ],
     "roadmapDrift": []
   },
-  "history": []
+  "history": [
+    {
+      "date": "2026-12-02",
+      "status": "held",
+      "version": 1,
+      "model": "gpt-6.1-sol"
+    }
+  ]
 }

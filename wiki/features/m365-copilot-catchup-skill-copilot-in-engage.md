@@ -14,8 +14,8 @@ previewDate: null
 risk: "low"
 cost: "medium"
 impact: "medium"
-defaultState: "on"
-action: "prepare"
+defaultState: "unknown"
+action: "review"
 licensing:
   model: "per-user"
   notes: "Microsoft Learn states that users need a Microsoft Copilot licence to use Copilot in Viva Engage, assigned per user. Nothing specific to the catch-up card is published."
@@ -53,7 +53,7 @@ controls:
       kind: "powershell"
       call: "Set-MgUserLicense -UserId $userUPN -AddLicenses @{SkuId = \"<SkuId>\"} -RemoveLicenses @()"
       docs: "https://learn.microsoft.com/microsoft-365/enterprise/assign-licenses-to-user-accounts-with-microsoft-365-powershell"
-    note: "Needs at least License or User Administrator. Removing the licence turns off Copilot in Engage for that user and removes Copilot elsewhere too."
+    note: "Needs at least License or User Administrator. Removing the licence turns off Copilot in Engage for that user and also removes that licence entitlement outside Engage."
   - governs: "Engage-specific switch for Copilot in Engage or the catch-up card, separate from the licence"
     scope: "tenant"
     ui: null
@@ -61,26 +61,30 @@ controls:
     note: "The Copilot in Viva Engage setup page states there is no separate Engage setting; access is controlled by licence assignment."
 confidence: "medium"
 created: "2026-12-02"
-updated: "2026-12-02"
+updated: "2026-12-03"
 roadmapModified: "2025-04-25T22:15:45"
 changes:
   - date: "2026-12-02"
     note: "New briefing: the planned Copilot catch-up card in Viva Engage, its Microsoft Copilot licence requirement and the licence as the only documented control."
   - date: "2026-12-02"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 2 of 37 statements contradicted, 3 unconfirmed; taken offline until corrected"
-version: 1
+  - date: "2026-12-03"
+    note: "Corrected after the independent check: the card's default state is now Not stated, action moved to review, the agent-billing exclusion and the 'removes Copilot everywhere' wording are gone, and the cost and impact rationales are narrowed."
+  - date: "2026-12-03"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 40 statements confirmed"
+version: 2
 verification:
-  status: "held"
-  date: "2026-12-02"
-  version: 1
+  status: "verified"
+  date: "2026-12-03"
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 37
-  confirmed: 32
-  unconfirmed: 3
-  contradicted: 2
-  attempts: 1
-  hash: "4957f8e7c30a138ad41c729b589988a7"
+  claims: 40
+  confirmed: 40
+  unconfirmed: 0
+  contradicted: 0
+  attempts: 0
+  hash: "7471b70fa34e2631384e28cb7c977108"
 ---
 
 ## What's changing
@@ -95,7 +99,7 @@ The roadmap item is **In development**, with a target of **July CY2025** for Gen
 
 For licensed users this is a change in what the Engage homepage and community pages show, not a change in who can see what: Microsoft states that Copilot in Engage works only with data the user already has access to. The practical effect is on adoption and support. Users will start reading AI summaries of conversations instead of the posts themselves, and community managers may see fewer direct visits to threads.
 
-If nobody acts, licensed users get the card when it ships, because Copilot in Engage is on by default for anyone holding a Microsoft Copilot licence. Microsoft's setup page says access to Copilot in Engage is controlled by licence assignment and that there is no separate Engage setting.
+Microsoft has not stated whether the catch-up card appears automatically on arrival; the documented Copilot in Engage experience is on by default for licensed users. Microsoft's setup page says access to Copilot in Engage is controlled by licence assignment and that there is no separate Engage setting.
 
 ## Risk assessment
 
@@ -115,7 +119,7 @@ If nobody acts, licensed users get the card when it ships, because Copilot in En
 ## Cost and licensing
 
 - **Licence:** the [Copilot in Viva Engage setup page](https://learn.microsoft.com/viva/engage/configure-microsoft-365-copilot-in-viva-engage) states users need a Microsoft Copilot licence, and that access is controlled by licence assignment. The [Viva Engage setup requirements](https://learn.microsoft.com/viva/engage/setup#copilot-experience) page calls it the Microsoft 365 Copilot licence.
-- **Meter:** the catch-up card is described as part of Copilot in Engage. The setup page says Microsoft 365 agents used inside Copilot in Engage are billed as in Microsoft Copilot; that applies to agents, not to this card.
+- **Meter:** the catch-up card is described as part of Copilot in Engage. The setup page says Microsoft 365 agents used inside Copilot in Engage are billed as in Microsoft Copilot.
 - **Indirect costs:** communication to licensed users and community managers.
 - **Not yet published:** any licensing or pricing specific to the catch-up card.
 
@@ -130,9 +134,8 @@ If nobody acts, licensed users get the card when it ships, because Copilot in En
 ## Governance guidance
 
 ### Before rollout
-- Confirm which users hold a Microsoft 365 Copilot licence (Microsoft 365 admin center > Users > Active users), since that list decides who sees the card.
+- Confirm which users hold a Microsoft 365 Copilot licence (Microsoft 365 admin center > Users > Active users), to identify users licensed for Copilot in Engage.
 - Tell community managers of busy communities that licensed members may read a Copilot summary of activity since their last visit instead of every post.
-- Review membership of private communities whose content should not reach summaries for users who joined them long ago and no longer need them.
 
 ### At rollout
 - Watch Message center and the Copilot in Viva Engage setup page for the card's arrival, since the roadmap target of July CY2025 has passed without a change of status.
@@ -148,12 +151,12 @@ If nobody acts, licensed users get the card when it ships, because Copilot in En
 <table class="controls">
 <thead><tr><th>Control</th><th>Admin UI</th><th>API and automation</th></tr></thead>
 <tbody>
-<tr><td data-label="Control"><strong>Which users hold a Microsoft 365 Copilot licence, and so get Copilot in Viva Engage</strong><br><small>User</small><br><small class="controls__note">Needs at least License or User Administrator. Removing the licence turns off Copilot in Engage for that user and removes Copilot elsewhere too.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Users › Active users › user › Licenses and Apps › Licenses <a href="https://learn.microsoft.com/microsoft-365/admin/manage/assign-licenses-to-users" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-MgUserLicense -UserId $userUPN -AddLicenses @{SkuId = &quot;&lt;SkuId&gt;&quot;} -RemoveLicenses @()</code> <a href="https://learn.microsoft.com/microsoft-365/enterprise/assign-licenses-to-user-accounts-with-microsoft-365-powershell" rel="noopener" class="controls__docs">Learn</a></td></tr>
+<tr><td data-label="Control"><strong>Which users hold a Microsoft 365 Copilot licence, and so get Copilot in Viva Engage</strong><br><small>User</small><br><small class="controls__note">Needs at least License or User Administrator. Removing the licence turns off Copilot in Engage for that user and also removes that licence entitlement outside Engage.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Users › Active users › user › Licenses and Apps › Licenses <a href="https://learn.microsoft.com/microsoft-365/admin/manage/assign-licenses-to-users" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-MgUserLicense -UserId $userUPN -AddLicenses @{SkuId = &quot;&lt;SkuId&gt;&quot;} -RemoveLicenses @()</code> <a href="https://learn.microsoft.com/microsoft-365/enterprise/assign-licenses-to-user-accounts-with-microsoft-365-powershell" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Engage-specific switch for Copilot in Engage or the catch-up card, separate from the licence</strong><br><small>Tenant</small><br><small class="controls__note">The Copilot in Viva Engage setup page states there is no separate Engage setting; access is controlled by licence assignment.</small></td><td data-label="Admin UI"><em class="controls__gap">Not yet documented</em></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
 </tbody>
 </table>
 
-Microsoft's setup page for Copilot in Viva Engage states that access is controlled by licence assignment and that there is no separate Engage setting, so the licence row is all-or-nothing: removing it removes Copilot from every app for that user, not just the catch-up card. Assigning or removing licences needs at least the License or User Administrator role.
+Microsoft's setup page for Copilot in Viva Engage states that access is controlled by licence assignment and that there is no separate Engage setting, so removing the licence changes the user's licence entitlement beyond Engage. Assigning or removing licences needs at least the License or User Administrator role.
 
 Viva Engage also has an **AI summarization** service, which Engage admins can turn off for the network, groups or individuals with feature access policies in PowerShell. Microsoft describes it as feeding network, conversation and audience analytics; it does not state whether it affects the catch-up card. See [/concepts/viva-feature-access-management/](/concepts/viva-feature-access-management/).
 
@@ -166,17 +169,6 @@ Viva Engage also has an **AI summarization** service, which Engage admins can tu
 
 <!-- rationale
 risk: Low. Microsoft documents that Copilot in Engage uses only data the user already has access to and cannot post or react for the user, so the card summarises content the reader could already see.
-cost: Medium. Copilot in Viva Engage needs a Microsoft Copilot licence for each user; the catch-up card comes with Copilot in Engage rather than as a separate purchase.
-impact: Medium. Users with a Microsoft Copilot licence who open Viva Engage on the web would see the card; unlicensed Engage users would not.
--->
-
-<!-- verifier-findings (2026-12-02, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, blocker] front matter: defaultState; Why it matters; Governance guidance; rationale: impact / default: The catch-up card itself is on by default and licensed users automatically get it when it ships. | Found: Searched: Viva Engage Copilot catch up catchup card home feed community default license pricing; "Viva Engage" "catchup" license default card. Opened Copilot configuration and Engage setup: automatic appearance describes Copilot, not the roadmap card. | Fix: Set defaultState to "unknown". Replace the first sentence of the second paragraph of Why it matters with "Microsoft has not stated whether the catch-up card appears automatically on arrival; the documented Copilot in Engage experience is on by default for licensed users." Replace "since that list decides who sees the card" with "to identify users licensed for Copilot in Engage". Replace the impact rationale with "Medium. The planned card concerns people using Viva Engage on the web; Microsoft has not documented its arrival behaviour."
-- [unsupported, blocker] Cost and licensing: Meter / cost: The documented agent billing does not apply to the catch-up card. | Found: Searched: Viva Engage Copilot catch up catchup card home feed community default license pricing; "Viva Engage" "catchup" license default card. Read Engage configuration, setup and Copilot licence options; none states a billing exclusion for the card. | Fix: Delete "; that applies to agents, not to this card". The existing Not yet published bullet already states the narrower pricing gap.
-- [contradicted, blocker] controls[0].note; Governance controls / applicability: Removing a user's Microsoft 365 Copilot licence removes Copilot from every app for that user. | Found: Microsoft 365 Copilot (Basic) refers to users without the Copilot add-on license, but who have access to Copilot capabilities inside apps (for example, Word or Excel). | Fix: Replace "and removes Copilot elsewhere too" in the row note with "and also removes that licence entitlement outside Engage". Replace "so the licence row is all-or-nothing: removing it removes Copilot from every app for that user, not just the catch-up card" with "so removing the licence changes the user's licence entitlement beyond Engage". | Source: https://learn.microsoft.com/copilot/plan/copilot-overview
-- [unsupported, blocker] rationale: cost / licensing: The catch-up card comes with Copilot in Engage rather than being a separate purchase. | Found: Searched: Viva Engage Copilot catch up catchup card home feed community default license pricing; "Viva Engage" "catchup" license default card. Read Engage setup, Copilot configuration and Copilot licence options; none confirms the card is included without a separate purchase. | Fix: Replace the cost rationale with "Medium. Copilot in Viva Engage requires a Microsoft Copilot licence assigned to each user; licensing or pricing specific to the planned catch-up card is not yet published."
-These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [contradicted, minor] Governance guidance: Before rollout / consistency: The checklist's instruction to review private-community membership has a corresponding controls-table row. | Found: Checklist: "Review membership of private communities". The table contains only user Copilot licence assignment and the absence of an Engage-specific switch. | Fix: Remove the checklist bullet beginning "Review membership of private communities" because that control has no corresponding table row.
+cost: Medium. Copilot in Viva Engage requires a Microsoft Copilot licence assigned to each user; licensing or pricing specific to the planned catch-up card is not yet published.
+impact: Medium. The planned card concerns people using Viva Engage on the web; Microsoft has not documented its arrival behaviour.
 -->

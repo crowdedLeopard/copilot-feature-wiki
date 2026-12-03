@@ -4,7 +4,7 @@ slug: "microsoft-teams-focus-on-the-conversation-while-facilitator-in-teams-mobi
 roadmapId: 579864
 topic: "modern-work"
 products: ["Microsoft Teams"]
-summary: "Microsoft plans speaker attribution for Facilitator notes captured from Teams on Android and iOS. Targeted December CY2026; Microsoft has not stated whether admins must act, and no mobile-specific control is documented."
+summary: "Facilitator in Teams on Android and iOS will transcribe in-person conversations and attribute speakers. Microsoft says it reaches Microsoft 365 Copilot users automatically from mid-December 2026; decide who should have Facilitator first."
 status: "in-development"
 releasePhase: ["General Availability"]
 clouds: ["Worldwide (Standard Multi-Tenant)"]
@@ -14,14 +14,17 @@ previewDate: null
 risk: "medium"
 cost: "low"
 impact: "medium"
-defaultState: "unknown"
-action: "review"
+defaultState: "on"
+action: "act-now"
 licensing:
   model: "included"
-  notes: "Microsoft Learn states Facilitator is included with a Microsoft Copilot licence and subject to available capacity. A price, meter or licence specific to mobile speaker attribution is not yet published."
-audiences: ["m365-admin","service-owner","compliance","end-user"]
-tags: ["teams","facilitator","mobile","meeting-transcripts","ai","privacy"]
+  notes: "Learn states Facilitator is included with a Microsoft Copilot licence and subject to available capacity; MC1577158 says the feature is available automatically to all users with a Microsoft 365 Copilot licence. No price or meter specific to mobile speaker attribution is published."
+audiences: ["m365-admin","service-owner","compliance","change-adoption"]
+tags: ["teams","facilitator","mobile","speaker-attribution","meeting-transcripts","m365-copilot","privacy","app-management"]
 sources:
+  - title: "MC1577158: Microsoft Teams mobile: Take notes with Facilitator for in-person conversations, now with speaker attribution"
+    url: "https://admin.microsoft.com/Adminportal/Home#/MessageCenter/:/messages/MC1577158"
+    kind: "message-center"
   - title: "Microsoft 365 Roadmap 579864"
     url: "https://www.microsoft.com/microsoft-365/roadmap?id=579864"
     kind: "roadmap"
@@ -31,19 +34,16 @@ sources:
   - title: "Overview of agent and app management and governance in Teams admin center"
     url: "https://learn.microsoft.com/microsoftteams/manage-apps"
     kind: "learn"
-  - title: "Facilitator in Microsoft Teams Rooms"
-    url: "https://learn.microsoft.com/microsoftteams/rooms/facilitator-teams-rooms"
-    kind: "learn"
-  - title: "Use app centric management to manage access to apps"
-    url: "https://learn.microsoft.com/microsoftteams/app-centric-management"
+  - title: "Use Microsoft Purview to manage data security & compliance for Microsoft Facilitator"
+    url: "https://learn.microsoft.com/purview/ai-teams-facilitator"
     kind: "learn"
   - title: "Update-M365TeamsApp"
-    url: "https://learn.microsoft.com/powershell/module/teams/update-m365teamsapp?view=teams-ps"
+    url: "https://learn.microsoft.com/powershell/module/microsoftteams/update-m365teamsapp"
     kind: "docs"
 videos: []
-related: ["microsoft-teams-ai-powered-notes-for-in-person-meetings-with-facilitator-in-teams-rooms-on","microsoft-teams-facilitator-detects-and-answers-questions","microsoft-teams-audio-announcement-for-recording-and-transcription","meeting-policy"]
+related: ["app-management","microsoft-teams-ai-powered-notes-for-in-person-meetings-with-facilitator-in-teams-rooms-on","meeting-transcripts","microsoft-teams-ai-powered-notes-for-in-person-meetings-with-facilitator-in-teams-r-560318"]
 controls:
-  - governs: "Whether Facilitator is available to everyone, specific users or groups, or no one"
+  - governs: "Who can use Facilitator: everyone, specific users or groups, or no one"
     scope: "tenant"
     ui:
       surface: "Teams admin center"
@@ -51,17 +51,28 @@ controls:
       docs: "https://learn.microsoft.com/microsoftteams/manage-apps"
     api:
       kind: "powershell"
-      call: "Update-M365TeamsApp -Id <Facilitator-app-id> -AppAssignmentType Everyone"
-      docs: "https://learn.microsoft.com/powershell/module/teams/update-m365teamsapp?view=teams-ps"
-    note: "This setting controls who can use built-in Teams agents such as Facilitator. The command sets app-centric availability; Microsoft does not state it also covers the Built-in Teams agents route."
+      call: "Update-M365TeamsApp -Id <app id> -AppAssignmentType Everyone"
+      docs: "https://learn.microsoft.com/powershell/module/microsoftteams/update-m365teamsapp"
+    note: "Covers Facilitator as a whole, not mobile capture alone. The cmdlet reference does not say it covers the Built-in Teams agents page."
+  - governs: "Whether Facilitator is allowed or blocked for the organisation"
+    scope: "tenant"
+    ui:
+      surface: "Teams admin center"
+      path: "Teams apps > Manage apps > Facilitator > Allow or Block"
+      docs: "https://learn.microsoft.com/microsoftteams/facilitator-teams"
+    api:
+      kind: "powershell"
+      call: "Update-M365TeamsApp -Id <app id> -IsBlocked $true"
+      docs: "https://learn.microsoft.com/powershell/module/microsoftteams/update-m365teamsapp"
+    note: "Learn says Facilitator is allowed by default unless all apps are blocked for the organisation."
   - governs: "A switch specific to mobile note-taking or speaker attribution"
     scope: "tenant"
     ui: null
     api: null
-    note: "Not yet documented at the time of writing (November 2026)."
+    note: "Not yet documented at the time of writing (December 2026)."
 confidence: "medium"
 created: "2026-11-19"
-updated: "2026-11-27"
+updated: "2026-12-03"
 roadmapModified: "2026-11-19T00:35:27"
 changes:
   - date: "2026-11-19"
@@ -78,77 +89,81 @@ changes:
     note: "Corrected: the controls notes no longer call the agent and app management page the later of the two Facilitator pages; the availability control's note now says it controls who can use built-in Teams agents such as Facilitator."
   - date: "2026-11-27"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 59 statements confirmed"
-version: 3
+  - date: "2026-12-03"
+    note: "Added Message center notice MC1577158: rollout from mid-December 2026, on automatically for Microsoft 365 Copilot users with no admin action; default now on and action act-now; added the Manage apps Allow or Block row."
+  - date: "2026-12-03"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 53 statements not yet confirmed"
+version: 4
 verification:
-  status: "verified"
-  date: "2026-11-27"
-  version: 3
+  status: "verified-with-gaps"
+  date: "2026-12-03"
+  version: 4
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 59
-  confirmed: 59
+  claims: 53
+  confirmed: 52
   unconfirmed: 0
-  contradicted: 0
+  contradicted: 1
   attempts: 0
-  hash: "2ca3fd2203ac97afc0865d68f807fba8"
+  hash: "c2c2e9046f3db20d710dcd300cae5bd3"
 ---
 
 ## What's changing
 
-Microsoft plans to add speaker attribution to Facilitator's note-taking in Teams mobile. The roadmap item describes a user starting note-taking from their phone so that Facilitator captures and transcribes an ad hoc, in-person discussion, then generates notes, summaries and follow-up actions in which speaker attribution distinguishes who said what.
+Facilitator, the AI note-taking agent in Teams, gains speaker attribution when a user starts note-taking from Teams on a phone. Microsoft's notice MC1577158 says users start note-taking from their phone to capture and transcribe an in-person discussion, speaker attribution helps distinguish who said what in the transcript, and afterwards the user gets notes, summaries and follow-up actions.
 
-Microsoft Learn does not yet describe this change. Its Facilitator setup page already lists "Mobile capture of ad-hoc discussions and action items" as generally available, and the roadmap item (status In development) targets December CY2026 for the speaker attribution version. What follows about behaviour is therefore the roadmap's description, plus what Learn says about Facilitator in general.
+MC1577158 says no admin action or configuration changes are required and that the feature will be available automatically to all users with a Microsoft 365 Copilot licence. Microsoft Learn's Facilitator setup page already lists "Mobile capture of ad-hoc discussions and action items" as generally available, but does not yet describe speaker attribution on mobile, so what follows about that behaviour is Microsoft's description in the roadmap item and the notice.
 
-The roadmap item lists Android and iOS, the Worldwide (Standard Multi-Tenant) cloud and General Availability as the release phase. Separately, Learn documents Facilitator in Teams Rooms for unscheduled in-person discussions as a preview, included with Teams Rooms Pro; that is a different surface from a phone.
+The roadmap item (status In development, release phase General Availability) targets December CY2026 for Android and iOS in the Worldwide (Standard Multi-Tenant) cloud. MC1577158 gives the rollout as beginning mid-December 2026 and completing by mid-December 2026. The notice sets no act-by date.
 
 ## Why it matters
 
-This puts AI transcription of in-person speech, with speaker attribution, into a phone app that is not tied to a scheduled meeting or a meeting room. For a service owner that raises questions about who is being captured, where the notes are kept and who can open them, none of which the roadmap item answers.
+This puts AI transcription of in-person speech, with speaker attribution, into a phone app outside any scheduled meeting or meeting room. Because Microsoft says it arrives automatically for Microsoft 365 Copilot users, anyone in your tenant who holds that licence and is allowed to use Facilitator will be able to transcribe a hallway or customer conversation from mid-December 2026 unless you narrow Facilitator's availability first.
 
-Microsoft has not stated what happens on arrival, so base planning on no source saying existing behaviour changes. Facilitator itself is documented as allowed by default, so users who hold the licence may be able to use the capability once it ships; confirm that before the December CY2026 target rather than after.
+The open issue for a service owner is the record it creates: Microsoft documents where Facilitator notes from meetings are kept and how Purview retains them, but not where notes from a phone-started conversation go. Decide who should have Facilitator, and what staff must tell the people they are transcribing, before the rollout rather than after.
 
 ## Risk assessment
 
 **Data exposure**
-- The roadmap item says Facilitator transcribes an in-person conversation and generates notes, summaries and follow-up actions. For Teams meetings, Learn says Facilitator data is stored as a .loop file in the Meetings folder in OneDrive of the user who initiated Facilitator and is treated as meeting transcript data. Where notes from a phone-started conversation are stored is not documented.
-- The roadmap says speaker attribution helps distinguish who said what. Which people can be attributed on mobile, and how, is not yet documented.
+- Facilitator transcribes an in-person conversation and generates notes, summaries and follow-up actions, per MC1577158. For meetings, Learn says Facilitator data is stored as a .loop file in the Meetings folder in the OneDrive of the user who initiated Facilitator and is treated as meeting transcript data. Where notes from mobile capture are stored is not yet documented.
+- Learn's Purview guidance for Facilitator names retention locations for Facilitator interactions and notes in meetings; it does not name a location for notes captured on a phone.
 
 **Security & identity**
-- Only licensed users can initiate Facilitator, per Learn. How mobile speaker attribution identifies a speaker is not described, so confirm it before telling staff what is captured about them.
+- Learn says only licensed users can initiate Facilitator. How mobile speaker attribution tells speakers apart is not yet documented, so confirm it before telling staff what is captured about them.
 
 **Autonomy & actions**
-- Facilitator generates follow-up actions from the conversation. The roadmap item does not say whether it sends or assigns them; check this once documentation exists.
+- Facilitator generates follow-up actions from the conversation. Microsoft has not said whether these are sent or assigned to anyone from mobile capture; confirm in a pilot.
 
 **Change & support**
-- People in the conversation who are not using Teams may not know capture is running. Plan guidance for staff on when to tell others they are being transcribed.
-- Learn documents Facilitator availability controls but none specific to mobile capture or speaker attribution at the time of writing (November 2026).
+- People in the conversation who are not using Teams may not know capture is running. Guidance on telling others before starting note-taking is the main mitigation, since Learn documents no mobile-specific switch at the time of writing (December 2026).
+- MC1577158 suggests notifying users and updating internal guidance for in-person note-taking in Teams mobile.
 
 ## Cost and licensing
 
-Learn's Facilitator setup page states that Facilitator is included with a Microsoft Copilot licence and subject to available capacity. It lists three licensing requirements: an eligible Microsoft 365 base licence, an eligible Microsoft Teams licence and a Microsoft Copilot licence. It also says unlicensed users cannot prompt Facilitator, though they can see others' prompts and Facilitator's responses.
+Learn's [Facilitator setup page](https://learn.microsoft.com/microsoftteams/facilitator-teams) states that Facilitator is included with a Microsoft Copilot licence and subject to available capacity, and lists three licensing requirements: an eligible Microsoft 365 base licence, an eligible Microsoft Teams licence and a Microsoft Copilot licence. MC1577158 says the feature will be available automatically to all users with a Microsoft 365 Copilot licence.
 
-A price, meter or licence specific to mobile speaker attribution is not yet published. The cost the sources show is therefore indirect: admin time to check availability and to brief users. The Teams Rooms in-person note-taking preview is documented as included with Teams Rooms Pro; that statement is about Teams Rooms devices and is not evidence for phones.
+No price, meter or capacity figure specific to mobile speaker attribution is published. The cost the sources show is indirect: admin time to set availability and to brief users and their colleagues.
 
 ## Scope
 
-The roadmap item lists Microsoft Teams on Android and iOS, the Worldwide (Standard Multi-Tenant) cloud and General Availability. No other cloud is listed on the roadmap item, which is a record fact and not a statement that the feature is unavailable elsewhere.
+MC1577158 says the feature is available to all users with a Microsoft 365 Copilot licence. The roadmap item lists Microsoft Teams on Android and iOS in the Worldwide (Standard Multi-Tenant) cloud; no other cloud is listed, which is not a statement that it is unavailable elsewhere.
 
-The Learn Facilitator page requires an eligible Microsoft 365 base licence, an eligible Teams licence and a Microsoft Copilot licence. Whether mobile note-taking needs anything beyond that, such as Loop experiences in Teams, is not stated for mobile. The target is December CY2026 and the status is In development, so treat dates as targets until the status is Launched.
+Availability is set by a Teams administrator in the Teams admin center (see the controls table). Learn says Facilitator is allowed by default unless all apps are blocked for the organisation. Rollout is targeted for December CY2026, with the notice giving mid-December 2026.
 
 ## Governance guidance
 
 ### Before rollout
-- Check whether Facilitator is allowed for your users in the Teams admin center under Teams apps > Built-in Teams agents (see the controls table), and decide which users or groups should have it.
-- Identify which users hold a Microsoft Copilot licence, since only licensed users can initiate Facilitator.
-- Draft guidance for staff on telling other people when they start phone note-taking in a conversation.
+- Check Facilitator's availability in the Teams admin center under Teams apps > Built-in Teams agents, and narrow it to specific users or groups if not everyone with a Copilot licence should transcribe in-person conversations.
+- Confirm whether Facilitator is allowed or blocked under Teams apps > Manage apps, since Learn documents both routes.
+- Agree with your compliance and privacy teams what staff must tell others before starting note-taking on a phone, and publish it as MC1577158 suggests.
 
 ### At rollout
-- Watch Message center and the roadmap item for a change in status from In development, and for any post that sets a default or an act-by date.
-- Test the feature with a pilot group on Android and iOS and record where the notes are saved and who can open them.
+- Test mobile note-taking with a pilot group on Android and iOS, and record where the notes are saved, who can open them and how speakers are identified.
+- Watch Message center for updates to MC1577158 and the Facilitator setup page for a mobile-specific setting.
 
 ### After rollout
-- Confirm with your compliance team how notes saved from phone-started conversations are retained and searched, once Microsoft documents where they are stored.
-- Revisit the availability setting if pilot results show notes landing somewhere your retention or eDiscovery processes do not reach.
+- Check whether your Purview retention policies and eDiscovery searches reach the notes found in the pilot, and adjust them or Facilitator's availability if they do not.
+- Review whether follow-up actions created from in-person conversations reach anyone outside the user who started capture.
 
 ## Governance controls
 
@@ -157,27 +172,33 @@ The Learn Facilitator page requires an eligible Microsoft 365 base licence, an e
 <table class="controls">
 <thead><tr><th>Control</th><th>Admin UI</th><th>API and automation</th></tr></thead>
 <tbody>
-<tr><td data-label="Control"><strong>Whether Facilitator is available to everyone, specific users or groups, or no one</strong><br><small>Tenant</small><br><small class="controls__note">This setting controls who can use built-in Teams agents such as Facilitator. The command sets app-centric availability; Microsoft does not state it also covers the Built-in Teams agents route.</small></td><td data-label="Admin UI"><strong>Teams admin center</strong><br>Teams apps › Built-in Teams agents › agent › Edit availability <a href="https://learn.microsoft.com/microsoftteams/manage-apps" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Update-M365TeamsApp -Id &lt;Facilitator-app-id&gt; -AppAssignmentType Everyone</code> <a href="https://learn.microsoft.com/powershell/module/teams/update-m365teamsapp?view=teams-ps" rel="noopener" class="controls__docs">Learn</a></td></tr>
-<tr><td data-label="Control"><strong>A switch specific to mobile note-taking or speaker attribution</strong><br><small>Tenant</small><br><small class="controls__note">Not yet documented at the time of writing (November 2026).</small></td><td data-label="Admin UI"><em class="controls__gap">Not yet documented</em></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
+<tr><td data-label="Control"><strong>Who can use Facilitator: everyone, specific users or groups, or no one</strong><br><small>Tenant</small><br><small class="controls__note">Covers Facilitator as a whole, not mobile capture alone. The cmdlet reference does not say it covers the Built-in Teams agents page.</small></td><td data-label="Admin UI"><strong>Teams admin center</strong><br>Teams apps › Built-in Teams agents › agent › Edit availability <a href="https://learn.microsoft.com/microsoftteams/manage-apps" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Update-M365TeamsApp -Id &lt;app id&gt; -AppAssignmentType Everyone</code> <a href="https://learn.microsoft.com/powershell/module/microsoftteams/update-m365teamsapp" rel="noopener" class="controls__docs">Learn</a></td></tr>
+<tr><td data-label="Control"><strong>Whether Facilitator is allowed or blocked for the organisation</strong><br><small>Tenant</small><br><small class="controls__note">Learn says Facilitator is allowed by default unless all apps are blocked for the organisation.</small></td><td data-label="Admin UI"><strong>Teams admin center</strong><br>Teams apps › Manage apps › Facilitator › Allow or Block <a href="https://learn.microsoft.com/microsoftteams/facilitator-teams" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Update-M365TeamsApp -Id &lt;app id&gt; -IsBlocked $true</code> <a href="https://learn.microsoft.com/powershell/module/microsoftteams/update-m365teamsapp" rel="noopener" class="controls__docs">Learn</a></td></tr>
+<tr><td data-label="Control"><strong>A switch specific to mobile note-taking or speaker attribution</strong><br><small>Tenant</small><br><small class="controls__note">Not yet documented at the time of writing (December 2026).</small></td><td data-label="Admin UI"><em class="controls__gap">Not yet documented</em></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
 </tbody>
 </table>
 
-Learn gives two routes for Facilitator availability. The Facilitator setup page says to allow or block Facilitator under Teams apps > Manage apps, and says Facilitator is allowed by default unless all apps are blocked for the organisation. The Teams agent and app management page says built-in agents such as Facilitator are managed from Teams apps > Built-in Teams agents, not Manage apps. The two pages disagree; the table uses the Built-in Teams agents route documented on the agent and app management page, and you should check which page your tenant shows.
+Learn gives two routes for Facilitator availability. The Facilitator setup page says to allow or block Facilitator under Teams apps > Manage apps, and that Facilitator is allowed by default unless all apps are blocked for the organisation. The agent and app management overview says built-in agents such as Facilitator are managed from the Built-in Teams agents page, not the Manage apps page. Check which your tenant shows. Both are Facilitator-wide controls: they govern meetings and mobile capture alike, not mobile alone.
 
-The Facilitator setup page documents [app-centric management](https://learn.microsoft.com/microsoftteams/app-centric-management); the `Update-M365TeamsApp` command in the table sets app-centric availability to Everyone. Microsoft does not state there whether this automation also covers the newer Built-in Teams agents route.
+`Update-M365TeamsApp` updates app state and availability; the reference does not say whether it also covers the Built-in Teams agents page.
 
-Learn also documents that Loop experiences in Teams control AI-generated notes for meetings, using the `IsCollabMeetingNotesFluidEnabled` setting in PowerShell, tenant-wide. That is documented for meetings; it is not confirmed to apply to notes started on a phone.
+The Facilitator setup page documents the tenant-wide `IsCollabMeetingNotesFluidEnabled` setting as the control for AI-generated notes for meetings; it does not say whether it covers notes captured on a phone.
 
 ## Open questions
 
-- Where are notes from a phone-started conversation stored, who can open them, and do retention and eDiscovery cover them? Watch the Facilitator setup page and Purview guidance on Microsoft Learn.
-- How does speaker attribution identify people on mobile? The Teams Rooms page says only participants who add their names at the start and have enrolled profiles are attributed; whether that applies to phones is not stated.
-- Is the capability on by default for licensed users when it launches, and will Microsoft send a Message center post? The default is not stated.
-- Which control governs mobile capture: Built-in Teams agents availability, the transcription policy, the Loop setting or something new?
-- Does speaker attribution carry a licence, price or capacity limit beyond the Microsoft Copilot licence?
+- Where are notes from a phone-started conversation stored, who can open them, and do Purview retention and eDiscovery reach them? Watch the Facilitator setup page and its Purview guidance.
+- How does speaker attribution on mobile identify people, and does it rely on enrolled voice profiles? Watch the Facilitator setup page.
+- Will Microsoft add a setting to turn off mobile capture or speaker attribution without blocking Facilitator in meetings? Watch Message center and the Teams admin center documentation.
+- Does the capacity limit Learn mentions for Facilitator apply to mobile capture, and how is it reported? Watch the Facilitator setup page.
 
 <!-- rationale
-risk: Medium. A phone can capture an in-person conversation and turn it into notes with speaker attribution, and Microsoft has not yet documented where these notes are stored or a control specific to mobile capture.
-cost: Low. Facilitator is documented as included with a Microsoft Copilot licence, subject to available capacity; no separate price or meter for mobile speaker attribution is published, so the known cost is admin time.
-impact: Medium. Licensed users on Android and iOS who start note-taking notice it, and the people being recorded in a conversation are affected without using Teams themselves.
+risk: Medium. Licensed users can transcribe in-person speech from a phone with no admin action, and Microsoft documents app-level availability controls but not where mobile notes are stored or a switch for mobile capture alone.
+cost: Low. Learn states Facilitator is included with a Microsoft Copilot licence, subject to available capacity; no separate price or meter for mobile speaker attribution is published, so the known cost is admin and communication time.
+impact: Medium. Copilot-licensed users on Teams mobile get it automatically, and colleagues in the conversation are transcribed without using Teams themselves.
+-->
+
+<!-- verifier-findings (2026-12-03, verified-with-gaps; checked by gpt-6.1-sol)
+The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
+- [contradicted, minor] Governance guidance: After rollout; Governance controls / consistency: Every control that the governance checklist asks readers to check or adjust has a controls-table row. | Found: Check whether your Purview retention policies and eDiscovery searches reach the notes found in the pilot, and adjust them or Facilitator's availability if they do not. ... Table rows cover Facilitator availability, Allow or Block, and a mobile-specific switch. | Fix: The After rollout step names Purview retention policies and eDiscovery searches without table rows. Without adding rows, replace that bullet with: 'Record whether the pilot notes meet your compliance team's retention and discovery requirements, and narrow Facilitator's availability if they do not.'
 -->

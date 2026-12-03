@@ -4,7 +4,7 @@ slug: "sharepoint-content-security-policy-control-in-tenant-administration"
 roadmapId: 485797
 topic: "modern-work"
 products: ["SharePoint"]
-summary: "SharePoint Online applies a Content Security Policy to modern pages, so scripts load only from trusted sources. Administrators should review the trusted script sources list and violation logs: inline script in custom solutions breaks under enforcement."
+summary: "SharePoint's Content Security Policy blocks untrusted and inline scripts under enforcement. Microsoft scheduled enforcement for 2026 but still describes reporting mode; administrators should check their tenant, trusted sources and violation logs."
 status: "launched"
 releasePhase: ["General Availability","Targeted Release"]
 clouds: ["Worldwide (Standard Multi-Tenant)","GCC","GCC High","DoD"]
@@ -86,7 +86,7 @@ controls:
     note: "Activity friendly name Violated Content Security Policy; records show DocumentUrl and BlockedUrl."
 confidence: "high"
 created: "2026-12-02"
-updated: "2026-12-02"
+updated: "2026-12-03"
 roadmapModified: "2026-03-23T23:15:39"
 changes:
   - date: "2026-12-02"
@@ -97,19 +97,23 @@ changes:
     note: "Corrected the breakage and data-exposure statements to match Microsoft's CSP page, narrowed the impact rationale, removed the csp=enforce checklist step and added the SPFx enterprise guidance source."
   - date: "2026-12-02"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 71 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 2
+  - date: "2026-12-03"
+    note: "Corrected the summary, which said CSP already blocks untrusted scripts; Microsoft's CSP page still describes reporting mode despite enforcement scheduled for 2026."
+  - date: "2026-12-03"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 77 statements confirmed"
+version: 3
 verification:
-  status: "held"
-  date: "2026-12-02"
-  version: 2
+  status: "verified"
+  date: "2026-12-03"
+  version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 71
-  confirmed: 70
+  claims: 77
+  confirmed: 77
   unconfirmed: 0
-  contradicted: 1
-  attempts: 2
-  hash: "0452394e1fba3ad1e3e08e83ab0d8859"
+  contradicted: 0
+  attempts: 0
+  hash: "e8a1c00d115714a23ca490aaeab49c29"
 ---
 
 ## What's changing
@@ -202,10 +206,4 @@ Enforcement and the resync are set only through SharePoint Online Management She
 risk: Medium. Microsoft's page schedules enforcement without admin action, and inline script and unlisted external scripts in custom SharePoint Framework solutions are then blocked; the trusted sources list and audit log cover it but need attention.
 cost: Low. The setting sits in the SharePoint admin center and SharePoint Online Management Shell, which the SharePoint service description lists across plans that include SharePoint; the cost is admin and developer time to fix affected solutions.
 impact: Medium. Owners and developers of custom SharePoint Framework solutions and Script Editor web parts notice, as do users of the modern pages those solutions run on.
--->
-
-<!-- verifier-findings (2026-12-02, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] summary / default: SharePoint Online currently applies CSP so scripts load only from trusted sources. | Found: Content Security Policy (CSP) is currently rolling out in SharePoint Online; no scripts are currently being blocked. CSP violations are only being logged at this time. | Fix: Replace the summary with: "SharePoint's Content Security Policy blocks untrusted and inline scripts under enforcement. Microsoft scheduled enforcement for 2026 but still describes reporting mode; administrators should check their tenant, trusted sources and violation logs." | Source: https://learn.microsoft.com/sharepoint/dev/spfx/content-securty-policy-trusted-script-sources
 -->

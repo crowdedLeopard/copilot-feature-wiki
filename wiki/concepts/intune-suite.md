@@ -4,8 +4,8 @@ title: "Microsoft Intune Suite: which licence unlocks Intune's advanced capabili
 slug: "intune-suite"
 summary: "Microsoft Intune Suite is the add-on licence tier, on top of Intune Plan 1, that unlocks Intune's advanced capabilities such as Endpoint Privilege Management and Remote Help. Administrators use it to work out who is already licensed, who needs a licence and what to trial."
 created: "2026-12-02"
-updated: "2026-12-02"
-version: 1
+updated: "2026-12-03"
+version: 2
 tags: ["intune-suite","licensing","intune","endpoint-privilege-management","remote-help","cost-management","m365-admin-center"]
 covers: []
 sources:
@@ -39,6 +39,9 @@ sources:
   - title: "user: assignLicense"
     url: "https://learn.microsoft.com/graph/api/user-assignlicense?view=graph-rest-1.0"
     kind: "learn"
+  - title: "Microsoft Intune pricing"
+    url: "https://www.microsoft.com/en-us/security/microsoft-intune-pricing"
+    kind: "docs"
 related: ["licensing","intune-rbac","microsoft-intune-intune-suite-unattended-remote-help-for-windows-remote-sign-in","microsoft-intune-intune-suite-operational-dashboard-to-gain-insight-on-epm-status-and-elev","microsoft-intune-intune-suite-automated-device-enrollment-without-user-affinity-for-vision"]
 controls:
   - governs: "Which users hold an Intune Suite or add-on licence"
@@ -78,18 +81,22 @@ changes:
     note: "New concept page: what the Intune Suite licence tier includes, how its capabilities are split across Microsoft 365 E3, E5 and E7 since July 2026, trial limits, and where licences and Remote Help are switched on."
   - date: "2026-12-02"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 63 statements contradicted, 1 unconfirmed; taken offline until corrected"
+  - date: "2026-12-03"
+    note: "Corrected: removed the unsupported claim that trial-built policies stop working, reworded the EPM licensing open question, noted the pricing page's different Plan 2 description, and completed the Billing > Licenses assignment route."
+  - date: "2026-12-03"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 67 statements confirmed"
 verification:
-  status: "held"
-  date: "2026-12-02"
-  version: 1
+  status: "verified"
+  date: "2026-12-03"
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 63
-  confirmed: 61
-  unconfirmed: 1
-  contradicted: 1
-  attempts: 1
-  hash: "b9c1867f3d2f04cfbc2e9eb3c6869738"
+  claims: 67
+  confirmed: 67
+  unconfirmed: 0
+  contradicted: 0
+  attempts: 0
+  hash: "316d8a1e223b6e42aceb0ab95aa4f0e0"
 ---
 
 ## What it is
@@ -140,7 +147,7 @@ For how licences are assigned in general, see [Licensing and licence assignment]
 
 - **E3 is not the whole Suite.** EPM, Cloud PKI and Enterprise Application Management come with E5 and E7, not E3. Planning EPM rollout on an E3 tenant without a separate subscription leaves the feature unlicensed.
 - **Remote Help licenses both ends.** Helpers and sharers both need a Remote Help licence; licensing only the help desk leaves users unable to receive help. The documented exception is supported Zebra and Samsung devices in Android dedicated (COSU) mode, where only the helper needs a licence.
-- **Trial lapse removes the feature.** After the 90-day trial and 30-day grace period, the capability is no longer available in the admin center. Policies and processes built during a trial stop working unless a licence is bought.
+- **Trial lapse removes the feature.** After the 90-day trial and 30-day grace period, the capability is no longer available in the admin center.
 - **One trial per capability.** A tenant gets one trial per capability, so a trial started too early cannot be repeated.
 - **Licences take time to activate.** Microsoft says new or trial licences can take between 30 minutes and 8 hours to become active, and Remote Help sessions may report that Remote Help isn't enabled in that window.
 - **Indirect use needs a licence.** An Intune licence is required for any user or device that benefits directly or indirectly from the Intune service, including through a Microsoft API.
@@ -159,7 +166,7 @@ For how licences are assigned in general, see [Licensing and licence assignment]
 </table>
 
 - **Roles**: assigning licences needs at least License Administrator or User Administrator in the Microsoft 365 admin center. Starting an add-on trial needs Global Administrator or Billing Administrator; other admins do not see the **Your add-ons** tab, but the **Capabilities** tab still shows what the tenant is eligible for.
-- Licences can also be assigned from **Billing > Licenses** in the Microsoft 365 admin center, to users or groups.
+- Licences can also be assigned from **Billing > Licenses > product > Assign licenses** in the Microsoft 365 admin center; the **Assign licenses** panel accepts users or groups.
 - A licence makes a capability available; each capability has its own settings and Intune role permissions. Who can use those is set through [Intune role-based access control](/concepts/intune-rbac/).
 - Trials are started from the Intune admin center but completed in the Microsoft 365 admin center; no API for starting an add-on trial is documented.
 
@@ -175,18 +182,7 @@ For how licences are assigned in general, see [Licensing and licence assignment]
 
 ## Open questions
 
-- Is EPM licensed per user or per device, and does every user on a targeted device need the licence?
-- The Remote Help and EPM pages say each needs a subscription in addition to Plan 1 or Plan 2, while the licensing page says Plan 2 includes Remote Help: which statement governs Remote Help on a Plan 2-only tenant?
+- Does every user on an EPM-targeted device need an EPM licence?
+- The Remote Help and EPM pages say each needs a subscription in addition to Plan 1 or Plan 2, while the licensing page says Plan 2 includes Remote Help: which statement governs Remote Help on a Plan 2-only tenant? The [Microsoft Intune pricing page](https://www.microsoft.com/en-us/security/microsoft-intune-pricing) instead describes Plan 2 as Tunnel for MAM, specialty and shared device management, and FOTA, and lists Remote Help among the standalone or Suite capabilities.
 - When will Government (GCC, GCC High, DoD) plans receive the same packaging, and on what terms?
 - What happens to an existing standalone Suite subscription once a bundle provides the same capabilities?
-
-<!-- verifier-findings (2026-12-02, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, major] Risks and limits: Trial lapse removes the feature / behaviour: Policies and processes built during a trial stop working unless a licence is bought. | Found: Searched: Intune trial expired policies stop working advanced capabilities grace period; "Intune" "trial" "policies" "stop working". Read add-ons and advanced-capabilities trial guidance; it establishes loss of capability access, not what happens to every existing policy or process. | Fix: Remove 'Policies and processes built during a trial stop working unless a licence is bought.' Retain the preceding documented statement that the capability is no longer available in the admin center after the trial and grace period.
-- [contradicted, blocker] Open questions: EPM per user or per device / absence: Whether EPM is licensed per user or per device remains an open question. | Found: EPM, EAM, Advanced Analytics, Remote Help, and Microsoft Cloud PKI are all available as standalone add-ons, each priced individually (ranging from $2.00–$5.00/user/month). | Fix: Replace the first Open questions bullet with 'Does every user on an EPM-targeted device need an EPM licence?' Remove the per-user-or-per-device part: Microsoft's pricing page explicitly prices standalone EPM per user/month. Do not infer the shared-device assignment rule from that price. | Source: https://www.microsoft.com/en-us/security/microsoft-intune-pricing
-These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] What it is: The three plans; Open questions / licensing: The Intune licensing page says Intune Plan 2 includes Remote Help. | Found: Microsoft Intune Plan 2: additive to Plan 1. Advanced endpoint management capabilities, including Remote Help and Advanced Analytics. | Fix: Extend the existing Plan 2 discrepancy note with: 'The Microsoft Intune pricing page instead describes Plan 2 as Tunnel for MAM, specialty and shared device management, and FOTA, and lists Remote Help among the standalone or Suite capabilities.' Reference https://www.microsoft.com/en-us/security/microsoft-intune-pricing. Keep the existing attribution to the licensing page rather than treating either description as settled. | Source: https://learn.microsoft.com/intune/fundamentals/licensing
-- [supported, minor] Governance controls: Billing > Licenses / admin-path: Microsoft 365 admin center > Billing > Licenses provides licence assignment to users or groups. | Found: In the admin center, go to the Billing > Licenses page. Select a product. On the product details page, select Assign licenses. In the Assign licenses panel, begin typing the name of a user or group | Fix: Complete the prose route as 'Billing > Licenses > product > Assign licenses', then say the Assign licenses panel accepts users or groups. The existing route stops on the correct page but leaves out the documented steps to the assignment control. | Source: https://learn.microsoft.com/microsoft-365/admin/manage/assign-licenses-to-users
-- [supported, minor] Governance controls: Intune role permissions / applicability: Intune RBAC governs which administrators can manage capability resources. | Found: With Intune RBAC, you can grant granular permissions to your admins to control who has access to your organization's resources, and what they can do with those resources. | Fix: Add the Microsoft pages relied on but absent from sources: https://learn.microsoft.com/intune/fundamentals/role-based-access-control/overview for Intune administrative permissions, and https://www.microsoft.com/en-us/security/microsoft-intune-pricing for the Plan 2 discrepancy and EPM's published per-user charging basis. | Source: https://learn.microsoft.com/intune/fundamentals/role-based-access-control/overview
--->

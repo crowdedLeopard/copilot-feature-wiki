@@ -120,15 +120,17 @@ changes:
     note: "Corrected: the Product Terms and DPA statement now carries Microsoft's exception for Anthropic models with Data Retention; the Anthropic setting path includes View all; removed an unsupported claim about earlier Copilot behaviour; reworded the Show Changes checklist step."
   - date: "2026-11-26"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 58 statements not yet confirmed"
+  - date: "2026-12-03"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 60 statements not yet confirmed"
 version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-11-26"
+  date: "2026-12-03"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 58
-  confirmed: 58
+  claims: 60
+  confirmed: 60
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -227,10 +229,10 @@ cost: Medium. Microsoft's service description lists Edit with Copilot in Excel a
 impact: Medium. Users who hold a Microsoft 365 Copilot licence and work in Excel on Windows or Mac see a new editing mode in the Copilot pane.
 -->
 
-<!-- verifier-findings (2026-11-26, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-03, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] What's changing; Scope / default: Microsoft's general Anthropic page says the EU, EFTA and UK default is No users. | Found: the default is set to **No users**. These regions include the European Union (EU), the European Free Trade Association (EFTA), and the United Kingdom (UK). | Fix: After the regional-default statement, add: 'However, Microsoft's apps-specific guidance says the apps-only setting is enabled by default for EU, EFTA and UK tenants created after March 25, 2026; check the actual tenant setting.' Cite https://learn.microsoft.com/copilot/implement/copilot-anthropic-apps, which states: 'This setting is enabled by default for tenants in the EU, EFTA, and UK that were created after March 25, 2026.' | Source: https://learn.microsoft.com/copilot/implement/connect-to-ai-subprocessor
-- [supported, minor] front matter: defaultState; Why it matters; rationale: impact / default: Editing is part of the regular Copilot in Excel experience for eligible users, supporting defaultState on. | Found: Copilot in Excel offers three modes: edit, plan, or chat. By default, Copilot in Excel opens in edit mode. | Fix: Add https://support.microsoft.com/topic/a2fd6fe4-97ac-416b-b89a-22f4d1357c7a to sources as 'Get started with Copilot in Excel'; it explicitly confirms the editing default. Keep defaultState as on. | Source: https://support.microsoft.com/topic/a2fd6fe4-97ac-416b-b89a-22f4d1357c7a
-- [supported, minor] Governance guidance: Before rollout, first bullet / admin-path: The shortened Anthropic route reaches the AI providers operating as Microsoft subprocessors page. | Found: Go to the Microsoft 365 admin center and select **Copilot** > **Settings** > **View all**. Select **AI providers operating as Microsoft subprocessors**. | Fix: Complete the first governance bullet's route as 'Microsoft 365 admin center > Copilot > Settings > View all > AI providers operating as Microsoft subprocessors > Available subprocessors for your organization > Anthropic > Choose who can access Anthropic models for Copilot and generative AI experiences', matching controls[1].ui. | Source: https://learn.microsoft.com/copilot/implement/connect-to-ai-subprocessor
+- [supported, minor] front matter: defaultState; Why it matters; rationale: impact / default: Editing is available without a separate administrator opt-in for eligible users, supporting defaultState on. | Found: Copilot in Excel offers three modes: edit, plan, or chat. By default, Copilot in Excel opens in edit mode. | Fix: Keep defaultState as on and add https://support.microsoft.com/topic/a2fd6fe4-97ac-416b-b89a-22f4d1357c7a to sources as 'Get started with Copilot in Excel'; this page explicitly states the editing default. | Source: https://support.microsoft.com/topic/a2fd6fe4-97ac-416b-b89a-22f4d1357c7a
+- [supported, minor] What's changing; Scope / default: The general Anthropic guidance describes the EU, EFTA and UK default as No users. | Found: the default is set to No users. These regions include the European Union (EU), the European Free Trade Association (EFTA), and the United Kingdom (UK). | Fix: After the regional-default statement, add: 'However, Microsoft's apps-specific guidance says the apps-only setting is enabled by default for EU, EFTA and UK tenants created after March 25, 2026; check the actual tenant setting.' Cite https://learn.microsoft.com/copilot/implement/copilot-anthropic-apps, which states: 'This setting is enabled by default for tenants in the EU, EFTA, and UK that were created after March 25, 2026.' | Source: https://learn.microsoft.com/copilot/implement/connect-to-ai-subprocessor
+- [supported, minor] Governance guidance: Before rollout, first bullet / admin-path: The shortened Copilot > Settings > View all > AI providers operating as Microsoft subprocessors route reaches the page holding the Anthropic control. | Found: Go to the Microsoft 365 admin center and select Copilot > Settings > View all. ... Select AI providers operating as Microsoft subprocessors. | Fix: Complete the first governance bullet's route as 'Microsoft 365 admin center > Copilot > Settings > View all > AI providers operating as Microsoft subprocessors > Available subprocessors for your organization > Anthropic > Choose who can access Anthropic models for Copilot and generative AI experiences', matching controls[1].ui. | Source: https://learn.microsoft.com/copilot/implement/connect-to-ai-subprocessor
 -->

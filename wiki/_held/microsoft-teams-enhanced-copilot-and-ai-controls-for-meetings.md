@@ -124,18 +124,20 @@ changes:
     note: "Corrected after verification: MC1532253's last update is now given as 19 November 2026; removed three checklist steps that pointed to replacement-policy settings with no controls-table row; cited the Learn page for the Transcription toggle."
   - date: "2026-11-26"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 79 statements not yet confirmed"
+  - date: "2026-12-03"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 3 of 78 statements contradicted, 0 unconfirmed; taken offline until corrected"
 version: 7
 verification:
-  status: "verified-with-gaps"
-  date: "2026-11-26"
+  status: "held"
+  date: "2026-12-03"
   version: 7
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 79
-  confirmed: 79
+  claims: 78
+  confirmed: 75
   unconfirmed: 0
-  contradicted: 0
-  attempts: 0
+  contradicted: 3
+  attempts: 1
   hash: "7523e9e8a00d17b67df9843c866d18b5"
 ---
 
@@ -241,8 +243,13 @@ cost: Low. The only cost the sources show is admin time to update scripts and ru
 impact: Medium. Teams administrators see two settings where there was one, and organisers get new AI options in their meeting options; Microsoft says the one-time mapping preserves each policy's current effective behaviour.
 -->
 
-<!-- verifier-findings (2026-11-26, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-03, held; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [contradicted, blocker] controls[2].ui; Governance controls table / absence: No admin UI is documented for controlling intelligent recap availability. | Found: go to Meetings > Meeting policies. ... Select the policy you want to change. ... Under Copilot and other AI, choose one of the Intelligent recap options: For all meetings, Only for transcribed meetings, or Off. | Fix: Replace controls[2].ui null and the corresponding table cell with Teams admin center > Meetings > Meeting policies > policy > Copilot and other AI > Intelligent recap, citing https://learn.microsoft.com/microsoftteams/manage-intelligent-recap-meetings. Add to the row note: 'The meeting-type UI controls are rolling out and might not be available in your tenant yet; they apply to newly created meetings when AllowIntelligentRecap is $true.' Cite that page in sources. | Source: https://learn.microsoft.com/microsoftteams/manage-intelligent-recap-meetings
+- [contradicted, blocker] controls[2].api; Governance controls table; Governance guidance: After rollout / command: The linked intelligent-recap-without-saving-transcripts page documents Set-CsTeamsMeetingPolicy -Identity <policyname> -AllowIntelligentRecap $false. | Found: ### How can I enable or disable this feature? For more information about how to manage intelligent recap availability and default settings, see Manage intelligent recap for Teams meetings. | Fix: Keep the command, but replace controls[2].api.docs and its rendered table link with https://learn.microsoft.com/microsoftteams/manage-intelligent-recap-meetings#turn-off-intelligent-recap, which explicitly gives Set-CsTeamsMeetingPolicy -Identity "SalesMeetingPolicy" -AllowIntelligentRecap $false. Add the page to sources; the existing link now redirects readers to that separate management article rather than showing the command. | Source: https://learn.microsoft.com/microsoftteams/intelligent-recap-without-saving-transcripts
+- [contradicted, blocker] controls[2].note; Governance controls: notes; Governance guidance: After rollout / behaviour: Turning off AllowIntelligentRecap disables recap for all meetings, with or without saved transcripts. | Found: Changes to the intelligent recap policy apply to newly created meetings. ... Existing recaps from meetings with saved transcripts aren't affected by policy changes. | Fix: Replace the unqualified 'all meetings' statement in the row note, rendered table and prose with: 'Setting -AllowIntelligentRecap $false turns off intelligent recap for newly created meetings, with or without saved transcripts; existing recaps from meetings with saved transcripts are not affected.' Qualify the After rollout advice as applying to newly created meetings. Cite https://learn.microsoft.com/microsoftteams/manage-intelligent-recap-meetings. | Source: https://learn.microsoft.com/microsoftteams/manage-intelligent-recap-meetings
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[1].ui / admin-path: Teams admin center > Meetings > Meeting policies > policy > Recording & transcription reaches the page section containing the transcription control. | Found: You can use the Recording & Transcription section in the Teams admin center or the -AllowTranscription parameter ... to manage your transcription policy. | Fix: Extend controls[1].ui.path and the rendered table path to 'Meetings > Meeting policies > policy > Recording & transcription > Transcription'. The already cited https://learn.microsoft.com/microsoftteams/meeting-transcription-captions gives the final step: 'Toggle Transcription On or Off.' | Source: https://learn.microsoft.com/microsoftteams/copilot-teams-transcription
+- [supported, minor] controls[1].ui; Governance controls table / admin-path: Teams admin center > Meetings > Meeting policies > policy > Recording & transcription reaches the transcription control's section. | Found: You can use the Recording & Transcription section in the Teams admin center or the -AllowTranscription parameter ... to manage your transcription policy. | Fix: Extend controls[1].ui.path and the rendered table path to 'Meetings > Meeting policies > policy > Recording & transcription > Transcription'. The already cited https://learn.microsoft.com/microsoftteams/meeting-transcription-captions gives the final step: 'Toggle Transcription On or Off.' | Source: https://learn.microsoft.com/microsoftteams/copilot-teams-transcription
+- [supported, minor] Governance controls: notes / behaviour: Turning intelligent recap off makes the related meeting option unavailable. | Found: The intelligent recap option isn't available in Meeting options for meetings where the policy turns it off. | Fix: Cite https://learn.microsoft.com/microsoftteams/manage-intelligent-recap-meetings for the sentence about making related settings unavailable; that supporting management page is not currently in sources. | Source: https://learn.microsoft.com/microsoftteams/manage-intelligent-recap-meetings
 -->

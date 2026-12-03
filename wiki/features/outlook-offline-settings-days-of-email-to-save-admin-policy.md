@@ -4,12 +4,12 @@ slug: "outlook-offline-settings-days-of-email-to-save-admin-policy"
 roadmapId: 570069
 topic: "modern-work"
 products: ["Outlook"]
-summary: "Tenant admins will be able to set the default \"Days of email to save\" value in new Outlook for Windows and lock it against user changes. Targeted November CY2026; no admin control is documented yet."
+summary: "Tenant admins will be able to set the default \"Days of email to save\" value in new Outlook for Windows and lock it against user changes. Targeted December CY2026; no admin control is documented yet."
 status: "in-development"
-releasePhase: ["General Availability","Targeted Release"]
+releasePhase: ["General Availability"]
 clouds: ["Worldwide (Standard Multi-Tenant)","GCC"]
 platforms: ["Desktop"]
-targetDate: "November CY2026"
+targetDate: "December CY2026"
 previewDate: null
 risk: "low"
 cost: "low"
@@ -34,6 +34,9 @@ sources:
   - title: "View or modify policy properties in Exchange Online for Outlook on the web and the new Outlook for Windows"
     url: "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-on-the-web/configure-outlook-web-app-mailbox-policy-properties"
     kind: "learn"
+  - title: "Outlook on the web in Exchange Online"
+    url: "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-on-the-web/outlook-web-app-mailbox-policies"
+    kind: "learn"
   - title: "Understand licensing in new Outlook for Windows"
     url: "https://learn.microsoft.com/microsoft-365-apps/outlook/get-started/licensing-options"
     kind: "learn"
@@ -43,6 +46,9 @@ sources:
   - title: "Only a subset of your Exchange mailbox items are synchronized in Outlook"
     url: "https://learn.microsoft.com/troubleshoot/outlook/user-interface/only-subset-items-synchronized"
     kind: "learn"
+  - title: "How to work offline in Outlook for Windows"
+    url: "https://support.microsoft.com/office/2460e4a8-16c7-47fc-b204-b1549275aac9"
+    kind: "docs"
 videos: []
 related: []
 controls:
@@ -55,7 +61,7 @@ controls:
     scope: "group"
     ui:
       surface: "Exchange admin center"
-      path: "Roles > Outlook web app policies > policy > Manage access > Offline access"
+      path: "Roles > Outlook web app policies > policy > Access > Manage access > Offline access"
       docs: "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-on-the-web/configure-outlook-web-app-mailbox-policy-properties"
     api:
       kind: "powershell"
@@ -64,8 +70,8 @@ controls:
     note: "Existing control: allows or blocks offline use. It does not set the number of days to save."
 confidence: "medium"
 created: "2026-11-21"
-updated: "2026-11-21"
-roadmapModified: "2026-08-27T22:38:48"
+updated: "2026-12-03"
+roadmapModified: "2026-12-02T23:58:27"
 changes:
   - date: "2026-11-21"
     note: "First briefing for this item: the policy is planned for November CY2026 and Microsoft Learn documents no admin control for it yet."
@@ -73,19 +79,23 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 39 statements not yet confirmed"
   - date: "2026-11-25"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 42 statements not yet confirmed"
-version: 1
+  - date: "2026-12-03"
+    note: "Target moved to December CY2026 and release phase to General Availability only; corrected the Exchange admin center path to include Access; noted the Exchange overview's wording on cross-client policies; added sources."
+  - date: "2026-12-03"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 45 statements confirmed"
+version: 2
 verification:
-  status: "verified-with-gaps"
-  date: "2026-11-25"
-  version: 1
+  status: "verified"
+  date: "2026-12-03"
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 42
-  confirmed: 42
+  claims: 45
+  confirmed: 45
   unconfirmed: 0
   contradicted: 0
   attempts: 0
-  hash: "cf2d1be8c95d8da5dd2dbfbc00f56bc2"
+  hash: "12a9b50625e99a9c307ba5355a90fcf0"
 ---
 
 ## What's changing
@@ -96,7 +106,7 @@ Microsoft Learn does not describe this policy yet, so what follows about its beh
 
 For background, the new Outlook for Windows release notes for May 30, 2025 (version 20250523006.11) say the default mail sync window in offline mode was expanded from seven days to 30 days.
 
-The record lists the item as In development, targeted for November CY2026, for Desktop, in Worldwide (Standard Multi-Tenant) and GCC, with General Availability and Targeted Release phases. The target is a plan, not a commitment.
+The record lists the item as In development, targeted for December CY2026, for Desktop, in Worldwide (Standard Multi-Tenant) and GCC, with a General Availability release phase. The target is a plan, not a commitment.
 
 ## Why it matters
 
@@ -133,7 +143,7 @@ Indirect costs are admin time to choose and test a value, and any extra local st
 
 ## Scope
 
-The roadmap item concerns new Outlook for Windows (platform Desktop) and the "Days of email to save" setting under Settings > General > Offline. The record lists Worldwide (Standard Multi-Tenant) and GCC, with General Availability and Targeted Release phases.
+The roadmap item concerns new Outlook for Windows (platform Desktop) and the "Days of email to save" setting under Settings > General > Offline. The record lists Worldwide (Standard Multi-Tenant) and GCC, with a General Availability release phase.
 
 Who can configure the policy, which users or mailboxes it targets and whether it needs a particular licence or role are not stated. Microsoft Learn notes that most new Outlook mailbox policies apply to both Outlook on the web and new Outlook for Windows; whether this one does is not stated.
 
@@ -163,13 +173,13 @@ Who can configure the policy, which users or mailboxes it targets and whether it
 <thead><tr><th>Control</th><th>Admin UI</th><th>API and automation</th></tr></thead>
 <tbody>
 <tr><td data-label="Control"><strong>Default value and user-change lock for &quot;Days of email to save&quot;</strong><br><small>Tenant</small><br><small class="controls__note">Planned per the roadmap; Microsoft Learn documents no admin setting or API for it at the time of writing (November 2026).</small></td><td data-label="Admin UI"><em class="controls__gap">Not yet documented</em></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
-<tr><td data-label="Control"><strong>Whether new Outlook for Windows can be used offline at all (existing control)</strong><br><small>Group</small><br><small class="controls__note">Existing control: allows or blocks offline use. It does not set the number of days to save.</small></td><td data-label="Admin UI"><strong>Exchange admin center</strong><br>Roles › Outlook web app policies › policy › Manage access › Offline access <a href="https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-on-the-web/configure-outlook-web-app-mailbox-policy-properties" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-OwaMailboxPolicy -OfflineEnabledWin $false</code> <a href="https://learn.microsoft.com/microsoft-365-apps/outlook/manage/policy-management" rel="noopener" class="controls__docs">Learn</a></td></tr>
+<tr><td data-label="Control"><strong>Whether new Outlook for Windows can be used offline at all (existing control)</strong><br><small>Group</small><br><small class="controls__note">Existing control: allows or blocks offline use. It does not set the number of days to save.</small></td><td data-label="Admin UI"><strong>Exchange admin center</strong><br>Roles › Outlook web app policies › policy › Access › Manage access › Offline access <a href="https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-on-the-web/configure-outlook-web-app-mailbox-policy-properties" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-OwaMailboxPolicy -OfflineEnabledWin $false</code> <a href="https://learn.microsoft.com/microsoft-365-apps/outlook/manage/policy-management" rel="noopener" class="controls__docs">Learn</a></td></tr>
 </tbody>
 </table>
 
 The policy itself has no documented admin surface or automation at the time of writing (November 2026), so the first row records that gap. The second row is an existing control: `OfflineEnabledWin` allows or blocks use of new Outlook for Windows offline. It does not set the number of days, and it should not be taken as a way to enforce this setting.
 
-Microsoft Learn says most of the new Outlook mailbox policies apply to both Outlook on the web and new Outlook for Windows, so you cannot enable them on one client but not the other. Changes to Outlook on the web mailbox policies might take up to 60 minutes to take effect.
+Microsoft Learn says most of the new Outlook mailbox policies apply to both Outlook on the web and new Outlook for Windows, so you cannot enable them on one client but not the other. The [Exchange overview](https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-on-the-web/outlook-web-app-mailbox-policies) instead states that all mailbox policies set for Outlook on the web also affect new Outlook for Windows. Changes to Outlook on the web mailbox policies might take up to 60 minutes to take effect.
 
 ## Open questions
 
@@ -183,14 +193,4 @@ Microsoft Learn says most of the new Outlook mailbox policies apply to both Outl
 risk: Low. The policy is a new control over a user setting that already exists in Settings > General > Offline; its default state is not stated, so the rating assumes today's user-chosen behaviour continues until Microsoft says otherwise.
 cost: Low. The only cost the sources show is admin time to choose a value, plus the extra local mail storage and sync traffic a longer window may cause; no price or meter specific to this policy is published.
 impact: Low. Admins configure it, and users notice only if the policy changes their value or stops them changing it in Offline settings of new Outlook for Windows.
--->
-
-<!-- verifier-findings (2026-11-25, verified-with-gaps; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Why it matters; Risk assessment: Data exposure; Cost and licensing; rationale: cost / behaviour: Days of email to save determines how many days of email are saved locally for offline access. | Found: Select the number of days to save emails locally: 1. Select Settings > General > Offline > Days of email to save. 2. From the dropdown, select 7, 30 (this is the default value), 90, or 180 days of email to save. | Fix: Add https://support.microsoft.com/office/2460e4a8-16c7-47fc-b204-b1549275aac9, titled 'How to work offline in Outlook for Windows', to sources for the existing local-save behaviour. | Source: https://support.microsoft.com/office/2460e4a8-16c7-47fc-b204-b1549275aac9
-- [supported, minor] Why it matters; Governance guidance: Before rollout; rationale: risk / behaviour: Users can currently choose the Days of email to save value in new Outlook's Offline settings. | Found: Update these settings to choose which folders to save and how many days of items to save. If you have more than one account, select the account you want the settings to apply to: | Fix: Cite https://support.microsoft.com/office/2460e4a8-16c7-47fc-b204-b1549275aac9 for the existing user-selectable setting; the same source addition supports the local-save description. | Source: https://support.microsoft.com/office/2460e4a8-16c7-47fc-b204-b1549275aac9
-- [supported, minor] Scope; Governance controls / applicability: Most new Outlook mailbox policies apply to both Outlook on the web and new Outlook for Windows rather than being independently enabled per client. | Found: Most of the mailbox policies apply to both Outlook on the web and new Outlook for Windows, so you can't enable them on one client but not the other. | Fix: Keep the cited 'most' wording, but add: 'The Exchange overview instead states that all mailbox policies set for Outlook on the web also affect new Outlook for Windows.' Cite https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-on-the-web/outlook-web-app-mailbox-policies. | Source: https://learn.microsoft.com/microsoft-365-apps/outlook/manage/policy-management
-- [supported, minor] controls[1].ui; Governance controls: existing-control table row / admin-path: The Exchange admin center route to the mailbox policy's Offline access section is Roles > Outlook web app policies > policy > Manage access > Offline access. | Found: In the EAC, go to Roles > Outlook web app policies. ... Access: Select Manage access. In the Edit access flyout that opens, the available settings are visible in the following sections: ... Offline access | Fix: Change controls[1].ui.path and the rendered path to 'Roles > Outlook web app policies > policy > Access > Manage access > Offline access'. Access is an omitted heading; the cited page gives the route only as far as the Offline access section. | Source: https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-on-the-web/configure-outlook-web-app-mailbox-policy-properties
-- [supported, minor] controls[1].scope / applicability: The existing mailbox-policy control can govern a group of users. | Found: A mailbox can only have one Outlook on the web mailbox policy applied to it. You can create different policies for different types of users in your Exchange Online organization. | Fix: Add https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-on-the-web/outlook-web-app-mailbox-policies to sources for mailbox-policy scope; this is the same source needed for the cross-client documentation difference. | Source: https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-on-the-web/outlook-web-app-mailbox-policies
 -->

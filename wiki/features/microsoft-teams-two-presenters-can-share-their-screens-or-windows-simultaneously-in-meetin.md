@@ -6,11 +6,11 @@ topic: "modern-work"
 products: ["Microsoft Teams"]
 summary: "Microsoft is adding simultaneous sharing by two presenters in Teams meetings, on by default, with rollout targeted to begin in early December 2026. Admins get a tenant-level control and organisers a meeting option; tell users and support teams."
 status: "in-development"
-releasePhase: ["General Availability","Targeted Release"]
+releasePhase: ["General Availability","Preview"]
 clouds: ["Worldwide (Standard Multi-Tenant)"]
 platforms: ["Desktop","Web"]
-targetDate: "January CY2027"
-previewDate: null
+targetDate: "February CY2027"
+previewDate: "January CY2027"
 risk: "low"
 cost: "low"
 impact: "high"
@@ -55,7 +55,7 @@ controls:
     scope: "user"
     ui:
       surface: "Teams admin center"
-      path: "Meetings > Meeting policies > policy > Content sharing"
+      path: "Meetings > Meeting policies > policy > Content sharing > Screen sharing mode"
       docs: "https://learn.microsoft.com/microsoftteams/meeting-policies-content-sharing"
     api:
       kind: "powershell"
@@ -64,8 +64,8 @@ controls:
     note: "General control: governs whether a user can share a desktop or window in a Teams meeting. It does not determine how many presenters share at once."
 confidence: "medium"
 created: "2026-11-18"
-updated: "2026-11-18"
-roadmapModified: "2026-11-13T19:41:44"
+updated: "2026-12-03"
+roadmapModified: "2026-12-02T23:58:27"
 changes:
   - date: "2026-11-18"
     note: "First briefing for this roadmap item, built from the roadmap record, MC1528014 and the Set-CsTeamsMeetingPolicy reference."
@@ -81,19 +81,23 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 46 statements confirmed"
   - date: "2026-11-25"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 49 statements not yet confirmed"
-version: 3
+  - date: "2026-12-03"
+    note: "Extended the Screen sharing mode admin path to end at the setting; roadmap dates and release phase now match the record (preview January CY2027, target February CY2027, General Availability and Preview)."
+  - date: "2026-12-03"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 48 statements confirmed"
+version: 4
 verification:
-  status: "verified-with-gaps"
-  date: "2026-11-25"
-  version: 3
+  status: "verified"
+  date: "2026-12-03"
+  version: 4
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 49
-  confirmed: 49
+  claims: 48
+  confirmed: 48
   unconfirmed: 0
   contradicted: 0
   attempts: 0
-  hash: "b345ff83750935b732079b2f4f5a4252"
+  hash: "f0e11357aa05a43f2b7ac1b3ad1143a5"
 ---
 
 ## What's changing
@@ -102,7 +106,7 @@ Two presenters will be able to share a screen or window at the same time in a Te
 
 Microsoft's notice MC1528014 (updated 3 November 2026) says the capability will be enabled for all meetings by default, so a second presenter can start sharing without the first presenter stopping. It also says meeting organisers will get a meeting option to control whether multiple presenters can share simultaneously in an individual meeting, and that organisations will have a tenant-level admin control over whether simultaneous sharing is available to their users. The notice sets no act-by date.
 
-The roadmap item (ID 80239) lists the status as In development, with a target of January CY2027, for General Availability and Targeted Release, on Desktop and Web, in the Worldwide (Standard Multi-Tenant) cloud. MC1528014 gives a later and more specific rollout window: it begins in early December 2026 (previously late November) and is expected to complete by mid-December 2026. Where the two differ, the notice's window is the one Microsoft gave tenants. Microsoft Learn has no page for this feature yet, so the behaviour described here is the roadmap's and the notice's description.
+The roadmap item (ID 80239) lists the status as In development, with a preview target of January CY2027 and a target of February CY2027, for General Availability and Preview, on Desktop and Web, in the Worldwide (Standard Multi-Tenant) cloud. MC1528014 gives a later and more specific rollout window: it begins in early December 2026 (previously late November) and is expected to complete by mid-December 2026. Where the two differ, the notice's window is the one Microsoft gave tenants. Microsoft Learn has no page for this feature yet, so the behaviour described here is the roadmap's and the notice's description.
 
 ## Why it matters
 
@@ -136,7 +140,7 @@ The known cost is indirect: admin time to review sharing settings and communicat
 
 **Who and where.** The roadmap item lists the Worldwide (Standard Multi-Tenant) cloud only, and the Desktop and Web platforms. It does not list US Government clouds; that is a record fact, not a statement that the feature is unavailable there.
 
-**Rollout.** Per MC1528014, General Availability (Worldwide) begins in early December 2026 and is expected to finish by mid-December 2026. The roadmap item gives a January CY2027 target and the status In development; treat both dates as Microsoft's targets.
+**Rollout.** Per MC1528014, General Availability (Worldwide) begins in early December 2026 and is expected to finish by mid-December 2026. The roadmap item gives a preview target of January CY2027, a February CY2027 target and the status In development; treat these dates as Microsoft's targets.
 
 **Who configures it.** The notice says organisations have a tenant-level admin control and organisers have a per-meeting option. The notice identifies meeting organisers for the per-meeting option but does not name a specific administrator role for the tenant-level control. The Set-CsTeamsMeetingPolicy reference documents an AllowMultipleScreenshare parameter, covered in the controls table, but does not say that it is the control the notice describes.
 
@@ -145,7 +149,7 @@ The known cost is indirect: admin time to review sharing settings and communicat
 ### Before rollout
 - Tell service desk and meeting organisers about the new behaviour before the early December 2026 rollout window that MC1528014 gives, as the notice recommends.
 - Identify teams that present sensitive material in meetings, and decide whether the default suits them or whether to limit simultaneous sharing once Microsoft confirms which control applies.
-- Review the current **Screen sharing mode** meeting policy setting for each policy (Teams admin center > Meetings > Meeting policies > policy > Content sharing), because it decides who can share a screen or window at all.
+- Review the current **Screen sharing mode** meeting policy setting for each policy (Teams admin center > Meetings > Meeting policies > policy > Content sharing > Screen sharing mode), because it decides who can share a screen or window at all.
 
 ### At rollout
 - Confirm in Message center whether MC1528014 changes again, since its timeline was already moved once.
@@ -162,7 +166,7 @@ The known cost is indirect: admin time to review sharing settings and communicat
 <thead><tr><th>Control</th><th>Admin UI</th><th>API and automation</th></tr></thead>
 <tbody>
 <tr><td data-label="Control"><strong>Whether multiple screenshare is available to users with a meeting policy</strong><br><small>User</small><br><small class="controls__note">Learn does not say this is the control MC1528014 describes, and says the setting has no effect until the feature is fully released.</small></td><td data-label="Admin UI"><em class="controls__gap">Not yet documented</em></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-CsTeamsMeetingPolicy -Identity &lt;policy name&gt; -AllowMultipleScreenshare $false</code> <a href="https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmeetingpolicy" rel="noopener" class="controls__docs">Learn</a></td></tr>
-<tr><td data-label="Control"><strong>Whether a user can share a desktop and window in a meeting (existing control)</strong><br><small>User</small><br><small class="controls__note">General control: governs whether a user can share a desktop or window in a Teams meeting. It does not determine how many presenters share at once.</small></td><td data-label="Admin UI"><strong>Teams admin center</strong><br>Meetings › Meeting policies › policy › Content sharing <a href="https://learn.microsoft.com/microsoftteams/meeting-policies-content-sharing" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-CsTeamsMeetingPolicy -Identity &lt;policy name&gt; -ScreenSharingMode &lt;value&gt;</code> <a href="https://learn.microsoft.com/microsoftteams/meeting-policies-content-sharing" rel="noopener" class="controls__docs">Learn</a></td></tr>
+<tr><td data-label="Control"><strong>Whether a user can share a desktop and window in a meeting (existing control)</strong><br><small>User</small><br><small class="controls__note">General control: governs whether a user can share a desktop or window in a Teams meeting. It does not determine how many presenters share at once.</small></td><td data-label="Admin UI"><strong>Teams admin center</strong><br>Meetings › Meeting policies › policy › Content sharing › Screen sharing mode <a href="https://learn.microsoft.com/microsoftteams/meeting-policies-content-sharing" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-CsTeamsMeetingPolicy -Identity &lt;policy name&gt; -ScreenSharingMode &lt;value&gt;</code> <a href="https://learn.microsoft.com/microsoftteams/meeting-policies-content-sharing" rel="noopener" class="controls__docs">Learn</a></td></tr>
 </tbody>
 </table>
 
@@ -184,10 +188,4 @@ The Screen sharing mode row is today's alternative. It decides whether a user ca
 risk: Low. It adds a second simultaneous shared stream in meetings; Microsoft's notice MC1528014 identifies no compliance considerations and describes a tenant-level admin control and an organiser meeting option.
 cost: Low. Teams licensing is documented and no meter is documented for this feature at the time of writing (November 2026), so the known cost is admin time and user communication. A requirement specific to simultaneous sharing is not yet published.
 impact: High. Microsoft's notice says the capability is enabled for all meetings by default, changing default screen-sharing behaviour.
--->
-
-<!-- verifier-findings (2026-11-25, verified-with-gaps; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[1].ui; Governance guidance; Governance controls / admin-path: Teams admin center > Meetings > Meeting policies > policy > Content sharing reaches the page section containing the existing screen-sharing control. | Found: In the left navigation of the Teams admin center, go to Meetings > Meeting policies. Select the policy that you want to edit. Go to the Content sharing section. | Fix: Extend controls[1].ui.path and the repeated paths to 'Meetings > Meeting policies > policy > Content sharing > Screen sharing mode' in Teams admin center. The cited content-sharing policy page names Screen sharing mode as the setting in that section. | Source: https://learn.microsoft.com/microsoftteams/meeting-policies-content-sharing
 -->

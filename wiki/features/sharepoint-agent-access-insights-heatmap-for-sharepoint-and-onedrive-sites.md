@@ -25,6 +25,9 @@ sources:
   - title: "Microsoft 365 Roadmap item 565027"
     url: "https://www.microsoft.com/microsoft-365/roadmap?id=565027"
     kind: "roadmap"
+  - title: "MC1577171: SharePoint: Agent Access Heatmap for SharePoint and OneDrive sites"
+    url: "https://admin.microsoft.com/Adminportal/Home#/MessageCenter/:/messages/MC1577171"
+    kind: "message-center"
   - title: "Agent access heatmap overview (preview)"
     url: "https://learn.microsoft.com/sharepoint/agent-access-heatmap-overview"
     kind: "learn"
@@ -42,6 +45,9 @@ sources:
     kind: "learn"
   - title: "Restrict SharePoint site access with Microsoft 365 groups and Microsoft Entra security groups"
     url: "https://learn.microsoft.com/sharepoint/restricted-access-control"
+    kind: "learn"
+  - title: "Start-SPOM365AgentAccessInsightsReport"
+    url: "https://learn.microsoft.com/powershell/module/microsoft.online.sharepoint.powershell/start-spom365agentaccessinsightsreport?view=sharepoint-ps"
     kind: "learn"
 videos: []
 related: ["sharepoint-sharepoint-agent-usage-statistics-across-all-sharepoint-sites","restricted-content-discovery","agent-registry","auditing"]
@@ -89,7 +95,7 @@ controls:
     note: "A separate report that Learn says remains available. Needs at least SharePoint administrator; PowerShell use needs a SharePoint Advanced Management add-on or Microsoft Copilot licence."
 confidence: "high"
 created: "2026-11-24"
-updated: "2026-12-01"
+updated: "2026-12-03"
 roadmapModified: "2026-11-30T23:56:15"
 changes:
   - date: "2026-11-24"
@@ -108,19 +114,23 @@ changes:
     note: "Roadmap status moved to Launched; the page now reports it beside Learn's continuing preview label. Minor findings on the Set-SPOSite and report cmdlet references left as they were."
   - date: "2026-12-01"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 102 statements not yet confirmed"
-version: 4
+  - date: "2026-12-03"
+    note: "Corrected after the independent check: noted that the Start-SPOM365AgentAccessInsightsReport reference still says its feature is rolling out soon, and added the rollout window and licence statement from Microsoft's notice MC1577171."
+  - date: "2026-12-03"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 105 statements not yet confirmed"
+version: 5
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-01"
-  version: 4
+  date: "2026-12-03"
+  version: 5
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 102
-  confirmed: 102
+  claims: 105
+  confirmed: 105
   unconfirmed: 0
   contradicted: 0
   attempts: 0
-  hash: "c07322d35b3af023e17cfb457f408cd2"
+  hash: "ff713ca39cce616e1ab98b8185918972"
 ---
 
 ## What's changing
@@ -131,7 +141,7 @@ The heatmap is a grid. Rows are agent platforms (Learn lists Copilot declarative
 
 It does not run by itself. Reports are built from the Microsoft 365 unified audit log, using audit data collected after data collection is turned on; an admin turns it on if prompted, then generates a report for the last 1, 7, 14 or 28 days. The existing agent access insights report under **Reports** > **Agent insights** remains available alongside it.
 
-The roadmap record lists the item as Launched, release phase General Availability, target July CY2026, for Worldwide (Standard Multi-Tenant), GCC, GCC High and DoD, on the Web platform. The record has no preview date. The two sources disagree on stage: the roadmap record lists the item as Launched for General Availability, while the Learn heatmap overview still marks the agent access heatmap as in preview.
+The roadmap record lists the item as Launched, release phase General Availability, target July CY2026, for Worldwide (Standard Multi-Tenant), GCC, GCC High and DoD, on the Web platform. The record has no preview date. The two sources disagree on stage: the roadmap record lists the item as Launched for General Availability, while the Learn heatmap overview still marks the agent access heatmap as in preview. Microsoft's notice MC1577171 gives public preview (Worldwide) as rolling out from mid-November 2026, expected to complete by mid-December 2026, and general availability (Worldwide, GCC, GCC High, DoD) as rolling out from early December 2026, expected to complete by late December 2026. It sets no act-by date and states that the feature requires a Microsoft 365 E7 license or an A365 license.
 
 ## Why it matters
 
@@ -218,12 +228,12 @@ The SharePoint Administrator or AI Administrator role is listed for the heatmap.
 
 The restricted content discovery page says the feature applies to SharePoint sites only and is not supported for OneDrive sites, while the heatmap lists OneDrive accounts among the content it reports on. Row 2 describes the control as that page documents it.
 
-Row 4 is today's report under Reports > Agent insights, which Learn says remains available. It is a different report with its own PowerShell cmdlets and is not a control over the heatmap. Learn also says content guardrails on the Settings page in Agent governance apply intent to every agent in scope; that setting is not a row here because its steps were not read for this briefing.
+Row 4 is today's report under Reports > Agent insights, which Learn says remains available. It is a different report with its own PowerShell cmdlets and is not a control over the heatmap. The agent access insights guide documents the row 4 command, while its cmdlet reference still says the associated feature will be rolling out soon. Learn also says content guardrails on the Settings page in Agent governance apply intent to every agent in scope; that setting is not a row here because its steps were not read for this briefing.
 
 ## Open questions
 
 - The roadmap record lists the item as Launched while Learn still marks the heatmap as a preview: when will the Learn pages drop the preview label, and will features or terminology change when they do? Watch the Learn page and Message center.
-- Will the heatmap reach GCC, GCC High and DoD as the roadmap lists, and will the licence requirement be the same there?
+- MC1577171 lists GCC, GCC High and DoD for general availability: will the licence requirement be the same there?
 - What does **Restrict content discovery** do when applied from the heatmap to a OneDrive account, given that the restricted content discovery page says OneDrive sites are not supported?
 - Is there a PowerShell cmdlet or API for the heatmap report and its data collection, or will the admin centre remain the only route?
 - Does anything else (storage, audit retention) add cost for the heatmap's data collection?
@@ -234,10 +244,9 @@ cost: Medium. Learn lists a Microsoft Agent 365 or Microsoft 365 E7 licence as a
 impact: Low. Learn lists the SharePoint Administrator or AI Administrator role as the prerequisite, so admins are the people who see the heatmap; end users are affected only if an admin applies a site restriction.
 -->
 
-<!-- verifier-findings (2026-12-01, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-03, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[1].api; Governance controls table / command: Set-SPOSite -Identity <site-url> -RestrictContentOrgWideSearch $true enables restricted content discovery. | Found: Set-SPOSite -Identity <site-url> -RestrictContentOrgWideSearch $true | Fix: Keep the call. Add: 'The restricted content discovery guide documents this call; the Set-SPOSite reference's valid-parameter list for Groups site collections omits RestrictContentOrgWideSearch.' Cite https://learn.microsoft.com/powershell/module/microsoft.online.sharepoint.powershell/set-sposite?view=sharepoint-ps, whose Description gives that narrower list despite listing the Boolean parameter in Syntax. | Source: https://learn.microsoft.com/sharepoint/restricted-content-discovery
-- [supported, minor] controls[2].api; Governance controls table / command: Set-SPOSite -Identity <siteurl> -RestrictedAccessControl $true enables site access restriction. | Found: Enable site access restriction Set-SPOSite -Identity <siteurl> -RestrictedAccessControl $true | Fix: Keep the call. Add: 'The restricted access control guide documents this call and includes OneDrive and group-connected sites, but the Set-SPOSite reference's valid-parameter lists for OneDrive and Groups site collections omit RestrictedAccessControl.' Cite https://learn.microsoft.com/powershell/module/microsoft.online.sharepoint.powershell/set-sposite?view=sharepoint-ps, whose Description gives those narrower lists. | Source: https://learn.microsoft.com/sharepoint/restricted-access-control
-- [supported, minor] controls[3].api; Governance controls table / command: Start-SPOM365AgentAccessInsightsReport -ReportPeriodInDays 28 generates the existing agent access insights report for 28 days. | Found: You can specify a different duration (7, 14, or 28 days) by using the -ReportPeriodInDays parameter. | Fix: Keep the call. Add: 'The agent access insights guide documents this command, while its cmdlet reference still says the associated feature will be rolling out soon.' Cite https://learn.microsoft.com/powershell/module/microsoft.online.sharepoint.powershell/start-spom365agentaccessinsightsreport?view=sharepoint-ps. | Source: https://learn.microsoft.com/sharepoint/insights-on-agent-access
+- [supported, minor] controls[1].api; Governance controls table / command: Set-SPOSite -Identity <site-url> -RestrictContentOrgWideSearch $true enables restricted content discovery. | Found: Set-SPOSite -Identity <site-url> -RestrictContentOrgWideSearch $true | Fix: Keep the call. Add: 'The Set-SPOSite reference lists a narrower set of valid parameters for group-connected sites that omits RestrictContentOrgWideSearch, although the restricted content discovery guide documents this command.' Cite https://learn.microsoft.com/powershell/module/microsoft.online.sharepoint.powershell/set-sposite?view=sharepoint-ps. | Source: https://learn.microsoft.com/sharepoint/restricted-content-discovery
+- [supported, minor] controls[2].api; Governance controls table / command: Set-SPOSite -Identity <siteurl> -RestrictedAccessControl $true enables site access restriction. | Found: Enable site access restriction: Set-SPOSite -Identity <siteurl> -RestrictedAccessControl $true | Fix: Keep the call. Add: 'The Set-SPOSite reference lists narrower valid-parameter sets for OneDrive and group-connected sites that omit RestrictedAccessControl, although the restricted access control guide documents the command and includes these site types.' Cite https://learn.microsoft.com/powershell/module/microsoft.online.sharepoint.powershell/set-sposite?view=sharepoint-ps. | Source: https://learn.microsoft.com/sharepoint/restricted-access-control
 -->

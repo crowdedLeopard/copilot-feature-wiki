@@ -3,8 +3,8 @@
   "roadmapId": 558859,
   "title": "Microsoft Purview: run a Power Automate flow when a retention label's retention period ends (GCC, GCC High, DoD)",
   "status": "verified",
-  "date": "2026-12-02",
-  "version": 3,
+  "date": "2026-12-03",
+  "version": 4,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
   "attempts": 0,
@@ -14,68 +14,68 @@
   "notes": [],
   "hold": null,
   "counts": {
-    "claims": 73,
-    "confirmed": 73,
+    "claims": 80,
+    "confirmed": 80,
     "unconfirmed": 0,
     "contradicted": 0,
     "blocker": 0,
     "major": 0,
     "minor": 0
   },
-  "summary": "The briefing accurately reports the administrator opt-in requirement, premium-connector dependency and documented configuration. It distinguishes the updated late-February to mid-May 2027 rollout from the unchanged January roadmap target and the older government-cloud planning tables.",
+  "summary": "The briefing's rollout window, administrator opt-in default, licensing requirements and configuration controls are supported. It accurately distinguishes the roadmap and tenant notice from the government-cloud planning tables, and flags the documented PowerShell limitations.",
   "claims": [
     {
       "n": 1,
-      "where": "front matter: products",
+      "where": "title; summary; What's changing; rationale: risk",
       "type": "record",
-      "claim": "The roadmap product is Microsoft Purview.",
+      "claim": "A retention-labeled item can initiate a Power Automate workflow at the end of its retention period.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"products\": [\"Microsoft Purview\"]",
+      "quote": "Initiate a Power Automate workflow when the item reaches the end of its retention period.",
       "severity": null,
       "fix": null
     },
     {
       "n": 2,
-      "where": "front matter: clouds; title; Scope",
+      "where": "front matter: clouds; title; What's changing; Scope",
       "type": "record",
       "claim": "The roadmap lists GCC, GCC High and DoD.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"clouds\": [\"GCC\", \"GCC High\", \"DoD\"]",
+      "quote": "\"clouds\": [\n    \"GCC\",\n    \"GCC High\",\n    \"DoD\"\n  ]",
       "severity": null,
       "fix": null
     },
     {
       "n": 3,
-      "where": "front matter: status; What's changing",
+      "where": "front matter: releasePhase; What's changing; Scope",
       "type": "record",
-      "claim": "The roadmap status is In development.",
+      "claim": "The roadmap release phase is General Availability.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"status\": \"In development\", \"statusKey\": \"in-development\"",
+      "quote": "\"releasePhase\": [\n    \"General Availability\"\n  ]",
       "severity": null,
       "fix": null
     },
     {
       "n": 4,
-      "where": "front matter: releasePhase; Scope",
+      "where": "front matter: platforms; What's changing; Scope",
       "type": "record",
-      "claim": "The release phase is General Availability.",
+      "claim": "The roadmap platform is Web.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"releasePhase\": [\"General Availability\"]",
+      "quote": "\"platforms\": [\n    \"Web\"\n  ]",
       "severity": null,
       "fix": null
     },
     {
       "n": 5,
-      "where": "front matter: platforms; Scope",
+      "where": "front matter: status; What's changing",
       "type": "record",
-      "claim": "The roadmap platform is Web.",
+      "claim": "The roadmap status is In development.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"platforms\": [\"Web\"]",
+      "quote": "\"status\": \"In development\"",
       "severity": null,
       "fix": null
     },
@@ -83,10 +83,10 @@
       "n": 6,
       "where": "front matter: targetDate; What's changing; Scope; Open questions",
       "type": "record",
-      "claim": "The roadmap still targets January CY2027.",
+      "claim": "The roadmap targets February CY2027.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"targetDate\": \"January CY2027\"",
+      "quote": "\"targetDate\": \"February CY2027\"",
       "severity": null,
       "fix": null
     },
@@ -103,12 +103,12 @@
     },
     {
       "n": 8,
-      "where": "title; summary; What's changing",
+      "where": "front matter: roadmapModified",
       "type": "record",
-      "claim": "The change enables a Power Automate workflow when an item reaches the end of its retention period.",
+      "claim": "The roadmap modification timestamp is 2026-12-02T23:58:27.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "Initiate a Power Automate workflow when the item reaches the end of its retention period.",
+      "quote": "\"modified\": \"2026-12-02T23:58:27\"",
       "severity": null,
       "fix": null
     },
@@ -119,7 +119,7 @@
       "claim": "The roadmap gives a complex disposition approval process as an example.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "For example, execute a complex disposition approval process",
+      "quote": "For example, execute a complex disposition approval process or move the file to an archive.",
       "severity": null,
       "fix": null
     },
@@ -130,7 +130,7 @@
       "claim": "The roadmap gives moving the file to an archive as an example.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "or move the file to an archive.",
+      "quote": "For example, execute a complex disposition approval process or move the file to an archive.",
       "severity": null,
       "fix": null
     },
@@ -147,9 +147,9 @@
     },
     {
       "n": 12,
-      "where": "summary; What's changing; Scope; Governance guidance",
+      "where": "summary; What's changing; Why it matters; Scope; Governance guidance; Open questions",
       "type": "record",
-      "claim": "The notice says rollout begins in late February 2027, previously January.",
+      "claim": "Microsoft's notice says rollout begins in late February 2027.",
       "status": "supported",
       "source": "Message Center post MC1385583",
       "quote": "General Availability (GCC, GCCH, and DoD): Rollout begins in late February 2027 (previously January)",
@@ -158,9 +158,9 @@
     },
     {
       "n": 13,
-      "where": "What's changing; Scope; Governance guidance; Open questions",
+      "where": "What's changing; Why it matters; Scope; Governance guidance; Open questions",
       "type": "record",
-      "claim": "The notice expects rollout completion by mid-May 2027, previously end of January.",
+      "claim": "Microsoft expects rollout to complete by mid-May 2027.",
       "status": "supported",
       "source": "Message Center post MC1385583",
       "quote": "is expected to complete by mid-May 2027 (previously end of January).",
@@ -171,15 +171,37 @@
       "n": 14,
       "where": "What's changing",
       "type": "record",
-      "claim": "The supplied notice sets no act-by date.",
+      "claim": "The notice previously gave January as the rollout start.",
       "status": "supported",
       "source": "Message Center post MC1385583",
-      "quote": "Act by: none; No action is required. Review internal documentation and evaluate whether to use end-of-retention workflows.",
+      "quote": "Rollout begins in late February 2027 (previously January)",
       "severity": null,
       "fix": null
     },
     {
       "n": 15,
+      "where": "What's changing",
+      "type": "record",
+      "claim": "The notice previously gave end of January as the expected rollout completion.",
+      "status": "supported",
+      "source": "Message Center post MC1385583",
+      "quote": "is expected to complete by mid-May 2027 (previously end of January).",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 16,
+      "where": "What's changing",
+      "type": "record",
+      "claim": "The supplied notice sets no act-by date.",
+      "status": "supported",
+      "source": "Message Center post MC1385583",
+      "quote": "Act by: none",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 17,
       "where": "What's changing",
       "type": "record",
       "claim": "Administrators can select a pre-existing flow to run when a retention label expires.",
@@ -190,10 +212,10 @@
       "fix": null
     },
     {
-      "n": 16,
+      "n": 18,
       "where": "What's changing",
       "type": "record",
-      "claim": "The new Microsoft 365 Compliance connector actions include Apply a retention label on the item.",
+      "claim": "The notice lists Apply a retention label on the item among new Microsoft 365 Compliance connector actions.",
       "status": "supported",
       "source": "Message Center post MC1385583",
       "quote": "New actions are available in the Microsoft 365 Compliance connector:- Apply a retention label on the item",
@@ -201,10 +223,10 @@
       "fix": null
     },
     {
-      "n": 17,
+      "n": 19,
       "where": "What's changing; Risk assessment: Autonomy & actions; rationale: risk",
       "type": "record",
-      "claim": "The connector supports relabeling an item at the end of retention.",
+      "claim": "The connector has a relabel action for the end of retention.",
       "status": "supported",
       "source": "Message Center post MC1385583",
       "quote": "Relabel an item at the end of retention",
@@ -212,10 +234,10 @@
       "fix": null
     },
     {
-      "n": 18,
+      "n": 20,
       "where": "What's changing; Risk assessment: Autonomy & actions; rationale: risk",
       "type": "record",
-      "claim": "The connector supports deleting an item at the end of retention.",
+      "claim": "The connector has a delete action for the end of retention.",
       "status": "supported",
       "source": "Message Center post MC1385583",
       "quote": "Delete an item at the end of retention",
@@ -223,10 +245,10 @@
       "fix": null
     },
     {
-      "n": 19,
-      "where": "What's changing; Governance guidance: At rollout",
+      "n": 21,
+      "where": "What's changing",
       "type": "record",
-      "claim": "The connector includes Trigger a new instance of the flow if an item can't be located.",
+      "claim": "The connector has an action to trigger a new flow instance if an item cannot be located.",
       "status": "supported",
       "source": "Message Center post MC1385583",
       "quote": "Trigger a new instance of the flow if an item can’t be located",
@@ -234,10 +256,10 @@
       "fix": null
     },
     {
-      "n": 20,
+      "n": 22,
       "where": "front matter: defaultState; summary; What's changing; Why it matters; rationale: risk",
       "type": "default",
-      "claim": "The feature is administrator opt-in: it is not enabled by default and flows must be explicitly selected.",
+      "claim": "The feature is administrator opt-in: it is not enabled by default and requires explicit flow selection during retention label configuration.",
       "status": "supported",
       "source": "Message Center post MC1385583",
       "quote": "The feature is not enabled by default; flows must be explicitly selected during retention label configuration.",
@@ -245,46 +267,24 @@
       "fix": null
     },
     {
-      "n": 21,
-      "where": "What's changing",
-      "type": "record",
-      "claim": "Existing retention labels are not changed by the rollout.",
-      "status": "supported",
-      "source": "Message Center post MC1385583",
-      "quote": "Existing retention labels and retention settings are not changed.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 22,
-      "where": "What's changing",
-      "type": "record",
-      "claim": "Existing retention settings are not changed by the rollout.",
-      "status": "supported",
-      "source": "Message Center post MC1385583",
-      "quote": "Existing retention labels and retention settings are not changed.",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 23,
+      "where": "What's changing",
+      "type": "record",
+      "claim": "Existing retention labels and retention settings are not changed.",
+      "status": "supported",
+      "source": "Message Center post MC1385583",
+      "quote": "Existing retention labels and retention settings are not changed.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 24,
       "where": "summary; Why it matters; rationale: impact",
       "type": "record",
       "claim": "Microsoft says there is no user impact unless administrators configure and apply flows.",
       "status": "supported",
       "source": "Message Center post MC1385583",
       "quote": "There is no user impact unless administrators configure and apply flows.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 24,
-      "where": "Scope",
-      "type": "record",
-      "claim": "The notice names Purview, Power Automate, SharePoint Online, OneDrive for Business and Exchange Online as involved services.",
-      "status": "supported",
-      "source": "Message Center post MC1385583",
-      "quote": "Platforms/Services:\n\n- Microsoft Purview- Power Automate- SharePoint Online- OneDrive for Business- Exchange Online",
       "severity": null,
       "fix": null
     },
@@ -301,9 +301,20 @@
     },
     {
       "n": 26,
+      "where": "Scope",
+      "type": "record",
+      "claim": "The notice names Purview, Power Automate, SharePoint Online, OneDrive for Business and Exchange Online as involved services.",
+      "status": "supported",
+      "source": "Message Center post MC1385583",
+      "quote": "Platforms/Services:\n\n- Microsoft Purview- Power Automate- SharePoint Online- OneDrive for Business- Exchange Online",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 27,
       "where": "What's changing; Scope",
       "type": "behaviour",
-      "claim": "The required flow is an automated cloud flow created from blank.",
+      "claim": "The required Power Automate flow is an automated cloud flow created from blank.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/retention-label-flow",
       "quote": "The Power Automate flow must be an automated cloud flow that you create from blank",
@@ -311,7 +322,7 @@
       "fix": null
     },
     {
-      "n": 27,
+      "n": 28,
       "where": "What's changing; Scope; Governance guidance: At rollout",
       "type": "behaviour",
       "claim": "The flow uses the trigger When an item reaches the end of its retention period.",
@@ -322,8 +333,8 @@
       "fix": null
     },
     {
-      "n": 28,
-      "where": "What's changing; Risk assessment: Change & support; controls[0].note",
+      "n": 29,
+      "where": "What's changing; Risk assessment: Change & support; controls[0].note; Governance guidance",
       "type": "behaviour",
       "claim": "Running a flow at the end of retention requires creating a new retention label.",
       "status": "supported",
@@ -333,7 +344,7 @@
       "fix": null
     },
     {
-      "n": 29,
+      "n": 30,
       "where": "Risk assessment: Change & support; Cost and licensing; controls[0].note; Open questions",
       "type": "behaviour",
       "claim": "Learn says an existing retention label cannot be edited for this configuration.",
@@ -344,10 +355,10 @@
       "fix": null
     },
     {
-      "n": 30,
+      "n": 31,
       "where": "What's changing",
       "type": "behaviour",
-      "claim": "Custom flow actions can send an email notification to a records manager.",
+      "claim": "Supported custom actions include emailing a records manager.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/retention-label-flow",
       "quote": "Send an email notification to a records manager, or to the person who created or last modified a document",
@@ -355,10 +366,10 @@
       "fix": null
     },
     {
-      "n": 31,
+      "n": 32,
       "where": "What's changing",
       "type": "behaviour",
-      "claim": "Custom flow actions can move a document to a central SharePoint records location.",
+      "claim": "Supported custom actions include moving a document to a SharePoint location used to store records centrally.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/retention-label-flow",
       "quote": "Move a document item to a SharePoint location where you centrally store records",
@@ -366,10 +377,10 @@
       "fix": null
     },
     {
-      "n": 32,
+      "n": 33,
       "where": "Risk assessment: Data exposure",
       "type": "behaviour",
-      "claim": "The Power Automate actions allow integration with other apps and services.",
+      "claim": "The flow actions allow integration with other apps and services.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/retention-label-flow",
       "quote": "The actions also allow integration with other apps and services.",
@@ -377,8 +388,8 @@
       "fix": null
     },
     {
-      "n": 33,
-      "where": "Risk assessment: Security & identity; Governance controls",
+      "n": 34,
+      "where": "Risk assessment: Security & identity",
       "type": "role",
       "claim": "By default the flow creator and retention label creator must be the same account.",
       "status": "supported",
@@ -388,7 +399,7 @@
       "fix": null
     },
     {
-      "n": 34,
+      "n": 35,
       "where": "Risk assessment: Security & identity; Governance controls",
       "type": "role",
       "claim": "People a flow is shared with can also select it when creating a retention label.",
@@ -399,7 +410,7 @@
       "fix": null
     },
     {
-      "n": 35,
+      "n": 36,
       "where": "Risk assessment: Security & identity; Scope; Governance guidance: At rollout",
       "type": "admin-path",
       "claim": "The flow must be created using My flows in Power Automate.",
@@ -410,10 +421,10 @@
       "fix": null
     },
     {
-      "n": 36,
+      "n": 37,
       "where": "Risk assessment: Security & identity",
       "type": "behaviour",
-      "claim": "Creating the flow under Solutions is not currently supported.",
+      "claim": "Creating the flow under Solutions is currently unsupported.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/retention-label-flow",
       "quote": "Currently, creating a flow under Solutions isn't supported.",
@@ -421,10 +432,10 @@
       "fix": null
     },
     {
-      "n": 37,
+      "n": 38,
       "where": "Risk assessment: Autonomy & actions; Governance guidance: After rollout",
-      "type": "behaviour",
-      "claim": "Learn says to allow up to seven days after retention expiry for the flow to trigger.",
+      "type": "date",
+      "claim": "Learn says to allow up to seven days after retention expiry for the flow to be triggered.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/retention-label-flow",
       "quote": "you should allow up to seven days after the expiration period expires before the Power Automate flow is triggered.",
@@ -432,21 +443,10 @@
       "fix": null
     },
     {
-      "n": 38,
-      "where": "Risk assessment: Autonomy & actions; Governance guidance: After rollout",
-      "type": "behaviour",
-      "claim": "Learn says to allow up to seven days for the compliance delete action, with an Exchange-specific exception.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/retention-label-flow",
-      "quote": "For the Microsoft 365 compliance actions of delete and relabel, then allow up to seven days for these actions to complete.",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 39,
       "where": "Risk assessment: Autonomy & actions; Governance guidance: After rollout",
-      "type": "behaviour",
-      "claim": "Learn says to allow up to seven days for the compliance relabel action to complete.",
+      "type": "date",
+      "claim": "Learn says to allow up to seven days for the delete and relabel compliance actions to complete.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/retention-label-flow",
       "quote": "For the Microsoft 365 compliance actions of delete and relabel, then allow up to seven days for these actions to complete.",
@@ -456,8 +456,8 @@
     {
       "n": 40,
       "where": "Risk assessment: Autonomy & actions; Governance guidance: After rollout",
-      "type": "behaviour",
-      "claim": "Learn says to allow up to 14 days for Exchange compliance deletes.",
+      "type": "date",
+      "claim": "Learn says to allow up to 14 days for Exchange delete compliance actions.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/retention-label-flow",
       "quote": "Specific for Exchange and the Microsoft 365 compliance actions of delete, allow up to 14 days.",
@@ -479,7 +479,7 @@
       "n": 42,
       "where": "Risk assessment: Autonomy & actions",
       "type": "behaviour",
-      "claim": "The flow and actions are automatically retried after network or service delays.",
+      "claim": "The flow and compliance actions are automatically retried after network or service delays.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/retention-label-flow",
       "quote": "if there are any network or service delays, the flow and actions are automatically retried.",
@@ -489,8 +489,8 @@
     {
       "n": 43,
       "where": "Risk assessment: Autonomy & actions",
-      "type": "behaviour",
-      "claim": "Retention principles still retain an item for the longest period when retention policies conflict.",
+      "type": "applicability",
+      "claim": "Retention principles still apply and retain an item for the longest period when retention policies conflict.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/retention-label-flow",
       "quote": "an item is always retained for the longest period if there is a conflict with one or more retention policies.",
@@ -501,7 +501,7 @@
       "n": 44,
       "where": "Risk assessment: Autonomy & actions",
       "type": "behaviour",
-      "claim": "The flow still triggers at the end of the label's own retention period.",
+      "claim": "The flow is nevertheless always triggered at the end of the label's own retention period.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/retention-label-flow",
       "quote": "However, the flow is always triggered at the end of the label's retention period.",
@@ -512,7 +512,7 @@
       "n": 45,
       "where": "Risk assessment: Autonomy & actions",
       "type": "behaviour",
-      "claim": "Moving or renaming a file after triggering but before compliance actions complete causes lookup failure without the new-instance action.",
+      "claim": "Moving or renaming a file after triggering but before compliance actions complete causes failure to find it without the new-instance action.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/retention-label-flow",
       "quote": "This additional action is required for files that you move or rename after an instance of the flow is triggered but your specified compliance actions aren't completed. Without it, a renamed or moved file results in the flow failing because it can't find the file.",
@@ -521,9 +521,20 @@
     },
     {
       "n": 46,
+      "where": "Governance guidance: At rollout",
+      "type": "behaviour",
+      "claim": "The resilience action can be placed before relabel and delete actions.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/retention-label-flow",
+      "quote": "we recommend you always add the Trigger a new instance of the flow if an item can't be located action before Relabel an item at the end of retention and Deletes an item at the end of retention.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 47,
       "where": "Risk assessment: Change & support; Governance controls",
       "type": "behaviour",
-      "claim": "A retention label can run only one Power Automate flow.",
+      "claim": "A retention label can be configured for only one flow.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/retention-label-flow",
       "quote": "A retention label can be configured for only one Power Automate flow",
@@ -531,10 +542,10 @@
       "fix": null
     },
     {
-      "n": 47,
+      "n": 48,
       "where": "Risk assessment: Change & support",
       "type": "behaviour",
-      "claim": "One flow can be used by multiple retention labels.",
+      "claim": "The same flow can be used by multiple retention labels.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/retention-label-flow",
       "quote": "the same flow can be used by more than one retention label.",
@@ -542,10 +553,10 @@
       "fix": null
     },
     {
-      "n": 48,
+      "n": 49,
       "where": "Risk assessment: Change & support; controls[0].note; Governance guidance: At rollout",
       "type": "command",
-      "claim": "A flow in a non-Default environment requires creating the label with PowerShell and FlowId.",
+      "claim": "Flows in an environment type other than Default require label creation through PowerShell using FlowId.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/retention-label-flow",
       "quote": "If your chosen flow uses an environment type other than Default, you must use PowerShell to create the retention label, and use the FlowId parameter.",
@@ -553,8 +564,8 @@
       "fix": null
     },
     {
-      "n": 49,
-      "where": "controls[0].note; Risk assessment: Change & support; Governance controls; Open questions",
+      "n": 50,
+      "where": "Risk assessment: Change & support; controls[0].note; Governance controls; Open questions",
       "type": "command",
       "claim": "The New-ComplianceTag reference marks FlowId as preview.",
       "status": "supported",
@@ -564,10 +575,10 @@
       "fix": null
     },
     {
-      "n": 50,
+      "n": 51,
       "where": "Governance controls",
       "type": "availability",
-      "claim": "The FlowId parameter is not available in all organizations.",
+      "claim": "The New-ComplianceTag reference says FlowId is not available in all organizations.",
       "status": "supported",
       "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/new-compliancetag",
       "quote": "This parameter is currently in Preview, is not available in all organizations, and is subject to change.",
@@ -575,7 +586,7 @@
       "fix": null
     },
     {
-      "n": 51,
+      "n": 52,
       "where": "Risk assessment: Change & support",
       "type": "behaviour",
       "claim": "The relabel action's replacement label cannot mark the item as a regulatory record.",
@@ -586,21 +597,10 @@
       "fix": null
     },
     {
-      "n": 52,
+      "n": 53,
       "where": "front matter: licensing.notes; Why it matters; Cost and licensing; Scope; rationale: cost",
       "type": "licensing",
-      "claim": "A Power Automate plan that includes premium connectors is required.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/retention-label-flow",
-      "quote": "You must have a Power Automate plan that includes premium connectors",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 53,
-      "where": "front matter: licensing.notes; Why it matters; Cost and licensing; rationale: cost",
-      "type": "licensing",
-      "claim": "The required Power Automate plan is separate from the Microsoft 365 compliance plan.",
+      "claim": "Running this flow requires a Power Automate plan that includes premium connectors.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/retention-label-flow",
       "quote": "You must have a Power Automate plan that includes premium connectors, separate from your Microsoft 365 compliance plan.",
@@ -609,9 +609,9 @@
     },
     {
       "n": 54,
-      "where": "front matter: licensing.model",
+      "where": "front matter: licensing.notes; Why it matters; Cost and licensing; rationale: cost",
       "type": "licensing",
-      "claim": "The licensing model is mixed, combining compliance entitlement and a separate Power Automate plan.",
+      "claim": "That Power Automate plan is separate from the Microsoft 365 compliance plan.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/retention-label-flow",
       "quote": "You must have a Power Automate plan that includes premium connectors, separate from your Microsoft 365 compliance plan.",
@@ -622,21 +622,21 @@
       "n": 55,
       "where": "front matter: licensing.notes; Cost and licensing",
       "type": "licensing",
-      "claim": "Retention label creation rights include Microsoft 365 E5/A5/G5/E3/A3/G3/F3/F1/Business Premium.",
+      "claim": "US Government standalone offerings include the Power Automate Process plan, previously Power Automate per flow, for Government.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description",
-      "quote": "For retention label creation, the following licenses provide user rights:\n\n- Microsoft 365 E5/A5/G5/E3/A3/G3/F3/F1/Business Premium",
+      "source": "https://learn.microsoft.com/power-automate/us-govt",
+      "quote": "Power Automate Process plan (previously Power Automate per flow) for Government",
       "severity": null,
       "fix": null
     },
     {
       "n": 56,
-      "where": "Cost and licensing",
+      "where": "front matter: licensing.notes; Cost and licensing",
       "type": "licensing",
-      "claim": "Starting retention based on an event type needs the more specific licenses listed in the service description.",
+      "claim": "The other listed US Government standalone offering is Power Automate Premium, Power Automate per user, for Government.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description",
-      "quote": "The following retention label creation settings: ... Start the retention period based on an event type ... Require these specific licenses to provide users rights:",
+      "source": "https://learn.microsoft.com/power-automate/us-govt",
+      "quote": "Power Automate Premium plan (Power Automate per user) for Government",
       "severity": null,
       "fix": null
     },
@@ -644,21 +644,21 @@
       "n": 57,
       "where": "Cost and licensing",
       "type": "licensing",
-      "claim": "Triggering disposition review needs the more specific licenses listed in the service description.",
+      "claim": "Those US Government plans are offered as monthly subscriptions.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description",
-      "quote": "Trigger a disposition review at the end of the retention period ... Require these specific licenses to provide users rights:",
+      "source": "https://learn.microsoft.com/power-automate/us-govt",
+      "quote": "each plan is offered as a monthly subscription",
       "severity": null,
       "fix": null
     },
     {
       "n": 58,
-      "where": "Cost and licensing",
+      "where": "front matter: licensing.notes; Cost and licensing",
       "type": "licensing",
-      "claim": "Marking items as records or regulatory records needs the more specific licenses listed in the service description.",
+      "claim": "Retention label creation rights include Microsoft 365 E5/A5/G5/E3/A3/G3/F3/F1/Business Premium and Purview licences.",
       "status": "supported",
       "source": "https://learn.microsoft.com/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description",
-      "quote": "During the retention period mark items as a record or a regulatory record ... Require these specific licenses to provide users rights:",
+      "quote": "For retention label creation, the following licenses provide user rights:\n\n- Microsoft 365 E5/A5/G5/E3/A3/G3/F3/F1/Business Premium\n- Microsoft Purview Suite/EDU/GOV/FLW",
       "severity": null,
       "fix": null
     },
@@ -666,7 +666,40 @@
       "n": 59,
       "where": "Cost and licensing",
       "type": "licensing",
-      "claim": "Automatically changing the retention label after retention needs the more specific licenses listed in the service description.",
+      "claim": "Event-based retention start is among label settings requiring specific licences.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description",
+      "quote": "Start the retention period based on an event type",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 60,
+      "where": "Cost and licensing",
+      "type": "licensing",
+      "claim": "Disposition review is among label settings requiring specific licences.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description",
+      "quote": "Trigger a disposition review at the end of the retention period",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 61,
+      "where": "Cost and licensing",
+      "type": "licensing",
+      "claim": "Marking items as records or regulatory records is among label settings requiring specific licences.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description",
+      "quote": "During the retention period mark items as a record or a regulatory record",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 62,
+      "where": "Cost and licensing",
+      "type": "licensing",
+      "claim": "Automatically changing the label after retention is among settings requiring specific licences.",
       "status": "supported",
       "source": "https://learn.microsoft.com/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description",
       "quote": "After the retention period, automatically change the retention label,\n\nRequire these specific licenses to provide users rights:",
@@ -674,57 +707,24 @@
       "fix": null
     },
     {
-      "n": 60,
-      "where": "Cost and licensing; Open questions",
+      "n": 63,
+      "where": "Cost and licensing",
       "type": "absence",
-      "claim": "The service description's list of label settings needing specific licenses does not name running a Power Automate flow.",
+      "claim": "The service description's list of label settings requiring specific licences does not name running a Power Automate flow.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: site:learn.microsoft.com microsoft purview service description \"Licensing for retention labels\" \"Power Automate\"; opened the cited service description and searched its text. The four settings are event start, disposition review, record marking and automatic label change.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 61,
-      "where": "Cost and licensing; rationale: cost",
-      "type": "record",
-      "claim": "Neither the roadmap record nor the supplied notice names a licensing plan, price or meter for this feature.",
-      "status": "supported",
-      "source": "Message Center post MC1385583",
-      "quote": "No action is required. Review internal documentation and evaluate whether to use end-of-retention workflows. Learn more: Customize what happens at the end of the retention period | Microsoft Learn",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 62,
-      "where": "Scope",
-      "type": "role",
-      "claim": "Accessing file plan requires Retention Manager or View-only Retention Manager.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/file-plan-manager",
-      "quote": "To access file plan, you must have one of the following admin roles:\n\n- Retention Manager\n- View-only Retention Manager",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 63,
-      "where": "Scope",
-      "type": "behaviour",
-      "claim": "Apply a retention label on the item is independent of the end-of-retention scenario and equivalent to manually applying a label.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/retention-label-flow",
-      "quote": "This action is independent from this scenario that applies actions at the end of the retention period. Instead, it's the equivalent to manually applying a retention label.",
+      "quote": "Searched: \"retention label\" \"Power Automate\" \"licensing\" \"retention label creation\"; read retention-label-flow and the service description's Licensing for retention labels section: its four specific-licence settings do not list running a flow.",
       "severity": null,
       "fix": null
     },
     {
       "n": 64,
-      "where": "Scope",
-      "type": "behaviour",
-      "claim": "Apply a retention label on the item applies the label immediately.",
+      "where": "front matter: licensing.model",
+      "type": "licensing",
+      "claim": "The mixed model reflects Purview retention label entitlement plus a separate premium-capable Power Automate plan.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/retention-label-flow",
-      "quote": "The label is applied immediately.",
+      "quote": "You must have a Power Automate plan that includes premium connectors, separate from your Microsoft 365 compliance plan.",
       "severity": null,
       "fix": null
     },
@@ -763,31 +763,64 @@
     },
     {
       "n": 68,
-      "where": "controls[0].ui; Governance controls table",
-      "type": "admin-path",
-      "claim": "The printed Purview route through Solutions, Records Management, File plan and retention label creation reaches Run a Power Automate flow.",
+      "where": "Scope",
+      "type": "role",
+      "claim": "Accessing file plan requires Retention Manager or View-only Retention Manager.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/purview/retention-label-flow",
-      "quote": "On the Define label settings page, select Retain items indefinitely or for a specific period and specify the retention period. On the Choose what happens after the retention period page, select Run a Power Automate flow, and then Select a flow:",
+      "source": "https://learn.microsoft.com/purview/file-plan-manager",
+      "quote": "To access file plan, you must have one of the following admin roles:\n\n- Retention Manager\n- View-only Retention Manager",
       "severity": null,
       "fix": null
     },
     {
       "n": 69,
-      "where": "controls[0].api; Governance controls table",
-      "type": "command",
-      "claim": "New-ComplianceTag -Name <label name> -FlowId <flow GUID> creates a retention label with the specified end-of-retention flow.",
+      "where": "Scope",
+      "type": "behaviour",
+      "claim": "The Apply a retention label on the item flow action applies the label immediately.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/new-compliancetag",
-      "quote": "Use the New-ComplianceTag cmdlet to create retention labels in the Microsoft Purview compliance portal. The FlowId parameter specifies the Power Automate flow to run at the end of the retention period. A valid value for this parameter is the GUID value of the flow.",
+      "source": "https://learn.microsoft.com/purview/retention-label-flow",
+      "quote": "The label is applied immediately.",
       "severity": null,
       "fix": null
     },
     {
       "n": 70,
+      "where": "Scope",
+      "type": "behaviour",
+      "claim": "That apply-label action is independent of end-of-retention processing and equivalent to manually applying a label.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/retention-label-flow",
+      "quote": "This action is independent from this scenario that applies actions at the end of the retention period. Instead, it's the equivalent to manually applying a retention label.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 71,
+      "where": "controls[0].ui; Governance controls",
+      "type": "admin-path",
+      "claim": "The label wizard route through Define label settings, Retain items indefinitely or for a specific period, Choose what happens after the retention period and Run a Power Automate flow, followed by Select a flow in the note, is documented.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/retention-label-flow",
+      "quote": "On the Choose what happens after the retention period page, select Run a Power Automate flow, and then Select a flow:",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 72,
+      "where": "controls[0].api; Governance controls",
+      "type": "command",
+      "claim": "New-ComplianceTag -Name <label name> -FlowId <flow GUID> names the operation and parameter selecting the label's flow.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/new-compliancetag",
+      "quote": "The FlowId parameter specifies the Power Automate flow to run at the end of the retention period. A valid value for this parameter is the GUID value of the flow.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 73,
       "where": "Governance controls",
       "type": "behaviour",
-      "claim": "The Select a Power Automate flow flyout lists the creator's or shared automated flows with the required retention-expiry trigger.",
+      "claim": "The Select a Power Automate flow flyout lists created or shared automated cloud flows with the end-of-retention trigger.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/retention-label-flow",
       "quote": "From the Select a Power Automate flow flyout pane, you'll see any automated cloud flows that you created (or somebody has shared with you) and that have the When an item reaches the end of its retention period trigger.",
@@ -795,10 +828,10 @@
       "fix": null
     },
     {
-      "n": 71,
+      "n": 74,
       "where": "Governance controls",
-      "type": "behaviour",
-      "claim": "The flow's GUID can be found in its URL in the Power Automate portal.",
+      "type": "command",
+      "claim": "The flow GUID can be found in its URL in the Power Automate portal.",
       "status": "supported",
       "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/new-compliancetag",
       "quote": "Navigate to the flow from the Power Automate portal. The GUID value of the flow is in the URL.",
@@ -806,10 +839,10 @@
       "fix": null
     },
     {
-      "n": 72,
+      "n": 75,
       "where": "Governance controls",
-      "type": "behaviour",
-      "claim": "The flow's GUID can also be found using the List flows as admin action.",
+      "type": "command",
+      "claim": "The flow GUID can also be found with the List flows as admin action.",
       "status": "supported",
       "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/new-compliancetag",
       "quote": "Use the Power Automate action named 'List flows as admin'.",
@@ -817,21 +850,65 @@
       "fix": null
     },
     {
-      "n": 73,
+      "n": 76,
       "where": "Open questions",
       "type": "command",
-      "claim": "Set-ComplianceTag syntax also lists a FlowId parameter.",
+      "claim": "Set-ComplianceTag syntax also lists FlowId.",
       "status": "supported",
       "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/set-compliancetag",
       "quote": "[-FlowId <System.Guid>]",
       "severity": null,
       "fix": null
+    },
+    {
+      "n": 77,
+      "where": "Cost and licensing",
+      "type": "absence",
+      "claim": "Neither the roadmap record nor the supplied notice names a licensing plan for this feature.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: inspected the complete roadmap record and supplied MC1385583 for licensing plan names; neither names a plan. The separate premium-connector plan requirement is stated on retention-label-flow, not in those records.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 78,
+      "where": "Cost and licensing; rationale: cost",
+      "type": "absence",
+      "claim": "Neither the roadmap record nor the supplied notice gives a price for this feature.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: inspected the complete roadmap record and supplied MC1385583 for price and charging statements; neither gives a price.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 79,
+      "where": "Cost and licensing",
+      "type": "absence",
+      "claim": "Neither the roadmap record nor the supplied notice names a meter for this feature.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: inspected the complete roadmap record and supplied MC1385583 for meters, billing units and consumption charges; neither names a meter.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 80,
+      "where": "controls[0].ui; Governance controls",
+      "type": "admin-path",
+      "claim": "The route into the label wizard is Microsoft Purview portal > Solutions > Records Management > File plan > + Create a label > Retention label.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/file-plan-manager",
+      "quote": "Then sign in to the Microsoft Purview portal > Solutions > Records Management > File plan. ... From the File plan page, select + Create a label > Retention label",
+      "severity": null,
+      "fix": null
     }
   ],
   "precheck": {
-    "at": "2026-12-02T20:10:18.493Z",
+    "at": "2026-12-03T02:09:49.544Z",
     "summary": {
-      "links": 10,
+      "links": 11,
       "unreachable": 0,
       "uiPaths": 1,
       "uiPathsWithMissingWords": 1,
@@ -889,6 +966,11 @@
         "url": "https://learn.microsoft.com/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/plan-for-microsoft-purview-dod-deployments",
         "ok": true,
         "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/power-automate/us-govt",
+        "ok": true,
+        "status": 200
       }
     ],
     "controlChecks": [
@@ -942,6 +1024,12 @@
       "date": "2026-11-27",
       "status": "verified",
       "version": 2,
+      "model": "gpt-6.1-sol"
+    },
+    {
+      "date": "2026-12-02",
+      "status": "verified",
+      "version": 3,
       "model": "gpt-6.1-sol"
     }
   ]

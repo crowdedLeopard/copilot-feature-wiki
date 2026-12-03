@@ -3,70 +3,53 @@
   "kind": "concept",
   "roadmapId": null,
   "title": "Microsoft Intune Suite: which licence unlocks Intune's advanced capabilities?",
-  "status": "held",
-  "date": "2026-12-02",
-  "version": 1,
+  "status": "verified",
+  "date": "2026-12-03",
+  "version": 2,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
-  "attempts": 1,
+  "attempts": 0,
   "standard": "8d9ea11d6387",
   "writerStandard": "09a7e0bf2292",
-  "verifierVerdict": "hold",
+  "verifierVerdict": "pass",
   "notes": [],
-  "hold": {
-    "reason": "failed",
-    "since": "2026-12-02",
-    "reasons": [
-      "1 blocking finding (claim 60)"
-    ]
-  },
+  "hold": null,
   "counts": {
-    "claims": 63,
-    "confirmed": 61,
-    "unconfirmed": 1,
-    "contradicted": 1,
-    "blocker": 1,
-    "major": 1,
-    "minor": 3
+    "claims": 67,
+    "confirmed": 67,
+    "unconfirmed": 0,
+    "contradicted": 0,
+    "blocker": 0,
+    "major": 0,
+    "minor": 0
   },
-  "summary": "Hold: Microsoft publishes per-user pricing for standalone Endpoint Privilege Management, so the page should not leave its charging basis unresolved. The control paths and Graph operations are documented, but the trial warning also goes beyond what the sources establish about existing policies.",
+  "summary": "The licensing statements, trial limits and governance controls are supported by Microsoft documentation. The page explicitly identifies Microsoft's conflicting descriptions of Plan 2 rather than resolving them without evidence.",
   "claims": [
     {
       "n": 1,
       "where": "summary; What it is; Cost and licensing",
       "type": "licensing",
-      "claim": "Microsoft Intune Suite is additive to Intune Plan 1.",
+      "claim": "Microsoft Intune Suite is a licence tier additive to Intune Plan 1.",
       "status": "supported",
       "source": "https://learn.microsoft.com/intune/fundamentals/licensing",
-      "quote": "Microsoft Intune Suite: additive to Plan 1. Unifies advanced endpoint management and security capabilities. Includes Plan 2.",
+      "quote": "Microsoft Intune Suite: additive to Plan 1.",
       "severity": null,
       "fix": null
     },
     {
       "n": 2,
-      "where": "summary; What it is",
-      "type": "licensing",
-      "claim": "Endpoint Privilege Management is a capability provided by Intune Suite.",
+      "where": "What it is",
+      "type": "behaviour",
+      "claim": "Intune Suite unifies advanced endpoint management and security capabilities.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/intune/fundamentals/planning-guide",
-      "quote": "Intune Suite provides advanced endpoint management and security features, like remote help, Microsoft Cloud PKI, Endpoint Privilege Management, and more.",
+      "source": "https://learn.microsoft.com/intune/fundamentals/licensing",
+      "quote": "Unifies advanced endpoint management and security capabilities.",
       "severity": null,
       "fix": null
     },
     {
       "n": 3,
-      "where": "summary; What it is",
-      "type": "licensing",
-      "claim": "Intune Suite provides Remote Help and Microsoft Cloud PKI.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/intune/fundamentals/planning-guide",
-      "quote": "Intune Suite provides advanced endpoint management and security features, like remote help, Microsoft Cloud PKI, Endpoint Privilege Management, and more.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 4,
-      "where": "What it is; The three plans; Cost and licensing",
+      "where": "What it is; Cost and licensing",
       "type": "licensing",
       "claim": "Intune Suite includes Intune Plan 2.",
       "status": "supported",
@@ -76,7 +59,7 @@
       "fix": null
     },
     {
-      "n": 5,
+      "n": 4,
       "where": "What it is: The three plans",
       "type": "behaviour",
       "claim": "Intune Plan 1 is the base cloud-based unified endpoint management service for devices and apps.",
@@ -87,10 +70,21 @@
       "fix": null
     },
     {
-      "n": 6,
+      "n": 5,
       "where": "What it is: The three plans",
       "type": "licensing",
-      "claim": "Intune Plan 2 is additive to Plan 1 and provides advanced endpoint management capabilities.",
+      "claim": "Intune Plan 2 is additive to Plan 1.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/intune/fundamentals/licensing",
+      "quote": "Microsoft Intune Plan 2: additive to Plan 1.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 6,
+      "where": "What it is: The three plans; Open questions",
+      "type": "licensing",
+      "claim": "The Intune licensing page says Plan 2 includes Remote Help.",
       "status": "supported",
       "source": "https://learn.microsoft.com/intune/fundamentals/licensing",
       "quote": "Microsoft Intune Plan 2: additive to Plan 1. Advanced endpoint management capabilities, including Remote Help and Advanced Analytics.",
@@ -99,23 +93,23 @@
     },
     {
       "n": 7,
-      "where": "What it is: The three plans; Open questions",
+      "where": "What it is: The three plans",
       "type": "licensing",
-      "claim": "The Intune licensing page says Intune Plan 2 includes Remote Help.",
+      "claim": "The Intune licensing page says Plan 2 includes Advanced Analytics.",
       "status": "supported",
       "source": "https://learn.microsoft.com/intune/fundamentals/licensing",
-      "quote": "Microsoft Intune Plan 2: additive to Plan 1. Advanced endpoint management capabilities, including Remote Help and Advanced Analytics.",
-      "severity": "minor",
-      "fix": "Extend the existing Plan 2 discrepancy note with: 'The Microsoft Intune pricing page instead describes Plan 2 as Tunnel for MAM, specialty and shared device management, and FOTA, and lists Remote Help among the standalone or Suite capabilities.' Reference https://www.microsoft.com/en-us/security/microsoft-intune-pricing. Keep the existing attribution to the licensing page rather than treating either description as settled."
+      "quote": "Advanced endpoint management capabilities, including Remote Help and Advanced Analytics.",
+      "severity": null,
+      "fix": null
     },
     {
       "n": 8,
-      "where": "What it is: The three plans",
-      "type": "licensing",
-      "claim": "The Intune licensing page says Intune Plan 2 includes Advanced Analytics.",
+      "where": "What it is",
+      "type": "behaviour",
+      "claim": "Microsoft documentation calls these features Intune advanced capabilities.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/intune/fundamentals/licensing",
-      "quote": "Microsoft Intune Plan 2: additive to Plan 1. Advanced endpoint management capabilities, including Remote Help and Advanced Analytics.",
+      "source": "https://learn.microsoft.com/intune/fundamentals/add-ons",
+      "quote": "Microsoft Intune advanced capabilities",
       "severity": null,
       "fix": null
     },
@@ -123,7 +117,7 @@
       "n": 9,
       "where": "What it is",
       "type": "behaviour",
-      "claim": "Microsoft's What's new page labels the category Advanced capabilities, formerly Microsoft Intune Suite.",
+      "claim": "The What's new page labels the category Advanced capabilities (formerly \"Microsoft Intune Suite\").",
       "status": "supported",
       "source": "https://learn.microsoft.com/intune/whats-new/",
       "quote": "Advanced capabilities (formerly \"Microsoft Intune Suite\")",
@@ -143,12 +137,12 @@
     },
     {
       "n": 11,
-      "where": "What it is",
+      "where": "summary; What it is",
       "type": "licensing",
-      "claim": "Plan 2 includes Microsoft Tunnel for mobile application management.",
+      "claim": "Intune Suite provides Remote Help.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/intune/whats-new/",
-      "quote": "Intune Plan 2, which includes Microsoft Tunnel for mobile application management (MAM), specialty device management, and firmware over-the-air (FOTA) updates for supported devices",
+      "source": "https://learn.microsoft.com/intune/fundamentals/planning-guide",
+      "quote": "Intune Suite provides advanced endpoint management and security features, like remote help, Microsoft Cloud PKI, Endpoint Privilege Management, and more.",
       "severity": null,
       "fix": null
     },
@@ -156,18 +150,29 @@
       "n": 12,
       "where": "What it is",
       "type": "licensing",
-      "claim": "Plan 2 includes specialty device management.",
+      "claim": "Intune Suite provides Microsoft Cloud PKI.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/intune/whats-new/",
-      "quote": "Intune Plan 2, which includes Microsoft Tunnel for mobile application management (MAM), specialty device management, and firmware over-the-air (FOTA) updates for supported devices",
+      "source": "https://learn.microsoft.com/intune/fundamentals/planning-guide",
+      "quote": "Intune Suite provides advanced endpoint management and security features, like remote help, Microsoft Cloud PKI, Endpoint Privilege Management, and more.",
       "severity": null,
       "fix": null
     },
     {
       "n": 13,
-      "where": "What it is",
+      "where": "summary; What it is",
       "type": "licensing",
-      "claim": "Plan 2 includes firmware over-the-air updates.",
+      "claim": "Intune Suite provides Endpoint Privilege Management.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/intune/fundamentals/planning-guide",
+      "quote": "Intune Suite provides advanced endpoint management and security features, like remote help, Microsoft Cloud PKI, Endpoint Privilege Management, and more.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 14,
+      "where": "What it is; Open questions",
+      "type": "licensing",
+      "claim": "Intune Plan 2 includes Microsoft Tunnel for mobile application management.",
       "status": "supported",
       "source": "https://learn.microsoft.com/intune/whats-new/",
       "quote": "Intune Plan 2, which includes Microsoft Tunnel for mobile application management (MAM), specialty device management, and firmware over-the-air (FOTA) updates for supported devices",
@@ -175,10 +180,32 @@
       "fix": null
     },
     {
-      "n": 14,
+      "n": 15,
+      "where": "What it is; Open questions",
+      "type": "licensing",
+      "claim": "Intune Plan 2 includes specialty device management.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/intune/whats-new/",
+      "quote": "Intune Plan 2, which includes Microsoft Tunnel for mobile application management (MAM), specialty device management, and firmware over-the-air (FOTA) updates for supported devices",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 16,
+      "where": "What it is; Open questions",
+      "type": "licensing",
+      "claim": "Intune Plan 2 includes firmware over-the-air updates.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/intune/whats-new/",
+      "quote": "Intune Plan 2, which includes Microsoft Tunnel for mobile application management (MAM), specialty device management, and firmware over-the-air (FOTA) updates for supported devices",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 17,
       "where": "What it is: How it reaches users since July 2026; Why it matters; Cost and licensing",
       "type": "date",
-      "claim": "The planning guide dates distribution of Suite capabilities across Microsoft 365 tiers from July 2026.",
+      "claim": "The distribution of Suite capabilities across Microsoft 365 licence tiers starts July 2026.",
       "status": "supported",
       "source": "https://learn.microsoft.com/intune/fundamentals/planning-guide",
       "quote": "Starting July 2026, Suite capabilities are distributed across Microsoft 365 license tiers:",
@@ -186,10 +213,10 @@
       "fix": null
     },
     {
-      "n": 15,
-      "where": "What it is: How it reaches users since July 2026; Why it matters; Cost and licensing; Risks and limits",
+      "n": 18,
+      "where": "What it is: How it reaches users since July 2026; Cost and licensing",
       "type": "licensing",
-      "claim": "The E3 bundle includes Plan 2, Remote Help and Advanced Analytics, rather than the additional E5 capabilities.",
+      "claim": "Microsoft 365 E3 includes Intune Plan 2.",
       "status": "supported",
       "source": "https://learn.microsoft.com/intune/fundamentals/planning-guide",
       "quote": "Microsoft 365 E3 includes Plan 2, Remote Help, and Advanced Analytics.",
@@ -197,10 +224,32 @@
       "fix": null
     },
     {
-      "n": 16,
-      "where": "What it is: How it reaches users since July 2026; Why it matters; Cost and licensing; Risks and limits",
+      "n": 19,
+      "where": "What it is: How it reaches users since July 2026; Why it matters; Cost and licensing",
       "type": "licensing",
-      "claim": "Microsoft 365 E5 includes the E3 capabilities plus EPM, Cloud PKI and Enterprise Application Management.",
+      "claim": "Microsoft 365 E3 includes Remote Help.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/intune/fundamentals/planning-guide",
+      "quote": "Microsoft 365 E3 includes Plan 2, Remote Help, and Advanced Analytics.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 20,
+      "where": "What it is: How it reaches users since July 2026; Why it matters; Cost and licensing",
+      "type": "licensing",
+      "claim": "Microsoft 365 E3 includes Advanced Analytics.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/intune/fundamentals/planning-guide",
+      "quote": "Microsoft 365 E3 includes Plan 2, Remote Help, and Advanced Analytics.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 21,
+      "where": "What it is: How it reaches users since July 2026; Cost and licensing",
+      "type": "licensing",
+      "claim": "Microsoft 365 E5 and E7 include the capabilities included in E3.",
       "status": "supported",
       "source": "https://learn.microsoft.com/intune/fundamentals/planning-guide",
       "quote": "Microsoft 365 E5 and E7 include everything in E3, plus Endpoint Privilege Management, Microsoft Cloud PKI, and Enterprise Application Management.",
@@ -208,10 +257,10 @@
       "fix": null
     },
     {
-      "n": 17,
-      "where": "What it is: How it reaches users since July 2026; Why it matters; Cost and licensing; Risks and limits",
+      "n": 22,
+      "where": "What it is: How it reaches users since July 2026; Why it matters; Risks and limits",
       "type": "licensing",
-      "claim": "Microsoft 365 E7 includes the E3 capabilities plus EPM, Cloud PKI and Enterprise Application Management.",
+      "claim": "Endpoint Privilege Management is an E5 and E7 addition, not included in the E3 bundle.",
       "status": "supported",
       "source": "https://learn.microsoft.com/intune/fundamentals/planning-guide",
       "quote": "Microsoft 365 E5 and E7 include everything in E3, plus Endpoint Privilege Management, Microsoft Cloud PKI, and Enterprise Application Management.",
@@ -219,7 +268,29 @@
       "fix": null
     },
     {
-      "n": 18,
+      "n": 23,
+      "where": "What it is: How it reaches users since July 2026; Why it matters; Risks and limits",
+      "type": "licensing",
+      "claim": "Microsoft Cloud PKI is an E5 and E7 addition, not included in the E3 bundle.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/intune/fundamentals/planning-guide",
+      "quote": "Microsoft 365 E5 and E7 include everything in E3, plus Endpoint Privilege Management, Microsoft Cloud PKI, and Enterprise Application Management.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 24,
+      "where": "What it is: How it reaches users since July 2026; Why it matters; Risks and limits",
+      "type": "licensing",
+      "claim": "Enterprise Application Management is an E5 and E7 addition, not included in the E3 bundle.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/intune/fundamentals/planning-guide",
+      "quote": "Microsoft 365 E5 and E7 include everything in E3, plus Endpoint Privilege Management, Microsoft Cloud PKI, and Enterprise Application Management.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 25,
       "where": "What it is: How it reaches users since July 2026; Cost and licensing",
       "type": "licensing",
       "claim": "Customers on other plans can obtain Suite as a separate subscription.",
@@ -230,7 +301,7 @@
       "fix": null
     },
     {
-      "n": 19,
+      "n": 26,
       "where": "What it is: How it reaches users since July 2026",
       "type": "availability",
       "claim": "Microsoft says the packaging update applies to commercial Microsoft 365 E3 and E5.",
@@ -241,10 +312,10 @@
       "fix": null
     },
     {
-      "n": 20,
+      "n": 27,
       "where": "What it is: How it reaches users since July 2026",
-      "type": "availability",
-      "claim": "Microsoft says there are no changes to Education plans at this time.",
+      "type": "licensing",
+      "claim": "Microsoft says Education plans have no changes at this time.",
       "status": "supported",
       "source": "https://learn.microsoft.com/intune/whats-new/",
       "quote": "There are no changes to the Education (EDU) or frontline worker (FLW) plans at this time.",
@@ -252,10 +323,10 @@
       "fix": null
     },
     {
-      "n": 21,
+      "n": 28,
       "where": "What it is: How it reaches users since July 2026",
-      "type": "availability",
-      "claim": "Microsoft says there are no changes to frontline worker plans at this time.",
+      "type": "licensing",
+      "claim": "Microsoft says frontline worker plans have no changes at this time.",
       "status": "supported",
       "source": "https://learn.microsoft.com/intune/whats-new/",
       "quote": "There are no changes to the Education (EDU) or frontline worker (FLW) plans at this time.",
@@ -263,7 +334,7 @@
       "fix": null
     },
     {
-      "n": 22,
+      "n": 29,
       "where": "What it is: Where the licence is checked; Risks and limits; What to check",
       "type": "licensing",
       "claim": "Remote Help helpers need a Remote Help licence.",
@@ -274,10 +345,10 @@
       "fix": null
     },
     {
-      "n": 23,
+      "n": 30,
       "where": "What it is: Where the licence is checked; Risks and limits; What to check",
       "type": "licensing",
-      "claim": "Remote Help sharers generally need a Remote Help licence, subject to the Android dedicated-device exception stated later.",
+      "claim": "Remote Help sharers need a Remote Help licence, subject to the dedicated-device exception stated later.",
       "status": "supported",
       "source": "https://learn.microsoft.com/intune/remote-help/plan",
       "quote": "A Remote Help license for everyone targeted to use the service — both helpers (IT support workers) and sharers (users).",
@@ -285,10 +356,10 @@
       "fix": null
     },
     {
-      "n": 24,
+      "n": 31,
       "where": "What it is: Where the licence is checked; What to check",
       "type": "admin-path",
-      "claim": "The Intune admin center shows add-on status under Tenant administration > Intune add-ons.",
+      "claim": "Tenant administration > Intune add-ons in the Microsoft Intune admin center shows add-on status and availability.",
       "status": "supported",
       "source": "https://learn.microsoft.com/intune/fundamentals/add-ons",
       "quote": "You can find add-ons to Intune in the Microsoft Intune admin center under Tenant administration > Intune add-ons. The Summary blade shows all available Intune add-ons, a short description, and the status of the add-on.",
@@ -296,10 +367,10 @@
       "fix": null
     },
     {
-      "n": 25,
-      "where": "Why it matters; What to check",
-      "type": "default",
-      "claim": "Eligible tenants are provisioned automatically with the added capabilities.",
+      "n": 32,
+      "where": "Why it matters",
+      "type": "behaviour",
+      "claim": "Eligible tenants are automatically provisioned with the added capabilities.",
       "status": "supported",
       "source": "https://learn.microsoft.com/intune/whats-new/",
       "quote": "These capabilities are gradually rolling out. Eligible tenants are automatically provisioned, and no action is required.",
@@ -307,10 +378,10 @@
       "fix": null
     },
     {
-      "n": 26,
+      "n": 33,
       "where": "Why it matters; What to check",
       "type": "date",
-      "claim": "Microsoft posts a Microsoft 365 admin center notification 30 days before the change takes effect in the tenant.",
+      "claim": "Microsoft posts a notification in the Microsoft 365 admin center 30 days before the change takes effect.",
       "status": "supported",
       "source": "https://learn.microsoft.com/intune/whats-new/",
       "quote": "Before the change takes effect in your tenant, Microsoft posts a notification in the Microsoft 365 admin center 30 days in advance.",
@@ -318,10 +389,10 @@
       "fix": null
     },
     {
-      "n": 27,
+      "n": 34,
       "where": "Why it matters",
-      "type": "behaviour",
-      "claim": "Microsoft advises reviewing licensing to avoid overlapping functionality.",
+      "type": "licensing",
+      "claim": "Microsoft advises reviewing existing licensing to avoid overlapping functionality.",
       "status": "supported",
       "source": "https://learn.microsoft.com/intune/fundamentals/add-ons",
       "quote": "Review your licensing to understand what is already included and avoid overlapping functionality.",
@@ -329,21 +400,10 @@
       "fix": null
     },
     {
-      "n": 28,
-      "where": "Why it matters",
-      "type": "behaviour",
-      "claim": "Licensing alone does not enable the capability in the Remote Help example given.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/intune/remote-help/deploy",
-      "quote": "Set Enable Remote Help to Enabled to allow the use of Remote Help. By default, this setting is disabled.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 29,
-      "where": "controls[2].note; Why it matters; Governance controls; What to check",
+      "n": 35,
+      "where": "controls[2].note; Why it matters; What to check",
       "type": "default",
-      "claim": "Enable Remote Help is disabled by default.",
+      "claim": "Enable Remote Help is disabled by default and must be enabled separately from licensing.",
       "status": "supported",
       "source": "https://learn.microsoft.com/intune/remote-help/deploy",
       "quote": "Set Enable Remote Help to Enabled to allow the use of Remote Help. By default, this setting is disabled.",
@@ -351,10 +411,10 @@
       "fix": null
     },
     {
-      "n": 30,
-      "where": "Cost and licensing; Risks and limits; Open questions",
+      "n": 36,
+      "where": "Cost and licensing; Open questions",
       "type": "licensing",
-      "claim": "The EPM deployment page states that EPM requires a subscription in addition to Plan 1 or Plan 2.",
+      "claim": "The EPM deployment planning page says EPM requires a subscription in addition to Intune Plan 1 or Plan 2.",
       "status": "supported",
       "source": "https://learn.microsoft.com/intune/epm/deployment-planning",
       "quote": "This feature requires a subscription in addition to Microsoft Intune Plan 1 or Plan 2.",
@@ -362,10 +422,10 @@
       "fix": null
     },
     {
-      "n": 31,
+      "n": 37,
       "where": "Cost and licensing; Open questions",
       "type": "licensing",
-      "claim": "The Remote Help planning page states that Remote Help requires a subscription in addition to Plan 1 or Plan 2.",
+      "claim": "The Remote Help planning page says Remote Help requires a subscription in addition to Intune Plan 1 or Plan 2.",
       "status": "supported",
       "source": "https://learn.microsoft.com/intune/remote-help/plan",
       "quote": "This feature requires a subscription in addition to Microsoft Intune Plan 1 or Plan 2.",
@@ -373,10 +433,10 @@
       "fix": null
     },
     {
-      "n": 32,
+      "n": 38,
       "where": "Cost and licensing: Price",
       "type": "cost",
-      "claim": "Learn refers readers to Microsoft Intune plans and pricing for current pricing and how to buy.",
+      "claim": "Microsoft Learn directs readers to the Intune plans and pricing page for current pricing and purchasing.",
       "status": "supported",
       "source": "https://learn.microsoft.com/intune/fundamentals/add-ons",
       "quote": "For what's included in each plan, current pricing, and how to buy, see Microsoft Intune plans and pricing.",
@@ -384,7 +444,7 @@
       "fix": null
     },
     {
-      "n": 33,
+      "n": 39,
       "where": "controls[1].note; Cost and licensing; Risks and limits",
       "type": "licensing",
       "claim": "An advanced-capability trial lasts 90 days.",
@@ -395,10 +455,10 @@
       "fix": null
     },
     {
-      "n": 34,
+      "n": 40,
       "where": "controls[1].note; Cost and licensing",
       "type": "licensing",
-      "claim": "An advanced-capability trial allows up to 250 users per tenant.",
+      "claim": "An advanced-capability trial supports up to 250 users per tenant.",
       "status": "supported",
       "source": "https://learn.microsoft.com/intune/fundamentals/add-ons",
       "quote": "Maximum users: 250 per tenant",
@@ -406,10 +466,10 @@
       "fix": null
     },
     {
-      "n": 35,
+      "n": 41,
       "where": "controls[1].note; Cost and licensing; Risks and limits",
       "type": "licensing",
-      "claim": "A tenant gets one trial per advanced capability.",
+      "claim": "Only one trial per capability per tenant is available.",
       "status": "supported",
       "source": "https://learn.microsoft.com/intune/fundamentals/add-ons",
       "quote": "Trial limit: One trial per capability per tenant",
@@ -417,10 +477,10 @@
       "fix": null
     },
     {
-      "n": 36,
+      "n": 42,
       "where": "Cost and licensing; Risks and limits; What to check",
       "type": "licensing",
-      "claim": "A 30-day grace period follows the advanced-capability trial.",
+      "claim": "The trial is followed by a 30-day grace period.",
       "status": "supported",
       "source": "https://learn.microsoft.com/intune/fundamentals/add-ons",
       "quote": "After the trial ends, a 30-day grace period begins.",
@@ -428,32 +488,10 @@
       "fix": null
     },
     {
-      "n": 37,
-      "where": "Cost and licensing: Government",
-      "type": "availability",
-      "claim": "Government packaging is planned to align with equivalent enterprise plans, subject to compliance and regulatory requirements.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/intune/whats-new/",
-      "quote": "For Government plans, Intune Suite packaging is planned to align with the equivalent enterprise plans, subject to compliance and regulatory requirements.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 38,
-      "where": "Risks and limits: Remote Help licenses both ends",
-      "type": "licensing",
-      "claim": "Supported Zebra and Samsung Android dedicated COSU devices require only the helper's Remote Help licence.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/intune/remote-help/plan",
-      "quote": "Supported Zebra and Samsung devices in Android Dedicated Device (COSU) mode do not require a Sharer license because no user is signed in. Only the Helper requires a Remote Help license.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 39,
+      "n": 43,
       "where": "Risks and limits: Trial lapse removes the feature",
       "type": "behaviour",
-      "claim": "After the trial and grace period expire, the capability is no longer available in the admin center.",
+      "claim": "After the trial grace period expires, the capability is no longer available in the admin center.",
       "status": "supported",
       "source": "https://learn.microsoft.com/intune/fundamentals/add-ons",
       "quote": "After the trial ends, a 30-day grace period begins. Once this period expires, the capability is no longer available in the admin center.",
@@ -461,21 +499,32 @@
       "fix": null
     },
     {
-      "n": 40,
-      "where": "Risks and limits: Trial lapse removes the feature",
-      "type": "behaviour",
-      "claim": "Policies and processes built during a trial stop working unless a licence is bought.",
-      "status": "unsupported",
-      "source": null,
-      "quote": "Searched: Intune trial expired policies stop working advanced capabilities grace period; \"Intune\" \"trial\" \"policies\" \"stop working\". Read add-ons and advanced-capabilities trial guidance; it establishes loss of capability access, not what happens to every existing policy or process.",
-      "severity": "major",
-      "fix": "Remove 'Policies and processes built during a trial stop working unless a licence is bought.' Retain the preceding documented statement that the capability is no longer available in the admin center after the trial and grace period."
+      "n": 44,
+      "where": "Cost and licensing: Government; Open questions",
+      "type": "licensing",
+      "claim": "Government Suite packaging is planned to align with equivalent enterprise plans, subject to compliance and regulatory requirements.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/intune/whats-new/",
+      "quote": "For Government plans, Intune Suite packaging is planned to align with the equivalent enterprise plans, subject to compliance and regulatory requirements.",
+      "severity": null,
+      "fix": null
     },
     {
-      "n": 41,
-      "where": "Risks and limits: Licences take time to activate",
+      "n": 45,
+      "where": "Risks and limits: Remote Help licenses both ends",
       "type": "licensing",
-      "claim": "Remote Help deployment guidance says new or trial licences can take between 30 minutes and 8 hours to activate.",
+      "claim": "Supported Zebra and Samsung Android dedicated COSU devices need only a helper Remote Help licence, not a sharer licence.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/intune/remote-help/plan",
+      "quote": "Supported Zebra and Samsung devices in Android Dedicated Device (COSU) mode do not require a Sharer license because no user is signed in. Only the Helper requires a Remote Help license.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 46,
+      "where": "Risks and limits: Licences take time to activate",
+      "type": "behaviour",
+      "claim": "Microsoft documents a 30-minute to eight-hour activation delay for new or trial licences in Remote Help deployment guidance.",
       "status": "supported",
       "source": "https://learn.microsoft.com/intune/remote-help/deploy",
       "quote": "New licenses or trial licenses could take a while to become active, from anywhere between 30 minutes to 8 hours.",
@@ -483,10 +532,10 @@
       "fix": null
     },
     {
-      "n": 42,
+      "n": 47,
       "where": "Risks and limits: Licences take time to activate",
       "type": "behaviour",
-      "claim": "New Remote Help sessions may continue reporting that the tenant is not enabled while licences activate.",
+      "claim": "During activation, new Remote Help sessions may report that Remote Help is not enabled even when it is enabled.",
       "status": "supported",
       "source": "https://learn.microsoft.com/intune/remote-help/deploy",
       "quote": "New Remote Help sessions might continue to indicate Remote Help isn't enabled for the tenant, even if Remote Help is enabled.",
@@ -494,10 +543,10 @@
       "fix": null
     },
     {
-      "n": 43,
+      "n": 48,
       "where": "Risks and limits: Indirect use needs a licence",
       "type": "licensing",
-      "claim": "Any user or device benefiting directly or indirectly from Intune, including through a Microsoft API, requires an Intune licence.",
+      "claim": "An Intune licence is required for any user or device benefiting directly or indirectly from Intune, including through a Microsoft API.",
       "status": "supported",
       "source": "https://learn.microsoft.com/intune/fundamentals/licensing",
       "quote": "An Intune license is required for any user or device that benefits directly or indirectly from the Microsoft Intune service, including access through a Microsoft API.",
@@ -505,40 +554,29 @@
       "fix": null
     },
     {
-      "n": 44,
-      "where": "controls[0].ui; Governance controls",
+      "n": 49,
+      "where": "controls[0].ui; Governance controls table",
       "type": "admin-path",
-      "claim": "User licences are assigned at Microsoft 365 admin center > Users > Active users > user > Licenses and Apps > Licenses.",
+      "claim": "User licences are assigned in Microsoft 365 admin center > Users > Active users > user > Licenses and Apps > Licenses.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/admin/manage/assign-licenses-to-users",
-      "quote": "go to the Users > Active users page.\nSelect the row of the user that you want to assign a license to.\nIn the right pane, select Licenses and Apps.\nExpand the Licenses section, select the boxes for the licenses that you want to assign",
+      "quote": "In the admin center, go to the Users > Active users page. Select the row of the user that you want to assign a license to. In the right pane, select Licenses and Apps. Expand the Licenses section, select the boxes for the licenses that you want to assign, then select Save changes.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 45,
-      "where": "controls[0].api; Governance controls",
+      "n": 50,
+      "where": "controls[0].api; Governance controls table",
       "type": "command",
-      "claim": "POST /v1.0/users/{id | userPrincipalName}/assignLicense assigns licences to a user.",
+      "claim": "POST /v1.0/users/{id | userPrincipalName}/assignLicense adds or removes user licences.",
       "status": "supported",
       "source": "https://learn.microsoft.com/graph/api/user-assignlicense?view=graph-rest-1.0",
-      "quote": "user: assignLicense - Microsoft Graph v1.0\nAdd or remove licenses for the user to enable or disable their use of Microsoft cloud offerings that the company has licenses to.\nPOST /users/{id | userPrincipalName}/assignLicense",
+      "quote": "Add or remove licenses for the user to enable or disable their use of Microsoft cloud offerings that the company has licenses to.\nPOST /users/{id | userPrincipalName}/assignLicense",
       "severity": null,
       "fix": null
     },
     {
-      "n": 46,
-      "where": "controls[0].note; Governance controls",
-      "type": "command",
-      "claim": "The assignLicense request's addLicenses collection identifies licences using skuId.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/graph/api/user-assignlicense?view=graph-rest-1.0",
-      "quote": "\"addLicenses\": [\n        {\n            \"disabledPlans\": [\n                \"8a256a2b-b617-496d-b51b-e76466e88db0\"\n            ],\n            \"skuId\": \"84a661c4-e949-4bd2-a560-ed7766fcaf2b\"",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 47,
+      "n": 51,
       "where": "controls[0].note; Governance controls: Roles",
       "type": "role",
       "claim": "Assigning licences in the Microsoft 365 admin center requires at least License Administrator or User Administrator.",
@@ -549,29 +587,29 @@
       "fix": null
     },
     {
-      "n": 48,
-      "where": "controls[1].ui; Governance controls",
+      "n": 52,
+      "where": "controls[0].note; Governance controls table",
+      "type": "command",
+      "claim": "The assignLicense request's addLicenses property carries assignedLicense objects containing skuId.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/api/user-assignlicense?view=graph-rest-1.0",
+      "quote": "\"addLicenses\": [\n        {\n            \"disabledPlans\": [\n                \"8a256a2b-b617-496d-b51b-e76466e88db0\"\n            ],\n            \"skuId\": \"84a661c4-e949-4bd2-a560-ed7766fcaf2b\"\n        },",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 53,
+      "where": "controls[1].ui; Governance controls table and trial note",
       "type": "admin-path",
-      "claim": "Trials follow the printed Intune add-ons route through All add-ons and View details, then finish at Start free trial in the Microsoft 365 admin center.",
+      "claim": "Trial setup follows Intune Tenant administration > Intune add-ons > All add-ons > capability > Try or Buy > View details > Go to Microsoft 365 admin center > Start free trial.",
       "status": "supported",
       "source": "https://learn.microsoft.com/intune/fundamentals/add-ons",
-      "quote": "Go to Tenant administration > Intune add-ons.\nSelect the All add-ons tab and find the capability you want to try.\nIn the Try or Buy column, select View details, then choose Go to Microsoft 365 admin center.\nIn the Microsoft 365 admin center, complete the Start free trial process.",
+      "quote": "Go to Tenant administration > Intune add-ons. Select the All add-ons tab and find the capability you want to try. In the Try or Buy column, select View details, then choose Go to Microsoft 365 admin center. In the Microsoft 365 admin center, complete the Start free trial process.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 49,
-      "where": "controls[1].api; Governance controls",
-      "type": "absence",
-      "claim": "Microsoft has not documented an API for starting an Intune advanced-capability trial.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Intune advanced capabilities start add-on trial API Microsoft Graph trial subscription; \"Intune\" \"trial\" \"API\" \"start\" \"add-on\"; site:learn.microsoft.com/graph \"Intune\" \"trial\" \"activate\". Read add-ons, advanced-capabilities and Graph overview excerpts; no trial-start API found.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 50,
+      "n": 54,
       "where": "controls[1].note; Governance controls: Roles",
       "type": "role",
       "claim": "Starting an advanced-capability trial requires Global Administrator or Billing Administrator.",
@@ -582,10 +620,10 @@
       "fix": null
     },
     {
-      "n": 51,
+      "n": 55,
       "where": "Governance controls: Roles",
       "type": "role",
-      "claim": "Admins who are neither Global nor Billing admins do not see Your add-ons.",
+      "claim": "Admins who are not Global or Billing administrators do not see the Your add-ons tab.",
       "status": "supported",
       "source": "https://learn.microsoft.com/intune/fundamentals/add-ons",
       "quote": "If you're not a Global or Billing admin, the Your add-ons tab isn't visible.",
@@ -593,7 +631,7 @@
       "fix": null
     },
     {
-      "n": 52,
+      "n": 56,
       "where": "Governance controls: Roles",
       "type": "behaviour",
       "claim": "The Capabilities tab still shows those admins what their tenant is eligible for.",
@@ -604,21 +642,32 @@
       "fix": null
     },
     {
-      "n": 53,
-      "where": "controls[2].ui; Governance controls; What to check",
-      "type": "admin-path",
-      "claim": "Remote Help is enabled at Intune admin center > Tenant administration > Remote Help > Settings > Enable Remote Help.",
+      "n": 57,
+      "where": "controls[1].api; Governance controls: trial automation",
+      "type": "absence",
+      "claim": "Microsoft documents no API for starting an Intune advanced-capability trial.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/intune/remote-help/deploy",
-      "quote": "Sign in to the Microsoft Intune admin center and go to Tenant administration > Remote Help.\nOn the Settings tab:\nSet Enable Remote Help to Enabled to allow the use of Remote Help.",
+      "source": null,
+      "quote": "Searched: Intune advanced capabilities start trial API Microsoft Graph subscription trial purchase; site:learn.microsoft.com/graph Intune trial subscription start; Intune trial API start add-ons. Read add-ons trial instructions; results documented UI signup, not a trial-start API.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 54,
-      "where": "controls[2].api; Governance controls",
+      "n": 58,
+      "where": "controls[2].ui; Governance controls table",
+      "type": "admin-path",
+      "claim": "Enable Remote Help is at Microsoft Intune admin center > Tenant administration > Remote Help > Settings > Enable Remote Help.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/intune/remote-help/deploy",
+      "quote": "Sign in to the Microsoft Intune admin center and go to Tenant administration > Remote Help. On the Settings tab: Set Enable Remote Help to Enabled to allow the use of Remote Help.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 59,
+      "where": "controls[2].api; Governance controls table",
       "type": "command",
-      "claim": "PATCH /beta/deviceManagement/remoteAssistanceSettings updates the tenant's Remote Help settings.",
+      "claim": "PATCH /beta/deviceManagement/remoteAssistanceSettings updates tenant remote assistance settings.",
       "status": "supported",
       "source": "https://learn.microsoft.com/graph/api/intune-remoteassistance-remoteassistancesettings-update?view=graph-rest-beta",
       "quote": "Update the properties of a remoteAssistanceSettings object.\nPATCH https://graph.microsoft.com/beta/deviceManagement/remoteAssistanceSettings",
@@ -626,54 +675,54 @@
       "fix": null
     },
     {
-      "n": 55,
-      "where": "controls[2].note; Governance controls",
+      "n": 60,
+      "where": "controls[2].note; Governance controls table",
       "type": "command",
-      "claim": "The Remote Help settings request uses remoteAssistanceState with disabled or enabled.",
+      "claim": "The remoteAssistanceState request property accepts disabled or enabled and is configurable by the admin.",
       "status": "supported",
       "source": "https://learn.microsoft.com/graph/api/intune-remoteassistance-remoteassistancesettings-update?view=graph-rest-beta",
-      "quote": "remoteAssistanceState | remoteAssistanceState | The current state of remote assistance for the account. Possible values are: disabled, enabled. This setting is configurable by the admin.",
+      "quote": "The current state of remote assistance for the account. Possible values are: disabled, enabled. This setting is configurable by the admin.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 56,
-      "where": "controls[2].note; Governance controls",
-      "type": "availability",
-      "claim": "The printed Remote Help settings API is a beta API.",
+      "n": 61,
+      "where": "controls[2].note; Governance controls table",
+      "type": "command",
+      "claim": "The documented Remote Help automation call uses the Microsoft Graph beta API.",
       "status": "supported",
       "source": "https://learn.microsoft.com/graph/api/intune-remoteassistance-remoteassistancesettings-update?view=graph-rest-beta",
-      "quote": "Update remoteAssistanceSettings - Microsoft Graph beta",
+      "quote": "Microsoft supports Intune /beta APIs, but they are subject to more frequent change.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 57,
-      "where": "Governance controls: Billing > Licenses",
+      "n": 62,
+      "where": "Governance controls: alternative licence assignment route",
       "type": "admin-path",
-      "claim": "Microsoft 365 admin center > Billing > Licenses provides licence assignment to users or groups.",
+      "claim": "Licences can also be assigned in Microsoft 365 admin center > Billing > Licenses > product > Assign licenses.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/admin/manage/assign-licenses-to-users",
-      "quote": "In the admin center, go to the Billing > Licenses page.\nSelect a product.\nOn the product details page, select Assign licenses.\nIn the Assign licenses panel, begin typing the name of a user or group",
-      "severity": "minor",
-      "fix": "Complete the prose route as 'Billing > Licenses > product > Assign licenses', then say the Assign licenses panel accepts users or groups. The existing route stops on the correct page but leaves out the documented steps to the assignment control."
+      "quote": "In the admin center, go to the Billing > Licenses page. Select a product. On the product details page, select Assign licenses.",
+      "severity": null,
+      "fix": null
     },
     {
-      "n": 58,
-      "where": "Governance controls: Intune role permissions",
-      "type": "applicability",
-      "claim": "Intune RBAC governs which administrators can manage capability resources.",
+      "n": 63,
+      "where": "Governance controls: alternative licence assignment route",
+      "type": "behaviour",
+      "claim": "The Assign licenses panel accepts users or groups.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/intune/fundamentals/role-based-access-control/overview",
-      "quote": "With Intune RBAC, you can grant granular permissions to your admins to control who has access to your organization's resources, and what they can do with those resources.",
-      "severity": "minor",
-      "fix": "Add the Microsoft pages relied on but absent from sources: https://learn.microsoft.com/intune/fundamentals/role-based-access-control/overview for Intune administrative permissions, and https://www.microsoft.com/en-us/security/microsoft-intune-pricing for the Plan 2 discrepancy and EPM's published per-user charging basis."
+      "source": "https://learn.microsoft.com/microsoft-365/admin/manage/assign-licenses-to-users",
+      "quote": "In the Assign licenses panel, begin typing the name of a user or group, and then select it from the results to add it to the list.",
+      "severity": null,
+      "fix": null
     },
     {
-      "n": 59,
+      "n": 64,
       "where": "Governance controls: capability settings",
       "type": "behaviour",
-      "claim": "Licensed capabilities have their own configuration, as illustrated by Remote Help tenant settings and EPM elevation policies.",
+      "claim": "Licensing does not replace capability configuration, illustrated by EPM elevation settings and the Remote Help enablement setting.",
       "status": "supported",
       "source": "https://learn.microsoft.com/intune/epm/deployment-planning",
       "quote": "Intune provisions the components only when an elevation settings policy is received, and the policy expresses the intent to enable Endpoint Privilege management.",
@@ -681,54 +730,43 @@
       "fix": null
     },
     {
-      "n": 60,
-      "where": "Open questions: EPM per user or per device",
-      "type": "absence",
-      "claim": "Whether EPM is licensed per user or per device remains an open question.",
-      "status": "contradicted",
+      "n": 65,
+      "where": "Governance controls: capability permissions",
+      "type": "applicability",
+      "claim": "Intune role-based access control governs capability permissions, including who can provide Remote Help.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/intune/remote-help/plan",
+      "quote": "Remote Help uses Intune role-based access controls (RBAC) to set the level of access a helper is allowed. Through RBAC, you determine which users can provide help and the level of help they can provide.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 66,
+      "where": "Open questions: pricing page description of Plan 2",
+      "type": "licensing",
+      "claim": "The pricing page describes Plan 2 as Tunnel for MAM, specialty and shared device management, and FOTA.",
+      "status": "supported",
       "source": "https://www.microsoft.com/en-us/security/microsoft-intune-pricing",
-      "quote": "EPM, EAM, Advanced Analytics, Remote Help, and Microsoft Cloud PKI are all available as standalone add-ons, each priced individually (ranging from $2.00–$5.00/user/month).",
-      "severity": "blocker",
-      "fix": "Replace the first Open questions bullet with 'Does every user on an EPM-targeted device need an EPM licence?' Remove the per-user-or-per-device part: Microsoft's pricing page explicitly prices standalone EPM per user/month. Do not infer the shared-device assignment rule from that price."
-    },
-    {
-      "n": 61,
-      "where": "Open questions: every user on an EPM-targeted device",
-      "type": "absence",
-      "claim": "The exact EPM licensing obligation for every user of a targeted shared device is left unresolved.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Endpoint Privilege Management license per user per device every user targeted device licensing; \"Endpoint Privilege Management\" \"every user\" \"license\". Read EPM planning, pricing, and Dev Box licensing excerpts; none settles the general shared-device EPM assignment rule.",
+      "quote": "Plan 2 extends Plan 1 with Microsoft Tunnel for Mobile Application Management, specialty and shared device management, and Firmware-over-the-Air (FOTA) updates.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 62,
-      "where": "Open questions: Government packaging",
-      "type": "absence",
-      "claim": "A date and final terms for equivalent Government packaging remain open.",
+      "n": 67,
+      "where": "Open questions: pricing page description of Remote Help",
+      "type": "licensing",
+      "claim": "The pricing page lists Remote Help among capabilities available as standalone add-ons or as part of Intune Suite.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: \"Intune Suite\" \"Government\" \"packaging\" \"date\"; \"Intune Suite\" \"Government\" \"planned to align\". Read What's new packaging notice and returned Government excerpts; packaging is planned subject to compliance and regulatory requirements, without a date or final terms.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 63,
-      "where": "Open questions: existing standalone Suite subscription",
-      "type": "absence",
-      "claim": "What happens automatically to an existing standalone Suite subscription after bundle inclusion remains open.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Intune Suite existing standalone subscription E3 E5 July 2026 cancel overlap. Read planning-guide, advanced-capabilities, pricing and What's new packaging guidance; they advise checking overlap but do not state an automatic conversion or cancellation outcome.",
+      "source": "https://www.microsoft.com/en-us/security/microsoft-intune-pricing",
+      "quote": "For organizations on other licensing plans, advanced capabilities — Remote Help, EPM, Advanced Analytics, EAM, and Cloud PKI — are available as standalone add-ons or as part of the Intune Suite ($10.00/user/month)",
       "severity": null,
       "fix": null
     }
   ],
   "precheck": {
-    "at": "2026-12-02T20:10:19.965Z",
+    "at": "2026-12-03T02:09:48.982Z",
     "summary": {
-      "links": 10,
+      "links": 11,
       "unreachable": 0,
       "uiPaths": 3,
       "uiPathsWithMissingWords": 0,
@@ -784,6 +822,11 @@
       },
       {
         "url": "https://learn.microsoft.com/graph/api/user-assignlicense?view=graph-rest-1.0",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://www.microsoft.com/en-us/security/microsoft-intune-pricing",
         "ok": true,
         "status": 200
       }
@@ -856,5 +899,12 @@
     ],
     "roadmapDrift": []
   },
-  "history": []
+  "history": [
+    {
+      "date": "2026-12-02",
+      "status": "held",
+      "version": 1,
+      "model": "gpt-6.1-sol"
+    }
+  ]
 }

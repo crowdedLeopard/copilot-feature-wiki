@@ -81,15 +81,17 @@ changes:
     note: "Corrected after the independent check: the default is now stated as not published, download limits are attributed to recordings rather than all artifacts, and unsupported claims about sharing order and other actions were removed."
   - date: "2026-11-26"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 60 statements not yet confirmed"
+  - date: "2026-12-03"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 51 statements not yet confirmed"
 version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-11-26"
+  date: "2026-12-03"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 60
-  confirmed: 59
+  claims: 51
+  confirmed: 50
   unconfirmed: 0
   contradicted: 1
   attempts: 0
@@ -186,9 +188,9 @@ cost: Low. The known cost is admin time plus licences already needed to label Te
 impact: Medium. People who record, transcribe or take Loop notes in labelled meetings notice it: a recording whose label applies encryption plays in the browser but cannot be downloaded.
 -->
 
-<!-- verifier-findings (2026-11-26, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-03, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[0].ui; Governance controls table / admin-path: The Purview portal path is Solutions > Information Protection > Publishing policies > Publish label > Apply meeting label to artifacts. | Found: Solutions > Information Protection > Publishing policies. ... On the Label policies page, select Publish label to start the Create policy configuration. Meetings page: Configure label policy settings ... Apply meeting label to artifacts | Fix: Add the omitted Label policies page heading: 'Solutions > Information Protection > Publishing policies > Label policies > Publish label > Apply meeting label to artifacts'. The creation route is at https://learn.microsoft.com/purview/create-sensitivity-labels#publish-sensitivity-labels-by-creating-a-label-policy; the existing controls[0].ui.docs page supplies the setting itself and should remain. Both pages were read and are already cited. | Source: https://learn.microsoft.com/purview/create-sensitivity-labels
-- [contradicted, minor] Governance guidance: Before rollout; Governance controls table / consistency: Every control the governance checklist asks readers to check appears in the controls table. | Found: Check that encrypting meeting labels use Assign permissions now, since MP4 files need it. The table contains artifact inheritance and MP4 support, but not label encryption-permission configuration. | Fix: The Before rollout checklist step checking 'Assign permissions now' has no corresponding control row. Remove that checklist bullet; retain the verified encryption prerequisite in Risk assessment. Do not add a control row as part of this correction.
+- [supported, minor] controls[0].ui; Governance controls table / admin-path: The Purview portal route is Solutions > Information Protection > Publishing policies > Publish label > Apply meeting label to artifacts. | Found: Solutions > Information Protection > Publishing policies. ... On the Label policies page, select Publish label to start the Create policy configuration. | Fix: In controls[0].ui.path and the rendered table, use 'Solutions > Information Protection > Publishing policies > Label policies > Publish label > Apply meeting label to artifacts'. Label policies is an omitted page heading, not a missing navigation choice. Keep the existing meetings-page docs link, which documents the final setting. | Source: https://learn.microsoft.com/purview/create-sensitivity-labels
+- [contradicted, minor] Governance guidance: Before rollout and After rollout; Governance controls / consistency: Every control the governance checklist asks readers to check or set appears in the controls table. | Found: Checklist: 'Check that encrypting meeting labels use Assign permissions now' and 'Relabel, from the file's Details pane'. The table contains only artifact inheritance and MP4 support. | Fix: Remove the Before rollout bullet 'Check that encrypting meeting labels use Assign permissions now, since MP4 files need it' and the After rollout bullet beginning 'Relabel, from the file's Details pane'. They name controls without table rows. Retain the verified prerequisite and relabeling guidance in Risk assessment; do not add control rows.
 -->

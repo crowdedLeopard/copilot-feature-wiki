@@ -22,6 +22,9 @@ licensing:
 audiences: ["m365-admin","service-owner","change-adoption","finops"]
 tags: ["teams","teams-events","meeting-policy","teams-premium","licensing","attendee-capacity-pack"]
 sources:
+  - title: "MC1577287: Users in 100,000 person events can raise their hand"
+    url: "https://admin.microsoft.com/Adminportal/Home#/MessageCenter/:/messages/MC1577287"
+    kind: "message-center"
   - title: "Meetings and events feature and capacity comparison"
     url: "https://learn.microsoft.com/microsoftteams/meetings-events-feature-comparison"
     kind: "learn"
@@ -67,6 +70,9 @@ sources:
   - title: "Microsoft 365 Roadmap item 581720"
     url: "https://www.microsoft.com/microsoft-365/roadmap?id=581720"
     kind: "roadmap"
+  - title: "Set-CsTeamsMeetingPolicy"
+    url: "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmeetingpolicy?view=teams-ps"
+    kind: "learn"
 videos: []
 related: ["microsoft-teams-specify-who-has-control-of-production-tools-in-teams-meetings-and-events","meeting-policy","microsoft-teams-events-now-support-up-to-20-000-registrations-making-it-easier-to-reach-an"]
 controls:
@@ -121,7 +127,7 @@ controls:
     note: "Sets a default only; organisers can change it for each meeting and event. Learn notes that turning reactions off disables hand raise."
 confidence: "medium"
 created: "2026-11-26"
-updated: "2026-11-26"
+updated: "2026-12-03"
 roadmapModified: "2026-11-25T00:10:31"
 changes:
   - date: "2026-11-26"
@@ -138,19 +144,23 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 65 statements not yet confirmed"
   - date: "2026-12-01"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 65 statements not yet confirmed"
-version: 3
+  - date: "2026-12-03"
+    note: "Corrected: attendance value described from the cmdlet reference; noted the events policy is in preview and the reactions parameter is Boolean; added the MC1577287 rollout window."
+  - date: "2026-12-03"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 66 statements not yet confirmed"
+version: 4
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-01"
-  version: 3
+  date: "2026-12-03"
+  version: 4
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 65
-  confirmed: 65
+  claims: 66
+  confirmed: 66
   unconfirmed: 0
   contradicted: 0
   attempts: 0
-  hash: "c09f268c72894e26d716d96e2ac4019f"
+  hash: "5d9af0e4cbd12e4c9111504826ed54ec"
 ---
 
 ## What's changing
@@ -161,7 +171,7 @@ Microsoft Learn does not describe this change yet, so what follows about its beh
 
 Microsoft's admin release notes for November 13, 2025 describe a related town hall capability: attendees raise their hand, and organisers and presenters bring them on screen to share camera and microphone. Whether the 100,000-attendee version works the same way is not stated.
 
-The roadmap item is **In development**, targeted for **December CY2026**, as General Availability, for Worldwide (Standard Multi-Tenant), on Android, Desktop, iOS, Mac and Web. Microsoft has not stated whether raise hand will be on by default for events above 20,000 attendees.
+The roadmap item is **In development**, targeted for **December CY2026**, as General Availability, for Worldwide (Standard Multi-Tenant), on Android, Desktop, iOS, Mac and Web. Microsoft's notice MC1577287 gives the General Availability (Worldwide) rollout as beginning mid-December 2026 and expected to complete by late December 2026; it sets no act-by date and recommends updating internal documentation. Microsoft has not stated whether raise hand will be on by default for events above 20,000 attendees.
 
 ## Why it matters
 
@@ -175,7 +185,7 @@ Microsoft has not stated what happens on arrival: whether raise hand appears in 
 - An attendee brought on mic and camera is heard and seen by the whole audience. The events policy setting **Record events optimized for a large audience** defaults to On. Nothing documented filters what the speaker says or shows; the organiser's choice of whom to bring on is the control.
 
 **Security & identity**
-- **Who can attend events optimized for a large audience** defaults to **Everyone**, so any user can attend large events by organisers with that policy. Restricting it to people in the organisation and guests narrows who can raise a hand. Microsoft has not said whether external or anonymous attendees can be brought on mic and camera.
+- **Who can attend events optimized for a large audience** defaults to **Everyone**, so any user can attend large events by organisers with that policy. The EveryoneInOrganizationAndGuests value narrows attendance to internal AAD users, tenant guests and MTO users, according to the [cmdlet reference](https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamseventspolicy). Microsoft has not said whether external or anonymous attendees can be brought on mic and camera.
 
 **Autonomy & actions**
 - No change: per the roadmap, an organiser decides who speaks; nothing acts on its own.
@@ -235,11 +245,11 @@ Microsoft has not stated what happens on arrival: whether raise hand appears in 
 
 Microsoft Learn documents no admin setting for raise hand or for bringing attendees on screen in large events at the time of writing (November 2026). The nearest controls decide who can run large events, who can attend them and which organisers reach the sizes this change affects.
 
-Turning **Events optimized for a large audience** off is blunt: it stops affected organisers creating large events, and if it is turned off after an event is scheduled, the organiser can't run or start it.
+Turning **Events optimized for a large audience** off is blunt: it stops affected organisers creating large events, and if it is turned off after an event is scheduled, the organiser can't run or start it. The [Set-CsTeamsEventsPolicy reference](https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamseventspolicy) still labels this policy as preview; that covers both events policy commands in the table.
 
 The Manage Attendee Capacity Pack page describes the Teams admin center workflow; general Teams add-on licence assignment is also documented through Microsoft Graph ([Assign Teams add-on licenses to users](https://learn.microsoft.com/microsoftteams/teams-add-on-licensing/assign-teams-add-on-licenses)). Assigning packs needs Global Administrator; Teams Administrator has read-only access to that section.
 
-The meeting policy **Reactions** setting only sets the default in organisers' **Meeting options**; organisers can change it for each meeting and event.
+The meeting policy **Reactions** setting only sets the default in organisers' **Meeting options**; organisers can change it for each meeting and event. The reactions how-to prints Disabled, but the [cmdlet reference](https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmeetingpolicy?view=teams-ps) defines AllowMeetingReactions as Boolean and says to set it to false; confirm the accepted value against the installed module before scripting.
 
 ## Open questions
 
@@ -255,10 +265,8 @@ cost: Medium. Events above 3,000 attendees with engagement features need an Atte
 impact: Medium. Noticed by the organisers, producers and audiences of events above 20,000 attendees, such as all-company town halls, rather than by most users.
 -->
 
-<!-- verifier-findings (2026-12-01, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-03, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Risk assessment: Security & identity / applicability: Restricting attendance to people in the organisation and guests narrows the audience eligible to raise a hand. | Found: To only allow users in your organization and guests to attend events optimized for large audiences created by organizers with this policy, run the following command: | Fix: Replace the restriction sentence with 'The EveryoneInOrganizationAndGuests value narrows attendance to internal AAD users, tenant guests and MTO users, according to the cmdlet reference.' Cite https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamseventspolicy, whose TownhallEventAttendeeAccess description explicitly includes MTO users. | Source: https://learn.microsoft.com/microsoftteams/set-up-events
-- [supported, minor] controls[1].api; Governance controls table / command: Set-CsTeamsEventsPolicy -Identity <policy name> -AllowTownhalls Disabled prevents policy-assigned organisers creating large-audience events. | Found: To prevent organizers with this policy from creating events optimized for large audiences, run the following command: Set-CsTeamsEventsPolicy -Identity <policy name> -AllowTownhalls Disabled | Fix: Add 'The Set-CsTeamsEventsPolicy reference still labels this policy as preview' to the governance notes, citing https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamseventspolicy, which says 'Note that this policy is currently still in preview.' The same qualification covers the attendance command. | Source: https://learn.microsoft.com/microsoftteams/set-up-events
-- [supported, minor] controls[4].api; Governance controls table / command: The reactions how-to prints Set-CsTeamsMeetingPolicy -Identity <policy name> -AllowMeetingReactions Disabled to set the default to Off. | Found: To set the default value for meeting reactions to Off for organizers with the policy, run the following command: Set-CsTeamsMeetingPolicy -Identity <policy name> -AllowMeetingReactions Disabled | Fix: Add to controls[4].note: 'The reactions how-to prints Disabled, but the cmdlet reference defines AllowMeetingReactions as Boolean and says to set it to false; confirm the accepted value against the installed module before scripting.' Cite https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmeetingpolicy?view=teams-ps alongside the how-to. | Source: https://learn.microsoft.com/microsoftteams/manage-reactions-meetings
+- [supported, minor] controls[4]; Governance controls / applicability: Reactions is a general meetings-and-events admin default control, presented here among the controls relevant to large-event governance. | Found: As an admin, you can use the Teams admin center or PowerShell to set the default value for reactions in your organizers' Meeting options. Organizers can change the setting for each meeting and event they create. | Fix: Append to the Reactions row's note: 'The Plan for Teams events table for events optimized for large audiences instead lists no admin control for attendee reactions.' Cite https://learn.microsoft.com/microsoftteams/plan-events, whose large-audience table says 'Attendee reactions | No control.' Keep the correctly documented general default control. | Source: https://learn.microsoft.com/microsoftteams/manage-reactions-meetings
 -->

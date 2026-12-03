@@ -1,0 +1,30 @@
+{
+  "id": "MC1577303",
+  "title": "Microsoft Dataverse - Plug-in trace log column access update",
+  "category": "planForChange",
+  "severity": "normal",
+  "services": [
+    "Microsoft Dataverse"
+  ],
+  "tags": [
+    "User impact",
+    "Admin impact"
+  ],
+  "isMajorChange": false,
+  "published": "2026-12-03T00:35:22Z",
+  "lastModified": "2026-12-03T00:41:08.807Z",
+  "endDate": "2027-03-31T00:35:00Z",
+  "actionRequiredBy": null,
+  "roadmapIds": [],
+  "links": {
+    "external": null,
+    "blog": null,
+    "help": null
+  },
+  "summary": "",
+  "body": "Starting January 5, 2027, we're restricting access to three columns in the Plug-in Trace Log table: Message Block, Configuration and Secure Configuration. Only users with one of the following will be able to read them:- The System Administrator or System Customizer security role- A security role that includes the new prvViewPluginTraceLogSecureContent privilegeThe change rolls out gradually by region starting January 5, 2027. It will be fully enforced by March 31, 2027.\n\n \n\nHow does this affect me?\n \n\nOther users can still open plug-in trace log records, but these three columns will be empty. System Administrators and System Customizers aren't affected.\n\n \n\nWhat action do I need to take?\n \n\nIf developers or support staff who aren't System Administrators or System Customizers need these columns, add the prvViewPluginTraceLogSecureContent privilege to their security role before January 5, 2027. To learn how, see Create or edit a security role.\n\n \n\nWhy is this change happening?\n \n\nThese columns can contain plug-in configuration values and other sensitive data. Today, any user who can read plug-in trace logs can see them. This change limits access to users who need it.\n\n \n\nIf you need further assistance, contact Microsoft Support.",
+  "bodyHtml": "Starting January 5, 2027, we're restricting access to three columns in the <a href=\"https://aka.ms/18809/plugintracelog\" rel=\"noopener\">Plug-in Trace Log</a> table: <b>Message Block</b>, <b>Configuration</b> and <b>Secure Configuration</b>. Only users with one of the following will be able to read them:<ul><li>The <b>System Administrator</b> or <b>System Customizer</b> security role</li><li>A security role that includes the new <b>prvViewPluginTraceLogSecureContent</b> privilege</li></ul>The change rolls out gradually by region starting January 5, 2027. It will be fully enforced by March 31, 2027.<br><br>\n<b>How does this affect me?</b><br>\nOther users can still open plug-in trace log records, but these three columns will be empty. System Administrators and System Customizers aren't affected.<br><br>\n<b>What action do I need to take?</b><br>\nIf developers or support staff who aren't System Administrators or System Customizers need these columns, add the <b>prvViewPluginTraceLogSecureContent</b> privilege to their security role before January 5, 2027. To learn how, see <a href=\"https://aka.ms/18809/edit-privileges-of-a-security-role\" rel=\"noopener\">Create or edit a security role</a>.<br><br>\n<b>Why is this change happening?</b><br>\nThese columns can contain plug-in configuration values and other sensitive data. Today, any user who can read plug-in trace logs can see them. This change limits access to users who need it.<br><br>\nIf you need further assistance, contact Microsoft Support.",
+  "topic": "power-platform",
+  "url": "https://admin.microsoft.com/Adminportal/Home#/MessageCenter/:/messages/MC1577303",
+  "fetchedAt": "2026-12-03T01:39:27.291Z"
+}

@@ -3,7 +3,7 @@
   "roadmapId": 506755,
   "title": "Microsoft 365 Copilot Chat on iOS: choose style and format, and apply a brand kit, for visual creations",
   "status": "verified-with-gaps",
-  "date": "2026-12-01",
+  "date": "2026-12-03",
   "version": 2,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
@@ -14,98 +14,21 @@
   "notes": [],
   "hold": null,
   "counts": {
-    "claims": 62,
-    "confirmed": 62,
+    "claims": 60,
+    "confirmed": 60,
     "unconfirmed": 0,
     "contradicted": 0,
     "blocker": 0,
     "major": 0,
     "minor": 1
   },
-  "summary": "The roadmap facts, licensing qualification and governance controls are supported. The updated Microsoft overview still confirms that the image-generation control governs Copilot Chat. One minor correction is needed: cite the earlier release notes for the statement that mobile image generation is existing behaviour.",
+  "summary": "The briefing passes: its roadmap facts, licensing gate and documented governance controls are supported. The updated release notes still describe the desktop and web experience, not an iOS rollout; the statement about existing mobile image generation needs one additional citation.",
   "claims": [
     {
       "n": 1,
-      "where": "front matter: products",
-      "type": "record",
-      "claim": "The roadmap item belongs to Microsoft Copilot (Microsoft 365).",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"products\": [\"Microsoft Copilot (Microsoft 365)\"]",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 2,
-      "where": "title; front matter: platforms; Scope",
-      "type": "record",
-      "claim": "Roadmap item 506755 covers iOS.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"id\": 506755; \"platforms\": [\"iOS\"]",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 3,
-      "where": "front matter: status; What's changing",
-      "type": "record",
-      "claim": "The roadmap status remains In development.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"status\": \"In development\", \"statusKey\": \"in-development\"",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 4,
-      "where": "front matter: releasePhase; What's changing",
-      "type": "record",
-      "claim": "The listed release phase is General Availability.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"releasePhase\": [\"General Availability\"]",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 5,
-      "where": "front matter: clouds; What's changing; Scope",
-      "type": "record",
-      "claim": "Worldwide (Standard Multi-Tenant) is the only cloud listed in the record.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\"]",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 6,
-      "where": "front matter: targetDate; What's changing; Open questions",
-      "type": "record",
-      "claim": "The roadmap target is January CY2026, already past on the run date.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"targetDate\": \"January CY2026\"",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 7,
-      "where": "front matter: previewDate",
-      "type": "record",
-      "claim": "The record provides no preview date.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"previewDate\": null",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 8,
       "where": "title; summary; What's changing; rationale: risk",
       "type": "record",
-      "claim": "The planned feature supplies built-in controls to choose a visual style.",
+      "claim": "The planned Copilot Chat feature offers built-in visual style choices.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "Easily customize your prompt output with built-in controls to select your preferred style",
@@ -113,10 +36,10 @@
       "fix": null
     },
     {
-      "n": 9,
+      "n": 2,
       "where": "summary; What's changing; rationale: impact",
       "type": "record",
-      "claim": "Users will be able to choose poster, infographic or image formats.",
+      "claim": "The planned format choices include posters, infographics and images.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "choose the format, whether it’s a poster, infographic, or image.",
@@ -124,13 +47,90 @@
       "fix": null
     },
     {
-      "n": 10,
-      "where": "front matter: licensing.model and notes; What's changing; Cost and licensing; Scope; rationale: cost",
+      "n": 3,
+      "where": "front matter: licensing; What's changing; Cost and licensing; Scope; controls[3].note; rationale: cost",
       "type": "licensing",
-      "claim": "Applying an organisation brand kit is tied to a user's Microsoft 365 Copilot licence, supporting the per-user model.",
+      "claim": "Applying an organisation's brand kit requires a Microsoft 365 Copilot licence held by the user, supporting the per-user licensing model.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/release-notes",
+      "quote": "Users with a Microsoft 365 Copilot license can apply their organization's brand kit directly, eliminating the need to upload assets or describe styles manually.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 4,
+      "where": "front matter: status; What's changing",
+      "type": "record",
+      "claim": "The roadmap status is In development.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "With a Microsoft 365 Copilot license, apply your organization brand kit to create on-brand content without manually uploading assets and describing your style.",
+      "quote": "\"status\": \"In development\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 5,
+      "where": "front matter: releasePhase; What's changing",
+      "type": "record",
+      "claim": "The roadmap release phase is General Availability.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"releasePhase\": [\n    \"General Availability\"\n  ]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 6,
+      "where": "front matter: clouds; What's changing; Scope",
+      "type": "record",
+      "claim": "Worldwide (Standard Multi-Tenant) is the only cloud listed in the roadmap record.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"clouds\": [\n    \"Worldwide (Standard Multi-Tenant)\"\n  ]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 7,
+      "where": "title; front matter: platforms; What's changing; Scope",
+      "type": "record",
+      "claim": "This roadmap item covers iOS.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"platforms\": [\n    \"iOS\"\n  ]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 8,
+      "where": "front matter: targetDate; What's changing; Open questions",
+      "type": "record",
+      "claim": "The roadmap target is January CY2026, already past on the run date despite the In development status.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"status\": \"In development\",\n  \"statusKey\": \"in-development\",\n  \"targetDate\": \"January CY2026\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 9,
+      "where": "front matter: previewDate",
+      "type": "record",
+      "claim": "The roadmap record supplies no preview date.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"previewDate\": null",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 10,
+      "where": "What's changing; Scope: Platforms",
+      "type": "record",
+      "claim": "The corresponding Android feature is roadmap item 506756.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"id\": 506756; \"title\": \"Microsoft Copilot (Microsoft 365): [Copilot Chat] Apply your brand kit and style to visual creations\"; \"platforms\": [\"Android\"]",
       "severity": null,
       "fix": null
     },
@@ -138,7 +138,7 @@
       "n": 11,
       "where": "What's changing; rationale: risk",
       "type": "behaviour",
-      "claim": "Brand kits can include approved logos, colour palettes, fonts, images and templates.",
+      "claim": "Brand kits can contain approved logos, colour palettes, fonts, images and templates.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/implement/configure-brand-kit-governance-organizational-assets",
       "quote": "Brand kits can include logos, color palettes, fonts, images, and templates. Users can use these assets to create branded content or add approved brand assets to existing designs, presentations, and images.",
@@ -147,119 +147,97 @@
     },
     {
       "n": 12,
-      "where": "What's changing: second paragraph",
-      "type": "absence",
-      "claim": "Microsoft Learn does not yet describe this feature's iOS version.",
+      "where": "What's changing: release notes paragraph; front matter: licensing notes",
+      "type": "date",
+      "claim": "The cited release notes describe this feature in their July 01, 2026 entry.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: Copilot Chat iOS apply brand kit style rollout default administrator enable 506755; read release-notes brand-kit entries and configure-brand-kit-governance-organizational-assets. Feature entry lists Windows, Mac and Web, not iOS.",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/release-notes#july-01,-2026",
+      "quote": "## July 01, 2026\n2. **Apply brand kit and style to visual creations in Copilot chat** [Windows, Mac, Web]",
       "severity": null,
       "fix": null
     },
     {
       "n": 13,
-      "where": "What's changing; front matter: licensing.notes; Cost and licensing",
-      "type": "date",
-      "claim": "The cited release-notes entry is dated July 1, 2026.",
+      "where": "What's changing: release notes paragraph; Scope: Platforms",
+      "type": "availability",
+      "claim": "The release notes describe this feature as available on Windows, Mac and web.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/release-notes#july-01,-2026",
-      "quote": "## July 01, 2026",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/release-notes",
+      "quote": "This feature is available across Windows, Mac, and web platforms.",
       "severity": null,
       "fix": null
     },
     {
       "n": 14,
-      "where": "What's changing; Scope: Platforms",
-      "type": "availability",
-      "claim": "The release notes describe this feature for Windows, Mac and web.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/release-notes#july-01,-2026",
-      "quote": "Apply brand kit and style to visual creations in Copilot chat [Windows, Mac, Web]",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 15,
-      "where": "What's changing; Governance controls: closing paragraph",
+      "where": "What's changing: release notes paragraph; Governance controls: final paragraph",
       "type": "behaviour",
-      "claim": "The documented desktop and web workflow reaches style choices by adding image generation from the + menu.",
+      "claim": "The documented desktop and web workflow adds image generation from the + menu to expose visual style choices.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/release-notes#july-01,-2026",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/release-notes",
       "quote": "Add the image generation capability from the + menu so you can choose a preferred visual style.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 16,
-      "where": "What's changing: second paragraph",
+      "n": 15,
+      "where": "What's changing: release notes paragraph",
       "type": "behaviour",
-      "claim": "That documented workflow applies the organisation's brand kit and selects a format before output generation.",
+      "claim": "In that documented workflow, users apply a brand kit and choose the format before generating the output.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/release-notes#july-01,-2026",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/release-notes",
       "quote": "Apply your organization's brand kit and select the desired format before generating the output.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 17,
-      "where": "summary; What's changing: third paragraph",
+      "n": 16,
+      "where": "What's changing: Microsoft Learn does not describe the iOS version yet",
       "type": "absence",
-      "claim": "The feature's release-notes entry gives no administrator step to switch it on.",
+      "claim": "Microsoft Learn has not yet described this specific style, format and brand-kit feature for iOS.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Copilot Chat iOS apply brand kit style rollout default administrator enable 506755; opened release-notes July 01, 2026 brand-kit entry and configure-copilot-admin-center. Entry supplies user steps, not a feature enablement step.",
+      "quote": "Searched: Copilot Chat iOS apply brand kit style format license default admin January 506755. Opened release notes and brand-kit governance; searched release notes for iOS/brand-kit combinations and 506755: no matches.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 17,
+      "where": "front matter: defaultState; What's changing; Why it matters",
+      "type": "default",
+      "claim": "Microsoft has not stated this iOS feature's arrival default, so unknown is appropriate.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Copilot Chat iOS apply brand kit style format license default admin January 506755; Copilot Chat iOS visual style format brand kit automatically default enable admin. Read roadmap, release-notes entry and Copilot settings: no iOS arrival default.",
       "severity": null,
       "fix": null
     },
     {
       "n": 18,
-      "where": "front matter: defaultState; What's changing; Why it matters",
-      "type": "default",
-      "claim": "Microsoft has not stated what this change does on arrival on iOS, so its default state is unknown.",
+      "where": "summary; What's changing: no admin step",
+      "type": "absence",
+      "claim": "The release-notes entry lists no administrator step to enable this feature.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Copilot Chat iOS apply brand kit style rollout default administrator enable 506755; checked roadmap description, release-notes brand-kit entry and configure-copilot-admin-center. None states this iOS feature's arrival default.",
+      "quote": "Searched: Copilot Chat iOS visual style format brand kit automatically default enable admin. Opened release notes and Copilot admin settings; the complete July 01 brand-kit entry lists user actions only, not an administrator enablement step.",
       "severity": null,
       "fix": null
     },
     {
       "n": 19,
-      "where": "Why it matters: second paragraph",
-      "type": "absence",
-      "claim": "No source found says this feature changes existing behaviour for users who do not open its new choices.",
+      "where": "summary; Why it matters; Governance controls; rationale: risk",
+      "type": "applicability",
+      "claim": "Two independent brand-kit policies govern personal-kit creation and official-kit publishing through Cloud Policy in the Microsoft 365 Apps admin center.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: Copilot Chat iOS apply brand kit style rollout default administrator enable 506755; read roadmap description and release-notes brand-kit entry. Neither describes a change for users who do not select the new controls.",
+      "source": "https://learn.microsoft.com/copilot/implement/configure-copilot-admin-center",
+      "quote": "To make organization brand kits available in Create, set up the applicable Cloud Policy. See Configure brand kit governance and organizational assets.",
       "severity": null,
       "fix": null
     },
     {
       "n": 20,
-      "where": "What's changing; Scope: Platforms",
-      "type": "record",
-      "claim": "The corresponding Android roadmap item is 506756.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "Record 506756: \"title\": \"Microsoft Copilot (Microsoft 365): [Copilot Chat] Apply your brand kit and style to visual creations\"; \"platforms\": [\"Android\"]",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 21,
       "where": "Why it matters; Risk assessment: Data exposure",
       "type": "behaviour",
-      "claim": "Publishing an official kit shares it with the organisation.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/copilot/implement/configure-brand-kit-governance-organizational-assets",
-      "quote": "After the policy is configured, brand managers see a publish button in their brand kits that they can use to share brand kits with the organization.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 22,
-      "where": "Risk assessment: Data exposure",
-      "type": "behaviour",
-      "claim": "The policy table permits users in neither group to use published official kits.",
+      "claim": "Publishing an official brand kit makes it usable by eligible users even outside both policy groups.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/implement/configure-brand-kit-governance-organizational-assets",
       "quote": "| A | No | No | Can use published official brand kits but can't create or edit brand kits. |",
@@ -267,10 +245,10 @@
       "fix": null
     },
     {
-      "n": 23,
+      "n": 21,
       "where": "Risk assessment: Security & identity",
-      "type": "applicability",
-      "claim": "The brand-manager policy grants official-kit management access through membership of its specified mail-enabled security group.",
+      "type": "role",
+      "claim": "The publishing policy grants access through membership in its specified brand-manager mail-enabled security group.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/implement/configure-brand-kit-governance-organizational-assets",
       "quote": "| Enterprise Brand Manager policy | Who can publish, edit, and manage official brand kits. | Members of the brand manager mail-enabled security group specified in the policy. |",
@@ -278,10 +256,10 @@
       "fix": null
     },
     {
-      "n": 24,
+      "n": 22,
       "where": "Risk assessment: Security & identity",
-      "type": "behaviour",
-      "claim": "Group ownership alone does not grant permission to publish or edit official kits.",
+      "type": "role",
+      "claim": "Group ownership alone does not grant permission to publish or edit official brand kits.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/implement/configure-brand-kit-governance-organizational-assets",
       "quote": "Group owners can manage the group, but ownership alone doesn't grant permission to publish or edit official brand kits.",
@@ -289,32 +267,21 @@
       "fix": null
     },
     {
-      "n": 25,
+      "n": 23,
       "where": "Risk assessment: Security & identity; Governance controls",
-      "type": "behaviour",
-      "claim": "The two brand-kit policies are independent.",
+      "type": "applicability",
+      "claim": "Publishing a personal kit as official requires satisfying both independent policy checks.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/implement/configure-brand-kit-governance-organizational-assets",
-      "quote": "Microsoft Copilot provides two independent policies for brand kit governance",
+      "quote": "The policies are independent. To publish a personal brand kit as an official brand kit, a user must satisfy both policy checks.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 26,
-      "where": "Governance controls: closing paragraph",
-      "type": "behaviour",
-      "claim": "Publishing a personal kit as official requires satisfying both policy checks.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/copilot/implement/configure-brand-kit-governance-organizational-assets",
-      "quote": "To publish a personal brand kit as an official brand kit, a user must satisfy both policy checks.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 27,
+      "n": 24,
       "where": "Risk assessment: Security & identity",
       "type": "behaviour",
-      "claim": "A brand manager outside the creation group cannot create or edit kits under these policies.",
+      "claim": "A brand manager outside the creation group cannot create or edit kits under the documented policy configuration.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/implement/configure-brand-kit-governance-organizational-assets",
       "quote": "| C | No | Yes | Can't create or edit brand kits because the creation policy requirement isn't satisfied. |",
@@ -322,10 +289,10 @@
       "fix": null
     },
     {
-      "n": 28,
-      "where": "controls[1].note; Risk assessment: Change & support",
+      "n": 25,
+      "where": "Risk assessment: Change & support; controls[1].note",
       "type": "behaviour",
-      "claim": "When creation is restricted, users outside the specified group do not see the option to create a kit.",
+      "claim": "When creation is restricted, users outside the configured group do not see the option to create a brand kit.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/implement/configure-brand-kit-governance-organizational-assets",
       "quote": "Users outside this group don't see the option to create a brand kit.",
@@ -333,10 +300,10 @@
       "fix": null
     },
     {
-      "n": 29,
+      "n": 26,
       "where": "Risk assessment: Change & support",
       "type": "behaviour",
-      "claim": "A user outside the permitted creation group can only view a shared kit even when given edit rights.",
+      "claim": "A user outside the permitted creation group receiving a kit with edit rights is restricted to viewing it.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/implement/configure-brand-kit-governance-organizational-assets",
       "quote": "If a user who isn't in the permitted group receives a shared brand kit with edit rights, the user can only view the kit.",
@@ -344,10 +311,10 @@
       "fix": null
     },
     {
-      "n": 30,
+      "n": 27,
       "where": "Risk assessment: Change & support",
       "type": "behaviour",
-      "claim": "The restricted shared-kit user sees the quoted administrator-restriction message.",
+      "claim": "That restricted user sees the stated message about administrator-restricted brand-kit creation and editing rights.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/implement/configure-brand-kit-governance-organizational-assets",
       "quote": "Your admin has restricted the rights for brand kit creation and editing. Please contact your admin for permission.",
@@ -355,43 +322,54 @@
       "fix": null
     },
     {
-      "n": 31,
-      "where": "front matter: licensing.notes; Cost and licensing; Open questions",
+      "n": 28,
+      "where": "Risk assessment: Autonomy & actions",
+      "type": "behaviour",
+      "claim": "Generating a visual in response to a mobile user's prompt is existing behaviour rather than new autonomous behaviour.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/previous-year-release-notes#may-13,-2025",
+      "quote": "**Image generation in mobile Copilot chat** [Android, iOS]\nCreate images using natural language to visualize concepts and ideas within the flow of work, directly in Copilot on Microsoft 365, Teams, and Outlook mobile apps.",
+      "severity": "minor",
+      "fix": "Add https://learn.microsoft.com/microsoft-365/copilot/previous-year-release-notes to sources and cite its May 13, 2025 mobile image-generation entry after 'No change: the feature makes a visual when a user asks for one.'"
+    },
+    {
+      "n": 29,
+      "where": "front matter: licensing notes; Cost and licensing; Open questions",
       "type": "absence",
-      "claim": "The licence needed specifically for the new style and format choices without a brand kit is not published.",
+      "claim": "A licence requirement specific to the iOS style and format choices without a brand kit has not been published.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Copilot Chat visual style format poster infographic without brand kit license image generation pricing; read release-notes July entry, Copilot requirements and image-generator excerpt. General image-generation entitlement does not specify these new iOS controls.",
+      "quote": "Searched: Copilot Chat visual style format image generation brand kit pricing credits meter license; Copilot Chat iOS apply brand kit style format license default admin January 506755. Read roadmap, release notes, Copilot overview and requirements; no iOS style/format-only entitlement stated.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 30,
+      "where": "Cost and licensing: Meter; rationale: cost",
+      "type": "absence",
+      "claim": "Microsoft publishes no separate meter, credit rate or price for this specific feature.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Copilot Chat visual style format image generation brand kit pricing credits meter license. Opened release notes, Copilot overview, requirements and pay-as-you-go-meters; agent meters do not state a separate rate or price for these style, format or brand-kit controls.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 31,
+      "where": "Cost and licensing: Indirect costs; Scope: Prerequisites",
+      "type": "behaviour",
+      "claim": "The brand-kit governance page lists creating an organisation assets library to connect to Copilot as a prerequisite.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/implement/configure-brand-kit-governance-organizational-assets",
+      "quote": "Before users can create and publish brand kits, complete the following prerequisites:\n- Create an organization assets library to connect to Copilot.",
       "severity": null,
       "fix": null
     },
     {
       "n": 32,
-      "where": "Cost and licensing: Meter; rationale: cost",
-      "type": "absence",
-      "claim": "Microsoft publishes no separate meter, credit rate or price for this feature.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Copilot Chat iOS style format brand kits default rollout license price meter; Copilot Chat visual style format poster infographic without brand kit license image generation pricing. Read release-notes entry, requirements and pay-as-you-go-meters excerpt; no feature-specific charge found.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 33,
       "where": "Cost and licensing: Indirect costs; Scope: Prerequisites",
       "type": "behaviour",
-      "claim": "Microsoft's brand-kit prerequisites include an organisation assets library in SharePoint.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/copilot/implement/configure-brand-kit-governance-organizational-assets",
-      "quote": "Create an organization assets library",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 34,
-      "where": "Cost and licensing: Indirect costs; Scope: Prerequisites",
-      "type": "behaviour",
-      "claim": "The brand-kit prerequisites include a separate mail-enabled security group for brand managers.",
+      "claim": "The prerequisites include a separate mail-enabled security group for official brand managers.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/implement/configure-brand-kit-governance-organizational-assets",
       "quote": "Create a separate mail-enabled security group for brand managers who can publish and manage official brand kits.",
@@ -399,10 +377,10 @@
       "fix": null
     },
     {
-      "n": 35,
-      "where": "Scope: Prerequisites; Governance guidance: Before rollout",
+      "n": 33,
+      "where": "Cost and licensing: Indirect costs; Scope: Prerequisites; Governance guidance",
       "type": "behaviour",
-      "claim": "The creation-policy prerequisite is a mail-enabled security group for users who can create and edit personal kits.",
+      "claim": "The prerequisites also include a mail-enabled security group for personal-kit creators and editors.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/implement/configure-brand-kit-governance-organizational-assets",
       "quote": "Create a mail-enabled security group for users who can create and edit personal brand kits.",
@@ -410,7 +388,7 @@
       "fix": null
     },
     {
-      "n": 36,
+      "n": 34,
       "where": "Scope: Roles; Governance guidance; Governance controls",
       "type": "role",
       "claim": "Creating Microsoft 365 apps Cloud Policy settings requires the Office Apps admin role.",
@@ -421,7 +399,7 @@
       "fix": null
     },
     {
-      "n": 37,
+      "n": 35,
       "where": "Scope: Roles",
       "type": "role",
       "claim": "AI Administrator is an appropriate role to manage Copilot settings in the Microsoft 365 admin center.",
@@ -432,54 +410,54 @@
       "fix": null
     },
     {
-      "n": 38,
+      "n": 36,
       "where": "Why it matters; Scope: Users; rationale: impact",
       "type": "availability",
-      "claim": "The supported Apple mobile devices for the Copilot app include iPhone and iPad.",
+      "claim": "The Copilot mobile app supports both iPhone and iPad.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/plan/microsoft-copilot-requirements",
-      "quote": "Mobile devices:\n    - iPhone: iOS 16.0 or later\n    - iPad: iPadOS 16.0 or later",
+      "quote": "The Microsoft Copilot app is supported on the following operating systems:\n- Mobile devices:\n    - iPhone: iOS 16.0 or later\n    - iPad: iPadOS 16.0 or later",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 37,
+      "where": "controls[0].ui; Governance controls: first table row",
+      "type": "admin-path",
+      "claim": "Official brand-kit publishing is configured at Microsoft 365 Apps admin center > Customization > Policy Management > policy > Policies > Elevated role for Brand Managers.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/implement/configure-brand-kit-governance-organizational-assets",
+      "quote": "In the left navigation, select Customization > Policy Management.\nSelect an existing tenant-level policy with the scope Apply to all users.\nSelect the Policies tab.\nSearch for Brand Manager, and then select Elevated role for Brand Managers.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 38,
+      "where": "controls[0].api; Governance controls: first table row",
+      "type": "absence",
+      "claim": "An API or command to configure the official-brand-manager policy is not yet documented.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: brand kit Elevated role Brand Managers Restrict brand kit creation Graph API PowerShell Cloud Policy automation. Read governance, copilotPolicySetting supported identifiers and TCM Copilot resources; no setting found.",
       "severity": null,
       "fix": null
     },
     {
       "n": 39,
-      "where": "controls[0].ui; Governance controls: first row",
-      "type": "admin-path",
-      "claim": "Official-kit management is configured in Microsoft 365 Apps admin center at Customization > Policy Management > policy > Policies > Elevated role for Brand Managers.",
+      "where": "controls[0].note; Governance controls: first table row",
+      "type": "behaviour",
+      "claim": "Configure the Brand Managers policy as Enabled with the brand-manager group's email address.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/implement/configure-brand-kit-governance-organizational-assets",
-      "quote": "select Customization > Policy Management.\n3. Select an existing tenant-level policy with the scope Apply to all users.\n4. Select the Policies tab.\n5. Search for Brand Manager, and then select Elevated role for Brand Managers.",
+      "quote": "Set the policy to Enabled. By default, the policy is set to Not configured.\nIn Security group email address, enter the email address of the brand manager security group.",
       "severity": null,
       "fix": null
     },
     {
       "n": 40,
-      "where": "controls[0].api; Governance controls: first row",
-      "type": "absence",
-      "claim": "No documented automation operation configures the official-brand-manager policy.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: \"Elevated role for Brand Managers\" \"Restrict brand kit creation\" API PowerShell. Opened brand-kit governance, copilotPolicySetting supported settings and utcm-copilot-resources; no brand-manager setting or write operation found.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 41,
-      "where": "controls[0].note; Governance controls: first row",
-      "type": "behaviour",
-      "claim": "The brand-manager policy is enabled using the brand-manager group's email address.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/copilot/implement/configure-brand-kit-governance-organizational-assets",
-      "quote": "Set the policy to Enabled. By default, the policy is set to Not configured.\n7. In Security group email address, enter the email address of the brand manager security group.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 42,
-      "where": "controls[0].note; Governance controls: first row",
+      "where": "controls[0].note; Governance controls: first table row",
       "type": "default",
-      "claim": "The brand-manager policy defaults to Not configured.",
+      "claim": "The Brand Managers policy defaults to Not configured.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/implement/configure-brand-kit-governance-organizational-assets",
       "quote": "By default, the policy is set to Not configured.",
@@ -487,21 +465,21 @@
       "fix": null
     },
     {
-      "n": 43,
-      "where": "controls[0].scope and note; Governance guidance: At rollout",
-      "type": "behaviour",
-      "claim": "The brand-manager policy must have Tenant scope.",
+      "n": 41,
+      "where": "controls[0].scope; controls[0].note; Governance guidance: At rollout",
+      "type": "applicability",
+      "claim": "The Brand Manager policy must have Tenant scope.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/implement/configure-brand-kit-governance-organizational-assets",
-      "quote": "The policy scope is set to Tenant.",
+      "quote": "Verify that the policy has the following configuration:\n- The policy scope is set to Tenant.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 44,
+      "n": 42,
       "where": "controls[0].note; Governance guidance: At rollout",
       "type": "behaviour",
-      "claim": "The brand-manager policy must have priority 0.",
+      "claim": "The Brand Manager policy must have priority 0.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/implement/configure-brand-kit-governance-organizational-assets",
       "quote": "The policy priority is set to 0.",
@@ -509,7 +487,7 @@
       "fix": null
     },
     {
-      "n": 45,
+      "n": 43,
       "where": "controls[0].note; Governance guidance: After rollout",
       "type": "behaviour",
       "claim": "Brand-kit policy changes can take up to 24 hours to take effect.",
@@ -520,54 +498,43 @@
       "fix": null
     },
     {
-      "n": 46,
-      "where": "controls[1].ui; Governance controls: second row",
+      "n": 44,
+      "where": "controls[1].ui; Governance controls: second table row",
       "type": "admin-path",
-      "claim": "Personal-kit creation is controlled at Microsoft 365 Apps admin center > Customization > Policy Management > policy > Start with the basics > Choose the scope > Configure Settings > Restrict brand kit creation.",
+      "claim": "Personal-kit creation is configured at Microsoft 365 Apps admin center > Customization > Policy Management > policy > Start with the basics > Choose the scope > Configure Settings > Restrict brand kit creation.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/implement/configure-brand-kit-governance-organizational-assets",
-      "quote": "select Customization > Policy Management.\n3. Select an existing tenant-level policy ...\n4. On the Start with the basics page ...\n5. On the Choose the scope page ...\n6. On the Configure Settings page ... Select Restrict brand kit creation.",
+      "quote": "Customization > Policy Management.\nSelect an existing tenant-level policy\nOn the Start with the basics page, select Next.\nOn the Choose the scope page\nOn the Configure Settings page:\nSearch for brand kit.\nSelect Restrict brand kit creation.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 45,
+      "where": "controls[1].api; Governance controls: second table row",
+      "type": "absence",
+      "claim": "An API or command to configure Restrict brand kit creation is not yet documented.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Restrict brand kit creation PowerShell API; brand kit Elevated role Brand Managers Restrict brand kit creation Graph API PowerShell Cloud Policy automation; Cloud Policy brand API Copilot. Read governance, copilotPolicySetting and TCM Copilot resource lists; no creation-policy operation.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 46,
+      "where": "controls[1].note; controls[1].scope; Governance guidance",
+      "type": "behaviour",
+      "claim": "In the tenant-level creation policy, set Configuration setting to Enabled and enter the permitted security group's email address.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/implement/configure-brand-kit-governance-organizational-assets",
+      "quote": "In the Restrict brand kit creation pane, set Configuration setting to Enabled.\nUnder Additional setting, enter the email address of the security group whose members can create brand kits in Security group email address.",
       "severity": null,
       "fix": null
     },
     {
       "n": 47,
-      "where": "controls[1].api; Governance controls: second row",
-      "type": "absence",
-      "claim": "No documented automation operation configures Restrict brand kit creation.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: \"Elevated role for Brand Managers\" \"Restrict brand kit creation\" API PowerShell. Read brand-kit governance, copilotPolicySetting supported identifiers and utcm-copilot-resources; no creation-policy automation operation found.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 48,
-      "where": "controls[1].scope and note; Governance controls: second row",
-      "type": "behaviour",
-      "claim": "The restriction uses an all-users tenant-level policy with Configuration setting set to Enabled.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/copilot/implement/configure-brand-kit-governance-organizational-assets",
-      "quote": "Select an existing tenant-level policy with the scope This policy configuration applies to all users. ... In the Restrict brand kit creation pane, set Configuration setting to Enabled.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 49,
-      "where": "controls[1].note; Governance controls: second row",
-      "type": "behaviour",
-      "claim": "The restriction's Security group email address specifies the users allowed to create kits.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/copilot/implement/configure-brand-kit-governance-organizational-assets",
-      "quote": "Under Additional setting, enter the email address of the security group whose members can create brand kits in Security group email address.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 50,
-      "where": "controls[2].ui; Governance controls: third row; Governance guidance",
+      "where": "controls[2].ui; Governance controls: third table row; Governance guidance",
       "type": "admin-path",
-      "claim": "Supported image generation is controlled in Microsoft 365 admin center at Copilot > Settings > Copilot actions > Copilot image generation.",
+      "claim": "The image-generation control is at Microsoft 365 admin center > Copilot > Settings > Copilot actions > Copilot image generation.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/implement/configure-copilot-admin-center",
       "quote": "| Copilot image generation | Allow or prevent supported image-generation experiences. | Copilot > Settings > Copilot actions > Copilot image generation. |",
@@ -575,19 +542,19 @@
       "fix": null
     },
     {
-      "n": 51,
-      "where": "controls[2].api; Governance controls: third row",
+      "n": 48,
+      "where": "controls[2].api; Governance controls: third table row",
       "type": "command",
-      "claim": "PATCH /beta/copilot/admin/policySettings/{id} updates a Copilot policy setting.",
+      "claim": "PATCH /beta/copilot/admin/policySettings/{id} updates a supported Copilot policy setting.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/copilotpolicysetting-update",
-      "quote": "Update the value of a Copilot policy setting. ... PATCH https://graph.microsoft.com/beta/copilot/admin/policySettings/{id}",
+      "quote": "Update the value of a Copilot policy setting.\nPATCH https://graph.microsoft.com/beta/copilot/admin/policySettings/{id}",
       "severity": null,
       "fix": null
     },
     {
-      "n": 52,
-      "where": "controls[2].note; Governance controls: third row",
+      "n": 49,
+      "where": "controls[2].note; Governance controls: third table row",
       "type": "command",
       "claim": "The image-generation setting identifier is microsoft.copilot.imagegeneration.",
       "status": "supported",
@@ -597,10 +564,10 @@
       "fix": null
     },
     {
-      "n": 53,
-      "where": "controls[2].note; Governance controls: third row",
+      "n": 50,
+      "where": "controls[2].note; Governance controls: third table row",
       "type": "command",
-      "claim": "The policy update request body sets the value property.",
+      "claim": "The PATCH request's value body property sets the policy value.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/copilotpolicysetting-update",
       "quote": "| value | String | The new value to set for the setting. The format is setting-specific and might be a digit, URL, XML string, or JSON string. Required. |",
@@ -608,10 +575,21 @@
       "fix": null
     },
     {
-      "n": 54,
-      "where": "controls[2].note; Governance controls: third row",
-      "type": "availability",
-      "claim": "The policySettings API is beta rather than a production-stable API.",
+      "n": 51,
+      "where": "controls[2].note; controls[2].scope; Governance controls: third table row",
+      "type": "applicability",
+      "claim": "The policySettings API supports tenant-level policies only.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/resources/copilotpolicysetting",
+      "quote": "The API addresses settings individually by their identifier, and only tenant-level policies are supported. User-level and group-level policies aren't supported.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 52,
+      "where": "controls[2].note; Governance controls: third table row",
+      "type": "behaviour",
+      "claim": "The documented policySettings API is beta.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/copilotpolicysetting-update",
       "quote": "APIs under the /beta version are subject to change. Use of these APIs in production applications is not supported.",
@@ -619,32 +597,21 @@
       "fix": null
     },
     {
-      "n": 55,
-      "where": "controls[2].scope and note; Governance controls: third row",
-      "type": "availability",
-      "claim": "The policySettings API supports tenant-level policies only.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/resources/copilotpolicysetting",
-      "quote": "only tenant-level policies are supported. User-level and group-level policies aren't supported.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 56,
-      "where": "controls[3].ui; Governance controls: fourth row",
+      "n": 53,
+      "where": "controls[3].ui; Governance controls: fourth table row",
       "type": "admin-path",
-      "claim": "User licence assignment is at Microsoft 365 admin center > Users > Active users > user > Licenses and Apps > Licenses.",
+      "claim": "User licences are assigned at Microsoft 365 admin center > Users > Active users > user > Licenses and Apps > Licenses.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/admin/manage/assign-licenses-to-users",
-      "quote": "go to the Users > Active users page.\n2. Select the row of the user ...\n3. In the right pane, select Licenses and Apps.\n4. Expand the Licenses section, select the boxes for the licenses that you want to assign",
+      "quote": "go to the Users > Active users page.\nSelect the row of the user that you want to assign a license to.\nIn the right pane, select Licenses and Apps.\nExpand the Licenses section, select the boxes for the licenses that you want to assign",
       "severity": null,
       "fix": null
     },
     {
-      "n": 57,
-      "where": "controls[3].api; Governance controls: fourth row",
+      "n": 54,
+      "where": "controls[3].api; Governance controls: fourth table row",
       "type": "command",
-      "claim": "Set-MgUserLicense -UserId $userUPN -AddLicenses @{SkuId = \"<SkuId>\"} -RemoveLicenses @() assigns a user licence through Microsoft Graph PowerShell.",
+      "claim": "Set-MgUserLicense -UserId $userUPN -AddLicenses @{SkuId = \"<SkuId>\"} -RemoveLicenses @() assigns a licence through Microsoft Graph PowerShell.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/enterprise/assign-licenses-to-user-accounts-with-microsoft-365-powershell",
       "quote": "To assign a license to a user, use the following command in PowerShell.\nSet-MgUserLicense -UserId $userUPN -AddLicenses @{SkuId = \"<SkuId>\"} -RemoveLicenses @()",
@@ -652,21 +619,32 @@
       "fix": null
     },
     {
-      "n": 58,
-      "where": "Why it matters; Governance controls: closing paragraph; rationale: risk",
+      "n": 55,
+      "where": "controls[3].note; Governance controls: final paragraph",
       "type": "applicability",
-      "claim": "The brand-kit governance settings are Cloud Policy settings configured outside the Copilot settings page in the Microsoft 365 Apps admin center.",
+      "claim": "Licence assignment controls who holds the licence required for applying a brand kit, rather than toggling this feature itself.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/copilot/implement/configure-copilot-admin-center",
-      "quote": "To make organization brand kits available in Create, set up the applicable Cloud Policy.",
+      "source": "roadmap record",
+      "quote": "With a Microsoft 365 Copilot license, apply your organization brand kit to create on-brand content without manually uploading assets and describing your style.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 59,
-      "where": "Governance controls: closing paragraph; Governance guidance: Before rollout",
+      "n": 56,
+      "where": "Governance controls: final paragraph; Open questions",
+      "type": "absence",
+      "claim": "The documented Graph policySettings supported identifiers do not include either brand-kit policy.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: brand kit Elevated role Brand Managers Restrict brand kit creation Graph API PowerShell Cloud Policy automation. Read copilotPolicySetting Supported settings: no brand-kit identifiers. Also searched TCM Copilot resources for brand; no matches.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 57,
+      "where": "Governance controls: final paragraph; Governance guidance: Before rollout",
       "type": "applicability",
-      "claim": "Microsoft's image-generation control manages whether users can generate images in Copilot Chat.",
+      "claim": "The image-generation setting manages whether users can generate images in Copilot Chat.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/plan/copilot-overview",
       "quote": "Manage whether users can generate images in Copilot Chat by configuring Copilot actions.",
@@ -674,48 +652,48 @@
       "fix": null
     },
     {
-      "n": 60,
-      "where": "Governance controls: closing paragraph; Open questions",
+      "n": 58,
+      "where": "Open questions: image-generation setting",
       "type": "absence",
-      "claim": "The Graph policySettings supported identifiers contain no brand-kit policy.",
+      "claim": "Microsoft has not specified whether blocking image generation also hides the new poster and infographic style and format choices on iOS.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: \"Elevated role for Brand Managers\" \"Restrict brand kit creation\" API PowerShell; opened copilotPolicySetting supported settings and utcm-copilot-resources. Listed identifiers cover chat pinning, open content, image generation, web search and admin Copilot, not brand-kit policies.",
+      "quote": "Searched: Copilot Chat iOS visual style format brand kit automatically default enable admin. Read release notes, Copilot admin settings, Copilot overview and copilotPolicySetting reference; no statement about iOS poster/infographic choice visibility.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 61,
-      "where": "Risk assessment: Autonomy & actions",
-      "type": "behaviour",
-      "claim": "Generating an image in response to a mobile user's prompt is existing behaviour, not newly autonomous behaviour introduced by this feature.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/previous-year-release-notes#may-13,-2025",
-      "quote": "Image generation in mobile Copilot chat [Android, iOS]\nCreate images using natural language to visualize concepts and ideas within the flow of work, directly in Copilot on Microsoft 365, Teams, and Outlook mobile apps.",
-      "severity": "minor",
-      "fix": "Add https://learn.microsoft.com/microsoft-365/copilot/previous-year-release-notes to sources and cite its May 13, 2025 mobile image-generation entry after the sentence beginning 'No change:'."
-    },
-    {
-      "n": 62,
-      "where": "Risk assessment: Autonomy & actions",
+      "n": 59,
+      "where": "Why it matters: existing behaviour",
       "type": "absence",
-      "claim": "The feature's release-notes entry describes no action beyond generating the visual the user requests.",
+      "claim": "No source states that this iOS feature changes existing behaviour for users who do not use the new choices.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Copilot Chat iOS style format brand kits default rollout license price meter; opened release-notes July 01, 2026 brand-kit entry. Its user steps are entering a visual prompt, adding image generation, selecting style, applying a kit and selecting format before generation.",
+      "quote": "Searched: Copilot Chat iOS visual style format brand kit automatically default enable admin. Read roadmap and July release-notes entry: choices are described, not a change to untouched existing behaviour on iOS.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 60,
+      "where": "Governance guidance: At rollout; rationale: impact",
+      "type": "behaviour",
+      "claim": "Configuring the brand-manager policy exposes a publish button for sharing brand kits with the organisation, subject to both policy checks.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/implement/configure-brand-kit-governance-organizational-assets",
+      "quote": "After the policy is configured, brand managers see a publish button in their brand kits that they can use to share brand kits with the organization.",
       "severity": null,
       "fix": null
     }
   ],
   "precheck": {
-    "at": "2026-12-01T05:53:42.654Z",
+    "at": "2026-12-03T02:10:02.981Z",
     "summary": {
       "links": 11,
-      "unreachable": 5,
+      "unreachable": 0,
       "uiPaths": 4,
-      "uiPathsWithMissingWords": 2,
+      "uiPathsWithMissingWords": 0,
       "apiCalls": 2,
-      "apiCallsNotOnPage": 1,
+      "apiCallsNotOnPage": 0,
       "roadmapDrift": 0
     },
     "linkChecks": [
@@ -731,8 +709,8 @@
       },
       {
         "url": "https://learn.microsoft.com/copilot/implement/configure-brand-kit-governance-organizational-assets",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/copilot/implement/configure-copilot-admin-center",
@@ -741,8 +719,8 @@
       },
       {
         "url": "https://learn.microsoft.com/copilot/plan/copilot-overview",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/resources/copilotpolicysetting",
@@ -751,18 +729,18 @@
       },
       {
         "url": "https://learn.microsoft.com/graph/utcm-copilot-resources",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/copilot/plan/microsoft-copilot-requirements",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/copilotpolicysetting-update",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/microsoft-365/admin/manage/assign-licenses-to-users",
@@ -781,26 +759,21 @@
         "side": "ui",
         "governs": "Who can publish, edit and manage official brand kits",
         "docs": "https://learn.microsoft.com/copilot/implement/configure-brand-kit-governance-organizational-assets",
-        "reachable": false,
+        "reachable": true,
         "segments": [
           "Customization",
           "Policy Management",
           "Policies",
           "Elevated role for Brand Managers"
         ],
-        "missing": [
-          "Customization",
-          "Policy Management",
-          "Policies",
-          "Elevated role for Brand Managers"
-        ]
+        "missing": []
       },
       {
         "index": 1,
         "side": "ui",
         "governs": "Who can create and edit personal brand kits",
         "docs": "https://learn.microsoft.com/copilot/implement/configure-brand-kit-governance-organizational-assets",
-        "reachable": false,
+        "reachable": true,
         "segments": [
           "Customization",
           "Policy Management",
@@ -809,14 +782,7 @@
           "Configure Settings",
           "Restrict brand kit creation"
         ],
-        "missing": [
-          "Customization",
-          "Policy Management",
-          "Start with the basics",
-          "Choose the scope",
-          "Configure Settings",
-          "Restrict brand kit creation"
-        ]
+        "missing": []
       },
       {
         "index": 2,
@@ -837,9 +803,9 @@
         "side": "api",
         "governs": "Whether supported image-generation experiences in Copilot are allowed",
         "docs": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/copilotpolicysetting-update",
-        "reachable": false,
+        "reachable": true,
         "token": "/beta/copilot/admin",
-        "found": false
+        "found": true
       },
       {
         "index": 3,
@@ -876,6 +842,12 @@
     },
     {
       "date": "2026-11-26",
+      "status": "verified-with-gaps",
+      "version": 2,
+      "model": "gpt-6.1-sol"
+    },
+    {
+      "date": "2026-12-01",
       "status": "verified-with-gaps",
       "version": 2,
       "model": "gpt-6.1-sol"

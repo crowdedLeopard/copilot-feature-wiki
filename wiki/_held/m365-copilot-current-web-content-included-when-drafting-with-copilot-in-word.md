@@ -40,6 +40,9 @@ sources:
   - title: "Supported resources for remediation and applyOnce (preview)"
     url: "https://learn.microsoft.com/graph/utcm-remediation-applyonce-resources"
     kind: "learn"
+  - title: "Craft content with Copilot in Microsoft Word"
+    url: "https://learn.microsoft.com/training/modules/draft-impactful-documents-using-ai/2-get-started-word-copilot"
+    kind: "learn"
   - title: "Whether Microsoft Copilot can use Bing web search, for all users or chosen groups (Microsoft Graph)"
     url: "https://learn.microsoft.com/graph/api/configurationmanagement-post-configurationmonitors?view=graph-rest-beta&preserve-view=true"
     kind: "learn"
@@ -50,7 +53,7 @@ controls:
     scope: "group"
     ui:
       surface: "Microsoft 365 Apps admin center"
-      path: "Customization > Policy Management > policy configuration > Choose the scope > Configure Settings > Allow web search in Copilot"
+      path: "Customization > Policy Management > Create > Choose the scope > Configure Settings > Allow web search in Copilot"
       docs: "https://learn.microsoft.com/microsoft-365-apps/admin-center/overview-cloud-policy"
     api:
       kind: "graph"
@@ -64,26 +67,30 @@ controls:
     note: "Microsoft Learn documents no drafting-specific setting at the time of writing (December 2026)."
 confidence: "medium"
 created: "2026-12-02"
-updated: "2026-12-02"
+updated: "2026-12-03"
 roadmapModified: "2025-04-30T23:15:03"
 changes:
   - date: "2026-12-02"
     note: "New briefing: web content from Bing in Draft with Copilot for Word on the web, with the Allow web search in Copilot policy and its preview Graph route."
   - date: "2026-12-02"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 56 statements contradicted, 2 unconfirmed; taken offline until corrected"
-version: 1
+  - date: "2026-12-03"
+    note: "Corrected the Cloud Policy path to start from Create, removed the audit and eDiscovery checklist step, reworded the impact rationale and cited the Word drafting training page."
+  - date: "2026-12-03"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 0 of 57 statements contradicted, 1 unconfirmed; taken offline until corrected"
+version: 2
 verification:
   status: "held"
-  date: "2026-12-02"
-  version: 1
+  date: "2026-12-03"
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 56
-  confirmed: 53
-  unconfirmed: 2
-  contradicted: 1
-  attempts: 1
-  hash: "7cdd836de65ba72d2176b9e19d3c8bd3"
+  claims: 57
+  confirmed: 56
+  unconfirmed: 1
+  contradicted: 0
+  attempts: 2
+  hash: "e8bbdc5a3da556684ed5d199d2ce0c9d"
 ---
 
 ## What's changing
@@ -144,7 +151,6 @@ Microsoft has not stated what happens on arrival. For web search generally, the 
 - Tell authors that drafts may include public web content and need fact-checking before use.
 
 ### After rollout
-- Ask your Purview administrator to include Copilot web search queries in audit and eDiscovery reviews, as Microsoft's web search page describes (see [/concepts/auditing/](/concepts/auditing/)).
 - Revisit the policy scope if the Learn page later names Draft with Copilot.
 
 ## Governance controls
@@ -154,7 +160,7 @@ Microsoft has not stated what happens on arrival. For web search generally, the 
 <table class="controls">
 <thead><tr><th>Control</th><th>Admin UI</th><th>API and automation</th></tr></thead>
 <tbody>
-<tr><td data-label="Control"><strong>Whether Microsoft Copilot can use Bing web search, for all users or chosen groups</strong><br><small>Group</small><br><small class="controls__note">Policy named for Microsoft Copilot and Copilot Chat, not Draft with Copilot. API is preview: mode applyOnce with the microsoft.copilot.allowwebsearch resource, tenant-level only; AI Administrator signs in.</small></td><td data-label="Admin UI"><strong>Microsoft 365 Apps admin center</strong><br>Customization › Policy Management › policy configuration › Choose the scope › Configure Settings › Allow web search in Copilot <a href="https://learn.microsoft.com/microsoft-365-apps/admin-center/overview-cloud-policy" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>Microsoft Graph</strong><br><code>POST /beta/admin/configurationManagement/configurationMonitors</code> <a href="https://learn.microsoft.com/graph/api/configurationmanagement-post-configurationmonitors?view=graph-rest-beta&amp;preserve-view=true" rel="noopener" class="controls__docs">Learn</a></td></tr>
+<tr><td data-label="Control"><strong>Whether Microsoft Copilot can use Bing web search, for all users or chosen groups</strong><br><small>Group</small><br><small class="controls__note">Policy named for Microsoft Copilot and Copilot Chat, not Draft with Copilot. API is preview: mode applyOnce with the microsoft.copilot.allowwebsearch resource, tenant-level only; AI Administrator signs in.</small></td><td data-label="Admin UI"><strong>Microsoft 365 Apps admin center</strong><br>Customization › Policy Management › Create › Choose the scope › Configure Settings › Allow web search in Copilot <a href="https://learn.microsoft.com/microsoft-365-apps/admin-center/overview-cloud-policy" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>Microsoft Graph</strong><br><code>POST /beta/admin/configurationManagement/configurationMonitors</code> <a href="https://learn.microsoft.com/graph/api/configurationmanagement-post-configurationmonitors?view=graph-rest-beta&amp;preserve-view=true" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>A setting for web content in Draft with Copilot separately from other Copilot web search</strong><br><small>Tenant</small><br><small class="controls__note">Microsoft Learn documents no drafting-specific setting at the time of writing (December 2026).</small></td><td data-label="Admin UI"><em class="controls__gap">Not yet documented</em></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
 </tbody>
 </table>
@@ -172,16 +178,13 @@ The **Allow web search in Copilot** policy is the documented admin control for w
 <!-- rationale
 risk: Medium. Copilot's web search sends Bing generated queries that can be informed by the open document, and Microsoft's page says the Data Protection Addendum and EU Data Boundary don't apply to them; a policy exists but is not documented as covering drafting.
 cost: Low. Microsoft lists drafting in Word under Microsoft 365 Copilot (Basic), which Premium includes; no licence or meter for web content in drafting is published, so the cost is admin time to set the web search policy.
-impact: Medium. People who draft with Copilot in Word for the web notice it: drafts can carry content from the public web rather than only the prompt and referenced files.
+impact: Medium. People who draft with Copilot in Word for the web notice it: Microsoft plans for drafts to include information from Bing search.
 -->
 
-<!-- verifier-findings (2026-12-02, held; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-03, held; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, blocker] controls[0].ui; Governance controls table / admin-path: The path is Customization > Policy Management > policy configuration > Choose the scope > Configure Settings > Allow web search in Copilot. | Found: Searched: "Allow web search in Copilot" "Configure Settings". Read overview-cloud-policy and manage-public-web-access. The scope/settings wizard follows Create; the existing-configuration instructions do not establish the printed route. | Fix: Use the documented creation route: 'Customization > Policy Management > Create > Choose the scope > Configure Settings > Allow web search in Copilot'. The existing-configuration editing instructions do not give the wizard route currently printed. Retain the Cloud Policy source for navigation and cite https://learn.microsoft.com/copilot/plan/manage-public-web-access for the setting's exact name.
+- [unsupported, blocker] controls[0].ui.docs; Governance controls table: Admin UI Learn link / admin-path: The UI documentation link documents the control-specific end of the route, Allow web search in Copilot. | Found: Searched: "Allow web search in Copilot" "Configure Settings". Read overview-cloud-policy in full: it gives generic policy creation, not the named setting. Read manage-public-web-access: it names the setting and links to Cloud Policy. | Fix: Set controls[0].ui.docs and the corresponding rendered Admin UI Learn link to https://learn.microsoft.com/copilot/plan/manage-public-web-access#controls-available-to-manage-web-search. Keep overview-cloud-policy in sources for the route into policy creation; do not change the path.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Risk assessment: Autonomy & actions / behaviour: The documented drafting workflow starts with a user submitting a prompt before generated content is added to the document. | Found: 4. Submit the prompt. 5. Review the draft and select Keep it, Regenerate, or Discard. | Fix: Cite https://learn.microsoft.com/training/modules/draft-impactful-documents-using-ai/2-get-started-word-copilot for the user-initiated drafting workflow. | Source: https://learn.microsoft.com/training/modules/draft-impactful-documents-using-ai/2-get-started-word-copilot
-- [supported, minor] controls[0].api; controls[0].note; Governance controls table / command: POST /beta/admin/configurationManagement/configurationMonitors can apply the web-search setting using an applyOnce baseline. | Found: Create a new configurationMonitor object that runs periodically in the background at a scheduled frequency to detect configuration drift in monitorOnly mode, or applies a desired-state baseline once in applyOnce mode. | Fix: Keep the call. Add to the row note: 'Set mode to applyOnce and the microsoft.copilot.allowwebsearch baseline resource properties.value to "0" to enable search, "1" to disable it, or "2" to disable Work-mode search only.' The value property and values are documented at https://learn.microsoft.com/graph/utcm-copilot-resources#allowwebsearch-resource-type. | Source: https://learn.microsoft.com/graph/api/configurationmanagement-post-configurationmonitors?view=graph-rest-beta&preserve-view=true
-- [contradicted, minor] Governance guidance: After rollout; Governance controls / consistency: The checklist asks administrators to use audit and eDiscovery controls that have no corresponding controls-table row. | Found: Ask your Purview administrator to include Copilot web search queries in audit and eDiscovery reviews ... The controls table lists only general web search and the absence of a drafting-specific setting. | Fix: Remove the After rollout checklist bullet asking the Purview administrator to include web-search queries in audit and eDiscovery reviews; those controls have no table row.
-- [unsupported, minor] rationale: impact / behaviour: Before this change drafts could use only the prompt and referenced files. | Found: Searched: "Draft with Copilot" "Bing" "license" "meter"; "Draft with Copilot" "web" "citations" "policy". Read Word drafting training, including selected-content and email/meeting references, and roadmap; none establishes the claimed exclusive prior sources. | Fix: Replace the impact rationale with: 'Medium. People who draft with Copilot in Word for the web notice it: Microsoft plans for drafts to include information from Bing search.'
+- [supported, minor] controls[0].api; controls[0].note; Governance controls table / command: POST /beta/admin/configurationManagement/configurationMonitors can apply the microsoft.copilot.allowwebsearch baseline using mode applyOnce. | Found: POST https://graph.microsoft.com/beta/admin/configurationManagement/configurationMonitors ... mode ... monitorOnly, applyOnce ... An active applyOnce monitor runs in the background on behalf of the signed-in administrator and then becomes inactive. | Fix: Keep the call unchanged. Add to controls[0].note and the rendered note: 'In baseline.resources, set resourceType to microsoft.copilot.allowwebsearch and properties.value to "0" to enable web search, "1" to disable it, or "2" to disable it in Work mode only.' These values are documented at https://learn.microsoft.com/graph/utcm-copilot-resources#allowwebsearch-resource-type. | Source: https://learn.microsoft.com/graph/api/configurationmanagement-post-configurationmonitors?view=graph-rest-beta&preserve-view=true
 -->

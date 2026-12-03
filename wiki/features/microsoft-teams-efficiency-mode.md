@@ -60,15 +60,17 @@ changes:
     note: "New briefing: Teams efficiency mode on Windows and Mac, launched with a May CY2026 target; no admin control documented yet."
   - date: "2026-11-29"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 2 of 39 statements not yet confirmed"
+  - date: "2026-12-03"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 2 of 43 statements not yet confirmed"
 version: 1
 verification:
   status: "verified-with-gaps"
-  date: "2026-11-29"
+  date: "2026-12-03"
   version: 1
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 39
-  confirmed: 37
+  claims: 43
+  confirmed: 41
   unconfirmed: 2
   contradicted: 0
   attempts: 0
@@ -162,9 +164,9 @@ cost: Low. Teams desktop clients come with every supported Teams subscription pl
 impact: Medium. Users on hardware-constrained Windows and Mac devices get a different default configuration in Teams; users on well-specified devices are not the stated target.
 -->
 
-<!-- verifier-findings (2026-11-29, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-03, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [unsupported, minor] rationale: risk / behaviour: The efficiency-mode performance setting reads no new data. | Found: Searched: 'Microsoft Teams efficiency mode new data access autonomous actions client resource configuration'. Read roadmap description and Teams client page; neither states that efficiency mode reads no new data. | Fix: Replace 'that reads no new data' with 'for which the roadmap describes no new data access'. This preserves the narrower statement already made in Risk assessment.
-- [unsupported, minor] rationale: risk / behaviour: The efficiency-mode performance setting takes no actions. | Found: Searched: 'Microsoft Teams efficiency mode new data access autonomous actions client resource configuration'. Read roadmap description and Teams client page; neither states that efficiency mode takes no actions. | Fix: Replace 'and takes no actions' with 'or autonomous actions beyond applying the reduced resource configuration'. Together with the preceding correction, the sentence reads: 'Low. The roadmap describes a performance setting in the Teams client for which the roadmap describes no new data access or autonomous actions beyond applying the reduced resource configuration; the exposure is support calls about changed behaviour, not data or identity.'
+- [unsupported, minor] rationale: risk / behaviour: The efficiency-mode performance setting reads no new data. | Found: Searched: '"Teams" "efficiency mode" "data"' and 'Microsoft Teams efficiency mode licensing price meter device criteria user disable data access autonomous actions'; read supplied roadmap and Teams client. Neither establishes that the feature reads no new data. | Fix: Replace 'that reads no new data' with 'for which the roadmap describes no new data access'.
+- [unsupported, minor] rationale: risk / behaviour: The efficiency-mode performance setting takes no actions. | Found: Searched: 'Microsoft Teams efficiency mode licensing price meter device criteria user disable data access autonomous actions'; read supplied roadmap and Teams client. No statement establishes the absence of autonomous actions beyond the reduced configuration. | Fix: Replace 'and takes no actions' with 'or autonomous actions beyond applying the reduced resource configuration'. Apply this together with the preceding correction so both absences are attributed to the roadmap description.
 -->

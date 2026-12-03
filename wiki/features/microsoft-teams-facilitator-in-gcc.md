@@ -5,7 +5,7 @@ roadmapId: 577401
 topic: "modern-work"
 products: ["Microsoft Teams"]
 summary: "Microsoft plans to bring the Facilitator meeting agent to Teams in GCC, targeted December CY2026. It needs a Microsoft 365 Copilot licence. Admins can allow or block it in the Teams admin center; GCC behaviour is not yet documented."
-status: "in-development"
+status: "rolling-out"
 releasePhase: ["General Availability"]
 clouds: ["GCC"]
 platforms: ["Desktop","Mac","Web"]
@@ -56,7 +56,7 @@ controls:
       kind: "powershell"
       call: "Update-M365TeamsApp -Id <app id> -IsBlocked $true"
       docs: "https://learn.microsoft.com/powershell/module/microsoftteams/update-m365teamsapp"
-    note: "Learn says Facilitator is allowed by default and is also blocked if all apps are blocked. The page describes Facilitator generally and does not mention GCC."
+    note: "Learn says Facilitator is allowed by default. The Update-M365TeamsApp reference describes its -IsBlocked $true example as unblocking an app; verify the intended state before scripting this control."
   - governs: "Which users and groups Facilitator is available to"
     scope: "group"
     ui:
@@ -70,8 +70,8 @@ controls:
     note: "Learn names app centric management for allowing Facilitator to a group of users. Availability changes take up to 24 hours to take effect; in rare cases, they can take up to six days to reflect in the client."
 confidence: "medium"
 created: "2026-11-20"
-updated: "2026-11-27"
-roadmapModified: "2026-10-23T21:59:27"
+updated: "2026-12-03"
+roadmapModified: "2026-12-02T23:58:27"
 changes:
   - date: "2026-11-20"
     note: "New briefing: Facilitator in Teams for GCC, targeted December CY2026; GCC behaviour is not yet documented on Learn."
@@ -87,24 +87,28 @@ changes:
     note: "Added that tenants not migrated to unified app management must also allow the app under Integrated apps in the Microsoft 365 admin center, to the availability checklist step and the controls notes."
   - date: "2026-11-27"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 74 statements not yet confirmed"
-version: 3
+  - date: "2026-12-03"
+    note: "Status updated to Rolling out per the roadmap record; the allow/block row now notes that the Update-M365TeamsApp reference describes its -IsBlocked $true example as unblocking; removed the Integrated apps sentences from the At rollout checklist."
+  - date: "2026-12-03"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 70 statements confirmed"
+version: 4
 verification:
-  status: "verified-with-gaps"
-  date: "2026-11-27"
-  version: 3
+  status: "verified"
+  date: "2026-12-03"
+  version: 4
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 74
-  confirmed: 73
+  claims: 70
+  confirmed: 70
   unconfirmed: 0
-  contradicted: 1
+  contradicted: 0
   attempts: 0
-  hash: "6522ed00b533267e3449301deb0f8613"
+  hash: "0360593d3e09583c24c0a9601d3ca403"
 ---
 
 ## What's changing
 
-The Microsoft 365 Roadmap item states that Facilitator is coming to Microsoft Teams meetings in GCC. It describes the Facilitator agent as able to capture notes in real time, answer questions about the meeting and help keep the agenda and discussion on track. The item is In development, targeted for December CY2026, in the General Availability release phase, on Desktop, Mac and Web, and it lists GCC as the only cloud.
+The Microsoft 365 Roadmap item states that Facilitator is coming to Microsoft Teams meetings in GCC. It describes the Facilitator agent as able to capture notes in real time, answer questions about the meeting and help keep the agenda and discussion on track. The item is Rolling out, targeted for December CY2026, in the General Availability release phase, on Desktop, Mac and Web, and it lists GCC as the only cloud.
 
 Microsoft Learn does not describe Facilitator in GCC at the time of writing (November 2026). The Learn page for Facilitator in Teams describes the product as it is documented for Microsoft's commercial service and does not mention GCC, and the Microsoft 365 Copilot service description lists no Facilitator row for GCC. What follows about behaviour is therefore Learn's description of Facilitator in general, and the roadmap's plan for GCC.
 
@@ -148,7 +152,7 @@ A Facilitator-specific price, meter or capacity figure is not yet published; the
 
 ## Scope
 
-The roadmap item lists GCC only, with Desktop, Mac and Web platforms, and targets December CY2026 (status In development). The roadmap item does not mention GCC High or DoD, and this briefing does not say they are excluded.
+The roadmap item lists GCC only, with Desktop, Mac and Web platforms, and targets December CY2026 (status Rolling out). The roadmap item does not mention GCC High or DoD, and this briefing does not say they are excluded.
 
 Per Learn, users need an eligible Microsoft 365 base licence, an eligible Teams licence and a Microsoft Copilot licence, and Loop experiences in Teams turned on for Facilitator in meetings. Only licensed users can initiate Facilitator; unlicensed users can see its responses and notes. Learn says Facilitator is not supported in 1:1 chats, group chats or external chats and meetings. Admins with Teams admin credentials manage the app in the Teams admin center.
 
@@ -163,7 +167,7 @@ Per Learn, users need an eligible Microsoft 365 base licence, an eligible Teams 
 ### At rollout
 
 - Search Manage apps in the Teams admin center for Facilitator and check whether it appears and is allowed or blocked.
-- Assign availability to the intended users and groups where the default is not right for your tenant. For tenants not migrated to unified app management, also allow the app under Integrated apps in the Microsoft 365 admin center; migrated tenants can allow it in either admin center.
+- Assign availability to the intended users and groups where the default is not right for your tenant.
 - Tell meeting organisers that Facilitator prompts and responses are visible to everyone in the meeting, and that unlicensed attendees can see its notes.
 
 ### After rollout
@@ -178,7 +182,7 @@ Per Learn, users need an eligible Microsoft 365 base licence, an eligible Teams 
 <table class="controls">
 <thead><tr><th>Control</th><th>Admin UI</th><th>API and automation</th></tr></thead>
 <tbody>
-<tr><td data-label="Control"><strong>Whether the Facilitator app is allowed or blocked for the organisation</strong><br><small>Tenant</small><br><small class="controls__note">Learn says Facilitator is allowed by default and is also blocked if all apps are blocked. The page describes Facilitator generally and does not mention GCC.</small></td><td data-label="Admin UI"><strong>Teams admin center</strong><br>Teams apps › Manage apps › Facilitator › actions menu › Allow or Block <a href="https://learn.microsoft.com/microsoftteams/facilitator-teams" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Update-M365TeamsApp -Id &lt;app id&gt; -IsBlocked $true</code> <a href="https://learn.microsoft.com/powershell/module/microsoftteams/update-m365teamsapp" rel="noopener" class="controls__docs">Learn</a></td></tr>
+<tr><td data-label="Control"><strong>Whether the Facilitator app is allowed or blocked for the organisation</strong><br><small>Tenant</small><br><small class="controls__note">Learn says Facilitator is allowed by default. The Update-M365TeamsApp reference describes its -IsBlocked $true example as unblocking an app; verify the intended state before scripting this control.</small></td><td data-label="Admin UI"><strong>Teams admin center</strong><br>Teams apps › Manage apps › Facilitator › actions menu › Allow or Block <a href="https://learn.microsoft.com/microsoftteams/facilitator-teams" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Update-M365TeamsApp -Id &lt;app id&gt; -IsBlocked $true</code> <a href="https://learn.microsoft.com/powershell/module/microsoftteams/update-m365teamsapp" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Which users and groups Facilitator is available to</strong><br><small>Group</small><br><small class="controls__note">Learn names app centric management for allowing Facilitator to a group of users. Availability changes take up to 24 hours to take effect; in rare cases, they can take up to six days to reflect in the client.</small></td><td data-label="Admin UI"><strong>Teams admin center</strong><br>Teams apps › Manage apps › Facilitator › Users and groups › Select to manage who this app is installed for or available to in your organization › Availability › Edit availability › Available to <a href="https://learn.microsoft.com/microsoftteams/app-centric-management" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Update-M365TeamsApp -Id &lt;app id&gt; -AppAssignmentType Everyone</code> <a href="https://learn.microsoft.com/powershell/module/microsoftteams/update-m365teamsapp" rel="noopener" class="controls__docs">Learn</a></td></tr>
 </tbody>
 </table>
@@ -198,11 +202,4 @@ AI-generated notes are controlled separately through Loop experiences in Teams: 
 risk: Medium. Facilitator writes shared meeting notes to a .loop file in the initiating user's OneDrive, and Learn lists gaps for those notes (no sensitivity label inheritance, no automatic eDiscovery collection); Learn does not yet describe GCC.
 cost: Medium. The roadmap item says a Microsoft 365 Copilot licence is required, and the service description calls Microsoft 365 Copilot an add-on plan; a Facilitator-specific price or meter is not yet published.
 impact: Medium. Licensed users start Facilitator, but Learn says unlicensed users in the same meeting can see its notes and responses, so everyone who attends affected meetings will notice it.
--->
-
-<!-- verifier-findings (2026-11-27, verified-with-gaps; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[0].api; rendered controls table / command: Update-M365TeamsApp -Id <app id> -IsBlocked $true is documented for changing an app's tenant state. | Found: Update-M365TeamsApp -Id 4c4ec2e8-4a2c-4bce-8d8f-00fc664a4e5b -IsBlocked $true ... Unblocks Bookings app | Fix: Append to controls[0].note: 'The Update-M365TeamsApp reference describes its -IsBlocked $true example as unblocking an app; verify the intended state before scripting this control.' Keep the call: its names and value are documented, but do not describe $true as a confirmed blocking operation. | Source: https://learn.microsoft.com/powershell/module/microsoftteams/update-m365teamsapp
-- [contradicted, minor] Governance guidance: At rollout, availability bullet / consistency: Every control the checklist instructs administrators to set appears in the controls table. | Found: Checklist: "also allow the app under Integrated apps in the Microsoft 365 admin center". The controls table has only Teams admin center app blocking and availability rows. | Fix: Remove the two sentences beginning 'For tenants not migrated to unified app management' from the At rollout availability checklist bullet. Retain the verified migration qualification in Governance controls; do not add a controls-table row.
 -->

@@ -35,7 +35,7 @@ sources:
     url: "https://learn.microsoft.com/power-platform/admin/add-unlicensed-users-activities#turn-on-the-feature-in-power-platform-admin-center"
     kind: "learn"
 videos: []
-related: ["microsoft-power-platform-governance-and-administration-secure-dataverse-record-with-column"]
+related: []
 controls:
   - governs: "Whether unlicensed Entra users can be activity recipients"
     scope: "environment"
@@ -50,8 +50,8 @@ controls:
     api: null
 confidence: "high"
 created: "2026-11-15"
-updated: "2026-11-17"
-roadmapModified: "2026-10-19T23:15:15"
+updated: "2026-12-03"
+roadmapModified: "2026-12-02T23:58:27"
 changes:
   - date: "2026-11-15"
     note: "New briefing: unlicensed Entra users as activity recipients in Dataverse, in development."
@@ -63,19 +63,23 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 38 statements not yet confirmed"
   - date: "2026-11-24"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 2 of 39 statements not yet confirmed"
-version: 3
+  - date: "2026-12-03"
+    note: "Corrected after verification: the Autonomy & actions bullet now states that Dataverse creates an unlicensed-user record on selection, and the controls note states the Entra ID table read-permission prerequisite as Learn words it."
+  - date: "2026-12-03"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 38 statements not yet confirmed"
+version: 4
 verification:
   status: "verified-with-gaps"
-  date: "2026-11-24"
-  version: 3
+  date: "2026-12-03"
+  version: 4
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 39
-  confirmed: 36
-  unconfirmed: 2
+  claims: 38
+  confirmed: 37
+  unconfirmed: 0
   contradicted: 1
   attempts: 0
-  hash: "c75e03e4929de7e9159ba16ef970ae42"
+  hash: "c4034290695cecf79ae9fed4a7b5c943"
 ---
 
 ## What's changing
@@ -103,7 +107,7 @@ Security and compliance owners should consider the effect on record counts, user
 - Created records are disabled and do not grant Dynamics 365 app access.
 
 **Autonomy & actions**
-- No autonomous behaviour.
+- Dataverse creates a corresponding unlicensed-user record when someone selects a Microsoft Entra ID user for an activity.
 
 **Change & support**
 - Disabled user rows appear in the environment; reports of users may need filtering.
@@ -144,7 +148,7 @@ Environments with Dynamics 365 apps such as Sales and Customer Service, in the W
 </tbody>
 </table>
 
-The switch is per environment. As of November 2026, Microsoft documents the admin UI but no feature-specific API or automation equivalent. `pac env update-settings` is documented for organization settings generally in the [CLI reference](https://learn.microsoft.com/power-platform/developer/cli/reference/env#pac-env-update-settings), but Learn does not name this feature's setting, so do not assume it is scriptable. Users also need read permission on the Microsoft Entra ID table through a security role before the recipient lookup returns results.
+The switch is per environment. As of November 2026, Microsoft documents the admin UI but no feature-specific API or automation equivalent. `pac env update-settings` is documented for organization settings generally in the [CLI reference](https://learn.microsoft.com/power-platform/developer/cli/reference/env#pac-env-update-settings), but Learn does not name this feature's setting, so do not assume it is scriptable. Before turning on the feature, grant all users in the tenant read permission on the Microsoft Entra ID table through existing security roles or a custom security role.
 
 ## Open questions
 
@@ -158,12 +162,10 @@ cost: Low. The point is to avoid buying licences for recipients; cost is admin e
 impact: Medium. Sales and service users who send email or schedule meetings with colleagues gain broader recipient lookup.
 -->
 
-<!-- verifier-findings (2026-11-24, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-03, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, major] Risk assessment: Autonomy & actions / behaviour: There is no autonomous behaviour. | Found: Searched: Dataverse add unlicensed users activities licensing pricing tenant default API organization settings pac env update-settings autonomous; Activities for users without licenses autonomous price. Opened add-unlicensed-users-activities; no categorical absence of autonomous behaviour is stated. | Fix: Replace 'No autonomous behaviour.' with 'Dataverse creates a corresponding unlicensed-user record when someone selects a Microsoft Entra ID user for an activity.'
-- [unsupported, major] Governance controls: final sentence / behaviour: The recipient lookup returns results only after users receive Entra table read permission through a security role. | Found: Searched: organization unlicensed activity recipients Entra. Opened add-unlicensed-users-activities and aaduser. Read permission is required before enabling the feature; the exact lookup-results behaviour is not stated. | Fix: Replace the final sentence with 'Before turning on the feature, grant all users in the tenant read permission on the Microsoft Entra ID table through existing security roles or a custom security role.'
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] front matter: licensing.model; licensing.notes; rationale: cost / licensing: Overall feature licensing is not yet published, represented by the unknown licensing model. | Found: Qualifying Dynamics 365 licenses include Power Apps and Power Automate use rights for extending and customizing the licensed Dynamics 365 application. These rights must be used in the context of the licensed Dynamics 365 application. | Fix: Set licensing.model to included. Replace 'Overall licensing for the feature is not yet published.' in the notes and rationale with 'Existing Dynamics 365 app licensing still applies to app users; recipients need no Dataverse or Power Apps licence. No feature-specific licence is published.' Cite https://learn.microsoft.com/power-platform/admin/pricing-billing-skus and https://learn.microsoft.com/power-apps/maker/data-platform/data-platform-entity-licenses. | Source: https://learn.microsoft.com/power-platform/admin/pricing-billing-skus
-- [contradicted, minor] Governance guidance: Before rollout; At rollout; Governance controls table / consistency: Every configuration control in the governance checklist is represented in the controls table. | Found: Checklist: 'update existing roles or create a custom role with read on the Entra ID table'; 'Assign the read role to all users'. Table: recipient switch and undocumented tenant-wide default only. | Fix: The checklist's Entra table read-permission configuration has no corresponding controls-table row. Record this coverage gap; do not add a row as part of this correction.
+- [supported, minor] front matter: previewDate; What's changing / record: The roadmap shows a preview from October 2026. | Found: "previewDate": "October CY2026", "status": "In development" | Fix: Replace 'The roadmap shows a preview from October 2026' with 'The roadmap lists October CY2026 as the preview target'.
+- [supported, minor] front matter: licensing.model and licensing.notes; rationale: cost / licensing: Overall licensing for this feature is not yet published, so the licensing model is unknown. | Found: Every user who runs a model-driven app needs a license that provides Power Apps premium use rights. Dynamics 365 licenses include Power Apps use rights within the context of and in the same environment as the licensed Dynamics 365 application. | Fix: Set licensing.model to 'included'. Replace 'Overall licensing for the feature is not yet published' in the notes and cost rationale with 'App users still need the existing app entitlement: model-driven app users need Power Apps premium use rights, and Dynamics 365 licences include those rights within the context of and in the same environment as the licensed Dynamics 365 application. No feature-specific entitlement beyond the recipient exemption is published.' Cite https://learn.microsoft.com/power-platform/admin/powerapps-licensing-faq#licensing-compliance-for-power-apps. This is the standard's minor understatement case: the product-level requirement is published, but no separate feature licence was found. | Source: https://learn.microsoft.com/power-platform/admin/powerapps-licensing-faq#licensing-compliance-for-power-apps
+- [contradicted, minor] Governance guidance: Before rollout and At rollout; Governance controls table / consistency: The checklist instructs readers to configure table read permission through security roles, but that control has no table row. | Found: Checklist: 'Plan the security role change: update existing roles or create a custom role with read on the Entra ID table' and 'Assign the read role to all users'. Table rows: feature environment switch; tenant-wide default. | Fix: Remove the 'Plan the security role change' and 'Assign the read role' checklist bullets. Keep the existing read-permission prerequisite in the Governance controls notes; do not add a control row.
 -->

@@ -64,26 +64,30 @@ controls:
     note: "Existing control. Installs listed apps regardless of WebAppInstallByUserEnabled; users can't uninstall them. Dynamic refresh, per profile."
 confidence: "high"
 created: "2026-12-02"
-updated: "2026-12-02"
+updated: "2026-12-03"
 roadmapModified: "2026-02-20T00:00:24"
 changes:
   - date: "2026-12-02"
     note: "New briefing: Edge 145 policy that lets administrators stop users installing web apps from the browser."
   - date: "2026-12-02"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 2 of 48 statements contradicted, 1 unconfirmed; taken offline until corrected"
-version: 1
+  - date: "2026-12-03"
+    note: "Corrected three statements: web apps can open in a separate window rather than always outside the browser, removed 'the policy reads no data', and noted that Group Policy or MDM overrides management service settings by default."
+  - date: "2026-12-03"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 48 statements confirmed"
+version: 2
 verification:
-  status: "held"
-  date: "2026-12-02"
-  version: 1
+  status: "verified"
+  date: "2026-12-03"
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
   claims: 48
-  confirmed: 45
-  unconfirmed: 1
-  contradicted: 2
-  attempts: 1
-  hash: "4a5b8ecbc823603515043e9980f245a4"
+  confirmed: 48
+  unconfirmed: 0
+  contradicted: 0
+  attempts: 0
+  hash: "f00c51cb5947c993f2b509f50c4f6e06"
 ---
 
 ## What's changing
@@ -96,14 +100,14 @@ The policy is supported on Windows and macOS from version 145, and not on Androi
 
 ## Why it matters
 
-Installed web apps open outside the normal browser window, so they behave like lightweight desktop software that users add without a software request. Organisations that control which applications users run now have a browser-level switch for this route, and can still deliver approved web apps centrally through WebAppInstallForceList, which this policy does not block.
+Installed web apps can open in a separate window, so they behave like lightweight desktop software that users add without a software request. Organisations that control which applications users run now have a browser-level switch for this route, and can still deliver approved web apps centrally through WebAppInstallForceList, which this policy does not block.
 
 If nobody acts, nothing is restricted: with the policy not configured, users can install web apps through the browser. The decision is whether user-installed web apps are acceptable in your organisation, and if not, which users and devices to target.
 
 ## Risk assessment
 
 **Data exposure**
-- No change: the policy reads no data. Disabling it also excludes the "apps" data type from Edge sync, so a user's installed web apps no longer sync.
+- Disabling the policy excludes the "apps" data type from Edge sync, so a user's installed web apps no longer sync.
 
 **Security & identity**
 - The reference page states the policy does not apply to a profile signed in with a Microsoft account, so a personal profile in Edge is outside its reach. Plan the restriction for work profiles.
@@ -155,7 +159,7 @@ Licensing for this policy is not yet published: the WebAppInstallByUserEnabled r
 </tbody>
 </table>
 
-The two policies work together: WebAppInstallByUserEnabled stops users installing web apps, while WebAppInstallForceList installs the apps administrators choose, and the first does not affect the second. WebAppInstallByUserEnabled needs a browser restart to take effect; WebAppInstallForceList refreshes dynamically. Both apply per profile and not to profiles signed in with a Microsoft account. Edge settings can also be deployed from the Microsoft Edge management service in the Microsoft 365 admin center (Settings > Microsoft Edge), which requires the Microsoft Edge Administrator role; its settings are overridden by a conflicting Group Policy or MDM policy on the device.
+The two policies work together: WebAppInstallByUserEnabled stops users installing web apps, while WebAppInstallForceList installs the apps administrators choose, and the first does not affect the second. WebAppInstallByUserEnabled needs a browser restart to take effect; WebAppInstallForceList refreshes dynamically. Both apply per profile and not to profiles signed in with a Microsoft account. Edge settings can also be deployed from the Microsoft Edge management service in the Microsoft 365 admin center (Settings > Microsoft Edge), which requires the Microsoft Edge Administrator role; by default, its settings are overridden by a conflicting Group Policy or MDM policy on the device.
 
 ## Open questions
 
@@ -167,12 +171,4 @@ The two policies work together: WebAppInstallByUserEnabled stops users installin
 risk: Low. This is a new control: left unconfigured, users can install web apps through the browser, and nothing is restricted until an administrator sets the policy to Disabled.
 cost: Low. The only cost the sources show is admin time to deploy the policy and tell users; licensing specific to this policy is not yet published.
 impact: Low. Administrators only, until the policy is disabled; then users who install web apps from Edge lose that option after a browser restart.
--->
-
-<!-- verifier-findings (2026-12-02, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] Why it matters: opening sentence / behaviour: Installed web apps open outside the normal browser window. | Found: default_launch_container (for how the web app opens—a new tab is the default) | Fix: Replace 'Installed web apps open outside the normal browser window' with 'Installed web apps can open in a separate window'. The cited WebAppInstallForceList reference documents both tab and window launch containers, so a separate window is not universal. | Source: https://learn.microsoft.com/deployedge/microsoft-edge-policies/webappinstallforcelist
-- [unsupported, major] Risk assessment: Data exposure / behaviour: The policy reads no data. | Found: Searched: '"WebAppInstallByUserEnabled" "data"'. Opened the full policy reference and the Stable release-note entry; they describe installation and synchronization behaviour, not a guarantee that the policy reads no data. | Fix: Remove 'No change: the policy reads no data.' Keep the following supported sentence about excluding the apps data type from synchronization.
-- [contradicted, blocker] Governance controls: closing paragraph / behaviour: Edge management service settings are overridden by conflicting Group Policy or MDM policy on the device. | Found: If you want the Microsoft Edge management service policy to override MDM/GPM policy you can set the override in the EdgeManagementPolicyOverridesPlatformPolicy policy. | Fix: Replace 'its settings are overridden by a conflicting Group Policy or MDM policy on the device' with 'by default, its settings are overridden by a conflicting Group Policy or MDM policy on the device'. The cited page documents an explicit policy-source precedence override. | Source: https://learn.microsoft.com/deployedge/microsoft-edge-management-service
 -->

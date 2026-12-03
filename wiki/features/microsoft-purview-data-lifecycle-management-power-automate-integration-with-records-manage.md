@@ -4,12 +4,12 @@ slug: "microsoft-purview-data-lifecycle-management-power-automate-integration-wi
 roadmapId: 558859
 topic: "governance"
 products: ["Microsoft Purview"]
-summary: "Retention labels in US Government clouds will be able to run a Power Automate flow at the end of retention. Not enabled by default; Microsoft says there is no user impact unless administrators configure and apply flows. Rollout now starts late February 2027."
+summary: "Retention labels in US Government clouds will be able to run a Power Automate flow at the end of retention. Not enabled by default; Microsoft says there is no user impact unless administrators configure and apply flows. Rollout starts late February 2027."
 status: "in-development"
 releasePhase: ["General Availability"]
 clouds: ["GCC","GCC High","DoD"]
 platforms: ["Web"]
-targetDate: "January CY2027"
+targetDate: "February CY2027"
 previewDate: null
 risk: "medium"
 cost: "medium"
@@ -18,7 +18,7 @@ defaultState: "admin-opt-in"
 action: "review"
 licensing:
   model: "mixed"
-  notes: "Retention label creation is licensed through the Microsoft 365 and Purview licences in the Purview service description; Learn separately requires a Power Automate plan with premium connectors. A price for that plan in US Government clouds is not covered here."
+  notes: "Retention label creation is licensed through the Microsoft 365 and Purview licences in the Purview service description; Learn separately requires a Power Automate plan with premium connectors. US Government standalone plans are the Process and Premium plans for Government."
 audiences: ["compliance","m365-admin","maker"]
 tags: ["purview","data-lifecycle-management","retention","power-automate","automation","records-management","powershell","gcc","gcc-high","dod"]
 sources:
@@ -52,6 +52,9 @@ sources:
   - title: "Plan for Microsoft Purview compliance and risk management solutions - DoD deployments"
     url: "https://learn.microsoft.com/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/plan-for-microsoft-purview-dod-deployments"
     kind: "learn"
+  - title: "Power Automate US Government"
+    url: "https://learn.microsoft.com/power-automate/us-govt"
+    kind: "learn"
 videos: []
 related: ["microsoft-purview-compliance-portal-data-loss-prevention-trigger-power-automate-workflows","microsoft-purview-compliance-portal-data-lifecycle-management-bulk-replaceme-us-government","microsoft-purview-data-lifecycle-management-archive-sharepoint-files-under-retention","connectors"]
 controls:
@@ -68,8 +71,8 @@ controls:
     note: "Then select Select a flow. Creates a new label; an existing label can't be edited for this. FlowId is preview and required outside the Default environment type."
 confidence: "medium"
 created: "2026-11-20"
-updated: "2026-12-02"
-roadmapModified: "2026-07-14T22:41:38"
+updated: "2026-12-03"
+roadmapModified: "2026-12-02T23:58:27"
 changes:
   - date: "2026-11-20"
     note: "First briefing: covers the January 2027 target, the admin-opt-in default, the Learn configuration steps and the older Purview planning-table status for US Government clouds."
@@ -85,19 +88,23 @@ changes:
     note: "Rollout dates updated: MC1385583 now says late February to mid-May 2027 (previously January 2027), while the roadmap still targets January CY2027; added the FlowId GUID lookup and a question on Set-ComplianceTag's FlowId."
   - date: "2026-12-02"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 73 statements confirmed"
-version: 3
+  - date: "2026-12-03"
+    note: "Roadmap target moved to February CY2027, now in line with MC1385583's late February to mid-May 2027 rollout; added the US Government Power Automate plans that carry premium connectors."
+  - date: "2026-12-03"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 80 statements confirmed"
+version: 4
 verification:
   status: "verified"
-  date: "2026-12-02"
-  version: 3
+  date: "2026-12-03"
+  version: 4
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 73
-  confirmed: 73
+  claims: 80
+  confirmed: 80
   unconfirmed: 0
   contradicted: 0
   attempts: 0
-  hash: "1bceca60496e7c577e970db7ae69539c"
+  hash: "cfce7ebe2a1f161384446c1d10e46f64"
 ---
 
 ## What's changing
@@ -106,13 +113,13 @@ Microsoft Purview Records Management will let a retention label hand the end of 
 
 The notice says the feature is not enabled by default, that flows must be explicitly selected during retention label configuration, and that existing retention labels and retention settings are not changed. The roadmap item gives examples such as a complex disposition approval process or moving the file to an archive. Microsoft Learn's page "Customize what happens at the end of the retention period" describes the configuration: you create an automated cloud flow from blank with the trigger "When an item reaches the end of its retention period", then create a new retention label that runs that flow. The page lists custom actions such as sending an email notification to a records manager or moving a document to a SharePoint location where you centrally store records.
 
-The roadmap record lists GCC, GCC High and DoD, General Availability, Web, status In development and a target of January CY2027. MC1385583, updated on 2 December 2026, says rollout begins in late February 2027 (previously January) and is expected to complete by mid-May 2027 (previously end of January), and sets no act-by date; the roadmap target has not moved to match. Microsoft's cloud planning tables for Purview list "Power Automate integration" as "On engineering backlog" for GCC, GCC High and DoD, which differs from both. Treat the Learn page as the best description of the behaviour and confirm it applies unchanged once rollout reaches your cloud.
+The roadmap record lists GCC, GCC High and DoD, General Availability, Web, status In development and a target of February CY2027. MC1385583, updated on 2 December 2026, says rollout begins in late February 2027 (previously January) and is expected to complete by mid-May 2027 (previously end of January), and sets no act-by date. Microsoft's cloud planning tables for Purview list "Power Automate integration" under Records management as "On engineering backlog" for GCC, GCC High and DoD, which differs from both. Treat the Learn page as the best description of the behaviour and confirm it applies unchanged once rollout reaches your cloud.
 
 ## Why it matters
 
 This gives records teams a way to replace the built-in end-of-retention actions with their own process, such as an approval before deletion or a move to an archive, without manual follow-up. The cost of that flexibility is that disposition logic now lives in a Power Automate flow, so records managers depend on whoever builds and owns that flow, and on a Power Automate plan with premium connectors that Learn says is separate from the Microsoft 365 compliance plan.
 
-Microsoft says the feature is not enabled by default and that there is no user impact unless administrators configure and apply flows. The decision to take is whether your records process needs custom end-of-retention steps, and if so who may build flows that can delete or relabel retained content. The later rollout window gives more time to decide.
+Microsoft says the feature is not enabled by default and that there is no user impact unless administrators configure and apply flows. The decision to take is whether your records process needs custom end-of-retention steps, and if so who may build flows that can delete or relabel retained content. With rollout given as late February to mid-May 2027, there is time to decide before it reaches your tenant.
 
 ## Risk assessment
 
@@ -139,9 +146,9 @@ Microsoft says the feature is not enabled by default and that there is no user i
 
 ## Cost and licensing
 
-Learn's page on this feature says you must have a Power Automate plan that includes premium connectors, separate from your Microsoft 365 compliance plan. Neither the roadmap record nor Microsoft's notice names a plan, price or meter for this feature.
+Learn's page on this feature says you must have a Power Automate plan that includes premium connectors, separate from your Microsoft 365 compliance plan. Learn's Power Automate US Government page lists the standalone plans offered: the Power Automate Process plan (previously Power Automate per flow) for Government and the Power Automate Premium plan (Power Automate per user) for Government, each as a monthly subscription. Neither the roadmap record nor Microsoft's notice names a plan, price or meter for this feature.
 
-The Microsoft Purview service description lists the licences that provide user rights for retention label creation, including Microsoft 365 E5/A5/G5/E3/A3/G3/F3/F1/Business Premium. It lists event-based retention start, disposition review, marking items as records and automatic relabelling as settings that need more specific licences, and does not name running a Power Automate flow in that list; confirm with your licensing contact whether it falls under a stricter licence.
+The Microsoft Purview service description lists the licences that provide user rights for retention label creation, including Microsoft 365 E5/A5/G5/E3/A3/G3/F3/F1/Business Premium. It lists event-based retention start, disposition review, marking items as records and automatically changing the label after the retention period as settings that need more specific licences, and does not name running a Power Automate flow in that list; confirm with your licensing contact whether it falls under a stricter licence.
 
 Indirect costs are the time to design, test and own the flows and to create new labels, since existing labels can't be switched over.
 
@@ -151,7 +158,7 @@ The roadmap record lists GCC, GCC High and DoD, General Availability, platform W
 
 Per Learn, prerequisites are a Power Automate plan with premium connectors and an automated cloud flow created from blank with the trigger "When an item reaches the end of its retention period", created under **My flows**. Learn says file plan, where labels are created, needs the Retention Manager or View-only Retention Manager admin role to access. Learn also gives the "Apply a retention label on the item" flow action as independent of this scenario: it is the equivalent of manually applying a label and takes effect immediately.
 
-Microsoft's Purview planning tables for GCC, GCC High and DoD each list "Power Automate integration" as "On engineering backlog", where the roadmap gives a January CY2027 target and the notice a late February 2027 start.
+Microsoft's Purview planning tables for GCC, GCC High and DoD each list "Power Automate integration" under Records management as "On engineering backlog", where the roadmap gives a February CY2027 target and the notice a late February 2027 start.
 
 ## Governance guidance
 
@@ -159,7 +166,7 @@ Microsoft's Purview planning tables for GCC, GCC High and DoD each list "Power A
 
 - Decide with the records owner whether any label needs steps beyond the built-in end-of-retention actions, and list the actions each needs (relabel, delete, notify, move).
 - Confirm which Power Automate plan with premium connectors will cover the flow owners, and which Power Automate environment type the flows will use.
-- Watch Message center post MC1385583 and the Learn page for the date rollout reaches your cloud, now given as late February to mid-May 2027.
+- Watch Message center post MC1385583 and the Learn page for the date rollout reaches your cloud, given as late February to mid-May 2027.
 
 ### At rollout
 
@@ -187,7 +194,7 @@ A label can be set to one flow only. Which flows appear in the flyout depends on
 
 ## Open questions
 
-- Will the roadmap item's January CY2027 target and the Purview planning tables for GCC, GCC High and DoD, which list "Power Automate integration" as "On engineering backlog", be updated to match the late February to mid-May 2027 rollout in MC1385583?
+- Will the Purview planning tables for GCC, GCC High and DoD, which list "Power Automate integration" as "On engineering backlog", be updated to match the February CY2027 roadmap target and the late February to mid-May 2027 rollout in MC1385583?
 - Which Power Automate plans and environment types in GCC, GCC High and DoD satisfy the requirement for a plan that includes premium connectors?
 - Does running a Power Automate flow fall under the stricter licences the Purview service description lists for other label settings, or under the general retention label licences?
 - The Set-ComplianceTag syntax also lists a FlowId parameter, while Learn says an existing label can't be edited to run a flow: which applies in US Government clouds? Watch the Learn page.

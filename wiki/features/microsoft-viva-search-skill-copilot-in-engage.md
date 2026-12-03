@@ -31,6 +31,9 @@ sources:
   - title: "Use Viva Engage in Microsoft 365 Copilot Cowork"
     url: "https://learn.microsoft.com/viva/engage/integrate-viva-engage-with-other-apps/use-viva-engage-microsoft-365-copilot-cowork"
     kind: "learn"
+  - title: "Viva Engage networks, groups, and users overview"
+    url: "https://learn.microsoft.com/sharepoint/administration/viva-engage-networks-groups-and-users-overview"
+    kind: "learn"
   - title: "Microsoft 365 Roadmap item 489220"
     url: "https://www.microsoft.com/microsoft-365/roadmap?id=489220"
     kind: "roadmap"
@@ -61,26 +64,30 @@ controls:
     note: "Microsoft's setup page states there is no separate Engage setting; the experience follows the Microsoft Copilot licence."
 confidence: "medium"
 created: "2026-12-02"
-updated: "2026-12-02"
+updated: "2026-12-03"
 roadmapModified: "2025-04-25T22:15:45"
 changes:
   - date: "2026-12-02"
     note: "New briefing: Copilot in Viva Engage search with citations, its licence-based control and the gap between roadmap status and Learn."
   - date: "2026-12-02"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 34 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 1
+  - date: "2026-12-03"
+    note: "Removed the open question on audit records for Copilot searches of Engage content, which Microsoft's Copilot audit page documents; added the Viva Engage groups overview as the source for public community visibility."
+  - date: "2026-12-03"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 46 statements not yet confirmed"
+version: 2
 verification:
-  status: "held"
-  date: "2026-12-02"
-  version: 1
+  status: "verified-with-gaps"
+  date: "2026-12-03"
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 34
-  confirmed: 33
-  unconfirmed: 0
-  contradicted: 1
-  attempts: 1
-  hash: "190563bf881d7a5d2a4649513e088b52"
+  claims: 46
+  confirmed: 45
+  unconfirmed: 1
+  contradicted: 0
+  attempts: 0
+  hash: "f96f2acdd56eee17b4de37c3c4f14bec"
 ---
 
 ## What's changing
@@ -164,7 +171,6 @@ What the search can reach follows each user's existing Engage permissions, so co
 - Is the roadmap's "search skill" the same as the Engage tools the Learn setup page describes, or a further change still to ship? Watch the roadmap item and Message center.
 - Will Microsoft add an Engage-specific setting to turn off Copilot in Engage, or its search, without removing the Microsoft Copilot licence? Watch the Copilot in Viva Engage setup page.
 - Will the search reach clouds beyond Worldwide (Standard Multi-Tenant)? Watch the roadmap item.
-- Which audit records capture Copilot searches of Engage content? Watch the Microsoft Purview audit documentation for Copilot.
 
 <!-- rationale
 risk: Low. Microsoft documents that Copilot in Engage only uses content the user can already see and cannot post, reply or react for the user, so the search finds and summarises nothing new beyond existing permissions.
@@ -172,10 +178,8 @@ cost: None. Microsoft's setup page says Copilot in Viva Engage only needs a Micr
 impact: Medium. Engage users who hold a Microsoft Copilot licence notice it, and community owners may see their posts quoted in Copilot answers.
 -->
 
-<!-- verifier-findings (2026-12-02, held; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-03, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] Open questions: Which audit records capture Copilot searches / absence: Which audit records capture Copilot searches of Engage content remains unpublished. | Found: For user interactions with Copilot or Cowork, this property contains CopilotInteraction. ... VivaEngage ... This scenario covers any AI assistance inside Viva Engage, such as helping craft announcements or answers. | Fix: Remove the open question 'Which audit records capture Copilot searches of Engage content? Watch the Microsoft Purview audit documentation for Copilot.' Microsoft documents CopilotInteraction records and the VivaEngage AppHost at https://learn.microsoft.com/purview/audit-copilot. | Source: https://learn.microsoft.com/purview/audit-copilot
-These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Why it matters; Risk assessment: Data exposure; Governance controls / applicability: Public community content is visible across the network, so existing permission boundaries allow licensed Copilot users to discover it. | Found: By using public groups, anyone in the network can view content and participate in the group activity. | Fix: Add https://learn.microsoft.com/sharepoint/administration/viva-engage-networks-groups-and-users-overview to sources for the statement that public community content is visible to anyone in the network. | Source: https://learn.microsoft.com/sharepoint/administration/viva-engage-networks-groups-and-users-overview
+- [unsupported, major] Risk assessment: Security & identity / behaviour: The search introduces no new identity. | Found: Searched: "Copilot in Viva Engage" "permissions" "identity". Opened enhanced Copilot setup and Cowork pages. Setup describes existing RBAC but does not state that search introduces no identity; Cowork's signed-in identity statement is about a separate plugin. | Fix: Remove the sentence 'No new identity or permission is introduced by the search.' The preceding sentence already states the documented existing-RBAC boundary without asserting an undocumented identity mechanism.
 -->

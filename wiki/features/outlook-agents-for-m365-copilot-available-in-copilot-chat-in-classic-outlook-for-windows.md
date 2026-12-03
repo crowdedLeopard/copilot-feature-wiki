@@ -87,15 +87,17 @@ changes:
     note: "Corrected: the Teams admin center availability path now notes it requires app-centric management; reworded the mailbox-client sentence in Why it matters; removed the unsupported mail-flow claim from the impact rationale; added the declarative agents overview source."
   - date: "2026-11-26"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 58 statements not yet confirmed"
+  - date: "2026-12-03"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 56 statements not yet confirmed"
 version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-11-26"
+  date: "2026-12-03"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 58
-  confirmed: 57
+  claims: 56
+  confirmed: 55
   unconfirmed: 0
   contradicted: 1
   attempts: 0
@@ -192,8 +194,8 @@ cost: Variable. Agents grounded in instructions and public websites are included
 impact: Medium. Users of Copilot Chat in classic Outlook for Windows notice agents in the chat pane.
 -->
 
-<!-- verifier-findings (2026-11-26, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-03, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [contradicted, minor] Governance guidance: Before rollout, second bullet / consistency: The checklist's Integrated apps availability check is represented in the controls table. | Found: Checklist: "and under Integrated apps in the Microsoft 365 admin center if your tenant is not yet migrated". Controls table: Microsoft 365 admin center Agents > All agents > agent > Block; Teams admin center app availability. No Integrated apps availability row. | Fix: Remove 'and under Integrated apps in the Microsoft 365 admin center if your tenant is not yet migrated to unified app management' from the Before rollout checklist bullet: that check has no controls-table row. Retain the existing dual-admin-center requirement in Scope.
+- [contradicted, minor] Governance guidance: Before rollout, second bullet / consistency: Every availability control the governance checklist asks administrators to check is represented in the controls table. | Found: Checklist: 'and under Integrated apps in the Microsoft 365 admin center if your tenant is not yet migrated to unified app management.' Table: Agents > All agents > agent > Block and Teams admin center availability; no Integrated apps availability row. | Fix: Remove 'and under Integrated apps in the Microsoft 365 admin center if your tenant is not yet migrated to unified app management' from the second Before rollout checklist bullet. Keep the documented dual-admin-center requirement in Scope and Governance controls unchanged.
 -->

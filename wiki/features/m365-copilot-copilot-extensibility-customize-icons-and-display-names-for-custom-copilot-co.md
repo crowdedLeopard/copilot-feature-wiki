@@ -81,17 +81,19 @@ changes:
     note: "Corrected: Scope now says delegated Graph access needs an administrator; the inventory step gives the full admin centre path; the autonomy bullet is narrowed to what the roadmap describes."
   - date: "2026-11-26"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 73 statements not yet confirmed"
+  - date: "2026-12-03"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 68 statements not yet confirmed"
 version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-11-26"
+  date: "2026-12-03"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 73
-  confirmed: 73
+  claims: 68
+  confirmed: 67
   unconfirmed: 0
-  contradicted: 0
+  contradicted: 1
   attempts: 0
   hash: "c420b0962f1cfc92c2ccb27158541395"
 ---
@@ -182,8 +184,9 @@ cost: Low. The only cost the sources show is developer and admin time; Copilot c
 impact: Low. Connector developers and AI administrators make the change; users notice only a different source name or icon for custom connectors in Copilot Search.
 -->
 
-<!-- verifier-findings (2026-11-26, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-03, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Scope: Roles; Governance controls / role: The cited connector-management page requires the AI administrator role to access and manage connectors in the admin center. | Found: To access and manage your Microsoft 365 Copilot connectors, you must be an AI administrator for your organization. | Fix: Keep the AI administrator requirement. Add: 'The Microsoft Graph connection-management guide instead says a search admin can view and manage all connections in the tenant.' Cite https://learn.microsoft.com/graph/connecting-external-content-manage-connections, which states: 'A search admin can view and manage all the connections in the tenant'. | Source: https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-connector
+- [supported, minor] Scope: Roles; Governance controls; rationale: cost and impact / role: The connector-management page requires the AI administrator role to access and manage connectors in the admin center. | Found: To access and manage your Microsoft 365 Copilot connectors, you must be an AI administrator for your organization. | Fix: Keep the cited AI administrator requirement, but add: 'The Microsoft Graph connection-management guide instead says a search admin can view and manage all connections in the tenant.' Cite https://learn.microsoft.com/graph/connecting-external-content-manage-connections, which states 'A search admin can view and manage all the connections in the tenant'. | Source: https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-connector
+- [contradicted, minor] Governance guidance: At rollout; Governance controls / consistency: The governance checklist's SDK connector naming instruction has a corresponding control in the table. | Found: Checklist: 'Ask developers of SDK-built connectors to set the intended name when they publish'. Both controls instead explicitly cover a 'custom connection built with the Copilot connectors API'. | Fix: The SDK naming-at-publication checklist step has no corresponding control row. Remove 'Ask developers of SDK-built connectors to set the intended name when they publish, as the FAQ advises.' to align the checklist with the existing API-built connector controls.
 -->

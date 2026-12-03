@@ -142,15 +142,17 @@ changes:
     note: "Corrected after verification: Get-AutoSensitivityLabelPolicy is now described as reporting progress counts, with failures checked under View details; removed two checklist steps without control rows; added the Purview billing models page."
   - date: "2026-11-26"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 85 statements not yet confirmed"
+  - date: "2026-12-03"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 82 statements not yet confirmed"
 version: 7
 verification:
   status: "verified-with-gaps"
-  date: "2026-11-26"
+  date: "2026-12-03"
   version: 7
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 85
-  confirmed: 84
+  claims: 82
+  confirmed: 81
   unconfirmed: 0
   contradicted: 1
   attempts: 0
@@ -254,9 +256,9 @@ cost: Medium. Service-side auto-labeling and library default labelling are liste
 impact: Medium. People who work in the selected libraries may find older files carrying the library's label and any encryption it applies; the policy covers up to 10 sites at a time.
 -->
 
-<!-- verifier-findings (2026-11-26, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-03, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Why it matters; Risk assessment: Data exposure; rationale: impact / behaviour: Applying a default label configured for encryption can change access to older files. | Found: You can grant permissions to specific people so that only they can interact with the labeled content | Fix: Add https://learn.microsoft.com/purview/encryption-sensitivity-labels to sources to support the statement about label encryption changing access. | Source: https://learn.microsoft.com/purview/encryption-sensitivity-labels
-- [contradicted, minor] Governance guidance: After rollout, final bullet / consistency: The checklist instructs administrators to edit the policy's site selection, but no control row documents that setting. | Found: Edit the policy to replace the site selection with the next batch once results are reviewed. | Table rows cover creating the policy, enabling it, the tenant default-label switch, progress and audit, not editing site selection. | Fix: Remove the final After rollout checklist bullet, 'Edit the policy to replace the site selection with the next batch once results are reviewed.' The descriptive statement about batching can remain in Risk assessment.
+- [supported, minor] Why it matters; Risk assessment: Data exposure; rationale: impact / behaviour: Applying a label configured for encryption can restrict who can open or use older files. | Found: When a document, email, or meeting invite is encrypted, access to the content is restricted ... Can be decrypted only by users authorized by the label's encryption settings. | Fix: Add https://learn.microsoft.com/purview/encryption-sensitivity-labels to sources to support the statements about label encryption changing file access. | Source: https://learn.microsoft.com/purview/encryption-sensitivity-labels
+- [contradicted, minor] Governance guidance: After rollout, final bullet / consistency: The checklist instructs administrators to edit site selection, but no controls-table row covers that setting. | Found: Edit the policy to replace the site selection with the next batch once results are reviewed. | The table covers creation, enablement, the tenant switch, progress and audit, not editing site selection. | Fix: Remove the final After rollout bullet: 'Edit the policy to replace the site selection with the next batch once results are reviewed.' Retain the descriptive batching statement in Risk assessment.
 -->
