@@ -2,39 +2,33 @@
   "slug": "m365-copilot-reference-people-from-your-enterprise-in-copilot-in-word",
   "roadmapId": 485722,
   "title": "Word desktop: reference people from your organisation when drafting with Copilot",
-  "status": "held",
+  "status": "verified",
   "date": "2026-12-03",
-  "version": 1,
+  "version": 2,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
-  "attempts": 1,
+  "attempts": 0,
   "standard": "8d9ea11d6387",
   "writerStandard": "09a7e0bf2292",
-  "verifierVerdict": "hold",
+  "verifierVerdict": "pass",
   "notes": [],
-  "hold": {
-    "reason": "failed",
-    "since": "2026-12-03",
-    "reasons": [
-      "1 blocking finding (claim 12)"
-    ]
-  },
+  "hold": null,
   "counts": {
     "claims": 36,
-    "confirmed": 33,
-    "unconfirmed": 1,
-    "contradicted": 2,
-    "blocker": 1,
-    "major": 1,
-    "minor": 3
+    "confirmed": 36,
+    "unconfirmed": 0,
+    "contradicted": 0,
+    "blocker": 0,
+    "major": 0,
+    "minor": 0
   },
-  "summary": "Hold: the page says automation for the connected-experiences control is not documented, but its own Microsoft reference documents registry-based scripting. It also presents directory and profile information appearing in drafts as established behaviour, although the roadmap does not identify the information a people reference retrieves.",
+  "summary": "The briefing accurately reports the roadmap's stale target and distinguishes the planned capability from documented Copilot behaviour. The general privacy policy and registry automation are supported; feature-specific licensing, defaults and controls remain unpublished in the documentation searched.",
   "claims": [
     {
       "n": 1,
-      "where": "title; summary; What's changing; Scope; rationale: impact",
+      "where": "summary; What's changing; rationale: impact",
       "type": "record",
-      "claim": "Microsoft plans people references while generating content with Copilot in Word.",
+      "claim": "Microsoft plans to let users reference people from their enterprise while generating content in Word.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "Users can now reference People from your enterprise while generating content in Word.",
@@ -56,7 +50,7 @@
       "n": 3,
       "where": "front matter: status; What's changing; Scope",
       "type": "record",
-      "claim": "The roadmap status remains In development.",
+      "claim": "The roadmap status is In development.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"status\": \"In development\", \"statusKey\": \"in-development\"",
@@ -65,9 +59,9 @@
     },
     {
       "n": 4,
-      "where": "front matter: targetDate; What's changing; Risk assessment; Scope",
+      "where": "front matter: targetDate; What's changing; Scope; Open questions",
       "type": "record",
-      "claim": "The roadmap targets May CY2025, a month already past on the run date.",
+      "claim": "May CY2025 is the roadmap target, which has passed as of the run date.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"targetDate\": \"May CY2025\"",
@@ -78,7 +72,7 @@
       "n": 5,
       "where": "front matter: previewDate",
       "type": "record",
-      "claim": "The roadmap supplies no preview date.",
+      "claim": "The roadmap provides no preview date.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"previewDate\": null",
@@ -87,31 +81,9 @@
     },
     {
       "n": 6,
-      "where": "front matter: platforms; title; What's changing; Scope",
-      "type": "record",
-      "claim": "Desktop is the listed platform; Web and Mac are not listed separately.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"platforms\": [\"Desktop\"]",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 7,
-      "where": "front matter: clouds; What's changing; Scope",
-      "type": "record",
-      "claim": "Worldwide (Standard Multi-Tenant) is the listed cloud, with no government cloud listed.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\"]",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 8,
       "where": "front matter: releasePhase; What's changing; Scope",
       "type": "record",
-      "claim": "The release phase is General Availability.",
+      "claim": "The roadmap release phase is General Availability.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"releasePhase\": [\"General Availability\"]",
@@ -119,10 +91,32 @@
       "fix": null
     },
     {
+      "n": 7,
+      "where": "front matter: platforms; title; Scope",
+      "type": "record",
+      "claim": "Desktop is the sole listed platform; Web and Mac are not separately listed.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"platforms\": [\"Desktop\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 8,
+      "where": "front matter: clouds; What's changing; Scope",
+      "type": "record",
+      "claim": "Worldwide (Standard Multi-Tenant) is the sole listed cloud, with no government cloud listed.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
       "n": 9,
       "where": "front matter: roadmapModified; What's changing",
       "type": "record",
-      "claim": "The record was last modified on 5 April 2025.",
+      "claim": "The roadmap record was last modified on 5 April 2025.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"modified\": \"2025-04-05T00:30:52\"",
@@ -133,238 +127,73 @@
       "n": 10,
       "where": "What's changing",
       "type": "absence",
-      "claim": "No Message Center post was supplied for this item.",
+      "claim": "Microsoft Learn does not yet describe this specific people-reference capability.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: supplied pre-check and roadmap record for Message Center posts and notices; neither contains a supplied post.",
+      "quote": "Searched: '\"485722\"', '\"Word\" \"reference people\"', '\"Copilot in Word\" \"people\" reference'; opened Copilot overview, privacy documentation and 2025 release notes. No description of this specific capability found.",
       "severity": null,
       "fix": null
     },
     {
       "n": 11,
-      "where": "controls[0].ui; Governance controls",
-      "type": "admin-path",
-      "claim": "Group Policy Management exposes the analyze-content policy under User Configuration > Policies > Administrative Templates > Microsoft Office 2016 > Privacy > Trust Center.",
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "The 2025 release notes describe typing a forward slash to choose up to ten files, meetings or emails when drafting in Word.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365-apps/privacy/manage-privacy-controls",
-      "quote": "If you're using the Group Policy Management tool, all these policy settings are located under User Configuration\\Policies\\Administrative Templates\\Microsoft Office 2016\\Privacy\\Trust Center.",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/previous-year-release-notes",
+      "quote": "Type a forward slash (/) to pick as many as ten files, meetings, or emails for Copilot to cite while drafting your document.",
       "severity": null,
       "fix": null
     },
     {
       "n": 12,
-      "where": "controls[0].api; Governance controls: first row, API and automation",
-      "type": "absence",
-      "claim": "Automation for the analyze-content connected-experiences control is not yet documented.",
-      "status": "contradicted",
-      "source": "https://learn.microsoft.com/microsoft-365-apps/privacy/manage-privacy-controls",
-      "quote": "Some admins prefer to change settings directly in the registry, for example by using a script, instead of by using Group Policy or Cloud Policy. You can use the following information to configure privacy settings directly in the registry.",
-      "severity": "blocker",
-      "fix": "Replace controls[0].api null with kind 'other', call 'reg add HKCU\\Software\\Policies\\Microsoft\\office\\16.0\\common\\privacy /v UserContentDisabled /t REG_DWORD /d 2 /f', and docs https://learn.microsoft.com/microsoft-365-apps/privacy/manage-privacy-controls#control-privacy-settings-by-editing-the-registry. Add to the row note: 'Registry automation applies to the current user; Microsoft documents UserContentDisabled values 1=Enabled and 2=Disabled.' Command syntax is documented at https://learn.microsoft.com/windows-server/administration/windows-commands/reg-add."
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "That release note says chosen references started at ten and are expanding to twenty.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/previous-year-release-notes",
+      "quote": "The release started with 10 chosen references but is expanding to support up to 20.",
+      "severity": null,
+      "fix": null
     },
     {
       "n": 13,
-      "where": "controls[0].governs and note; Scope: Prerequisites; Governance guidance; Governance controls",
-      "type": "applicability",
-      "claim": "Disabling connected experiences that analyze content makes Copilot unavailable in Word, Excel, OneNote, Outlook and PowerPoint, rather than disabling only people references.",
+      "where": "What's changing; Why it matters; Risk assessment; Open questions",
+      "type": "absence",
+      "claim": "Microsoft has not specified which information a person reference reads.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/copilot/plan/microsoft-365-copilot-privacy",
-      "quote": "If you turn off connected experiences that analyze your content on devices in your organization, Microsoft Copilot features won't be available to your users in the following apps:\n\n- Excel\n- OneNote\n- Outlook\n- PowerPoint\n- Word",
+      "source": null,
+      "quote": "Searched: 'Copilot Word reference people profile fields selection default enabled rollout'; opened Copilot privacy, overview and 2025 release notes; reviewed people-data connector search excerpts. None identifies the data read by this Word feature.",
       "severity": null,
       "fix": null
     },
     {
       "n": 14,
-      "where": "controls[0].scope; Governance controls: first row",
-      "type": "applicability",
-      "claim": "The Group Policy control is user-scoped.",
+      "where": "What's changing",
+      "type": "absence",
+      "claim": "Microsoft has not described how a user picks a person for this feature.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365-apps/privacy/manage-privacy-controls",
-      "quote": "User Configuration\\Policies\\Administrative Templates\\Microsoft Office 2016\\Privacy\\Trust Center",
+      "source": null,
+      "quote": "Searched: 'Copilot Word reference people profile fields selection default enabled rollout', '\"Word\" \"reference people\"'; opened 2025 release notes and the expanding-reference-capabilities blog. Neither describes a person picker.",
       "severity": null,
       "fix": null
     },
     {
       "n": 15,
-      "where": "controls[0].note; Governance controls",
-      "type": "behaviour",
-      "claim": "The privacy policy settings can be deployed through Group Policy or Cloud Policy.",
+      "where": "front matter: defaultState; What's changing; Why it matters; Open questions",
+      "type": "default",
+      "claim": "The default state of this specific capability is unknown.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365-apps/privacy/manage-privacy-controls",
-      "quote": "These policy settings can be implemented by using either Group Policy or Cloud Policy.",
+      "source": null,
+      "quote": "Searched: 'Copilot Word reference people profile fields selection default enabled rollout', '\"485722\"'; read the roadmap record, Copilot overview and 2025 release notes. No automatic rollout, enablement requirement or feature-specific default found.",
       "severity": null,
       "fix": null
     },
     {
       "n": 16,
-      "where": "Governance controls",
-      "type": "default",
-      "claim": "Connected experiences that analyze content are available when their policy is not configured.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365-apps/privacy/manage-privacy-controls",
-      "quote": "If you don't configure this policy setting, these connected experiences will be available to your users.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 17,
-      "where": "controls[1].ui and api; summary; Governance controls",
-      "type": "absence",
-      "claim": "No separate tenant UI or automation switch for people references in Copilot in Word is documented.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: 'Copilot Word reference people turn off tenant policy'; opened Copilot overview, Copilot privacy and manage-privacy-controls. They document broader controls, not a people-reference switch.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 18,
-      "where": "front matter: defaultState; What's changing; Why it matters; Open questions",
-      "type": "default",
-      "claim": "The default state of people references on arrival is not stated.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: 'Copilot Word reference people enterprise person drafting profile license default enable disable setting'; read roadmap, Copilot overview and privacy pages. None states this feature's arrival default.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 19,
-      "where": "front matter: licensing.model and notes; summary; Cost and licensing; Scope; rationale: cost",
-      "type": "licensing",
-      "claim": "Licensing is unknown because Microsoft has not identified which Copilot tier receives people references in Word.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: 'Copilot Word reference people drafting licensing prerequisites organizational data'; opened Copilot overview and copilot-license-options. These give product entitlements but do not name this feature or its tier.",
-      "severity": "minor",
-      "fix": "Set licensing.model to 'included' for a new option inside the already licensed product, while retaining the explicit uncertainty over the required tier. Use notes: 'Microsoft documents Word capabilities in Microsoft 365 Copilot (Basic) and organisational grounding in Microsoft 365 Copilot (Premium). Which tier includes people references in Word is not yet published.' Retain the cited Copilot overview."
-    },
-    {
-      "n": 20,
-      "where": "front matter: licensing.notes; Cost and licensing",
-      "type": "licensing",
-      "claim": "Microsoft 365 Copilot (Basic) provides in-app capabilities such as Word without the Copilot add-on licence.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/copilot/plan/copilot-overview",
-      "quote": "Microsoft 365 Copilot (Basic) refers to users without the Copilot add-on license, but who have access to Copilot capabilities inside apps (for example, Word or Excel).",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 21,
-      "where": "front matter: licensing.notes; Cost and licensing",
-      "type": "licensing",
-      "claim": "Microsoft 365 Copilot (Premium) adds organisational grounding, including relationships, through Microsoft Graph and Work IQ.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/copilot/plan/copilot-overview",
-      "quote": "Grounding responses in organizational data (emails, files, meetings, calendars, teams, or organizational relationships) through Microsoft Graph, Work IQ, Copilot Search, and semantic indexing.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 22,
-      "where": "Cost and licensing: Meter; rationale: cost",
-      "type": "absence",
-      "claim": "Microsoft documents no meter specifically for people references in Word.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: 'Copilot Word people references pricing metered credits'; opened Copilot overview and pay-as-you-go-meters. The meters page addresses Chat agents and SharePoint agents, not people references in Word.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 23,
-      "where": "What's changing",
-      "type": "absence",
-      "claim": "Microsoft Learn does not yet describe the people-reference feature in Word.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: 'Copilot Word reference people enterprise drafting people picker', '\"Copilot\" \"Word\" \"reference people\"'; opened overview and privacy; read release-notes search excerpts. No feature description found beyond the supplied roadmap.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 24,
-      "where": "What's changing; Risk assessment; Open questions",
-      "type": "absence",
-      "claim": "Microsoft has not specified what information a referenced person supplies to the draft.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: 'Copilot Word reference people enterprise person drafting profile license default enable disable setting', 'Copilot Word reference people enterprise drafting people picker'; opened overview and privacy. No feature-specific data selection is stated.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 25,
-      "where": "What's changing",
-      "type": "absence",
-      "claim": "Microsoft has not documented how users pick a person for this Word feature.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: 'Copilot Word reference people enterprise drafting people picker'; read roadmap, overview, privacy and Word release-notes excerpts. No people-picker procedure for this feature was found.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 26,
-      "where": "Risk assessment: Security & identity",
-      "type": "absence",
-      "claim": "Microsoft describes no new identity, app consent or connector specifically required by this feature.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: 'Copilot Word people reference feature default admin control identity consent connector'; read roadmap, overview and privacy. Search found general connectors, but no new identity, consent or connector requirement for this Word feature.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 27,
-      "where": "Risk assessment: Autonomy & actions",
-      "type": "record",
-      "claim": "The roadmap describes generating content in Word, not an action outside the document.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "Users can now reference People from your enterprise while generating content in Word.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 28,
-      "where": "Why it matters",
-      "type": "absence",
-      "claim": "No source states that existing Word Copilot behaviour changes for users who do not use people references.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: 'Copilot Word people reference feature default admin control identity consent connector'; read roadmap, overview and privacy; no replacement of existing behaviour or mandatory action is described for this feature.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 29,
-      "where": "What's changing: chosen references",
-      "type": "behaviour",
-      "claim": "The 2025 release notes describe typing a slash to select as many as ten files, meetings or emails while drafting in Word.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/previous-year-release-notes#june-10,-2025",
-      "quote": "Type a forward slash (/) to pick as many as ten files, meetings, or emails for Copilot to cite while drafting your document. The release started with 10 chosen references but is expanding to support up to 20.",
-      "severity": "minor",
-      "fix": "After the quotation add: 'The same release note says this started with 10 references and is expanding to support up to 20.' This preserves the historical quotation without implying ten remains the current ceiling."
-    },
-    {
-      "n": 30,
-      "where": "Why it matters: opening sentence; Governance guidance: Before rollout",
-      "type": "behaviour",
-      "claim": "Referencing a colleague by name turns directory and profile information into draft text.",
-      "status": "unsupported",
-      "source": null,
-      "quote": "Searched: 'Copilot Word reference people enterprise drafting people picker', 'Copilot Word reference people drafting licensing prerequisites organizational data'; opened overview and privacy. The roadmap names people references, not directory or profile fields.",
-      "severity": "major",
-      "fix": "Replace the opening sentence with 'Referencing a colleague could bring people-related context into draft text; Microsoft has not identified which information this feature uses.' In Before rollout replace 'that Copilot users will see when they reference colleagues' with 'in case the feature uses it'."
-    },
-    {
-      "n": 31,
       "where": "Why it matters; Risk assessment: Data exposure; rationale: risk",
-      "type": "applicability",
-      "claim": "Copilot surfaces only organisational data that the individual user has at least view permissions to access.",
+      "type": "behaviour",
+      "claim": "Copilot only surfaces organisational data that the individual user has at least permission to view.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/plan/microsoft-365-copilot-privacy",
       "quote": "Microsoft Copilot only surfaces organizational data to which individual users have at least view permissions.",
@@ -372,10 +201,10 @@
       "fix": null
     },
     {
-      "n": 32,
+      "n": 17,
       "where": "Risk assessment: Data exposure",
       "type": "behaviour",
-      "claim": "Copilot accesses content and context through Microsoft Graph.",
+      "claim": "Microsoft Copilot accesses content and context through Microsoft Graph.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/plan/microsoft-365-copilot-privacy",
       "quote": "Microsoft Copilot accesses content and context through Microsoft Graph.",
@@ -383,8 +212,184 @@
       "fix": null
     },
     {
+      "n": 18,
+      "where": "Why it matters",
+      "type": "absence",
+      "claim": "No source found says this new reference changes existing Word Copilot behaviour for people who do not use it.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Copilot Word reference people identity consent connector existing behavior', 'Copilot Word reference people profile fields selection default enabled rollout'; read the roadmap, Copilot overview and 2025 release notes. No such change stated.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 19,
+      "where": "Risk assessment: Security & identity",
+      "type": "absence",
+      "claim": "Microsoft describes no new identity, app consent or connector requirement for this specific feature.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Copilot Word reference people identity consent connector existing behavior'; read roadmap, Copilot overview and privacy pages, and people-data connector search excerpts. No new requirement tied to this Word capability found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 20,
+      "where": "Risk assessment: Autonomy & actions",
+      "type": "record",
+      "claim": "The roadmap describes referencing people while generating Word content, not an action outside the document.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Users can now reference People from your enterprise while generating content in Word.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 21,
+      "where": "licensing.notes; Cost and licensing: Licence",
+      "type": "licensing",
+      "claim": "Microsoft 365 Copilot (Basic) includes in-app Copilot capabilities such as those in Word without the Copilot add-on licence.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/plan/copilot-overview",
+      "quote": "Microsoft 365 Copilot (Basic) refers to users without the Copilot add-on license, but who have access to Copilot capabilities inside apps (for example, Word or Excel).",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 22,
+      "where": "licensing.notes; Cost and licensing: Licence",
+      "type": "licensing",
+      "claim": "Microsoft 365 Copilot (Premium) adds organisational grounding, including organisational relationships, through Microsoft Graph and Work IQ.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/plan/copilot-overview",
+      "quote": "Grounding responses in organizational data (emails, files, meetings, calendars, teams, or organizational relationships) through Microsoft Graph, Work IQ, Copilot Search, and semantic indexing.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 23,
+      "where": "summary; licensing.notes; Cost and licensing; Scope; Open questions; rationale: cost",
+      "type": "absence",
+      "claim": "Microsoft has not published which Copilot tier includes this specific people-reference feature.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Copilot Word reference people license pricing meter credits', '\"Copilot\" \"people references\" policy license default'; opened Copilot overview and read license-options and service-description excerpts. No tier assignment for this feature found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 24,
+      "where": "front matter: licensing.model",
+      "type": "licensing",
+      "claim": "The licensing model is included within the existing Copilot product entitlement, with the feature's tier unresolved.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/plan/copilot-overview",
+      "quote": "Microsoft 365 Copilot (Basic) refers to users without the Copilot add-on license, but who have access to Copilot capabilities inside apps (for example, Word or Excel).",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 25,
+      "where": "Cost and licensing: Meter; rationale: cost",
+      "type": "absence",
+      "claim": "No meter is documented for this feature as of December 2026.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Copilot Word reference people license pricing meter credits'; opened Copilot overview and Meters for Microsoft Copilot pay-as-you-go services. The meters page addresses Chat agents and SharePoint agents, not Word people references.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 26,
+      "where": "controls[0].ui; Governance controls table",
+      "type": "admin-path",
+      "claim": "Group Policy Management exposes the analyze-content policy under User Configuration > Policies > Administrative Templates > Microsoft Office 2016 > Privacy > Trust Center.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/privacy/manage-privacy-controls",
+      "quote": "If you’re using the Group Policy Management tool, all these policy settings are located under User Configuration\\Policies\\Administrative Templates\\Microsoft Office 2016\\Privacy\\Trust Center.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 27,
+      "where": "controls[0].api; Governance controls table",
+      "type": "command",
+      "claim": "The printed reg add command writes UserContentDisabled as a REG_DWORD with value 2 in the documented current-user privacy key.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/windows-server/administration/windows-commands/reg-add",
+      "quote": "reg add <keyname> [/v valuename | /ve] [/t datatype] [/s separator] [/d data] [/f] [/reg:32 | /reg:64]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 28,
+      "where": "controls[0].note; controls[0].api",
+      "type": "behaviour",
+      "claim": "The documented privacy registry key is HKEY_CURRENT_USER\\Software\\Policies\\Microsoft\\office\\16.0\\common\\privacy, so the automation applies to the current user.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/privacy/manage-privacy-controls#control-privacy-settings-by-editing-the-registry",
+      "quote": "[HKEY_CURRENT_USER\\Software\\Policies\\Microsoft\\office\\16.0\\common\\privacy]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 29,
+      "where": "controls[0].note; controls[0].api",
+      "type": "command",
+      "claim": "UserContentDisabled configures the analyze-content policy with values 1 for Enabled and 2 for Disabled.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/privacy/manage-privacy-controls#control-privacy-settings-by-editing-the-registry",
+      "quote": "| Allow the use of connected experiences in Office that analyze content | UserContentDisabled | 1=Enabled  2=Disabled |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 30,
+      "where": "controls[0].governs; controls[0].note; Scope: Prerequisites; Governance guidance; Governance controls",
+      "type": "applicability",
+      "claim": "Disabling connected experiences that analyze content makes Copilot features unavailable in Word, Excel, OneNote, Outlook and PowerPoint generally, including this Word capability.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/plan/microsoft-365-copilot-privacy",
+      "quote": "If you turn off connected experiences that analyze your content on devices in your organization, Microsoft Copilot features won't be available to your users in the following apps:\n\n- Excel\n- OneNote\n- Outlook\n- PowerPoint\n- Word",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 31,
+      "where": "controls[1] (ui and api); summary; Governance controls; Open questions",
+      "type": "absence",
+      "claim": "No feature-specific tenant switch or separate UI/API setting for people references in Word is documented.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Copilot Word reference people enterprise tenant disable policy registry PowerShell', '\"Copilot\" \"people references\" policy license default'; opened privacy controls and Copilot overview. Results cover general Copilot and separate People Skills controls.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 32,
+      "where": "Governance controls",
+      "type": "behaviour",
+      "claim": "The connected-experiences policy can be implemented with Group Policy or Cloud Policy.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/privacy/manage-privacy-controls",
+      "quote": "These policy settings can be implemented by using either Group Policy or Cloud Policy.",
+      "severity": null,
+      "fix": null
+    },
+    {
       "n": 33,
-      "where": "Governance controls: closing paragraph",
+      "where": "Governance controls",
+      "type": "default",
+      "claim": "When the analyze-content policy is not configured, those connected experiences are available.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/privacy/manage-privacy-controls",
+      "quote": "If you don’t configure this policy setting, these connected experiences will be available to your users.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 34,
+      "where": "Governance controls",
       "type": "behaviour",
       "claim": "Microsoft stores data about Copilot interactions in Word.",
       "status": "supported",
@@ -394,10 +399,10 @@
       "fix": null
     },
     {
-      "n": 34,
-      "where": "Governance guidance: After rollout; Governance controls: closing paragraph",
-      "type": "applicability",
-      "claim": "Administrators can use Content search or Microsoft Purview to view and manage stored Copilot interaction data.",
+      "n": 35,
+      "where": "Governance controls",
+      "type": "behaviour",
+      "claim": "Admins can use Content search or Microsoft Purview to view and manage stored Copilot interaction data.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/plan/microsoft-365-copilot-privacy",
       "quote": "To view and manage this stored data, admins can use Content search or Microsoft Purview.",
@@ -405,37 +410,26 @@
       "fix": null
     },
     {
-      "n": 35,
-      "where": "Governance guidance: After rollout; controls",
-      "type": "consistency",
-      "claim": "The governance checklist's Content search or Microsoft Purview review control is represented in the controls table.",
-      "status": "contradicted",
-      "source": "page",
-      "quote": "Checklist: 'Use Microsoft Purview or Content search to review Copilot interactions in Word'. The table contains only connected-experiences availability and a feature-specific tenant switch.",
-      "severity": "minor",
-      "fix": "Remove the After rollout checklist bullet beginning 'Use Microsoft Purview or Content search'. The documented capability may remain in the Governance controls prose; no new control row is requested."
-    },
-    {
       "n": 36,
-      "where": "front matter: licensing.notes; Cost and licensing",
-      "type": "licensing",
-      "claim": "Microsoft 365 Copilot (Premium) is the add-on licensed experience.",
+      "where": "controls[0].ui; Governance guidance: Before rollout",
+      "type": "admin-path",
+      "claim": "The policy's setting label is Allow the use of connected experiences in Office that analyze content.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/copilot/plan/copilot-overview",
-      "quote": "Microsoft 365 Copilot (Premium) is the full add-on licensed experience",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/privacy/manage-privacy-controls",
+      "quote": "You can use the Allow the use of connected experiences in Office that analyze content policy setting to control whether these types of connected experiences are available to your users.",
       "severity": null,
       "fix": null
     }
   ],
   "precheck": {
-    "at": "2026-12-03T05:56:34.985Z",
+    "at": "2026-12-03T07:41:47.161Z",
     "summary": {
-      "links": 5,
+      "links": 7,
       "unreachable": 0,
       "uiPaths": 1,
       "uiPathsWithMissingWords": 0,
-      "apiCalls": 0,
-      "apiCallsNotOnPage": 0,
+      "apiCalls": 1,
+      "apiCallsNotOnPage": 1,
       "roadmapDrift": 0
     },
     "linkChecks": [
@@ -463,6 +457,16 @@
         "url": "https://learn.microsoft.com/microsoft-365/copilot/previous-year-release-notes",
         "ok": true,
         "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/windows-server/administration/windows-commands/reg-add",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoft-365-apps/privacy/manage-privacy-controls#control-privacy-settings-by-editing-the-registry",
+        "ok": true,
+        "status": 200
       }
     ],
     "controlChecks": [
@@ -482,9 +486,25 @@
           "Allow the use of connected experiences in Office that analyze content"
         ],
         "missing": []
+      },
+      {
+        "index": 0,
+        "side": "api",
+        "governs": "Whether Copilot features, this one included, are available in Word desktop",
+        "docs": "https://learn.microsoft.com/microsoft-365-apps/privacy/manage-privacy-controls#control-privacy-settings-by-editing-the-registry",
+        "reachable": true,
+        "token": "reg add",
+        "found": false
       }
     ],
     "roadmapDrift": []
   },
-  "history": []
+  "history": [
+    {
+      "date": "2026-12-03",
+      "status": "held",
+      "version": 1,
+      "model": "gpt-6.1-sol"
+    }
+  ]
 }

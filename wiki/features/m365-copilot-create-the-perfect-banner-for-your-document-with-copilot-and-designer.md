@@ -43,6 +43,9 @@ sources:
   - title: "Archived Microsoft 365 Copilot release notes"
     url: "https://learn.microsoft.com/microsoft-365/copilot/release-notes-archive"
     kind: "learn"
+  - title: "Supported Copilot resources for Tenant Configuration Management (preview)"
+    url: "https://learn.microsoft.com/graph/utcm-copilot-resources"
+    kind: "learn"
   - title: "Microsoft 365 Roadmap item 470986"
     url: "https://www.microsoft.com/microsoft-365/roadmap?id=470986"
     kind: "roadmap"
@@ -57,12 +60,12 @@ controls:
     ui:
       surface: "Microsoft 365 Apps admin center"
       path: "Customization > Policy Management > policy configuration > Choose the scope > Configure Settings > Control access to Designer Image Generation"
-      docs: "https://learn.microsoft.com/microsoft-365-apps/admin-center/overview-cloud-policy"
+      docs: "https://learn.microsoft.com/copilot/manage/watermarks"
     api:
       kind: "graph"
       call: "PATCH https://graph.microsoft.com/beta/copilot/admin/policySettings/{id}"
       docs: "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/copilotpolicysetting-update"
-    note: "Set to Enabled to block image generation (Cloud Policy). Graph {id} is microsoft.copilot.imagegeneration; the request body sets value. Graph covers tenant-level policies only."
+    note: "Set to Enabled to block image generation (Cloud Policy). Graph {id} is microsoft.copilot.imagegeneration; the request body sets value: \"1\" enables the blocking setting, \"0\" disables it. Graph covers tenant-level policies only."
   - governs: "Separate switch for Word's banner feature alone"
     scope: "tenant"
     ui: null
@@ -77,19 +80,23 @@ changes:
     note: "New briefing: planned Copilot and Designer page-width banners in Word, with the Designer image-generation policy and its Graph setting."
   - date: "2026-12-03"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 43 statements contradicted, 3 unconfirmed; taken offline until corrected"
-version: 1
+  - date: "2026-12-03"
+    note: "Corrected: the Designer image-generation control now links to the watermarks page that names it; the value mapping for microsoft.copilot.imagegeneration (\"1\" blocks) is added and its open question removed; banner placement wording narrowed to page width."
+  - date: "2026-12-03"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 51 statements not yet confirmed"
+version: 2
 verification:
-  status: "held"
+  status: "verified-with-gaps"
   date: "2026-12-03"
-  version: 1
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 43
-  confirmed: 39
-  unconfirmed: 3
+  claims: 51
+  confirmed: 50
+  unconfirmed: 0
   contradicted: 1
-  attempts: 1
-  hash: "652f8f961c90f3b851686f766a92eec9"
+  attempts: 0
+  hash: "1caf575a32b69c90a54513c4a02c1e9f"
 ---
 
 ## What's changing
@@ -102,7 +109,7 @@ The roadmap record lists the item as **In development**, targeted for **June CY2
 
 ## Why it matters
 
-The banner puts AI-generated imagery at the top of documents that may be shared externally, published or used as templates. Organisations that already restrict AI image generation, or require AI content to be marked, should check that their existing settings cover Word: Microsoft's watermarks page says the "Control access to Designer Image Generation" Cloud Policy setting affects image generation in Word and PowerPoint that uses Designer's capabilities.
+The feature produces page-width AI-generated imagery for documents that may be shared externally, published or used as templates. Organisations that already restrict AI image generation, or require AI content to be marked, should check that their existing settings cover Word: Microsoft's watermarks page says the "Control access to Designer Image Generation" Cloud Policy setting affects image generation in Word and PowerPoint that uses Designer's capabilities.
 
 Microsoft has not stated what happens on arrival. No source says existing behaviour in Word changes beyond the new option, so the decision is mainly whether AI-generated images are acceptable in your documents and whether users should be told how to mark them.
 
@@ -158,7 +165,7 @@ Microsoft has not stated what happens on arrival. No source says existing behavi
 <table class="controls">
 <thead><tr><th>Control</th><th>Admin UI</th><th>API and automation</th></tr></thead>
 <tbody>
-<tr><td data-label="Control"><strong>Whether users can generate images with Designer in Microsoft 365 apps, including Word</strong><br><small>Group</small><br><small class="controls__note">Set to Enabled to block image generation (Cloud Policy). Graph {id} is microsoft.copilot.imagegeneration; the request body sets value. Graph covers tenant-level policies only.</small></td><td data-label="Admin UI"><strong>Microsoft 365 Apps admin center</strong><br>Customization › Policy Management › policy configuration › Choose the scope › Configure Settings › Control access to Designer Image Generation <a href="https://learn.microsoft.com/microsoft-365-apps/admin-center/overview-cloud-policy" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>Microsoft Graph</strong><br><code>PATCH https://graph.microsoft.com/beta/copilot/admin/policySettings/{id}</code> <a href="https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/copilotpolicysetting-update" rel="noopener" class="controls__docs">Learn</a></td></tr>
+<tr><td data-label="Control"><strong>Whether users can generate images with Designer in Microsoft 365 apps, including Word</strong><br><small>Group</small><br><small class="controls__note">Set to Enabled to block image generation (Cloud Policy). Graph {id} is microsoft.copilot.imagegeneration; the request body sets value: &quot;1&quot; enables the blocking setting, &quot;0&quot; disables it. Graph covers tenant-level policies only.</small></td><td data-label="Admin UI"><strong>Microsoft 365 Apps admin center</strong><br>Customization › Policy Management › policy configuration › Choose the scope › Configure Settings › Control access to Designer Image Generation <a href="https://learn.microsoft.com/copilot/manage/watermarks" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>Microsoft Graph</strong><br><code>PATCH https://graph.microsoft.com/beta/copilot/admin/policySettings/{id}</code> <a href="https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/copilotpolicysetting-update" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Separate switch for Word's banner feature alone</strong><br><small>Tenant</small><br><small class="controls__note">Microsoft documents no banner-specific control; the Designer image-generation policy covers all Designer image generation in Word.</small></td><td data-label="Admin UI"><em class="controls__gap">Not yet documented</em></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
 </tbody>
 </table>
@@ -174,20 +181,15 @@ Microsoft has not stated what happens on arrival. No source says existing behavi
 - Is the banner feature available to Microsoft 365 Copilot (Basic) users, or only to users with the Microsoft 365 Copilot licence? Watch the roadmap item and the service description.
 - What is the new target date, given that June CY2025 has passed with the item still In development?
 - Does the admin centre's Copilot image generation setting govern Designer image generation in Word, or only other Copilot experiences?
-- Which value of the microsoft.copilot.imagegeneration Graph setting blocks image generation?
 
 <!-- rationale
-risk: Low. The banner is an AI-generated image a user asks for and inserts; Microsoft documents a Cloud Policy setting that stops Designer image generation in Word, so the exposure stays inside existing Copilot boundaries.
+risk: Low. The banner is an AI-generated image a user asks for; Microsoft documents a Cloud Policy setting that stops Designer image generation in Word, so the exposure stays inside existing Copilot boundaries.
 cost: Low. Copilot Chat in Word is listed for Microsoft 365 Copilot (Basic) and (Premium) users; no separate licence or meter for banners is published, so the known cost is admin time and user guidance.
-impact: Medium. Document authors who use Copilot chat in Word notice a new way to add header images; administrators notice only if they restrict image generation.
+impact: Medium. Document authors who use Copilot chat in Word notice a new way to add page-width images; administrators notice only if they restrict image generation.
 -->
 
-<!-- verifier-findings (2026-12-03, held; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-03, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, blocker] controls[0].ui; rendered Governance controls table / admin-path: The linked Cloud Policy overview documents the route through Policy Management to Control access to Designer Image Generation. | Found: Searched: Control access to Designer Image Generation in the fetched Cloud Policy overview; absent. The overview documents generic Configure Settings navigation; the watermarks page, not this docs URL, names the actual setting. | Fix: Set controls[0].ui.docs to https://learn.microsoft.com/copilot/manage/watermarks, which names the control and links to Cloud Policy. Keep the Cloud Policy overview in sources for the navigation it documents.
-- [unsupported, major] Why it matters; rationale: impact / behaviour: The feature puts the generated banner at the top of the document as a header image. | Found: Searched: "Word" "banner" "Designer" Copilot; "Word" "banner" "Copilot" "content". Read roadmap and archived-release excerpts; the roadmap specifies page width, not position or Word header placement. | Fix: Replace 'The banner puts AI-generated imagery at the top of documents' with 'The feature produces page-width AI-generated imagery for documents'. Replace 'header images' with 'page-width images' in the impact rationale.
-- [contradicted, blocker] Open questions: microsoft.copilot.imagegeneration blocking value / absence: Which value of microsoft.copilot.imagegeneration blocks image generation remains unpublished. | Found: Blocks or retains tenant access to Designer Image Generation. 0 disables the setting; 1 enables the setting. Enabling the setting blocks access; disabling or not configuring it retains access. | Fix: Remove the final open question. Add to controls[0].note: 'For microsoft.copilot.imagegeneration, value "1" enables the blocking setting; value "0" disables it.' Cite https://learn.microsoft.com/graph/utcm-copilot-resources#imagegeneration-resource-type, which documents this mapping for the preview resource. | Source: https://learn.microsoft.com/graph/utcm-copilot-resources#imagegeneration-resource-type
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [unsupported, minor] rationale: risk / behaviour: The user inserts the generated banner. | Found: Searched: Word Copilot Designer page width banner image feature licensing meter admin policy default document content insert banner. The roadmap states that Designer produces visuals, not who inserts them; the body itself leaves insertion unresolved. | Fix: Remove 'and inserts' from the risk rationale so it says 'The banner is an AI-generated image a user asks for'.
+- [contradicted, minor] Governance guidance: At rollout and After rollout; Governance controls table / consistency: The governance checklist's controls are all represented in the controls table. | Found: At rollout: "visible watermarks ... a personal setting in My Account"; After rollout: "Review the Cloud Policy configuration's priority order". The table contains only Designer image-generation access and the absent banner-only switch. | Fix: The checklist's image-watermark preference and Cloud Policy priority review have no controls-table rows. Remove those two checklist bullets; retain the independently supported explanatory text elsewhere.
 -->

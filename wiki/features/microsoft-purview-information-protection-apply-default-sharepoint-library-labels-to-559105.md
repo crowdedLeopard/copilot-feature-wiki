@@ -25,6 +25,9 @@ sources:
   - title: "Microsoft 365 Roadmap item 559105"
     url: "https://www.microsoft.com/microsoft-365/roadmap?id=559105"
     kind: "roadmap"
+  - title: "Microsoft 365 Roadmap item 575283"
+    url: "https://www.microsoft.com/microsoft-365/roadmap?id=575283"
+    kind: "roadmap"
   - title: "MC1477181: Microsoft Purview | Information Protection: Apply default SharePoint library sensitivity labels to data at rest"
     url: "https://admin.microsoft.com/Adminportal/Home#/MessageCenter/:/messages/MC1477181"
     kind: "message-center"
@@ -50,9 +53,9 @@ sources:
     url: "https://learn.microsoft.com/powershell/module/exchange/get-autosensitivitylabelpolicy"
     kind: "learn"
 videos: []
-related: ["sensitivity-labels","microsoft-purview-auto-labeling-scalability-policy-management-and-reporting-enhancements","microsoft-purview-information-protection-auto-labeling-per-policy-coverage-report","auditing"]
+related: ["sensitivity-labels","microsoft-purview-information-protection-auto-labeling-per-policy-coverage-report","auditing"]
 controls:
-  - governs: "Creating the policy and choosing the SharePoint sites it covers"
+  - governs: "Opening the auto-labeling policy creation wizard"
     scope: "tenant"
     ui:
       surface: "Microsoft Purview portal"
@@ -95,7 +98,7 @@ controls:
     note: "Run in Exchange Online PowerShell. Requires the Audit Logs role in Exchange Online."
 confidence: "high"
 created: "2026-11-20"
-updated: "2026-11-24"
+updated: "2026-12-03"
 roadmapModified: "2026-10-05T23:03:05"
 changes:
   - date: "2026-11-20"
@@ -118,19 +121,23 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 96 statements not yet confirmed"
   - date: "2026-12-03"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 87 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 4
+  - date: "2026-12-03"
+    note: "Corrected the target of the GCC, GCC High and DoD item 575283 to December CY2026, cited its roadmap record, and renamed the first control row to say it opens the policy creation wizard."
+  - date: "2026-12-03"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 93 statements confirmed"
+version: 5
 verification:
-  status: "held"
+  status: "verified"
   date: "2026-12-03"
-  version: 4
+  version: 5
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 87
-  confirmed: 86
+  claims: 93
+  confirmed: 93
   unconfirmed: 0
-  contradicted: 1
-  attempts: 1
-  hash: "10c52cea3ee085e25d30731bcd5716ac"
+  contradicted: 0
+  attempts: 0
+  hash: "5bdeb4bbba76bfb33d69ab4fad811aaa"
 ---
 
 ## What's changing
@@ -139,7 +146,7 @@ Microsoft Purview has added an auto-labeling policy type that applies a SharePoi
 
 The notice says labelling runs as a background service process and is not immediate. Files with no label receive the library's default label, and files with a lower-priority label may be upgraded to it, depending on the policy setting. Microsoft Learn lists the limits: one policy of this type per tenant, up to 10 SharePoint sites per policy, specific sites rather than **All**, and no administrative-unit scoping. Files that are open, checked out, locked, unsupported or encrypted in an unsupported way might not be labelled.
 
-The roadmap record gives status Launched, a target of October CY2026 and a preview date of September CY2026, with release phases General Availability and Preview, for Worldwide (Standard Multi-Tenant) on the Web platform. MC1477181 gives the Worldwide general availability rollout as beginning in early October 2026 and expected to complete by mid-October 2026, and sets no act-by date. Microsoft lists the feature under a second roadmap item, 575283, for GCC, GCC High and DoD (In development, target January CY2027), covered in [its own briefing](/features/microsoft-purview-information-protection-apply-default-sharepoint-library-labels-to-data-a/). This page covers item 559105 only.
+The roadmap record gives status Launched, a target of October CY2026 and a preview date of September CY2026, with release phases General Availability and Preview, for Worldwide (Standard Multi-Tenant) on the Web platform. MC1477181 gives the Worldwide general availability rollout as beginning in early October 2026 and expected to complete by mid-October 2026, and sets no act-by date. Microsoft lists the feature under a second roadmap item, 575283, for GCC, GCC High and DoD (In development, target December CY2026), covered in [its own briefing](/features/microsoft-purview-information-protection-apply-default-sharepoint-library-labels-to-data-a/). This page covers item 559105 only.
 
 Two Learn pages differ. The auto-labeling article describes the policy that applies library default labels to existing files, while the library default label article still lists "Doesn't apply to existing files at rest in SharePoint" under Limitations.
 
@@ -208,7 +215,7 @@ If you do use it, treat the first run as a change to a large body of content, no
 <table class="controls">
 <thead><tr><th>Control</th><th>Admin UI</th><th>API and automation</th></tr></thead>
 <tbody>
-<tr><td data-label="Control"><strong>Creating the policy and choosing the SharePoint sites it covers</strong><br><small>Tenant</small><br><small class="controls__note">In the wizard, select the option to apply default sensitivity labels from SharePoint document libraries to existing files, then select specific SharePoint sites rather than All. One policy of this type per tenant, up to 10 sites.</small></td><td data-label="Admin UI"><strong>Microsoft Purview portal</strong><br>Solutions › Information Protection › Policies › Auto-labeling policies › + Create auto-labeling policy <a href="https://learn.microsoft.com/purview/apply-sensitivity-label-automatically" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
+<tr><td data-label="Control"><strong>Opening the auto-labeling policy creation wizard</strong><br><small>Tenant</small><br><small class="controls__note">In the wizard, select the option to apply default sensitivity labels from SharePoint document libraries to existing files, then select specific SharePoint sites rather than All. One policy of this type per tenant, up to 10 sites.</small></td><td data-label="Admin UI"><strong>Microsoft Purview portal</strong><br>Solutions › Information Protection › Policies › Auto-labeling policies › + Create auto-labeling policy <a href="https://learn.microsoft.com/purview/apply-sensitivity-label-automatically" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
 <tr><td data-label="Control"><strong>Whether the policy runs in simulation or labels files</strong><br><small>Tenant</small><br><small class="controls__note">Turning a policy on after simulation requires Compliance Administrator or Compliance Data Administrator. Run in Security &amp; Compliance PowerShell.</small></td><td data-label="Admin UI"><strong>Microsoft Purview portal</strong><br>Solutions › Information Protection › Policies › Auto-labeling policies › policy › Turn on policy <a href="https://learn.microsoft.com/purview/apply-sensitivity-label-automatically" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-AutoSensitivityLabelPolicy -Identity &lt;policy&gt; -Mode Enable</code> <a href="https://learn.microsoft.com/powershell/module/exchange/set-autosensitivitylabelpolicy" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Labelling progress and failures for the policy</strong><br><small>Tenant</small><br><small class="controls__note">Newer review pages have Overview, Labeled items and Labeling failures tabs; earlier portal experiences might open Activity explorer instead. The PowerShell call reports labeling progress.</small></td><td data-label="Admin UI"><strong>Microsoft Purview portal</strong><br>Solutions › Information Protection › Policies › Auto-labeling policies › policy › View details <a href="https://learn.microsoft.com/purview/apply-sensitivity-label-automatically" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Get-AutoSensitivityLabelPolicy -Identity &lt;policy&gt; -IncludeProgressFeedback</code> <a href="https://learn.microsoft.com/powershell/module/exchange/get-autosensitivitylabelpolicy" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Whether the unified audit log records activity, which Learn requires for simulation</strong><br><small>Tenant</small><br><small class="controls__note">Run in Exchange Online PowerShell. Requires the Audit Logs role in Exchange Online.</small></td><td data-label="Admin UI"><strong>Microsoft Purview portal</strong><br>Audit › Start recording user and admin activity <a href="https://learn.microsoft.com/purview/audit-log-enable-disable" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-AdminAuditLogConfig -UnifiedAuditLogIngestionEnabled $true</code> <a href="https://learn.microsoft.com/purview/audit-log-enable-disable" rel="noopener" class="controls__docs">Learn</a></td></tr>
@@ -232,13 +239,4 @@ There is no separate switch for the feature itself: the policy does not exist un
 risk: Low. Microsoft's notice says the feature is opt-in and needs administrator configuration, so nothing is relabelled until a policy is created; once enabled it labels existing files at scale, which simulation lets you review first.
 cost: Low. For service-side auto-labeling, Learn points to the Client and service-side automatic sensitivity labeling entry in Microsoft's licensing matrix; no price or meter specific to this policy type is published. The known cost is admin time.
 impact: Low. Microsoft's notice says users are affected only if administrators enable and configure the policy; the people who notice are Purview and SharePoint administrators, then owners of the labelled libraries.
--->
-
-<!-- verifier-findings (2026-12-03, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] What's changing / government-cloud item / record: The government-cloud item 575283 has a target of January CY2027. | Found: "id": 575283, "targetDate": "December CY2026", "modified": "2026-11-26T00:16:54" | Fix: Replace 'target January CY2027' with 'target December CY2026' in What's changing, matching the current raw/roadmap/items/575283.json record.
-These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] What's changing; Scope / Clouds and platform / record: Roadmap item 575283 tracks the same feature for GCC, GCC High and DoD. | Found: "id": 575283, "title": "Microsoft Purview: Information Protection - Apply default SharePoint library labels to data at rest", "clouds": ["GCC", "GCC High", "DoD"] | Fix: Add https://www.microsoft.com/microsoft-365/roadmap?id=575283 to sources for the government-cloud record facts; the linked wiki briefing is not primary evidence.
-- [supported, minor] controls[0].ui; Governance controls / admin-path: Purview's Solutions > Information Protection > Policies > Auto-labeling policies > + Create auto-labeling policy opens the creation wizard used for this policy. | Found: **Solutions** > **Information Protection** > **Policies** > **Auto-labeling policies**. ... Select **+ Create auto-labeling policy**. | Fix: Change controls[0].governs and the matching rendered table label to 'Opening the auto-labeling policy creation wizard'. Keep its documented path and note: the path stops at wizard entry, while the note explains the subsequent subtype and site choices. | Source: https://learn.microsoft.com/purview/apply-sensitivity-label-automatically
 -->

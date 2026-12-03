@@ -49,6 +49,18 @@ sources:
   - title: "Data, Privacy, and Security for Microsoft Copilot"
     url: "https://learn.microsoft.com/copilot/plan/microsoft-365-copilot-privacy"
     kind: "learn"
+  - title: "Minimum versions for sensitivity labels in Office apps"
+    url: "https://learn.microsoft.com/purview/sensitivity-labels-versions"
+    kind: "learn"
+  - title: "Microsoft 365 Roadmap item 557276"
+    url: "https://www.microsoft.com/microsoft-365/roadmap?id=557276"
+    kind: "roadmap"
+  - title: "Microsoft 365 Roadmap item 499655"
+    url: "https://www.microsoft.com/microsoft-365/roadmap?id=499655"
+    kind: "roadmap"
+  - title: "Microsoft 365 Roadmap item 548520"
+    url: "https://www.microsoft.com/microsoft-365/roadmap?id=548520"
+    kind: "roadmap"
   - title: "Whether Copilot features, editing included, are available in PowerPoint and other Office apps on Mac (Microsoft 365 Apps admin center)"
     url: "https://learn.microsoft.com/microsoft-365-apps/privacy/mac-privacy-preferences"
     kind: "learn"
@@ -103,7 +115,7 @@ controls:
       kind: "powershell"
       call: "Set-Label -Identity \"<label GUID>\" -AdvancedSettings @{BlockContentAnalysisServices=\"True\"}"
       docs: "https://learn.microsoft.com/purview/sensitivity-labels-office-apps"
-    note: "Security & Compliance PowerShell only; not available in the Microsoft Purview portal. Labelled content stays available to Copilot in Teams and Copilot Chat."
+    note: "Security & Compliance PowerShell only; not available in the Microsoft Purview portal. Mac support is rolling out to Office version 16.110 and later; confirm client support before relying on this exclusion."
   - governs: "Which users hold the Microsoft 365 Copilot licence the roadmap ties the brand kit experience to"
     scope: "user"
     ui:
@@ -117,7 +129,7 @@ controls:
     note: "The release notes say editing without the brand kit is also available with Microsoft 365 Copilot (Basic), so this governs the brand kit part."
 confidence: "medium"
 created: "2026-11-28"
-updated: "2026-11-28"
+updated: "2026-12-03"
 roadmapModified: "2026-04-07T23:15:03"
 changes:
   - date: "2026-11-28"
@@ -128,19 +140,23 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 2 of 87 statements not yet confirmed"
   - date: "2026-12-03"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 3 of 97 statements contradicted, 2 unconfirmed; taken offline until corrected"
-version: 1
+  - date: "2026-12-03"
+    note: "Corrected the sensitivity label exclusion to Mac clients on Office version 16.110 and later, where support is rolling out; removed 'shared' from the editing claim and two checklist items without control rows; reworded the risk rationale."
+  - date: "2026-12-03"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 89 statements confirmed"
+version: 2
 verification:
-  status: "held"
+  status: "verified"
   date: "2026-12-03"
-  version: 1
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 97
-  confirmed: 92
-  unconfirmed: 2
-  contradicted: 3
-  attempts: 1
-  hash: "48cdbdb9df1ff43081c53c12aef1cfa3"
+  claims: 89
+  confirmed: 89
+  unconfirmed: 0
+  contradicted: 0
+  attempts: 0
+  hash: "6dc09f0a706e55ecada9876dc56d9053"
 ---
 
 ## What's changing
@@ -153,7 +169,7 @@ The roadmap item's status is Launched, General Availability, with a target of Ma
 
 ## Why it matters
 
-Licensed Mac users can have Copilot add, rewrite and restyle slides in shared decks without any admin step, because Microsoft says the experience is on by default. A wrong figure or reworded claim lands in the presentation itself, not in a draft pane.
+Licensed Mac users can have Copilot add, rewrite and restyle slides in decks without any admin step, because Microsoft says the experience is on by default. A wrong figure or reworded claim lands in the presentation itself, not in a draft pane.
 
 The brand kit part shifts work to administrators. What Copilot inserts as brand-approved comes from brand kits, so who may publish official kits and who may create personal ones decides what users get. Both are Cloud Policy settings in the Microsoft 365 Apps admin center, and the brand manager policy starts as Not configured. On Mac, the documented off switch removes Copilot features from Excel, OneNote, Outlook, PowerPoint and Word together; Microsoft Learn documents no setting that turns off Copilot editing in PowerPoint alone at the time of writing (November 2026).
 
@@ -161,7 +177,7 @@ The brand kit part shifts work to administrators. What Copilot inserts as brand-
 
 **Data exposure**
 - Copilot works on the open presentation and, when a user selects a brand kit, on its assets. Brand kits can include logos, colour palettes, fonts, images and templates, and once an organisational asset library is connected to Copilot and searchable, its assets are available through Copilot Chat in PowerPoint and Word. Check what the library holds before connecting it.
-- On all supported macOS client versions, a sensitivity label with the advanced setting BlockContentAnalysisServices affects all connected experiences that analyse content in Word, Excel and PowerPoint. Labelled content stays available to Microsoft 365 Copilot in other scenarios, such as Teams and Copilot Chat.
+- On Mac clients where support has rolled out (Office version 16.110 and later, per [Minimum versions for sensitivity labels in Office apps](https://learn.microsoft.com/purview/sensitivity-labels-versions)), a sensitivity label with the advanced setting BlockContentAnalysisServices affects all connected experiences that analyse content in Word, Excel and PowerPoint. Labelled content stays available to Microsoft 365 Copilot in other scenarios, such as Teams and Copilot Chat.
 
 **Security & identity**
 - No new sign-in, connector or permission is described for this feature. Brand kit rights come from membership of mail-enabled security groups named in the policies; group ownership alone doesn't grant permission to publish or edit official brand kits.
@@ -193,13 +209,11 @@ The brand kit part shifts work to administrators. What Copilot inserts as brand-
 
 ### Before rollout
 - Check which Mac users hold a Microsoft 365 Copilot licence in the Microsoft 365 admin center, since the roadmap ties the brand kit experience to it.
-- Create the two mail-enabled security groups the brand kit policies need: brand managers, and users allowed to create personal brand kits.
-- Review what the organisation assets library holds before connecting it to Copilot, because its assets become available through Copilot Chat in PowerPoint.
 
 ### At rollout
 - Enable **Elevated role for Brand Managers** in a tenant-scope Cloud Policy at priority 0, naming the brand manager group's email address.
 - Enable **Restrict brand kit creation** with the creators' group if not every user should create personal brand kits.
-- Add BlockContentAnalysisServices to sensitivity labels whose content must stay out of Copilot in PowerPoint, using Security & Compliance PowerShell.
+- Add BlockContentAnalysisServices to sensitivity labels whose content must stay out of Copilot in PowerPoint, using Security & Compliance PowerShell. Mac support is rolling out to Office version 16.110 and later; confirm client support before relying on this exclusion.
 - Set OfficeExperiencesAnalyzingContentPreference to FALSE, or the matching Cloud Policy setting, for Mac users who must not use Copilot in Office at all.
 
 ### After rollout
@@ -217,7 +231,7 @@ The brand kit part shifts work to administrators. What Copilot inserts as brand-
 <tr><td data-label="Control"><strong>Admin setting that turns off Copilot editing in PowerPoint for Mac alone</strong><br><small>Tenant</small><br><small class="controls__note">Microsoft Learn documents no such setting at the time of writing (November 2026).</small></td><td data-label="Admin UI"><em class="controls__gap">Not yet documented</em></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
 <tr><td data-label="Control"><strong>Who can publish, edit and manage official brand kits</strong><br><small>Tenant</small><br><small class="controls__note">Use a tenant-level policy at priority 0, set to Enabled with the brand manager group's email address. Default is Not configured. Changes can take up to 24 hours.</small></td><td data-label="Admin UI"><strong>Microsoft 365 Apps admin center</strong><br>Customization › Policy Management › policy › Policies › Elevated role for Brand Managers <a href="https://learn.microsoft.com/copilot/implement/configure-brand-kit-governance-organizational-assets" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
 <tr><td data-label="Control"><strong>Who can create and edit personal brand kits</strong><br><small>Tenant</small><br><small class="controls__note">Set to Enabled with the creators' group email address; users outside the group don't see the option to create a brand kit.</small></td><td data-label="Admin UI"><strong>Microsoft 365 Apps admin center</strong><br>Customization › Policy Management › policy › Start with the basics › Choose the scope › Configure Settings › Restrict brand kit creation <a href="https://learn.microsoft.com/copilot/implement/configure-brand-kit-governance-organizational-assets" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
-<tr><td data-label="Control"><strong>Whether content with a given sensitivity label is excluded from Copilot in PowerPoint</strong><br><small class="controls__note">Security &amp; Compliance PowerShell only; not available in the Microsoft Purview portal. Labelled content stays available to Copilot in Teams and Copilot Chat.</small></td><td data-label="Admin UI"><em class="controls__gap">Not yet documented</em></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-Label -Identity &quot;&lt;label GUID&gt;&quot; -AdvancedSettings @{BlockContentAnalysisServices=&quot;True&quot;}</code> <a href="https://learn.microsoft.com/purview/sensitivity-labels-office-apps" rel="noopener" class="controls__docs">Learn</a></td></tr>
+<tr><td data-label="Control"><strong>Whether content with a given sensitivity label is excluded from Copilot in PowerPoint</strong><br><small class="controls__note">Security &amp; Compliance PowerShell only; not available in the Microsoft Purview portal. Mac support is rolling out to Office version 16.110 and later; confirm client support before relying on this exclusion.</small></td><td data-label="Admin UI"><em class="controls__gap">Not yet documented</em></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-Label -Identity &quot;&lt;label GUID&gt;&quot; -AdvancedSettings @{BlockContentAnalysisServices=&quot;True&quot;}</code> <a href="https://learn.microsoft.com/purview/sensitivity-labels-office-apps" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Which users hold the Microsoft 365 Copilot licence the roadmap ties the brand kit experience to</strong><br><small>User</small><br><small class="controls__note">The release notes say editing without the brand kit is also available with Microsoft 365 Copilot (Basic), so this governs the brand kit part.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Users › Active users › user › Licenses and Apps › Licenses <a href="https://learn.microsoft.com/microsoft-365/admin/manage/assign-licenses-to-users" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-MgUserLicense -UserId $userUPN -AddLicenses @{SkuId = &quot;&lt;SkuId&gt;&quot;} -RemoveLicenses @()</code> <a href="https://learn.microsoft.com/microsoft-365/enterprise/assign-licenses-to-user-accounts-with-microsoft-365-powershell" rel="noopener" class="controls__docs">Learn</a></td></tr>
 </tbody>
 </table>
@@ -235,19 +249,7 @@ The brand kit part shifts work to administrators. What Copilot inserts as brand-
 - Will the brand kit policies become scriptable, for tenants that manage Cloud Policy at scale? Watch the Cloud Policy overview.
 
 <!-- rationale
-risk: Medium. Copilot rewrites and restyles slides in the open deck with no admin step, and inserts assets from brand kits whose publishers are only governed once the brand kit policies are configured.
+risk: Medium. Copilot rewrites and restyles slides in the open deck with no admin step and inserts assets from brand kits. Administrators can govern who creates personal kits and who publishes official kits through two independent Cloud Policy settings.
 cost: Medium. The roadmap item ties the brand kit experience to the Microsoft 365 Copilot licence, an add-on plan; Microsoft's service description lists Edit with Copilot in PowerPoint as needing that licence.
 impact: Medium. PowerPoint users on Mac who hold a Microsoft 365 Copilot licence notice it, along with the brand managers who publish the kits Copilot draws on.
--->
-
-<!-- verifier-findings (2026-12-03, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, major] Why it matters, paragraph 1 / behaviour: Copilot adds, rewrites and restyles slides in shared decks. | Found: Searched: PowerPoint Copilot shared editing. Opened Edit with Copilot in PowerPoint and Office for Mac release notes; read Copilot release-note search excerpts. These establish editing presentations, not the shared-deck case. | Fix: Remove 'shared' from 'in shared decks'.
-- [contradicted, blocker] Risk assessment: Data exposure, second bullet; controls[4].note; Governance guidance: At rollout / applicability: BlockContentAnalysisServices prevents all content-analysis connected experiences on all supported macOS client versions. | Found: Prevent all connected experiences that analyze content ... Mac: Rolling out: 16.110+ | Fix: Replace 'On all supported macOS client versions' with 'On Mac clients where support has rolled out (Office version 16.110 and later)' and cite https://learn.microsoft.com/purview/sensitivity-labels-versions. Add 'Mac support is rolling out to Office version 16.110 and later; confirm client support before relying on this exclusion' to controls[4].note and the At rollout label-setting bullet. | Source: https://learn.microsoft.com/purview/sensitivity-labels-versions
-These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] What's changing, paragraph 3 / record: Roadmap item 557276 has the same PowerPoint editing title. | Found: 557276: "title": "Microsoft Copilot (Microsoft 365): Copilot can edit your document in PowerPoint" | Fix: Cite https://www.microsoft.com/microsoft-365/roadmap?id=557276 for the second Mac item, https://www.microsoft.com/microsoft-365/roadmap?id=499655 for the desktop item, and https://www.microsoft.com/microsoft-365/roadmap?id=548520 for the web item.
-- [unsupported, minor] rationale: risk / default: Official brand-kit publishers are only governed once the brand-kit policies are configured. | Found: Searched: brand manager Not configured publish default. Read Configure brand kit governance and organizational assets and Create and manage official Brand kits. Neither says official publishing is ungoverned when the policies are unconfigured. | Fix: Replace the risk rationale with 'Medium. Copilot rewrites and restyles slides in the open deck with no admin step and inserts assets from brand kits. Administrators can govern who creates personal kits and who publishes official kits through two independent Cloud Policy settings.'
-- [contradicted, minor] Governance guidance: Before rollout, group-creation bullet / consistency: The checklist instructs group creation without a corresponding control row. | Found: 'Create the two mail-enabled security groups the brand kit policies need' versus table rows for Copilot availability, editing-only switch, brand-kit policies, labels and licences; no group-creation row. | Fix: Remove the Before rollout bullet beginning 'Create the two mail-enabled security groups'. Keep the group prerequisites in Scope.
-- [contradicted, minor] Governance guidance: Before rollout, asset-library review bullet / consistency: The checklist instructs an asset-library control review without a corresponding table row. | Found: 'Review what the organisation assets library holds before connecting it to Copilot' versus table rows for Copilot availability, editing-only switch, brand-kit policies, labels and licences; no library row. | Fix: Remove the Before rollout bullet beginning 'Review what the organisation assets library holds'. Keep the existing library exposure explanation in Risk assessment.
 -->

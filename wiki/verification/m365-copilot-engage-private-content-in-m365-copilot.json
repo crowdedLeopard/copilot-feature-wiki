@@ -1,0 +1,499 @@
+{
+  "slug": "m365-copilot-engage-private-content-in-m365-copilot",
+  "roadmapId": 515144,
+  "title": "Microsoft 365 Copilot: answers grounded in Viva Engage private communities and events",
+  "status": "held",
+  "date": "2026-12-03",
+  "version": 1,
+  "model": "gpt-6.1-sol",
+  "engine": "copilot",
+  "attempts": 1,
+  "standard": "8d9ea11d6387",
+  "writerStandard": "09a7e0bf2292",
+  "verifierVerdict": "hold",
+  "notes": [],
+  "hold": {
+    "reason": "failed",
+    "since": "2026-12-03",
+    "reasons": [
+      "2 blocking findings (claims 23, 33)"
+    ]
+  },
+  "counts": {
+    "claims": 34,
+    "confirmed": 31,
+    "unconfirmed": 0,
+    "contradicted": 3,
+    "blocker": 2,
+    "major": 0,
+    "minor": 1
+  },
+  "summary": "The roadmap facts, grounding behavior, licensing requirement and listed licence-assignment controls are supported. However, removing a Copilot licence does not remove every Copilot experience, and the page incorrectly calls licensing the only documented lever despite describing community membership as another.",
+  "claims": [
+    {
+      "n": 1,
+      "where": "front matter: status; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap item is Launched.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"status\": \"Launched\", \"statusKey\": \"launched\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 2,
+      "where": "front matter: releasePhase; What's changing; Scope",
+      "type": "record",
+      "claim": "The release phase is General Availability.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"releasePhase\": [\"General Availability\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 3,
+      "where": "front matter: targetDate; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap target is May CY2026.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"targetDate\": \"May CY2026\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 4,
+      "where": "front matter: previewDate",
+      "type": "record",
+      "claim": "The roadmap record supplies no preview date.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"previewDate\": null",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 5,
+      "where": "front matter: clouds; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap lists Worldwide (Standard Multi-Tenant).",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 6,
+      "where": "front matter: platforms; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap lists Web as the platform.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"platforms\": [\"Web\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 7,
+      "where": "front matter: products",
+      "type": "record",
+      "claim": "The products are Microsoft Viva and Microsoft Copilot (Microsoft 365).",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"products\": [\"Microsoft Viva\", \"Microsoft Copilot (Microsoft 365)\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 8,
+      "where": "front matter: roadmapModified",
+      "type": "record",
+      "claim": "The roadmap modification timestamp is 2026-07-13T23:07:14.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"modified\": \"2026-07-13T23:07:14\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 9,
+      "where": "title; summary; What's changing; Risk assessment; Scope; rationale: impact",
+      "type": "behaviour",
+      "claim": "Copilot uses private Viva Engage community and event content as grounding for answers.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/release-notes",
+      "quote": "Microsoft 365 Copilot includes private Engage community and event content when responding to queries.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 10,
+      "where": "summary; What's changing; Why it matters; Risk assessment; Scope; rationale: risk",
+      "type": "behaviour",
+      "claim": "Grounding respects the user's existing permission to access Engage content rather than granting new access.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/engage/viva-engage-content-copilot",
+      "quote": "Only content that users have permission to view is eligible for grounding.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 11,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "Previously, Copilot did not incorporate private community data.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/release-notes",
+      "quote": "Previously, Copilot did not incorporate private community data.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 12,
+      "where": "What's changing",
+      "type": "date",
+      "claim": "The change appears in the August 25, 2026 Copilot release notes.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/release-notes",
+      "quote": "August 25, 2026\nUpdates released between August 11, 2026, and August 25, 2026.\nRoadmap ID: 515144",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 13,
+      "where": "What's changing; Scope",
+      "type": "behaviour",
+      "claim": "The documented grounding sources include posts from public communities, private communities, Answers, Events and Storylines.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/engage/viva-engage-content-copilot",
+      "quote": "Posts from public communities, private communities, Answers, Events, and Storylines",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 14,
+      "where": "front matter: defaultState; summary; What's changing; Why it matters; Scope; changes",
+      "type": "default",
+      "claim": "The default state is on, with no Engage administrator intervention required.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/engage/viva-engage-content-copilot",
+      "quote": "This feature operates automatically and without intervention from the Engage admin.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 15,
+      "where": "summary; controls[1].note; What's changing; Why it matters; rationale: risk",
+      "type": "behaviour",
+      "claim": "The Engage admin center provides no toggle to enable or disable content sharing with Copilot.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/engage/viva-engage-content-copilot",
+      "quote": "The Engage admin center does not provide a toggle to enable or disable content sharing with Copilot.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 16,
+      "where": "What's changing; Why it matters; Scope",
+      "type": "availability",
+      "claim": "Engage-grounded responses can appear in any Microsoft 365 app where the user uses Copilot.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/engage/viva-engage-content-copilot",
+      "quote": "this integration enables Copilot to provide richer, more contextual responses in any Microsoft 365 app where you're using Copilot.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 17,
+      "where": "front matter: licensing.notes; controls[0].governs; Cost and licensing; Scope; rationale: cost",
+      "type": "licensing",
+      "claim": "Users need the Microsoft Copilot licence for this documented grounding experience.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/engage/viva-engage-content-copilot",
+      "quote": "Users must have the Microsoft Copilot License to work with Microsoft Copilot.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 18,
+      "where": "front matter: licensing.notes; Cost and licensing; Scope; rationale: cost",
+      "type": "licensing",
+      "claim": "A Viva Engage licence is not required to see Copilot responses grounded in Engage content.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/engage/viva-engage-content-copilot",
+      "quote": "Viva Engage licenses aren't required for users to see Copilot responses that are grounded in Engage content.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 19,
+      "where": "front matter: licensing.model",
+      "type": "licensing",
+      "claim": "The feature's entitlement is included in the Microsoft Copilot licence the product already requires.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/engage/viva-engage-content-copilot",
+      "quote": "Users must have the Microsoft Copilot License to work with Microsoft Copilot.\nViva Engage licenses aren't required for users to see Copilot responses that are grounded in Engage content.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 20,
+      "where": "controls[0].ui; Governance guidance: Before rollout; Governance controls table",
+      "type": "admin-path",
+      "claim": "The licence assignment path is Microsoft 365 admin center > Billing > Licenses > product > Assign licenses.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/admin/manage/assign-licenses-to-users",
+      "quote": "In the admin center, go to the Billing > Licenses page.\nSelect a product.\nOn the product details page, select Assign licenses.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 21,
+      "where": "controls[0].api; Governance controls table",
+      "type": "command",
+      "claim": "Set-MgUserLicense -UserId $userUPN -AddLicenses @{SkuId = \"<SkuId>\"} -RemoveLicenses @() assigns a product licence.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/enterprise/assign-licenses-to-user-accounts-with-microsoft-365-powershell",
+      "quote": "To assign a license to a user, use the following command in PowerShell.\nSet-MgUserLicense -UserId $userUPN -AddLicenses @{SkuId = \"<SkuId>\"} -RemoveLicenses @()",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 22,
+      "where": "controls[0].note; Governance controls table",
+      "type": "admin-path",
+      "claim": "Unassign licenses is available on the same product page under Billing > Licenses.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/admin/manage/assign-licenses-to-users",
+      "quote": "In the admin center, go to the Billing > Licenses page.\nSelect a product.\nSelect the check boxes of the users or groups for whom you want to unassign licenses.\nSelect Unassign licenses.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 23,
+      "where": "controls[0].note; Governance guidance: After rollout; Governance controls",
+      "type": "applicability",
+      "claim": "Removing the Microsoft Copilot licence removes Copilot as a whole and is sufficient when a user must not have Copilot at all.",
+      "status": "contradicted",
+      "source": "https://learn.microsoft.com/copilot/manage/manage-copilot-chat",
+      "quote": "To prevent access to the Copilot app for unlicensed users, including US government customers, don't deploy the Copilot app to these users.",
+      "severity": "blocker",
+      "fix": "Replace 'Removes or grants Copilot as a whole, not only Engage grounding' in both control notes with 'Assigns the Microsoft Copilot product licence, rather than an Engage-only entitlement.' Replace the After rollout licence-removal bullet with 'Removing a Microsoft Copilot licence changes licensed entitlement; it is not a block on all Copilot experiences.' Replace 'it decides whether a user has Copilot at all' with 'it controls Microsoft Copilot licence assignment'. Cite https://learn.microsoft.com/copilot/manage/manage-copilot-chat for the distinction between unlicensed access and blocking access."
+    },
+    {
+      "n": 24,
+      "where": "controls[1].ui and controls[1].api; Risk assessment; Governance controls; Open questions",
+      "type": "absence",
+      "claim": "No tenant or per-community UI or automation switch specifically excluding Engage content from Copilot grounding is documented.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Viva Engage content Copilot grounding exclude disable tenant community Microsoft Graph PowerShell policy. Opened Engage content, Feature Access Management and manage-access-policies; no grounding exclusion found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 25,
+      "where": "Cost and licensing: Meter",
+      "type": "absence",
+      "claim": "The Engage content page names no meter or charge for Engage grounding.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Viva Engage content Microsoft Copilot grounding meter charge pricing. Read the full Viva Engage content and Microsoft Copilot page, including Licensing requirements; it names the Copilot licence but no meter or charge.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 26,
+      "where": "Risk assessment: Security & identity",
+      "type": "role",
+      "claim": "Engage admins and verified admins can enable Private content mode to grant themselves temporary access to private communities.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/engage/manage-security-and-compliance/monitor-private-content",
+      "quote": "Private Content Mode allows verified admins and Engage admins to temporarily grant themselves access to private communities and private messages.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 27,
+      "where": "Risk assessment: Security & identity; Open questions",
+      "type": "absence",
+      "claim": "Microsoft does not state whether Private content mode widens Copilot grounding for the administrator.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Viva Engage \"Private content mode\" \"Copilot\" grounding. Opened Private content mode and Viva Engage content and Microsoft Copilot; neither describes how the mode affects grounding.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 28,
+      "where": "Risk assessment: Autonomy & actions",
+      "type": "absence",
+      "claim": "The content page describes grounding for answers and no actions Copilot takes in Engage as part of this feature.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Viva Engage Copilot private community grounding disable exclude community PowerShell Graph API private content mode sensitivity labels. Read the full Engage content page; it describes grounding, licences and permissions, not actions.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 29,
+      "where": "What's changing; Risk assessment: Change & support; Governance guidance; Open questions",
+      "type": "behaviour",
+      "claim": "The Engage Core licensing page still limits Copilot content to public Question posts, Answers and Storylines, unlike the content page and release notes.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/engage/manage-engage-licenses-microsoft-365",
+      "quote": "Engage content that appears in Workplace Search and in Copilot 365 is limited to Question posts from public communities, Engage's Answers feature, and Storylines.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 30,
+      "where": "Why it matters; Governance guidance: Before rollout; Governance controls",
+      "type": "role",
+      "claim": "Community admins can add and remove members in their own communities.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/engage/eac-key-admin-roles-permissions",
+      "quote": "Community admins only have permissions in their communities:\n- Add and remove members and community admins",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 31,
+      "where": "Governance controls",
+      "type": "role",
+      "claim": "Engage admins can assign community admins.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/engage/eac-key-admin-roles-permissions",
+      "quote": "Engage admins can assign community admins.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 32,
+      "where": "Governance controls",
+      "type": "behaviour",
+      "claim": "Viva Feature Access Management lists AI Summarization as its Viva Engage feature.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/feature-access-management",
+      "quote": "| | AI Summarization | Yes | Engage admin | Viva Engage |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 33,
+      "where": "Governance controls",
+      "type": "consistency",
+      "claim": "Licensing is the only documented governance lever.",
+      "status": "contradicted",
+      "source": "page",
+      "quote": "The licence row is the only documented lever\nThe documented levers an administrator has today are who holds a Microsoft 365 Copilot licence and who belongs to each private community.",
+      "severity": "blocker",
+      "fix": "Replace 'The licence row is the only documented lever, and it is blunt' with 'The licence row is a product-level entitlement control, not an Engage-only grounding switch'. Keep the following explanation of community membership."
+    },
+    {
+      "n": 34,
+      "where": "Governance guidance: Before rollout; Governance controls table",
+      "type": "consistency",
+      "claim": "The community membership control recommended in the governance checklist is represented in the controls table.",
+      "status": "contradicted",
+      "source": "page",
+      "quote": "ask their community admins to remove members who no longer need access\nThe table lists licence assignment and an undocumented grounding switch, but no community membership control.",
+      "severity": "minor",
+      "fix": "The Before rollout step recommending removal of unneeded community members has no corresponding row in the controls table. Record this checklist/table mismatch; no additional control row is requested in this correction."
+    }
+  ],
+  "precheck": {
+    "at": "2026-12-03T07:41:46.636Z",
+    "summary": {
+      "links": 10,
+      "unreachable": 0,
+      "uiPaths": 1,
+      "uiPathsWithMissingWords": 0,
+      "apiCalls": 1,
+      "apiCallsNotOnPage": 0,
+      "roadmapDrift": 0
+    },
+    "linkChecks": [
+      {
+        "url": "https://www.microsoft.com/microsoft-365/roadmap?id=515144",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/viva/engage/viva-engage-content-copilot",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoft-365/copilot/release-notes",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/viva/engage/manage-engage-licenses-microsoft-365",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/viva/feature-access-management",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/viva/engage/eac-key-admin-roles-permissions",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/viva/engage/manage-security-and-compliance/monitor-private-content",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoft-365/admin/manage/assign-licenses-to-users",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoft-365/enterprise/assign-licenses-to-user-accounts-with-microsoft-365-powershell",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/viva/engage/eac-key-admin-roles-permissions#community-administrator",
+        "ok": true,
+        "status": 200
+      }
+    ],
+    "controlChecks": [
+      {
+        "index": 0,
+        "side": "ui",
+        "governs": "Which users hold a Microsoft Copilot licence, and so get answers grounded in Engage content",
+        "docs": "https://learn.microsoft.com/microsoft-365/admin/manage/assign-licenses-to-users",
+        "reachable": true,
+        "segments": [
+          "Billing",
+          "Licenses",
+          "product",
+          "Assign licenses"
+        ],
+        "missing": []
+      },
+      {
+        "index": 0,
+        "side": "api",
+        "governs": "Which users hold a Microsoft Copilot licence, and so get answers grounded in Engage content",
+        "docs": "https://learn.microsoft.com/microsoft-365/enterprise/assign-licenses-to-user-accounts-with-microsoft-365-powershell",
+        "reachable": true,
+        "token": "Set-MgUserLicense",
+        "found": true
+      }
+    ],
+    "roadmapDrift": []
+  },
+  "history": []
+}

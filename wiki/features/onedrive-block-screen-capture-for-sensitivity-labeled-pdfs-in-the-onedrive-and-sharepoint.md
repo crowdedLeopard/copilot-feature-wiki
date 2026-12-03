@@ -92,15 +92,17 @@ changes:
     note: "Corrected the Purview portal path for the Copy (EXTRACT) label-permissions control to start from Edit label, as the Learn pages give it."
   - date: "2026-11-24"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 47 statements not yet confirmed"
+  - date: "2026-12-03"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 46 statements not yet confirmed"
 version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-11-24"
+  date: "2026-12-03"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 47
-  confirmed: 47
+  claims: 46
+  confirmed: 46
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -205,9 +207,8 @@ cost: Low. The only cost the sources show is admin and help desk time; no meter 
 impact: Medium. People who open label-protected PDFs without the Copy permission in the web viewer in Edge are the ones who notice; unlabelled files are outside the item's description.
 -->
 
-<!-- verifier-findings (2026-11-24, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-03, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] front matter: licensing.model and licensing.notes; Cost and licensing / licensing: The licensing model is included under the product's existing sensitivity-labelling entitlements. | Found: Feature | Microsoft 365 E5/A5/G5/E3/A3/G3/F1/F3/Business Premium ... Manual Sensitivity Labeling | Included | Fix: Keep model included. In licensing.notes and Cost and licensing, add: 'For example, the Microsoft Purview service description lists Manual Sensitivity Labeling as included with Microsoft 365 E3.' Keep the existing statement that no entitlement specific to this viewer behaviour is published. | Source: https://learn.microsoft.com/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description
-- [supported, minor] controls[0].ui; Governance controls table / admin-path: The printed Purview label-editing route reaches Choose permissions for the label's access control. | Found: on the Choose protection settings for the types of items you selected page, make sure you select Control access. ... On the Access control page ... Configure access control settings ... Assign permissions now ... Choose permissions | Fix: Complete controls[0].ui.path and the rendered row as: 'Solutions > Information Protection > Sensitivity labels > label > Edit label > Define the scope for this label > Files & other data assets > Choose protection settings for the types of items you selected > Control access > Access control > Configure access control settings > Assign permissions now > Assign permissions to specific users or groups > user or group > Choose permissions'. The omitted scope and protection-page names are documented at https://learn.microsoft.com/purview/create-sensitivity-labels and https://learn.microsoft.com/purview/encryption-sensitivity-labels; both are already cited. | Source: https://learn.microsoft.com/purview/encryption-sensitivity-labels
+- [supported, minor] controls[0].ui; Governance controls table / admin-path: The printed Purview route reaches the label's Choose permissions control. | Found: on the **Choose protection settings for the types of items you selected** page, make sure you select **Control access**. ... **Assign permissions now** ... ### Assign permissions to specific users or groups ... #### Choose permissions | Fix: Complete controls[0].ui.path and the rendered row as 'Solutions > Information Protection > Sensitivity labels > label > Edit label > Define the scope for this label > Files & other data assets > Choose protection settings for the types of items you selected > Control access > Access control > Configure access control settings > Assign permissions now > Assign permissions to specific users or groups > user or group > Choose permissions'. The omitted page headings and selection of users or groups are documented at https://learn.microsoft.com/purview/create-sensitivity-labels and https://learn.microsoft.com/purview/encryption-sensitivity-labels; both are already cited. The pre-check's missing Solutions and Edit label are present on the first of those pages. | Source: https://learn.microsoft.com/purview/encryption-sensitivity-labels
 -->

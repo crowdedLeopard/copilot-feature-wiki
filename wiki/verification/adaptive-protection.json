@@ -3,50 +3,44 @@
   "kind": "concept",
   "roadmapId": null,
   "title": "Adaptive Protection: how do insider risk levels switch DLP, retention and Conditional Access on for risky users?",
-  "status": "held",
+  "status": "verified-with-gaps",
   "date": "2026-12-03",
-  "version": 1,
+  "version": 2,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
-  "attempts": 1,
+  "attempts": 0,
   "standard": "8d9ea11d6387",
   "writerStandard": "09a7e0bf2292",
-  "verifierVerdict": "hold",
+  "verifierVerdict": "pass",
   "notes": [],
-  "hold": {
-    "reason": "failed",
-    "since": "2026-12-03",
-    "reasons": [
-      "3 blocking findings (claims 27, 67, 68)"
-    ]
-  },
+  "hold": null,
   "counts": {
-    "claims": 77,
-    "confirmed": 72,
-    "unconfirmed": 1,
-    "contradicted": 4,
-    "blocker": 3,
-    "major": 1,
-    "minor": 3
+    "claims": 91,
+    "confirmed": 91,
+    "unconfirmed": 0,
+    "contradicted": 0,
+    "blocker": 0,
+    "major": 0,
+    "minor": 1
   },
-  "summary": "Hold: Microsoft documents PowerShell for the DLP insider-risk condition, contrary to the table's automation gap. The DLP navigation skips the policy and rule configuration steps, and the statement that nothing happens without a DLP or Conditional Access policy overlooks automatic retention and risk-level assignment.",
+  "summary": "The documented risk levels, licensing statements, retention behaviour and automation calls are supported by Microsoft Learn. The DLP navigation stops at the policy list and could be made more explicit, but no blocking factual errors were found.",
   "claims": [
     {
       "n": 1,
       "where": "summary; What it is; Why it matters",
       "type": "behaviour",
-      "claim": "Adaptive Protection uses Insider Risk Management levels to dynamically scope DLP, Conditional Access and data lifecycle management protections.",
+      "claim": "Adaptive Protection assigns insider risk levels based on activity detected by Insider Risk Management.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/insider-risk-management-adaptive-protection",
-      "quote": "Adaptive protection dynamically assigns appropriate data loss prevention, data lifecycle management, and Conditional Access policies to users based on the insider risk levels defined and analyzed by the machine learning models in Insider Risk Management.",
+      "quote": "The Insider Risk Management policy starts looking for user activity matching your insider risk level conditions. If detected, the insider risk levels are assigned to users.",
       "severity": null,
       "fix": null
     },
     {
       "n": 2,
-      "where": "What it is: Levels",
+      "where": "summary; What it is: Levels",
       "type": "behaviour",
-      "claim": "The insider risk levels are Elevated, Moderate and Minor.",
+      "claim": "The three insider risk levels are Elevated, Moderate and Minor.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/insider-risk-management-adaptive-protection",
       "quote": "Insider risk levels (Elevated, Moderate, or Minor), as described in this article, measure risk determined by admin-defined conditions",
@@ -55,45 +49,45 @@
     },
     {
       "n": 3,
-      "where": "What it is: Levels",
-      "type": "behaviour",
-      "claim": "Insider risk levels differ from Low, Medium and High alert severity, which can be an input.",
+      "where": "summary; What it is; Why it matters",
+      "type": "applicability",
+      "claim": "DLP policies can apply controls to users selected by their Adaptive Protection insider risk level.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/purview/insider-risk-management-adaptive-protection",
-      "quote": "Insider risk levels in Adaptive Protection differ from alert severity levels\nAlert severity levels (Low, Medium, or High)\nwhether their activity generated a high-severity insider risk alert.",
+      "source": "https://learn.microsoft.com/purview/dlp-adaptive-protection-learn",
+      "quote": "These insider risk level profiles are defined in insider risk. You can select one, two or all three in a policy rule.",
       "severity": null,
       "fix": null
     },
     {
       "n": 4,
-      "where": "What it is: Levels",
-      "type": "behaviour",
-      "claim": "Alert-based levels are assigned when any one configured alert condition is met.",
+      "where": "summary; What it is; Why it matters",
+      "type": "applicability",
+      "claim": "Conditional Access policies can apply controls to users selected by their Adaptive Protection insider risk level.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/insider-risk-management-adaptive-protection",
-      "quote": "Conditions for alerts aren't additive. The insider risk level is assigned to a user if one of the conditions is met.",
+      "quote": "set the Insider risk condition to Yes, and then select an insider risk level (Elevated, Moderate, or Minor). This is the insider risk level that users must have in order for the policy to be enforced.",
       "severity": null,
       "fix": null
     },
     {
       "n": 5,
-      "where": "What it is: Levels",
-      "type": "behaviour",
-      "claim": "Activity-based levels require all configured activity conditions to be met.",
+      "where": "summary; What it is: Where the levels are used",
+      "type": "applicability",
+      "claim": "Data lifecycle management uses the Elevated insider risk level to preserve deleted content.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/insider-risk-management-adaptive-protection",
-      "quote": "Conditions for user activity are additive. The insider risk level is assigned to a user only if all the conditions are met.",
+      "quote": "Insider Risk Management detects Elevated risk level users and preserves their deleted data for 120 days by using an automatically created data lifecycle management retention label policy.",
       "severity": null,
       "fix": null
     },
     {
       "n": 6,
-      "where": "What it is: Levels",
+      "where": "What it is; Why it matters",
       "type": "behaviour",
-      "claim": "Built-in insider risk level definitions can be customised.",
+      "claim": "The DLP and Conditional Access policies applicable to a user change dynamically as the user's insider risk level changes.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/insider-risk-management-adaptive-protection",
-      "quote": "These insider risk levels have built-in insider risk level definitions, but you can customize these definitions as needed:",
+      "quote": "Data loss prevention and Conditional Access policy controls constantly adjust, so when a user's insider risk level changes, an appropriate policy dynamically applies to match the insider new risk level.",
       "severity": null,
       "fix": null
     },
@@ -101,10 +95,10 @@
       "n": 7,
       "where": "What it is: Levels",
       "type": "behaviour",
-      "claim": "Administrators select one or more Insider Risk Management policies as inputs.",
+      "claim": "Insider risk levels differ from Low, Medium and High alert severity, although alert severity can determine a risk level.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/insider-risk-management-adaptive-protection",
-      "quote": "Start by selecting the Insider Risk Management policy you want to use for Adaptive Protection. This policy can be the new policy you created in Step 1 or an existing policy or policies that you already configured.",
+      "quote": "Insider risk levels in Adaptive Protection differ from alert severity levels",
       "severity": null,
       "fix": null
     },
@@ -112,7 +106,51 @@
       "n": 8,
       "where": "What it is: Levels",
       "type": "behaviour",
-      "claim": "A user in scope of multiple policies receives the highest applicable level.",
+      "claim": "For levels based on alerts generated or confirmed for a user, meeting any one configured condition is sufficient.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/insider-risk-management-adaptive-protection",
+      "quote": "Conditions for alerts aren't additive. The insider risk level is assigned to a user if one of the conditions is met.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 9,
+      "where": "What it is: Levels",
+      "type": "behaviour",
+      "claim": "For levels based on specific user activity, all configured conditions must be met.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/insider-risk-management-adaptive-protection",
+      "quote": "Conditions for user activity are additive. The insider risk level is assigned to a user only if all the conditions are met.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 10,
+      "where": "What it is: Levels",
+      "type": "behaviour",
+      "claim": "Built-in insider risk level definitions can be customized.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/insider-risk-management-adaptive-protection",
+      "quote": "These insider risk levels have built-in insider risk level definitions, but you can customize these definitions as needed",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 11,
+      "where": "What it is: Levels; controls[2].governs; What to check",
+      "type": "behaviour",
+      "claim": "Administrators select one or more Insider Risk Management policies to feed Adaptive Protection levels.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/insider-risk-management-adaptive-protection",
+      "quote": "Start by selecting the Insider Risk Management policy you want to use for Adaptive Protection. This policy can be the new policy you created in Step 1 or an existing policy or policies that you already configured.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 12,
+      "where": "What it is: Levels",
+      "type": "behaviour",
+      "claim": "When a user is in scope of several policies, the highest level reached is assigned.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/insider-risk-management-adaptive-protection",
       "quote": "If a user is in scope for multiple policies and receives alerts of different severity levels, the user is assigned the highest severity level received.",
@@ -120,21 +158,65 @@
       "fix": null
     },
     {
-      "n": 9,
-      "where": "What it is: Levels, Past activity detection",
+      "n": 13,
+      "where": "What it is: Levels",
       "type": "behaviour",
-      "claim": "Past activity detection controls the lookback window, defaulting to seven days with a five-to-30-day range.",
+      "claim": "Past activity detection controls how far back Adaptive Protection examines activity.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/insider-risk-management-adaptive-protection",
-      "quote": "The default setting is 7 days, but you can choose between 5 and 30 days of previous activity to apply insider risk level conditions. This setting only applies to insider risk levels that are based on a user's daily activity and excludes insider risk levels based on alerts.",
-      "severity": "minor",
-      "fix": "Add to the Past activity detection sentence: 'This applies only to levels based on daily activity, not levels based on alerts.'"
+      "quote": "The Past activity detection setting determines how many days back Adaptive Protection examines to detect whether a user meets the conditions defined by any of the insider risk levels.",
+      "severity": null,
+      "fix": null
     },
     {
-      "n": 10,
-      "where": "What it is: Levels, Insider risk level timeframe",
+      "n": 14,
+      "where": "What it is: Levels",
+      "type": "default",
+      "claim": "Past activity detection defaults to seven days.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/insider-risk-management-adaptive-protection",
+      "quote": "The default setting is 7 days, but you can choose between 5 and 30 days of previous activity to apply insider risk level conditions.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 15,
+      "where": "What it is: Levels",
       "type": "behaviour",
-      "claim": "Insider risk level timeframe controls automatic reset, defaulting to seven days with a five-to-30-day range.",
+      "claim": "Past activity detection can be set between five and 30 days.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/insider-risk-management-adaptive-protection",
+      "quote": "you can choose between 5 and 30 days of previous activity to apply insider risk level conditions.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 16,
+      "where": "What it is: Levels",
+      "type": "applicability",
+      "claim": "Past activity detection applies to levels based on daily activity and excludes levels based on alerts.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/insider-risk-management-adaptive-protection",
+      "quote": "This setting only applies to insider risk levels that are based on a user's daily activity and excludes insider risk levels based on alerts.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 17,
+      "where": "What it is: Levels",
+      "type": "behaviour",
+      "claim": "Insider risk level timeframe determines how long an assigned level lasts before automatic reset.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/insider-risk-management-adaptive-protection",
+      "quote": "The Insider risk level timeframe setting determines how long an insider risk level remains assigned to a user before it's automatically reset.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 18,
+      "where": "What it is: Levels",
+      "type": "default",
+      "claim": "Insider risk level timeframe defaults to seven days.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/insider-risk-management-adaptive-protection",
       "quote": "The default setting is 7 days, but you can choose between 5 and 30 days before resetting the insider risk level for a user.",
@@ -142,21 +224,43 @@
       "fix": null
     },
     {
-      "n": 11,
-      "where": "What it is: Levels, automatic expiration",
+      "n": 19,
+      "where": "What it is: Levels",
       "type": "behaviour",
-      "claim": "When automatic expiration is enabled, dismissing the associated alert or closing the associated case expires the user's level.",
+      "claim": "Insider risk level timeframe can be set between five and 30 days.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/insider-risk-management-adaptive-protection",
-      "quote": "When you enable the automatic expiration option (enabled by default), Adaptive Protection risk levels for a user automatically expire when the associated alert for a user is dismissed or the associated case for the user is closed.",
+      "quote": "you can choose between 5 and 30 days before resetting the insider risk level for a user.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 12,
-      "where": "What it is: Levels, automatic expiration",
+      "n": 20,
+      "where": "What it is: Levels",
+      "type": "behaviour",
+      "claim": "With automatic expiration enabled, dismissing the associated alert expires a user's level.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/insider-risk-management-adaptive-protection",
+      "quote": "Adaptive Protection risk levels for a user automatically expire when the associated alert for a user is dismissed or the associated case for the user is closed.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 21,
+      "where": "What it is: Levels",
+      "type": "behaviour",
+      "claim": "With automatic expiration enabled, closing the associated case expires a user's level.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/insider-risk-management-adaptive-protection",
+      "quote": "Adaptive Protection risk levels for a user automatically expire when the associated alert for a user is dismissed or the associated case for the user is closed.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 22,
+      "where": "What it is: Levels",
       "type": "default",
-      "claim": "Automatic expiration is enabled by default.",
+      "claim": "Automatic risk level expiration is enabled by default.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/insider-risk-management-adaptive-protection",
       "quote": "When you enable the automatic expiration option (enabled by default)",
@@ -164,10 +268,10 @@
       "fix": null
     },
     {
-      "n": 13,
+      "n": 23,
       "where": "What it is: Where the levels are used; controls[4].note; What to check",
-      "type": "behaviour",
-      "claim": "DLP provides the condition Insider risk level for Adaptive Protection is.",
+      "type": "admin-path",
+      "claim": "The DLP rule condition is named Insider risk level for Adaptive Protection is.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/dlp-adaptive-protection-learn",
       "quote": "Just select the Insider risk level for Adaptive Protection is condition and the insider risk level profiles that you want",
@@ -175,7 +279,7 @@
       "fix": null
     },
     {
-      "n": 14,
+      "n": 24,
       "where": "What it is: Where the levels are used; Risks and limits: DLP reach; controls[4].note",
       "type": "applicability",
       "claim": "Adaptive Protection in DLP supports only Exchange, Teams and devices.",
@@ -186,8 +290,19 @@
       "fix": null
     },
     {
-      "n": 15,
-      "where": "What it is: Where the levels are used; Risks and limits; controls[5].note",
+      "n": 25,
+      "where": "What it is: Where the levels are used; What to check",
+      "type": "admin-path",
+      "claim": "The Conditional Access condition is named Insider risk.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/entra/identity/conditional-access/how-to-policy-insider-risk",
+      "quote": "Under Conditions > Insider risk, set Configure to Yes.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 26,
+      "where": "What it is: Where the levels are used; Risks and limits; controls[5].note; Open questions",
       "type": "availability",
       "claim": "The Conditional Access integration is in preview.",
       "status": "supported",
@@ -197,8 +312,8 @@
       "fix": null
     },
     {
-      "n": 16,
-      "where": "What it is: Where the levels are used; Risks and limits; controls[6].note",
+      "n": 27,
+      "where": "What it is: Where the levels are used; Risks and limits; controls[6].note; Open questions",
       "type": "availability",
       "claim": "The data lifecycle management integration is in preview.",
       "status": "supported",
@@ -208,19 +323,30 @@
       "fix": null
     },
     {
-      "n": 17,
+      "n": 28,
       "where": "What it is: Where the levels are used; controls[6].governs",
-      "type": "behaviour",
-      "claim": "Content deleted by Elevated users in SharePoint, OneDrive or Exchange Online is preserved for 120 days.",
+      "type": "applicability",
+      "claim": "Preservation covers unlabeled content deleted by Elevated-level users in SharePoint, OneDrive and Exchange Online.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/purview/insider-risk-management-adaptive-protection",
-      "quote": "When a risky user deletes any content from SharePoint, OneDrive, or Exchange Online, the contents are automatically preserved for 120 days.",
-      "severity": "minor",
-      "fix": "Narrow 'Content deleted' to 'Unlabeled content deleted' in the engine table, and 'content deleted' to 'unlabeled content deleted' in controls[6].governs and its rendered row. The also-cited https://learn.microsoft.com/purview/retention qualifies the broader Adaptive Protection overview: labels are applied to 'unlabeled content'."
+      "source": "https://learn.microsoft.com/purview/retention",
+      "quote": "retention labels are automatically applied to unlabeled content if it's deleted by users who have been identified as an elevated risk. If these users delete content from SharePoint, OneDrive, or Exchange, a retention label is automatically applied",
+      "severity": null,
+      "fix": null
     },
     {
-      "n": 18,
-      "where": "What it is: Quick setup",
+      "n": 29,
+      "where": "What it is: Where the levels are used; Risks and limits: Retention is fixed; controls[6]; What to check",
+      "type": "behaviour",
+      "claim": "Adaptive Protection preserves this deleted content for 120 days.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/retention",
+      "quote": "a retention label is automatically applied to that content to retain it for 120 days.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 30,
+      "where": "What it is: Quick setup; controls[1].governs",
       "type": "behaviour",
       "claim": "Quick setup creates an Insider Risk Management policy.",
       "status": "supported",
@@ -230,18 +356,18 @@
       "fix": null
     },
     {
-      "n": 19,
+      "n": 31,
       "where": "What it is: Quick setup",
       "type": "behaviour",
       "claim": "Quick setup configures insider risk level definitions.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/insider-risk-management-adaptive-protection",
-      "quote": "Elevated risk level: Users must have at least three high severity exfiltration sequences",
+      "quote": "Adaptive protection insider risk levels",
       "severity": null,
       "fix": null
     },
     {
-      "n": 20,
+      "n": 32,
       "where": "What it is: Quick setup; controls[1].governs",
       "type": "behaviour",
       "claim": "Quick setup creates two DLP policies.",
@@ -252,10 +378,10 @@
       "fix": null
     },
     {
-      "n": 21,
+      "n": 33,
       "where": "What it is: Quick setup; Why it matters; controls[1].note",
       "type": "default",
-      "claim": "Quick setup DLP policies start in test mode and do not enforce blocking until enabled.",
+      "claim": "Quick setup DLP policies initially run in test mode without blocking users.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/insider-risk-management-adaptive-protection",
       "quote": "Policy starts in test mode (audit only)",
@@ -263,7 +389,7 @@
       "fix": null
     },
     {
-      "n": 22,
+      "n": 34,
       "where": "What it is: Quick setup; controls[1].governs",
       "type": "behaviour",
       "claim": "Quick setup creates a Conditional Access policy.",
@@ -274,10 +400,10 @@
       "fix": null
     },
     {
-      "n": 23,
+      "n": 35,
       "where": "What it is: Quick setup; Why it matters; controls[1].note",
       "type": "default",
-      "claim": "The quick setup Conditional Access policy starts report-only and does not block users until enabled.",
+      "claim": "The quick setup Conditional Access policy starts in report-only mode and does not block users until enabled for enforcement.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/insider-risk-management-adaptive-protection",
       "quote": "New Conditional Access policy (created in Report-only mode so users won't be blocked)",
@@ -285,10 +411,10 @@
       "fix": null
     },
     {
-      "n": 24,
-      "where": "What it is: Quick setup; Why it matters",
+      "n": 36,
+      "where": "What it is: Quick setup; Why it matters; controls[1].governs",
       "type": "default",
-      "claim": "Quick setup automatically creates and applies the retention policy when Adaptive Protection is first turned on.",
+      "claim": "Quick setup automatically creates and applies the retention policy when Adaptive Protection is enabled for the first time.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/insider-risk-management-adaptive-protection",
       "quote": "If you haven't already turned on Adaptive Protection, the policy is automatically created and applied when you turn on Adaptive Protection.",
@@ -296,7 +422,7 @@
       "fix": null
     },
     {
-      "n": 25,
+      "n": 37,
       "where": "What it is: Custom setup",
       "type": "behaviour",
       "claim": "Custom setup uses policies administrators configure.",
@@ -307,32 +433,21 @@
       "fix": null
     },
     {
-      "n": 26,
+      "n": 38,
       "where": "Why it matters",
       "type": "behaviour",
-      "claim": "DLP can block sharing for users at a configured insider risk level.",
+      "claim": "Adaptive Protection device DLP policies can block copying for risky users.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/purview/insider-risk-management-adaptive-protection",
-      "quote": "Block users with the Elevated risk level from saving or sharing sensitive data to minimize the impact of potential data incidents.",
+      "source": "https://learn.microsoft.com/purview/dlp-adaptive-protection-learn",
+      "quote": "Copy to removable USB device – Block",
       "severity": null,
       "fix": null
     },
     {
-      "n": 27,
-      "where": "Why it matters: It does nothing until",
-      "type": "default",
-      "claim": "Adaptive Protection does nothing until it is turned on and a DLP or Conditional Access policy uses the level.",
-      "status": "contradicted",
-      "source": "https://learn.microsoft.com/purview/insider-risk-management-adaptive-protection",
-      "quote": "The Insider Risk Management policy starts looking for user activity matching your insider risk level conditions. If detected, the insider risk levels are assigned to users.",
-      "severity": "blocker",
-      "fix": "Replace the sentence with: 'Once enabled, Adaptive Protection assigns insider risk levels; DLP and Conditional Access enforce protections through policies configured to use those levels.' Keep the following explanation of automatically applied retention, which is another effect of enabling quick setup."
-    },
-    {
-      "n": 28,
-      "where": "Cost and licensing",
+      "n": 39,
+      "where": "Cost and licensing; Open questions",
       "type": "licensing",
-      "claim": "The Adaptive Protection article refers licensing questions to the Microsoft subscription comparison rather than listing plans.",
+      "claim": "The Adaptive Protection documentation refers readers to the Microsoft 365, Office 365, Enterprise Mobility + Security and Windows 11 subscription comparison for licensing.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/insider-risk-management-adaptive-protection",
       "quote": "To learn about licensing requirements for using Adaptive Protection with data loss prevention, data lifecycle management, and Conditional Access, see Microsoft 365, Office 365, Enterprise Mobility + Security, and Windows 11 Subscriptions.",
@@ -340,21 +455,21 @@
       "fix": null
     },
     {
-      "n": 29,
-      "where": "Cost and licensing: Insider Risk Management plans",
+      "n": 40,
+      "where": "Cost and licensing",
       "type": "licensing",
       "claim": "Insider Risk Management is included in Microsoft 365 E5/A5/G5, Microsoft Purview Suite/EDU/GOV/FLW, Microsoft Defender + Purview Suite FLW and Microsoft 365 E5/A5/F5/G5 Insider Risk Management.",
       "status": "supported",
       "source": "https://learn.microsoft.com/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description",
-      "quote": "| Feature | Microsoft 365 E5/A5/G5, Microsoft Purview Suite/EDU/GOV/FLW and Microsoft Defender + Purview Suite FLW, and Microsoft 365 E5/A5/F5/G5 Insider Risk Management |\n| --- | --- |\n| Insider Risk Management | Included |",
+      "quote": "Microsoft 365 E5/A5/G5, Microsoft Purview Suite/EDU/GOV/FLW and Microsoft Defender + Purview Suite FLW, and Microsoft 365 E5/A5/F5/G5 Insider Risk Management | Insider Risk Management | Included",
       "severity": null,
       "fix": null
     },
     {
-      "n": 30,
-      "where": "Cost and licensing: Entra recommendation",
+      "n": 41,
+      "where": "Cost and licensing",
       "type": "licensing",
-      "claim": "The Entra recommendation for the Insider Risk Conditional Access feature states that Microsoft Entra ID P2 licences are required.",
+      "claim": "The Entra recommendation for using the Insider Risk condition states that Microsoft Entra ID P2 licenses are required.",
       "status": "supported",
       "source": "https://learn.microsoft.com/entra/identity/monitoring-health/recommendation-insider-risk-condition",
       "quote": "Using this feature requires Microsoft Entra ID P2 licenses.",
@@ -362,21 +477,21 @@
       "fix": null
     },
     {
-      "n": 31,
-      "where": "Cost and licensing: No meter of its own",
+      "n": 42,
+      "where": "Cost and licensing",
       "type": "absence",
-      "claim": "Microsoft documents no separate Adaptive Protection meter.",
+      "claim": "No meter specific to Adaptive Protection is documented.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: '\"Adaptive Protection\" \"meter\" licensing'; opened Adaptive Protection, the Purview service description and https://learn.microsoft.com/purview/purview-billing-models. Billing documents Insider Risk Management indicators but no separate Adaptive Protection meter.",
+      "quote": "Searched: Adaptive protection pricing consumption billing meter license. Opened the Adaptive Protection article and Microsoft Purview service description; neither documents an Adaptive Protection-specific meter.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 32,
+      "n": 43,
       "where": "Risks and limits: Delays; controls[0].note",
       "type": "behaviour",
-      "claim": "Levels and protective actions can take up to 36 hours after enablement.",
+      "claim": "After enabling Adaptive Protection, risk levels and downstream actions can take up to 36 hours to appear.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/insider-risk-management-adaptive-protection",
       "quote": "It might take up to 36 hours before you can expect to see Adaptive Protection insider risk levels and data loss prevention, data lifecycle management, and Conditional Access actions applied to applicable user activities.",
@@ -384,10 +499,10 @@
       "fix": null
     },
     {
-      "n": 33,
+      "n": 44,
       "where": "Risks and limits: Delays",
       "type": "behaviour",
-      "claim": "Quick setup can take up to 72 hours.",
+      "claim": "Quick setup can take up to 72 hours to complete.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/insider-risk-management-adaptive-protection",
       "quote": "After you start the quick setup process, it can take up to 72 hours before the following items are completed:",
@@ -395,10 +510,10 @@
       "fix": null
     },
     {
-      "n": 34,
+      "n": 45,
       "where": "Risks and limits: Delays",
       "type": "behaviour",
-      "claim": "Disabling Adaptive Protection before setup completes can cause policy errors.",
+      "claim": "Disabling Adaptive Protection before setup completes might cause policy errors.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/insider-risk-management-adaptive-protection",
       "quote": "Disabling Adaptive Protection before the setup process completes might lead to policy errors.",
@@ -406,10 +521,10 @@
       "fix": null
     },
     {
-      "n": 35,
-      "where": "Risks and limits: Turning it off",
+      "n": 46,
+      "where": "Risks and limits: Turning it off resets every level",
       "type": "behaviour",
-      "claim": "Turning off Adaptive Protection resets all existing user insider risk levels.",
+      "claim": "Disabling Adaptive Protection resets all existing user insider risk levels.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/insider-risk-management-adaptive-protection",
       "quote": "All existing insider risk levels for users are reset.",
@@ -417,10 +532,10 @@
       "fix": null
     },
     {
-      "n": 36,
-      "where": "Risks and limits: Turning it off",
+      "n": 47,
+      "where": "Risks and limits: Turning it off resets every level",
       "type": "behaviour",
-      "claim": "Stopping assignment and resetting levels can take up to six hours after disabling Adaptive Protection.",
+      "claim": "Stopping risk assignment and resetting levels after disabling Adaptive Protection can take up to six hours.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/insider-risk-management-adaptive-protection",
       "quote": "After turning off Adaptive Protection, it might take up to six hours to stop assigning insider risk levels to user activity and reset them all.",
@@ -428,10 +543,10 @@
       "fix": null
     },
     {
-      "n": 37,
-      "where": "Risks and limits: Turning it off",
+      "n": 48,
+      "where": "Risks and limits: Turning it off resets every level",
       "type": "behaviour",
-      "claim": "Disabling Adaptive Protection does not automatically delete the Insider Risk Management, DLP, retention or Conditional Access policies.",
+      "claim": "Disabling the Adaptive Protection tenant switch does not automatically delete the Insider Risk Management, DLP, data lifecycle management or Conditional Access policies.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/insider-risk-management-adaptive-protection",
       "quote": "The Insider Risk Management, data loss prevention, data lifecycle management, and Conditional Access policies aren't automatically deleted.",
@@ -439,10 +554,10 @@
       "fix": null
     },
     {
-      "n": 38,
+      "n": 49,
       "where": "Risks and limits: DLP reach",
       "type": "applicability",
-      "claim": "Device protection requires Advanced classification scanning and protection, or the File Type is condition when configuring the policy manually.",
+      "claim": "On devices, Adaptive Protection requires Advanced classification scanning and protection or a File Type is condition.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/dlp-adaptive-protection-learn",
       "quote": "For Adaptive Protection to work on Devices, you must either enable Advanced classification scanning and protection or if you are manually creating the Adaptive Protection policy, select the File Type is condition.",
@@ -450,10 +565,10 @@
       "fix": null
     },
     {
-      "n": 39,
+      "n": 50,
       "where": "Risks and limits: DLP reach",
       "type": "behaviour",
-      "claim": "When a default Adaptive Protection device policy and an independent device DLP policy target the same user, only the most restrictive policy's actions apply.",
+      "claim": "Where default Adaptive Protection device DLP and independent device DLP policies target the same user, only the most restrictive policy's actions apply.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/dlp-adaptive-protection-learn",
       "quote": "If a user is targeted by a default Adaptive Protection Device DLP policy and is targeted by an independent Device DLP policy, only the actions of the most restrictive policy will be applied.",
@@ -461,10 +576,10 @@
       "fix": null
     },
     {
-      "n": 40,
-      "where": "Risks and limits: Pseudonymisation",
+      "n": 51,
+      "where": "Risks and limits: Pseudonymisation does not travel",
       "type": "behaviour",
-      "claim": "Conditional Access does not anonymise names even when Insider Risk Management's anonymisation setting is enabled.",
+      "claim": "Conditional Access displays real user names even when Insider Risk Management anonymization is enabled.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/insider-risk-management-adaptive-protection",
       "quote": "For Conditional Access policies, user names aren't anonymized even if the Show anonymized versions of usernames setting is selected.",
@@ -472,10 +587,10 @@
       "fix": null
     },
     {
-      "n": 41,
-      "where": "Risks and limits: Pseudonymisation",
+      "n": 52,
+      "where": "Risks and limits: Pseudonymisation does not travel",
       "type": "behaviour",
-      "claim": "Actual names appear in related DLP alerts and activity explorer.",
+      "claim": "Actual user names appear in related DLP alerts and activity explorer.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/insider-risk-management-adaptive-protection",
       "quote": "Actual usernames appear in related data loss prevention alerts and the activity explorer.",
@@ -483,7 +598,7 @@
       "fix": null
     },
     {
-      "n": 42,
+      "n": 53,
       "where": "Risks and limits: Retention is fixed",
       "type": "behaviour",
       "claim": "The 120-day retention period cannot be changed.",
@@ -494,10 +609,10 @@
       "fix": null
     },
     {
-      "n": 43,
+      "n": 54,
       "where": "Risks and limits: Retention is fixed",
       "type": "behaviour",
-      "claim": "Different retention policies cannot be assigned by risk level or location.",
+      "claim": "Administrators cannot assign different preservation policies for different risk levels.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/retention",
       "quote": "you can't change the retention period or assign different policies based on the different risk levels, or for different locations.",
@@ -505,10 +620,21 @@
       "fix": null
     },
     {
-      "n": 44,
+      "n": 55,
       "where": "Risks and limits: Retention is fixed",
       "type": "behaviour",
-      "claim": "The Adaptive Protection retention label and auto-labeling policy are not visible in the Purview portal.",
+      "claim": "Administrators cannot assign different preservation policies for different locations.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/retention",
+      "quote": "you can't change the retention period or assign different policies based on the different risk levels, or for different locations.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 56,
+      "where": "Risks and limits: Retention is fixed",
+      "type": "behaviour",
+      "claim": "The Adaptive Protection retention label is not visible in the Microsoft Purview portal.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/retention",
       "quote": "The single retention label and auto-labeling retention policy for your tenant aren't visible in the Microsoft Purview portal.",
@@ -516,18 +642,29 @@
       "fix": null
     },
     {
-      "n": 45,
+      "n": 57,
       "where": "Risks and limits: Retention is fixed",
       "type": "behaviour",
-      "claim": "Restoring preserved content requires Microsoft support.",
-      "status": "unsupported",
-      "source": null,
-      "quote": "Searched: '\"Adaptive Protection\" \"restore\" \"content\"' and '\"Adaptive Protection\" \"restore\" \"support\" content'; opened Adaptive Protection and retention. The overview says admins 'can contact Microsoft support', not that support is the only restoration route.",
-      "severity": "major",
-      "fix": "Replace 'Restoring preserved content requires Microsoft support.' with 'Administrators can contact Microsoft support to restore preserved content.' This is the documented wording at https://learn.microsoft.com/purview/insider-risk-management-adaptive-protection."
+      "claim": "The Adaptive Protection auto-labeling retention policy is not visible in the Microsoft Purview portal.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/retention",
+      "quote": "The single retention label and auto-labeling retention policy for your tenant aren't visible in the Microsoft Purview portal.",
+      "severity": null,
+      "fix": null
     },
     {
-      "n": 46,
+      "n": 58,
+      "where": "Risks and limits: Retention is fixed",
+      "type": "behaviour",
+      "claim": "Administrators can contact Microsoft support to restore preserved content.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/insider-risk-management-adaptive-protection",
+      "quote": "Admins can contact Microsoft support to restore any preserved content.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 59,
       "where": "Risks and limits: Retention is fixed; controls[6].note",
       "type": "behaviour",
       "claim": "Turning off Adaptive protection in Data Lifecycle Management deletes its policy.",
@@ -538,10 +675,21 @@
       "fix": null
     },
     {
-      "n": 47,
+      "n": 60,
       "where": "Risks and limits: Retention is fixed; controls[6].note",
       "type": "behaviour",
-      "claim": "Turning off the data lifecycle management setting removes the applied labels, making items eligible for permanent deletion.",
+      "claim": "Turning off the data lifecycle management setting removes the retention labels it applied.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/retention",
+      "quote": "Any retention labels that were applied as a result of Adaptive Protection are removed",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 61,
+      "where": "Risks and limits: Retention is fixed",
+      "type": "behaviour",
+      "claim": "Removing these retention labels makes the items eligible for permanent deletion.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/retention",
       "quote": "Any retention labels that were applied as a result of Adaptive Protection are removed so that the items can then become eligible for permanent deletion.",
@@ -549,10 +697,10 @@
       "fix": null
     },
     {
-      "n": 48,
+      "n": 62,
       "where": "Risks and limits: Scoped admins; controls[1].note",
       "type": "role",
-      "claim": "Scoped Purview administrators cannot turn on quick setup.",
+      "claim": "Scoped Microsoft Purview administrators cannot turn on quick setup.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/insider-risk-management-adaptive-protection",
       "quote": "If you're already a scoped admin for Microsoft Purview, you can't turn on quick setup.",
@@ -560,10 +708,10 @@
       "fix": null
     },
     {
-      "n": 49,
+      "n": 63,
       "where": "Risks and limits: US Government clouds",
       "type": "availability",
-      "claim": "Insider Risk Management is not currently available for US Government cloud programs.",
+      "claim": "The Adaptive Protection documentation says Insider Risk Management is not available for US Government cloud programs.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/insider-risk-management-adaptive-protection",
       "quote": "Insider Risk Management is available for commercial clouds but isn't available for US Government cloud programs at this time.",
@@ -571,54 +719,208 @@
       "fix": null
     },
     {
-      "n": 50,
-      "where": "Governance controls: permissions; controls[0].note",
-      "type": "role",
-      "claim": "Configuring Adaptive Protection requires Insider Risk Management or Insider Risk Management Admins.",
+      "n": 64,
+      "where": "controls[0].ui; Governance controls table",
+      "type": "admin-path",
+      "claim": "The tenant switch is in Microsoft Purview portal > Insider Risk Management > Adaptive protection > Adaptive Protection settings > Adaptive Protection.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/insider-risk-management-adaptive-protection",
-      "quote": "| Configure Adaptive Protection and update settings | Insider Risk Management or Insider Risk Management Admins |",
+      "quote": "To enable Adaptive Protection, select the Adaptive Protection settings tab, and then turn Adaptive Protection to On.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 51,
-      "where": "Governance controls: permissions; Open questions: agents",
-      "type": "role",
-      "claim": "Viewing users' or agents' assigned levels requires Insider Risk Management, Insider Risk Management Analysts or Insider Risk Management Investigators.",
+      "n": 65,
+      "where": "controls[0].api; Governance controls notes; Open questions",
+      "type": "absence",
+      "claim": "No PowerShell or Graph operation is documented for the Adaptive Protection tenant switch.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/purview/insider-risk-management-adaptive-protection",
-      "quote": "| View details on users' or agents' assigned insider risk levels | Insider Risk Management, Insider Risk Management Analysts, or Insider Risk Management Investigators |",
+      "source": null,
+      "quote": "Searched: \"Adaptive Protection\" \"PowerShell\" \"settings\"; Adaptive Protection tenant settings enable disable quick setup PowerShell Graph API insider risk levels edit expire user. Opened the Adaptive Protection article and searched Learn; only the portal switch was documented.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 52,
-      "where": "Governance controls: permissions; controls[4].note",
-      "type": "role",
-      "claim": "The Adaptive Protection permissions table lists Compliance Administrator, Compliance Data Administrator, DLP Compliance Management or Global Administrator for DLP policy management.",
+      "n": 66,
+      "where": "controls[1].ui; Governance controls table",
+      "type": "admin-path",
+      "claim": "Quick setup is at Microsoft Purview portal > Insider Risk Management > Adaptive protection > Dashboard > Quick setup.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/insider-risk-management-adaptive-protection",
-      "quote": "| Create and manage data loss prevention policies with the Adaptive Protection condition | One of the following: Compliance Administrator, Compliance Data Administrator, DLP Compliance Management, Global Administrator |",
+      "quote": "You can also start the quick setup process by going to Insider Risk Management > Adaptive protection > Dashboard > Quick setup.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 53,
-      "where": "Governance controls: permissions; controls[5].note",
-      "type": "role",
-      "claim": "Conditional Access policies can be managed by Global Administrator, Conditional Access Administrator or Security Administrator.",
+      "n": 67,
+      "where": "controls[1].api; Governance controls table",
+      "type": "absence",
+      "claim": "An API or PowerShell operation for Adaptive Protection quick setup is not documented.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/purview/insider-risk-management-adaptive-protection",
-      "quote": "| Create and manage Conditional Access policies with the Adaptive Protection condition | One of the following: Global administrator, Conditional Access Administrator, Security Administrator |",
+      "source": null,
+      "quote": "Searched: \"Adaptive Protection\" \"PowerShell\" \"quick setup\"; Adaptive Protection tenant settings enable disable quick setup PowerShell Graph API insider risk levels edit expire user. Read Learn results and the Adaptive Protection quick setup instructions; no automation operation was found.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 54,
-      "where": "Governance controls: permissions",
+      "n": 68,
+      "where": "controls[2].ui; Governance controls table",
+      "type": "admin-path",
+      "claim": "Level definitions are edited at Microsoft Purview portal > Insider Risk Management > Adaptive protection > Insider risk levels > Edit > Custom insider risk level > Insider risk level based on.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/insider-risk-management-adaptive-protection",
+      "quote": "On the Insider risk levels page, select Edit for the insider risk level you want to customize (Elevated, Moderate, or Minor). On the Custom insider risk level pane, select an option in the Insider risk level based on section",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 69,
+      "where": "controls[2].api; Governance controls notes; Open questions",
+      "type": "absence",
+      "claim": "An API or PowerShell operation for configuring Adaptive Protection level definitions is not documented.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Adaptive Protection tenant settings enable disable quick setup PowerShell Graph API insider risk levels edit expire user; \"Adaptive Protection\" \"PowerShell\" \"settings\". Read Adaptive Protection level configuration and Learn results; no operation to edit definitions was found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 70,
+      "where": "controls[3].ui; Governance controls table",
+      "type": "admin-path",
+      "claim": "A user's level is manually reset at Microsoft Purview portal > Insider Risk Management > Adaptive protection > Users assigned insider risk levels > select the user > Expire.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/insider-risk-management-adaptive-protection",
+      "quote": "The Users assigned insider risk levels tab shows users assigned an insider risk level in Adaptive Protection. To manually reset the insider risk level for a user, select the user, then select Expire.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 71,
+      "where": "controls[3].api; Governance controls table",
+      "type": "absence",
+      "claim": "An API or PowerShell operation to expire a user's Adaptive Protection insider risk level is not documented.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Adaptive Protection\" \"Graph\" \"expire\" \"risk\"; Adaptive Protection tenant settings enable disable quick setup PowerShell Graph API insider risk levels edit expire user. Read Learn results and the Adaptive Protection user-management instructions; no expiry operation was found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 72,
+      "where": "controls[4].ui; Governance controls table",
+      "type": "admin-path",
+      "claim": "DLP policies using insider risk levels can be reached through Microsoft Purview portal > Data loss prevention > Policies.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/dlp-create-policy-cc-email",
+      "quote": "Open the Data loss prevention solution and go to Policies > + Create policy.",
+      "severity": "minor",
+      "fix": "Extend the existing-policy route to 'Data loss prevention > Policies > policy', retaining the note to configure the rule with 'Insider risk level for Adaptive Protection is'. The cited Adaptive Protection article explicitly directs administrators to select the policy to update: https://learn.microsoft.com/purview/insider-risk-management-adaptive-protection#configure-adaptive-protection."
+    },
+    {
+      "n": 73,
+      "where": "controls[4].api; controls[4].note; Governance controls table",
+      "type": "command",
+      "claim": "Security & Compliance PowerShell supports Set-DlpComplianceRule -Identity <rule> -SharedByIRMUserRisk <risk-level-GUIDs>, using the reference's Elevated, Moderate and Minor GUIDs.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/set-dlpcompliancerule?view=exchange-ps",
+      "quote": "FCB9FA93-6269-4ACF-A756-832E79B36A2A (Elevated Risk Level)\n797C4446-5C73-484F-8E58-0CCA08D6DF6C (Moderate Risk Level)\n75A4318B-94A2-4323-BA42-2CA6DB29AAFE (Minor Risk Level)",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 74,
+      "where": "controls[5].ui; Governance controls table",
+      "type": "admin-path",
+      "claim": "The Conditional Access insider risk condition is configured at Microsoft Entra admin center > Entra ID > Conditional Access > Policies > New policy > Conditions > Insider risk > Configure: Yes.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/entra/identity/conditional-access/how-to-policy-insider-risk",
+      "quote": "Browse to Entra ID > Conditional Access > Policies. Select New policy. Under Conditions > Insider risk, set Configure to Yes.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 75,
+      "where": "controls[5].api; controls[5].note; Governance controls table",
+      "type": "command",
+      "claim": "PATCH https://graph.microsoft.com/v1.0/identity/conditionalAccess/policies/{id} updates Conditional Access policies.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/api/conditionalaccesspolicy-update?view=graph-rest-1.0",
+      "quote": "PATCH https://graph.microsoft.com/v1.0/identity/conditionalAccess/policies/{id}",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 76,
+      "where": "controls[6].ui; Governance controls table; What to check",
+      "type": "admin-path",
+      "claim": "The preservation switch is at Microsoft Purview portal > Solutions > Settings > Solution settings > Data lifecycle management > Adaptive protection > Adaptive protection in Data Lifecycle Management.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/retention",
+      "quote": "Sign in to the Microsoft Purview portal > Solutions > Settings > Solution settings > Data lifecycle management > Adaptive protection. For Adaptive protection in Data Lifecycle Management, turn the setting off",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 77,
+      "where": "controls[6].api; Governance controls table",
+      "type": "absence",
+      "claim": "An API or PowerShell equivalent for the Adaptive protection in Data Lifecycle Management switch is not documented.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Adaptive protection Data Lifecycle Management retention auto labeling policy enable disable PowerShell API; \"Adaptive Protection\" \"retention\" \"Set-RetentionCompliancePolicy\". Read retention, Adaptive Protection and retention-cmdlet search excerpts; no equivalent switch was documented.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 78,
+      "where": "controls[0].note; Governance controls notes",
+      "type": "role",
+      "claim": "Configuring Adaptive Protection requires the Insider Risk Management or Insider Risk Management Admins role group.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/insider-risk-management-adaptive-protection",
+      "quote": "Configure Adaptive Protection and update settings | Insider Risk Management or Insider Risk Management Admins",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 79,
+      "where": "Governance controls notes",
+      "type": "role",
+      "claim": "Viewing assigned users' or agents' levels requires Insider Risk Management, Insider Risk Management Analysts or Insider Risk Management Investigators.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/insider-risk-management-adaptive-protection",
+      "quote": "View details on users' or agents' assigned insider risk levels | Insider Risk Management, Insider Risk Management Analysts, or Insider Risk Management Investigators",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 80,
+      "where": "Governance controls notes",
+      "type": "role",
+      "claim": "Creating and managing Adaptive Protection DLP policies requires Compliance Administrator, Compliance Data Administrator, DLP Compliance Management or Global Administrator.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/insider-risk-management-adaptive-protection",
+      "quote": "Create and manage data loss prevention policies with the Adaptive Protection condition | One of the following: Compliance Administrator, Compliance Data Administrator, DLP Compliance Management, Global Administrator",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 81,
+      "where": "Governance controls notes; controls[5].note",
+      "type": "role",
+      "claim": "Creating and managing Conditional Access policies with the Adaptive Protection condition requires Global Administrator, Conditional Access Administrator or Security Administrator.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/insider-risk-management-adaptive-protection",
+      "quote": "Create and manage Conditional Access policies with the Adaptive Protection condition | One of the following: Global administrator, Conditional Access Administrator, Security Administrator",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 82,
+      "where": "Governance controls notes",
       "type": "behaviour",
-      "claim": "Adaptive Protection tabs are hidden when the user lacks the appropriate role group.",
+      "claim": "Adaptive Protection tabs are hidden when the administrator lacks the matching role group.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/insider-risk-management-adaptive-protection",
       "quote": "If you're not assigned to the appropriate role group, the tab doesn't appear on the Adaptive protection page.",
@@ -626,10 +928,10 @@
       "fix": null
     },
     {
-      "n": 55,
-      "where": "Governance controls: The tenant switch gates everything",
-      "type": "behaviour",
-      "claim": "The data lifecycle management integration cannot be enabled unless tenant Adaptive Protection is enabled.",
+      "n": 83,
+      "where": "Governance controls notes",
+      "type": "applicability",
+      "claim": "The data lifecycle management preservation setting cannot be enabled unless Adaptive Protection is enabled for the tenant.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/retention",
       "quote": "You won't be able to turn on this setting unless Adaptive Protection is turned on for your tenant.",
@@ -637,10 +939,10 @@
       "fix": null
     },
     {
-      "n": 56,
-      "where": "Governance controls: Expiring a user's level; controls[3].note",
+      "n": 84,
+      "where": "controls[3].note; Governance controls notes",
       "type": "behaviour",
-      "claim": "Manually expiring a user's level does not remove existing alerts or cases.",
+      "claim": "Manually expiring a user's level does not remove existing alerts.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/insider-risk-management-adaptive-protection",
       "quote": "Existing alerts or cases for this user aren't removed.",
@@ -648,10 +950,21 @@
       "fix": null
     },
     {
-      "n": 57,
-      "where": "Governance controls: Expiring a user's level; controls[3].note",
+      "n": 85,
+      "where": "controls[3].note; Governance controls notes",
       "type": "behaviour",
-      "claim": "A user still included in the policy receives a level again if a triggering event is detected.",
+      "claim": "Manually expiring a user's level does not remove existing cases.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/insider-risk-management-adaptive-protection",
+      "quote": "Existing alerts or cases for this user aren't removed.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 86,
+      "where": "controls[3].note; Governance controls notes",
+      "type": "behaviour",
+      "claim": "An expired level is assigned again if the selected Insider Risk Management policy detects another triggering event for the user.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/insider-risk-management-adaptive-protection",
       "quote": "If this user is included in the selected Insider Risk Management policy, an insider risk level is assigned again if a triggering event is detected.",
@@ -659,8 +972,8 @@
       "fix": null
     },
     {
-      "n": 58,
-      "where": "Governance controls: dashboard metrics",
+      "n": 87,
+      "where": "Governance controls notes",
       "type": "behaviour",
       "claim": "Data lifecycle management metrics do not appear on the Adaptive Protection dashboard.",
       "status": "supported",
@@ -670,223 +983,58 @@
       "fix": null
     },
     {
-      "n": 59,
-      "where": "controls[0].ui",
-      "type": "admin-path",
-      "claim": "The tenant switch is at Purview > Insider Risk Management > Adaptive protection > Adaptive Protection settings > Adaptive Protection.",
+      "n": 88,
+      "where": "Open questions: agents",
+      "type": "behaviour",
+      "claim": "The Adaptive Protection permissions table refers to insider risk levels for agents as well as users.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/insider-risk-management-adaptive-protection",
-      "quote": "To enable Adaptive Protection, select the Adaptive Protection settings tab, and then turn Adaptive Protection to On.",
+      "quote": "View details on users' or agents' assigned insider risk levels",
       "severity": null,
       "fix": null
     },
     {
-      "n": 60,
-      "where": "controls[0].api; Open questions: switch automation",
-      "type": "absence",
-      "claim": "No automation equivalent for the Adaptive Protection tenant switch is documented.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: '\"Adaptive Protection\" \"PowerShell\" \"settings\"', '\"AdaptiveProtection\" \"Set-\"', 'site:learn.microsoft.com/graph/api \"Adaptive Protection\"'; opened the Adaptive Protection configuration/disable instructions. No switch operation surfaced in Graph or Security & Compliance results.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 61,
-      "where": "controls[1].ui",
-      "type": "admin-path",
-      "claim": "Quick setup is at Purview > Insider Risk Management > Adaptive protection > Dashboard > Quick setup.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/insider-risk-management-adaptive-protection",
-      "quote": "You can also start the quick setup process by going to Insider Risk Management > Adaptive protection > Dashboard > Quick setup.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 62,
-      "where": "controls[1].api",
-      "type": "absence",
-      "claim": "No automation operation for Adaptive Protection quick setup is documented.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: '\"Adaptive Protection\" \"quick setup\" \"API\"', '\"AdaptiveProtection\" \"Set-\"', and Graph API Adaptive Protection; opened the Adaptive Protection quick setup instructions. Results document portal quick setup, not an equivalent API or cmdlet.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 63,
-      "where": "controls[2].ui",
-      "type": "admin-path",
-      "claim": "Level definitions are edited under Insider Risk Management > Adaptive protection > Insider risk levels > Edit > Custom insider risk level > Insider risk level based on.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/insider-risk-management-adaptive-protection",
-      "quote": "On the Insider risk levels page, select Edit for the insider risk level you want to customize (Elevated, Moderate, or Minor).\nOn the Custom insider risk level pane, select an option in the Insider risk level based on section:",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 64,
-      "where": "controls[2].api; Open questions: level definition automation",
-      "type": "absence",
-      "claim": "No automation equivalent for selecting source policies or defining Adaptive Protection levels is documented.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: '\"Adaptive Protection\" \"insider risk levels\" \"API\" settings', '\"Adaptive Protection\" \"PowerShell\" \"settings\"', and Graph API Adaptive Protection; opened the feature's custom setup and level-definition instructions. No matching write operation surfaced.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 65,
-      "where": "controls[3].ui",
-      "type": "admin-path",
-      "claim": "A user's level is reset at Insider Risk Management > Adaptive protection > Users assigned insider risk levels > select the user > Expire.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/insider-risk-management-adaptive-protection",
-      "quote": "The Users assigned insider risk levels tab shows users assigned an insider risk level in Adaptive Protection.\nTo manually reset the insider risk level for a user, select the user, then select Expire.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 66,
-      "where": "controls[3].api",
-      "type": "absence",
-      "claim": "No automation equivalent for expiring one user's Adaptive Protection level is documented.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: '\"Adaptive Protection\" \"API\" \"risk levels\" expire', '\"Adaptive Protection\" \"risk level\" \"Graph\" \"expire\"', and Security & Compliance PowerShell Adaptive Protection; opened the feature's user-management instructions. No expiry operation surfaced.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 67,
-      "where": "controls[4].ui",
-      "type": "admin-path",
-      "claim": "The DLP rule condition is directly reached through Data loss prevention > Policies > condition Insider risk level for Adaptive Protection is.",
-      "status": "contradicted",
-      "source": "https://learn.microsoft.com/purview/dlp-create-policy-cc-email",
-      "quote": "On the Define policy settings page, the Create or customize advanced DLP rules option should already be selected.\nSelect Create rule. Name the rule and provide a description.\nUnder Conditions, select Add condition > Content contains.",
-      "severity": "blocker",
-      "fix": "Set controls[4].ui.path and the rendered route to 'Data loss prevention > Policies'. Add to its note: 'Select the policy to update; configure its rule with Insider risk level for Adaptive Protection is.' This stops on the documented policy-list page rather than presenting a rule condition as its next navigation item."
-    },
-    {
-      "n": 68,
-      "where": "controls[4].api; Governance controls: final sentence",
-      "type": "absence",
-      "claim": "Automation for DLP rules using Adaptive Protection is not documented, and no PowerShell or Graph equivalent exists for the listed Purview-side settings.",
-      "status": "contradicted",
-      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/set-dlpcompliancerule?view=exchange-ps",
-      "quote": "The SharedByIRMUserRisk parameter specifies the risk category of the user performing the violating action. Valid values are:\n- FCB9FA93-6269-4ACF-A756-832E79B36A2A (Elevated Risk Level)",
-      "severity": "blocker",
-      "fix": "Set controls[4].api to kind 'powershell', call 'Set-DlpComplianceRule -Identity <rule> -SharedByIRMUserRisk <risk-level-GUIDs>', docs 'https://learn.microsoft.com/powershell/module/exchangepowershell/set-dlpcompliancerule?view=exchange-ps', and update the rendered API cell. Add to its note: 'Security & Compliance PowerShell; use the reference's Elevated, Moderate or Minor risk-level GUIDs.' Add that reference to sources. Replace the final governance sentence with 'At the time of writing (December 2026), a PowerShell or Graph equivalent for the Adaptive Protection tenant switch and level definitions is not yet documented.'"
-    },
-    {
-      "n": 69,
-      "where": "controls[5].ui",
-      "type": "admin-path",
-      "claim": "The Insider risk condition is enabled at Entra ID > Conditional Access > Policies > New policy > Conditions > Insider risk > Configure: Yes.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/entra/identity/conditional-access/how-to-policy-insider-risk",
-      "quote": "Browse to Entra ID > Conditional Access > Policies.\nSelect New policy.\nUnder Conditions > Insider risk, set Configure to Yes.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 70,
-      "where": "controls[5].api",
+      "n": 89,
+      "where": "controls[5].note; Governance controls table",
       "type": "command",
-      "claim": "Conditional Access policy properties can be updated with PATCH https://graph.microsoft.com/v1.0/identity/conditionalAccess/policies/{id}.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/graph/api/conditionalaccesspolicy-update?view=graph-rest-1.0",
-      "quote": "PATCH https://graph.microsoft.com/v1.0/identity/conditionalAccess/policies/{id}",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 71,
-      "where": "controls[5].note",
-      "type": "command",
-      "claim": "The v1.0 conditions.insiderRiskLevels property accepts minor, moderate and elevated.",
+      "claim": "Microsoft Graph v1.0 documents conditions.insiderRiskLevels with minor, moderate and elevated values.",
       "status": "supported",
       "source": "https://learn.microsoft.com/graph/api/resources/conditionalaccessconditionset?view=graph-rest-1.0",
-      "quote": "| insiderRiskLevels | conditionalAccessInsiderRiskLevels | Insider risk levels included in the policy. The possible values are: minor, moderate, elevated, unknownFutureValue. |",
+      "quote": "insiderRiskLevels | conditionalAccessInsiderRiskLevels | Insider risk levels included in the policy. The possible values are: minor, moderate, elevated, unknownFutureValue.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 72,
-      "where": "controls[6].ui",
-      "type": "admin-path",
-      "claim": "The retention switch is at Purview > Solutions > Settings > Solution settings > Data lifecycle management > Adaptive protection > Adaptive protection in Data Lifecycle Management.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/retention",
-      "quote": "Sign in to the Microsoft Purview portal > Solutions > Settings > Solution settings> Data lifecycle management > Adaptive protection.\nFor Adaptive protection in Data Lifecycle Management, turn the setting off",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 73,
-      "where": "controls[6].api",
-      "type": "absence",
-      "claim": "No automation equivalent for the Adaptive protection in Data Lifecycle Management switch is documented.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: '\"Adaptive Protection\" \"retention\" \"PowerShell\"' and '\"Adaptive Protection\" \"retention\" \"API\"'; opened retention and Set-RetentionCompliancePolicy. Searched that reference for Adaptive, Insider, IRM and AutoApply; adaptive scopes are not this switch.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 74,
-      "where": "What to check: Review who holds the Insider Risk Management role groups",
-      "type": "consistency",
-      "claim": "Every control the checklist tells administrators to review has a controls-table row.",
-      "status": "contradicted",
-      "source": "page",
-      "quote": "What to check: 'Review who holds the Insider Risk Management role groups.' The seven control rows cover tenant enablement, quick setup, level definitions, expiry, DLP, Conditional Access and retention, not role-group membership.",
-      "severity": "minor",
-      "fix": "Remove the checklist bullet 'Review who holds the Insider Risk Management role groups.' The verified permission requirements can remain in the governance notes; do not add a control row as part of this correction."
-    },
-    {
-      "n": 75,
-      "where": "Why it matters: device copying",
+      "n": 90,
+      "where": "Why it matters",
       "type": "behaviour",
-      "claim": "Adaptive Protection DLP can block device copying.",
+      "claim": "Adaptive Protection DLP policies can block sharing for high-risk users.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/purview/dlp-adaptive-protection-learn",
-      "quote": "Copy to clipboard – Block\nCopy to removable USB device – Block\nCopy to network share – Block",
+      "source": "https://learn.microsoft.com/purview/insider-risk-management-adaptive-protection",
+      "quote": "Block users with the Elevated risk level from saving or sharing sensitive data to minimize the impact of potential data incidents.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 76,
-      "where": "Why it matters: sign-in",
+      "n": 91,
+      "where": "Why it matters",
       "type": "behaviour",
-      "claim": "Conditional Access can block access based on an Elevated insider risk level.",
+      "claim": "Adaptive Protection Conditional Access policies can block application access for high-risk users.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/entra/identity/conditional-access/how-to-policy-insider-risk",
-      "quote": "Select Elevated.\nUnder Access controls > Grant, select Block access",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 77,
-      "where": "controls[5].note",
-      "type": "role",
-      "claim": "The Conditional Access configuration guide requires at least Conditional Access Administrator.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/entra/identity/conditional-access/how-to-policy-insider-risk",
-      "quote": "Sign in to the Microsoft Entra admin center as at least a Conditional Access Administrator.",
+      "source": "https://learn.microsoft.com/purview/insider-risk-management-adaptive-protection",
+      "quote": "Completely block Elevated risk level users from using any applications.",
       "severity": null,
       "fix": null
     }
   ],
   "precheck": {
-    "at": "2026-12-03T05:56:28.002Z",
+    "at": "2026-12-03T07:41:44.573Z",
     "summary": {
-      "links": 8,
+      "links": 10,
       "unreachable": 0,
       "uiPaths": 7,
       "uiPathsWithMissingWords": 1,
-      "apiCalls": 1,
+      "apiCalls": 2,
       "apiCallsNotOnPage": 0,
       "roadmapDrift": 0
     },
@@ -928,6 +1076,16 @@
       },
       {
         "url": "https://learn.microsoft.com/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/purview/dlp-create-policy-cc-email",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/powershell/module/exchangepowershell/set-dlpcompliancerule?view=exchange-ps",
         "ok": true,
         "status": 200
       }
@@ -996,14 +1154,22 @@
         "index": 4,
         "side": "ui",
         "governs": "DLP rules that act on a user's insider risk level",
-        "docs": "https://learn.microsoft.com/purview/dlp-adaptive-protection-learn",
+        "docs": "https://learn.microsoft.com/purview/dlp-create-policy-cc-email",
         "reachable": true,
         "segments": [
           "Data loss prevention",
-          "Policies",
-          "condition Insider risk level for Adaptive Protection is"
+          "Policies"
         ],
         "missing": []
+      },
+      {
+        "index": 4,
+        "side": "api",
+        "governs": "DLP rules that act on a user's insider risk level",
+        "docs": "https://learn.microsoft.com/powershell/module/exchangepowershell/set-dlpcompliancerule?view=exchange-ps",
+        "reachable": true,
+        "token": "Set-DlpComplianceRule",
+        "found": true
       },
       {
         "index": 5,
@@ -1036,7 +1202,7 @@
       {
         "index": 6,
         "side": "ui",
-        "governs": "Whether content deleted by Elevated-level users is preserved for 120 days",
+        "governs": "Whether unlabelled content deleted by Elevated-level users is preserved for 120 days",
         "docs": "https://learn.microsoft.com/purview/retention",
         "reachable": true,
         "segments": [
@@ -1052,5 +1218,12 @@
     ],
     "roadmapDrift": []
   },
-  "history": []
+  "history": [
+    {
+      "date": "2026-12-03",
+      "status": "held",
+      "version": 1,
+      "model": "gpt-6.1-sol"
+    }
+  ]
 }

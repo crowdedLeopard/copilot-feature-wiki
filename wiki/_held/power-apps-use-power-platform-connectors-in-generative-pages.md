@@ -126,18 +126,20 @@ changes:
     note: "Corrected after the check: endpoint-filtering admin path, connection reference API call, data policy path extended to Prebuilt connectors, licensing model set to included."
   - date: "2026-11-24"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 56 statements not yet confirmed"
+  - date: "2026-12-03"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 56 statements contradicted, 0 unconfirmed; taken offline until corrected"
 version: 5
 verification:
-  status: "verified-with-gaps"
-  date: "2026-11-24"
+  status: "held"
+  date: "2026-12-03"
   version: 5
   model: "gpt-6.1-sol"
   engine: "copilot"
   claims: 56
-  confirmed: 56
+  confirmed: 55
   unconfirmed: 0
-  contradicted: 0
-  attempts: 0
+  contradicted: 1
+  attempts: 1
   hash: "278d37849dab567bad51e368b04fa54a"
 ---
 
@@ -226,8 +228,10 @@ cost: Low. The only cost the sources show is maker and admin time for review and
 impact: Medium. Makers gain new data sources and app users see data from outside Dataverse.
 -->
 
-<!-- verifier-findings (2026-11-24, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-03, held; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [contradicted, blocker] Cost and licensing; rationale: cost / cost: The only cost the sources show is maker and administrator time for review and piloting. | Found: Using these models consumes GitHub AI Credits. ... This feature uses your GitHub account, and GitHub will bill the account for this usage. | Fix: Replace the cost paragraph's first sentence with 'Review and piloting take maker and admin time. Optional additional AI models in the designer (preview) consume GitHub AI Credits and are billed to the connected GitHub account.' Replace the cost rationale with 'Low. Connector adoption needs maker and admin time for review and piloting; optional additional AI models in the designer (preview) consume GitHub AI Credits billed to the connected account.' Cite https://learn.microsoft.com/power-apps/maker/model-driven-apps/generative-pages#connect-a-github-account-to-use-additional-ai-models-preview. Do not describe this optional authoring meter as a required connector-runtime charge. | Source: https://learn.microsoft.com/power-apps/maker/model-driven-apps/generative-pages
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[0].ui; Governance controls: first table row / admin-path: Power Platform admin center > Security > Data and privacy > Data policy > New Policy > Prebuilt connectors reaches connector classification. | Found: select Security ... select Data and privacy ... select Data policy ... select New Policy to create a new policy to configure ... In the Prebuilt connectors section, select a Blockable connector | Fix: For connector blocking, extend the path to 'Security > Data and privacy > Data policy > New Policy > Prebuilt connectors > connector > Block'. Set its docs to https://learn.microsoft.com/power-platform/admin/prevent-data-loss and cite that page. State in the row note that Block is available only for blockable connectors. | Source: https://learn.microsoft.com/power-platform/admin/connector-action-control
+- [supported, minor] controls[0].ui; Governance controls: first table row / admin-path: Security > Data and privacy > Data policy > New Policy > Prebuilt connectors reaches the connector policy configuration page. | Found: select Security ... select Data and privacy ... select Data policy ... select New Policy to create a new policy to configure. ... In the Prebuilt connectors section, select a Blockable connector | Fix: For connector blocking, complete controls[0].ui.path and the matching table path as 'Security > Data and privacy > Data policy > New Policy > Prebuilt connectors > connector > Block'. Set its docs to https://learn.microsoft.com/power-platform/admin/prevent-data-loss and cite that page. Add 'Block is available only for blockable connectors' to the row note. | Source: https://learn.microsoft.com/power-platform/admin/connector-action-control
 -->

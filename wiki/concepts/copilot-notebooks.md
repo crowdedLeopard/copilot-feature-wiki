@@ -60,14 +60,16 @@ changes:
     note: "Corrected after the independent check: removed the unsupported no-separate-charge, no-move and Workspaces-rename statements, aligned the summary with the body, and clarified the Graph row and Information Barriers."
   - date: "2026-11-24"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 76 statements not yet confirmed"
+  - date: "2026-12-03"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 80 statements not yet confirmed"
 verification:
   status: "verified-with-gaps"
-  date: "2026-11-24"
+  date: "2026-12-03"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 76
-  confirmed: 75
+  claims: 80
+  confirmed: 79
   unconfirmed: 0
   contradicted: 1
   attempts: 0
@@ -149,10 +151,11 @@ The setting does not delete content, and it does not set sensitivity labels, ret
 - Does Microsoft intend to add settings for individual notebook features, such as audio overview or new reference types, beyond the creation policy?
 - How will future changes to Copilot Notebooks affect its policy and storage?
 
-<!-- verifier-findings (2026-11-24, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-03, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Risks and limits: Compliance gaps / applicability: Conditional Access applies only to the entire Microsoft Copilot app. | Found: Only applies at the app level. Because Copilot Pages and Copilot Notebooks are features of the Microsoft Copilot app, Conditional Access applies to the entire app at m365.cloud.microsoft. | Fix: Replace the sentence with: 'The Copilot compliance summary describes Conditional Access as app-level only; the SharePoint Embedded security page separately documents container-level ConditionalAccessPolicy, so the guidance differs for legacy storage.' Both cited pages were read. | Source: https://learn.microsoft.com/microsoft-365/loop/cpcn-compliance-summary
-- [supported, minor] Risks and limits: Compliance gaps / applicability: Notebooks have no container sensitivity label. | Found: Copilot Notebooks don't have container sensitivity labels because they share a container with all Copilot Pages. | Fix: Replace the sentence with: 'The Copilot compliance summary says Notebooks have no container sensitivity labels because they share a container with Copilot Pages; the SharePoint Embedded security page separately documents setting container sensitivity labels, so the guidance differs for legacy storage.' | Source: https://learn.microsoft.com/microsoft-365/loop/cpcn-compliance-summary
-- [contradicted, minor] What to check; Governance controls table / consistency: The checklist names Purview audit searching and eDiscovery data-source configuration, but the controls table contains only the creation policy. | Found: Search the Purview audit log for the `.pod` file extension ... Confirm that your eDiscovery managers know to add the user-owned container as a data source. Table: Whether users can create and view Copilot Pages and Copilot Notebooks. | Fix: Remove the two checklist bullets beginning 'Search the Purview audit log' and 'Confirm that your eDiscovery managers' so the checklist does not direct readers to controls absent from the table. Keep the supported Watching prose; do not add control rows in this correction.
+- [supported, minor] Why it matters / applicability: Notebook content stored in OneDrive follows OneDrive retention rules rather than constituting a separate retention store. | Found: When a user changes an item that's subject to retention from a retention policy or a retention label that marks items as a record, or deletes any item subject to retention, the original content is copied to the Preservation Hold library. | Fix: Add https://learn.microsoft.com/purview/retention-policies-sharepoint to sources for the statement that OneDrive-stored content follows OneDrive retention rules. | Source: https://learn.microsoft.com/purview/retention-policies-sharepoint
+- [supported, minor] Risks and limits: Compliance gaps / applicability: Conditional Access applies only to the whole Microsoft Copilot app. | Found: Only applies at the app level. Because Copilot Pages and Copilot Notebooks are features of the Microsoft Copilot app, [Conditional Access](/en-us/sharepoint/control-access-from-unmanaged-devices) applies to the entire app at m365.cloud.microsoft. | Fix: Replace the sentence with: 'The Copilot compliance summary describes Conditional Access as app-level only; the SharePoint Embedded security page separately documents container-level ConditionalAccessPolicy, so the guidance differs for legacy storage.' The second page is https://learn.microsoft.com/sharepoint/dev/embedded/compliance/security-and-compliance and documents Set-SPOContainer -Identity <ContainerSiteURL> -ConditionalAccessPolicy <SPOConditionalAccessPolicyType>. | Source: https://learn.microsoft.com/microsoft-365/loop/cpcn-compliance-summary
+- [supported, minor] Risks and limits: Compliance gaps / applicability: Notebooks have no container sensitivity label because they share a container with Copilot Pages. | Found: Copilot Notebooks don't have container sensitivity labels because they share a container with all Copilot Pages. | Fix: Replace the sentence with: 'The Copilot compliance summary says Notebooks have no container sensitivity labels because they share a container with Copilot Pages; the SharePoint Embedded security page separately documents setting container sensitivity labels, so the guidance differs for legacy storage.' The second page is https://learn.microsoft.com/sharepoint/dev/embedded/compliance/security-and-compliance and states that administrators can set and remove container sensitivity labels using SharePoint PowerShell. | Source: https://learn.microsoft.com/microsoft-365/loop/cpcn-compliance-summary
+- [contradicted, minor] What to check; Governance controls table / consistency: The checklist names audit searching and eDiscovery data-source configuration, but neither control has a row in the controls table. | Found: Search the Purview audit log for the `.pod` file extension ... Confirm that your eDiscovery managers know to add the user-owned container as a data source. Table: Whether users can create and view Copilot Pages and Copilot Notebooks. | Fix: Remove the two checklist bullets beginning 'Search the Purview audit log' and 'Confirm that your eDiscovery managers' because their controls have no table rows. Keep the supported Watching prose; do not add control rows.
 -->

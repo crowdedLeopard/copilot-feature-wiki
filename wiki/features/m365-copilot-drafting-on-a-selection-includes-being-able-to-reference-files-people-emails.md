@@ -22,7 +22,7 @@ licensing:
 audiences: ["m365-admin","compliance","change-adoption"]
 tags: ["m365-copilot","word","dlp","sensitivity-labels","purview","licensing","oversharing","group-policy"]
 sources:
-  - title: "Microsoft 365 Roadmap item 485730"
+  - title: "Microsoft 365 Roadmap 485730"
     url: "https://www.microsoft.com/microsoft-365/roadmap?id=485730"
     kind: "roadmap"
   - title: "Draft and add content with Copilot in Word"
@@ -36,6 +36,9 @@ sources:
     kind: "learn"
   - title: "Data, Privacy, and Security for Microsoft Copilot"
     url: "https://learn.microsoft.com/copilot/plan/microsoft-365-copilot-privacy"
+    kind: "learn"
+  - title: "Understand usage-based billing and cost management for Copilot Credits"
+    url: "https://learn.microsoft.com/copilot/plan/usage-based-billing-overview-copilot-credits"
     kind: "learn"
   - title: "Which users hold the Microsoft 365 Copilot licence that brings grounding in emails, files and meetings (Microsoft 365 admin center)"
     url: "https://learn.microsoft.com/microsoft-365/admin/manage/assign-licenses-to-users"
@@ -102,19 +105,23 @@ changes:
     note: "New briefing: planned referencing of files, people, emails and meetings when drafting on a selection in Word on desktop, with licence, DLP and privacy-policy controls."
   - date: "2026-12-03"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 54 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 1
+  - date: "2026-12-03"
+    note: "Corrected the meter statement: no meter specific to referencing on a selection is documented, and Microsoft lists models with usage-based billing in Copilot Chat and Office among services billed in Copilot Credits."
+  - date: "2026-12-03"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 58 statements not yet confirmed"
+version: 2
 verification:
-  status: "held"
+  status: "verified-with-gaps"
   date: "2026-12-03"
-  version: 1
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 54
-  confirmed: 53
+  claims: 58
+  confirmed: 57
   unconfirmed: 0
   contradicted: 1
-  attempts: 1
-  hash: "13ae06605cbc29108d964ed9b330e18a"
+  attempts: 0
+  hash: "ce648e577b0adef8141686df924a3f02"
 ---
 
 ## What's changing
@@ -150,7 +157,7 @@ Microsoft has not stated what happens on arrival, and no source says existing be
 
 **Licence.** Microsoft's support page *Draft and add content with Copilot in Word* says users need an eligible Microsoft 365 subscription and/or a Microsoft 365 Copilot licence. The Learn page *Microsoft Copilot overview* says Microsoft 365 Copilot (Basic) users don't have the add-on licence but can use Copilot in Word, and that Microsoft 365 Copilot (Premium), the add-on licence, grounds responses in organisational data such as emails, files and meetings. Which tier referencing on a selection needs is not yet published.
 
-**Meter.** The Copilot overview ties usage-based billing to Copilot Cowork, Copilot Code and Autopilot; no meter is documented for Copilot in Word drafting at the time of writing (December 2026).
+**Meter.** The Copilot overview ties usage-based billing to Copilot Cowork, Copilot Code and Autopilot. No meter specific to referencing on a selection is documented at the time of writing (December 2026); Microsoft does [list models with usage-based billing in Copilot Chat and Office](https://learn.microsoft.com/copilot/plan/usage-based-billing-overview-copilot-credits) among the services billed in Copilot Credits.
 
 **Indirect costs.** Admin time for licence review and user guidance. For the licence that the Copilot DLP rule needs, Microsoft's DLP page points to the Microsoft 365 service descriptions.
 
@@ -201,14 +208,14 @@ Microsoft Learn documents no setting that turns referencing on a selection on or
 
 <!-- rationale
 risk: Low. Copilot only surfaces organisational data the user can already view, and a Purview DLP rule can keep labelled files and emails out of Copilot processing in Word.
-cost: Low. No meter is documented for Copilot in Word; the cost is admin time and user guidance. Which Copilot licence tier this option needs is not yet published.
+cost: Low. No meter specific to referencing on a selection is documented; the cost is admin time and user guidance. Which Copilot licence tier this option needs is not yet published.
 impact: Medium. Users who draft with Copilot in Word on desktop notice a new way to add context; nobody else sees a change.
 -->
 
-<!-- verifier-findings (2026-12-03, held; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-03, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] Cost and licensing: Meter; rationale: cost / absence: No meter is documented for Copilot in Word drafting or Copilot in Word generally. | Found: Services managed by usage-based billing in the Microsoft admin center now include: Models with usage-based billing in Copilot Chat and Office | Fix: Replace the no-meter clause in Cost and licensing with: 'No meter specific to referencing on a selection was found; Microsoft does list models with usage-based billing in Copilot Chat and Office among services billed in Copilot Credits.' Cite https://learn.microsoft.com/copilot/plan/usage-based-billing-overview-copilot-credits. In the cost rationale, replace 'No meter is documented for Copilot in Word' with 'No meter specific to referencing on a selection is documented'. Do not imply that all Copilot model use in Word is unmetered. | Source: https://learn.microsoft.com/copilot/plan/usage-based-billing-overview-copilot-credits
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] What's changing: 2025 release notes / behaviour: The release notes describe choosing as many as ten files, meetings or emails with / when drafting on Mac and Windows. | Found: Type a forward slash (/) to pick as many as ten files, meetings, or emails for Copilot to cite while drafting your document. The release started with 10 chosen references but is expanding to support up to 20. | Fix: After the sentence describing the ten-reference release, add: 'The same release-note entry says the release started with ten references and is expanding to support up to twenty.' | Source: https://learn.microsoft.com/microsoft-365/copilot/previous-year-release-notes#june-10,-2025
+- [supported, minor] What's changing / behaviour: The 2025 release notes describe selecting as many as ten files, meetings or emails with / on Mac and Windows. | Found: Type a forward slash (/) to pick as many as ten files, meetings, or emails for Copilot to cite while drafting your document. The release started with 10 chosen references but is expanding to support up to 20. | Fix: Append to the release-notes sentence: 'Those notes also say the release is expanding to support up to 20 references.' | Source: https://learn.microsoft.com/microsoft-365/copilot/previous-year-release-notes#june-10,-2025
+- [supported, minor] Risk assessment; Governance guidance: At rollout / behaviour: Opening a file in Word with a DLP-blocked sensitivity label disables Copilot skills. | Found: the skills in these apps are disabled. Certain experiences that don't reference file content or that aren't using any large language models aren't currently blocked on the user experience. | Fix: Append to the Risk assessment statement: 'Certain experiences that do not reference file content or do not use large language models are not currently blocked in the user experience.' Retain the focused test of drafting skills. | Source: https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about
+- [contradicted, minor] Governance guidance: After rollout / consistency: Every checklist control has a corresponding governance-controls row. | Found: Review DLP alerts for the Copilot location to see whether labelled content is being referenced. ... Controls rows cover licence assignment, DLP policy configuration, Office privacy and the absent dedicated switch, not alert review. | Fix: Remove the checklist bullet 'Review DLP alerts for the Copilot location to see whether labelled content is being referenced.' It has no matching alert-review control row; do not add a row as part of this correction.
 -->

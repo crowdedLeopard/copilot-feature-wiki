@@ -18,7 +18,7 @@ defaultState: "admin-opt-in"
 action: "review"
 licensing:
   model: "included"
-  notes: "A setting in the Teams calling policy. Microsoft's recording introduction describes the person who starts a convenience recording as a \"Licensed Teams user, enabled with meeting / calling policy\"; Microsoft Learn names no separate licence or meter for the consent setting."
+  notes: "A setting in the Teams calling policy. Microsoft's recording introduction describes the convenience recording initiator as a \"Licensed Teams user, enabled with meeting / calling policy\"; for PSTN calls it specifies Microsoft 365 E5, Office 365 E5, or Microsoft/Office 365 E3 with Teams Phone Add-on license."
 audiences: ["m365-admin","compliance","service-owner","change-adoption"]
 tags: ["teams","recording-consent","calling-policy","meeting-policy","pstn","transcripts","auditing","powershell","privacy","gcc","gcc-high","dod"]
 sources:
@@ -99,19 +99,23 @@ changes:
     note: "New briefing: the calling policy consent setting for 1:1 calls, its PowerShell parameter and default, and the cmdlet reference's note that it is not yet released."
   - date: "2026-12-03"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 3 of 51 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 1
+  - date: "2026-12-03"
+    note: "Corrected: removed the claim that no new data is collected, added the licences Introduction to Teams recording specifies for PSTN call recording, and dropped the audit-log review checklist step."
+  - date: "2026-12-03"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 57 statements contradicted, 0 unconfirmed; taken offline until corrected"
+version: 2
 verification:
   status: "held"
   date: "2026-12-03"
-  version: 1
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 51
-  confirmed: 48
+  claims: 57
+  confirmed: 56
   unconfirmed: 0
-  contradicted: 3
-  attempts: 1
-  hash: "5f66412f1702169823c14913107b3e28"
+  contradicted: 1
+  attempts: 2
+  hash: "6bd3f627bb3fded143f006071a01e1fe"
 ---
 
 ## What's changing
@@ -133,7 +137,7 @@ If nobody acts, the setting stays at its documented default of Disabled and 1:1 
 ## Risk assessment
 
 **Data exposure**
-- No new data is collected; the setting gates who is captured in recordings and transcripts that users can already create under **Cloud recording for calling** and **Transcription**.
+- The setting gates who is captured in recordings and transcripts that users can already create under **Cloud recording for calling** and **Transcription**.
 - Consent choices are written to the Purview audit log for the call, which gives compliance teams a record of who agreed.
 
 **Security & identity**
@@ -150,7 +154,7 @@ If nobody acts, the setting stays at its documented default of Disabled and 1:1 
 
 ## Cost and licensing
 
-- **Licence:** Microsoft's [Introduction to Teams recording](https://learn.microsoft.com/microsoftteams/teams-recording-policy) describes the recording initiator for convenience recording as a "Licensed Teams user, enabled with meeting / calling policy". The consent setting is listed among the standard settings on the [Calling policies in Teams](https://learn.microsoft.com/microsoftteams/teams-calling-policy) page, which names no separate licence for it.
+- **Licence:** Microsoft's [Introduction to Teams recording](https://learn.microsoft.com/microsoftteams/teams-recording-policy) describes the recording initiator for convenience recording as a "Licensed Teams user, enabled with meeting / calling policy". For PSTN convenience recording, Introduction to Teams recording specifies Microsoft 365 E5, Office 365 E5, or Microsoft/Office 365 E3 with Teams Phone Add-on license. The consent setting is listed among the standard settings on the [Calling policies in Teams](https://learn.microsoft.com/microsoftteams/teams-calling-policy) page, which names no separate licence for it.
 - **Meter:** Microsoft Learn documents no meter or charge for this setting at the time of writing.
 - **Indirect costs:** admin time to set and assign policies, user communication, and helpdesk time for muted or view-only participants.
 - **Not yet published:** nothing further specific to this setting.
@@ -178,7 +182,6 @@ If nobody acts, the setting stays at its documented default of Disabled and 1:1 
 - Extend the setting to the Global policy or further custom policies once the pilot behaves as expected.
 
 ### After rollout
-- Review consent choices in the Purview audit log with the **Added information about call participants** filter.
 - Identify call queue agents whose recordings need consent handled another way, since explicit consent is not supported for call queue calls.
 
 ## Governance controls
@@ -213,8 +216,5 @@ impact: Low. Nobody notices until an admin enables it; then people called by use
 <!-- verifier-findings (2026-12-03, held; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] Risk assessment: Data exposure / behaviour: No new data is collected by the consent setting. | Found: The consent choice for each participant is visible by the admin and is included in the Purview audit log for the call. | Fix: Remove 'No new data is collected;' and retain the narrower statement: 'The setting gates who is captured in recordings and transcripts that users can already create under Cloud recording for calling and Transcription.' The following bullet already explains the consent data collected. | Source: https://learn.microsoft.com/microsoftteams/call-recording-transcription-captions
-- [contradicted, blocker] front matter: licensing.notes; Cost and licensing: Licence / licensing: The licence explanation for recording, including the PSTN calls in scope, gives only the generic requirement of a licensed Teams user enabled by meeting or calling policy. | Found: In convenience recording, policy scope for calls includes Teams PSTN calls, if the user has one of the following licenses: Microsoft 365 E5, Office 365 E5, or Microsoft/Office 365 E3 with Teams Phone Add-on license. | Fix: Keep licensing.model as included. Add to licensing.notes and the Licence bullet: 'For PSTN convenience recording, Introduction to Teams recording specifies Microsoft 365 E5, Office 365 E5, or Microsoft/Office 365 E3 with Teams Phone Add-on license.' Cite https://learn.microsoft.com/microsoftteams/teams-recording-policy. This qualifies the underlying recording entitlement, not a separate consent-setting licence. | Source: https://learn.microsoft.com/microsoftteams/teams-recording-policy
-These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [contradicted, minor] Governance guidance: After rollout; Governance controls / consistency: The checklist's instruction to review consent choices in Purview has a corresponding control row. | Found: Review consent choices in the Purview audit log with the Added information about call participants filter. The controls table has only calling consent, recording, transcription and meeting consent rows. | Fix: Remove the After rollout checklist bullet 'Review consent choices in the Purview audit log with the Added information about call participants filter.' Keep the existing explanatory prose about consent choices in audit logs; no new row is required.
+- [contradicted, blocker] Risk assessment: Autonomy & actions / behaviour: The feature takes no action beyond muting the other participant and prompting them. | Found: the other call participant is muted, with their camera and content-share turned off. The consent choice for each participant is visible by the admin and is included in the Purview audit log for the call. | Fix: Remove the sentence 'No change: the feature takes no action beyond muting the other participant and prompting them.' The surrounding risk assessment already describes the documented effects, including the consent audit record. | Source: https://learn.microsoft.com/microsoftteams/call-recording-transcription-captions
 -->

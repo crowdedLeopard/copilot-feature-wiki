@@ -1,0 +1,832 @@
+{
+  "slug": "microsoft-teams-private-channels-increased-limits-and-transition-to-group-complianc-500380",
+  "roadmapId": 500380,
+  "title": "Microsoft Teams: private channels move to group compliance, with higher limits and meetings (Worldwide)",
+  "status": "verified-with-gaps",
+  "date": "2026-12-03",
+  "version": 1,
+  "model": "gpt-6.1-sol",
+  "engine": "copilot",
+  "attempts": 0,
+  "standard": "8d9ea11d6387",
+  "writerStandard": "09a7e0bf2292",
+  "verifierVerdict": "pass",
+  "notes": [],
+  "hold": null,
+  "counts": {
+    "claims": 60,
+    "confirmed": 60,
+    "unconfirmed": 0,
+    "contradicted": 0,
+    "blocker": 0,
+    "major": 0,
+    "minor": 3
+  },
+  "summary": "The migration, compliance guidance, limits, licensing model and control commands are supported by Microsoft's documentation and the roadmap records. Minor corrections should restore retention-wizard headings, cite the separate government-cloud roadmap item and identify the Content search reference as China-only guidance.",
+  "claims": [
+    {
+      "n": 1,
+      "where": "front matter: status; What's changing; Scope",
+      "type": "record",
+      "claim": "Roadmap item 500380 is Rolling out.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"status\": \"Rolling out\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 2,
+      "where": "front matter: targetDate; What's changing; Scope; Open questions",
+      "type": "record",
+      "claim": "The roadmap target is October CY2025.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"targetDate\": \"October CY2025\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 3,
+      "where": "title; front matter: clouds; summary; What's changing; Scope",
+      "type": "record",
+      "claim": "This roadmap item covers Worldwide (Standard Multi-Tenant).",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 4,
+      "where": "front matter: platforms; What's changing; Scope",
+      "type": "record",
+      "claim": "The listed platforms are Android, Desktop, iOS and Mac.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"platforms\": [\"Android\", \"Desktop\", \"iOS\", \"Mac\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 5,
+      "where": "front matter: releasePhase; What's changing; Scope",
+      "type": "record",
+      "claim": "The release phases are General Availability and Targeted Release.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"releasePhase\": [\"General Availability\", \"Targeted Release\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 6,
+      "where": "What's changing",
+      "type": "record",
+      "claim": "The roadmap describes a dedicated internal mailbox per channel instead of compliance copies in user mailboxes.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "private channel compliance messages will no longer be copied to user mailboxes, relying on a dedicated, internal mailbox per channel like shared channels.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 7,
+      "where": "What's changing; Risk assessment: Change & support",
+      "type": "record",
+      "claim": "The roadmap increases the previous 30-private-channel limit within the overall 1,000-channel team limit.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "limits for private channels will be increased so each team can have more than 30 private channels, up to the 1000 total channel limit per team.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 8,
+      "where": "What's changing",
+      "type": "record",
+      "claim": "The roadmap increases the member limit from 250 to 5,000 per private channel.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Private channel member limits will increase from 250 to 5000.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 9,
+      "where": "What's changing",
+      "type": "record",
+      "claim": "The roadmap includes scheduling meetings in private channels.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "You will also be able to schedule meetings in private channels.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 10,
+      "where": "summary; What's changing; Risk assessment: Change & support",
+      "type": "behaviour",
+      "claim": "The private channels admin page says compliance copies now go to the group mailbox rather than members' mailboxes.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/private-channels",
+      "quote": "Compliance copies of messages sent in a private channel are now delivered to the group mailbox (instead of mailbox of all private channel members).",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 11,
+      "where": "What's changing",
+      "type": "default",
+      "claim": "New private channels are not created with a folder by default.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/private-channels",
+      "quote": "With this change, newly created private channels will not be created with a folder by default.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 12,
+      "where": "What's changing; Risk assessment: Data exposure; Governance guidance; rationale: impact",
+      "type": "behaviour",
+      "claim": "The documented maximum private-channel membership is 5,000.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/limits-specifications-teams",
+      "quote": "| Number of members in a Private channel | 5000 |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 13,
+      "where": "What's changing; Risk assessment: Security & identity; Governance guidance",
+      "type": "behaviour",
+      "claim": "Private channels count towards the overall 1,000-channel team limit.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/limits-specifications-teams",
+      "quote": "| Number of Private channels per team | Included into the overall support limit of 1,000 (includes deleted channels)",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 14,
+      "where": "What's changing; Risk assessment: Change & support; Governance guidance; rationale: impact",
+      "type": "availability",
+      "claim": "The private channels page documents channel meetings, with special-cloud tenants excepted from the enhanced functionality.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/private-channels",
+      "quote": "Private channels now support channel meetings and are no longer limited to 30 channels per team. Instead, private channels are included in the overall support limit of up to 1,000 channels per team. Currently, this excludes tenants in special cloud environments",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 15,
+      "where": "front matter: defaultState; What's changing; Why it matters",
+      "type": "default",
+      "claim": "The migration arrives as a service rollout rather than an administrator-enabled capability.",
+      "status": "supported",
+      "source": "https://techcommunity.microsoft.com/blog/microsoftteamsblog/new-enhancements-in-private-channels-in-microsoft-teams-unlock-their-full-potent/4438767",
+      "quote": "During this period, private channel data will gradually move from user mailboxes to the team’s group mailbox. Private channels can be used throughout the migration.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 16,
+      "where": "What's changing",
+      "type": "date",
+      "claim": "Microsoft scheduled Worldwide migration to begin in early October 2025.",
+      "status": "supported",
+      "source": "https://techcommunity.microsoft.com/blog/microsoftteamsblog/new-enhancements-in-private-channels-in-microsoft-teams-unlock-their-full-potent/4438767",
+      "quote": "Migration is scheduled to begin in early October 2025",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 17,
+      "where": "What's changing; Open questions",
+      "type": "date",
+      "claim": "Microsoft expected Worldwide migration to complete by the end of December 2025.",
+      "status": "supported",
+      "source": "https://techcommunity.microsoft.com/blog/microsoftteamsblog/new-enhancements-in-private-channels-in-microsoft-teams-unlock-their-full-potent/4438767",
+      "quote": "is expected to be completed by the end of December 2025 for the worldwide cloud.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 18,
+      "where": "What's changing; Scope",
+      "type": "behaviour",
+      "claim": "Migration start and end times can differ between tenants.",
+      "status": "supported",
+      "source": "https://techcommunity.microsoft.com/blog/microsoftteamsblog/new-enhancements-in-private-channels-in-microsoft-teams-unlock-their-full-potent/4438767",
+      "quote": "Migration can start or end at different times for each tenant during the rollout period.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 19,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "Private channels remain usable throughout migration.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/get-tenantprivatechannelmigrationstatus",
+      "quote": "Private channels remain functional throughout the migration process.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 20,
+      "where": "What's changing; Scope",
+      "type": "record",
+      "claim": "Separate roadmap item 500381 covers the same enhancements for GCC, GCC High and DoD.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"id\": 500381; \"title\": \"Microsoft Teams: Private channels increased limits and transition to group compliance\"; \"clouds\": [\"GCC\", \"GCC High\", \"DoD\"]",
+      "severity": "minor",
+      "fix": "Add https://www.microsoft.com/microsoft-365/roadmap?id=500381 to sources for the government-cloud facts, including the April CY2026 target and Web platform."
+    },
+    {
+      "n": 21,
+      "where": "What's changing",
+      "type": "record",
+      "claim": "The government-cloud roadmap item's target is April CY2026.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Item 500381: \"targetDate\": \"April CY2026\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 22,
+      "where": "What's changing",
+      "type": "record",
+      "claim": "Web is among the platforms listed for item 500381.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Item 500381: \"platforms\": [\"Android\", \"Desktop\", \"iOS\", \"Mac\", \"Web\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 23,
+      "where": "summary; Why it matters; Governance controls; rationale: risk",
+      "type": "applicability",
+      "claim": "After migration, private channels inherit their parent team's Teams channel messages retention settings.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/retention-policies-teams",
+      "quote": "The Teams channel messages location in a retention policy will therefore apply to all channel messages. Post migration, if a team has any private channels, they inherit retention settings from their parent team in the same way as shared channels do.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 24,
+      "where": "Why it matters; Governance guidance: After rollout",
+      "type": "behaviour",
+      "claim": "Existing retention policies using Teams private channel messages continue to enforce their settings.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/retention-policies-teams",
+      "quote": "Any previously configured retention policies that use the Teams private channel messages location continues to enforce the retention settings.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 25,
+      "where": "controls[0].note; Risk assessment: Data exposure; Governance guidance: After rollout",
+      "type": "applicability",
+      "claim": "The Teams private channel messages retention location applies to pre-migration messages, not new post-migration messages.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/create-retention-policies",
+      "quote": "Teams private channel messages: Applicable pre-migration only. Messages from private channel chats and private channel meetings.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 26,
+      "where": "Governance guidance: Before rollout; Governance controls: Retention",
+      "type": "applicability",
+      "claim": "Different private-channel retention requires a Teams channel messages policy for the relevant parent teams, potentially excluding them from the existing policy.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/retention-policies-teams",
+      "quote": "create new retention policies for the Teams channel messages location that apply just to the parent teams that have private channels.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 27,
+      "where": "Why it matters",
+      "type": "applicability",
+      "claim": "Microsoft asks organisations to apply existing private-channel retention policies to the team's group scope before migration.",
+      "status": "supported",
+      "source": "https://techcommunity.microsoft.com/blog/microsoftteamsblog/new-enhancements-in-private-channels-in-microsoft-teams-unlock-their-full-potent/4438767",
+      "quote": "Organizations with compliance policies (retention, legal hold, DLP, eDiscovery, Optical Character recognition) for private channels must ensure those policies are also applied to the team’s group scope before migration begins.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 28,
+      "where": "summary; Why it matters; Governance controls: Holds and DLP",
+      "type": "applicability",
+      "claim": "Microsoft asks administrators to include the team's group mailbox in hold policies in addition to user mailboxes.",
+      "status": "supported",
+      "source": "https://techcommunity.microsoft.com/blog/microsoftteamsblog/new-enhancements-in-private-channels-in-microsoft-teams-unlock-their-full-potent/4438767",
+      "quote": "update hold policies to include the team’s Microsoft 365 group mailbox in addition to user mailboxes.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 29,
+      "where": "summary; Why it matters; Risk assessment: Security & identity; Governance controls",
+      "type": "applicability",
+      "claim": "Microsoft asks administrators to update DLP policies to include the team's group for migrated private channels.",
+      "status": "supported",
+      "source": "https://techcommunity.microsoft.com/blog/microsoftteamsblog/new-enhancements-in-private-channels-in-microsoft-teams-unlock-their-full-potent/4438767",
+      "quote": "In Microsoft Purview compliance portal, update DLP policies to include team’s group.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 30,
+      "where": "Why it matters; Risk assessment: Security & identity",
+      "type": "applicability",
+      "claim": "OCR is managed through a DLP policy that Microsoft asks administrators to scope to all users and groups before migration.",
+      "status": "supported",
+      "source": "https://techcommunity.microsoft.com/blog/microsoftteamsblog/new-enhancements-in-private-channels-in-microsoft-teams-unlock-their-full-potent/4438767",
+      "quote": "Optical character recognition (OCR) is managed via Data Loss Prevention (DLP) policy. Before migration, modify the corresponding DLP policy that needs be applied for OCR to private channels and change locations to all users and groups.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 31,
+      "where": "Why it matters; Risk assessment: Change & support; Governance guidance: At rollout",
+      "type": "applicability",
+      "claim": "Microsoft advises searching both user and group mailboxes for full eDiscovery across the migration.",
+      "status": "supported",
+      "source": "https://techcommunity.microsoft.com/blog/microsoftteamsblog/new-enhancements-in-private-channels-in-microsoft-teams-unlock-their-full-potent/4438767",
+      "quote": "For full eDiscovery, search both user and group mailboxes.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 32,
+      "where": "Risk assessment: Data exposure; Governance guidance: At rollout",
+      "type": "behaviour",
+      "claim": "New private-channel members can see all conversations, including old ones.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/private-channels",
+      "quote": "when new members are added, they can see all conversations (even old conversations) in that private channel.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 33,
+      "where": "Risk assessment: Data exposure",
+      "type": "role",
+      "claim": "Private-channel owners decide direct membership.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/private-channels",
+      "quote": "only the private channel owner can directly add or remove people from it.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 34,
+      "where": "Risk assessment: Data exposure",
+      "type": "absence",
+      "claim": "Microsoft documents no administrator-configurable private-channel member limit below 5,000.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Teams private channel maximum members admin configurable limit 5000. Read private-channels, limits-specifications-teams, teams-policies and Set-CsTeamsChannelsPolicy; no configurable lower membership cap was documented.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 35,
+      "where": "front matter: licensing.model and notes; Cost and licensing; rationale: cost",
+      "type": "licensing",
+      "claim": "Private channels are included in Teams Business and Enterprise plans.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/office365/servicedescriptions/teams-service-description",
+      "quote": "| Feature | Teams Business plans | Teams Enterprise plans | GCC | GCC - High | DOD | Education |\n| Channels - Private | Yes | Yes^3^ | Yes | Yes | Yes | Yes |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 36,
+      "where": "front matter: licensing.notes; Cost and licensing",
+      "type": "absence",
+      "claim": "Microsoft publishes no separate licence for the higher limits or compliance-storage change.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Teams private channels increased limits group compliance license price meter charge. Read Teams service description, private-channels, roadmap record and enhancement blog; none names a separate licence for these enhancements.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 37,
+      "where": "front matter: licensing.notes; Cost and licensing: Meter; rationale: cost",
+      "type": "absence",
+      "claim": "Microsoft documents no separate meter or charge for this change as of December 2026.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Teams private channels increased limits group compliance license price meter charge. Read Teams service description, private-channels and enhancement blog; no enhancement-specific meter or charge was stated.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 38,
+      "where": "controls[0].ui; Governance controls table",
+      "type": "admin-path",
+      "claim": "The printed Purview route reaches the Teams channel message retention-policy team selector.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/create-retention-policies",
+      "quote": "For the Assign admin units page, keep the default of Full directory. ... For the Choose the type of retention policy to create page, select Adaptive or Static",
+      "severity": "minor",
+      "fix": "Use 'Solutions > Data Lifecycle Management > Policies > Retention policies > New retention policy > Assign admin units > Full directory > Choose the type of retention policy to create > Static > Choose locations to apply the policy > Teams channel message > Choose'. The omitted steps are wizard-page headings, not missing branching choices."
+    },
+    {
+      "n": 39,
+      "where": "controls[0].api; Governance controls table",
+      "type": "command",
+      "claim": "Set-RetentionCompliancePolicy -Identity <policy name> -AddTeamsChannelLocation <team> adds the specified team to the retention policy.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/set-retentioncompliancepolicy",
+      "quote": "The AddTeamsChannelLocation parameter specifies the Teams to add to the policy. You can use any value that uniquely identifies the team.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 40,
+      "where": "Governance controls: Retention",
+      "type": "command",
+      "claim": "Set-RetentionCompliancePolicy has an AddTeamsChannelLocationException parameter for excluding teams.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/set-retentioncompliancepolicy",
+      "quote": "The AddTeamsChannelLocationException parameter specifies the Teams to add to the exclusion list when you use the value All for the TeamsChannelLocation parameter.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 41,
+      "where": "controls[0].note; Governance controls: Roles",
+      "type": "role",
+      "claim": "Set-RetentionCompliancePolicy runs in Security & Compliance PowerShell and requires assigned Purview permissions.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/set-retentioncompliancepolicy",
+      "quote": "To use this cmdlet in Security & Compliance PowerShell, you need to be assigned permissions. For more information, see Permissions in the Microsoft Purview compliance portal.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 42,
+      "where": "controls[1].ui; Risk assessment: Security & identity; Governance guidance",
+      "type": "admin-path",
+      "claim": "Teams admin center > Teams > Teams policies > policy > Edit > Create private channels controls private-channel creation.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/teams-policies",
+      "quote": "go to Teams > Teams policies. Select the policy by clicking to the left of the policy name, and then click Edit. ... Create private channels | When On, team owners and members can create private channels.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 43,
+      "where": "controls[1].api; Governance controls table",
+      "type": "command",
+      "claim": "Set-CsTeamsChannelsPolicy -Identity <policy name> -AllowPrivateChannelCreation $false prohibits private-channel creation for the policy.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamschannelspolicy",
+      "quote": "-AllowPrivateChannelCreation: Determines whether a user is allowed to create a private channel. Set this to TRUE to allow. Set this FALSE to prohibit.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 44,
+      "where": "controls[1].note; Governance controls: Roles",
+      "type": "behaviour",
+      "claim": "Teams policy changes may take 24 hours to take effect.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/teams-policies",
+      "quote": "After you edit the global policy or assign a policy, it may take 24 hours for changes to take effect.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 45,
+      "where": "controls[1].note; Governance controls: Team owners",
+      "type": "role",
+      "claim": "Within organisation policy, team owners can enable or disable member creation of private channels in the team's Settings tab.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/private-channels",
+      "quote": "Once you set the policies, team owners can turn off or turn on the ability for members to create private channels in the Settings tab for a team.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 46,
+      "where": "controls[2].api; summary; Scope; Governance guidance",
+      "type": "command",
+      "claim": "Get-TenantPrivateChannelMigrationStatus is a read-only MicrosoftTeams PowerShell command for tenant migration progress.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/get-tenantprivatechannelmigrationstatus",
+      "quote": "You use the Get-TenantPrivateChannelMigrationStatus cmdlet to check the status of private channel migration for your tenant.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 47,
+      "where": "controls[2].note; Scope; Governance controls: Roles",
+      "type": "role",
+      "claim": "The migration-status cmdlet requires tenant administrator permissions.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/get-tenantprivatechannelmigrationstatus",
+      "quote": "This cmdlet requires tenant administrator permissions to execute.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 48,
+      "where": "Scope; Governance guidance",
+      "type": "behaviour",
+      "claim": "The migration status values are NotStarted, InProgress, Completed and RequiresAdminAttention.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/get-tenantprivatechannelmigrationstatus",
+      "quote": "Overall migration status for the tenant. Possible values: NotStarted, InProgress, Completed, RequiresAdminAttention.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 49,
+      "where": "controls[2].governs; Risk assessment: Autonomy & actions; Governance guidance: At rollout",
+      "type": "behaviour",
+      "claim": "Ownerless channels are skipped and reported as requiring administrator attention.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/get-tenantprivatechannelmigrationstatus",
+      "quote": "RequiresAdminAttention | One or more channels were skipped because they have no owners.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 50,
+      "where": "Risk assessment: Autonomy & actions",
+      "type": "role",
+      "claim": "A tenant admin or Teams service admin can add an owner to unblock migration of an ownerless channel.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/get-tenantprivatechannelmigrationstatus",
+      "quote": "If these channels are still in use, a tenant admin or Teams service admin can add an owner to unblock migration.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 51,
+      "where": "Governance guidance: After rollout",
+      "type": "behaviour",
+      "claim": "MigrationCompletionTimeStamp records completion and is populated only when all channels are done.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/get-tenantprivatechannelmigrationstatus",
+      "quote": "MigrationCompletionTimeStamp | DateTime | When migration completed. Only populated when all channels are done.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 52,
+      "where": "controls[2].ui; Governance controls table",
+      "type": "absence",
+      "claim": "Microsoft documents no admin UI for tenant private-channel compliance-migration progress.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"private channel\" \"migration\" \"admin center\" status; Teams private channel migration status admin center opt out defer migration automatic. Read private-channels and Get-TenantPrivateChannelMigrationStatus; no progress UI was documented.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 53,
+      "where": "controls[3]; Governance controls table",
+      "type": "absence",
+      "claim": "Microsoft documents no tenant-wide UI or automation switch to defer or opt out of this compliance migration.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"private channel\" \"migration\" \"opt out\" \"defer\"; Teams private channel migration status admin center opt out defer migration automatic. Read private-channels, retention-policies-teams, migration-status reference and enhancement blog; no deferral switch was documented.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 54,
+      "where": "Scope: Who is affected; Governance guidance: Before rollout",
+      "type": "default",
+      "claim": "Any team owner or member can create a private channel by default.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/private-channels",
+      "quote": "By default, any team owner or team member can create a private channel.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 55,
+      "where": "Scope: Who is affected",
+      "type": "role",
+      "claim": "Guests cannot create private channels.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/private-channels",
+      "quote": "Guests can't create them.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 56,
+      "where": "Scope: Files",
+      "type": "behaviour",
+      "claim": "Each private channel has its own SharePoint site.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/private-channels",
+      "quote": "Each private channel has its own SharePoint site.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 57,
+      "where": "Scope: Files",
+      "type": "applicability",
+      "claim": "SharePoint retention policies can be used for private-channel sites.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/private-channels",
+      "quote": "Retention policies can also be used for private channel sites. For more information, see Learn about retention for SharePoint and OneDrive.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 58,
+      "where": "Risk assessment: Change & support; Open questions",
+      "type": "behaviour",
+      "claim": "The eDiscovery Teams page says compliance copies go to the dedicated private-channel mailbox, unlike the group-mailbox wording elsewhere.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/edisc-search-teams",
+      "quote": "Private channels: Compliance copies go to the dedicated private channel mailbox. You need to search private channel mailboxes when searching for content in private channel messages.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 59,
+      "where": "Risk assessment: Change & support",
+      "type": "behaviour",
+      "claim": "The Content search reference still says private-channel content is stored in users' mailboxes.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/ediscovery-content-search-reference",
+      "quote": "Content from private channels is stored in each user's mailbox, not the team mailbox.",
+      "severity": "minor",
+      "fix": "Replace the Content search clause with: 'The legacy Content search reference, whose guidance now applies only to Microsoft 365 operated by 21Vianet (China), says private channel content is stored in each user's mailbox.' Its warning explicitly limits that page's applicability."
+    },
+    {
+      "n": 60,
+      "where": "Open questions",
+      "type": "absence",
+      "claim": "The private channels page does not specify whether expanded limits and channel meetings activate exactly when migration reports Completed.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"private channels\" \"migration\" \"Completed\" \"limits\" meetings. Read private-channels, enhancement blog and Get-TenantPrivateChannelMigrationStatus; none states that migration completion synchronously activates the higher limits and meetings.",
+      "severity": null,
+      "fix": null
+    }
+  ],
+  "precheck": {
+    "at": "2026-12-03T07:41:51.066Z",
+    "summary": {
+      "links": 13,
+      "unreachable": 0,
+      "uiPaths": 2,
+      "uiPathsWithMissingWords": 0,
+      "apiCalls": 3,
+      "apiCallsNotOnPage": 0,
+      "roadmapDrift": 0
+    },
+    "linkChecks": [
+      {
+        "url": "https://learn.microsoft.com/microsoftteams/private-channels",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoftteams/limits-specifications-teams",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/purview/retention-policies-teams",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/purview/create-retention-policies",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/purview/edisc-search-teams",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/purview/ediscovery-content-search-reference",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/office365/servicedescriptions/teams-service-description",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://techcommunity.microsoft.com/blog/microsoftteamsblog/new-enhancements-in-private-channels-in-microsoft-teams-unlock-their-full-potent/4438767",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://www.microsoft.com/microsoft-365/roadmap?id=500380",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/powershell/module/exchangepowershell/set-retentioncompliancepolicy",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoftteams/teams-policies",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamschannelspolicy",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/powershell/module/microsoftteams/get-tenantprivatechannelmigrationstatus",
+        "ok": true,
+        "status": 200
+      }
+    ],
+    "controlChecks": [
+      {
+        "index": 0,
+        "side": "ui",
+        "governs": "Which teams a Teams channel messages retention policy covers, and so their private channel messages after migration",
+        "docs": "https://learn.microsoft.com/purview/create-retention-policies",
+        "reachable": true,
+        "segments": [
+          "Solutions",
+          "Data Lifecycle Management",
+          "Policies",
+          "Retention policies",
+          "New retention policy",
+          "Full directory",
+          "Static",
+          "Choose locations to apply the policy",
+          "Teams channel message",
+          "Choose"
+        ],
+        "missing": []
+      },
+      {
+        "index": 0,
+        "side": "api",
+        "governs": "Which teams a Teams channel messages retention policy covers, and so their private channel messages after migration",
+        "docs": "https://learn.microsoft.com/powershell/module/exchangepowershell/set-retentioncompliancepolicy",
+        "reachable": true,
+        "token": "Set-RetentionCompliancePolicy",
+        "found": true
+      },
+      {
+        "index": 1,
+        "side": "ui",
+        "governs": "Which users can create private channels",
+        "docs": "https://learn.microsoft.com/microsoftteams/teams-policies",
+        "reachable": true,
+        "segments": [
+          "Teams",
+          "Teams policies",
+          "Edit",
+          "Create private channels"
+        ],
+        "missing": []
+      },
+      {
+        "index": 1,
+        "side": "api",
+        "governs": "Which users can create private channels",
+        "docs": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamschannelspolicy",
+        "reachable": true,
+        "token": "Set-CsTeamsChannelsPolicy",
+        "found": true
+      },
+      {
+        "index": 2,
+        "side": "api",
+        "governs": "Tenant progress of the private channel migration, including ownerless channels skipped",
+        "docs": "https://learn.microsoft.com/powershell/module/microsoftteams/get-tenantprivatechannelmigrationstatus",
+        "reachable": true,
+        "token": "Get-TenantPrivateChannelMigrationStatus",
+        "found": true
+      }
+    ],
+    "roadmapDrift": []
+  },
+  "history": []
+}

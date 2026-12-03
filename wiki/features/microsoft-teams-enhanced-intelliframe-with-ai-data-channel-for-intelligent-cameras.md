@@ -85,15 +85,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 69 statements not yet confirmed"
   - date: "2026-11-30"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 76 statements not yet confirmed"
+  - date: "2026-12-03"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 73 statements not yet confirmed"
 version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-11-30"
+  date: "2026-12-03"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 76
-  confirmed: 76
+  claims: 73
+  confirmed: 73
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -204,10 +206,10 @@ cost: Low. The roadmap item says the capabilities are available with Teams Rooms
 impact: Medium. Only rooms with Teams Rooms Pro and certified AI-capable cameras change, but in-room and remote participants in those rooms all see the new framing and labels.
 -->
 
-<!-- verifier-findings (2026-11-30, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-03, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[0].api; Governance controls table / command: Set-CsTeamsMeetingPolicy -Identity <policy name> -RoomPeopleNameUserOverride On controls video-based people recognition. | Found: roomPeopleNameUserOverride | Control the video-based user identification in meeting rooms. | Off - The room won't send video for identification. On - Room users captured by supported cameras will be identified. | Fix: Keep the face-only call, but add to controls[0].note: 'The people-recognition guide describes RoomPeopleNameUserOverride as the video-identification control; the linked Set-CsTeamsMeetingPolicy reference describes enabling combined voice and face recognition with RoomPeopleNameUserOverride On and RoomAttributeUserOverride Attribute.' Both cited pages were read and give these different descriptions. | Source: https://learn.microsoft.com/microsoftteams/rooms/teams-rooms-people-recognition
-- [supported, minor] controls[1].api; Governance controls table / command: Set-CsTeamsAIPolicy -Identity Global -EnrollFace Disabled disables face enrollment under the global Teams AI policy. | Found: Set-CsTeamsAIPolicy -Identity Global -EnrollFace Disabled Set Teams AI policy "EnrollFace" value to "Disabled" for global as default. | Fix: Add https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsaipolicy to sources and set controls[1].api.docs to that URL; it gives the exact printed call and parameter reference. | Source: https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsaipolicy
-- [supported, minor] controls[1].note; Governance controls table / command: Grant-CsTeamsAIPolicy assigns a custom Teams AI policy to specific users. | Found: Grant-CsTeamsAIPolicy -PolicyName Test -Identity testuser@test.onmicrosoft.com Assigns a given policy to a user. | Fix: Add https://learn.microsoft.com/powershell/module/microsoftteams/grant-csteamsaipolicy to sources as the direct reference for custom-policy assignment. Keep the existing prose; do not copy the enrollment article's malformed example with two -Identity arguments. | Source: https://learn.microsoft.com/powershell/module/microsoftteams/grant-csteamsaipolicy
+- [supported, minor] controls[0].api; Governance controls table / command: Set-CsTeamsMeetingPolicy -Identity <policy name> -RoomPeopleNameUserOverride On controls video-based room people identification. | Found: roomPeopleNameUserOverride | Control the video-based user identification in meeting rooms. | On - Room users captured by supported cameras will be identified. | Fix: Keep the face-only call, but add to controls[0].note: 'The people-recognition guide describes RoomPeopleNameUserOverride as the video-identification control; the Set-CsTeamsMeetingPolicy reference describes enabling combined voice and face recognition with RoomPeopleNameUserOverride On and RoomAttributeUserOverride Attribute.' The differing descriptions appear at https://learn.microsoft.com/microsoftteams/rooms/teams-rooms-people-recognition and https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmeetingpolicy. | Source: https://learn.microsoft.com/microsoftteams/rooms/teams-rooms-people-recognition
+- [supported, minor] controls[1].api; Governance controls table / command: Set-CsTeamsAIPolicy -Identity Global -EnrollFace Disabled disables face enrollment under the global Teams AI policy. | Found: Set-CsTeamsAIPolicy -Identity Global -EnrollFace Disabled Set Teams AI policy "EnrollFace" value to "Disabled" for global as default. | Fix: Add https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsaipolicy to sources and use it for controls[1].api.docs; it provides the exact printed call and its parameter reference. | Source: https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsaipolicy
+- [supported, minor] controls[1].note; Governance controls table / command: Grant-CsTeamsAIPolicy assigns a custom Teams AI policy to specific users. | Found: Grant-CsTeamsAIPolicy -PolicyName Test -Identity testuser@test.onmicrosoft.com Assigns a given policy to a user. | Fix: Add https://learn.microsoft.com/powershell/module/microsoftteams/grant-csteamsaipolicy to sources as the direct reference for custom-policy assignment. Keep the existing prose; do not copy the enrollment guide's malformed example with two -Identity arguments. | Source: https://learn.microsoft.com/powershell/module/microsoftteams/grant-csteamsaipolicy
 -->

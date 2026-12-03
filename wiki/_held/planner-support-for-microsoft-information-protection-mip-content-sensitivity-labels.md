@@ -71,7 +71,7 @@ controls:
       kind: "powershell"
       call: "Set-Label -Identity <label> -EncryptionEnabled $true"
       docs: "https://learn.microsoft.com/powershell/module/exchangepowershell/set-label"
-    note: "General label control. Watermarks are set with -ApplyWaterMarkingEnabled. Not confirmed to govern Planner: which settings Planner honours is not documented."
+    note: "General label control. Watermarks are set with -ApplyWaterMarkingEnabled. Not confirmed to govern Planner. The UI route is for the modern label scheme; in the classic label scheme, select + Create a label on the Sensitivity labels page."
   - governs: "Which users and groups receive published sensitivity labels"
     scope: "group"
     ui:
@@ -104,19 +104,23 @@ changes:
     note: "Corrected the Graph roster label permissions (delegated Tasks.ReadWrite, application Tasks.ReadWrite.All), removed an unsupported 'without warning', and set licensing to included with the Planner app's Microsoft 365 licence."
   - date: "2026-12-03"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 61 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 2
+  - date: "2026-12-03"
+    note: "Qualified the label-creation path in the controls table: it is the modern label scheme route; in the classic scheme, admins select + Create a label on the Sensitivity labels page."
+  - date: "2026-12-03"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 2 of 73 statements contradicted, 0 unconfirmed; taken offline until corrected"
+version: 3
 verification:
   status: "held"
   date: "2026-12-03"
-  version: 2
+  version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 61
-  confirmed: 60
+  claims: 73
+  confirmed: 71
   unconfirmed: 0
-  contradicted: 1
-  attempts: 2
-  hash: "2fdf7a2c78cbf76228513bb62a33495d"
+  contradicted: 2
+  attempts: 3
+  hash: "5e72cd489777e9536dc53b87ffa27bdc"
 ---
 
 ## What's changing
@@ -191,7 +195,7 @@ No Planner-specific licence, meter or charge for content labels is published at 
 <table class="controls">
 <thead><tr><th>Control</th><th>Admin UI</th><th>API and automation</th></tr></thead>
 <tbody>
-<tr><td data-label="Control"><strong>Which sensitivity labels exist and their encryption and marking settings</strong><br><small>Tenant</small><br><small class="controls__note">General label control. Watermarks are set with -ApplyWaterMarkingEnabled. Not confirmed to govern Planner: which settings Planner honours is not documented.</small></td><td data-label="Admin UI"><strong>Microsoft Purview portal</strong><br>Solutions › Information Protection › Sensitivity labels › + Create › Label <a href="https://learn.microsoft.com/purview/create-sensitivity-labels" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-Label -Identity &lt;label&gt; -EncryptionEnabled $true</code> <a href="https://learn.microsoft.com/powershell/module/exchangepowershell/set-label" rel="noopener" class="controls__docs">Learn</a></td></tr>
+<tr><td data-label="Control"><strong>Which sensitivity labels exist and their encryption and marking settings</strong><br><small>Tenant</small><br><small class="controls__note">General label control. Watermarks are set with -ApplyWaterMarkingEnabled. Not confirmed to govern Planner. The UI route is for the modern label scheme; in the classic label scheme, select + Create a label on the Sensitivity labels page.</small></td><td data-label="Admin UI"><strong>Microsoft Purview portal</strong><br>Solutions › Information Protection › Sensitivity labels › + Create › Label <a href="https://learn.microsoft.com/purview/create-sensitivity-labels" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-Label -Identity &lt;label&gt; -EncryptionEnabled $true</code> <a href="https://learn.microsoft.com/powershell/module/exchangepowershell/set-label" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Which users and groups receive published sensitivity labels</strong><br><small>Group</small><br><small class="controls__note">General label publishing control; whether Planner reads label policies the same way as Office apps is not documented.</small></td><td data-label="Admin UI"><strong>Microsoft Purview portal</strong><br>Solutions › Information Protection › Publishing policies › Publish label <a href="https://learn.microsoft.com/purview/create-sensitivity-labels" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-LabelPolicy -Identity &lt;policy&gt; -AddLabels &lt;labels&gt;</code> <a href="https://learn.microsoft.com/powershell/module/exchangepowershell/set-labelpolicy" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Sensitivity label assigned to a roster-contained plan</strong><br><small class="controls__note">Beta. The request body sets sensitivityLabelId and assignmentMethod. Delegated work or school access needs Tasks.ReadWrite; application access needs Tasks.ReadWrite.All. Not stated to be this roadmap feature's mechanism.</small></td><td data-label="Admin UI"><em class="controls__gap">Not yet documented</em></td><td data-label="API and automation"><strong>Microsoft Graph</strong><br><code>POST /beta/planner/rosters/{rosterId}/assignSensitivityLabel</code> <a href="https://learn.microsoft.com/graph/api/plannerroster-assignsensitivitylabel?view=graph-rest-beta" rel="noopener" class="controls__docs">Learn</a></td></tr>
 </tbody>
@@ -216,7 +220,6 @@ impact: Low. People notice only on plans that carry a label with protection sett
 <!-- verifier-findings (2026-12-03, held; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] controls[0].ui; Governance controls: first row / admin-path: The unqualified label-creation route is Microsoft Purview portal > Solutions > Information Protection > Sensitivity labels > + Create > Label. | Found: Classic label scheme: On the Sensitivity labels page, select + Create a label ... Modern label scheme: On the Sensitivity labels page, select + Create and then Label | Fix: Keep the printed route but qualify controls[0].note and the rendered row with 'The UI route is for the modern label scheme; in the classic label scheme, select + Create a label on the Sensitivity labels page.' The cited page also makes clear that subsequent scope and settings prompts configure protection; the current route starts creation. | Source: https://learn.microsoft.com/purview/create-sensitivity-labels
-These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[1].ui; Governance controls: second row; Scope: Roles / admin-path: Sensitivity-label publishing is reached through Purview > Solutions > Information Protection > Publishing policies > Publish label. | Found: Solutions > Information Protection > Publishing policies. ... select Publish label to start the Create policy configuration. ... On the Choose sensitivity labels to publish page, select the Choose sensitivity labels to publish link. | Fix: The printed route correctly opens policy creation but stops before choosing labels. Extend it to 'Solutions > Information Protection > Publishing policies > Publish label > Choose sensitivity labels to publish > Choose sensitivity labels to publish', and state in the note that policy prompts select the recipient users and groups. | Source: https://learn.microsoft.com/purview/create-sensitivity-labels
+- [contradicted, blocker] controls[1].api; Governance controls table / command: Set-LabelPolicy -Identity <policy> -AddLabels <labels> sets which users and groups receive published sensitivity labels. | Found: The AddLabels parameter specifies the sensitivity labels that you want to add to the policy. | Fix: Keep the call but change controls[1].governs and its rendered table heading to 'Which sensitivity labels are included in a publishing policy'. -AddLabels changes the policy's label list, not its recipient selection; the governance checklist's instruction to add labels to a policy remains correct. | Source: https://learn.microsoft.com/powershell/module/exchangepowershell/set-labelpolicy
+- [contradicted, blocker] Open questions: final bullet / absence: Whether Planner plan sensitivity-label changes are recorded in the audit log remains an open question. | Found: Represents an audit record for Planner plan sensitivity label events. This resource captures information about these activities as part of the Microsoft 365 unified audit log. | Fix: Remove 'and are label changes on plans recorded in the audit log?' from the final Open questions bullet, leaving 'Which licence do Planner users need to apply a label to a plan?' Microsoft documents Planner plan sensitivity-label audit records at https://learn.microsoft.com/graph/api/resources/security-plannerplansensitivitylabelauditrecord?view=graph-rest-1.0. | Source: https://learn.microsoft.com/graph/api/resources/security-plannerplansensitivitylabelauditrecord?view=graph-rest-1.0
 -->
