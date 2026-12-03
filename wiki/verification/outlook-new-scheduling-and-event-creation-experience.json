@@ -2,41 +2,33 @@
   "slug": "outlook-new-scheduling-and-event-creation-experience",
   "roadmapId": 498914,
   "title": "Outlook and Teams calendars: redesigned scheduling and event creation, with Copilot capabilities",
-  "status": "held",
+  "status": "verified-with-gaps",
   "date": "2026-12-03",
-  "version": 1,
+  "version": 2,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
-  "attempts": 1,
+  "attempts": 0,
   "standard": "8d9ea11d6387",
   "writerStandard": "09a7e0bf2292",
-  "verifierVerdict": "hold",
-  "notes": [
-    "claim 43: severity blocker on a rationale: impact rating lowered to minor; ratings are judgements and cannot hold a page"
-  ],
-  "hold": {
-    "reason": "failed",
-    "since": "2026-12-03",
-    "reasons": [
-      "1 blocking finding (claim 38)"
-    ]
-  },
+  "verifierVerdict": "pass",
+  "notes": [],
+  "hold": null,
   "counts": {
-    "claims": 46,
-    "confirmed": 41,
-    "unconfirmed": 3,
-    "contradicted": 2,
-    "blocker": 1,
-    "major": 2,
-    "minor": 3
+    "claims": 45,
+    "confirmed": 45,
+    "unconfirmed": 0,
+    "contradicted": 0,
+    "blocker": 0,
+    "major": 0,
+    "minor": 1
   },
-  "summary": "Hold: the briefing incorrectly presents assigning or removing the Microsoft 365 Copilot add-on licence as governing every Copilot feature, although Microsoft documents Basic features without that add-on. It also promises the updated experience to everyone creating events despite leaving its actual reach and arrival behaviour unresolved. The roadmap details and the documented room-booking and licence-assignment controls are supported.",
+  "summary": "The briefing passes: its roadmap facts, administrative paths and commands are supported, and it distinguishes the redesign's undocumented details from related Copilot features. The statement describing Microsoft 365 Copilot as an add-on needs a supporting citation.",
   "claims": [
     {
       "n": 1,
-      "where": "title; summary; What's changing; Governance guidance",
+      "where": "title; summary; What's changing; Why it matters; rationale: risk and impact",
       "type": "record",
-      "claim": "The Outlook and Teams calendars receive an updated scheduling and event creation experience.",
+      "claim": "The change updates scheduling and event creation in the Outlook and Teams calendars.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "The Outlook and Teams calendars will receive an update to the scheduling and event creation experience.",
@@ -45,9 +37,9 @@
     },
     {
       "n": 2,
-      "where": "title; summary; What's changing",
+      "where": "title; summary; What's changing; Governance guidance",
       "type": "record",
-      "claim": "New capabilities in the experience enhance scheduling using Copilot.",
+      "claim": "The updated experience includes planned capabilities to streamline and enhance scheduling using Copilot.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "Additionally, new capabilities will be available in this new experience to help streamline and enhance scheduling using Copilot.",
@@ -58,7 +50,7 @@
       "n": 3,
       "where": "What's changing",
       "type": "record",
-      "claim": "The roadmap description carries the newoutlookforwindows tag.",
+      "claim": "The roadmap description carries the #newoutlookforwindows tag.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "#newoutlookforwindows",
@@ -67,7 +59,18 @@
     },
     {
       "n": 4,
-      "where": "front matter: status; summary; What's changing; Why it matters",
+      "where": "front matter: products",
+      "type": "record",
+      "claim": "The listed products are Microsoft Teams, Outlook and Microsoft Copilot (Microsoft 365).",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"products\": [\"Microsoft Teams\", \"Outlook\", \"Microsoft Copilot (Microsoft 365)\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 5,
+      "where": "front matter: status; summary; What's changing; Why it matters; Governance guidance",
       "type": "record",
       "claim": "The roadmap status is Launched.",
       "status": "supported",
@@ -77,24 +80,13 @@
       "fix": null
     },
     {
-      "n": 5,
+      "n": 6,
       "where": "front matter: releasePhase; What's changing",
       "type": "record",
-      "claim": "The roadmap lists General Availability and Preview release phases.",
+      "claim": "The roadmap lists General Availability and Preview as release phases.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"releasePhase\": [\"General Availability\", \"Preview\"]",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 6,
-      "where": "front matter: previewDate; What's changing",
-      "type": "record",
-      "claim": "The roadmap preview date is August CY2025.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"previewDate\": \"August CY2025\"",
       "severity": null,
       "fix": null
     },
@@ -111,6 +103,17 @@
     },
     {
       "n": 8,
+      "where": "front matter: previewDate; What's changing",
+      "type": "record",
+      "claim": "The roadmap preview date is August CY2025.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"previewDate\": \"August CY2025\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 9,
       "where": "front matter: clouds; What's changing; Scope",
       "type": "record",
       "claim": "The roadmap lists Worldwide (Standard Multi-Tenant).",
@@ -121,10 +124,10 @@
       "fix": null
     },
     {
-      "n": 9,
+      "n": 10,
       "where": "front matter: platforms; What's changing; Scope",
       "type": "record",
-      "claim": "The roadmap lists Desktop, Teams and Surface Devices, and Web.",
+      "claim": "The roadmap platforms are Desktop, Teams and Surface Devices, and Web.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"platforms\": [\"Desktop\", \"Teams and Surface Devices\", \"Web\"]",
@@ -132,21 +135,10 @@
       "fix": null
     },
     {
-      "n": 10,
-      "where": "front matter: products",
-      "type": "record",
-      "claim": "The record names Microsoft Teams, Outlook and Microsoft Copilot (Microsoft 365).",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"products\": [\"Microsoft Teams\", \"Outlook\", \"Microsoft Copilot (Microsoft 365)\"]",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 11,
       "where": "front matter: roadmapModified",
       "type": "record",
-      "claim": "The roadmap record was modified on 2026-12-02T23:58:27.",
+      "claim": "The roadmap record was modified at 2026-12-02T23:58:27.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"modified\": \"2026-12-02T23:58:27\"",
@@ -155,23 +147,23 @@
     },
     {
       "n": 12,
-      "where": "What's changing; rationale: risk",
+      "where": "What's changing",
       "type": "absence",
-      "claim": "Microsoft Learn does not describe this specific roadmap item beyond the roadmap's description.",
+      "claim": "Microsoft Learn does not describe this specific roadmap item as of December 2026.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Outlook 498914 scheduling experience; \"new scheduling\" \"Outlook\"; \"scheduling and event creation experience\". Opened current and previous-year Copilot release notes and new Outlook release notes; found no identification of this item.",
+      "quote": "Searched: Outlook \"498914\" \"scheduling\" event creation Copilot default licensing admin policy; \"Outlook\" \"new scheduling and event creation\" control license default. Opened current and previous-year Copilot release notes and Outlook policy management; no description identifying this item found.",
       "severity": null,
       "fix": null
     },
     {
       "n": 13,
-      "where": "What's changing; Open questions; rationale: risk",
+      "where": "What's changing; Governance guidance; Open questions; rationale: risk",
       "type": "absence",
-      "claim": "Microsoft has not specified which Copilot capabilities belong to this item.",
+      "claim": "Microsoft has not identified which Copilot capabilities belong to this particular redesign.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Outlook new event form Copilot scheduling capabilities calendar mailbox data previous form classic Outlook 498914. Opened both Copilot release-note pages and new Outlook release notes; no capabilities were tied to 498914.",
+      "quote": "Searched: \"498914\" Copilot licensing data classic Outlook rollout; \"Outlook\" \"scheduling and event creation\" \"Copilot\" licensing data automatic. Searched both Copilot release-note pages for 498914 and scheduling/event-creation terms; opened the room rebooking page; no identifying link found.",
       "severity": null,
       "fix": null
     },
@@ -179,73 +171,106 @@
       "n": 14,
       "where": "What's changing; Open questions",
       "type": "absence",
-      "claim": "Microsoft has not stated whether the previous event form remains available for this item.",
+      "claim": "Microsoft has not stated whether the previous event form remains available for this redesign.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Outlook new event form Copilot scheduling capabilities calendar mailbox data previous form classic Outlook 498914. Opened new Outlook release notes, both Copilot release-note pages and Policy Management; no previous-form option for this item found.",
+      "quote": "Searched: \"Outlook\" \"scheduling and event creation\" classic previous form; Outlook \"498914\" calendar data old form automatic default. Opened Outlook policy management and searched both Copilot release-note pages; no previous-form availability statement for this redesign found.",
       "severity": null,
       "fix": null
     },
     {
       "n": 15,
-      "where": "front matter: defaultState; What's changing; Why it matters; Open questions",
+      "where": "front matter: defaultState; What's changing; Why it matters; Open questions; rationale: impact",
       "type": "default",
-      "claim": "The sources do not state what this specific experience does on arrival, so its defaultState is unknown.",
+      "claim": "The redesign's default state and exact recipient population are not stated, so defaultState is unknown.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: \"new scheduling and event creation\" \"default\"; \"scheduling and event creation experience\" admin disable default license. Read roadmap, Policy Management, both Copilot release-note pages and new Outlook release notes; no item-specific default found.",
+      "quote": "Searched: \"Outlook\" \"new scheduling\" \"default\"; Outlook \"498914\" calendar data old form automatic default. Read the roadmap description and Outlook policy management; searched both Copilot release-note pages. No item-specific default, automatic rollout or recipient statement found.",
       "severity": null,
       "fix": null
     },
     {
       "n": 16,
-      "where": "controls[0]; summary; Risk assessment; Governance controls",
+      "where": "summary; licensing.notes; controls[3].note; Cost and licensing; Scope; Open questions; rationale: cost",
       "type": "absence",
-      "claim": "No tenant or user UI switch or API for this scheduling and event creation experience is documented.",
+      "claim": "Licensing specific to this item's unidentified Copilot capabilities is not yet published.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Outlook \"new scheduling\" \"event creation\" Copilot license admin control; \"scheduling and event creation experience\" admin disable default license. Read Policy Management and Configure Microsoft Copilot settings; no switch or API for this experience found.",
+      "quote": "Searched: Outlook \"new scheduling\" \"licensing\"; Outlook \"scheduling and event creation\" pricing license meter. Opened new Outlook licensing, room rebooking and the Copilot service description; searched release notes. General product and related-feature licensing does not identify this item's capabilities.",
       "severity": null,
       "fix": null
     },
     {
       "n": 17,
-      "where": "front matter: licensing.model; licensing.notes; summary; Cost and licensing; Scope",
-      "type": "licensing",
-      "claim": "Licensing specific to this item's Copilot capabilities is not yet published, and the licensing model is unknown.",
+      "where": "Cost and licensing",
+      "type": "absence",
+      "claim": "No meter is documented specifically for this roadmap item.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365-apps/outlook/get-started/licensing-options",
-      "quote": "To use the Outlook for Windows desktop app (either the classic or new version) with a Microsoft 365 organizational email address, you need to purchase a plan that includes the desktop versions of the Microsoft 365 apps.",
-      "severity": "minor",
-      "fix": "The feature-specific licensing gap is confirmed, but unknown omits published product-level licensing. Set licensing.model to included for the base calendar redesign and add: 'New Outlook for Windows requires a plan that includes desktop Microsoft 365 apps for an organisational account. Licensing specific to this item's Copilot capabilities is not yet published.' Cite https://learn.microsoft.com/microsoft-365-apps/outlook/get-started/licensing-options. Do not describe the Copilot capabilities as included."
+      "source": null,
+      "quote": "Searched: Outlook \"498914\" \"meter\"; Outlook \"scheduling and event creation\" pricing license meter. Opened new Outlook licensing, room rebooking and the Copilot service description; no meter for this particular redesign found.",
+      "severity": null,
+      "fix": null
     },
     {
       "n": 18,
-      "where": "Cost and licensing",
+      "where": "Risk assessment: Data exposure",
       "type": "absence",
-      "claim": "No meter is documented for this item.",
+      "claim": "Microsoft has not described which calendar or mailbox data the unidentified capabilities in this redesign read.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Outlook Copilot scheduling event creation licensing price meter prerequisites Microsoft 365. Read product licensing, Copilot licence-options and requirements excerpts, and both Copilot release-note pages; no meter for 498914 found.",
+      "quote": "Searched: Outlook \"scheduling and event creation\" calendar mailbox data; \"498914\" Copilot licensing data classic Outlook rollout. Opened the Copilot service description and room rebooking page; searched both release-note pages. No data-access description tied to this item's capabilities found.",
       "severity": null,
       "fix": null
     },
     {
       "n": 19,
-      "where": "Scope: Licences and roles",
+      "where": "Scope: Apps; Open questions",
       "type": "absence",
-      "claim": "Roles specific to this item are not yet published.",
+      "claim": "Microsoft has not specified whether this redesign includes classic Outlook for Windows.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Outlook \"498914\" calendar data permissions roles license meter classic Outlook; \"scheduling and event creation experience\" calendar mailbox data roles permissions. Read roadmap, Policy Management and Copilot settings; no item-specific role found.",
+      "quote": "Searched: \"498914\" Copilot licensing data classic Outlook rollout; \"Outlook\" \"scheduling and event creation\" classic previous form. Read the roadmap's Desktop platform and newoutlookforwindows tag; opened room rebooking and searched release notes. No classic-client scope for this redesign found.",
       "severity": null,
       "fix": null
     },
     {
       "n": 20,
+      "where": "licensing.notes; Cost and licensing; Scope: Licences and roles",
+      "type": "licensing",
+      "claim": "Using new Outlook for Windows with an organisational account requires a plan that includes desktop Microsoft 365 apps.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/outlook/get-started/licensing-options",
+      "quote": "To use the Outlook for Windows desktop app (either the classic or new version) with a Microsoft 365 organizational email address, you need to purchase a plan that includes the desktop versions of the Microsoft 365 apps.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 21,
+      "where": "front matter: licensing.model",
+      "type": "licensing",
+      "claim": "The redesigned Outlook screen uses the included product-licensing model, with feature-specific Copilot entitlement left open in the notes.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/outlook/get-started/licensing-options",
+      "quote": "For example, a Business Standard or Business Premium plan provides access to a Microsoft 365 email address and the desktop versions of Outlook and other Microsoft 365 apps.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 22,
+      "where": "licensing.notes; controls[3].note; Cost and licensing; Governance guidance; rationale: cost",
+      "type": "licensing",
+      "claim": "The organiser needs a Microsoft 365 Copilot licence for the related room-rebooking capability, so licence assignment governs access to that capability.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/outlook/calendaring/configure-copilot-room-rebook",
+      "quote": "Copilot room rebooking is available when:\n- The organizer has a Microsoft 365 Copilot license.\n- The meeting is created or updated from a supported client.\n- The organizer adds a room to the meeting.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 23,
       "where": "What's changing; Risk assessment: Data exposure",
       "type": "behaviour",
-      "claim": "Intelligent Draft Agenda proposes an agenda when creating or editing a Calendar event, for the user to review, edit and send.",
+      "claim": "Intelligent Draft Agenda proposes an agenda when creating or editing a Calendar event for the user to review, edit and send.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/previous-year-release-notes",
       "quote": "When creating or editing an event in Calendar, Copilot will propose an agenda, ready for you to review, edit, and send as part of your meeting invite.",
@@ -253,21 +278,32 @@
       "fix": null
     },
     {
-      "n": 21,
+      "n": 24,
       "where": "What's changing",
-      "type": "date",
-      "claim": "The November 12, 2025 release-note entry describes Intelligent Draft Agenda on the web.",
+      "type": "availability",
+      "claim": "The cited Intelligent Draft Agenda release-note entry is for Web.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/previous-year-release-notes",
-      "quote": "## November 12, 2025 ... ### Outlook ... **Intelligent Draft Agenda with Copilot** [Web]",
+      "quote": "Intelligent Draft Agenda with Copilot [Web]",
       "severity": null,
       "fix": null
     },
     {
-      "n": 22,
+      "n": 25,
       "where": "What's changing",
+      "type": "date",
+      "claim": "The Intelligent Draft Agenda entry appears under November 12, 2025.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/previous-year-release-notes",
+      "quote": "November 12, 2025\n\nUpdates released between October 28, 2025, and November 12, 2025.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 26,
+      "where": "What's changing; rationale: risk",
       "type": "availability",
-      "claim": "Copilot room rebooking supports Outlook on the web, new Outlook for Windows and the Calendar in Teams.",
+      "claim": "Room rebooking supports Outlook on the web, new Outlook for Windows and Calendar in Microsoft Teams.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365-apps/outlook/calendaring/configure-copilot-room-rebook",
       "quote": "Copilot room rebooking is currently supported in Outlook on the web, new Outlook for Windows, and the Calendar in Microsoft Teams.",
@@ -275,7 +311,18 @@
       "fix": null
     },
     {
-      "n": 23,
+      "n": 27,
+      "where": "Scope: Apps",
+      "type": "availability",
+      "claim": "Classic Outlook for Windows is not currently supported for the related room-rebooking feature.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/outlook/calendaring/configure-copilot-room-rebook",
+      "quote": "Classic Outlook for Windows isn't currently supported.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 28,
       "where": "What's changing",
       "type": "default",
       "claim": "Rebook declined rooms is enabled by default.",
@@ -286,7 +333,84 @@
       "fix": null
     },
     {
-      "n": 24,
+      "n": 29,
+      "where": "What's changing; controls[1].note",
+      "type": "behaviour",
+      "claim": "The Rebook declined rooms control is available in the event form.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/outlook/calendaring/configure-copilot-room-rebook",
+      "quote": "The control is available in the event form, Places finder, or Room Finder.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 30,
+      "where": "Risk assessment: Autonomy & actions",
+      "type": "behaviour",
+      "claim": "For the documented room-rebooking feature, Copilot automatically tries to book another room when an organiser-added room declines.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/outlook/calendaring/configure-copilot-room-rebook",
+      "quote": "If the original room was added from a supported client or through Copilot scheduling, Copilot will automatically try to book another room if that room declines the invitation.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 31,
+      "where": "Why it matters; Risk assessment: Autonomy & actions",
+      "type": "behaviour",
+      "claim": "Copilot might choose a room informally reserved for particular users if no booking policy enforces that reservation.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/outlook/calendaring/configure-copilot-room-rebook",
+      "quote": "If a room is informally reserved for specific users or groups but has no booking policy that enforces it, Copilot might choose it as a substitute.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 32,
+      "where": "Why it matters; Risk assessment; Governance controls; rationale: risk",
+      "type": "applicability",
+      "claim": "Exchange room booking policies govern whether a room can accept Copilot rebooking requests.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/outlook/calendaring/configure-copilot-room-rebook",
+      "quote": "Booking policy: Whether the room can accept the request, including availability, booking horizon, and organizer permissions.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 33,
+      "where": "controls[2].note; Governance guidance",
+      "type": "applicability",
+      "claim": "Rooms configured to require delegate approval are not considered as Copilot rebooking substitutes.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/outlook/calendaring/configure-copilot-room-rebook",
+      "quote": "These rooms are configured with RequestInPolicy (or AllRequestInPolicy set to $true) and ResourceDelegates. They may remain tentative until a delegate responds, and these rooms will not be considered as substitutes.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 34,
+      "where": "controls[0]; summary; Risk assessment: Change & support; Governance controls",
+      "type": "absence",
+      "claim": "Microsoft documents neither an admin/user UI switch nor an automation setting specifically for this scheduling and event-creation redesign.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Outlook\" \"event creation experience\" \"policy\"; \"Outlook\" \"scheduling\" \"event creation\" \"Set-OwaMailboxPolicy\". Opened Outlook policy management and Set-OwaMailboxPolicy; searched that reference for scheduling, rebook, Copilot and event-experience names. No redesign switch found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 35,
+      "where": "controls[1]; Risk assessment: Autonomy & actions",
+      "type": "absence",
+      "claim": "There is no separately documented organisation-wide UI or automation switch for Copilot room rebooking.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/outlook/calendaring/configure-copilot-room-rebook",
+      "quote": "Administrators can't enable or disable Copilot room rebooking separately at the tenant or user level.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 36,
       "where": "controls[1].note; Governance guidance: At rollout",
       "type": "behaviour",
       "claim": "Organisers can turn off Rebook declined rooms per meeting in the event form.",
@@ -297,128 +421,51 @@
       "fix": null
     },
     {
-      "n": 25,
-      "where": "licensing.notes; controls[3].note; Cost and licensing; rationale: cost",
-      "type": "licensing",
-      "claim": "Copilot room rebooking requires the organiser to have a Microsoft 365 Copilot licence.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365-apps/outlook/calendaring/configure-copilot-room-rebook",
-      "quote": "Copilot room rebooking is available when: The organizer has a Microsoft 365 Copilot license.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 26,
-      "where": "Scope: Apps",
-      "type": "availability",
-      "claim": "Classic Outlook for Windows is not currently supported for Copilot room rebooking.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365-apps/outlook/calendaring/configure-copilot-room-rebook",
-      "quote": "Classic Outlook for Windows isn't currently supported.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 27,
-      "where": "controls[1]; Risk assessment: Autonomy & actions",
-      "type": "absence",
-      "claim": "There is no separate organisation-wide admin UI control or API switch for Copilot room rebooking.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Copilot room rebooking tenant user admin control disable PowerShell. Opened Configure Automatic Room Rebooking with Copilot: 'Administrators can't enable or disable Copilot room rebooking separately at the tenant or user level.'",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 28,
-      "where": "Risk assessment: Autonomy & actions",
-      "type": "behaviour",
-      "claim": "Copilot automatically tries another room when an organiser-added room declines in the supported room-rebooking scenario.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365-apps/outlook/calendaring/configure-copilot-room-rebook",
-      "quote": "If the original room was added from a supported client or through Copilot scheduling, Copilot will automatically try to book another room if that room declines the invitation.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 29,
-      "where": "Why it matters; Risk assessment: Autonomy & actions; Governance guidance",
-      "type": "behaviour",
-      "claim": "Copilot might choose an informally reserved room if no booking policy enforces that reservation.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365-apps/outlook/calendaring/configure-copilot-room-rebook",
-      "quote": "If a room is informally reserved for specific users or groups but has no booking policy that enforces it, Copilot might choose it as a substitute.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 30,
-      "where": "Why it matters; Risk assessment; Governance controls; rationale: risk",
-      "type": "applicability",
-      "claim": "Exchange room booking policies govern whether a room can accept Copilot rebooking requests.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365-apps/outlook/calendaring/configure-copilot-room-rebook",
-      "quote": "Copilot considers the original room's location context and booking policy when selecting a replacement. ... Booking policy: Whether the room can accept the request, including availability, booking horizon, and organizer permissions.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 31,
-      "where": "controls[2].note",
-      "type": "behaviour",
-      "claim": "Rooms configured to require delegate approval are not considered as Copilot rebooking substitutes.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365-apps/outlook/calendaring/configure-copilot-room-rebook",
-      "quote": "These rooms are configured with RequestInPolicy (or AllRequestInPolicy set to $true) and ResourceDelegates. They may remain tentative until a delegate responds, and these rooms will not be considered as substitutes.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 32,
+      "n": 37,
       "where": "controls[2].ui; Governance controls table",
       "type": "admin-path",
-      "claim": "The room delegate-approval option is at Exchange admin center > Recipients > Resources > room mailbox > Booking > Booking delegate settings > Manage delegate settings > Select delegates who can accept or decline booking requests.",
+      "claim": "Exchange admin center > Recipients > Resources > room mailbox > Booking > Booking delegate settings > Manage delegate settings > Select delegates who can accept or decline booking requests configures delegate approval.",
       "status": "supported",
       "source": "https://learn.microsoft.com/exchange/recipients-in-exchange-online/manage-resource-mailboxes",
-      "quote": "go to Recipients > Resources ... select the room mailbox ... Booking tab ... Select Manage delegate settings in the Booking delegate settings section ... Select delegates who can accept or decline booking requests",
+      "quote": "Select Manage delegate settings in the Booking delegate settings section to configure the following options: ... Select delegates who can accept or decline booking requests",
       "severity": null,
       "fix": null
     },
     {
-      "n": 33,
+      "n": 38,
       "where": "controls[2].api; Governance controls table",
       "type": "command",
-      "claim": "Set-CalendarProcessing -Identity <room mailbox> -AllBookInPolicy $false -AllRequestInPolicy $true -ResourceDelegates <users or groups> configures room delegate approval.",
+      "claim": "Set-CalendarProcessing -Identity <room mailbox> -AllBookInPolicy $false -AllRequestInPolicy $true -ResourceDelegates <users or groups> sets the room's delegate-approval policy.",
       "status": "supported",
       "source": "https://learn.microsoft.com/exchange/recipients-in-exchange-online/manage-resource-mailboxes",
-      "quote": "$P | foreach {Set-CalendarProcessing -Identity $_.Identity -AllBookInPolicy $false -AllRequestInPolicy $true -ResourceDelegates \"Robin Wood\"} ... ResourceDelegates: {users or groups}",
+      "quote": "$P | foreach {Set-CalendarProcessing -Identity $_.Identity -AllBookInPolicy $false -AllRequestInPolicy $true -ResourceDelegates \"Robin Wood\"}",
       "severity": null,
       "fix": null
     },
     {
-      "n": 34,
+      "n": 39,
       "where": "controls[3].ui; Governance controls table",
       "type": "admin-path",
-      "claim": "User licences are managed at Microsoft 365 admin center > Users > Active users > user > Licenses and Apps > Licenses.",
+      "claim": "Microsoft 365 admin center > Users > Active users > user > Licenses and Apps > Licenses is the route to a user's licence assignments.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/admin/manage/assign-licenses-to-users",
-      "quote": "go to the Users > Active users page. ... Select the row of the user ... select Licenses and Apps. ... Expand the Licenses section, select the boxes for the licenses that you want to assign",
+      "quote": "In the admin center, go to the Users > Active users page. ... select Licenses and Apps. ... Expand the Licenses section, select the boxes for the licenses that you want to assign",
       "severity": null,
       "fix": null
     },
     {
-      "n": 35,
+      "n": 40,
       "where": "controls[3].api; Governance controls table",
       "type": "command",
-      "claim": "Set-MgUserLicense -UserId $userUPN -AddLicenses @{SkuId = \"<SkuId>\"} -RemoveLicenses @() assigns a user licence through Microsoft Graph PowerShell.",
+      "claim": "Set-MgUserLicense -UserId $userUPN -AddLicenses @{SkuId = \"<SkuId>\"} -RemoveLicenses @() assigns a selected licence to a user.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/enterprise/assign-licenses-to-user-accounts-with-microsoft-365-powershell",
-      "quote": "To assign a license to a user, use the following command in PowerShell. ... Set-MgUserLicense -UserId $userUPN -AddLicenses @{SkuId = \"<SkuId>\"} -RemoveLicenses @()",
+      "quote": "To assign a license to a user, use the following command in PowerShell.\nSet-MgUserLicense -UserId $userUPN -AddLicenses @{SkuId = \"<SkuId>\"} -RemoveLicenses @()",
       "severity": null,
       "fix": null
     },
     {
-      "n": 36,
+      "n": 41,
       "where": "Scope: Licences and roles; Governance controls",
       "type": "role",
       "claim": "Assigning licences requires at least the License or User Administrator role.",
@@ -429,10 +476,10 @@
       "fix": null
     },
     {
-      "n": 37,
+      "n": 42,
       "where": "Governance controls",
       "type": "role",
-      "claim": "Resource-mailbox changes require the permissions listed under Recipients in Feature permissions in Exchange Online.",
+      "claim": "Room mailbox booking-policy changes require the Exchange permissions identified under Recipients in Feature permissions in Exchange Online.",
       "status": "supported",
       "source": "https://learn.microsoft.com/exchange/recipients-in-exchange-online/manage-resource-mailboxes",
       "quote": "You must be assigned permissions before you can perform this procedure or procedures. To see what permissions you need, see the \"Recipients\" entry in the Feature permissions in Exchange Online article.",
@@ -440,29 +487,18 @@
       "fix": null
     },
     {
-      "n": 38,
-      "where": "controls[3].note; Governance controls table and closing prose",
+      "n": 43,
+      "where": "Governance controls",
       "type": "licensing",
-      "claim": "Assigning or removing the Microsoft 365 Copilot licence governs every Microsoft 365 Copilot feature for that user.",
-      "status": "contradicted",
-      "source": "https://learn.microsoft.com/copilot/plan/copilot-overview",
-      "quote": "Microsoft 365 Copilot (Basic) refers to users without the Copilot add-on license, but who have access to Copilot capabilities inside apps (for example, Word or Excel).",
-      "severity": "blocker",
-      "fix": "In controls[3].note and the rendered table, replace 'governs all Microsoft 365 Copilot features for the user' with 'governs access to the licensed Copilot room-rebooking capability'. In the closing prose replace 'the licence row governs every Microsoft 365 Copilot feature for a user, not this form alone' with 'the licence row assigns or removes the Microsoft 365 Copilot add-on; it is not a switch for this event form'. Keep the room-rebooking licence requirement."
-    },
-    {
-      "n": 39,
-      "where": "Risk assessment: Data exposure",
-      "type": "absence",
-      "claim": "Microsoft has not described which calendar or mailbox data the unspecified Copilot capabilities in this item read.",
+      "claim": "Microsoft 365 Copilot is available as an add-on licence.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: Outlook new event form Copilot scheduling capabilities calendar mailbox data previous form classic Outlook 498914; \"scheduling and event creation experience\" calendar mailbox data roles permissions. Read both Copilot release-note pages; no item-specific data scope found.",
-      "severity": null,
-      "fix": null
+      "source": "https://learn.microsoft.com/office365/servicedescriptions/office-365-platform-service-description/microsoft-365-copilot",
+      "quote": "Microsoft 365 Copilot is an add-on plan with specific licensing prerequisites.",
+      "severity": "minor",
+      "fix": "Add https://learn.microsoft.com/office365/servicedescriptions/office-365-platform-service-description/microsoft-365-copilot to sources and cite it for the phrase 'Microsoft 365 Copilot add-on'."
     },
     {
-      "n": 40,
+      "n": 44,
       "where": "Risk assessment: Security & identity",
       "type": "record",
       "claim": "The roadmap item states no new sign-in, permission or identity change.",
@@ -473,76 +509,21 @@
       "fix": null
     },
     {
-      "n": 41,
-      "where": "Why it matters",
-      "type": "behaviour",
-      "claim": "Almost every user touches the scheduling and event creation screen daily.",
-      "status": "unsupported",
-      "source": null,
-      "quote": "Searched: Outlook new event form Copilot scheduling capabilities calendar mailbox data previous form classic Outlook 498914. Read roadmap, new Outlook release notes and both Copilot release-note pages; none states daily usage by almost every user.",
-      "severity": "major",
-      "fix": "Replace 'This redesigns a screen almost every user touches daily, in both Outlook and Teams' with 'This redesigns scheduling and event creation in both Outlook and Teams'."
-    },
-    {
-      "n": 42,
-      "where": "Governance guidance: Before rollout; Why it matters",
-      "type": "behaviour",
-      "claim": "The changed event creation form includes Copilot prompts.",
-      "status": "unsupported",
-      "source": null,
-      "quote": "Searched: Outlook \"new scheduling\" \"event creation\" Copilot license admin control; Outlook new event form Copilot scheduling capabilities 498914. Read roadmap and both Copilot release-note pages; the item names capabilities, not prompts or their presentation.",
-      "severity": "major",
-      "fix": "Replace the first Before rollout bullet with 'Brief the helpdesk and change team on the launched scheduling and event creation update in the Outlook and Teams calendars; the roadmap also names new Copilot capabilities without specifying them.' In Why it matters replace 'a changed event form and Copilot prompts in it' with 'a changed scheduling and event creation experience'."
-    },
-    {
-      "n": 43,
-      "where": "rationale: impact",
-      "type": "availability",
-      "claim": "Everyone who creates events in the Outlook or Teams calendar on desktop or web meets the updated experience.",
-      "status": "unsupported",
-      "source": null,
-      "quote": "Searched: \"scheduling and event creation experience\" admin disable default license; \"new scheduling and event creation\" \"default\". Read roadmap and release notes; none states universal user reach, and the briefing leaves classic Outlook and arrival behaviour unresolved.",
-      "severity": "minor",
-      "fix": "Keep the high impact judgement but replace its rationale with 'High. The roadmap names scheduling and event creation in both the Outlook and Teams calendars, suggesting broad user-facing impact; Microsoft has not stated exactly who receives the experience or what happens on arrival.'"
-    },
-    {
-      "n": 44,
-      "where": "Governance guidance: Before rollout; Governance controls",
-      "type": "consistency",
-      "claim": "Every control the governance checklist asks readers to configure has a matching controls-table row.",
-      "status": "contradicted",
-      "source": "page",
-      "quote": "Checklist: 'set delegate approval or booking restrictions'. Table: 'Whether a room's booking requests go to delegates for approval instead of being accepted automatically'. No row covers restricting direct booking to specified teams.",
-      "severity": "minor",
-      "fix": "Narrow the checklist to the control already listed: replace 'set delegate approval or booking restrictions in the Exchange admin center' with 'set delegate approval in the Exchange admin center'. Do not add a control row."
-    },
-    {
       "n": 45,
-      "where": "What's changing; Open questions",
+      "where": "What's changing; Risk assessment: Autonomy & actions; Open questions",
       "type": "absence",
-      "claim": "Microsoft has not tied Intelligent Draft Agenda or room rebooking specifically to this roadmap item.",
+      "claim": "Microsoft has not explicitly tied Intelligent Draft Agenda or room rebooking to this roadmap item.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Outlook 498914 scheduling experience; \"new scheduling\" \"Outlook\". Read the Intelligent Draft Agenda release-note entry, room-rebooking article and roadmap; none identifies either documented capability as part of 498914.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 46,
-      "where": "Scope: Apps; Open questions",
-      "type": "absence",
-      "claim": "Microsoft has not specified whether classic Outlook for Windows receives this calendar redesign.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Outlook \"498914\" calendar data permissions roles license meter classic Outlook; Outlook new event form Copilot scheduling capabilities previous form classic Outlook 498914. Read roadmap and release notes; Desktop is listed without a classic-Outlook statement.",
+      "quote": "Searched: \"Outlook\" \"scheduling and event creation\" \"Copilot\" licensing data automatic; \"498914\" Copilot licensing data classic Outlook rollout. Read room rebooking and the Intelligent Draft Agenda release-note entry; searched both release-note pages for 498914. No explicit association found.",
       "severity": null,
       "fix": null
     }
   ],
   "precheck": {
-    "at": "2026-12-03T03:55:09.451Z",
+    "at": "2026-12-03T05:56:36.705Z",
     "summary": {
-      "links": 8,
+      "links": 9,
       "unreachable": 0,
       "uiPaths": 2,
       "uiPathsWithMissingWords": 0,
@@ -573,6 +554,11 @@
       },
       {
         "url": "https://learn.microsoft.com/microsoft-365-apps/outlook/manage/policy-management",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoft-365-apps/outlook/get-started/licensing-options",
         "ok": true,
         "status": 200
       },
@@ -645,5 +631,12 @@
     ],
     "roadmapDrift": []
   },
-  "history": []
+  "history": [
+    {
+      "date": "2026-12-03",
+      "status": "held",
+      "version": 1,
+      "model": "gpt-6.1-sol"
+    }
+  ]
 }

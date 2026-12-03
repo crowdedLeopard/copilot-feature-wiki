@@ -42,7 +42,7 @@ controls:
     ui:
       surface: "Microsoft 365 Apps admin center"
       path: "Customization > Policy Management > Policy configurations > Create > Start with the basics > Choose the scope > Configure Settings > Legal Skills in M365 Copilot in Word"
-      docs: "https://learn.microsoft.com/microsoft-365-apps/admin-center/overview-cloud-policy"
+      docs: "https://learn.microsoft.com/microsoft-365/admin/manage/manage-copilot-for-legal?view=o365-worldwide"
     api: null
     note: "Select the policy named \"Legal Skills in M365 Copilot in Word\" (named on the Manage Copilot for legal page). Applies when the Office app restarts. Does not govern the Cowork legal plugin."
 confidence: "medium"
@@ -64,19 +64,23 @@ changes:
     note: "Correction: removed the After rollout step to check the Purview audit log, which had no matching control row; general availability target updated to January CY2027 to match the roadmap record."
   - date: "2026-12-03"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 0 of 43 statements contradicted, 1 unconfirmed; taken offline until corrected"
-version: 3
+  - date: "2026-12-03"
+    note: "Correction: the controls table's Learn link for the Legal Skills policy now points to Manage Copilot for legal, which names the policy; the Cloud Policy overview stays in sources for the wizard steps."
+  - date: "2026-12-03"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 45 statements confirmed"
+version: 4
 verification:
-  status: "held"
+  status: "verified"
   date: "2026-12-03"
-  version: 3
+  version: 4
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 43
-  confirmed: 42
-  unconfirmed: 1
+  claims: 45
+  confirmed: 45
+  unconfirmed: 0
   contradicted: 0
-  attempts: 1
-  hash: "d857b218abc5fc77e972564c40370664"
+  attempts: 0
+  hash: "420f547be0b509f1d556cf93ddbc476e"
 ---
 
 ## What's changing
@@ -153,7 +157,7 @@ The wiki's view is that legal documents (contracts, policies, correspondence) ar
 <table class="controls">
 <thead><tr><th>Control</th><th>Admin UI</th><th>API and automation</th></tr></thead>
 <tbody>
-<tr><td data-label="Control"><strong>Whether the legal plugin is available in Copilot in Word desktop, per user group</strong><br><small>Group</small><br><small class="controls__note">Select the policy named &quot;Legal Skills in M365 Copilot in Word&quot; (named on the Manage Copilot for legal page). Applies when the Office app restarts. Does not govern the Cowork legal plugin.</small></td><td data-label="Admin UI"><strong>Microsoft 365 Apps admin center</strong><br>Customization › Policy Management › Policy configurations › Create › Start with the basics › Choose the scope › Configure Settings › Legal Skills in M365 Copilot in Word <a href="https://learn.microsoft.com/microsoft-365-apps/admin-center/overview-cloud-policy" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
+<tr><td data-label="Control"><strong>Whether the legal plugin is available in Copilot in Word desktop, per user group</strong><br><small>Group</small><br><small class="controls__note">Select the policy named &quot;Legal Skills in M365 Copilot in Word&quot; (named on the Manage Copilot for legal page). Applies when the Office app restarts. Does not govern the Cowork legal plugin.</small></td><td data-label="Admin UI"><strong>Microsoft 365 Apps admin center</strong><br>Customization › Policy Management › Policy configurations › Create › Start with the basics › Choose the scope › Configure Settings › Legal Skills in M365 Copilot in Word <a href="https://learn.microsoft.com/microsoft-365/admin/manage/manage-copilot-for-legal?view=o365-worldwide" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
 </tbody>
 </table>
 
@@ -173,10 +177,4 @@ The control does not govern the Cowork legal plugin, which is managed from the A
 risk: Medium. Learn says the legal plugin is enabled by default in Word desktop for Microsoft 365 Copilot commercial subscribers, and a policy in the Microsoft 365 Apps admin center can restrict it.
 cost: Low. Learn names no separate licence or meter for the plugin; the cost shown is admin and communication time on top of the Microsoft 365 Copilot licence users already need.
 impact: Medium. People who work on legal documents in Word desktop notice it first; Learn says the plugin is enabled by default for Microsoft 365 Copilot commercial subscribers.
--->
-
-<!-- verifier-findings (2026-12-03, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, blocker] controls[0].ui; Governance controls: Admin UI / admin-path: The UI reference documents the printed route through Customization, Policy Management, Create and Configure Settings to Legal Skills in M365 Copilot in Word. | Found: Searched: "Legal Skills in M365 Copilot in Word" Cloud Policy API PowerShell Microsoft Graph. Read overview-cloud-policy and manage-copilot-for-legal. The overview gives the wizard; only the legal page names its final policy. | Fix: Set controls[0].ui.docs, and the matching rendered table Learn link, to https://learn.microsoft.com/microsoft-365/admin/manage/manage-copilot-for-legal?view=o365-worldwide, which documents the legal policy. Keep the existing path and retain the Cloud Policy overview in sources for the wizard steps.
 -->

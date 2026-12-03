@@ -84,15 +84,17 @@ changes:
     note: "Corrected after the independent check: cost raised to medium, deployment path now follows the agent-actions page, and the maturity, default-visibility and Frontier wording was narrowed."
   - date: "2026-11-24"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 85 statements not yet confirmed"
+  - date: "2026-12-03"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 86 statements not yet confirmed"
 version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-11-24"
+  date: "2026-12-03"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 85
-  confirmed: 85
+  claims: 86
+  confirmed: 86
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -197,8 +199,8 @@ cost: Medium. Full functionality requires a Microsoft Copilot licence, and advan
 impact: Low. Learn says the agent is available once an admin enables it, so notice is limited to the groups chosen and the admins who deploy it.
 -->
 
-<!-- verifier-findings (2026-11-24, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-03, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Why it matters / default: The overview says a Frontier-published agent is visible by default to all tenant users with the required licence. | Found: Default behavior: When an agent is published in Frontier, it's visible to all users in the tenant who have the required license. | Fix: Keep the attribution to the overview, but add: "Newer Frontier guidance says agents published from March 29, 2026 are available only to Frontier-enrolled users; agents published before that date remain accessible to all users with a Microsoft Copilot licence." Cite https://learn.microsoft.com/microsoft-365/admin/manage/get-started-frontier. Do not infer this agent's Frontier publication date. | Source: https://learn.microsoft.com/viva/learning/learning-agent-overview-deployment-steps
+- [supported, minor] Why it matters / default: The overview says a Frontier-published agent is visible by default to all tenant users with the required licence. | Found: Default behavior: When an agent is published in Frontier, it's visible to all users in the tenant who have the required license. | Fix: Keep the attribution, then add: "Newer Frontier guidance says agents published from March 29, 2026 are available only to Frontier-enrolled users; agents published before that date remain accessible to all users with a Microsoft Copilot licence." Cite https://learn.microsoft.com/microsoft-365/admin/manage/get-started-frontier. Do not infer this agent's Frontier publication date. | Source: https://learn.microsoft.com/viva/learning/learning-agent-overview-deployment-steps
 -->

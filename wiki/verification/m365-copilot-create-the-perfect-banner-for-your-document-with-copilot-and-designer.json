@@ -1,0 +1,599 @@
+{
+  "slug": "m365-copilot-create-the-perfect-banner-for-your-document-with-copilot-and-designer",
+  "roadmapId": 470986,
+  "title": "Word: Copilot and Designer create page-width banner images for documents",
+  "status": "held",
+  "date": "2026-12-03",
+  "version": 1,
+  "model": "gpt-6.1-sol",
+  "engine": "copilot",
+  "attempts": 1,
+  "standard": "8d9ea11d6387",
+  "writerStandard": "09a7e0bf2292",
+  "verifierVerdict": "hold",
+  "notes": [
+    "claim 42: severity major on a rationale: risk rating lowered to minor; ratings are judgements and cannot hold a page"
+  ],
+  "hold": {
+    "reason": "failed",
+    "since": "2026-12-03",
+    "reasons": [
+      "2 blocking findings (claims 13, 43)"
+    ]
+  },
+  "counts": {
+    "claims": 43,
+    "confirmed": 39,
+    "unconfirmed": 3,
+    "contradicted": 1,
+    "blocker": 2,
+    "major": 1,
+    "minor": 1
+  },
+  "summary": "Hold: Microsoft documents the image-generation setting's blocking value, which the briefing leaves as an unanswered question. The Cloud Policy control also links to a page that does not document the named setting, and the briefing assumes banner placement and insertion behaviour that its sources do not establish.",
+  "claims": [
+    {
+      "n": 1,
+      "where": "title; summary; What's changing; Risk assessment; Scope",
+      "type": "record",
+      "claim": "Microsoft plans page-width visuals produced by Designer through chat with Copilot in Word at the user's request.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Chat with Copilot in Word, and let Designer help your document stand out by producing eye-catching visuals that fill the width of the page.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 2,
+      "where": "front matter: status; What's changing; Scope; Open questions",
+      "type": "record",
+      "claim": "The roadmap status is In development.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"status\": \"In development\", \"statusKey\": \"in-development\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 3,
+      "where": "front matter: targetDate; What's changing; Scope; Open questions",
+      "type": "record",
+      "claim": "The roadmap target is June CY2025, a month already past on the run date.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"targetDate\": \"June CY2025\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 4,
+      "where": "front matter: previewDate",
+      "type": "record",
+      "claim": "The roadmap supplies no preview date.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"previewDate\": null",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 5,
+      "where": "front matter: releasePhase; What's changing; Scope",
+      "type": "record",
+      "claim": "The release phase is General Availability.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"releasePhase\": [\"General Availability\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 6,
+      "where": "front matter: platforms; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap platforms are Desktop, Mac and Web.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"platforms\": [\"Desktop\", \"Mac\", \"Web\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 7,
+      "where": "front matter: clouds; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap lists Worldwide (Standard Multi-Tenant).",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 8,
+      "where": "front matter: roadmapModified",
+      "type": "record",
+      "claim": "The roadmap record was modified at 2025-03-04T00:30:04.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"modified\": \"2025-03-04T00:30:04\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 9,
+      "where": "What's changing",
+      "type": "absence",
+      "claim": "Microsoft Learn does not yet describe the banner feature beyond the roadmap account used here.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Word\" \"banner\" \"Designer\" Copilot; \"Copilot\" \"banner\" \"Word\" \"470986\". Read archived release-note excerpts and the cited watermarks and Copilot configuration pages; none describes this banner feature.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 10,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "The June 2024 archived release notes already list Designer image generation in Copilot Chat in Word on Windows, Web and Mac.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/release-notes-archive#june,-2024",
+      "quote": "**Find the perfect visual with Copilot + Designer in Word** [Windows, Web, Mac]\n  Enhance your documents with AI-generated images using the new integration of Microsoft Designer in Copilot Chat.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 11,
+      "where": "front matter: defaultState; What's changing; Why it matters",
+      "type": "default",
+      "claim": "Microsoft has not stated the banner feature's arrival default or that it replaces existing Word behaviour.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Word\" \"banner\" Copilot policy admin switch default content permissions; \"Copilot\" \"banner\" \"Word\" \"470986\". Read roadmap, watermarks, Cloud Policy and Copilot settings pages; none gives a banner rollout default.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 12,
+      "where": "summary; Why it matters; controls[0].note; controls[1].note; Governance controls",
+      "type": "applicability",
+      "claim": "The Designer image-generation policy covers Designer-powered image generation in Word, rather than banners alone.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/manage/watermarks",
+      "quote": "This policy affects Microsoft Designer and image generation capabilities in Microsoft 365 apps, such as Word and PowerPoint, that make use of Designer's capabilities.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 13,
+      "where": "controls[0].ui; rendered Governance controls table",
+      "type": "admin-path",
+      "claim": "The linked Cloud Policy overview documents the route through Policy Management to Control access to Designer Image Generation.",
+      "status": "unsupported",
+      "source": null,
+      "quote": "Searched: Control access to Designer Image Generation in the fetched Cloud Policy overview; absent. The overview documents generic Configure Settings navigation; the watermarks page, not this docs URL, names the actual setting.",
+      "severity": "blocker",
+      "fix": "Set controls[0].ui.docs to https://learn.microsoft.com/copilot/manage/watermarks, which names the control and links to Cloud Policy. Keep the Cloud Policy overview in sources for the navigation it documents."
+    },
+    {
+      "n": 14,
+      "where": "controls[0].note; Governance guidance: At rollout; Governance controls",
+      "type": "behaviour",
+      "claim": "Setting Control access to Designer Image Generation to Enabled blocks the covered image-generation experiences.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/manage/watermarks",
+      "quote": "If you don't want your users to be able to generate images by using AI in Microsoft 365, you can set the \"Control access to Designer Image Generation\" policy to Enabled in Cloud Policy.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 15,
+      "where": "controls[0].scope; Governance guidance: Before rollout",
+      "type": "applicability",
+      "claim": "Cloud Policy configurations can target groups.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/admin-center/overview-cloud-policy",
+      "quote": "On the Choose the scope page, determine whether the policy configuration applies to all users, specific groups, or to users who anonymously access documents using Office for the web.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 16,
+      "where": "controls[0].api; rendered Governance controls table",
+      "type": "command",
+      "claim": "PATCH https://graph.microsoft.com/beta/copilot/admin/policySettings/{id} updates a Copilot policy setting.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/copilotpolicysetting-update",
+      "quote": "Update the value of a Copilot policy setting.\nPATCH https://graph.microsoft.com/beta/copilot/admin/policySettings/{id}",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 17,
+      "where": "controls[0].note",
+      "type": "command",
+      "claim": "The Graph identifier for Control access to Designer Image Generation is microsoft.copilot.imagegeneration.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/resources/copilotpolicysetting",
+      "quote": "| microsoft.copilot.imagegeneration | Control access to Designer Image Generation |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 18,
+      "where": "controls[0].note",
+      "type": "command",
+      "claim": "The Graph request body sets the value property.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/copilotpolicysetting-update",
+      "quote": "| value | String | The new value to set for the setting. The format is setting-specific and might be a digit, URL, XML string, or JSON string. Required. |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 19,
+      "where": "controls[0].note; Governance guidance: At rollout; Governance controls",
+      "type": "applicability",
+      "claim": "The Graph policySettings API supports tenant-level policies only, not group-level policies.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/resources/copilotpolicysetting",
+      "quote": "The API addresses settings individually by their identifier, and only tenant-level policies are supported. User-level and group-level policies aren't supported.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 20,
+      "where": "Governance controls",
+      "type": "command",
+      "claim": "Updating a setting requires delegated CopilotPolicySettings.ReadWrite, and application permissions are unsupported.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/copilotpolicysetting-update",
+      "quote": "| Delegated (work or school account) | CopilotPolicySettings.ReadWrite | Not available. |\n| Application | Not supported. | Not supported. |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 21,
+      "where": "Governance controls",
+      "type": "availability",
+      "claim": "The Graph call is a beta API.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/copilotpolicysetting-update",
+      "quote": "APIs under the /beta version are subject to change. Use of these APIs in production applications is not supported.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 22,
+      "where": "Governance controls",
+      "type": "behaviour",
+      "claim": "Updating a setting scoped to a group-level policy returns an error.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/copilotpolicysetting-update",
+      "quote": "The following example shows a request to update a supported setting that is configured in a group-level policy, which this endpoint doesn't support. The API returns 422 Unprocessable Content.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 23,
+      "where": "controls[1]: ui and api",
+      "type": "absence",
+      "claim": "Microsoft documents no separate tenant UI or automation switch for Word banners alone.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Word\" \"banner\" Copilot policy admin switch default content permissions; \"microsoft.copilot.imagegeneration\" value block Designer policy banner. Read watermarks, Copilot settings and Graph policySetting references; no banner-specific switch.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 24,
+      "where": "Risk assessment: Change & support; Governance guidance: At rollout",
+      "type": "admin-path",
+      "claim": "Visible image watermarks are a user choice in My Account rather than the administrator's video/audio watermark policy.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/manage/watermarks",
+      "quote": "The \"Include a watermark when content from Microsoft 365 is generated or altered by AI\" policy doesn't apply to images. Instead, your users will be able to turn on watermarks for images by going to My Account > Data and Privacy > Data options > Watermarks for AI-generated content",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 25,
+      "where": "Risk assessment: Change & support",
+      "type": "behaviour",
+      "claim": "AI-generated or altered images receive additional provenance metadata even when users do not enable visible watermarks.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/manage/watermarks",
+      "quote": "Even if your users don't turn on watermarks for images, additional information is added to the metadata of images that your users generate or alter by using AI in Microsoft 365.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 26,
+      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
+      "type": "licensing",
+      "claim": "The service description lists Copilot Chat in Word for M365 Copilot Basic and Premium users.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/office365/servicedescriptions/office-365-platform-service-description/microsoft-365-copilot",
+      "quote": "Copilot Chat in Word, Excel, PowerPoint, and OneNote: Available for M365 Copilot (Basic) and M365 Copilot (Premium) users.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 27,
+      "where": "front matter: licensing.notes; Cost and licensing",
+      "type": "licensing",
+      "claim": "Microsoft 365 Copilot Premium uses the Microsoft 365 Copilot add-on licence.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/plan/copilot-overview",
+      "quote": "You have the Microsoft 365 Copilot add-on license with access to the full experience of Copilot in Word, Excel, PowerPoint, and OneNote.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 28,
+      "where": "Cost and licensing",
+      "type": "licensing",
+      "claim": "Microsoft 365 Copilot Basic refers to users without the add-on licence who have Copilot capabilities inside apps such as Word.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/plan/copilot-overview",
+      "quote": "Microsoft 365 Copilot (Basic) refers to users without the Copilot add-on license, but who have access to Copilot capabilities inside apps (for example, Word or Excel). It doesn't include full chat integration.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 29,
+      "where": "front matter: licensing.model",
+      "type": "licensing",
+      "claim": "The mixed licensing model describes the surrounding Word Copilot experience's Basic and paid Premium access, while notes leave banner entitlement unresolved.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/plan/copilot-overview",
+      "quote": "You don't have the Microsoft 365 Copilot add-on license but can use Copilot in Word, Excel, PowerPoint, and OneNote.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 30,
+      "where": "front matter: licensing.notes; Cost and licensing; Scope; Open questions; rationale: cost",
+      "type": "absence",
+      "claim": "The licence tier or separate licence required specifically for banners has not been published.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Copilot\" \"Word\" \"Designer\" \"license\"; Word Copilot Designer page width banner image feature licensing meter admin policy default document content insert banner. Read service description, Copilot overview and license options; no banner entitlement.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 31,
+      "where": "Cost and licensing: Meter; rationale: cost",
+      "type": "absence",
+      "claim": "No meter is documented specifically for banners or Designer image generation in Word.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Word\" \"Designer\" \"image\" licensing metered. Read Copilot service description, license options and pay-as-you-go overview; the agent image-generator result concerns declarative agents, not Word banners. No Word Designer meter identified.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 32,
+      "where": "Scope: Roles; Governance controls",
+      "type": "role",
+      "claim": "Office Apps Administrator is a supported and recommended role for managing Cloud Policy configurations.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/admin-center/overview-cloud-policy",
+      "quote": "Office Apps Administrator (Recommended) | This role can manage Office apps cloud services, including policy and settings management",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 33,
+      "where": "Scope: Prerequisites",
+      "type": "applicability",
+      "claim": "Cloud Policy applies to user objects present in Microsoft Entra ID with a supported licence.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/admin-center/overview-cloud-policy",
+      "quote": "Policies only apply to user objects.\nUser objects must be present in Microsoft Entra ID and have a supported license assigned.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 34,
+      "where": "Scope: Prerequisites; Governance controls",
+      "type": "behaviour",
+      "claim": "Cloud Policy settings take effect on Office app restart.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/admin-center/overview-cloud-policy",
+      "quote": "Policies from Cloud Policy are applied only when the Office app is restarted.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 35,
+      "where": "Governance guidance: After rollout",
+      "type": "behaviour",
+      "claim": "Priority determines which conflicting Cloud Policy setting applies to users in multiple targeted groups.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/admin-center/overview-cloud-policy",
+      "quote": "If the user is a member of multiple Microsoft Entra groups with conflicting policy settings, priority is used to determine which policy setting is applied. The highest priority is applied, with \"0\" being the highest priority that you can assign.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 36,
+      "where": "Governance controls",
+      "type": "admin-path",
+      "claim": "Microsoft 365 admin center > Copilot > Settings > Copilot actions > Copilot image generation allows or prevents supported image-generation experiences.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/implement/configure-copilot-admin-center",
+      "quote": "| Copilot image generation | Allow or prevent supported image-generation experiences. | Copilot > Settings > Copilot actions > Copilot image generation. |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 37,
+      "where": "Governance controls; Open questions",
+      "type": "absence",
+      "claim": "The admin-center configuration page does not identify whether its Copilot image generation setting includes Designer experiences in Word.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Word\" \"banner\" Copilot policy admin switch default content permissions; read Configure Microsoft Copilot settings, including the Copilot image generation row. It says supported image-generation experiences without identifying Word or Designer.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 38,
+      "where": "Risk assessment: Data exposure; Open questions",
+      "type": "absence",
+      "claim": "Microsoft has not described which document content is passed to Designer specifically when generating a banner.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Word Copilot Designer page width banner image feature licensing meter admin policy default document content insert banner; \"Word\" \"banner\" \"Copilot\" \"content\". Read roadmap and archived-release excerpts; neither specifies banner data transfer.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 39,
+      "where": "Risk assessment: Security & identity",
+      "type": "absence",
+      "claim": "No banner-specific identity or permissions change is documented beyond the described Word Copilot chat experience.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Word\" \"banner\" Copilot policy admin switch default content permissions. Read roadmap, Cloud Policy and Copilot settings pages; no banner-specific identity or permission mechanism is described.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 40,
+      "where": "Risk assessment: Autonomy & actions",
+      "type": "absence",
+      "claim": "Microsoft has not said whether Copilot inserts the banner or the user places it.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Word Copilot Designer page width banner image feature licensing meter admin policy default document content insert banner; \"Word\" \"banner\" \"Copilot\" \"content\". Read roadmap and June 2024 release-note excerpts; neither specifies banner insertion.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 41,
+      "where": "Why it matters; rationale: impact",
+      "type": "behaviour",
+      "claim": "The feature puts the generated banner at the top of the document as a header image.",
+      "status": "unsupported",
+      "source": null,
+      "quote": "Searched: \"Word\" \"banner\" \"Designer\" Copilot; \"Word\" \"banner\" \"Copilot\" \"content\". Read roadmap and archived-release excerpts; the roadmap specifies page width, not position or Word header placement.",
+      "severity": "major",
+      "fix": "Replace 'The banner puts AI-generated imagery at the top of documents' with 'The feature produces page-width AI-generated imagery for documents'. Replace 'header images' with 'page-width images' in the impact rationale."
+    },
+    {
+      "n": 42,
+      "where": "rationale: risk",
+      "type": "behaviour",
+      "claim": "The user inserts the generated banner.",
+      "status": "unsupported",
+      "source": null,
+      "quote": "Searched: Word Copilot Designer page width banner image feature licensing meter admin policy default document content insert banner. The roadmap states that Designer produces visuals, not who inserts them; the body itself leaves insertion unresolved.",
+      "severity": "minor",
+      "fix": "Remove 'and inserts' from the risk rationale so it says 'The banner is an AI-generated image a user asks for'."
+    },
+    {
+      "n": 43,
+      "where": "Open questions: microsoft.copilot.imagegeneration blocking value",
+      "type": "absence",
+      "claim": "Which value of microsoft.copilot.imagegeneration blocks image generation remains unpublished.",
+      "status": "contradicted",
+      "source": "https://learn.microsoft.com/graph/utcm-copilot-resources#imagegeneration-resource-type",
+      "quote": "Blocks or retains tenant access to Designer Image Generation. 0 disables the setting; 1 enables the setting. Enabling the setting blocks access; disabling or not configuring it retains access.",
+      "severity": "blocker",
+      "fix": "Remove the final open question. Add to controls[0].note: 'For microsoft.copilot.imagegeneration, value \"1\" enables the blocking setting; value \"0\" disables it.' Cite https://learn.microsoft.com/graph/utcm-copilot-resources#imagegeneration-resource-type, which documents this mapping for the preview resource."
+    }
+  ],
+  "precheck": {
+    "at": "2026-12-03T05:56:33.289Z",
+    "summary": {
+      "links": 9,
+      "unreachable": 0,
+      "uiPaths": 1,
+      "uiPathsWithMissingWords": 1,
+      "apiCalls": 1,
+      "apiCallsNotOnPage": 0,
+      "roadmapDrift": 0
+    },
+    "linkChecks": [
+      {
+        "url": "https://learn.microsoft.com/copilot/manage/watermarks",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoft-365-apps/admin-center/overview-cloud-policy",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/resources/copilotpolicysetting",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/copilot/implement/configure-copilot-admin-center",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/office365/servicedescriptions/office-365-platform-service-description/microsoft-365-copilot",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/copilot/plan/copilot-overview",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoft-365/copilot/release-notes-archive",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://www.microsoft.com/microsoft-365/roadmap?id=470986",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/copilotpolicysetting-update",
+        "ok": true,
+        "status": 200
+      }
+    ],
+    "controlChecks": [
+      {
+        "index": 0,
+        "side": "ui",
+        "governs": "Whether users can generate images with Designer in Microsoft 365 apps, including Word",
+        "docs": "https://learn.microsoft.com/microsoft-365-apps/admin-center/overview-cloud-policy",
+        "reachable": true,
+        "segments": [
+          "Customization",
+          "Policy Management",
+          "policy configuration",
+          "Choose the scope",
+          "Configure Settings",
+          "Control access to Designer Image Generation"
+        ],
+        "missing": [
+          "Control access to Designer Image Generation"
+        ]
+      },
+      {
+        "index": 0,
+        "side": "api",
+        "governs": "Whether users can generate images with Designer in Microsoft 365 apps, including Word",
+        "docs": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/copilotpolicysetting-update",
+        "reachable": true,
+        "token": "/beta/copilot/admin",
+        "found": true
+      }
+    ],
+    "roadmapDrift": []
+  },
+  "history": []
+}

@@ -86,15 +86,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 48 statements not yet confirmed"
   - date: "2026-12-01"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 48 statements not yet confirmed"
+  - date: "2026-12-03"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 51 statements not yet confirmed"
 version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-01"
+  date: "2026-12-03"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 48
-  confirmed: 47
+  claims: 51
+  confirmed: 50
   unconfirmed: 0
   contradicted: 1
   attempts: 0
@@ -189,8 +191,8 @@ cost: Low. The only cost the sources show is admin time and any Copilot licence 
 impact: Medium. Users of Agent Mode in PowerPoint on desktop notice it, because they can now name a Teams meeting or chat in a prompt; the roadmap record gives Desktop as the platform for this item.
 -->
 
-<!-- verifier-findings (2026-12-01, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-03, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [contradicted, minor] Governance guidance: At rollout; Governance controls / consistency: The instruction to check the generated deck's protection has no corresponding governance-control row. | Found: At rollout: "check the generated deck's protection". The controls table lists only Copilot licence assignment and the absence of a feature-specific switch. | Fix: Remove "and check the generated deck's protection" from the first At rollout checklist item, retaining the instruction to confirm what content appears in the slides.
+- [contradicted, minor] Governance guidance: At rollout; Governance controls / consistency: The checklist instruction to check the generated deck's protection has no corresponding controls-table row. | Found: At rollout: "confirm what content appears in the slides and check the generated deck's protection". The controls table lists only Copilot licence assignment and the absence of a feature-specific switch. | Fix: Remove "and check the generated deck's protection" from the first At rollout checklist item, retaining "then confirm what content appears in the slides".
 -->

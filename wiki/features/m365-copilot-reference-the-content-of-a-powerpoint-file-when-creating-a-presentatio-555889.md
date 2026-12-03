@@ -65,15 +65,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 40 statements not yet confirmed"
   - date: "2026-12-01"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 47 statements not yet confirmed"
+  - date: "2026-12-03"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 46 statements not yet confirmed"
 version: 1
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-01"
+  date: "2026-12-03"
   version: 1
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 47
-  confirmed: 46
+  claims: 46
+  confirmed: 45
   unconfirmed: 0
   contradicted: 1
   attempts: 0
@@ -168,8 +170,8 @@ cost: Low. The only cost the sources show is admin time; Microsoft's overview ti
 impact: Low. Only Mac users of Copilot in PowerPoint who build decks with Agent Mode see the new Reference file option; Windows and web are separate roadmap items.
 -->
 
-<!-- verifier-findings (2026-12-01, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-03, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [contradicted, minor] Governance guidance: Before rollout and After rollout; Governance controls / consistency: The governance checklist asks readers to review sharing permissions and sensitivity labels, but the controls table represents only licence assignment. | Found: Review sharing on decks that users are likely to reference ... review that file's permissions and sensitivity label. / The only control in the table is the Copilot licence | Fix: Remove the Before rollout bullet beginning 'Review sharing on decks that users are likely to reference'. In the After rollout bullet, remove ', and review that file's permissions and sensitivity label', retaining 'Collect user reports of new decks that reused content from a more restricted file.' Do not add control rows.
+- [contradicted, minor] Governance guidance: Before rollout and After rollout; Governance controls / consistency: The checklist asks readers to review sharing permissions and sensitivity labels, but the controls table represents only licence assignment. | Found: Review sharing on decks that users are likely to reference ... review that file's permissions and sensitivity label. / The only control in the table is the Copilot licence | Fix: Remove the Before rollout bullet beginning 'Review sharing on decks that users are likely to reference'. Replace the After rollout bullet beginning 'Collect user reports' with 'Collect user reports of new decks that reused content from a more restricted file.' Do not add control rows.
 -->

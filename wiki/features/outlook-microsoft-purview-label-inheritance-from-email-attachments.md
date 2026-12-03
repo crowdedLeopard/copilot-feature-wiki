@@ -92,15 +92,17 @@ changes:
     note: "Corrected the licensing statement to the Purview service description's E5 or IPG requirement for automatic or policy-based labelling; removed the licence open question and the first three Before rollout checklist steps; added two source links."
   - date: "2026-11-25"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 63 statements not yet confirmed"
+  - date: "2026-12-03"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 60 statements not yet confirmed"
 version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-11-25"
+  date: "2026-12-03"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 63
-  confirmed: 63
+  claims: 60
+  confirmed: 60
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -199,8 +201,8 @@ cost: Low. The only cost the sources show is admin time to set the label policy.
 impact: Medium. Outlook for Mac users in tenants that publish labels may see an email's label change when they attach labelled files, and recipients see any encryption the label applies.
 -->
 
-<!-- verifier-findings (2026-11-25, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-03, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] What's changing; Risk assessment; Governance guidance / behaviour: Inheritance does not replace a manually applied email label, even when that label has lower priority. | Found: When an email message has been manually labeled, that label won't be replaced by label inheritance from email attachments. | Fix: After this statement, add: 'Microsoft's Australian Government label-policy guidance also says that, when both inheritance options are selected, a manually labelled email can receive a recommendation to increase its sensitivity; the Office-apps page does not describe that exception.' Cite https://learn.microsoft.com/compliance/anz/pspf-label-publishing#label-inheritance, which says: 'In situations where a user has already applied a label, the second option comes into effect and recommend that the email's sensitivity is increased to match.' | Source: https://learn.microsoft.com/purview/sensitivity-labels-office-apps
+- [supported, minor] What's changing; Risk assessment / Autonomy & actions; Governance guidance / At rollout / behaviour: Inheritance does not replace a manually applied email label, including a lower priority manual label. | Found: When an email message has been manually labeled, that label won't be replaced by label inheritance from email attachments. | Fix: After the manual-label statement, add: "Microsoft's Australian Government label-policy guidance also says that, when both inheritance options are selected, an email with a manually applied label can receive a recommendation to increase its sensitivity to match its attachments." Cite https://learn.microsoft.com/compliance/anz/pspf-label-publishing#label-inheritance, which says: "In situations where a user has already applied a label, the second option comes into effect and recommend that the email's sensitivity is increased to match." | Source: https://learn.microsoft.com/purview/sensitivity-labels-office-apps
 -->

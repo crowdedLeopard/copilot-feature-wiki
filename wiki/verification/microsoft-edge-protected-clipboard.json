@@ -1,0 +1,904 @@
+{
+  "slug": "microsoft-edge-protected-clipboard",
+  "roadmapId": 547828,
+  "title": "Microsoft Edge: Protected Clipboard keeps copied data inside admin-defined trusted boundaries",
+  "status": "held",
+  "date": "2026-12-03",
+  "version": 1,
+  "model": "gpt-6.1-sol",
+  "engine": "copilot",
+  "attempts": 1,
+  "standard": "8d9ea11d6387",
+  "writerStandard": "09a7e0bf2292",
+  "verifierVerdict": "hold",
+  "notes": [],
+  "hold": {
+    "reason": "failed",
+    "since": "2026-12-03",
+    "reasons": [
+      "3 blocking findings (claims 8, 37, 50)"
+    ]
+  },
+  "counts": {
+    "claims": 65,
+    "confirmed": 61,
+    "unconfirmed": 0,
+    "contradicted": 4,
+    "blocker": 3,
+    "major": 0,
+    "minor": 3
+  },
+  "summary": "Hold: the Purview configuration route omits required policy-type and template choices. The briefing also overgeneralises inbound clipboard access on the Intune path and understates the additional restrictions triggered by its clipboard policy.",
+  "claims": [
+    {
+      "n": 1,
+      "where": "front matter: status; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap status is In development.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"status\": \"In development\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 2,
+      "where": "front matter: targetDate; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap target is December CY2026.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"targetDate\": \"December CY2026\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 3,
+      "where": "front matter: releasePhase; What's changing",
+      "type": "record",
+      "claim": "The roadmap lists General Availability and Targeted Release.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"releasePhase\": [\"General Availability\", \"Targeted Release\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 4,
+      "where": "front matter: clouds; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap lists Worldwide (Standard Multi-Tenant).",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 5,
+      "where": "front matter: platforms; Scope",
+      "type": "record",
+      "claim": "The roadmap platform is Web.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"platforms\": [\"Web\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 6,
+      "where": "title; summary; What's changing",
+      "type": "behaviour",
+      "claim": "Protected Clipboard controls copy and paste between managed and unmanaged web applications in Edge for Business.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-management-protected-clipboard",
+      "quote": "Protected Clipboard in Microsoft Edge for Business is designed to help organizations safeguard sensitive data by controlling copy and paste actions between managed and unmanaged web applications.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 7,
+      "where": "title; summary; What's changing; Why it matters; rationale: impact",
+      "type": "behaviour",
+      "claim": "Protected data cannot be pasted outside the administrator-defined trusted boundary.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-management-protected-clipboard",
+      "quote": "A trusted boundary means that data inside the boundary can't leave, and is blocked from being pasted outside.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 8,
+      "where": "What's changing: opening paragraph",
+      "type": "behaviour",
+      "claim": "Protected Clipboard permits outside data to be pasted into the boundary, without qualifying this by implementation path or Intune option.",
+      "status": "contradicted",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-enabling-dlp-features",
+      "quote": "Option 1: Copy/paste is restricted to the protected Edge for Business work profile. Option 2: Copy/paste is restricted to the protected Edge for Business work profile, but users can paste data into the browser from unprotected locations.",
+      "severity": "blocker",
+      "fix": "Replace the opening sentence with: 'On the Purview path, Protected Clipboard lets Microsoft Edge for Business block pastes outside an administrator-defined boundary while allowing outside data to be pasted in.' The Intune path permits inbound pastes from unprotected locations only with the org-destinations/any-sources option."
+    },
+    {
+      "n": 9,
+      "where": "What's changing; Why it matters; Risk assessment; Governance guidance",
+      "type": "behaviour",
+      "claim": "Attempts to paste protected data outside the Purview boundary are silently blocked, including to personal tabs and GenAI tools.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-management-protected-clipboard",
+      "quote": "Attempts to move data outside this boundary (for example, into unmanaged apps, personal browser tabs, or GenAI tools) are silently blocked",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 10,
+      "where": "What's changing; controls[1]; Governance guidance",
+      "type": "applicability",
+      "claim": "On the E5 path, Purview DLP policies targeting managed cloud apps with a Copy rule define the clipboard boundary.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-management-protected-clipboard",
+      "quote": "When a Purview DLP policy targeting managed clouds with a rule applied to the Copy action is active, Edge automatically enforces clipboard controls based on these boundaries",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 11,
+      "where": "What's changing; controls[0].note; Governance guidance",
+      "type": "behaviour",
+      "claim": "The Edge management service toggle offers Tab-Only, Shared Boundary and Hybrid enforcement modes.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-management-protected-clipboard",
+      "quote": "Tab-Only | Data stays within the trusted boundary of the same browser tab. Shared Boundary | These managed apps form a shared trusted boundary. Hybrid | These sites share a broader trusted boundary.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 12,
+      "where": "What's changing; Governance guidance: Before rollout",
+      "type": "behaviour",
+      "claim": "Tab-Only restricts protected copy and paste to the same browser tab.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-management-protected-clipboard",
+      "quote": "Data stays within the trusted boundary of the same browser tab. Copy/paste is blocked outside that tab.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 13,
+      "where": "What's changing; Why it matters; Governance guidance",
+      "type": "behaviour",
+      "claim": "Shared Boundary allows managed apps with Copy:Block to share clipboard data within their group.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-management-protected-clipboard",
+      "quote": "These managed apps form a shared trusted boundary. Clipboard data can't leave this group of managed apps. Activated by Copy:Block configurations. Only managed apps with Block share clipboard.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 14,
+      "where": "What's changing; controls[1].note",
+      "type": "behaviour",
+      "claim": "Hybrid permits pasting from Audit apps into Block apps but not from Block apps into Audit apps.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-management-protected-clipboard",
+      "quote": "Apps with Audit can paste into apps with Block. Managed apps with Block can't paste into apps with Audit.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 15,
+      "where": "What's changing; Governance controls",
+      "type": "applicability",
+      "claim": "All Purview enforcement modes require a rule using the Copy configuration.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-management-protected-clipboard",
+      "quote": "All modes require a rule using the Copy configuration",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 16,
+      "where": "summary; What's changing; Scope; controls[4]",
+      "type": "applicability",
+      "claim": "The E3 Intune MAM policy makes the managed Edge work profile the clipboard boundary.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-management-protected-clipboard",
+      "quote": "Protected Clipboard is also available for organizations using Microsoft 365 E3 with Intune Mobile Application Management (MAM). In this scenario, the trusted boundary is the Edge work profile.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 17,
+      "where": "What's changing: E3 path",
+      "type": "behaviour",
+      "claim": "An E3 paste outside the profile displays the organisation-data-cannot-be-pasted message.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-management-protected-clipboard",
+      "quote": "Attempts to paste outside the profile are blocked with the message: “Your organization’s data can't be pasted here.”",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 18,
+      "where": "summary; What's changing; controls[0].note; Open questions",
+      "type": "default",
+      "claim": "Configuring the Protected Clipboard toggle also enables Screen Capture protection by default.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-management-protected-clipboard",
+      "quote": "When the Protected Clipboard toggle is configured in the Edge Management Service portal, the Screen Capture Protection policy will also be enabled by default.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 19,
+      "where": "What's changing: Screen Capture protection",
+      "type": "behaviour",
+      "claim": "Screen Capture protection restricts screenshots and recordings during protected browsing.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-management-protected-clipboard",
+      "quote": "This feature restricts screenshots and recordings during protected browsing sessions to keep sensitive enterprise data secure.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 20,
+      "where": "What's changing; Risk assessment; Governance guidance; rationale: impact",
+      "type": "applicability",
+      "claim": "On the E5 path, Screen Capture protection applies only where a Copy:Block rule is active, not globally.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-management-protected-clipboard",
+      "quote": "On the E5 Purview path, SCP is per-site/per-app, it activates only where a Copy:Block rule is active.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 21,
+      "where": "What's changing; controls[4].note",
+      "type": "applicability",
+      "claim": "On the E3 path, the clipboard policy automatically activates Screen Capture protection for every work-profile tab.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-management-protected-clipboard",
+      "quote": "On the E3 Intune MAM path, SCP is profile-wide, it activates as a side effect of the MAM clipboard policy and applies to every tab in the Edge work profile.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 22,
+      "where": "What's changing; Cost and licensing; Scope; controls[0].note; Open questions",
+      "type": "availability",
+      "claim": "The published feature documentation describes a preview whose functionality and availability may change.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-management-protected-clipboard",
+      "quote": "Protected Clipboard and related policy controls are currently in Preview. As these features are in Preview, functionality and availability may change.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 23,
+      "where": "front matter: defaultState; summary; Why it matters; rationale: risk",
+      "type": "default",
+      "claim": "The new clipboard boundary is admin-opt-in: Not configured enforces no trusted boundary.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-management-protected-clipboard",
+      "quote": "Not configured | Data can move freely. No trusted boundary is enforced. Users can copy and paste between managed apps. | Purview policy rules are enforced, which can include blocking copy.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 24,
+      "where": "front matter: licensing.model",
+      "type": "licensing",
+      "claim": "Licensing is mixed across the existing E5/add-on and E3 with Intune MAM paths.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-management-protected-clipboard",
+      "quote": "Microsoft 365 E5 (or E5 Compliance / E5 Security add-on) | Purview DLP + MDA session controls (E5) | Microsoft 365 E3 with Intune MAM | E3 work-profile boundary path",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 25,
+      "where": "licensing.notes; Cost and licensing; rationale: cost",
+      "type": "licensing",
+      "claim": "The requirements table names Microsoft 365 E5 or E5 Compliance / E5 Security add-on for Purview DLP and MDA session controls.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-management-protected-clipboard",
+      "quote": "Microsoft 365 E5 (or E5 Compliance / E5 Security add-on) | Purview DLP + MDA session controls (E5)",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 26,
+      "where": "licensing.notes; Cost and licensing; rationale: cost",
+      "type": "licensing",
+      "claim": "The E5 in-browser protection toggle requires Microsoft Defender for Cloud Apps.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-management-protected-clipboard",
+      "quote": "Microsoft Defender for Cloud Apps (MDA) | In-browser protection toggle (E5)",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 27,
+      "where": "licensing.notes; Cost and licensing; rationale: cost",
+      "type": "licensing",
+      "claim": "The E5 Conditional Access policy requires Entra ID P1+.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-management-protected-clipboard",
+      "quote": "Entra ID P1+ | Conditional Access policy (E5)",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 28,
+      "where": "licensing.notes; Cost and licensing; rationale: cost",
+      "type": "licensing",
+      "claim": "The E3 work-profile path requires Microsoft 365 E3 with Intune MAM.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-management-protected-clipboard",
+      "quote": "Microsoft 365 E3 with Intune MAM | E3 work-profile boundary path",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 29,
+      "where": "Cost and licensing",
+      "type": "availability",
+      "claim": "The requirements table lists the latest Microsoft Edge for Business for all scenarios.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-management-protected-clipboard",
+      "quote": "Microsoft Edge for Business (latest) | All scenarios",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 30,
+      "where": "Cost and licensing",
+      "type": "availability",
+      "claim": "Access to the Edge management service is required for the Protected Clipboard toggle.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-management-protected-clipboard",
+      "quote": "Access to Edge Management Service portal | Protected Clipboard toggle",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 31,
+      "where": "licensing.notes; Cost and licensing; Open questions",
+      "type": "absence",
+      "claim": "No separate Protected Clipboard licence is published as of December 2026.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Protected Clipboard licensing price meter Microsoft Edge Purview'; read Protected Clipboard Requirements, Configuring DLP Features in Microsoft Edge, and the browser DLP licensing section. Found existing-path requirements, not a separate Protected Clipboard entitlement.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 32,
+      "where": "licensing.notes; Cost and licensing; rationale: cost",
+      "type": "absence",
+      "claim": "No separate Protected Clipboard price is published as of December 2026.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Protected Clipboard licensing price meter Microsoft Edge Purview'; opened the Protected Clipboard requirements and E3 configuration pages and read browser DLP licensing guidance links. Results state existing licence requirements, not a separate feature price.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 33,
+      "where": "Cost and licensing",
+      "type": "absence",
+      "claim": "No separate Protected Clipboard meter is published as of December 2026.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Protected Clipboard licensing price meter Microsoft Edge Purview'; opened Protected Clipboard, Configuring DLP Features in Microsoft Edge and browser DLP overview. No Protected Clipboard consumption meter was documented in these pages or returned excerpts.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 34,
+      "where": "Risk assessment: Data exposure; Scope",
+      "type": "applicability",
+      "claim": "Managed-app DLP applies in the Edge work profile, with the documented exception for InPrivate opened from a policy-covered work profile.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/dlp-create-policy-prevent-cloud-sharing-from-edge-biz",
+      "quote": "These policies don’t apply to personal or InPrivate profiles unless the work profile that opens the InPrivate window has a policy applied.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 35,
+      "where": "Risk assessment: Security & identity; Scope",
+      "type": "applicability",
+      "claim": "Both the user and the app must be in scope of all prerequisite protections.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/dlp-create-policy-prevent-cloud-sharing-from-edge-biz",
+      "quote": "The user and the app must both be in scope for all the prerequisite protections for the policy to apply to the user in Edge.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 36,
+      "where": "Risk assessment: Security & identity; Governance guidance; Governance controls",
+      "type": "applicability",
+      "claim": "The E5 path requires Conditional Access App Control with Use custom policy.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-management-protected-clipboard",
+      "quote": "Under Session, select Use Conditional Access App Control > Use custom policy.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 37,
+      "where": "Risk assessment: Autonomy & actions",
+      "type": "behaviour",
+      "claim": "The feature takes no action beyond blocking clipboard and screen capture operations.",
+      "status": "contradicted",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-enabling-dlp-features",
+      "quote": "Developer Tools Protection: Restricts access to DevTools when MAM policies are active. These controls are enforced when the cut/copy/paste Intune policy is set to any blocking setting (i.e. not “All destinations and sources”).",
+      "severity": "blocker",
+      "fix": "Remove the sentence 'No change: the feature takes no action beyond blocking clipboard and screen capture operations.' The documented Intune clipboard configuration also activates Developer Tools Protection."
+    },
+    {
+      "n": 38,
+      "where": "Risk assessment: Data exposure",
+      "type": "behaviour",
+      "claim": "The global DisableScreenshots policy does not block OS-level tools such as Windows Snipping Tool.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-management-protected-clipboard",
+      "quote": "This policy disables Edge’s built-in screenshot and Web Capture features for all sites, but doesn't block OS-level tools (such as Windows Snipping Tool).",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 39,
+      "where": "Why it matters; Risk assessment: Change & support",
+      "type": "behaviour",
+      "claim": "Managed-app policies disable developer tools and block native-client launches in both audit and block modes.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/dlp-browser-dlp-learn",
+      "quote": "Edge for Business automatically disables developer tools and blocks the apps from opening in native clients when policies apply to managed apps (in both audit and block modes).",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 40,
+      "where": "Risk assessment: Change & support; Governance guidance: After rollout",
+      "type": "behaviour",
+      "claim": "Unsupported in-browser policy actions can trigger fallback to *.mcas.ms proxy URLs.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-management-protected-clipboard",
+      "quote": "Edge tabs redirecting to *.mcas.ms URLs | Hybrid fallback engaged because the policy includes actions Edge can't enforce in-browser | Expected for unsupported actions; review policy if undesired",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 41,
+      "where": "Risk assessment: Change & support; Governance guidance: After rollout",
+      "type": "behaviour",
+      "claim": "A manual Defender session policy can conflict with the auto-triggered policy, and Microsoft's documented resolution is to delete the manual policy.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-management-protected-clipboard",
+      "quote": "Manual policy in Defender → Policies → Conditional Access conflicts with the auto-triggered policy | Delete the manual policy. The Purview policy auto-triggers MDA — manual creation is not required",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 42,
+      "where": "Scope: Platforms",
+      "type": "availability",
+      "claim": "Managed-app browser DLP supports Edge for Business on Windows 10/11 and macOS desktop devices.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/dlp-browser-dlp-learn",
+      "quote": "DLP policies that target managed apps in the browser apply to Edge for Business in Windows 10/11 and macOS desktop devices when the user signs in to their Edge for Business work profile.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 43,
+      "where": "Scope: Clouds; controls[2].note",
+      "type": "availability",
+      "claim": "Defender for Cloud Apps in-browser protection is available only to commercial tenants.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/defender-cloud-apps/in-browser-protection",
+      "quote": "In-browser protection with Microsoft Edge is only available to Microsoft Defender for Cloud Apps commercial tenants.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 44,
+      "where": "Scope: Propagation; Governance guidance",
+      "type": "behaviour",
+      "claim": "Browser policies typically apply within approximately an hour, with full propagation taking up to a day.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-management-protected-clipboard",
+      "quote": "Browser policies typically apply within ~1 hour; full propagation can take up to a day",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 45,
+      "where": "Scope: Prerequisite; Governance guidance: Before rollout",
+      "type": "behaviour",
+      "claim": "A targeted user must authenticate through Conditional Access to register apps in Defender before the Purview policy can enforce.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-management-protected-clipboard",
+      "quote": "Apps only appear in Defender's CA App Control apps list after a user authenticates through the CA policy for the first time. If the list is empty, Edge for Business won’t detect the CA policy and the Purview DLP policy will not enforce.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 46,
+      "where": "Why it matters; Cost and licensing; Governance controls",
+      "type": "applicability",
+      "claim": "The E5 setup spans Entra, Defender, Purview and Edge management service, and the toggle alone is insufficient without the prerequisites.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/dlp-create-policy-prevent-cloud-sharing-from-edge-biz",
+      "quote": "The DLP policy won't be applied in Edge until all requirements are met.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 47,
+      "where": "Governance controls: troubleshooting symptoms",
+      "type": "behaviour",
+      "claim": "Missing prerequisite configurations can produce Conditional Access or Edge settings banners and a greyed-out Managed cloud apps location in Purview.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-management-protected-clipboard",
+      "quote": "“Conditional Access policy not found” banner in PurviewOr“Edge for Business settings not found” in Purview. | CA policy config and/or Edge for Business config is missing or incorrect.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 48,
+      "where": "controls[0].ui; Governance controls table",
+      "type": "admin-path",
+      "claim": "The Protected Clipboard toggle is under Microsoft 365 admin center > Settings > Microsoft Edge > configuration policy > Customization settings > Security settings.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-management-protected-clipboard",
+      "quote": "Settings > Microsoft Edge. Create a configuration policy (defaults are fine). Edit the policy > Customization settings > Security settings. Set Protected Clipboard = ON > Select enforcement mode (typically Shared Boundary).",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 49,
+      "where": "controls[0].api; Governance controls; Open questions",
+      "type": "absence",
+      "claim": "No Edge browser policy or automation API for the Protected Clipboard toggle and modes is documented.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Microsoft Edge management service Protected Clipboard Graph API configuration toggle policy automation'; opened feature page and Microsoft Edge - Policies, searching clipboard/boundary names. Only general clipboard site-permission policies appeared, not a toggle or modes API.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 50,
+      "where": "controls[1].ui; Governance controls table",
+      "type": "admin-path",
+      "claim": "DLP > Policies > Create policy > Location > Managed cloud apps > Activity > Copy > Enforcement is the complete route to the Copy rule.",
+      "status": "contradicted",
+      "source": "https://learn.microsoft.com/purview/dlp-create-policy-prevent-cloud-sharing-from-edge-biz",
+      "quote": "Select Enterprise apps and Devices. Select Custom from the Categories list and then Custom policy from the Regulations list. On the Customize advanced DLP rules page, select + Create rule.",
+      "severity": "blocker",
+      "fix": "Replace the route with 'Data loss prevention > Policies > Create policy > Enterprise apps and Devices > Custom > Custom policy > Managed cloud apps > Create or customize advanced DLP rules > Customize advanced DLP rules > Create rule > Activity > Copy > Enforcement'. The policy-type, template and Create rule choices come from https://learn.microsoft.com/purview/dlp-create-policy-prevent-cloud-sharing-from-edge-biz; the Copy/Enforcement steps come from the already cited Protected Clipboard page."
+    },
+    {
+      "n": 51,
+      "where": "controls[1].api; Governance controls table",
+      "type": "absence",
+      "claim": "No documented automation operation sets this managed-cloud-app Copy rule.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'New-DlpComplianceRule managed cloud apps browser Copy activity PowerShell parameters'; opened New-DlpComplianceRule and searched browser, clipboard, Copy, HasActivity and RestrictAccess. CopyPaste is documented for EndpointDlpRestrictions, not this browser Copy rule.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 52,
+      "where": "controls[1].note; Governance controls table",
+      "type": "applicability",
+      "claim": "The Copy rule requires Device is managed or Device is unmanaged as its condition.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-management-protected-clipboard",
+      "quote": "Set Rule condition = Device is managed or Device is unmanaged (create two rules if you target both device states). Set Activity = Copy > Enforcement = Block.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 53,
+      "where": "controls[2].ui; Governance controls table",
+      "type": "admin-path",
+      "claim": "Defender's Edge browser protection toggle is under System > Settings > Cloud apps > Conditional access app control > Edge for Business protection.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-management-protected-clipboard",
+      "quote": "Navigate to security.microsoft.com > System > Settings > Cloud apps > Conditional access app control > Edge for Business protection. Set Edge for Business browser protection = ON.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 54,
+      "where": "controls[2].note; Governance guidance: Before rollout",
+      "type": "applicability",
+      "claim": "The Purview setup requires Enforce usage to be set to Allow access only from Edge.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-management-protected-clipboard",
+      "quote": "Set Enforce usage = Allow access only from Edge (required).",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 55,
+      "where": "controls[2].api; Governance controls table",
+      "type": "absence",
+      "claim": "No automation API is documented for Defender's Edge for Business browser-protection integration and enforcement setting.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Defender for Cloud Apps API in-browser protection settings Edge browser protection configuration API reference'; read in-browser protection, its enforcement instructions and search results. They document portal configuration, not an operation for this setting.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 56,
+      "where": "controls[2].note; Governance controls table",
+      "type": "default",
+      "claim": "Defender in-browser protection is on by default with Do not enforce selected, and is documented as preview.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/defender-cloud-apps/in-browser-protection",
+      "quote": "In-browser protection with Microsoft Edge for Business (Preview). In-browser protection with Microsoft Edge for Business is turned on by default, with Do not enforce selected.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 57,
+      "where": "controls[3].ui; Governance controls table",
+      "type": "admin-path",
+      "claim": "Conditional Access > New policy > Session > Use Conditional Access App Control > Use custom policy reaches the Entra session control.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-management-protected-clipboard",
+      "quote": "Navigate to entra.microsoft.com > Conditional Access > New policy. Under Session, select Use Conditional Access App Control > Use custom policy.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 58,
+      "where": "controls[3].api; controls[3].note; Governance controls table",
+      "type": "command",
+      "claim": "POST /v1.0/identity/conditionalAccess/policies can create the Conditional Access policy and configure its session control.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/api/conditionalaccessroot-post-policies?view=graph-rest-1.0",
+      "quote": "POST https://graph.microsoft.com/v1.0/identity/conditionalAccess/policies; \"sessionControls\": { \"applicationEnforcedRestrictions\": null, \"persistentBrowser\": null, \"cloudAppSecurity\": { \"cloudAppSecurityType\": \"blockDownloads\", \"isEnabled\": true }",
+      "severity": "minor",
+      "fix": "Keep the call unchanged. Replace the first sentence of controls[3].note with 'The request body sets sessionControls.cloudAppSecurity.' The creation reference and https://learn.microsoft.com/graph/api/resources/conditionalaccesssessioncontrols?view=graph-rest-1.0 document that deciding property; naming only conditionalAccessPolicy does not identify it."
+    },
+    {
+      "n": 59,
+      "where": "controls[3].note; Governance controls",
+      "type": "role",
+      "claim": "Security Administrator and Conditional Access Administrator are supported least-privileged built-in roles for delegated policy creation.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/api/conditionalaccessroot-post-policies?view=graph-rest-1.0",
+      "quote": "This operation supports the following built-in roles, which provide only the least privilege necessary: Security Administrator; Conditional Access Administrator",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 60,
+      "where": "controls[4].ui; Governance controls table",
+      "type": "admin-path",
+      "claim": "Intune admin center > Apps > App Protection Policies > Windows > policy > Data Protection reaches the clipboard configuration page.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-enabling-dlp-features",
+      "quote": "Go to Apps → App Protection Policies → Windows. Modify the App Protection Policy you’ve configured for users receiving MAM policies. Under Data Protection, configure: Option 1: Allow cut/copy/paste between org destinations and org sources.",
+      "severity": "minor",
+      "fix": "Complete the path as 'Apps > App Protection Policies > Windows > policy > Data Protection > Allow cut/copy/paste between org destinations and org sources'. In the note, identify 'Allow cut/copy/paste between org destinations and any sources' as the alternative that allows pasting from unprotected locations, as documented at the existing docs URL."
+    },
+    {
+      "n": 61,
+      "where": "controls[4].api; controls[4].note; Governance controls table",
+      "type": "command",
+      "claim": "PATCH /beta/deviceAppManagement/windowsManagedAppProtections/{windowsManagedAppProtectionId} sets allowedOutboundClipboardSharingLevel to orgDestinationOrgSource or orgDestinationAnySource.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/api/intune-mam-windowsmanagedappprotection-update?view=graph-rest-beta",
+      "quote": "PATCH /deviceAppManagement/windowsManagedAppProtections/{windowsManagedAppProtectionId}; allowedOutboundClipboardSharingLevel: Possible values are: anyDestinationAnySource, none, orgDestinationAnySource, orgDestinationOrgSource, unknownFutureValue.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 62,
+      "where": "Governance guidance: At rollout",
+      "type": "admin-path",
+      "claim": "Administrators can check edge://policy/ in the work profile to confirm policy application.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-management-protected-clipboard",
+      "quote": "Run edge://policy/ in the work profile to confirm Protected Clipboard policies appear as applied",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 63,
+      "where": "Governance guidance: After rollout",
+      "type": "behaviour",
+      "claim": "Microsoft's procedure directs administrators to review Purview policy outcomes in Microsoft Defender.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/dlp-create-policy-prevent-cloud-sharing-from-edge-biz",
+      "quote": "Review outcomes of Microsoft Purview policy in Microsoft Defender.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 64,
+      "where": "Governance guidance: At rollout",
+      "type": "applicability",
+      "claim": "The Purview policy should target the same apps as the Conditional Access policy.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-management-protected-clipboard",
+      "quote": "Edit the location and add target apps to the same apps as your CA policy (for example: Exchange Online, SharePoint Online, etc.).",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 65,
+      "where": "Governance guidance: After rollout; Governance controls table",
+      "type": "consistency",
+      "claim": "The checklist directs readers to review Defender policy outcomes and delete overlapping manual Defender session policies, but neither control has a table row.",
+      "status": "contradicted",
+      "source": "page",
+      "quote": "Review policy outcomes in the Microsoft Defender portal; Delete any manually created Defender session policy that overlaps the one Purview triggers. The table covers clipboard, DLP Copy, browser protection, Conditional Access and Intune clipboard settings, not these two controls.",
+      "severity": "minor",
+      "fix": "The After rollout steps for reviewing Defender outcomes and deleting manual Defender session policies have no matching controls-table rows. Do not add rows as part of this correction; remove these two checklist instructions, retaining the already supported manual-policy conflict explanation under Risk assessment."
+    }
+  ],
+  "precheck": {
+    "at": "2026-12-03T05:56:34.350Z",
+    "summary": {
+      "links": 8,
+      "unreachable": 0,
+      "uiPaths": 5,
+      "uiPathsWithMissingWords": 0,
+      "apiCalls": 2,
+      "apiCallsNotOnPage": 0,
+      "roadmapDrift": 0
+    },
+    "linkChecks": [
+      {
+        "url": "https://www.microsoft.com/microsoft-365/roadmap?id=547828",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/deployedge/microsoft-edge-management-protected-clipboard",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/purview/dlp-create-policy-prevent-cloud-sharing-from-edge-biz",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/purview/dlp-browser-dlp-learn",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/defender-cloud-apps/in-browser-protection",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/deployedge/microsoft-edge-enabling-dlp-features",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/graph/api/conditionalaccessroot-post-policies?view=graph-rest-1.0",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/graph/api/intune-mam-windowsmanagedappprotection-update?view=graph-rest-beta",
+        "ok": true,
+        "status": 200
+      }
+    ],
+    "controlChecks": [
+      {
+        "index": 0,
+        "side": "ui",
+        "governs": "Whether Protected Clipboard is on and which enforcement mode applies",
+        "docs": "https://learn.microsoft.com/deployedge/microsoft-edge-management-protected-clipboard",
+        "reachable": true,
+        "segments": [
+          "Settings",
+          "Microsoft Edge",
+          "configuration policy",
+          "Customization settings",
+          "Security settings",
+          "Protected Clipboard"
+        ],
+        "missing": []
+      },
+      {
+        "index": 1,
+        "side": "ui",
+        "governs": "Which managed cloud apps and users form the trusted boundary, via a DLP Copy rule",
+        "docs": "https://learn.microsoft.com/deployedge/microsoft-edge-management-protected-clipboard",
+        "reachable": true,
+        "segments": [
+          "DLP",
+          "Policies",
+          "Create policy",
+          "Location",
+          "Managed cloud apps",
+          "Activity",
+          "Copy",
+          "Enforcement"
+        ],
+        "missing": []
+      },
+      {
+        "index": 2,
+        "side": "ui",
+        "governs": "Whether Edge for Business in-browser protection is on and users must use Edge",
+        "docs": "https://learn.microsoft.com/deployedge/microsoft-edge-management-protected-clipboard",
+        "reachable": true,
+        "segments": [
+          "System",
+          "Settings",
+          "Cloud apps",
+          "Conditional access app control",
+          "Edge for Business protection",
+          "Edge for Business browser protection"
+        ],
+        "missing": []
+      },
+      {
+        "index": 3,
+        "side": "ui",
+        "governs": "Which users and apps are sent through Conditional Access App Control session controls",
+        "docs": "https://learn.microsoft.com/deployedge/microsoft-edge-management-protected-clipboard",
+        "reachable": true,
+        "segments": [
+          "Conditional Access",
+          "New policy",
+          "Session",
+          "Use Conditional Access App Control",
+          "Use custom policy"
+        ],
+        "missing": []
+      },
+      {
+        "index": 3,
+        "side": "api",
+        "governs": "Which users and apps are sent through Conditional Access App Control session controls",
+        "docs": "https://learn.microsoft.com/graph/api/conditionalaccessroot-post-policies?view=graph-rest-1.0",
+        "reachable": true,
+        "token": "/v1.0/identity/conditionalAccess",
+        "found": true
+      },
+      {
+        "index": 4,
+        "side": "ui",
+        "governs": "Clipboard boundary of the Edge work profile on the E3 Intune MAM path",
+        "docs": "https://learn.microsoft.com/deployedge/microsoft-edge-enabling-dlp-features",
+        "reachable": true,
+        "segments": [
+          "Apps",
+          "App Protection Policies",
+          "Windows",
+          "Data Protection"
+        ],
+        "missing": []
+      },
+      {
+        "index": 4,
+        "side": "api",
+        "governs": "Clipboard boundary of the Edge work profile on the E3 Intune MAM path",
+        "docs": "https://learn.microsoft.com/graph/api/intune-mam-windowsmanagedappprotection-update?view=graph-rest-beta",
+        "reachable": true,
+        "token": "/beta/deviceAppManagement/windowsManagedAppProtections",
+        "found": true
+      }
+    ],
+    "roadmapDrift": []
+  },
+  "history": []
+}

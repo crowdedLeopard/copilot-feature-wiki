@@ -4,7 +4,7 @@ slug: "microsoft-purview-information-protection-auto-labeling-for-legacy-office-
 roadmapId: 574363
 topic: "governance"
 products: ["Microsoft Purview"]
-summary: "Microsoft plans to extend Purview service-side auto-labeling to .doc, .xls and .ppt files in SharePoint and OneDrive (Worldwide tenants). New policies cover them automatically; existing policies need an edit and a rerun."
+summary: "Purview service-side auto-labeling adds .doc, .xls and .ppt files in SharePoint and OneDrive (Worldwide). Learn says existing policies label new and modified legacy files; scanning older ones needs a policy edit and save."
 status: "in-development"
 releasePhase: ["General Availability","Preview"]
 clouds: ["Worldwide (Standard Multi-Tenant)"]
@@ -14,8 +14,8 @@ previewDate: "November CY2026"
 risk: "medium"
 cost: "low"
 impact: "medium"
-defaultState: "admin-opt-in"
-action: "review"
+defaultState: "on"
+action: "act-now"
 licensing:
   model: "included"
   notes: "The Microsoft Purview service description lists Client and service-side automatic sensitivity labeling as Included with plans such as Microsoft 365 E5/A5/G5 and Office 365 E5/A5/G5. No licence or price specific to legacy formats is published at the time of writing (November 2026)."
@@ -68,7 +68,7 @@ controls:
       call: "Set-AutoSensitivityLabelPolicy -Identity <AutoLabelingPolicyName> -AddSharePointLocation <SharePointSiteLocation>"
       docs: "https://learn.microsoft.com/powershell/module/exchange/set-autosensitivitylabelpolicy"
     note: "Use -AddOneDriveLocation for OneDrive locations. On Choose locations where you want to apply the label, select and specify SharePoint and OneDrive locations."
-  - governs: "The edit that the notice says existing policies need before they evaluate legacy files"
+  - governs: "The edit that makes an existing policy scan legacy files it previously skipped"
     scope: "tenant"
     ui:
       surface: "Microsoft Purview portal"
@@ -92,7 +92,7 @@ controls:
     note: "Run in Exchange Online PowerShell. Needs the Audit Logs role in Exchange Online."
 confidence: "medium"
 created: "2026-11-18"
-updated: "2026-11-25"
+updated: "2026-12-03"
 roadmapModified: "2026-11-25T00:10:31"
 changes:
   - date: "2026-11-18"
@@ -117,42 +117,46 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 84 statements confirmed"
   - date: "2026-12-03"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 3 of 76 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 5
+  - date: "2026-12-03"
+    note: "Corrected after verification: Learn now documents .doc, .xls and .ppt support; default state set to on because existing policies label new and modified legacy files, with an edit and save needed only to scan older ones; action set to act-now."
+  - date: "2026-12-03"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 76 statements confirmed"
+version: 6
 verification:
-  status: "held"
+  status: "verified"
   date: "2026-12-03"
-  version: 5
+  version: 6
   model: "gpt-6.1-sol"
   engine: "copilot"
   claims: 76
-  confirmed: 73
+  confirmed: 76
   unconfirmed: 0
-  contradicted: 3
-  attempts: 1
-  hash: "8fd9f19c159843b4e75875de8a34ba0a"
+  contradicted: 0
+  attempts: 0
+  hash: "13e24530ae8da0c925e98c6d393546ed"
 ---
 
 ## What's changing
 
 Microsoft plans to add the legacy Office formats Word (.doc), Excel (.xls) and PowerPoint (.ppt) to Microsoft Purview service-side auto-labeling, so that auto-labeling policies can evaluate and apply sensitivity labels to these files in SharePoint and OneDrive. Microsoft's notice MC1530948 says the formats will be supported in both simulation and enforcement.
 
-The notice describes two cases. New auto-labeling policies automatically support the formats. Existing policies need a small edit and another policy run to restart the crawl so that legacy files are evaluated; the notice gives the example of adding or removing a policy comment, saving the change and running the policy again. The notice sets no act-by date and shows an end date of 2027-02-01.
+The notice says new auto-labeling policies automatically support the formats. Learn says existing policies automatically label new and modified legacy files that match their conditions. To scan existing legacy files previously skipped, edit and save the policy; MC1530948 also instructs administrators to run the policy again. The notice gives the example of adding or removing a policy comment, saving the change and running the policy again. The notice sets no act-by date and shows an end date of 2027-02-01.
 
 The notice was updated on 2026-11-24 and gives the rollout as Public Preview beginning in late November 2026 (previously early November) and expected to complete by early December 2026 (previously mid-November), then General Availability beginning in mid-December 2026 (previously late November) and expected to complete by late December 2026. The roadmap record still shows the item as In development, with preview targeted for November CY2026 and general availability for December CY2026, for Worldwide (Standard Multi-Tenant) on Web. The notice's preview and general availability start dates fall within the roadmap's target months; preview completion is expected by early December 2026, after the roadmap's November CY2026 preview target month. All dates are Microsoft's targets.
 
-Microsoft lists the feature under a second roadmap item, 578872, for GCC, GCC High and DoD, targeted for December CY2026; this page covers item 574363 only. At the time of writing (November 2026), the Learn page on auto-labeling policies lists Word (.docx), PowerPoint (.pptx), Excel (.xlsx) and PDF files as supported for SharePoint and OneDrive and does not mention legacy formats. What follows about this change is therefore the roadmap's and the notice's description.
+Microsoft lists the feature under a second roadmap item, 578872, for GCC, GCC High and DoD, targeted for December CY2026; this page covers item 574363 only. Learn now documents .doc, .xls and .ppt support in SharePoint and OneDrive, while the supplied roadmap record still says In development and MC1530948 gives the preview and general availability rollout windows.
 
 ## Why it matters
 
-This widens what an auto-labeling policy can reach. The Learn page currently lists Word (.docx), PowerPoint (.pptx), Excel (.xlsx) and PDF files as supported for SharePoint and OneDrive. After rollout, new policies include the legacy formats from the start, and existing policies include them once someone edits and reruns them.
+This widens what an auto-labeling policy can reach. The Learn page lists PDF documents and Office files for Word (.doc, .docx), PowerPoint (.ppt, .pptx) and Excel (.xls, .xlsx) as supported by auto-labeling policies for SharePoint and OneDrive. Learn says existing policies automatically label new and modified legacy files that match their conditions. To scan existing legacy files previously skipped, edit and save the policy; MC1530948 also instructs administrators to run the policy again.
 
-If nobody acts, the notice says existing policies need the edit and rerun to evaluate legacy files, so they stay as they are; new policies are the ones that pick the formats up automatically. We recommend treating this as a deliberate decision per policy: choose which existing policies to extend, and run each in simulation first, as the notice advises, because enforcement then labels files that were not previously in scope.
+If nobody acts, Learn says existing policies label new and modified legacy files that match their conditions, and legacy files a policy previously skipped are scanned only once the policy is edited and saved. We recommend treating that scan as a deliberate decision per policy: choose which existing policies to extend, and run each in simulation first, as the notice advises, because enforcement then labels files that were not previously in scope.
 
 ## Risk assessment
 
 **Data exposure**
 
-- Legacy files in the SharePoint and OneDrive locations a policy already covers become evaluable once the policy is new or has been edited and rerun, so labels will follow the policy's rules for a pool of files that was not in scope before. Review the locations in the policy and the simulation results before turning it on (see the controls table).
+- Learn says existing policies automatically label new and modified legacy files that match their conditions in the SharePoint and OneDrive locations they cover; to scan existing legacy files previously skipped, edit and save the policy, and MC1530948 also instructs administrators to run the policy again. Labels will follow the policy's rules for a pool of files that was not in scope before. Review the locations in the policy and the simulation results before turning it on (see the controls table).
 - Where the label applies encryption, the Learn page requires **Assign permissions now** and **User access to content expires** set to **Never** for SharePoint and OneDrive content.
 
 **Security & identity**
@@ -185,7 +189,7 @@ If nobody acts, the notice says existing policies need the edit and rerun to eva
 
 **Clouds and platforms.** The roadmap record lists Worldwide (Standard Multi-Tenant) and the Web platform. GCC, GCC High and DoD are covered by the separate roadmap item 578872.
 
-**Rollout.** Public Preview from late November 2026 and General Availability from mid-December 2026, per notice MC1530948. Existing policies need an edit and a rerun; new policies do not.
+**Rollout.** Public Preview from late November 2026 and General Availability from mid-December 2026, per notice MC1530948. Learn says existing policies automatically label new and modified legacy files that match their conditions. To scan existing legacy files previously skipped, edit and save the policy; MC1530948 also instructs administrators to run the policy again. The notice says new policies do not require the additional edit and policy run.
 
 **Prerequisites.** The Learn page's pre-flight checklist lists auditing turned on (required for simulation) and sensitivity labels enabled for Office files in SharePoint and OneDrive, and says that to label files the label scope must include **Files & other data assets**. It also says auto-labeling isn't currently available in all regions because of a backend Azure dependency, and that the **Auto-labeling** page isn't visible in the Microsoft Purview portal if the tenant can't support it.
 
@@ -193,7 +197,7 @@ If nobody acts, the notice says existing policies need the edit and rerun to eva
 
 ### Before rollout
 
-- List your existing auto-labeling policies and the SharePoint and OneDrive locations each covers (Microsoft Purview portal > Solutions > Information Protection > Policies > Auto-labeling policies), and decide which should evaluate legacy files.
+- List your existing auto-labeling policies and the SharePoint and OneDrive locations each covers (Microsoft Purview portal > Solutions > Information Protection > Policies > Auto-labeling policies), and decide which should scan their existing legacy files.
 - Confirm that auditing is on, because the Learn page requires it for simulation.
 
 ### At rollout
@@ -204,7 +208,7 @@ If nobody acts, the notice says existing policies need the edit and rerun to eva
 
 ### After rollout
 
-- Re-read the Learn page on auto-labeling and Message center for updates to the supported formats, as the page does not yet describe them.
+- Re-read the Learn page on auto-labeling and Message center for changes to legacy-format support: Learn now documents .doc, .xls and .ppt support in SharePoint and OneDrive, while the supplied roadmap record still says In development and MC1530948 gives the preview and general availability rollout windows.
 
 ## Governance controls
 
@@ -215,7 +219,7 @@ If nobody acts, the notice says existing policies need the edit and rerun to eva
 <tbody>
 <tr><td data-label="Control"><strong>Whether an auto-labeling policy runs in simulation or enforces labels</strong><br><small>Tenant</small><br><small class="controls__note">TestWithoutNotifications keeps the policy in test mode. Turning on needs Compliance Administrator or Compliance Data Administrator.</small></td><td data-label="Admin UI"><strong>Microsoft Purview portal</strong><br>Solutions › Information Protection › Policies › Auto-labeling policies › policy › Turn on policy <a href="https://learn.microsoft.com/purview/apply-sensitivity-label-automatically" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-AutoSensitivityLabelPolicy -Identity &lt;AutoLabelingPolicyName&gt; -Mode Enable</code> <a href="https://learn.microsoft.com/powershell/module/exchange/set-autosensitivitylabelpolicy" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Which SharePoint and OneDrive locations an auto-labeling policy covers</strong><br><small>Site</small><br><small class="controls__note">Use -AddOneDriveLocation for OneDrive locations. On Choose locations where you want to apply the label, select and specify SharePoint and OneDrive locations.</small></td><td data-label="Admin UI"><strong>Microsoft Purview portal</strong><br>Solutions › Information Protection › Policies › Auto-labeling policies › policy › Edit policy › Choose locations where you want to apply the label <a href="https://learn.microsoft.com/purview/apply-sensitivity-label-automatically" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-AutoSensitivityLabelPolicy -Identity &lt;AutoLabelingPolicyName&gt; -AddSharePointLocation &lt;SharePointSiteLocation&gt;</code> <a href="https://learn.microsoft.com/powershell/module/exchange/set-autosensitivitylabelpolicy" rel="noopener" class="controls__docs">Learn</a></td></tr>
-<tr><td data-label="Control"><strong>The edit that the notice says existing policies need before they evaluate legacy files</strong><br><small>Tenant</small><br><small class="controls__note">MC1530948 gives a comment edit followed by another policy run as the example. Whether the PowerShell -Comment edit restarts the crawl is not stated.</small></td><td data-label="Admin UI"><strong>Microsoft Purview portal</strong><br>Solutions › Information Protection › Policies › Auto-labeling policies › policy › Edit policy <a href="https://learn.microsoft.com/purview/apply-sensitivity-label-automatically" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-AutoSensitivityLabelPolicy -Identity &lt;AutoLabelingPolicyName&gt; -Comment &lt;text&gt;</code> <a href="https://learn.microsoft.com/powershell/module/exchange/set-autosensitivitylabelpolicy" rel="noopener" class="controls__docs">Learn</a></td></tr>
+<tr><td data-label="Control"><strong>The edit that makes an existing policy scan legacy files it previously skipped</strong><br><small>Tenant</small><br><small class="controls__note">MC1530948 gives a comment edit followed by another policy run as the example. Whether the PowerShell -Comment edit restarts the crawl is not stated.</small></td><td data-label="Admin UI"><strong>Microsoft Purview portal</strong><br>Solutions › Information Protection › Policies › Auto-labeling policies › policy › Edit policy <a href="https://learn.microsoft.com/purview/apply-sensitivity-label-automatically" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-AutoSensitivityLabelPolicy -Identity &lt;AutoLabelingPolicyName&gt; -Comment &lt;text&gt;</code> <a href="https://learn.microsoft.com/powershell/module/exchange/set-autosensitivitylabelpolicy" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Whether auditing is on, which the Learn page requires for simulation</strong><br><small>Tenant</small><br><small class="controls__note">Run in Exchange Online PowerShell. Needs the Audit Logs role in Exchange Online.</small></td><td data-label="Admin UI"><strong>Microsoft Purview portal</strong><br>Audit › Start recording user and admin activity <a href="https://learn.microsoft.com/purview/audit-log-enable-disable" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-AdminAuditLogConfig -UnifiedAuditLogIngestionEnabled $true</code> <a href="https://learn.microsoft.com/purview/audit-log-enable-disable" rel="noopener" class="controls__docs">Learn</a></td></tr>
 </tbody>
 </table>
@@ -235,13 +239,4 @@ The cmdlet reference states that Set-AutoSensitivityLabelPolicy is available onl
 risk: Medium. Once a policy covers legacy files, enforcement can label older files at scale; Microsoft's notice advises running a new or updated policy in simulation and reviewing the results before enabling it.
 cost: Low. Microsoft's service description lists client and service-side automatic sensitivity labeling as included with Microsoft 365 E5-tier licences, and no separate licence or meter for legacy formats is published; the known cost is admin time to edit and rerun policies.
 impact: Medium. People who own legacy files in the SharePoint sites and OneDrive accounts a policy covers may find them labelled; users outside those locations are not affected by the notice.
--->
-
-<!-- verifier-findings (2026-12-03, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] Governance guidance: After rollout; What's changing / absence: The Learn auto-labeling page does not yet mention or describe legacy formats. | Found: PDF documents and Office files for Word (.doc, .docx), PowerPoint (.ppt, .pptx), and Excel (.xls, .xlsx) are supported by Microsoft Purview auto-labeling policies. | Fix: Replace the documentation-gap statements in What's changing and After rollout with: 'Learn now documents .doc, .xls and .ppt support in SharePoint and OneDrive, while the supplied roadmap record still says In development and MC1530948 gives the preview and general availability rollout windows.' Retain the roadmap and notice dates as attributed targets, not proof of tenant availability. | Source: https://learn.microsoft.com/purview/apply-sensitivity-label-automatically
-- [contradicted, blocker] front matter: defaultState; summary; Why it matters; Risk assessment; Scope / default: Legacy-format coverage is admin-opt-in: existing policies stay unchanged until an administrator edits and reruns them. | Found: Auto-labeling policies created before support for legacy Office files (.doc, .ppt, and .xls) was added automatically label new and modified legacy files that match the policy conditions. | Fix: Set defaultState to 'on'. Replace unqualified statements that existing policies stay unchanged or require an edit for all legacy-file coverage with: 'Learn says existing policies automatically label new and modified legacy files that match their conditions. To scan existing legacy files previously skipped, edit and save the policy; MC1530948 also instructs administrators to run the policy again.' Apply this distinction in the summary, What's changing, Why it matters, Risk assessment and Scope; keep the notice's instructions explicitly attributed. | Source: https://learn.microsoft.com/purview/apply-sensitivity-label-automatically
-These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [contradicted, minor] front matter: action / consistency: The review action rating fits an optional change that does nothing until an administrator chooses it. | Found: action: "review"; risk: "medium"; previewDate: "November CY2026"; targetDate: "December CY2026". Learn says existing policies automatically label new and modified legacy files that match policy conditions. | Fix: Set action to 'act-now': as of December 3, 2026, the supplied rollout window is current, the page rates risk medium, and Learn documents automatic coverage of new and modified legacy files under existing policies. The schema's act-now definition applies; no new control row is needed.
 -->

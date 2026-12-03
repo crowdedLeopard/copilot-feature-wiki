@@ -18,7 +18,7 @@ defaultState: "unknown"
 action: "review"
 licensing:
   model: "mixed"
-  notes: "Microsoft's Customer Insights plugin page requires a Microsoft 365 Copilot licence and the appropriate Customer Insights licence; Cowork itself uses usage-based billing through spending policies. Nothing specific to the segmentation skill is published."
+  notes: "Microsoft's Customer Insights plugin page requires, for the existing plugin, a Microsoft 365 Copilot licence and the appropriate Customer Insights licence; Cowork itself uses usage-based billing through spending policies. Nothing specific to the segmentation skill is published."
 audiences: ["m365-admin","power-platform-admin","service-owner","finops"]
 tags: ["cowork","customer-insights","m365-copilot","skills","dataverse-mcp","spending-policies","copilot-credits","plugins"]
 sources:
@@ -48,6 +48,9 @@ sources:
     kind: "learn"
   - title: "Manage feature settings"
     url: "https://learn.microsoft.com/power-platform/admin/settings-features"
+    kind: "learn"
+  - title: "Pilot, decide, and operate a Copilot Cowork workflow"
+    url: "https://learn.microsoft.com/copilot/cowork/guidance/pilot-decide-operate"
     kind: "learn"
   - title: "Which users can use Copilot Cowork at all (spending policy that selects Cowork) (Microsoft Graph)"
     url: "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/cost-management/spendingpolicyservicesetting-create"
@@ -109,7 +112,7 @@ controls:
     scope: "tenant"
     ui: null
     api: null
-    note: "Microsoft Learn documents no setting specific to this skill at the time of writing (December 2026); the plugin-level controls above apply."
+    note: "Microsoft Learn documents no setting specific to this skill at the time of writing (December 2026); the rows above govern the existing plugin; its delivery of this skill is not yet documented."
 confidence: "medium"
 created: "2026-12-03"
 updated: "2026-12-03"
@@ -119,42 +122,46 @@ changes:
     note: "New briefing: planned Cowork skill that creates static Customer Insights - Journeys segments, with Cowork access, plugin and Dataverse MCP controls."
   - date: "2026-12-03"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 60 statements contradicted, 2 unconfirmed; taken offline until corrected"
-version: 1
+  - date: "2026-12-03"
+    note: "Corrected: the planned skill is no longer presented as part of the existing Customer Insights plugin or as using its Dataverse MCP connection; plugin prerequisites and controls are labelled as existing-plugin background."
+  - date: "2026-12-03"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 63 statements not yet confirmed"
+version: 2
 verification:
-  status: "held"
+  status: "verified-with-gaps"
   date: "2026-12-03"
-  version: 1
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 60
-  confirmed: 57
-  unconfirmed: 2
-  contradicted: 1
-  attempts: 1
-  hash: "605a1a71cab2bb177ca62cb2a1e46483"
+  claims: 63
+  confirmed: 62
+  unconfirmed: 1
+  contradicted: 0
+  attempts: 0
+  hash: "4aa201c3e1a8fd7ea0eadd3cd620f2cc"
 ---
 
 ## What's changing
 
 Microsoft plans a segmentation skill in Copilot Cowork that turns a list of key contacts at target accounts into a static Customer Insights - Journeys segment. According to the roadmap item, Cowork adds only the contacts the user has confirmed, names the segment as defined in the user's outreach brief, and leaves the segment ready to use in a journey from Cowork or from Customer Insights - Journeys.
 
-The skill extends the existing Dynamics 365 Customer Insights plugin for Cowork, which Microsoft listed as generally available in its October 2026 Customer Insights - Journeys update. Microsoft Learn documents three skills in that plugin today (Customer brief and value metrics, Customer outreach, and Email content advisor). The Customer outreach skill resolves existing segments, but the page does not describe creating segments, so what follows about the new skill's behaviour is the roadmap's description. The plugin page says write operations are gated: "the plugin asks for explicit confirmation before it creates or changes a record".
+Microsoft documents an existing Dynamics 365 Customer Insights plugin for Cowork, which it listed as generally available in its October 2026 Customer Insights - Journeys update, but has not identified the plugin that will deliver the planned segmentation skill. Microsoft Learn documents three skills in that plugin today (Customer brief and value metrics, Customer outreach, and Email content advisor). The Customer outreach skill resolves existing segments, but the page does not describe creating segments, so what follows about the new skill's behaviour is the roadmap's description. The plugin page says write operations are gated: "the plugin asks for explicit confirmation before it creates or changes a record".
 
 The roadmap item is **In development**, with preview targeted for **February CY2027** and general availability for **June CY2027**, on the web, in the Worldwide (Standard Multi-Tenant) cloud.
 
 ## Why it matters
 
-This moves segment creation, normally done in the Customer Insights - Journeys segment builder, into a chat surface. Any marketer with Cowork and the plugin could create audience records in a production environment from a conversation, and those segments can then feed journeys that send email. The records are written through the Dataverse MCP server under the user's delegated identity, so Dataverse security roles remain the boundary on what each person can create.
+This moves segment creation, normally done in the Customer Insights - Journeys segment builder, into a chat surface. Any marketer with access to the skill could create audience records in a production environment from a conversation, and those segments can then feed journeys that send email. The existing Customer Insights plugin uses Dataverse MCP under the user's delegated identity; Microsoft has not yet documented the planned segmentation skill's connection mechanism.
 
-Microsoft has not stated whether the skill will be switched on inside the plugin automatically. No source says existing behaviour changes for anyone who does not use Cowork with the Customer Insights plugin, so the practical decision is who should hold Cowork access and the plugin when the preview starts.
+Microsoft has not stated whether the skill will be switched on automatically. No source says existing behaviour changes for anyone who does not use Cowork, so the practical decision is who should hold Cowork access when the preview starts.
 
 ## Risk assessment
 
 **Data exposure**
-- The plugin reads and writes journey, segment, email and consent records in Dataverse through the Dataverse MCP server, using the user's delegated identity; Cowork "sees exactly the records you can see". Users whose security roles are broader than their job will see that breadth reflected in the contacts Cowork proposes.
+- The existing plugin reads and writes journey, segment, email and consent records in Dataverse through the Dataverse MCP server, using the user's delegated identity; Cowork "sees exactly the records you can see". Users whose security roles are broader than their job will see that breadth reflected in what the plugin returns.
 
 **Security & identity**
-- No new identity is described: access flows through the user's own Dataverse permissions. Review Customer Insights - Journeys security roles for who can create segments before widening plugin access.
+- No new identity is described for the existing plugin: its access flows through the user's own Dataverse permissions. Review Customer Insights - Journeys security roles for who can create segments before widening plugin access.
 
 **Autonomy & actions**
 - The roadmap says only confirmed contacts are added, and the plugin page says it asks for confirmation before creating or changing a record. A confirmed static segment can still be used in a live journey, so a wrong contact list becomes a wrong send. Customer outreach checks consent before planning a send.
@@ -164,7 +171,7 @@ Microsoft has not stated whether the skill will be switched on inside the plugin
 
 ## Cost and licensing
 
-**Licences.** The Customer Insights plugin page lists a Microsoft 365 Copilot licence ("which gives you access to Cowork") and "the appropriate Dynamics 365 Customer Insights license" as prerequisites; only users licensed for Customer Insights can use the plugin to reach Customer Insights data.
+**Licences.** The Customer Insights plugin page lists, for the existing plugin, a Microsoft 365 Copilot licence ("which gives you access to Cowork") and "the appropriate Dynamics 365 Customer Insights license" as prerequisites; only users licensed for Customer Insights can use the plugin to reach Customer Insights data.
 
 **Meter.** Microsoft's Cowork administration page says admins must enable usage-based billing for users to access Cowork, and that model responses, tool and skill calls count toward the organisation's consumption. It links the Copilot Credits guide for rates. Usage appears in the Microsoft 365 admin center, where per-user or per-group limits can be set (see the spending policy row). Those limits are a spending safeguard, not an access gate: Microsoft says enforcement is asynchronous, so a user may start tasks after reaching a limit.
 
@@ -172,8 +179,8 @@ Microsoft has not stated whether the skill will be switched on inside the plugin
 
 ## Scope
 
-- **Users:** Cowork users with a Microsoft 365 Copilot licence, a Customer Insights licence, the Dynamics 365 Customer Insights plugin turned on, and access to a Customer Insights environment.
-- **Prerequisite:** the Dataverse MCP server enabled for that environment, because segment records are read from and written to Dataverse.
+- **Users:** Cowork users, per the roadmap item. The existing Customer Insights plugin requires a Microsoft 365 Copilot licence, a Customer Insights licence and access to a Customer Insights environment; Microsoft has not identified the plugin that will deliver the planned skill.
+- **Prerequisite of the existing plugin:** the Dataverse MCP server enabled for the environment.
 - **Admin roles:** managing Cowork plugins needs a tenant administrator or the Copilot administrator role; the Dataverse MCP setting needs the Power Platform administrator role.
 - **Cloud and platform (roadmap):** Worldwide (Standard Multi-Tenant); Web.
 - **Rollout:** preview targeted February CY2027, general availability June CY2027.
@@ -183,15 +190,12 @@ Microsoft has not stated whether the skill will be switched on inside the plugin
 ### Before rollout
 - Check which spending policies select Cowork under Copilot > Cost Management > Configuration, since any policy that selects Cowork grants access to its users.
 - Decide whether the Dynamics 365 Customer Insights plugin should be available to all users or to a marketing security group under Agents > Tools.
-- Confirm with the Customer Insights - Journeys owner which security roles may create segments in production environments.
 - Confirm that the Dataverse MCP server setting is on only in the environments where marketers should use Cowork.
 
 ### At rollout
 - Pilot the skill with a small group in a non-production environment and check how Cowork-created segments appear under Audience > Segments.
-- Tell marketers to check the environment selected in the plugin's settings before asking Cowork to create a segment.
 
 ### After rollout
-- Review Cowork activity in Microsoft Purview audit under Copilot activities for unexpected segment creation.
 - Track Cowork credit consumption for the marketing group against its spending policy limit.
 
 ## Governance controls
@@ -205,7 +209,7 @@ Microsoft has not stated whether the skill will be switched on inside the plugin
 <tr><td data-label="Control"><strong>Which users or groups can see and acquire the Dynamics 365 Customer Insights plugin</strong><br><small>Group</small><br><small class="controls__note">The request body sets availableTo and allowedUsersAndGroups. Package Management API needs a Microsoft Agent 365 licence. Tenant administrator or Copilot administrator.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Agents › Tools › plugin › Users › Available to specific users or groups <a href="https://learn.microsoft.com/copilot/cowork/cowork-manage-plugins" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>Microsoft Graph</strong><br><code>PATCH /beta/copilot/admin/catalog/packages/{id}</code> <a href="https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/package/copilotpackagedetail-update" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Blocking the Dynamics 365 Customer Insights plugin for everyone in the tenant</strong><br><small>Tenant</small><br><small class="controls__note">Takes effect for new conversations. Package Management API needs a Microsoft Agent 365 licence.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Agents › Tools › plugin › Users › Block <a href="https://learn.microsoft.com/copilot/cowork/cowork-manage-plugins" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>Microsoft Graph</strong><br><code>POST /beta/copilot/admin/catalog/packages/{id}/block</code> <a href="https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/package/copilotpackage-block" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Whether MCP clients can reach Dataverse in an environment, which the plugin requires</strong><br><small>Environment</small><br><small class="controls__note">Default On. Turning it off stops all tools and agents in the environment that rely on the Dataverse MCP server. Power Platform administrator role.</small></td><td data-label="Admin UI"><strong>Power Platform admin center</strong><br>Manage › Environments › environment › Settings › Product › Features › Dataverse Model Context Protocol › Allow MCP clients to interact with Dataverse MCP server <a href="https://learn.microsoft.com/power-apps/maker/data-platform/data-platform-mcp-disable" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
-<tr><td data-label="Control"><strong>Switch for the segmentation skill on its own, separate from the plugin</strong><br><small>Tenant</small><br><small class="controls__note">Microsoft Learn documents no setting specific to this skill at the time of writing (December 2026); the plugin-level controls above apply.</small></td><td data-label="Admin UI"><em class="controls__gap">Not yet documented</em></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
+<tr><td data-label="Control"><strong>Switch for the segmentation skill on its own, separate from the plugin</strong><br><small>Tenant</small><br><small class="controls__note">Microsoft Learn documents no setting specific to this skill at the time of writing (December 2026); the rows above govern the existing plugin; its delivery of this skill is not yet documented.</small></td><td data-label="Admin UI"><em class="controls__gap">Not yet documented</em></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
 </tbody>
 </table>
 
@@ -220,17 +224,15 @@ Cowork access is granted by any spending policy that selects Cowork, whatever it
 - Will the preview carry a separate credit rate or licence condition? Watch Message center and the Copilot Credits guide.
 
 <!-- rationale
-risk: Medium. The skill writes segment records in Dataverse under the marketer's own identity; Dataverse permissions, the plugin's availability setting and Cowork spending policies already bound who can do this and what they can reach.
-cost: Variable. Cowork is billed through usage-based billing (Copilot Credits), on top of a Microsoft 365 Copilot licence and a Customer Insights licence; no rate specific to this skill is published.
-impact: Low. Only marketers who have Cowork access, the Customer Insights plugin and a Customer Insights licence will see it, and only when they ask Cowork to build a segment.
+risk: Medium. The roadmap plans creation of reusable contact segments; an incorrectly confirmed contact list could become the audience for a journey. The new skill's connection mechanism is not yet documented.
+cost: Variable. Cowork is billed through usage-based billing (Copilot Credits), on top of a Microsoft 365 Copilot licence, and the existing Customer Insights plugin also needs a Customer Insights licence; no rate specific to this skill is published.
+impact: Low. The roadmap describes a Cowork skill for marketers who build segments of key contacts at target accounts, and adds only the contacts the user confirms.
 -->
 
-<!-- verifier-findings (2026-12-03, held; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-03, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, blocker] What's changing; Why it matters; Scope; controls[4].note; rationale: impact / applicability: The planned segmentation skill extends the existing Customer Insights plugin and therefore requires that plugin and is governed by its plugin-level controls. | Found: Searched: '"Cowork" "segmentation skill"', '"Cowork" "static segment" "plugin"', '"segmentation" "Cowork" "skills" "disable"'; read the Customer Insights Cowork skills page and roadmap. Neither places this planned skill in the existing plugin. | Fix: Replace 'The skill extends the existing Dynamics 365 Customer Insights plugin for Cowork' with 'Microsoft documents an existing Dynamics 365 Customer Insights plugin for Cowork, but has not identified the plugin that will deliver the planned segmentation skill.' Describe the plugin's prerequisites and controls as existing-plugin background, not confirmed prerequisites or controls for the new skill. In controls[4].note replace 'the plugin-level controls above apply' with 'the rows above govern the existing plugin; its delivery of this skill is not yet documented'. Remove the definite plugin prerequisite from Scope and rationale: impact.
-- [unsupported, blocker] Why it matters; Scope: Prerequisite; rationale: risk / applicability: The planned segmentation skill writes through Dataverse MCP under the marketer's delegated identity, with Dataverse permissions already bounding its writes. | Found: Searched: '"Cowork" "segmentation skill"', '"Cowork" "static segment" "plugin"', '"Customer Insights" "Cowork" "segmentation" license default enable'; read roadmap and Customer Insights plugin page. Delegated MCP access is documented for the existing plugin, not this planned skill. | Fix: Replace the planned skill's definite MCP mechanism in Why it matters with 'The existing Customer Insights plugin uses Dataverse MCP under the user's delegated identity; Microsoft has not yet documented the planned segmentation skill's connection mechanism.' Label the MCP prerequisite in Scope as a prerequisite of the existing plugin. Replace the risk rationale with 'Medium. The roadmap plans creation of reusable contact segments; an incorrectly confirmed contact list could become the audience for a journey. The new skill's connection mechanism is not yet documented.'
+- [unsupported, major] Why it matters / behaviour: Any marketer with access to the planned skill could create audience records in a production environment from a conversation. | Found: Searched: '"Cowork" "segmentation" "skill"' and '"Cowork" "static segment" license default plugin'; opened Customer Insights Cowork skills. The roadmap describes segment creation but neither source establishes production access for any marketer with skill access. | Fix: Replace the sentence beginning 'Any marketer with access to the skill' with 'The roadmap says the resulting segment can be used in a journey.' Production eligibility and permissions for the planned skill are not documented.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] front matter: cost; rationale: cost; Governance guidance: After rollout / cost: Cowork usage consumes Copilot Credits, supporting the variable cost rating. | Found: Cowork usage consumes Copilot Credits. Estimate consumption from expected users, case volume, and task complexity. | Fix: Add https://learn.microsoft.com/copilot/cowork/guidance/pilot-decide-operate to sources for the explicit statement that Cowork usage consumes Copilot Credits. | Source: https://learn.microsoft.com/copilot/cowork/guidance/pilot-decide-operate#scope-and-verify-access
-- [contradicted, minor] Governance guidance; controls / consistency: Every control the governance checklist asks readers to review has a corresponding controls-table row. | Found: Confirm with the Customer Insights - Journeys owner which security roles may create segments ... Review Cowork activity in Microsoft Purview audit ... Tell marketers to check the environment selected in the plugin's settings [These controls have no table rows.] | Fix: The security-role review, Purview audit review and plugin environment-selection check have no controls-table rows. Remove those three checklist bullets; retain the existing documented discussion of permissions, audit and environment selection in the body.
+- [supported, minor] controls[0].ui; Governance controls table / admin-path: The Cowork spending-policy path is Microsoft 365 admin center > Copilot > Cost Management > Configuration > + Add spending policy > Select agents and services > Cowork. | Found: On the Scope user and group step, choose Specific groups and select the security group. On the Select agents and services step, select Cowork. | Fix: Insert the documented scoping step: 'Copilot > Cost Management > Configuration > + Add spending policy > Scope user and group > Specific groups > group > Select agents and services > Cowork'. Apply the same change to the rendered table. | Source: https://learn.microsoft.com/copilot/cowork/cowork-admin-governance
 -->

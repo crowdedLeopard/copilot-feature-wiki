@@ -4,7 +4,7 @@ slug: "microsoft-edge-cross-platform-policies-in-the-edge-management-service"
 roadmapId: 522536
 topic: "modern-work"
 products: ["Microsoft Edge"]
-summary: "Edge management service configuration policies can now target Edge for Business on macOS, iOS and Android as well as Windows. Nothing documented changes until an Edge Administrator adds platforms to a Cloud policy; review fit and precedence."
+summary: "Edge management service configuration policies can now target Edge for Business on macOS, iOS and Android as well as Windows. Microsoft has not stated whether existing Windows policies extend automatically; review platform selections and precedence."
 status: "launched"
 releasePhase: ["General Availability","Preview"]
 clouds: ["Worldwide (Standard Multi-Tenant)"]
@@ -49,7 +49,7 @@ controls:
     scope: "group"
     ui:
       surface: "Microsoft 365 admin center"
-      path: "Settings > Microsoft Edge > Configuration policies > Create policy > Settings > Add setting"
+      path: "Settings > Microsoft Edge > Configuration policies > Create policy > Basics > Cloud > Settings > Add setting"
       docs: "https://learn.microsoft.com/deployedge/microsoft-edge-management-service"
     api: null
     note: "After choosing a setting and its value, the administrator modifies the platforms it applies to."
@@ -57,7 +57,7 @@ controls:
     scope: "group"
     ui:
       surface: "Microsoft 365 admin center"
-      path: "Settings > Microsoft Edge > Configuration policies > Create policy > Assignments > Select group"
+      path: "Settings > Microsoft Edge > Configuration policies > Create policy > Basics > Cloud > Assignments > Select group"
       docs: "https://learn.microsoft.com/deployedge/microsoft-edge-management-service"
     api: null
     note: "Add all users makes the policy tenant-wide, which cannot be changed after creation. Service-created policies target user groups only."
@@ -65,10 +65,10 @@ controls:
     scope: "group"
     ui:
       surface: "Microsoft 365 admin center"
-      path: "Settings > Microsoft Edge > Configuration policies > policy > Reorder priority"
+      path: "Settings > Microsoft Edge > Configuration policies > policy > Reorder priority > Reorder policy > priority number"
       docs: "https://learn.microsoft.com/deployedge/microsoft-edge-management-service"
     api: null
-    note: "0 is the highest priority. Intune configuration policies have no priority. A conflicting GPO or MDM policy on the device overrides the service."
+    note: "0 is the highest priority. Intune policies have no priority. By default, conflicting device GPO or MDM policy overrides service policy; the guide documents EdgeManagementPolicyOverridesPlatformPolicy as an override."
   - governs: "Whether Edge on Windows connects to the Edge management service"
     scope: "other"
     ui:
@@ -89,19 +89,23 @@ changes:
     note: "New briefing: Edge management service Cloud policies now target macOS, iOS and Android, with platform selection, assignment and priority controls."
   - date: "2026-12-03"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 6 of 56 statements contradicted, 2 unconfirmed; taken offline until corrected"
-version: 1
+  - date: "2026-12-03"
+    note: "Corrected admin paths to include the Cloud policy choice and priority panel, qualified GPO/MDM precedence and restart behaviour, described User and Device Policy delivery, and removed unsupported default and baseline claims."
+  - date: "2026-12-03"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 62 statements not yet confirmed"
+version: 2
 verification:
-  status: "held"
+  status: "verified-with-gaps"
   date: "2026-12-03"
-  version: 1
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 56
-  confirmed: 48
-  unconfirmed: 2
-  contradicted: 6
-  attempts: 1
-  hash: "277d44c2ab48a7f71d8d788a93fdec25"
+  claims: 62
+  confirmed: 61
+  unconfirmed: 1
+  contradicted: 0
+  attempts: 0
+  hash: "c446e5b5934cc464124f7f4c18f4e1fd"
 ---
 
 ## What's changing
@@ -116,7 +120,7 @@ The roadmap item has the status Launched, with a preview date of November CY2025
 
 ## Why it matters
 
-This change lets one Edge Administrator set the same browser baseline (extensions, security settings, branding) for a user on every platform from one console, which closes gaps where work data in Edge on a phone or Mac followed weaker settings than on Windows.
+This change lets an Edge Administrator configure supported browser settings for macOS, iOS and Android from the same management console used for Windows.
 
 It also widens what a single mistake reaches. Assignments are made to user groups, so a Cloud policy that includes macOS, iOS and Android follows each assigned user to every signed-in Edge on those platforms. Because Microsoft has not stated whether existing Windows policies extend on their own, check each existing policy's platform selection before assuming nothing has changed.
 
@@ -126,7 +130,7 @@ It also widens what a single mistake reaches. Assignments are made to user group
 - The change is in coverage, not in what data Edge reaches: data-protection settings can now be applied to Edge for Business on macOS, iOS and Android from the same policy.
 
 **Security & identity**
-- Policies are delivered to the Microsoft Entra work account signed in to Edge, not to the device. A user who signs in to Edge on a personal phone or Mac receives the settings assigned to them if the policy includes that platform.
+- Group-assigned policies apply as User Policy; policies retrieved through EdgeManagementEnrollmentToken apply as Device Policy. A user who signs in to Edge on a personal phone or Mac receives the settings assigned to them if the policy includes that platform.
 - The page states there are no role restrictions inside the Edge management service, unlike Intune role-based access control, so every Edge Administrator can change any configuration policy, including ones that now reach mobile devices.
 
 **Autonomy & actions**
@@ -134,8 +138,8 @@ It also widens what a single mistake reaches. Assignments are made to user group
 
 **Change & support**
 - Settings that work on Windows may not exist on other platforms. Each policy's page in the Edge policy reference lists supported platforms, and some list macOS, iOS and Android as **Not supported** (for example EdgeManagementEnabled).
-- Policies from the service are overridden by a conflicting Group Policy Object or mobile device management (MDM) policy set on the device, so a Mac or phone already managed elsewhere may not show the cloud value.
-- Settings apply only after Edge restarts, and the service is checked every 90 minutes after a change or every 24 hours otherwise, so expect delays when testing.
+- By default, conflicting GPO or MDM policy set on the device overrides service policy, so a Mac or phone already managed elsewhere may not show the cloud value; the service guide documents EdgeManagementPolicyOverridesPlatformPolicy as an override.
+- Cloud Policy settings generally apply after Edge restarts; the guide notes that some privacy-control policies apply without a restart. The service is checked every 90 minutes after a change or every 24 hours otherwise, so expect delays when testing.
 
 ## Cost and licensing
 
@@ -157,7 +161,6 @@ It also widens what a single mistake reaches. Assignments are made to user group
 
 ### Before rollout
 - Open each existing configuration policy in Microsoft 365 admin center > Settings > Microsoft Edge > Configuration policies and record which platforms it targets.
-- Identify the Intune app configuration or MDM profiles that already set Edge on Macs, iPhones and Android devices, because device-set policy overrides the cloud value.
 - Check each setting you plan to extend against its page in the Edge policy reference for macOS, iOS and Android support.
 - Decide which administrators hold the Microsoft Edge Administrator role, since the service applies no further role restrictions.
 
@@ -178,9 +181,9 @@ It also widens what a single mistake reaches. Assignments are made to user group
 <thead><tr><th>Control</th><th>Admin UI</th><th>API and automation</th></tr></thead>
 <tbody>
 <tr><td data-label="Control"><strong>Which platforms a configuration policy targets</strong><br><small>Group</small><br><small class="controls__note">Platforms are selected on the Basics step. Only a Cloud policy can apply to all platforms; Intune policies support Windows only. Microsoft Edge Administrator role.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Settings › Microsoft Edge › Configuration policies › Create policy › Basics <a href="https://learn.microsoft.com/deployedge/microsoft-edge-management-service" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
-<tr><td data-label="Control"><strong>Which platforms each setting in a policy applies to</strong><br><small>Group</small><br><small class="controls__note">After choosing a setting and its value, the administrator modifies the platforms it applies to.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Settings › Microsoft Edge › Configuration policies › Create policy › Settings › Add setting <a href="https://learn.microsoft.com/deployedge/microsoft-edge-management-service" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
-<tr><td data-label="Control"><strong>Which users receive a configuration policy</strong><br><small>Group</small><br><small class="controls__note">Add all users makes the policy tenant-wide, which cannot be changed after creation. Service-created policies target user groups only.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Settings › Microsoft Edge › Configuration policies › Create policy › Assignments › Select group <a href="https://learn.microsoft.com/deployedge/microsoft-edge-management-service" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
-<tr><td data-label="Control"><strong>Which policy wins when assigned policies conflict</strong><br><small>Group</small><br><small class="controls__note">0 is the highest priority. Intune configuration policies have no priority. A conflicting GPO or MDM policy on the device overrides the service.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Settings › Microsoft Edge › Configuration policies › policy › Reorder priority <a href="https://learn.microsoft.com/deployedge/microsoft-edge-management-service" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
+<tr><td data-label="Control"><strong>Which platforms each setting in a policy applies to</strong><br><small>Group</small><br><small class="controls__note">After choosing a setting and its value, the administrator modifies the platforms it applies to.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Settings › Microsoft Edge › Configuration policies › Create policy › Basics › Cloud › Settings › Add setting <a href="https://learn.microsoft.com/deployedge/microsoft-edge-management-service" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
+<tr><td data-label="Control"><strong>Which users receive a configuration policy</strong><br><small>Group</small><br><small class="controls__note">Add all users makes the policy tenant-wide, which cannot be changed after creation. Service-created policies target user groups only.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Settings › Microsoft Edge › Configuration policies › Create policy › Basics › Cloud › Assignments › Select group <a href="https://learn.microsoft.com/deployedge/microsoft-edge-management-service" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
+<tr><td data-label="Control"><strong>Which policy wins when assigned policies conflict</strong><br><small>Group</small><br><small class="controls__note">0 is the highest priority. Intune policies have no priority. By default, conflicting device GPO or MDM policy overrides service policy; the guide documents EdgeManagementPolicyOverridesPlatformPolicy as an override.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Settings › Microsoft Edge › Configuration policies › policy › Reorder priority › Reorder policy › priority number <a href="https://learn.microsoft.com/deployedge/microsoft-edge-management-service" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
 <tr><td data-label="Control"><strong>Whether Edge on Windows connects to the Edge management service</strong><br><small class="controls__note">Windows 115 or later only; the policy page lists macOS, Android and iOS as Not supported. Disabling stops Edge connecting to the service.</small></td><td data-label="Admin UI"><strong>Group Policy (Administrative Templates)</strong><br>Administrative Templates › Microsoft Edge › Manageability › Microsoft Edge management enabled <a href="https://learn.microsoft.com/deployedge/microsoft-edge-policies/edgemanagementenabled" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>API</strong><br><code>Registry value EdgeManagementEnabled (REG_DWORD) under SOFTWARE\Policies\Microsoft\Edge</code> <a href="https://learn.microsoft.com/deployedge/microsoft-edge-policies/edgemanagementenabled" rel="noopener" class="controls__docs">Learn</a></td></tr>
 </tbody>
 </table>
@@ -196,22 +199,18 @@ All configuration-policy controls sit in the Microsoft 365 admin center and need
 - Which licence, if any, entitles a tenant to Cloud policies for non-Windows platforms?
 
 <!-- rationale
-risk: Low. Settings reach macOS, iOS and Android only through policies an Edge Administrator builds and assigns to Microsoft Entra groups; the main exposure is a policy reaching devices it was not tested on.
+risk: Low. Settings reach macOS, iOS and Android through administrator-configured policies; the main exposure is a policy reaching devices it was not tested on.
 cost: Low. The management service page names no licence for Cloud policies, so the known cost is admin time; an Intune licence is needed only for Intune-type policies, which support Windows only. Licensing for cloud policies is not yet published.
-impact: Low. Edge Administrators notice first; users on macOS, iOS and Android see changed browser settings only once a policy that includes their platform is assigned to them.
+impact: Low. Edge Administrators notice first; the effect on users with existing Windows policies is not stated.
 -->
 
-<!-- verifier-findings (2026-12-03, held; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-03, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] controls[1].ui; Governance controls table / admin-path: The cross-platform setting route is Settings > Microsoft Edge > Configuration policies > Create policy > Settings > Add setting. | Found: Basics: ... Choose whether you would like to create an Intune type policy or Cloud ... Intune policies currently only support configuration on Windows. | Fix: Replace the path in front matter and the table with 'Settings > Microsoft Edge > Configuration policies > Create policy > Basics > Cloud > Settings > Add setting'. The cited page requires choosing Cloud before configuring non-Windows settings. | Source: https://learn.microsoft.com/deployedge/microsoft-edge-management-service
-- [contradicted, blocker] controls[2].ui; Governance controls table / admin-path: The cross-platform assignment route is Settings > Microsoft Edge > Configuration policies > Create policy > Assignments > Select group. | Found: Basics: ... Choose whether you would like to create an Intune type policy or Cloud ... Assignments: Choose Select group to search for Microsoft Entra groups | Fix: Replace the path in front matter and the table with 'Settings > Microsoft Edge > Configuration policies > Create policy > Basics > Cloud > Assignments > Select group'. This includes the policy-type choice required by the cited wizard for non-Windows policies. | Source: https://learn.microsoft.com/deployedge/microsoft-edge-management-service
-- [unsupported, blocker] summary; rationale: impact / default: Nothing changes until an Edge Administrator adds platforms to a Cloud policy. | Found: Searched: Edge management service cross platform existing policies default macOS iOS Android automatically platforms; cross platform policies existing policies automatic migration. Read service guide and roadmap; neither promises that existing policies remain Windows-only. | Fix: Replace the summary's second sentence with 'Microsoft has not stated whether existing Windows policies extend automatically; review platform selections and precedence.' Replace the impact rationale's second clause with 'the effect on users with existing Windows policies is not stated'. Keep defaultState unknown.
-- [contradicted, blocker] controls[3].note; Risk assessment: Change & support; Governance guidance / applicability: A conflicting device GPO or MDM policy overrides service policies without exception. | Found: If you want the Microsoft Edge management service policy to override MDM/GPM policy you can set the override in the EdgeManagementPolicyOverridesPlatformPolicy policy. | Fix: Qualify each precedence statement as 'By default, conflicting GPO or MDM policy set on the device overrides service policy; the service guide documents EdgeManagementPolicyOverridesPlatformPolicy as an override.' In Before rollout, replace 'because device-set policy overrides the cloud value' with 'and check the configured source precedence'. Use the cited service guide's Control policy source precedence section. | Source: https://learn.microsoft.com/deployedge/microsoft-edge-management-service
-- [contradicted, blocker] Risk assessment: Security & identity; rationale: risk / applicability: Service policies are delivered to user accounts rather than devices, and settings reach users only through Entra group assignment. | Found: In Microsoft Edge management service, the policy applied via Group Assignment is applied as User Policy, while policy pulled down via EdgeManagementEnrollmentToken is applied as Device Policy. | Fix: Replace 'Policies are delivered to the Microsoft Entra work account signed in to Edge, not to the device' with 'Group-assigned policies apply as User Policy; policies retrieved through EdgeManagementEnrollmentToken apply as Device Policy.' In the risk rationale replace 'only through policies an Edge Administrator builds and assigns to Microsoft Entra groups' with 'through administrator-configured policies'. | Source: https://learn.microsoft.com/deployedge/microsoft-edge-management-service
-- [unsupported, major] Why it matters / behaviour: The same extensions, security settings and branding baseline can be set for a user on every platform. | Found: Searched: Edge management service cross platform policies same extensions security settings branding all platforms macOS iOS Android. Read service guide, branding policy excerpts and ExtensionSettings excerpts; no uniform baseline across every platform stated. | Fix: Replace the first sentence with 'This change lets an Edge Administrator configure supported browser settings for macOS, iOS and Android from the same management console used for Windows.' Do not promise identical extension, security or branding coverage on every platform.
-- [contradicted, blocker] Risk assessment: Change & support; Governance guidance / behaviour: Settings apply only after Edge restarts. | Found: Some policies related to privacy controls will apply without restarting Microsoft Edge. | Fix: Replace 'Settings apply only after Edge restarts' with 'Cloud Policy settings generally apply after Edge restarts; the guide notes that some privacy-control policies apply without a restart.' Keep the recommendation to restart test browsers. | Source: https://learn.microsoft.com/deployedge/microsoft-edge-management-service
+- [unsupported, major] Risk assessment: Data exposure / behaviour: The change does not alter what data Edge reaches. | Found: Searched: "Edge management service" "data protection" macOS iOS Android policies; Edge management service cloud policies data protection settings cross-platform macOS iOS Android. Read roadmap, service guide, customizations and URLBlocklist; none states that data access is unchanged. | Fix: Remove 'not in what data Edge reaches'. Replace the opening clause with 'The roadmap describes a change in platform coverage'.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[3].ui; Governance controls table; Governance guidance / admin-path: Policy priority is changed through Settings > Microsoft Edge > Configuration policies > policy > Reorder priority. | Found: Select the policy you want to change the priority of and select Reorder priority. ... In the Reorder policy priority panel, pick a priority number from the dropdown list. | Fix: Complete the path as 'Settings > Microsoft Edge > Configuration policies > policy > Reorder priority > Reorder policy > priority number'. The existing route reaches the correct panel but stops before its deciding control. | Source: https://learn.microsoft.com/deployedge/microsoft-edge-management-service
-- [contradicted, minor] Governance guidance: Before rollout; Governance controls / consistency: Every control the governance checklist asks administrators to take stock of is represented in the controls table. | Found: Identify the Intune app configuration or MDM profiles that already set Edge on Macs, iPhones and Android devices ... [The table has no row for these existing profiles.] | Fix: Remove the Before rollout bullet asking readers to identify existing Intune app configuration or MDM profiles; it directs readers to a separate control not represented in the table. Retain the corrected precedence explanation in Risk assessment.
+- [supported, minor] controls[1].ui / admin-path: The per-setting platform control is reached through Settings > Microsoft Edge > Configuration policies > Create policy > Basics > Cloud > Settings > Add setting. | Found: Select Add setting to browse through the list of Edge settings that you can configure. Choose the setting you would like to configure, set the desired value, and then modify any platforms you would like it to apply to. | Fix: Complete the route to the selected setting: 'Settings > Microsoft Edge > Configuration policies > Create policy > Basics > Cloud > Settings > Add setting > setting'. Retain the note that the administrator sets its value and modifies its platforms, as documented at https://learn.microsoft.com/deployedge/microsoft-edge-management-service. | Source: https://learn.microsoft.com/deployedge/microsoft-edge-management-service
+- [supported, minor] controls[2].ui; Governance guidance: At rollout / admin-path: User assignment is reached through Settings > Microsoft Edge > Configuration policies > Create policy > Basics > Cloud > Assignments > Select group. | Found: b. Settings ... c. Extensions ... d. Assignments: Choose Select group to search for Microsoft Entra groups that you would like to assign this configuration policy to. | Fix: Include the intervening wizard pages: 'Settings > Microsoft Edge > Configuration policies > Create policy > Basics > Cloud > Settings > Extensions > Assignments > Select group', as documented at https://learn.microsoft.com/deployedge/microsoft-edge-management-service. | Source: https://learn.microsoft.com/deployedge/microsoft-edge-management-service
+- [supported, minor] controls[3].note; Risk assessment: Change & support / behaviour: The service guide documents EdgeManagementPolicyOverridesPlatformPolicy as an override of platform policy precedence. | Found: If you want the Microsoft Edge management service policy to override MDM/GPM policy you can set the override in the EdgeManagementPolicyOverridesPlatformPolicy policy. | Fix: Qualify both mentions with: 'The service guide documents EdgeManagementPolicyOverridesPlatformPolicy as an override; its policy reference limits it to machine-scope cloud policies on Windows and macOS 119 or later and lists Android and iOS as not supported.' Cite https://learn.microsoft.com/deployedge/microsoft-edge-policies/edgemanagementpolicyoverridesplatformpolicy, whose supported-versions and description sections give those limits. | Source: https://learn.microsoft.com/deployedge/microsoft-edge-management-service
+- [supported, minor] Risk assessment: Data exposure / applicability: Existing browser protection settings can be configured across macOS, iOS and Android through platform-targeted policies. | Found: Windows: ≥ 77; macOS: ≥ 77; Android: ≥ 30; iOS: ≥ 85. Defines a list of sites, based on URL patterns, that are blocked (your users can't load them). | Fix: Add https://learn.microsoft.com/deployedge/microsoft-edge-policies/urlblocklist and https://learn.microsoft.com/deployedge/microsoft-edge-management-service-customizations to sources. The former documents a protection policy on all four platforms; the latter documents configuring URLBlocklist through the service. No broader DLP applicability is established by these pages. | Source: https://learn.microsoft.com/deployedge/microsoft-edge-policies/urlblocklist
 -->

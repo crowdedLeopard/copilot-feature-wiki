@@ -98,15 +98,17 @@ changes:
     note: "Correction: embedded file content is documented as text-only grounding, the whole-agent block is no longer called the only agent-level lever, Microsoft's general rollout model is noted, and the prerequisites page's SharePoint billing note is added."
   - date: "2026-11-24"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 73 statements confirmed"
+  - date: "2026-12-03"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 70 statements confirmed"
 version: 2
 verification:
   status: "verified"
-  date: "2026-11-24"
+  date: "2026-12-03"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 73
-  confirmed: 73
+  claims: 70
+  confirmed: 70
   unconfirmed: 0
   contradicted: 0
   attempts: 0

@@ -1,0 +1,969 @@
+{
+  "slug": "sharepoint-m365-agent-access-insights-for-sharepoint-and-onedrive-sites",
+  "roadmapId": 513273,
+  "title": "SharePoint: agent access insights report for SharePoint sites and OneDrive accounts",
+  "status": "verified-with-gaps",
+  "date": "2026-12-03",
+  "version": 1,
+  "model": "gpt-6.1-sol",
+  "engine": "copilot",
+  "attempts": 0,
+  "standard": "8d9ea11d6387",
+  "writerStandard": "09a7e0bf2292",
+  "verifierVerdict": "pass",
+  "notes": [],
+  "hold": null,
+  "counts": {
+    "claims": 71,
+    "confirmed": 71,
+    "unconfirmed": 0,
+    "contradicted": 0,
+    "blocker": 0,
+    "major": 0,
+    "minor": 1
+  },
+  "summary": "The briefing passes: the roadmap facts, report controls and documented limits are supported. It accurately reports the differences between Microsoft's guides and command references; the general statement about agents' permissions needs an additional citation.",
+  "claims": [
+    {
+      "n": 1,
+      "where": "What's changing; title; summary; Cost and licensing",
+      "type": "record",
+      "claim": "The roadmap describes insights into agent access to SharePoint and OneDrive content as part of SharePoint Advanced Management controls.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Rich insights on agents accessing content in SharePoint and OneDrive sites as part of SharePoint Advanced Management controls.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 2,
+      "where": "front matter: status; What's changing; Open questions",
+      "type": "record",
+      "claim": "The roadmap status is Rolling out.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"status\": \"Rolling out\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 3,
+      "where": "front matter: releasePhase; What's changing",
+      "type": "record",
+      "claim": "The roadmap lists General Availability and Preview release phases.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"releasePhase\": [\"General Availability\", \"Preview\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 4,
+      "where": "front matter: targetDate; What's changing; Open questions",
+      "type": "record",
+      "claim": "The general availability target is November CY2025.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"targetDate\": \"November CY2025\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 5,
+      "where": "front matter: previewDate; What's changing",
+      "type": "record",
+      "claim": "The preview target is November CY2025.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"previewDate\": \"November CY2025\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 6,
+      "where": "front matter: clouds; What's changing; Scope; Open questions",
+      "type": "record",
+      "claim": "The roadmap lists Worldwide (Standard Multi-Tenant), not GCC, GCC High or DoD.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 7,
+      "where": "front matter: platforms; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap platform is Web.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"platforms\": [\"Web\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 8,
+      "where": "summary; What's changing; Scope; rationale: impact",
+      "type": "behaviour",
+      "claim": "The agent access insights report gives SharePoint administrators a view of agent access across SharePoint sites and OneDrive accounts.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/insights-on-agent-access",
+      "quote": "The agent access insights report provides SharePoint administrators with rich information on how the agents access content across all SharePoint and OneDrive sites in your organization.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 9,
+      "where": "What's changing; Scope",
+      "type": "behaviour",
+      "claim": "The report includes all registered and activated agents, including SharePoint-created, declarative and custom agents.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/insights-on-agent-access",
+      "quote": "The report includes all registered and activated agents, such as:\n- Agents created in SharePoint\n- Declarative agents\n- Custom agents",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 10,
+      "where": "What's changing; Why it matters; rationale: risk",
+      "type": "behaviour",
+      "claim": "The report is built from Microsoft 365 unified audit logs.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/insights-on-agent-access",
+      "quote": "Agent access insights use Microsoft 365 unified audit logs to track how agents access your SharePoint sites and OneDrive accounts.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 11,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "The audit logs capture reading, searching and interacting with content.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/insights-on-agent-access",
+      "quote": "These logs capture signals like reading, searching, and interacting with content, giving you a clear view of agent activity.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 12,
+      "where": "What's changing",
+      "type": "admin-path",
+      "claim": "The report is reached in SharePoint admin center through Reports > Agent insights > Agent access.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/insights-on-agent-access",
+      "quote": "In the navigation pane, expand Reports, and then select Agent insights.\n3. Select Agent access.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 13,
+      "where": "controls[0].ui; Governance guidance: At rollout",
+      "type": "admin-path",
+      "claim": "Reports > Agent insights > Create a report in SharePoint admin center opens report creation.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/insights-on-agent-access",
+      "quote": "In the SharePoint admin center, in the navigation pane, expand Reports, and then select Agent insights.\n2. Select Create a report.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 14,
+      "where": "controls[0].api",
+      "type": "command",
+      "claim": "Start-SPOM365AgentAccessInsightsReport -ReportPeriodInDays 28 requests a 28-day report through SharePoint Online PowerShell.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/microsoft.online.sharepoint.powershell/start-spom365agentaccessinsightsreport?view=sharepoint-ps",
+      "quote": "It specifies the duration of the M365 agent insight report in days. The possible values of ReportPeriodInDays are: 1, 7, 14, 28.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 15,
+      "where": "controls[0].note; What's changing; Risk assessment",
+      "type": "behaviour",
+      "claim": "Reports cover the past 1, 7, 14 or 28 days.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/insights-on-agent-access",
+      "quote": "You can create reports for the past 1, 7, 14, or 28 days. Data older than 28 days is automatically rolled off.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 16,
+      "where": "What's changing; Governance guidance: At rollout",
+      "type": "behaviour",
+      "claim": "The report displays the top 100 sites hosting the highest number of agents.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/insights-on-agent-access",
+      "quote": "You can view the top 100 sites hosting the highest number of agents.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 17,
+      "where": "What's changing; Governance guidance: At rollout",
+      "type": "behaviour",
+      "claim": "Selecting a site shows its top 20 agents.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/insights-on-agent-access",
+      "quote": "Select a site to view the top 20 agents accessing the content across the selected site.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 18,
+      "where": "What's changing; Governance guidance: At rollout",
+      "type": "behaviour",
+      "claim": "Distribution views show unique agents across SharePoint sites and OneDrive accounts.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/insights-on-agent-access",
+      "quote": "Choose Unique Agents found in SharePoint Sites or Unique Agents in OneDrive Account.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 19,
+      "where": "What's changing; Why it matters; Governance guidance: After rollout",
+      "type": "applicability",
+      "claim": "Restricted site access can be applied to sites from this report.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/insights-on-agent-access",
+      "quote": "You can apply content governance policies on the sites from the access insights report. The available policies are:\n- Restrict site access policy",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 20,
+      "where": "What's changing; Why it matters; Governance guidance: After rollout",
+      "type": "applicability",
+      "claim": "Restricted Content Discovery can be applied to sites from this report.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/insights-on-agent-access",
+      "quote": "You can apply content governance policies on the sites from the access insights report. The available policies are:\n- Restrict site access policy\n- Restrict Content Discovery policy",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 21,
+      "where": "summary; What's changing; Why it matters; Scope; Governance guidance: At rollout",
+      "type": "behaviour",
+      "claim": "A tenant without a SharePoint Advanced Management licence must enable data collection for the report.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/insights-on-agent-access",
+      "quote": "If you don't have a Microsoft SharePoint Advanced Management license, you need to enable data collection.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 22,
+      "where": "controls[1].note; What's changing; Scope; Governance guidance: At rollout",
+      "type": "behaviour",
+      "claim": "Reports can be generated 24 hours after enabling data collection.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/insights-on-agent-access",
+      "quote": "Once enabled, the reports can be generated 24 hours later and contain data from the point of collection.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 23,
+      "where": "What's changing; Why it matters; Governance guidance: At rollout",
+      "type": "behaviour",
+      "claim": "Reports after enabling data collection contain data from the point of collection, not earlier history.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/insights-on-agent-access",
+      "quote": "Once enabled, the reports can be generated 24 hours later and contain data from the point of collection.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 24,
+      "where": "Why it matters",
+      "type": "behaviour",
+      "claim": "Collected report data is stored for 28 days.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/insights-on-agent-access",
+      "quote": "Data is stored for 28 days.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 25,
+      "where": "Risk assessment: Change & support; Governance guidance: After rollout",
+      "type": "behaviour",
+      "claim": "Data collection pauses if no report is generated at least once in three months and must then be enabled again.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/insights-on-agent-access",
+      "quote": "If no reports are generated at least once in three months, data collection is paused and should be enabled again.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 26,
+      "where": "Risk assessment: Security & identity; Scope; rationale: impact",
+      "type": "role",
+      "claim": "Creating or viewing reports requires an appropriate administrator role such as SharePoint administrator.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/insights-on-agent-access",
+      "quote": "You must have an appropriate role assigned, such as SharePoint administrator, to create or view agent access reports.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 27,
+      "where": "controls[0].note; Scope",
+      "type": "role",
+      "claim": "The PowerShell reporting instructions require at least SharePoint administrator.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/insights-on-agent-access",
+      "quote": "You must have at least a SharePoint administrator assigned in Microsoft 365.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 28,
+      "where": "Scope: Prerequisites",
+      "type": "behaviour",
+      "claim": "The cmdlets require the latest SharePoint Online Management Shell.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/insights-on-agent-access",
+      "quote": "If you didn't already, download and install the latest version of SharePoint Online Management Shell.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 29,
+      "where": "Risk assessment: Data exposure; Governance guidance: Before rollout; rationale: risk",
+      "type": "behaviour",
+      "claim": "Downloaded reports can contain up to 1 million sites.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/insights-on-agent-access",
+      "quote": "PowerShell displays up to 100 sites but downloaded reports can contain up to 1 million sites.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 30,
+      "where": "Risk assessment: Data exposure",
+      "type": "behaviour",
+      "claim": "The underlying unified audit data might not include every audit event.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/insights-on-agent-access",
+      "quote": "Reports use Microsoft 365 unified audit data, which might not include every audit event.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 31,
+      "where": "Risk assessment: Security & identity",
+      "type": "role",
+      "claim": "The SharePoint Advanced Management Administrator role includes all SharePoint Administrator capabilities.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/sharepoint-advanced-management-prerequisites",
+      "quote": "SharePoint Advanced Management Administrator: Includes all SharePoint Administrator capabilities, plus advanced governance capabilities",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 32,
+      "where": "front matter: defaultState; summary; Why it matters; Risk assessment; Governance controls; rationales",
+      "type": "default",
+      "claim": "The report is admin-opt-in: administrators create it and choose any policy actions; generating a report itself does not impose restrictions on users.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/insights-on-agent-access",
+      "quote": "Select Create a report.\n3. Specify a name for the report and the report duration (1, 7, 14, or 28 days).\n4. Select Create and run (or Create).\nYou can apply content governance policies on the sites from the access insights report.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 33,
+      "where": "Risk assessment: Autonomy & actions; Governance controls",
+      "type": "applicability",
+      "claim": "Restricted site access is honoured in organisation-wide search and Microsoft Copilot experiences and can deny users visibility of site content there.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/restricted-access-control",
+      "quote": "Restricted site access control policy is honored in organization-wide search experiences and Microsoft Copilot experiences. Users who are denied access due to this policy can't view content from this site in either search or Microsoft Copilot experiences.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 34,
+      "where": "Risk assessment: Change & support; Governance guidance: After rollout",
+      "type": "behaviour",
+      "claim": "Applying a policy does not update its status in an existing report; current status can be checked in site settings.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/insights-on-agent-access",
+      "quote": "After you apply a policy to the site from the insights report, the policy status on the existing report doesn't update. To view the updated status of the policy on the site, select the policy to view the latest status or access the Active site panel and review the site settings.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 35,
+      "where": "Risk assessment: Change & support",
+      "type": "behaviour",
+      "claim": "Only one report can exist for each reporting period.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/insights-on-agent-access",
+      "quote": "Only one report can exist for each report range value (1, 7, 14, or 28 days).",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 36,
+      "where": "Risk assessment: Change & support; Governance guidance: After rollout",
+      "type": "behaviour",
+      "claim": "A new report for a period replaces the previous report, which must be downloaded first to keep it.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/insights-on-agent-access",
+      "quote": "When you generate a new report for the same date range, it replaces the previous report. To keep the old report, download it before creating a new one.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 37,
+      "where": "Risk assessment: Change & support",
+      "type": "behaviour",
+      "claim": "A report can be run only after 24 hours have passed since the last report generation.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/insights-on-agent-access",
+      "quote": "You can run a report only after 24 hours pass since the last report generation.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 38,
+      "where": "Risk assessment: Change & support; Governance guidance: At rollout",
+      "type": "behaviour",
+      "claim": "Large tenants can wait up to 48 hours for data to become available.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/insights-on-agent-access",
+      "quote": "For large tenants, it can take up to 48 hours for data to become available.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 39,
+      "where": "Cost and licensing: Licence; front matter: licensing.notes",
+      "type": "licensing",
+      "claim": "The SAM prerequisites require a base licence from the Office 365 E3/E5/A5, Microsoft 365 E1/E3/E5/A5 or Microsoft 365 GCC/GCC-High/DoD lists.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/sharepoint-advanced-management-prerequisites",
+      "quote": "Your organization must have one of the following base licenses:\n- Office 365 E3, E5, or A5\n- Microsoft 365 E1, E3, E5, or A5\n- Microsoft 365 GCC, GCC-High, or DoD",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 40,
+      "where": "Cost and licensing: Licence; licensing.notes; Governance guidance: Before rollout; rationale: cost",
+      "type": "licensing",
+      "claim": "At least one assigned Microsoft Copilot licence is one route to SAM capabilities.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/sharepoint-advanced-management-prerequisites",
+      "quote": "You get SharePoint Advanced Management capabilities to support your Microsoft Copilot deployment when at least one of the following conditions is met:\n- At least one user in your organization is assigned a Microsoft Copilot license.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 41,
+      "where": "Cost and licensing: Licence; licensing.notes; Governance guidance: Before rollout; rationale: cost",
+      "type": "licensing",
+      "claim": "A subscription including SharePoint K, P1 or P2 plus the SAM Plan 1 add-on is another route.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/sharepoint-advanced-management-prerequisites",
+      "quote": "Your subscription includes SharePoint K, P1, or P2, and your organization purchases the SharePoint Advanced Management Plan 1 add-on.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 42,
+      "where": "Cost and licensing: Licence; licensing.notes; Governance guidance: Before rollout; rationale: cost",
+      "type": "licensing",
+      "claim": "Microsoft 365 E7 is a further SAM entitlement route.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/sharepoint-advanced-management-prerequisites",
+      "quote": "Your organization has Microsoft 365 E7, also known as The Frontier Suite.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 43,
+      "where": "front matter: licensing.model",
+      "type": "licensing",
+      "claim": "The licensing model is mixed, covering included capabilities through Copilot or E7 and the standalone Plan 1 add-on route.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/sharepoint-advanced-management-prerequisites",
+      "quote": "At least one user in your organization is assigned a Microsoft Copilot license.\nYour subscription includes SharePoint K, P1, or P2, and your organization purchases the SharePoint Advanced Management Plan 1 add-on.\nYour organization has Microsoft 365 E7",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 44,
+      "where": "licensing.notes; Cost and licensing: PowerShell; Governance guidance: Before rollout",
+      "type": "licensing",
+      "claim": "The report guide requires a SAM add-on or Microsoft Copilot licence for PowerShell use.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/insights-on-agent-access",
+      "quote": "Make sure your organization has a license for the SharePoint Advanced Management add-on or Microsoft Copilot.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 45,
+      "where": "Cost and licensing: Licence; Scope: Prerequisites",
+      "type": "licensing",
+      "claim": "The report guide links to the SAM prerequisites in its Before you begin section.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/insights-on-agent-access",
+      "quote": "## Before you begin\nSee SharePoint Advanced Management prerequisites.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 46,
+      "where": "Cost and licensing: PowerShell; Open questions",
+      "type": "absence",
+      "claim": "The guide does not resolve whether enabling collection without a SAM licence removes the admin-centre report entitlement requirement.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"agent access insights\" licensing \"SharePoint Advanced Management\". Read insights-on-agent-access and sharepoint-advanced-management-prerequisites: the guide links prerequisites but also instructs unlicensed tenants to enable collection, without resolving that distinction.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 47,
+      "where": "licensing.notes; Cost and licensing: Meter and indirect costs; rationale: cost",
+      "type": "absence",
+      "claim": "No price or meter for this report is published in the guide or SAM prerequisites.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"agent access insights\" report pricing license meter. Read insights-on-agent-access and sharepoint-advanced-management-prerequisites in full; neither names a report price or meter. Results about the Microsoft 365 Insights Agent concern a different feature.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 48,
+      "where": "Cost and licensing: Meter and indirect costs",
+      "type": "absence",
+      "claim": "The guide and prerequisites page do not publish a Plan 1 add-on price.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"agent access insights\" report pricing license meter. Opened insights-on-agent-access and sharepoint-advanced-management-prerequisites; the latter names purchase channels for Plan 1 but gives no price, and neither page lists an add-on price.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 49,
+      "where": "controls[1].ui; Governance controls",
+      "type": "absence",
+      "claim": "Microsoft does not document an admin UI route to enable this report's data collection.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"agent access insights\" \"enable data collection\" \"admin center\". Read insights-on-agent-access, including Before you begin and Data collection: enabling and checking collection have PowerShell steps, but no UI route is given; results supplied no alternative UI route.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 50,
+      "where": "controls[1].api; Governance guidance: At rollout; Governance controls",
+      "type": "command",
+      "claim": "The guide documents Start-SPOAuditDataCollectionForActivityInsights -ReportEntity M365AgentInsights to enable collection for this report.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/insights-on-agent-access",
+      "quote": "### Enable data collection\nThe following PowerShell command starts collecting audit data for reports on activities from the previous day:\nStart-SPOAuditDataCollectionForActivityInsights –ReportEntity M365AgentInsights",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 51,
+      "where": "controls[1].note; Governance controls; Open questions",
+      "type": "behaviour",
+      "claim": "The collection cmdlet reference does not list M365AgentInsights among the accepted ReportEntity values, despite the guide documenting it.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/microsoft.online.sharepoint.powershell/start-spoauditdatacollectionforactivityinsights?view=sharepoint-ps",
+      "quote": "Accepted values: | SharingLinksAnyone, SharingLinksPeopleInYourOrg, SharingLinksGuests, EveryoneExceptExternalUsersAtSite, EveryoneExceptExternalUsersForItems, CopilotAppInsights",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 52,
+      "where": "controls[2].ui",
+      "type": "admin-path",
+      "claim": "Site access restriction is configured in SharePoint admin center through Sites > Active sites > site > Settings > Restricted site access > Edit > Restrict SharePoint site access to only users in specified groups.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/restricted-access-control",
+      "quote": "In the Settings tab, select Edit in the Restricted site access section.\n4. Select the Restrict SharePoint site access to only users in specified groups check box.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 53,
+      "where": "controls[2].api",
+      "type": "command",
+      "claim": "Set-SPOSite -Identity <siteurl> -RestrictedAccessControl $true enables restricted access control for a site.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/restricted-access-control",
+      "quote": "### Enable site access restriction\nSet-SPOSite -Identity <siteurl> -RestrictedAccessControl $true",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 54,
+      "where": "controls[2].note; Governance controls",
+      "type": "behaviour",
+      "claim": "Applying site access restriction requires at least one group in the policy.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/restricted-access-control",
+      "quote": "To apply site access restriction to the site, you must add at least one group to the site access restriction policy.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 55,
+      "where": "controls[2].note",
+      "type": "behaviour",
+      "claim": "Up to 10 groups can be configured per site for access restriction.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/restricted-access-control",
+      "quote": "For a site, you can configure up to 10 Microsoft Entra security groups or Microsoft 365 groups.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 56,
+      "where": "controls[3].ui",
+      "type": "admin-path",
+      "claim": "Policies > Access control > Site-level access restriction > Allow access restriction in SharePoint admin center enables tenant-level permission to use site restrictions.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/restricted-access-control",
+      "quote": "Expand Policies and select Access control.\n2. Select Site-level access restriction.\n3. Select Allow access restriction and then select Save.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 57,
+      "where": "controls[3].api",
+      "type": "command",
+      "claim": "Set-SPOTenant -EnableRestrictedAccessControl $true enables site-level access restriction for the organisation.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/restricted-access-control",
+      "quote": "To enable site-level access restriction for your organization using PowerShell, run the following command:\nSet-SPOTenant -EnableRestrictedAccessControl $true",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 58,
+      "where": "controls[3].note; Governance controls",
+      "type": "behaviour",
+      "claim": "Site-level access restriction must be enabled for the organisation before configuration on individual sites.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/restricted-access-control",
+      "quote": "You must enable site-level access restriction for your organization before you can configure it for individual sites.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 59,
+      "where": "controls[3].note",
+      "type": "behaviour",
+      "claim": "The tenant enabling command might take up to one hour to take effect.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/restricted-access-control",
+      "quote": "It might take up to one hour for the command to take effect.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 60,
+      "where": "controls[4].ui",
+      "type": "admin-path",
+      "claim": "Restricted Content Discovery is enabled in SharePoint admin center through Sites > Active sites > site > Settings > Restrict content from Microsoft Copilot.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/restricted-content-discovery",
+      "quote": "In the SharePoint admin center, expand Sites and select Active sites.\n2. Select the site you want to configure.\n3. Open the Settings tab, and then turn Restrict content from Microsoft Copilot on.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 61,
+      "where": "controls[4].api",
+      "type": "command",
+      "claim": "Set-SPOSite -Identity <site-url> -RestrictContentOrgWideSearch $true enables Restricted Content Discovery.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/restricted-content-discovery",
+      "quote": "### Use PowerShell\nOpen PowerShell as an administrator and run the following command:\nSet-SPOSite -Identity <site-url> -RestrictContentOrgWideSearch $true",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 62,
+      "where": "controls[4].note; Scope: Limits of the follow-up controls",
+      "type": "applicability",
+      "claim": "Restricted Content Discovery supports SharePoint sites but not OneDrive sites.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/restricted-content-discovery",
+      "quote": "You can only apply this feature to SharePoint sites. It's not supported for OneDrive sites.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 63,
+      "where": "controls[4].note; Governance controls",
+      "type": "behaviour",
+      "claim": "Restricted Content Discovery limits discoverability in Microsoft Copilot and organisation-wide search without changing existing permissions.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/restricted-content-discovery",
+      "quote": "Restricted Content Discovery helps you limit discovery of content from specific SharePoint sites, including recently interacted files, in organization-wide search results and Microsoft Copilot responses\nRestricted Content Discovery doesn't change existing permissions.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 64,
+      "where": "controls[4].note",
+      "type": "licensing",
+      "claim": "Restricted Content Discovery prerequisites include a Microsoft Copilot licence.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/restricted-content-discovery",
+      "quote": "Ensure your organization has a Microsoft Copilot license.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 65,
+      "where": "Governance controls",
+      "type": "role",
+      "claim": "By default only SharePoint administrators manage Restricted Content Discovery.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/restricted-content-discovery",
+      "quote": "By default, only SharePoint administrators can manage Restricted Content Discovery.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 66,
+      "where": "Governance controls",
+      "type": "behaviour",
+      "claim": "Delegating Restricted Content Discovery management to site administrators is a tenant setting.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/restricted-content-discovery",
+      "quote": "If you want site administrators to manage the setting for their own sites, enable delegation by using the following PowerShell command:\nSet-SPOTenant -DelegateRestrictedContentDiscoverabilityManagement $true",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 67,
+      "where": "Governance controls",
+      "type": "behaviour",
+      "claim": "The Set-SPOSite reference's OneDrive valid-parameter list omits RestrictedAccessControl and RestrictContentOrgWideSearch.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/microsoft.online.sharepoint.powershell/set-sposite?view=sharepoint-ps",
+      "quote": "For OneDrive for Business site collection, the only valid parameters are Identity, AllowDownloadingNonWebViewableFiles, AllowEditing, ConditionalAccessPolicy, DefaultLinkPermission, DefaultSharingLinkType",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 68,
+      "where": "Governance controls",
+      "type": "behaviour",
+      "claim": "The Set-SPOSite reference's Groups site collection valid-parameter list omits RestrictedAccessControl and RestrictContentOrgWideSearch.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/microsoft.online.sharepoint.powershell/set-sposite?view=sharepoint-ps",
+      "quote": "For Groups site collection, the only valid parameters are Identity, AllowSelfServiceUpgrade, DefaultLinkPermission, DefaultSharingLinkType, DenyAddAndCustomizePages, DisableCompanyWideSharingLinks",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 69,
+      "where": "Open questions: collection and cmdlet documentation; What's changing; controls[0].note",
+      "type": "behaviour",
+      "claim": "The report-generation cmdlet reference still says its associated feature will be rolling out soon.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/microsoft.online.sharepoint.powershell/start-spom365agentaccessinsightsreport?view=sharepoint-ps",
+      "quote": "The feature associated with this cmdlet will be rolling out soon.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 70,
+      "where": "Why it matters: opening sentence",
+      "type": "behaviour",
+      "claim": "Agents read SharePoint and OneDrive content with the access they are given.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-agent-365/share",
+      "quote": "AI agents act, use tools, and interact with content using different permission models. In Microsoft 365, three access patterns define how an agent does so: 1) acting on behalf of a user, 2) acting as an application, and 3) acting with its own user identity.",
+      "severity": "minor",
+      "fix": "Add https://learn.microsoft.com/microsoft-agent-365/share to sources to support the opening sentence of Why it matters about agents accessing content through their permissions."
+    },
+    {
+      "n": 71,
+      "where": "Open questions: data collection",
+      "type": "absence",
+      "claim": "How to turn off data collection specifically for M365AgentInsights remains undocumented.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"M365AgentInsights\" \"Stop-SPOAuditDataCollectionForActivityInsights\". Read the report guide and Stop cmdlet search excerpts, including its accepted values; the guide gives no disable steps and Stop's list omits M365AgentInsights. Other reports' disable commands do not settle this case.",
+      "severity": null,
+      "fix": null
+    }
+  ],
+  "precheck": {
+    "at": "2026-12-03T05:56:37.806Z",
+    "summary": {
+      "links": 8,
+      "unreachable": 0,
+      "uiPaths": 4,
+      "uiPathsWithMissingWords": 0,
+      "apiCalls": 5,
+      "apiCallsNotOnPage": 0,
+      "roadmapDrift": 0
+    },
+    "linkChecks": [
+      {
+        "url": "https://www.microsoft.com/microsoft-365/roadmap?id=513273",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/sharepoint/insights-on-agent-access",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/sharepoint/sharepoint-advanced-management-prerequisites",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/powershell/module/microsoft.online.sharepoint.powershell/start-spom365agentaccessinsightsreport?view=sharepoint-ps",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/powershell/module/microsoft.online.sharepoint.powershell/start-spoauditdatacollectionforactivityinsights?view=sharepoint-ps",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/sharepoint/restricted-access-control",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/sharepoint/restricted-content-discovery",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/powershell/module/microsoft.online.sharepoint.powershell/set-sposite?view=sharepoint-ps",
+        "ok": true,
+        "status": 200
+      }
+    ],
+    "controlChecks": [
+      {
+        "index": 0,
+        "side": "ui",
+        "governs": "Creating an agent access insights report and its period",
+        "docs": "https://learn.microsoft.com/sharepoint/insights-on-agent-access",
+        "reachable": true,
+        "segments": [
+          "Reports",
+          "Agent insights",
+          "Create a report"
+        ],
+        "missing": []
+      },
+      {
+        "index": 0,
+        "side": "api",
+        "governs": "Creating an agent access insights report and its period",
+        "docs": "https://learn.microsoft.com/powershell/module/microsoft.online.sharepoint.powershell/start-spom365agentaccessinsightsreport?view=sharepoint-ps",
+        "reachable": true,
+        "token": "Start-SPOM365AgentAccessInsightsReport",
+        "found": true
+      },
+      {
+        "index": 1,
+        "side": "api",
+        "governs": "Audit data collection for the report in tenants without a SharePoint Advanced Management licence",
+        "docs": "https://learn.microsoft.com/sharepoint/insights-on-agent-access",
+        "reachable": true,
+        "token": "Start-SPOAuditDataCollectionForActivityInsights",
+        "found": true
+      },
+      {
+        "index": 2,
+        "side": "ui",
+        "governs": "Which groups' members can access a site (restricted site access, applied from the report)",
+        "docs": "https://learn.microsoft.com/sharepoint/restricted-access-control",
+        "reachable": true,
+        "segments": [
+          "Sites",
+          "Active sites",
+          "Settings",
+          "Restricted site access",
+          "Edit",
+          "Restrict SharePoint site access to only users in specified groups"
+        ],
+        "missing": []
+      },
+      {
+        "index": 2,
+        "side": "api",
+        "governs": "Which groups' members can access a site (restricted site access, applied from the report)",
+        "docs": "https://learn.microsoft.com/sharepoint/restricted-access-control",
+        "reachable": true,
+        "token": "Set-SPOSite",
+        "found": true
+      },
+      {
+        "index": 3,
+        "side": "ui",
+        "governs": "Whether site-level access restriction is allowed for the organisation",
+        "docs": "https://learn.microsoft.com/sharepoint/restricted-access-control",
+        "reachable": true,
+        "segments": [
+          "Policies",
+          "Access control",
+          "Site-level access restriction",
+          "Allow access restriction"
+        ],
+        "missing": []
+      },
+      {
+        "index": 3,
+        "side": "api",
+        "governs": "Whether site-level access restriction is allowed for the organisation",
+        "docs": "https://learn.microsoft.com/sharepoint/restricted-access-control",
+        "reachable": true,
+        "token": "Set-SPOTenant",
+        "found": true
+      },
+      {
+        "index": 4,
+        "side": "ui",
+        "governs": "Whether a site's content is discoverable by Microsoft Copilot and organisation-wide search",
+        "docs": "https://learn.microsoft.com/sharepoint/restricted-content-discovery",
+        "reachable": true,
+        "segments": [
+          "Sites",
+          "Active sites",
+          "Settings",
+          "Restrict content from Microsoft Copilot"
+        ],
+        "missing": []
+      },
+      {
+        "index": 4,
+        "side": "api",
+        "governs": "Whether a site's content is discoverable by Microsoft Copilot and organisation-wide search",
+        "docs": "https://learn.microsoft.com/sharepoint/restricted-content-discovery",
+        "reachable": true,
+        "token": "Set-SPOSite",
+        "found": true
+      }
+    ],
+    "roadmapDrift": []
+  },
+  "history": []
+}

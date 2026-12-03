@@ -2,39 +2,33 @@
   "slug": "microsoft-purview-information-protection-auto-labeling-for-legacy-office-files",
   "roadmapId": 574363,
   "title": "Microsoft Purview: auto-labeling policies will cover legacy .doc, .xls and .ppt files (Worldwide)",
-  "status": "held",
+  "status": "verified",
   "date": "2026-12-03",
-  "version": 5,
+  "version": 6,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
-  "attempts": 1,
+  "attempts": 0,
   "standard": "8d9ea11d6387",
   "writerStandard": "09a7e0bf2292",
-  "verifierVerdict": "hold",
+  "verifierVerdict": "pass",
   "notes": [],
-  "hold": {
-    "reason": "failed",
-    "since": "2026-12-03",
-    "reasons": [
-      "2 blocking findings (claims 29, 31)"
-    ]
-  },
+  "hold": null,
   "counts": {
     "claims": 76,
-    "confirmed": 73,
+    "confirmed": 76,
     "unconfirmed": 0,
-    "contradicted": 3,
-    "blocker": 2,
+    "contradicted": 0,
+    "blocker": 0,
     "major": 0,
-    "minor": 1
+    "minor": 0
   },
-  "summary": "Hold: current Microsoft Learn guidance says existing policies automatically label new and modified legacy files, so the briefing's opt-in default and assurance that existing policies stay unchanged are misleading. Learn now also explicitly documents legacy formats, contrary to the briefing's documentation-gap statements.",
+  "summary": "The briefing is supported by the roadmap, Microsoft's tenant notice and current Microsoft Learn documentation. It correctly distinguishes automatic labeling of new and modified legacy files from the edit-and-rerun process for previously skipped files, and documents the relevant licensing and controls.",
   "claims": [
     {
       "n": 1,
-      "where": "title; summary; What's changing",
+      "where": "title; summary; What's changing; Scope",
       "type": "record",
-      "claim": "Microsoft plans service-side auto-labeling support for Word .doc, Excel .xls and PowerPoint .ppt files.",
+      "claim": "Microsoft plans service-side auto-labeling support for legacy Word .doc, Excel .xls and PowerPoint .ppt files.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "Microsoft Purview server-side auto-labeling will support legacy Microsoft Office file formats, including Word (.doc), Excel (.xls), and PowerPoint (.ppt).",
@@ -45,7 +39,7 @@
       "n": 2,
       "where": "summary; What's changing; Scope",
       "type": "record",
-      "claim": "The planned change evaluates and applies sensitivity labels to legacy files in SharePoint and OneDrive.",
+      "claim": "The change lets organizations evaluate and apply sensitivity labels to these files in SharePoint and OneDrive.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "Organizations can automatically evaluate and apply sensitivity labels to these files in SharePoint and OneDrive.",
@@ -54,83 +48,6 @@
     },
     {
       "n": 3,
-      "where": "front matter: status; What's changing; Risk assessment; Open questions",
-      "type": "record",
-      "claim": "The roadmap status is In development.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"status\": \"In development\"",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 4,
-      "where": "front matter: previewDate; What's changing",
-      "type": "record",
-      "claim": "The roadmap preview target is November CY2026.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"previewDate\": \"November CY2026\"",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 5,
-      "where": "front matter: targetDate; What's changing",
-      "type": "record",
-      "claim": "The roadmap general availability target is December CY2026, not a committed date.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"targetDate\": \"December CY2026\", \"status\": \"In development\"",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 6,
-      "where": "front matter: clouds; title; summary; What's changing; Scope",
-      "type": "record",
-      "claim": "This roadmap item lists Worldwide (Standard Multi-Tenant).",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\"]",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 7,
-      "where": "front matter: platforms; What's changing; Scope",
-      "type": "record",
-      "claim": "The roadmap lists the Web platform.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"platforms\": [\"Web\"]",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 8,
-      "where": "front matter: releasePhase",
-      "type": "record",
-      "claim": "The release phases are General Availability and Preview.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"releasePhase\": [\"General Availability\", \"Preview\"]",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 9,
-      "where": "front matter: roadmapModified",
-      "type": "record",
-      "claim": "The roadmap record was modified on 2026-11-25T00:10:31.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"modified\": \"2026-11-25T00:10:31\"",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 10,
       "where": "What's changing",
       "type": "record",
       "claim": "MC1530948 says the legacy formats will be supported in simulation and enforcement.",
@@ -141,32 +58,54 @@
       "fix": null
     },
     {
-      "n": 11,
-      "where": "summary; What's changing; Why it matters; Scope",
+      "n": 4,
+      "where": "What's changing",
       "type": "record",
-      "claim": "New auto-labeling policies automatically support legacy formats without the additional edit and policy run.",
+      "claim": "New auto-labeling policies automatically support these formats.",
       "status": "supported",
       "source": "Message Center post MC1530948",
-      "quote": "New auto-labeling policies will automatically support these file formats. ... New policies do not require the additional edit and policy run.",
+      "quote": "New auto-labeling policies will automatically support these file formats.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 12,
-      "where": "What's changing; Scope; Governance guidance; rationale: cost",
-      "type": "record",
-      "claim": "The notice instructs administrators to edit existing policies and run them again to restart the crawl for legacy files.",
+      "n": 5,
+      "where": "summary; What's changing; Why it matters; Risk assessment; Scope",
+      "type": "behaviour",
+      "claim": "Existing policies automatically label new and modified legacy files that match their conditions.",
       "status": "supported",
-      "source": "Message Center post MC1530948",
-      "quote": "Existing auto-labeling policies require a small policy edit and another policy run to restart the crawl and evaluate legacy Office files.",
+      "source": "https://learn.microsoft.com/purview/apply-sensitivity-label-automatically",
+      "quote": "Auto-labeling policies created before support for legacy Office files (.doc, .ppt, and .xls) was added automatically label new and modified legacy files that match the policy conditions.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 13,
-      "where": "What's changing; controls[2].note; Governance guidance",
+      "n": 6,
+      "where": "summary; What's changing; Why it matters; Risk assessment; Scope",
+      "type": "behaviour",
+      "claim": "Scanning existing legacy files previously skipped requires editing and saving the policy.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/apply-sensitivity-label-automatically",
+      "quote": "To label existing legacy files that the policy previously skipped, you must edit and save the policy to trigger a new scan of existing files.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 7,
+      "where": "What's changing; Why it matters; Risk assessment; Scope; Governance guidance",
       "type": "record",
-      "claim": "The notice's example is adding or removing a policy comment, saving, and running the policy again.",
+      "claim": "MC1530948 instructs administrators to run the edited policy again to restart the crawl.",
+      "status": "supported",
+      "source": "Message Center post MC1530948",
+      "quote": "Run the policy again to restart the crawl so that it can evaluate the newly supported file formats.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 8,
+      "where": "What's changing; Governance guidance; controls[2].note",
+      "type": "record",
+      "claim": "The notice gives adding or removing a comment, saving and rerunning the policy as an example.",
       "status": "supported",
       "source": "Message Center post MC1530948",
       "quote": "For example, an admin can add or remove a comment in the policy, save the change, and then run the policy again.",
@@ -174,7 +113,7 @@
       "fix": null
     },
     {
-      "n": 14,
+      "n": 9,
       "where": "What's changing",
       "type": "record",
       "claim": "The supplied notice sets no act-by date.",
@@ -185,7 +124,7 @@
       "fix": null
     },
     {
-      "n": 15,
+      "n": 10,
       "where": "What's changing",
       "type": "record",
       "claim": "The notice's end date is 2027-02-01.",
@@ -196,10 +135,10 @@
       "fix": null
     },
     {
-      "n": 16,
+      "n": 11,
       "where": "What's changing; Risk assessment",
       "type": "record",
-      "claim": "The notice updated the timeline on November 24, 2026.",
+      "claim": "Microsoft updated the notice's timeline on 2026-11-24.",
       "status": "supported",
       "source": "Message Center post MC1530948",
       "quote": "Updated November 24, 2026: We have updated the timeline.",
@@ -207,10 +146,10 @@
       "fix": null
     },
     {
-      "n": 17,
-      "where": "What's changing; Scope",
+      "n": 12,
+      "where": "What's changing; Scope; Open questions",
       "type": "record",
-      "claim": "Public Preview is scheduled to begin in late November 2026.",
+      "claim": "Public Preview is targeted to begin in late November 2026.",
       "status": "supported",
       "source": "Message Center post MC1530948",
       "quote": "Public Preview: Beginning in late November 2026",
@@ -218,7 +157,18 @@
       "fix": null
     },
     {
-      "n": 18,
+      "n": 13,
+      "where": "What's changing",
+      "type": "record",
+      "claim": "The previous Public Preview start was early November.",
+      "status": "supported",
+      "source": "Message Center post MC1530948",
+      "quote": "Public Preview: Beginning in late November 2026 (previously early November)",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 14,
       "where": "What's changing",
       "type": "record",
       "claim": "Public Preview is expected to complete by early December 2026.",
@@ -229,21 +179,10 @@
       "fix": null
     },
     {
-      "n": 19,
+      "n": 15,
       "where": "What's changing",
       "type": "record",
-      "claim": "The previous preview start was early November.",
-      "status": "supported",
-      "source": "Message Center post MC1530948",
-      "quote": "Beginning in late November 2026 (previously early November)",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 20,
-      "where": "What's changing",
-      "type": "record",
-      "claim": "The previous preview completion was mid-November.",
+      "claim": "The previous Public Preview completion target was mid-November.",
       "status": "supported",
       "source": "Message Center post MC1530948",
       "quote": "expected to complete by early December 2026 (previously mid-November)",
@@ -251,10 +190,10 @@
       "fix": null
     },
     {
-      "n": 21,
+      "n": 16,
       "where": "What's changing; Scope",
       "type": "record",
-      "claim": "General Availability is scheduled to begin in mid-December 2026.",
+      "claim": "General Availability is targeted to begin in mid-December 2026.",
       "status": "supported",
       "source": "Message Center post MC1530948",
       "quote": "General Availability: Beginning in mid-December 2026",
@@ -262,7 +201,18 @@
       "fix": null
     },
     {
-      "n": 22,
+      "n": 17,
+      "where": "What's changing",
+      "type": "record",
+      "claim": "The previous General Availability start was late November.",
+      "status": "supported",
+      "source": "Message Center post MC1530948",
+      "quote": "General Availability: Beginning in mid-December 2026 (previously late November)",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 18,
       "where": "What's changing",
       "type": "record",
       "claim": "General Availability is expected to complete by late December 2026.",
@@ -273,24 +223,68 @@
       "fix": null
     },
     {
-      "n": 23,
-      "where": "What's changing; Risk assessment",
+      "n": 19,
+      "where": "front matter: status; What's changing; Risk assessment; Governance guidance; Open questions",
       "type": "record",
-      "claim": "The General Availability start moved from late November to mid-December.",
+      "claim": "The supplied roadmap record still says In development.",
       "status": "supported",
-      "source": "Message Center post MC1530948",
-      "quote": "General Availability: Beginning in mid-December 2026 (previously late November)",
+      "source": "roadmap record",
+      "quote": "\"status\": \"In development\", \"statusKey\": \"in-development\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 20,
+      "where": "front matter: previewDate; What's changing",
+      "type": "record",
+      "claim": "The roadmap preview target is November CY2026.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"previewDate\": \"November CY2026\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 21,
+      "where": "front matter: targetDate; What's changing",
+      "type": "record",
+      "claim": "The roadmap general availability target is December CY2026.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"targetDate\": \"December CY2026\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 22,
+      "where": "title; front matter: clouds; What's changing; Scope",
+      "type": "record",
+      "claim": "Item 574363 lists Worldwide (Standard Multi-Tenant).",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 23,
+      "where": "front matter: platforms; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap platform is Web.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"platforms\": [\"Web\"]",
       "severity": null,
       "fix": null
     },
     {
       "n": 24,
-      "where": "What's changing",
+      "where": "front matter: releasePhase",
       "type": "record",
-      "claim": "The notice's preview and General Availability starts fall within the corresponding roadmap target months.",
+      "claim": "The release phases listed are General Availability and Preview.",
       "status": "supported",
-      "source": "Message Center post MC1530948",
-      "quote": "Public Preview: Beginning in late November 2026 ... General Availability: Beginning in mid-December 2026",
+      "source": "roadmap record",
+      "quote": "\"releasePhase\": [\"General Availability\", \"Preview\"]",
       "severity": null,
       "fix": null
     },
@@ -298,62 +292,62 @@
       "n": 25,
       "where": "What's changing",
       "type": "record",
-      "claim": "The notice's expected preview completion is after the roadmap's November preview target month.",
+      "claim": "The notice's preview start remains within the roadmap's November preview target month.",
       "status": "supported",
       "source": "Message Center post MC1530948",
-      "quote": "Public Preview: Beginning in late November 2026 (previously early November) and expected to complete by early December 2026 (previously mid-November)",
+      "quote": "Public Preview: Beginning in late November 2026 (previously early November)",
       "severity": null,
       "fix": null
     },
     {
       "n": 26,
-      "where": "What's changing; Scope",
-      "type": "availability",
-      "claim": "Roadmap item 578872 describes the same legacy Office auto-labeling feature.",
+      "where": "What's changing",
+      "type": "record",
+      "claim": "The notice's general availability start remains within the roadmap's December target month.",
       "status": "supported",
-      "source": "https://www.microsoft.com/releasecommunications/api/v2/m365?$filter=id%20eq%20578872",
-      "quote": "\"id\":578872,\"title\":\"Microsoft Purview: Information Protection-Auto-labeling for legacy Office files\"",
+      "source": "Message Center post MC1530948",
+      "quote": "General Availability: Beginning in mid-December 2026 (previously late November)",
       "severity": null,
       "fix": null
     },
     {
       "n": 27,
-      "where": "What's changing; Scope",
-      "type": "availability",
-      "claim": "The separate roadmap item lists GCC, GCC High and DoD.",
+      "where": "What's changing",
+      "type": "record",
+      "claim": "Expected preview completion in early December falls after the roadmap's November preview target month.",
       "status": "supported",
-      "source": "https://www.microsoft.com/releasecommunications/api/v2/m365?$filter=id%20eq%20578872",
-      "quote": "\"cloudInstances\":[\"GCC\",\"GCC High\",\"DoD\"]",
+      "source": "Message Center post MC1530948",
+      "quote": "expected to complete by early December 2026 (previously mid-November)",
       "severity": null,
       "fix": null
     },
     {
       "n": 28,
-      "where": "What's changing",
-      "type": "date",
-      "claim": "The government-cloud item targets December CY2026.",
+      "where": "What's changing; Scope",
+      "type": "availability",
+      "claim": "Separate roadmap item 578872 covers the legacy-format feature for GCC, GCC High and DoD.",
       "status": "supported",
       "source": "https://www.microsoft.com/releasecommunications/api/v2/m365?$filter=id%20eq%20578872",
-      "quote": "\"availabilities\":[{\"ring\":\"General Availability\",\"year\":2026,\"month\":\"December\"}]",
+      "quote": "\"id\":578872,\"title\":\"Microsoft Purview: Information Protection-Auto-labeling for legacy Office files\"; \"cloudInstances\":[\"GCC\",\"GCC High\",\"DoD\"]",
       "severity": null,
       "fix": null
     },
     {
       "n": 29,
-      "where": "Governance guidance: After rollout; What's changing",
-      "type": "absence",
-      "claim": "The Learn auto-labeling page does not yet mention or describe legacy formats.",
-      "status": "contradicted",
-      "source": "https://learn.microsoft.com/purview/apply-sensitivity-label-automatically",
-      "quote": "PDF documents and Office files for Word (.doc, .docx), PowerPoint (.ppt, .pptx), and Excel (.xls, .xlsx) are supported by Microsoft Purview auto-labeling policies.",
-      "severity": "blocker",
-      "fix": "Replace the documentation-gap statements in What's changing and After rollout with: 'Learn now documents .doc, .xls and .ppt support in SharePoint and OneDrive, while the supplied roadmap record still says In development and MC1530948 gives the preview and general availability rollout windows.' Retain the roadmap and notice dates as attributed targets, not proof of tenant availability."
+      "where": "What's changing",
+      "type": "date",
+      "claim": "Item 578872 targets December CY2026.",
+      "status": "supported",
+      "source": "https://www.microsoft.com/releasecommunications/api/v2/m365?$filter=id%20eq%20578872",
+      "quote": "\"generalAvailabilityDate\":\"2026-12\"; \"availabilities\":[{\"ring\":\"General Availability\",\"year\":2026,\"month\":\"December\"}]",
+      "severity": null,
+      "fix": null
     },
     {
       "n": 30,
-      "where": "What's changing; Why it matters",
+      "where": "What's changing; Why it matters; Governance guidance",
       "type": "behaviour",
-      "claim": "The Learn page lists Word .docx, PowerPoint .pptx, Excel .xlsx and PDF support for SharePoint and OneDrive.",
+      "claim": "Learn now documents PDF and Word .doc/.docx, PowerPoint .ppt/.pptx and Excel .xls/.xlsx support for SharePoint and OneDrive auto-labeling.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/apply-sensitivity-label-automatically",
       "quote": "PDF documents and Office files for Word (.doc, .docx), PowerPoint (.ppt, .pptx), and Excel (.xls, .xlsx) are supported by Microsoft Purview auto-labeling policies.",
@@ -362,20 +356,9 @@
     },
     {
       "n": 31,
-      "where": "front matter: defaultState; summary; Why it matters; Risk assessment; Scope",
-      "type": "default",
-      "claim": "Legacy-format coverage is admin-opt-in: existing policies stay unchanged until an administrator edits and reruns them.",
-      "status": "contradicted",
-      "source": "https://learn.microsoft.com/purview/apply-sensitivity-label-automatically",
-      "quote": "Auto-labeling policies created before support for legacy Office files (.doc, .ppt, and .xls) was added automatically label new and modified legacy files that match the policy conditions.",
-      "severity": "blocker",
-      "fix": "Set defaultState to 'on'. Replace unqualified statements that existing policies stay unchanged or require an edit for all legacy-file coverage with: 'Learn says existing policies automatically label new and modified legacy files that match their conditions. To scan existing legacy files previously skipped, edit and save the policy; MC1530948 also instructs administrators to run the policy again.' Apply this distinction in the summary, What's changing, Why it matters, Risk assessment and Scope; keep the notice's instructions explicitly attributed."
-    },
-    {
-      "n": 32,
       "where": "Risk assessment: Data exposure",
       "type": "behaviour",
-      "claim": "Encryption labels used for SharePoint and OneDrive auto-labeling require Assign permissions now.",
+      "claim": "An encrypting label used for SharePoint or OneDrive must use Assign permissions now.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/apply-sensitivity-label-automatically",
       "quote": "When the auto-labeling policy includes locations for SharePoint or OneDrive, the label must be configured for the Assign permissions now setting",
@@ -383,29 +366,29 @@
       "fix": null
     },
     {
-      "n": 33,
+      "n": 32,
       "where": "Risk assessment: Data exposure",
       "type": "behaviour",
-      "claim": "For those encryption labels, User access to content expires must be Never.",
+      "claim": "An encrypting label used for SharePoint or OneDrive must set User access to content expires to Never.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/apply-sensitivity-label-automatically",
-      "quote": "User access to content expires must be set to Never.",
+      "quote": "When the auto-labeling policy includes locations for SharePoint or OneDrive, the label must be configured for the Assign permissions now setting, and User access to content expires must be set to Never.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 33,
+      "where": "Risk assessment: Security & identity; controls[0].note; Governance controls",
+      "type": "role",
+      "claim": "Turning a policy from Ready to turn on to On requires Compliance Administrator or Compliance Data Administrator.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/apply-sensitivity-label-automatically",
+      "quote": "Turning a policy from Ready to turn on to On requires Compliance Administrator or Compliance Data Administrator.",
       "severity": null,
       "fix": null
     },
     {
       "n": 34,
-      "where": "controls[0].note; Risk assessment; Governance controls closing prose",
-      "type": "role",
-      "claim": "Turning a policy from Ready to turn on to On requires Compliance Administrator or Compliance Data Administrator; otherwise the button is greyed out.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/apply-sensitivity-label-automatically",
-      "quote": "Turning a policy from Ready to turn on to On requires Compliance Administrator or Compliance Data Administrator. Without one of these roles, the Turn on policy button appears greyed out even after a successful simulation.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 35,
       "where": "Risk assessment: Security & identity",
       "type": "role",
       "claim": "Viewing file contents in the simulation source view requires Data Classification Content Viewer.",
@@ -416,18 +399,18 @@
       "fix": null
     },
     {
-      "n": 36,
+      "n": 35,
       "where": "Risk assessment: Autonomy & actions",
       "type": "behaviour",
-      "claim": "Auto-labeling policies run continuously until deleted without user interaction in labeling.",
+      "claim": "Auto-labeling policies run continuously until deleted.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/apply-sensitivity-label-automatically",
-      "quote": "Auto-labeling policies run continuously until they're deleted. ... Because the user doesn't interact with the labeling process, auto-labeling policies don't support recommended labeling",
+      "quote": "Auto-labeling policies run continuously until they're deleted.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 37,
+      "n": 36,
       "where": "Risk assessment: Autonomy & actions",
       "type": "behaviour",
       "claim": "New and modified files are included using the current policy settings.",
@@ -438,7 +421,7 @@
       "fix": null
     },
     {
-      "n": 38,
+      "n": 37,
       "where": "Risk assessment: Autonomy & actions; Cost and licensing",
       "type": "behaviour",
       "claim": "The absolute maximum is 500,000 automatically labeled SharePoint and OneDrive files per tenant per day across all policies.",
@@ -449,7 +432,7 @@
       "fix": null
     },
     {
-      "n": 39,
+      "n": 38,
       "where": "Risk assessment: Change & support",
       "type": "behaviour",
       "claim": "Simulation can take 12 hours to complete.",
@@ -460,10 +443,10 @@
       "fix": null
     },
     {
-      "n": 40,
-      "where": "front matter: licensing.model; Cost and licensing; rationale: cost",
+      "n": 39,
+      "where": "front matter: licensing.model; rationale: cost",
       "type": "licensing",
-      "claim": "The licensing model is included in the eligible subscriptions the service description lists for client and service-side automatic sensitivity labeling.",
+      "claim": "Service-side automatic sensitivity labeling is included in eligible subscriptions rather than separately licensed for this format extension.",
       "status": "supported",
       "source": "https://learn.microsoft.com/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description",
       "quote": "| Client and service-side automatic sensitivity labeling | Included | Included |",
@@ -471,74 +454,52 @@
       "fix": null
     },
     {
-      "n": 41,
+      "n": 40,
       "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
       "type": "licensing",
-      "claim": "Microsoft 365 E5/A5/G5 includes client and service-side automatic sensitivity labeling.",
+      "claim": "The service description includes client and service-side automatic sensitivity labeling with Microsoft 365 E5/A5/G5.",
       "status": "supported",
       "source": "https://learn.microsoft.com/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description",
-      "quote": "Microsoft 365 E5/A5/G5 ... | Client and service-side automatic sensitivity labeling | Included | Included |",
+      "quote": "| Feature | Microsoft 365 E5/A5/G5, Microsoft Purview Suite/GOV/FLW, Microsoft Defender + Purview Suite FLW, Microsoft 365 E5 Information Protection and Governance | Office 365 E5/A5/G5 |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 41,
+      "where": "Cost and licensing",
+      "type": "licensing",
+      "claim": "The same included entitlement lists Microsoft Purview Suite/GOV/FLW, Microsoft Defender + Purview Suite FLW and Microsoft 365 E5 Information Protection and Governance.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description",
+      "quote": "| Feature | Microsoft 365 E5/A5/G5, Microsoft Purview Suite/GOV/FLW, Microsoft Defender + Purview Suite FLW, Microsoft 365 E5 Information Protection and Governance | Office 365 E5/A5/G5 |",
       "severity": null,
       "fix": null
     },
     {
       "n": 42,
-      "where": "Cost and licensing: Licence",
+      "where": "front matter: licensing.notes; Cost and licensing",
       "type": "licensing",
-      "claim": "Microsoft Purview Suite/GOV/FLW includes client and service-side automatic sensitivity labeling.",
+      "claim": "Office 365 E5/A5/G5 includes client and service-side automatic sensitivity labeling.",
       "status": "supported",
       "source": "https://learn.microsoft.com/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description",
-      "quote": "Microsoft Purview Suite/GOV/FLW ... | Client and service-side automatic sensitivity labeling | Included | Included |",
+      "quote": "| Office 365 E5/A5/G5 |; | Client and service-side automatic sensitivity labeling | Included | Included |",
       "severity": null,
       "fix": null
     },
     {
       "n": 43,
-      "where": "Cost and licensing: Licence",
+      "where": "Cost and licensing",
       "type": "licensing",
-      "claim": "Microsoft Defender + Purview Suite FLW includes client and service-side automatic sensitivity labeling.",
+      "claim": "The auto-labeling page directs readers to this service-description matrix entry for SharePoint, OneDrive and Exchange entitlement.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description",
-      "quote": "Microsoft Defender + Purview Suite FLW ... | Client and service-side automatic sensitivity labeling | Included | Included |",
+      "source": "https://learn.microsoft.com/purview/apply-sensitivity-label-automatically",
+      "quote": "| Service-side auto-labeling (SharePoint, OneDrive, Exchange) | Microsoft Purview portal → Information Protection → Policies → Auto-labeling policies | Check the Client and service-side automatic sensitivity labeling entry in the feature matrix linked below.",
       "severity": null,
       "fix": null
     },
     {
       "n": 44,
-      "where": "Cost and licensing: Licence",
-      "type": "licensing",
-      "claim": "Microsoft 365 E5 Information Protection and Governance includes client and service-side automatic sensitivity labeling.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description",
-      "quote": "Microsoft 365 E5 Information Protection and Governance ... | Client and service-side automatic sensitivity labeling | Included | Included |",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 45,
-      "where": "front matter: licensing.notes; Cost and licensing: Licence",
-      "type": "licensing",
-      "claim": "Office 365 E5/A5/G5 includes client and service-side automatic sensitivity labeling.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description",
-      "quote": "Office 365 E5/A5/G5 ... | Client and service-side automatic sensitivity labeling | Included | Included |",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 46,
-      "where": "Cost and licensing: Licence",
-      "type": "licensing",
-      "claim": "The auto-labeling Learn page directs service-side licensing checks to the service description's client and service-side automatic sensitivity labeling entry.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/apply-sensitivity-label-automatically",
-      "quote": "Service-side auto-labeling (SharePoint, OneDrive, Exchange) ... Check the Client and service-side automatic sensitivity labeling entry in the feature matrix linked below.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 47,
-      "where": "Cost and licensing: Licence",
+      "where": "Cost and licensing",
       "type": "licensing",
       "claim": "Client-only entitlements do not establish service-side entitlement.",
       "status": "supported",
@@ -548,40 +509,29 @@
       "fix": null
     },
     {
-      "n": 48,
-      "where": "front matter: licensing.notes; Cost and licensing; Open questions; rationale: cost",
+      "n": 45,
+      "where": "front matter: licensing.notes; Cost and licensing: Not yet published; rationale: cost; Open questions",
       "type": "absence",
-      "claim": "No license specific to legacy formats has been published beyond service-side auto-labeling entitlement.",
+      "claim": "No license or price specific to legacy file formats is published.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: \"Purview\" \"legacy\" \"auto-labeling\" \"license\"; read apply-sensitivity-label-automatically and the Purview service description sensitivity-labeling matrix. No legacy-format-specific license found.",
+      "quote": "Searched: Purview legacy auto-labeling license price; service-side auto-labeling legacy Office file formats pricing meter .doc .xls .ppt. Read the cited auto-labeling page and Purview service description; results give general entitlements, not legacy-format licensing or prices.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 49,
-      "where": "front matter: licensing.notes; Cost and licensing",
+      "n": 46,
+      "where": "Cost and licensing: Meter, Not yet published; rationale: cost; Open questions",
       "type": "absence",
-      "claim": "No price specific to legacy formats is published.",
+      "claim": "Neither the notice nor Learn publishes a meter specific to legacy-format auto-labeling.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: \"Purview\" \"legacy\" \"auto-labeling\" \"pricing\"; read the auto-labeling page, Purview service description and pricing search excerpts. No legacy Office auto-labeling price found.",
+      "quote": "Searched: Microsoft Purview service-side auto-labeling legacy Office file formats pricing meter .doc .xls .ppt. Read MC1530948, the cited auto-labeling page and service-description matrix; no legacy-format meter was found.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 50,
-      "where": "Cost and licensing: Meter; Not yet published; Open questions; rationale: cost",
-      "type": "absence",
-      "claim": "The notice and Learn page name no meter specific to legacy-format auto-labeling.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Purview legacy Office files auto labeling license pricing meter; read MC1530948, the auto-labeling page and Purview service description; searched those pages for legacy, meter, price and billing. No legacy-format meter found.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 51,
+      "n": 47,
       "where": "Scope: Who and what",
       "type": "record",
       "claim": "The notice identifies organizations using service-side auto-labeling policies for SharePoint and OneDrive files as affected.",
@@ -592,21 +542,32 @@
       "fix": null
     },
     {
-      "n": 52,
+      "n": 48,
       "where": "Scope: Who and what",
       "type": "record",
-      "claim": "The notice does not mention Exchange.",
+      "claim": "The supplied notice does not mention Exchange.",
       "status": "supported",
       "source": "Message Center post MC1530948",
-      "quote": "Platforms and services ... Microsoft Purview ... SharePoint ... OneDrive ... Microsoft Word (.doc) ... Microsoft Excel (.xls) ... Microsoft PowerPoint (.ppt)",
+      "quote": "Platforms and services: Microsoft Purview; SharePoint; OneDrive; Microsoft Word (.doc); Microsoft Excel (.xls); Microsoft PowerPoint (.ppt)",
       "severity": null,
       "fix": null
     },
     {
-      "n": 53,
-      "where": "controls[3].governs; Scope: Prerequisites; Governance guidance",
+      "n": 49,
+      "where": "Scope: Rollout",
+      "type": "record",
+      "claim": "New policies do not need the additional edit and policy run.",
+      "status": "supported",
+      "source": "Message Center post MC1530948",
+      "quote": "New policies do not require the additional edit and policy run.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 50,
+      "where": "Scope: Prerequisites; Governance guidance; controls[3].governs",
       "type": "applicability",
-      "claim": "Auditing must be turned on for auto-labeling simulation.",
+      "claim": "Auditing must be enabled for auto-labeling simulation.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/apply-sensitivity-label-automatically",
       "quote": "Auditing is turned on for Microsoft 365. Required for simulation.",
@@ -614,7 +575,7 @@
       "fix": null
     },
     {
-      "n": 54,
+      "n": 51,
       "where": "Scope: Prerequisites",
       "type": "behaviour",
       "claim": "Sensitivity labels must be enabled for Office files in SharePoint and OneDrive.",
@@ -625,10 +586,10 @@
       "fix": null
     },
     {
-      "n": 55,
+      "n": 52,
       "where": "Scope: Prerequisites",
       "type": "behaviour",
-      "claim": "A label's scope must include Files & other data assets to label files.",
+      "claim": "To label files, the label scope must include Files & other data assets.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/apply-sensitivity-label-automatically",
       "quote": "To label files, the label scope must include Files & other data assets.",
@@ -636,7 +597,7 @@
       "fix": null
     },
     {
-      "n": 56,
+      "n": 53,
       "where": "Scope: Prerequisites",
       "type": "availability",
       "claim": "Auto-labeling is not available in all regions because of a backend Azure dependency.",
@@ -647,10 +608,10 @@
       "fix": null
     },
     {
-      "n": 57,
+      "n": 54,
       "where": "Scope: Prerequisites",
       "type": "availability",
-      "claim": "The Auto-labeling page is hidden when a tenant cannot support the functionality.",
+      "claim": "The Auto-labeling page is not visible in the Purview portal when the tenant cannot support the functionality.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/apply-sensitivity-label-automatically",
       "quote": "If your tenant can't support this functionality, the Auto-labeling page isn't visible in the Microsoft Purview portal.",
@@ -658,10 +619,10 @@
       "fix": null
     },
     {
-      "n": 58,
-      "where": "controls[0].ui; Governance controls table; Governance guidance",
+      "n": 55,
+      "where": "controls[0].ui; Governance controls table",
       "type": "admin-path",
-      "claim": "Policy enforcement is reached in Microsoft Purview portal at Solutions > Information Protection > Policies > Auto-labeling policies > policy > Turn on policy.",
+      "claim": "The Purview route to enable a policy is Solutions > Information Protection > Policies > Auto-labeling policies > policy > Turn on policy.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/apply-sensitivity-label-automatically",
       "quote": "Sign in to the Microsoft Purview portal > Solutions > Information Protection > Policies > Auto-labeling policies. ... Select your policy ... When you're ready to run the policy without simulation, select the Turn on policy option.",
@@ -669,21 +630,21 @@
       "fix": null
     },
     {
-      "n": 59,
+      "n": 56,
       "where": "controls[0].api; Governance controls table",
       "type": "command",
       "claim": "Set-AutoSensitivityLabelPolicy -Identity <AutoLabelingPolicyName> -Mode Enable enables policy actions.",
       "status": "supported",
       "source": "https://learn.microsoft.com/powershell/module/exchange/set-autosensitivitylabelpolicy",
-      "quote": "The Identity parameter specifies the auto-labeling policy that you want to modify. ... The Mode parameter specifies the action and notification level of the auto-labeling policy. ... Enable: The policy is enabled for actions and notifications.",
+      "quote": "The Identity parameter specifies the auto-labeling policy that you want to modify. ... The Mode parameter specifies the action and notification level ... Enable: The policy is enabled for actions and notifications.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 60,
+      "n": 57,
       "where": "controls[0].note; Governance controls table",
       "type": "command",
-      "claim": "TestWithoutNotifications keeps a policy in test mode.",
+      "claim": "TestWithoutNotifications keeps the policy in test mode.",
       "status": "supported",
       "source": "https://learn.microsoft.com/powershell/module/exchange/set-autosensitivitylabelpolicy",
       "quote": "TestWithoutNotifications: An audit mode where no actions are taken, and no notifications are sent (Test mode).",
@@ -691,10 +652,10 @@
       "fix": null
     },
     {
-      "n": 61,
-      "where": "controls[1].ui; controls[1].note; Governance controls table",
+      "n": 58,
+      "where": "controls[1].ui; Governance controls table; Governance guidance: Before rollout",
       "type": "admin-path",
-      "claim": "Policy locations are selected at Solutions > Information Protection > Policies > Auto-labeling policies > policy > Edit policy > Choose locations where you want to apply the label.",
+      "claim": "Location selection is under Purview Solutions > Information Protection > Policies > Auto-labeling policies > policy > Edit policy > Choose locations where you want to apply the label.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/apply-sensitivity-label-automatically",
       "quote": "Solutions > Information Protection > Policies > Auto-labeling policies. ... select the Edit policy button. ... Choose locations where you want to apply the label: Select and specify locations for Exchange, SharePoint, and OneDrive.",
@@ -702,7 +663,7 @@
       "fix": null
     },
     {
-      "n": 62,
+      "n": 59,
       "where": "controls[1].api; Governance controls table",
       "type": "command",
       "claim": "Set-AutoSensitivityLabelPolicy -Identity <AutoLabelingPolicyName> -AddSharePointLocation <SharePointSiteLocation> adds included SharePoint sites.",
@@ -713,10 +674,10 @@
       "fix": null
     },
     {
-      "n": 63,
+      "n": 60,
       "where": "controls[1].note; Governance controls table",
       "type": "command",
-      "claim": "AddOneDriveLocation is the parameter for adding OneDrive locations.",
+      "claim": "The corresponding cmdlet parameter for OneDrive locations is AddOneDriveLocation.",
       "status": "supported",
       "source": "https://learn.microsoft.com/powershell/module/exchange/set-autosensitivitylabelpolicy",
       "quote": "The AddOneDriveLocation parameter specifies the OneDrive sites to add to the list of included sites when you aren't using the value All for the OneDriveLocation parameter. You identify the site by its URL value.",
@@ -724,43 +685,43 @@
       "fix": null
     },
     {
-      "n": 64,
+      "n": 61,
       "where": "controls[2].ui; Governance controls table",
       "type": "admin-path",
-      "claim": "Existing policies can be edited in Microsoft Purview portal at Solutions > Information Protection > Policies > Auto-labeling policies > policy > Edit policy.",
+      "claim": "The route to edit an existing policy is Purview Solutions > Information Protection > Policies > Auto-labeling policies > policy > Edit policy.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/apply-sensitivity-label-automatically",
-      "quote": "Solutions > Information Protection > Policies > Auto-labeling policies. ... Select your policy ... For a policy in the Off section, select the Edit policy button. For policy in the Simulation section, select the Edit policy option at the top of the page",
+      "quote": "Solutions > Information Protection > Policies > Auto-labeling policies. ... Select your policy ... For a policy in the Off section, select the Edit policy button. ... For policy in the Simulation section, select the Edit policy option at the top of the page, from either tab.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 65,
-      "where": "controls[2].api; Governance controls table",
+      "n": 62,
+      "where": "controls[2].api; Governance controls table; Open questions",
       "type": "command",
       "claim": "Set-AutoSensitivityLabelPolicy -Identity <AutoLabelingPolicyName> -Comment <text> modifies the policy's comment.",
       "status": "supported",
       "source": "https://learn.microsoft.com/powershell/module/exchange/set-autosensitivitylabelpolicy",
-      "quote": "Use the Set-AutoSensitivityLabelPolicy cmdlet to modify auto-labeling policies in your organization. ... The Comment parameter specifies an optional comment.",
+      "quote": "The Comment parameter specifies an optional comment. If you specify a value that contains spaces, enclose the value in quotation marks (\").",
       "severity": null,
       "fix": null
     },
     {
-      "n": 66,
-      "where": "controls[2].note; Governance controls closing prose; Open questions",
+      "n": 63,
+      "where": "controls[2].note; Governance controls; Open questions",
       "type": "absence",
-      "claim": "The documentation does not explicitly state whether the PowerShell Comment edit restarts the legacy-file crawl.",
+      "claim": "The documentation does not state whether a PowerShell Comment edit restarts the crawl for legacy files.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Set-AutoSensitivityLabelPolicy Comment legacy files restart crawl edit save. Read the cmdlet Comment reference, auto-labeling legacy-file paragraph and MC1530948; none explicitly identifies a PowerShell Comment edit as the crawl trigger.",
+      "quote": "Searched: Set-AutoSensitivityLabelPolicy Comment legacy scan. Read Comment, StartSimulation, Learn legacy-file guidance and MC1530948; searched reference for legacy, crawl, scan and restart. No passage identifies a PowerShell edit as restarting the legacy-file crawl.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 67,
+      "n": 64,
       "where": "controls[3].ui; Governance controls table",
       "type": "admin-path",
-      "claim": "Auditing is enabled in Microsoft Purview portal at Audit > Start recording user and admin activity.",
+      "claim": "Auditing can be enabled in the Purview portal under Audit > Start recording user and admin activity.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/audit-log-enable-disable",
       "quote": "Select the Audit solution card. ... If auditing isn't turned on for your organization, a banner is displayed ... Select the Start recording user and admin activity banner.",
@@ -768,29 +729,18 @@
       "fix": null
     },
     {
-      "n": 68,
-      "where": "controls[3].api; Governance controls table",
+      "n": 65,
+      "where": "controls[3].api; controls[3].note; Governance controls table",
       "type": "command",
-      "claim": "Set-AdminAuditLogConfig -UnifiedAuditLogIngestionEnabled $true turns on auditing.",
+      "claim": "Set-AdminAuditLogConfig -UnifiedAuditLogIngestionEnabled $true turns on auditing in Exchange Online PowerShell.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/audit-log-enable-disable",
-      "quote": "Run the following PowerShell command to turn on auditing. ... Set-AdminAuditLogConfig -UnifiedAuditLogIngestionEnabled $true",
+      "quote": "Connect to Exchange Online PowerShell. ... Run the following PowerShell command to turn on auditing. ... Set-AdminAuditLogConfig -UnifiedAuditLogIngestionEnabled $true",
       "severity": null,
       "fix": null
     },
     {
-      "n": 69,
-      "where": "controls[3].note; Governance controls table",
-      "type": "command",
-      "claim": "The auditing command runs in Exchange Online PowerShell.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/audit-log-enable-disable",
-      "quote": "Complete the following steps to turn on auditing by using Exchange Online PowerShell",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 70,
+      "n": 66,
       "where": "controls[3].note; Governance controls table",
       "type": "role",
       "claim": "Turning auditing on or off requires the Audit Logs role in Exchange Online.",
@@ -801,8 +751,8 @@
       "fix": null
     },
     {
-      "n": 71,
-      "where": "Governance controls closing prose",
+      "n": 67,
+      "where": "Governance controls",
       "type": "command",
       "claim": "Set-AutoSensitivityLabelPolicy is available only in Security & Compliance PowerShell.",
       "status": "supported",
@@ -812,10 +762,10 @@
       "fix": null
     },
     {
-      "n": 72,
+      "n": 68,
       "where": "Governance guidance: At rollout",
       "type": "behaviour",
-      "claim": "Items to review shows documents or emails that matched a policy's rules during simulation.",
+      "claim": "Items to review displays files matching the policy's simulation rules.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/apply-sensitivity-label-automatically",
       "quote": "For policies in simulation mode, select the Items to review tab to see which emails or documents matched the rules that you specified.",
@@ -823,32 +773,43 @@
       "fix": null
     },
     {
-      "n": 73,
-      "where": "Governance controls closing prose",
+      "n": 69,
+      "where": "Governance controls; Risk assessment: Data exposure; rationale: risk",
       "type": "applicability",
-      "claim": "Existing Purview auto-labeling policy controls govern the legacy-format change rather than a new legacy-specific control surface.",
+      "claim": "Existing auto-labeling policies are the controls administrators use to manage the legacy-format change.",
       "status": "supported",
       "source": "Message Center post MC1530948",
-      "quote": "Admins manage the capability through Microsoft Purview auto-labeling policies. Microsoft Learn identifies the Microsoft Purview portal's Information Protection > Policies > Auto-labeling policies surface for service-side auto-labeling.",
+      "quote": "Admins manage the capability through Microsoft Purview auto-labeling policies.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 74,
-      "where": "Risk assessment: Data exposure; rationale: impact",
+      "n": 70,
+      "where": "rationale: impact; Scope; Risk assessment: Data exposure",
       "type": "applicability",
-      "claim": "Legacy-file labeling follows the policy's conditions and SharePoint or OneDrive location scope, not locations outside that policy.",
+      "claim": "The change affects legacy files in the SharePoint and OneDrive locations covered by the policy, not users' content outside those locations.",
+      "status": "supported",
+      "source": "Message Center post MC1530948",
+      "quote": "The change expands the files that auto-labeling policies can evaluate and label to include legacy .doc, .xls, and .ppt files in SharePoint and OneDrive ... Review your sensitivity labels and auto-labeling policies, including the SharePoint and OneDrive locations in scope.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 71,
+      "where": "front matter: defaultState; Why it matters",
+      "type": "default",
+      "claim": "The legacy-format change is on for matching new and modified files in existing policies without an administrator editing those policies.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/apply-sensitivity-label-automatically",
-      "quote": "automatically label new and modified legacy files that match the policy conditions. ... Choose locations where you want to apply the label: Select and specify locations for Exchange, SharePoint, and OneDrive.",
+      "quote": "Auto-labeling policies created before support for legacy Office files (.doc, .ppt, and .xls) was added automatically label new and modified legacy files that match the policy conditions.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 75,
-      "where": "Why it matters; Governance guidance; rationale: risk",
+      "n": 72,
+      "where": "Why it matters; Governance guidance: At rollout; rationale: risk",
       "type": "record",
-      "claim": "Microsoft advises simulation and review before enabling a new or updated policy.",
+      "claim": "Microsoft advises running new or updated policies in simulation and reviewing the results before enabling them.",
       "status": "supported",
       "source": "Message Center post MC1530948",
       "quote": "Before enabling a new or updated policy, run it in simulation mode and review the results to confirm that it identifies the intended content.",
@@ -856,19 +817,52 @@
       "fix": null
     },
     {
+      "n": 73,
+      "where": "front matter: products",
+      "type": "record",
+      "claim": "The roadmap product is Microsoft Purview.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"products\": [\"Microsoft Purview\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 74,
+      "where": "front matter: roadmapModified",
+      "type": "record",
+      "claim": "The supplied roadmap record was modified at 2026-11-25T00:10:31.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"modified\": \"2026-11-25T00:10:31\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 75,
+      "where": "Risk assessment: Autonomy & actions",
+      "type": "behaviour",
+      "claim": "Service-side auto-labeling applies labels without the user interacting with the labeling process.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/apply-sensitivity-label-automatically",
+      "quote": "Because the user doesn't interact with the labeling process, auto-labeling policies don't support recommended labeling",
+      "severity": null,
+      "fix": null
+    },
+    {
       "n": 76,
-      "where": "front matter: action",
-      "type": "consistency",
-      "claim": "The review action rating fits an optional change that does nothing until an administrator chooses it.",
-      "status": "contradicted",
-      "source": "page",
-      "quote": "action: \"review\"; risk: \"medium\"; previewDate: \"November CY2026\"; targetDate: \"December CY2026\". Learn says existing policies automatically label new and modified legacy files that match policy conditions.",
-      "severity": "minor",
-      "fix": "Set action to 'act-now': as of December 3, 2026, the supplied rollout window is current, the page rates risk medium, and Learn documents automatic coverage of new and modified legacy files under existing policies. The schema's act-now definition applies; no new control row is needed."
+      "where": "Governance controls",
+      "type": "role",
+      "claim": "Without Compliance Administrator or Compliance Data Administrator, Turn on policy appears greyed out after successful simulation.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/apply-sensitivity-label-automatically",
+      "quote": "Turning a policy from Ready to turn on to On requires Compliance Administrator or Compliance Data Administrator. Without one of these roles, the Turn on policy button appears greyed out even after a successful simulation.",
+      "severity": null,
+      "fix": null
     }
   ],
   "precheck": {
-    "at": "2026-12-03T03:55:18.307Z",
+    "at": "2026-12-03T05:56:26.907Z",
     "summary": {
       "links": 7,
       "unreachable": 0,
@@ -968,7 +962,7 @@
       {
         "index": 2,
         "side": "ui",
-        "governs": "The edit that the notice says existing policies need before they evaluate legacy files",
+        "governs": "The edit that makes an existing policy scan legacy files it previously skipped",
         "docs": "https://learn.microsoft.com/purview/apply-sensitivity-label-automatically",
         "reachable": true,
         "segments": [
@@ -983,7 +977,7 @@
       {
         "index": 2,
         "side": "api",
-        "governs": "The edit that the notice says existing policies need before they evaluate legacy files",
+        "governs": "The edit that makes an existing policy scan legacy files it previously skipped",
         "docs": "https://learn.microsoft.com/powershell/module/exchange/set-autosensitivitylabelpolicy",
         "reachable": true,
         "token": "Set-AutoSensitivityLabelPolicy",
@@ -1041,6 +1035,12 @@
     {
       "date": "2026-11-25",
       "status": "verified",
+      "version": 5,
+      "model": "gpt-6.1-sol"
+    },
+    {
+      "date": "2026-12-03",
+      "status": "held",
       "version": 5,
       "model": "gpt-6.1-sol"
     }

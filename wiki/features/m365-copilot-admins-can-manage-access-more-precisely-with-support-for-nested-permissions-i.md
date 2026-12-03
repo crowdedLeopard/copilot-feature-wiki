@@ -87,15 +87,17 @@ changes:
     note: "Corrected after the independent check: Jira is named in the roadmap title and description; the licensing note now states the Microsoft 365 Copilot add-on or E7 requirement for Copilot grounding; ServiceNow path extended."
   - date: "2026-11-24"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 77 statements not yet confirmed"
+  - date: "2026-12-03"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 72 statements not yet confirmed"
 version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-11-24"
+  date: "2026-12-03"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 77
-  confirmed: 76
+  claims: 72
+  confirmed: 71
   unconfirmed: 0
   contradicted: 1
   attempts: 0
@@ -204,8 +206,8 @@ cost: Low. Learn states indexing of synced connector data incurs no extra cost f
 impact: Medium. Only people whose tenant has a ServiceNow or Confluence connector notice it, but for them search and Copilot answers can show or hide items.
 -->
 
-<!-- verifier-findings (2026-11-24, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-03, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [contradicted, minor] Governance guidance: Before rollout; Governance controls / consistency: The checklist asks administrators to check ServiceNow service-account table access and HR roles and Confluence identity mapping, but none has a controls-table row. | Found: Confirm ... the connector's service account can read sys_properties ... Check that Confluence user emails match ... The checklist steps on ServiceNow service-account table access, HR Service Delivery roles and Confluence identity mapping have no rows in this table. | Fix: The Before rollout bullets on ServiceNow service-account sys_properties access and HR roles, and on Confluence identity mapping, have no controls-table rows. Remove those two checklist bullets and the sentence acknowledging their missing rows; retain their factual risk discussion.
+- [contradicted, minor] Governance guidance: Before rollout; Governance controls / consistency: The checklist's controls are represented in the governance controls table. | Found: Confirm ... the connector's service account can read sys_properties ... Check that Confluence user emails match ... The checklist steps on ServiceNow service-account table access, HR Service Delivery roles and Confluence identity mapping have no rows in this table. | Fix: Remove the Before rollout bullet beginning 'Confirm with the ServiceNow admin' about sys_properties and HR roles, and the bullet beginning 'Check that Confluence user emails match'. Remove the sentence 'The checklist steps on ServiceNow service-account table access, HR Service Delivery roles and Confluence identity mapping have no rows in this table.' Retain the factual risk discussion.
 -->

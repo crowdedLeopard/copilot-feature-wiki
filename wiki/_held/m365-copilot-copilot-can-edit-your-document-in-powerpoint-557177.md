@@ -126,18 +126,20 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 2 of 95 statements not yet confirmed"
   - date: "2026-12-01"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 2 of 87 statements not yet confirmed"
+  - date: "2026-12-03"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 3 of 97 statements contradicted, 2 unconfirmed; taken offline until corrected"
 version: 1
 verification:
-  status: "verified-with-gaps"
-  date: "2026-12-01"
+  status: "held"
+  date: "2026-12-03"
   version: 1
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 87
-  confirmed: 83
+  claims: 97
+  confirmed: 92
   unconfirmed: 2
-  contradicted: 2
-  attempts: 0
+  contradicted: 3
+  attempts: 1
   hash: "48cdbdb9df1ff43081c53c12aef1cfa3"
 ---
 
@@ -238,13 +240,14 @@ cost: Medium. The roadmap item ties the brand kit experience to the Microsoft 36
 impact: Medium. PowerPoint users on Mac who hold a Microsoft 365 Copilot licence notice it, along with the brand managers who publish the kits Copilot draws on.
 -->
 
-<!-- verifier-findings (2026-12-01, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-03, held; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, major] Why it matters, paragraph 1 / behaviour: Copilot adds, rewrites and restyles slides in shared decks. | Found: Searched: 'PowerPoint Copilot shared presentation editing collaboration brand manager policy default publish Not configured'; 'PowerPoint Copilot shared editing'. Read Edit with Copilot in PowerPoint and Copilot release-note excerpts; neither states the shared-deck case. | Fix: Remove 'shared' from 'in shared decks'; the sources establish direct presentation editing, not shared-deck editing behaviour.
+- [unsupported, major] Why it matters, paragraph 1 / behaviour: Copilot adds, rewrites and restyles slides in shared decks. | Found: Searched: PowerPoint Copilot shared editing. Opened Edit with Copilot in PowerPoint and Office for Mac release notes; read Copilot release-note search excerpts. These establish editing presentations, not the shared-deck case. | Fix: Remove 'shared' from 'in shared decks'.
+- [contradicted, blocker] Risk assessment: Data exposure, second bullet; controls[4].note; Governance guidance: At rollout / applicability: BlockContentAnalysisServices prevents all content-analysis connected experiences on all supported macOS client versions. | Found: Prevent all connected experiences that analyze content ... Mac: Rolling out: 16.110+ | Fix: Replace 'On all supported macOS client versions' with 'On Mac clients where support has rolled out (Office version 16.110 and later)' and cite https://learn.microsoft.com/purview/sensitivity-labels-versions. Add 'Mac support is rolling out to Office version 16.110 and later; confirm client support before relying on this exclusion' to controls[4].note and the At rollout label-setting bullet. | Source: https://learn.microsoft.com/purview/sensitivity-labels-versions
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] What's changing, paragraph 3 / record: Microsoft lists a second item, 557276, with the same PowerPoint editing title. | Found: 557276: "title": "Microsoft Copilot (Microsoft 365): Copilot can edit your document in PowerPoint" | Fix: Cite https://www.microsoft.com/microsoft-365/roadmap?id=557276 for the second Mac item, https://www.microsoft.com/microsoft-365/roadmap?id=499655 for the desktop item, and https://www.microsoft.com/microsoft-365/roadmap?id=548520 for the web item.
-- [unsupported, minor] rationale: risk / default: Brand kit publishers are only governed once the brand kit policies are configured. | Found: Searched: 'brand manager Not configured publish default'; 'PowerPoint Copilot shared presentation editing collaboration brand manager policy default publish Not configured'. Read brand kit governance and official Brand kits support; neither states that publishing is ungoverned by default. | Fix: Replace the risk rationale with: 'Medium. Copilot rewrites and restyles slides in the open deck with no admin step and inserts assets from brand kits. Administrators can govern who creates personal kits and who publishes official kits through two independent Cloud Policy settings.'
-- [contradicted, minor] Governance guidance: Before rollout, group-creation bullet / consistency: The checklist instructs group creation, but group creation has no corresponding controls row. | Found: Create the two mail-enabled security groups the brand kit policies need ... Table rows cover Copilot availability, editing-only switch, brand kit policies, labels and licences, not group creation. | Fix: Remove the Before rollout bullet beginning 'Create the two mail-enabled security groups'. Keep the group prerequisites in Scope.
-- [contradicted, minor] Governance guidance: Before rollout, asset-library review bullet / consistency: The checklist instructs review of the organisation assets library, but the library has no corresponding controls row. | Found: Review what the organisation assets library holds before connecting it to Copilot ... Table rows cover Copilot availability, editing-only switch, brand kit policies, labels and licences, not the library. | Fix: Remove the Before rollout bullet beginning 'Review what the organisation assets library holds'. Keep the existing library exposure explanation in Risk assessment.
+- [supported, minor] What's changing, paragraph 3 / record: Roadmap item 557276 has the same PowerPoint editing title. | Found: 557276: "title": "Microsoft Copilot (Microsoft 365): Copilot can edit your document in PowerPoint" | Fix: Cite https://www.microsoft.com/microsoft-365/roadmap?id=557276 for the second Mac item, https://www.microsoft.com/microsoft-365/roadmap?id=499655 for the desktop item, and https://www.microsoft.com/microsoft-365/roadmap?id=548520 for the web item.
+- [unsupported, minor] rationale: risk / default: Official brand-kit publishers are only governed once the brand-kit policies are configured. | Found: Searched: brand manager Not configured publish default. Read Configure brand kit governance and organizational assets and Create and manage official Brand kits. Neither says official publishing is ungoverned when the policies are unconfigured. | Fix: Replace the risk rationale with 'Medium. Copilot rewrites and restyles slides in the open deck with no admin step and inserts assets from brand kits. Administrators can govern who creates personal kits and who publishes official kits through two independent Cloud Policy settings.'
+- [contradicted, minor] Governance guidance: Before rollout, group-creation bullet / consistency: The checklist instructs group creation without a corresponding control row. | Found: 'Create the two mail-enabled security groups the brand kit policies need' versus table rows for Copilot availability, editing-only switch, brand-kit policies, labels and licences; no group-creation row. | Fix: Remove the Before rollout bullet beginning 'Create the two mail-enabled security groups'. Keep the group prerequisites in Scope.
+- [contradicted, minor] Governance guidance: Before rollout, asset-library review bullet / consistency: The checklist instructs an asset-library control review without a corresponding table row. | Found: 'Review what the organisation assets library holds before connecting it to Copilot' versus table rows for Copilot availability, editing-only switch, brand-kit policies, labels and licences; no library row. | Fix: Remove the Before rollout bullet beginning 'Review what the organisation assets library holds'. Keep the existing library exposure explanation in Risk assessment.
 -->

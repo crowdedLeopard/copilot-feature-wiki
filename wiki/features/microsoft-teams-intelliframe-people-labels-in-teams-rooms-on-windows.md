@@ -89,17 +89,19 @@ changes:
     note: "Corrected after verification: removed the claim that the feature does not act on behalf of users and the statements that the Teams Rooms Pro price is not yet published."
   - date: "2026-11-24"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 81 statements confirmed"
+  - date: "2026-12-03"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 81 statements not yet confirmed"
 version: 3
 verification:
-  status: "verified"
-  date: "2026-11-24"
+  status: "verified-with-gaps"
+  date: "2026-12-03"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
   claims: 81
-  confirmed: 81
+  confirmed: 80
   unconfirmed: 0
-  contradicted: 0
+  contradicted: 1
   attempts: 0
   hash: "fd2dd2ce36ec4fba4e025dde440962a7"
 ---
@@ -199,4 +201,10 @@ Microsoft Learn documents no API for the Pro Management Portal recognition setti
 risk: Medium. The labels rest on biometric voice and face profiles and Microsoft's notice says the feature is enabled automatically when prerequisites are met, but enrolment and recognition settings give administrators controls.
 cost: Low. The only licence the sources name is Teams Rooms Pro, which the rooms need; no separate meter is documented, so the known cost is admin time and communications.
 impact: Medium. People who enrol and use Teams Rooms Pro rooms with supported cameras are named to remote attendees; other users and rooms are unaffected.
+-->
+
+<!-- verifier-findings (2026-12-03, verified-with-gaps; checked by gpt-6.1-sol)
+The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
+- [contradicted, minor] front matter: action / consistency: The action rating prepare remains appropriate on 3 December 2026. | Found: action: "prepare"; risk: "medium"; defaultState: "on". The notice gives rollout beginning late January 2027, and the briefing says the feature is enabled automatically when prerequisites are met. | Fix: Change action from prepare to act-now: as of 3 December 2026 the automatic rollout begins within about 60 days, risk is medium, and the briefing identifies recognition and enrolment controls to decide before rollout.
 -->

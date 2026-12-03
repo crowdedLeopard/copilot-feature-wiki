@@ -18,7 +18,7 @@ defaultState: "user-opt-in"
 action: "review"
 licensing:
   model: "included"
-  notes: "Work plans and workplace presence are Core Microsoft Places features, available to users with Microsoft 365 Business Basic, Standard or Premium, Microsoft 365 or Office 365 E1, E3, E5, A1, A3, A5, F1, F3, or Teams Enterprise, Essentials or standalone. No separate licence or meter is published for the Graph endpoints."
+  notes: "Work plans are a Core Places feature for users with Microsoft 365 Business Basic, Standard or Premium; Microsoft 365 or Office 365 E1, E3 and E5; Microsoft 365 or Office 365 for Education A1, A3 and A5; Microsoft 365 for frontline workers F1 and F3; or Teams Enterprise, Essentials or standalone. No separate licence or meter is published for the Graph endpoints."
 audiences: ["m365-admin","security","service-owner"]
 tags: ["microsoft-graph","microsoft-places","outlook","teams","exchange","privacy","entra-id","app-consent"]
 sources:
@@ -48,6 +48,27 @@ sources:
     kind: "learn"
   - title: "User work location in Teams"
     url: "https://learn.microsoft.com/microsoftteams/user-work-location-in-teams"
+    kind: "learn"
+  - title: "workPlanRecurrence resource type"
+    url: "https://learn.microsoft.com/graph/api/resources/workplanrecurrence?view=graph-rest-1.0"
+    kind: "learn"
+  - title: "workPlanOccurrence resource type"
+    url: "https://learn.microsoft.com/graph/api/resources/workplanoccurrence?view=graph-rest-1.0"
+    kind: "learn"
+  - title: "List recurrences"
+    url: "https://learn.microsoft.com/graph/api/workhoursandlocationssetting-list-recurrences?view=graph-rest-1.0"
+    kind: "learn"
+  - title: "Create workPlanRecurrence"
+    url: "https://learn.microsoft.com/graph/api/workhoursandlocationssetting-post-recurrences?view=graph-rest-1.0"
+    kind: "learn"
+  - title: "Update workPlanRecurrence"
+    url: "https://learn.microsoft.com/graph/api/workplanrecurrence-update?view=graph-rest-1.0"
+    kind: "learn"
+  - title: "Update workPlanOccurrence"
+    url: "https://learn.microsoft.com/graph/api/workplanoccurrence-update?view=graph-rest-1.0"
+    kind: "learn"
+  - title: "Get workHoursAndLocationsSetting"
+    url: "https://learn.microsoft.com/graph/api/workhoursandlocationssetting-get?view=graph-rest-1.0"
     kind: "learn"
   - title: "Whether users can consent to apps that request delegated permissions such as Calendars.Read (Microsoft Graph)"
     url: "https://learn.microsoft.com/entra/identity/enterprise-apps/configure-user-consent?pivots=ms-graph"
@@ -94,19 +115,23 @@ changes:
     note: "New briefing: Graph work hours and locations endpoints, their permissions, the user consent setting and the location-detail controls."
   - date: "2026-12-03"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 55 statements contradicted, 1 unconfirmed; taken offline until corrected"
-version: 1
+  - date: "2026-12-03"
+    note: "Corrected the eligible-plan list in the licensing notes to match the Places licence page; noted that the Get setting and List recurrences pages list application permissions as not supported; moved the admin-consent advice out of the checklist."
+  - date: "2026-12-03"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 74 statements confirmed"
+version: 2
 verification:
-  status: "held"
+  status: "verified"
   date: "2026-12-03"
-  version: 1
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 55
-  confirmed: 53
-  unconfirmed: 1
-  contradicted: 1
-  attempts: 1
-  hash: "5083e61b4ba99a89ae423db7a32255fa"
+  claims: 74
+  confirmed: 74
+  unconfirmed: 0
+  contradicted: 0
+  attempts: 0
+  hash: "507353022edccc6949a42db52d21034c"
 ---
 
 ## What's changing
@@ -121,14 +146,14 @@ The roadmap record lists the item as **Launched**, General Availability, targete
 
 ## Why it matters
 
-Work location says which building, and with Places configured which desk, a person plans to be at on a given day. An app granted Calendars.Read.All can pull the forward schedule of every user, which is useful for desk planning and facilities tools and sensitive if it lands in the wrong system. The grant needs admin consent, so the decision sits with whoever approves application permissions in Microsoft Entra.
+Work location says which building, and with Places configured which desk, a person plans to be at on a given day. An app granted Calendars.Read.All can pull the forward schedule of every user, which is useful for desk planning and facilities tools and sensitive if it lands in the wrong system. The grant needs admin consent, so the decision sits with whoever approves application permissions in Microsoft Entra. Grant admin consent for Calendars.Read.All only to named facilities or planning apps, and record the business owner of each.
 
 Delegated reads are easier to obtain. Calendars.Read and Calendars.ReadWrite do not require admin consent, and by default Microsoft Entra lets every user consent to permissions that do not need an administrator. Under the default consent setting, a user can grant a third-party app delegated access to read and change their own work plan.
 
 ## Risk assessment
 
 **Data exposure**
-- Application permission Calendars.Read.All lets an app read work hours and locations settings, recurrences and occurrences for all users without a signed-in user. Admin consent is required. Review which apps hold it before approving facilities or analytics tools.
+- Application permission Calendars.Read.All lets an app read work hours and locations settings, recurrences and occurrences for all users without a signed-in user. However, the Get workHoursAndLocationsSetting and List recurrences operation references list application permissions as not supported; occurrencesView explicitly supports app-only reads. Admin consent is required. Review which apps hold it before approving facilities or analytics tools.
 - The Exchange setting LocationDetailsInFreeBusy (default `Desk`) controls how much work location detail is returned as part of a user's availability. Microsoft does not say whether it also limits what these endpoints return to an app.
 
 **Security & identity**
@@ -162,7 +187,6 @@ The Graph reference pages for the work hours and locations endpoints publish no 
 - Agree with the Places owner and privacy lead who may approve an app requesting Calendars.Read.All or Calendars.ReadWrite.All.
 
 ### At rollout
-- Grant admin consent for Calendars.Read.All only to named facilities or planning apps, and record the business owner of each.
 - Tell developers that the write reference pages list delegated permissions only, acting on the signed-in user's own plan, and application permissions as not supported.
 
 ### After rollout
@@ -195,20 +219,4 @@ The user consent setting is tenant-wide and governs delegated permissions only; 
 risk: Medium. An app granted the Calendars.Read.All application permission can read work hours and locations for all users in the organisation without a signed-in user; admin consent is required for that grant.
 cost: Low. The only cost the sources show is admin time to review consent and location settings; the Graph reference pages publish no licence or meter for these endpoints.
 impact: Low. Administrators and developers notice; users see nothing different unless the organisation adopts an app that uses the endpoints.
--->
-
-<!-- verifier-findings (2026-12-03, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, blocker] front matter: licensing.notes / licensing: The condensed eligible-plan list includes Office 365 F1 and F3 alongside Microsoft 365 frontline plans. | Found: Searched: Microsoft Places "Office 365 F3" "work plans" license; Microsoft Places "Office 365 F1" license. Opened Microsoft Places License requirements; it names only 'Microsoft 365 for frontline workers (F1, F3)' for the frontline entry. | Fix: In licensing.notes, replace 'Microsoft 365 or Office 365 E1, E3, E5, A1, A3, A5, F1, F3' with 'Microsoft 365 or Office 365 E1, E3 and E5; Microsoft 365 or Office 365 for Education A1, A3 and A5; Microsoft 365 for frontline workers F1 and F3'. This matches https://learn.microsoft.com/microsoft-365/places/what-is-places/license-requirements and the existing body.
-These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] What's changing / behaviour: Recurrences represent repeating weekly work plans. | Found: A work plan recurrence allows a user to establish repeating weekly work schedules. | Fix: Add https://learn.microsoft.com/graph/api/resources/workplanrecurrence?view=graph-rest-1.0 to sources. | Source: https://learn.microsoft.com/graph/api/resources/workplanrecurrence?view=graph-rest-1.0
-- [supported, minor] What's changing / behaviour: Occurrences represent individual work schedule instances. | Found: Represents a specific work schedule instance for a particular day or time period in a user's work plan. | Fix: Add https://learn.microsoft.com/graph/api/resources/workplanoccurrence?view=graph-rest-1.0 to sources. | Source: https://learn.microsoft.com/graph/api/resources/workplanoccurrence?view=graph-rest-1.0
-- [supported, minor] What's changing; Scope: Permissions / behaviour: Apps can list recurrences with Calendars.Read as the least-privileged delegated permission. | Found: Get the recurrences from a user's work plan via the recurrences navigation property. Delegated (work or school account) | Calendars.Read | Calendars.ReadWrite | Fix: Add https://learn.microsoft.com/graph/api/workhoursandlocationssetting-list-recurrences?view=graph-rest-1.0 to sources. | Source: https://learn.microsoft.com/graph/api/workhoursandlocationssetting-list-recurrences?view=graph-rest-1.0
-- [supported, minor] What's changing; Risk assessment: Autonomy & actions / behaviour: Creating a recurrence supports delegated Calendars.ReadWrite and lists application permissions as unsupported. | Found: Create a new workPlanRecurrence object in a user's work plan. Delegated (work or school account) | Calendars.ReadWrite | Not available. Application | Not supported. | Not supported. | Fix: Add https://learn.microsoft.com/graph/api/workhoursandlocationssetting-post-recurrences?view=graph-rest-1.0 to sources. | Source: https://learn.microsoft.com/graph/api/workhoursandlocationssetting-post-recurrences?view=graph-rest-1.0
-- [supported, minor] What's changing; Scope: Permissions / behaviour: Updating a recurrence supports delegated Calendars.ReadWrite and lists application permissions as unsupported. | Found: Delegated (work or school account) | Calendars.ReadWrite | Not available. Application | Not supported. | Not supported. | Fix: Add https://learn.microsoft.com/graph/api/workplanrecurrence-update?view=graph-rest-1.0 to sources. | Source: https://learn.microsoft.com/graph/api/workplanrecurrence-update?view=graph-rest-1.0
-- [supported, minor] What's changing; Scope: Permissions / behaviour: The update-occurrence permissions table supports delegated Calendars.ReadWrite and lists application permissions as unsupported. | Found: Delegated (work or school account) | Calendars.ReadWrite | Not available. Application | Not supported. | Not supported. | Fix: Add https://learn.microsoft.com/graph/api/workplanoccurrence-update?view=graph-rest-1.0 to sources. | Source: https://learn.microsoft.com/graph/api/workplanoccurrence-update?view=graph-rest-1.0
-- [supported, minor] Scope: Permissions / behaviour: MailboxSettings.Read is the least-privileged delegated permission to get the setting. | Found: Delegated (work or school account) | MailboxSettings.Read | Calendars.Read, Calendars.ReadWrite, MailboxSettings.ReadWrite | Fix: Add https://learn.microsoft.com/graph/api/workhoursandlocationssetting-get?view=graph-rest-1.0 to sources. | Source: https://learn.microsoft.com/graph/api/workhoursandlocationssetting-get?view=graph-rest-1.0
-- [supported, minor] Risk assessment: Data exposure / behaviour: Calendars.Read.All allows reading work hours and locations settings, recurrences and occurrences for all users without a signed-in user. | Found: Allows the app to read work hours and locations settings, recurrences, and occurrences for all users in the organization, without a signed-in user. | Fix: Append: 'However, the Get workHoursAndLocationsSetting and List recurrences operation references list application permissions as not supported; occurrencesView explicitly supports app-only reads.' Cite https://learn.microsoft.com/graph/api/workhoursandlocationssetting-get?view=graph-rest-1.0 and https://learn.microsoft.com/graph/api/workhoursandlocationssetting-list-recurrences?view=graph-rest-1.0. | Source: https://learn.microsoft.com/graph/permissions-reference#all-permissions
-- [contradicted, minor] Governance guidance: At rollout / consistency: The checklist's instruction to grant administrator consent has a corresponding control in the controls table. | Found: Checklist: 'Grant admin consent for Calendars.Read.All only to named facilities or planning apps'. The table covers user consent settings, LocationDetailsInFreeBusy and maxSharedWorkLocationDetails, not granting administrator consent. | Fix: Move 'Grant admin consent for Calendars.Read.All only to named facilities or planning apps, and record the business owner of each' out of the governance checklist into the Why it matters discussion; that checklist step has no corresponding control row.
 -->

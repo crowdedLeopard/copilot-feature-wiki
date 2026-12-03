@@ -1,0 +1,738 @@
+{
+  "slug": "m365-esignature-smart-tagging-for-electronically-signed-documents",
+  "roadmapId": 500873,
+  "title": "Microsoft 365 eSignature: automatic 'Signed' tags and signature columns for e-signed files in SharePoint",
+  "status": "verified-with-gaps",
+  "date": "2026-12-03",
+  "version": 1,
+  "model": "gpt-6.1-sol",
+  "engine": "copilot",
+  "attempts": 0,
+  "standard": "8d9ea11d6387",
+  "writerStandard": "09a7e0bf2292",
+  "verifierVerdict": "pass",
+  "notes": [],
+  "hold": null,
+  "counts": {
+    "claims": 56,
+    "confirmed": 56,
+    "unconfirmed": 0,
+    "contradicted": 0,
+    "blocker": 0,
+    "major": 0,
+    "minor": 2
+  },
+  "summary": "The briefing accurately separates the planned automatic tagging from the existing eSignature service and its billing. The documented controls and research gaps check out; two navigation paths could be extended to the final choices.",
+  "claims": [
+    {
+      "n": 1,
+      "where": "title; summary; What's changing; Why it matters",
+      "type": "record",
+      "claim": "Microsoft plans automatic recognition and 'Signed' tagging of electronically signed documents uploaded to SharePoint.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Documents that have been electronically signed will now be automatically recognized and tagged as “Signed” upon upload to SharePoint.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 2,
+      "where": "summary; What's changing; Why it matters; Risk assessment; rationale: risk",
+      "type": "record",
+      "claim": "The planned tagging also automatically updates existing e-signed files retroactively.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "This enhancement also applies retroactively as existing e-signed files will be updated with the appropriate tags.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 3,
+      "where": "title; summary; What's changing; Governance guidance; rationale: impact",
+      "type": "record",
+      "claim": "The roadmap introduces two optional metadata columns for document libraries.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "To give users more visibility and control, we’re introducing two optional metadata columns for document libraries",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 4,
+      "where": "What's changing; Risk assessment; Governance guidance",
+      "type": "record",
+      "claim": "The Electronically Signed column indicates whether a document has been eSigned.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Electronically Signed – Indicates whether a document has been eSigned.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 5,
+      "where": "What's changing; Risk assessment; Governance guidance",
+      "type": "record",
+      "claim": "The Signature Provider column displays the service used for the eSignature.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Signature Provider – Displays the service used for the eSignature.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 6,
+      "where": "summary; What's changing; Scope; licensing.notes; controls[0].note; rationale: impact",
+      "type": "record",
+      "claim": "The planned feature is exclusively for tenants with eSignature enabled.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "This feature is available exclusively to tenants with eSignature enabled",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 7,
+      "where": "front matter: status; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap status is In development.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"status\": \"In development\", \"statusKey\": \"in-development\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 8,
+      "where": "front matter: targetDate; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap target is December CY2026, presented as a target rather than a commitment.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"targetDate\": \"December CY2026\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 9,
+      "where": "front matter: previewDate",
+      "type": "record",
+      "claim": "The roadmap supplies no preview date.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"previewDate\": null",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 10,
+      "where": "front matter: releasePhase; What's changing",
+      "type": "record",
+      "claim": "The roadmap release phase is General Availability.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"releasePhase\": [ \"General Availability\" ]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 11,
+      "where": "front matter: clouds; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap lists Worldwide (Standard Multi-Tenant).",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"clouds\": [ \"Worldwide (Standard Multi-Tenant)\" ]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 12,
+      "where": "front matter: platforms; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap platform is Web.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"platforms\": [ \"Web\" ]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 13,
+      "where": "front matter: defaultState; Why it matters; Risk assessment",
+      "type": "default",
+      "claim": "The planned tagging is on automatically for the feature's eSignature-enabled tenant population.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "automatically recognized and tagged as “Signed” upon upload to SharePoint. This enhancement also applies retroactively",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 14,
+      "where": "front matter: licensing.model",
+      "type": "licensing",
+      "claim": "Consumption is the licensing model for the prerequisite eSignature service.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/documentprocessing/esignature-setup",
+      "quote": "This is a pay-as-you-go service that is set up in the Microsoft 365 admin center.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 15,
+      "where": "licensing.notes; Cost and licensing: Licence",
+      "type": "licensing",
+      "claim": "Using eSignature requires linking an Azure subscription to pay-as-you-go billing.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/documentprocessing/esignature-overview",
+      "quote": "Before you can use eSignature, you must first link your Azure subscription to pay-as-you-go billing.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 16,
+      "where": "Cost and licensing: Licence",
+      "type": "cost",
+      "claim": "eSignature billing is based on the type and number of transactions.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/documentprocessing/esignature-overview",
+      "quote": "Billing is based on the type and number of transactions.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 17,
+      "where": "licensing.notes; Cost and licensing: Meter; rationale: cost",
+      "type": "cost",
+      "claim": "The published eSignature rate is $2.00 USD per request.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/documentprocessing/syntex-pay-as-you-go-services",
+      "quote": "| **[eSignature](esignature-overview?view=o365-worldwide)** | The number of electronic signature requests created. Up to 10 recipients can be included in each request. | $2.00/request |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 18,
+      "where": "Cost and licensing: Meter",
+      "type": "cost",
+      "claim": "The eSignature meter counts electronic signature requests created.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/documentprocessing/syntex-pay-as-you-go-services",
+      "quote": "The number of electronic signature requests created.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 19,
+      "where": "Cost and licensing: Meter",
+      "type": "cost",
+      "claim": "Each metered request can include up to 10 recipients.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/documentprocessing/syntex-pay-as-you-go-services",
+      "quote": "Up to 10 recipients can be included in each request.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 20,
+      "where": "Cost and licensing: Meter; licensing.notes; rationale: cost",
+      "type": "cost",
+      "claim": "Pay-as-you-go charges are billed to the Azure subscription specified during setup.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/documentprocessing/syntex-pay-as-you-go-services",
+      "quote": "When you use pay-as-you-go services, you're billed using service meters in the Azure subscription that you specified when you set up pay-as-you-go billing.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 21,
+      "where": "Cost and licensing: Meter",
+      "type": "cost",
+      "claim": "Microsoft's eSignature service does not charge for using other signature providers.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/documentprocessing/esignature-setup",
+      "quote": "Although pay-as-you-go billing must be set up to use eSignature, you aren't charged for using other signature providers.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 22,
+      "where": "licensing.notes; Cost and licensing: Tagging; rationale: cost",
+      "type": "absence",
+      "claim": "No separate meter or charge for Signed tagging or its two columns is published on the pricing page.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: eSignature smart tagging pricing charge meter Electronically Signed columns. Opened syntex-pay-as-you-go-services and esignature-overview; the eSignature meter counts requests, with no separate tagging or column meter.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 23,
+      "where": "controls[0].ui; Governance controls table; Governance guidance: Before rollout",
+      "type": "admin-path",
+      "claim": "The tenant enable checkbox is at Microsoft 365 admin center > Settings > Org settings > Pay-as-you-go services > Settings > Document & image services > eSignature > Let people in your organization use eSignature.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/documentprocessing/esignature-setup",
+      "quote": "Under Document & image services, select eSignature. On the eSignature panel, select Let people in your organization use eSignature.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 24,
+      "where": "controls[0].note; Scope; Governance guidance: Before rollout",
+      "type": "role",
+      "claim": "A SharePoint Administrator or Global Administrator can set up eSignature in the Microsoft 365 admin center.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/documentprocessing/esignature-setup",
+      "quote": "You must be a SharePoint Administrator or Global Administrator to be able to access the Microsoft 365 admin center and set up eSignature.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 25,
+      "where": "controls[0].api; Governance controls table",
+      "type": "absence",
+      "claim": "No automation operation for the tenant eSignature enable checkbox is documented.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: eSignature tenant enable disable site scope signature providers PowerShell Microsoft Graph API settings. Opened esignature-setup, Set-SPOTenant and Graph beta sharepointSettings; no operation for this checkbox.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 26,
+      "where": "controls[1].ui; Governance controls table",
+      "type": "admin-path",
+      "claim": "The site-scope control is reached through Microsoft 365 admin center > Settings > Org settings > Pay-as-you-go services > Settings > Document & image services > eSignature > Where can eSignature be used?",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/documentprocessing/esignature-setup",
+      "quote": "On the eSignature panel, in the Where can eSignature be used? section, select All sites or Selected sites (up to 100).",
+      "severity": "minor",
+      "fix": "Extend controls[1].ui.path to 'Settings > Org settings > Pay-as-you-go services > Settings > Document & image services > eSignature > Where can eSignature be used? > All sites or Selected sites (up to 100)' as documented at https://learn.microsoft.com/microsoft-365/documentprocessing/esignature-setup."
+    },
+    {
+      "n": 27,
+      "where": "controls[1].note; Scope: Sites; Open questions",
+      "type": "behaviour",
+      "claim": "eSignature site scope offers All sites or Selected sites with a maximum of 100 selected sites.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/documentprocessing/esignature-setup",
+      "quote": "select All sites or Selected sites (up to 100). Follow the instructions to either select the sites or upload a CSV listing a maximum of 100 sites.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 28,
+      "where": "controls[1].api; Governance controls table",
+      "type": "absence",
+      "claim": "No automation operation for setting eSignature site scope is documented.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Set-SPOTenant eSignature enable providers site scope parameters; eSignature tenant enable disable site scope signature providers PowerShell Microsoft Graph API settings. Opened setup, Set-SPOTenant and Graph beta sharepointSettings; no eSignature scope operation.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 29,
+      "where": "controls[2].ui; Governance controls table",
+      "type": "admin-path",
+      "claim": "The provider control is reached through Microsoft 365 admin center > Settings > Org settings > Pay-as-you-go services > Settings > Document & image services > eSignature > Which signature providers can be used?",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/documentprocessing/esignature-setup",
+      "quote": "On the eSignature panel, in the Which signature providers can be used? section, select the providers you want to use. You can choose 1 provider, all providers or a combination of providers.",
+      "severity": "minor",
+      "fix": "Extend controls[2].ui.path to 'Settings > Org settings > Pay-as-you-go services > Settings > Document & image services > eSignature > Which signature providers can be used? > providers', using 'providers' as the selection placeholder, as documented at https://learn.microsoft.com/microsoft-365/documentprocessing/esignature-setup."
+    },
+    {
+      "n": 30,
+      "where": "controls[2].api; Governance controls table",
+      "type": "absence",
+      "claim": "No automation operation for selecting the tenant's eSignature providers is documented.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: eSignature tenant enable disable site scope signature providers PowerShell Microsoft Graph API settings. Opened esignature-setup, Set-SPOTenant and Graph beta sharepointSettings; no provider-selection operation.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 31,
+      "where": "controls[3]; summary; Risk assessment; Governance controls; Open questions",
+      "type": "absence",
+      "claim": "No UI or API switch specific to automatic Signed tagging or its retroactive update is documented.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: eSignature smart tagging Electronically Signed Signature Provider columns automatic tagging settings PowerShell Microsoft Graph; \"eSignature\" \"tagging\" \"Selected sites\" disable retroactive. Opened setup, overview, Set-SPOTenant and Graph beta sharepointSettings; no tagging switch.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 32,
+      "where": "What's changing",
+      "type": "absence",
+      "claim": "Microsoft Learn does not yet describe the roadmap's automatic Signed tagging feature.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Electronically Signed\" \"Signature Provider\" columns optional automatically SharePoint; eSignature smart tagging Electronically Signed Signature Provider columns automatic tagging settings PowerShell Microsoft Graph. Opened overview and setup; results describe signing, not smart tagging.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 33,
+      "where": "controls[0].note; Governance controls",
+      "type": "absence",
+      "claim": "Microsoft has not documented whether turning off eSignature stops automatic tagging.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"eSignature\" \"tagging\" \"Selected sites\" disable retroactive. Opened esignature-setup including Turn off eSignature; it documents disabling signing and the Word policy, not the effect on tags.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 34,
+      "where": "controls[1].note; controls[2].note; Scope; Governance controls; Open questions",
+      "type": "absence",
+      "claim": "Microsoft has not documented whether eSignature site or provider settings limit which signed files are tagged.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"eSignature\" \"tagging\" \"Selected sites\" disable retroactive; eSignature smart tagging Electronically Signed Signature Provider columns automatic tagging settings PowerShell Microsoft Graph. Opened setup and overview; controls describe signing, not tagging scope.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 35,
+      "where": "Why it matters",
+      "type": "absence",
+      "claim": "Microsoft has not stated whether the optional columns appear automatically without someone adding them.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Electronically Signed\" \"Signature Provider\" columns optional automatically SharePoint. Opened esignature-overview and esignature-setup; neither describes column provisioning. The roadmap calls them optional without specifying how they appear.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 36,
+      "where": "Why it matters; Risk assessment; Open questions; rationale: risk",
+      "type": "absence",
+      "claim": "Microsoft has not documented whether retroactive tagging changes existing files' Modified dates.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: eSignature smart tagging Signed retroactive Modified version Power Automate flows optional columns external signed documents rollout; \"eSignature\" \"tagging\" \"Modified\" version external upload rollout. Opened overview and setup; no tagging modification-date behaviour.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 37,
+      "where": "Why it matters; Risk assessment; Open questions",
+      "type": "absence",
+      "claim": "Microsoft has not documented whether retroactive tagging creates a new file version.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: eSignature smart tagging Signed retroactive Modified version Power Automate flows optional columns external signed documents rollout; \"eSignature\" \"tagging\" \"Modified\" version external upload rollout. Opened overview and setup; no tagging version-creation behaviour.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 38,
+      "where": "Why it matters; Risk assessment; Open questions",
+      "type": "absence",
+      "claim": "Microsoft has not documented whether retroactive tagging triggers flows watching file changes.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: eSignature smart tagging Signed retroactive Modified version Power Automate flows optional columns external signed documents rollout. Opened overview and setup; search results did not document smart tagging's effect on flow triggers.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 39,
+      "where": "Risk assessment: Change & support; Governance guidance; Open questions",
+      "type": "absence",
+      "claim": "Microsoft has not explicitly specified detection of files signed outside eSignature and then uploaded.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: eSignature smart tagging Signed retroactive Modified version Power Automate flows optional columns external signed documents rollout; \"eSignature\" \"tagging\" \"Modified\" version external upload rollout. Opened overview and setup; no external-origin detection specification.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 40,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "eSignature supports signature requests from PDF documents in SharePoint.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/documentprocessing/esignature-setup",
+      "quote": "The eSignature service lets a requester start a signature request from a PDF document that is saved in a SharePoint library on which eSignature is enabled.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 41,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "eSignature also supports requests from Word documents stored in SharePoint.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/documentprocessing/esignature-setup",
+      "quote": "To let users use eSignature in Word, you need to turn on the Word feature and apply the Office group policy. If the Word or PDF documents to be signed reside in a site with a sensitivity label",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 42,
+      "where": "What's changing; Governance guidance: At rollout",
+      "type": "behaviour",
+      "claim": "eSignature integrates with Adobe Acrobat Sign and Docusign eSignature.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/documentprocessing/esignature-overview",
+      "quote": "The eSignature platform is integrated with electronic signature providers Adobe Acrobat Sign and Docusign eSignature.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 43,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "After signing completes through an integrated provider, a copy of the fully signed document is automatically saved in SharePoint.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/documentprocessing/esignature-overview",
+      "quote": "When signing is complete, a copy of the fully signed document is automatically saved in SharePoint for easy access.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 44,
+      "where": "What's changing; Why it matters",
+      "type": "behaviour",
+      "claim": "The documented updated storage behaviour saves signed copies in the original folder.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/documentprocessing/esignature-setup",
+      "quote": "signed documents will be automatically saved back to the original folder (the same location where the original document was stored when the e-signature request was initiated).",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 45,
+      "where": "What's changing",
+      "type": "date",
+      "claim": "The change to saving other providers' signed documents in the original folder began in September 2025.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/documentprocessing/esignature-setup",
+      "quote": "Starting September 2025 and rolling out through November 2025, signed documents will be automatically saved back to the original folder",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 46,
+      "where": "What's changing",
+      "type": "date",
+      "claim": "That original-folder storage change was documented as rolling out through November 2025.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/documentprocessing/esignature-setup",
+      "quote": "Starting September 2025 and rolling out through November 2025",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 47,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "The original-folder storage behaviour replaces the previous Apps\\Signed documents\\Provider structure.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/documentprocessing/esignature-setup",
+      "quote": "The signed document is stored in the folder path Document library\\Apps\\Signed documents\\Provider. This replaces the previously used dedicated file structure in which signed documents were stored in a separate, dedicated structure as described above.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 48,
+      "where": "Scope: Clouds",
+      "type": "availability",
+      "claim": "Learn documents eSignature as available worldwide excluding Indonesia through the Microsoft 365 public cloud.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/documentprocessing/esignature-overview",
+      "quote": "The eSignature service is available worldwide (excluding Indonesia) via the Microsoft 365 public cloud.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 49,
+      "where": "Scope: Clouds",
+      "type": "availability",
+      "claim": "For multi-geo tenants, eSignature is available only in the home geo.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/documentprocessing/esignature-setup",
+      "quote": "For multi-geo enabled tenants, this service is available in the home geo only.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 50,
+      "where": "Scope: Rollout; Governance guidance; Open questions",
+      "type": "absence",
+      "claim": "No rollout window beyond the roadmap's month-level target is published in the checked material.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: eSignature smart tagging Signed retroactive Modified version Power Automate flows optional columns external signed documents rollout; \"eSignature\" \"tagging\" \"Modified\" version external upload rollout. Opened overview and setup; no smart-tagging rollout window.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 51,
+      "where": "Governance controls",
+      "type": "command",
+      "claim": "Set-SPOTenant lists site-scope parameters for other document processing services.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/microsoft.online.sharepoint.powershell/set-spotenant",
+      "quote": "[-DocumentTranslationScope <SyntexFeatureScopeValue>]\n    [-AutofillColumnsScope <SyntexFeatureScopeValue>]\n    [-OpticalCharacterRecognitionScope <SyntexFeatureScopeValue>]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 52,
+      "where": "Governance controls",
+      "type": "absence",
+      "claim": "The checked Set-SPOTenant reference has no eSignature parameter.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Set-SPOTenant eSignature enable providers site scope parameters. Opened Set-SPOTenant and searched its full fetched text for esign and signature; no eSignature parameter was present.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 53,
+      "where": "Governance controls",
+      "type": "behaviour",
+      "claim": "eSignature activities are logged in the Purview Audit log.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/documentprocessing/esignature-overview",
+      "quote": "The eSignature service enables logging of eSignature activities in the Purview Audit log.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 54,
+      "where": "Governance controls",
+      "type": "admin-path",
+      "claim": "Within the audit log, eSignature activities can be found with eSignature* in Activities - operation names.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/documentprocessing/esignature-overview",
+      "quote": "Activities can be viewed by opening the audit log and searching for eSignature* in the Activities - operation names field.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 55,
+      "where": "Governance controls; Open questions",
+      "type": "absence",
+      "claim": "The eSignature activities listed on the overview page concern requests and documents, not tagging.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: eSignature smart tagging pricing charge meter Electronically Signed columns. Opened esignature-overview, including its complete Purview integration activity list: request lifecycle, link expiry, document viewing, signing and downloading; no tagging activity is listed.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 56,
+      "where": "Risk assessment: Data exposure; Security & identity",
+      "type": "record",
+      "claim": "The roadmap description concerns tags and metadata columns and describes no change to content access, signing, sharing or guest access.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "automatically recognized and tagged as “Signed” upon upload to SharePoint. This enhancement also applies retroactively as existing e-signed files will be updated with the appropriate tags.",
+      "severity": null,
+      "fix": null
+    }
+  ],
+  "precheck": {
+    "at": "2026-12-03T05:56:31.624Z",
+    "summary": {
+      "links": 5,
+      "unreachable": 0,
+      "uiPaths": 3,
+      "uiPathsWithMissingWords": 0,
+      "apiCalls": 0,
+      "apiCallsNotOnPage": 0,
+      "roadmapDrift": 0
+    },
+    "linkChecks": [
+      {
+        "url": "https://www.microsoft.com/microsoft-365/roadmap?id=500873",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoft-365/documentprocessing/esignature-overview",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoft-365/documentprocessing/esignature-setup",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoft-365/documentprocessing/syntex-pay-as-you-go-services",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/powershell/module/microsoft.online.sharepoint.powershell/set-spotenant",
+        "ok": true,
+        "status": 200
+      }
+    ],
+    "controlChecks": [
+      {
+        "index": 0,
+        "side": "ui",
+        "governs": "Whether eSignature, which the roadmap says this feature requires, is available in the tenant",
+        "docs": "https://learn.microsoft.com/microsoft-365/documentprocessing/esignature-setup",
+        "reachable": true,
+        "segments": [
+          "Settings",
+          "Org settings",
+          "Pay-as-you-go services",
+          "Settings",
+          "Document & image services",
+          "eSignature",
+          "Let people in your organization use eSignature"
+        ],
+        "missing": []
+      },
+      {
+        "index": 1,
+        "side": "ui",
+        "governs": "Which sites eSignature can be used on",
+        "docs": "https://learn.microsoft.com/microsoft-365/documentprocessing/esignature-setup",
+        "reachable": true,
+        "segments": [
+          "Settings",
+          "Org settings",
+          "Pay-as-you-go services",
+          "Settings",
+          "Document & image services",
+          "eSignature",
+          "Where can eSignature be used?"
+        ],
+        "missing": []
+      },
+      {
+        "index": 2,
+        "side": "ui",
+        "governs": "Which signature providers users can send requests through",
+        "docs": "https://learn.microsoft.com/microsoft-365/documentprocessing/esignature-setup",
+        "reachable": true,
+        "segments": [
+          "Settings",
+          "Org settings",
+          "Pay-as-you-go services",
+          "Settings",
+          "Document & image services",
+          "eSignature",
+          "Which signature providers can be used?"
+        ],
+        "missing": []
+      }
+    ],
+    "roadmapDrift": []
+  },
+  "history": []
+}

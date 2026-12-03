@@ -17,8 +17,8 @@ impact: "low"
 defaultState: "unknown"
 action: "review"
 licensing:
-  model: "unknown"
-  notes: "Not yet published for Planner. The Microsoft Purview service description sets licensing for sensitivity labelling in general and lists no Planner row; Planner's own page says Purview integration depends on a Purview licence such as E5."
+  model: "included"
+  notes: "The Planner app is available to people with a Microsoft 365 license; licensing specific to Planner content sensitivity labels is not yet published. The Microsoft Purview service description sets licensing for sensitivity labelling in general and lists no Planner row; Planner's own page says Purview integration depends on a Purview licence such as E5."
 audiences: ["compliance","security","m365-admin","service-owner"]
 tags: ["planner","sensitivity-labels","information-protection","encryption","watermarking","purview","microsoft-graph"]
 sources:
@@ -40,7 +40,13 @@ sources:
   - title: "Get started with sensitivity labels"
     url: "https://learn.microsoft.com/purview/get-started-with-sensitivity-labels"
     kind: "learn"
-  - title: "Create and configure sensitivity labels and their policies"
+  - title: "Get Planner set up for your organization"
+    url: "https://learn.microsoft.com/planner/get-planner-set-up-for-your-organization"
+    kind: "learn"
+  - title: "Microsoft Planner service description"
+    url: "https://learn.microsoft.com/office365/servicedescriptions/microsoft-planner-service-description"
+    kind: "learn"
+  - title: "Which sensitivity labels exist and their encryption and marking settings (Microsoft Purview portal)"
     url: "https://learn.microsoft.com/purview/create-sensitivity-labels"
     kind: "learn"
   - title: "Which sensitivity labels exist and their encryption and marking settings (PowerShell)"
@@ -84,7 +90,7 @@ controls:
       kind: "graph"
       call: "POST /beta/planner/rosters/{rosterId}/assignSensitivityLabel"
       docs: "https://learn.microsoft.com/graph/api/plannerroster-assignsensitivitylabel?view=graph-rest-beta"
-    note: "Beta. The request body sets sensitivityLabelId and assignmentMethod. Needs Tasks.ReadWrite. Not stated to be this roadmap feature's mechanism."
+    note: "Beta. The request body sets sensitivityLabelId and assignmentMethod. Delegated work or school access needs Tasks.ReadWrite; application access needs Tasks.ReadWrite.All. Not stated to be this roadmap feature's mechanism."
 confidence: "low"
 created: "2026-12-03"
 updated: "2026-12-03"
@@ -94,19 +100,23 @@ changes:
     note: "New briefing: roadmap lists Planner content sensitivity labels as launched; Learn does not yet document them and one Purview page says Planner does not support encryption."
   - date: "2026-12-03"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 56 statements contradicted, 1 unconfirmed; taken offline until corrected"
-version: 1
+  - date: "2026-12-03"
+    note: "Corrected the Graph roster label permissions (delegated Tasks.ReadWrite, application Tasks.ReadWrite.All), removed an unsupported 'without warning', and set licensing to included with the Planner app's Microsoft 365 licence."
+  - date: "2026-12-03"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 61 statements contradicted, 0 unconfirmed; taken offline until corrected"
+version: 2
 verification:
   status: "held"
   date: "2026-12-03"
-  version: 1
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 56
-  confirmed: 54
-  unconfirmed: 1
+  claims: 61
+  confirmed: 60
+  unconfirmed: 0
   contradicted: 1
-  attempts: 1
-  hash: "4ac2d833a8eb9c978a4febd7a02c1ccf"
+  attempts: 2
+  hash: "2fdf7a2c78cbf76228513bb62a33495d"
 ---
 
 ## What's changing
@@ -129,7 +139,7 @@ Microsoft has not stated what happens on arrival: whether published labels appea
 
 **Data exposure**
 - No change from today's exposure is documented: the feature restricts plan content rather than opening it. Which plan elements a label covers (task notes, checklists, attachments, comments) is not documented.
-- Encrypted Loop components and pages stop synchronising with Planner, per the Microsoft Purview Loop page, so tasks tracked that way can go stale without warning.
+- Encrypted Loop components and pages stop synchronising with Planner, per the Microsoft Purview Loop page, so tasks tracked that way can go stale.
 
 **Security & identity**
 - Access to a plan is defined by its container (a group, meeting or channel), per the Planner security page. How a label's encryption permissions interact with container membership is not documented.
@@ -147,6 +157,7 @@ No Planner-specific licence, meter or charge for content labels is published at 
 
 - **Sensitivity labels in general:** the [Microsoft Purview service description](https://learn.microsoft.com/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description#microsoft-purview-information-protection-sensitivity-labeling) lists Manual Sensitivity Labeling as included in Microsoft 365 E5/A5/G5/E3/A3/G3/F1/F3/Business Premium and other plans, while the same section says sensitivity labelling, including automatic or policy-based labelling, requires Microsoft 365 E5 or Microsoft 365 Information Protection and Governance. The two statements sit on one page; check with your Microsoft account team which applies to your users.
 - **Admins:** [Get started with sensitivity labels](https://learn.microsoft.com/purview/get-started-with-sensitivity-labels) says admins also need a licence to manage sensitivity labels.
+- **Planner app:** [Get Planner set up for your organization](https://learn.microsoft.com/planner/get-planner-set-up-for-your-organization) says people with a Microsoft 365 license can use the Planner app; licensing specific to Planner content sensitivity labels is not yet published.
 - **Planner:** the [Planner security and compliance page](https://learn.microsoft.com/planner/planner-security-privacy-compliance) says Purview integration depends on an appropriate Purview licence, like E5. It does not mention labels.
 - **Indirect cost:** admin time to test which label settings Planner honours and to brief plan owners.
 
@@ -182,7 +193,7 @@ No Planner-specific licence, meter or charge for content labels is published at 
 <tbody>
 <tr><td data-label="Control"><strong>Which sensitivity labels exist and their encryption and marking settings</strong><br><small>Tenant</small><br><small class="controls__note">General label control. Watermarks are set with -ApplyWaterMarkingEnabled. Not confirmed to govern Planner: which settings Planner honours is not documented.</small></td><td data-label="Admin UI"><strong>Microsoft Purview portal</strong><br>Solutions › Information Protection › Sensitivity labels › + Create › Label <a href="https://learn.microsoft.com/purview/create-sensitivity-labels" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-Label -Identity &lt;label&gt; -EncryptionEnabled $true</code> <a href="https://learn.microsoft.com/powershell/module/exchangepowershell/set-label" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Which users and groups receive published sensitivity labels</strong><br><small>Group</small><br><small class="controls__note">General label publishing control; whether Planner reads label policies the same way as Office apps is not documented.</small></td><td data-label="Admin UI"><strong>Microsoft Purview portal</strong><br>Solutions › Information Protection › Publishing policies › Publish label <a href="https://learn.microsoft.com/purview/create-sensitivity-labels" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-LabelPolicy -Identity &lt;policy&gt; -AddLabels &lt;labels&gt;</code> <a href="https://learn.microsoft.com/powershell/module/exchangepowershell/set-labelpolicy" rel="noopener" class="controls__docs">Learn</a></td></tr>
-<tr><td data-label="Control"><strong>Sensitivity label assigned to a roster-contained plan</strong><br><small class="controls__note">Beta. The request body sets sensitivityLabelId and assignmentMethod. Needs Tasks.ReadWrite. Not stated to be this roadmap feature's mechanism.</small></td><td data-label="Admin UI"><em class="controls__gap">Not yet documented</em></td><td data-label="API and automation"><strong>Microsoft Graph</strong><br><code>POST /beta/planner/rosters/{rosterId}/assignSensitivityLabel</code> <a href="https://learn.microsoft.com/graph/api/plannerroster-assignsensitivitylabel?view=graph-rest-beta" rel="noopener" class="controls__docs">Learn</a></td></tr>
+<tr><td data-label="Control"><strong>Sensitivity label assigned to a roster-contained plan</strong><br><small class="controls__note">Beta. The request body sets sensitivityLabelId and assignmentMethod. Delegated work or school access needs Tasks.ReadWrite; application access needs Tasks.ReadWrite.All. Not stated to be this roadmap feature's mechanism.</small></td><td data-label="Admin UI"><em class="controls__gap">Not yet documented</em></td><td data-label="API and automation"><strong>Microsoft Graph</strong><br><code>POST /beta/planner/rosters/{rosterId}/assignSensitivityLabel</code> <a href="https://learn.microsoft.com/graph/api/plannerroster-assignsensitivitylabel?view=graph-rest-beta" rel="noopener" class="controls__docs">Learn</a></td></tr>
 </tbody>
 </table>
 
@@ -205,10 +216,7 @@ impact: Low. People notice only on plans that carry a label with protection sett
 <!-- verifier-findings (2026-12-03, held; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, major] Risk assessment: Data exposure / behaviour: Encrypted Loop tasks can go stale without warning. | Found: Searched: "Planner" "sensitivity" "content" "labels" encryption; read Use sensitivity labels with Microsoft Loop, especially Limitations for Loop components and pages. It states synchronisation stops, not whether users receive a warning. | Fix: Remove 'without warning'; retain 'so tasks tracked that way can go stale.'
-- [contradicted, blocker] controls[2].note; Governance controls table / role: The roster label operation needs Tasks.ReadWrite. | Found: | Delegated (work or school account) | Tasks.ReadWrite | Not available. | | Delegated (personal Microsoft account) | Not supported. | Not supported. | | Application | Tasks.ReadWrite.All | Not available. | | Fix: Replace 'Needs Tasks.ReadWrite' with 'Delegated work or school access needs Tasks.ReadWrite; application access needs Tasks.ReadWrite.All.' Apply the same correction to the rendered table note. | Source: https://learn.microsoft.com/graph/api/plannerroster-assignsensitivitylabel?view=graph-rest-beta
+- [contradicted, blocker] controls[0].ui; Governance controls: first row / admin-path: The unqualified label-creation route is Microsoft Purview portal > Solutions > Information Protection > Sensitivity labels > + Create > Label. | Found: Classic label scheme: On the Sensitivity labels page, select + Create a label ... Modern label scheme: On the Sensitivity labels page, select + Create and then Label | Fix: Keep the printed route but qualify controls[0].note and the rendered row with 'The UI route is for the modern label scheme; in the classic label scheme, select + Create a label on the Sensitivity labels page.' The cited page also makes clear that subsequent scope and settings prompts configure protection; the current route starts creation. | Source: https://learn.microsoft.com/purview/create-sensitivity-labels
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] front matter: licensing.model / licensing: Licensing is unknown, with no feature-specific Planner entitlement published. | Found: People with a Microsoft 365 license can use the Planner app. | Fix: Set licensing.model to included under the standard's product-level entitlement rule. Add: 'The Planner app is available to people with a Microsoft 365 license; licensing specific to Planner content sensitivity labels is not yet published.' Cite https://learn.microsoft.com/planner/get-planner-set-up-for-your-organization and retain the separate Purview licensing caveats. | Source: https://learn.microsoft.com/planner/get-planner-set-up-for-your-organization
-- [supported, minor] Why it matters: opening sentence / behaviour: Plans contain task titles, notes, checklists and attachments. | Found: Simple task editing includes creating and assigning tasks and editing title, bucket, start and due date, priority, status, percent complete, labels, checklists, notes (rich text), attachments and recurrence. | Fix: Add https://learn.microsoft.com/office365/servicedescriptions/microsoft-planner-service-description to sources. | Source: https://learn.microsoft.com/office365/servicedescriptions/microsoft-planner-service-description
-- [supported, minor] controls[0].ui; Governance controls table / admin-path: Sensitivity labels can be created through Microsoft Purview portal > Solutions > Information Protection > Sensitivity labels > + Create > Label. | Found: On the **Sensitivity labels** page, select **+ Create** and then **Label** to start the new sensitivity label configuration. | Fix: Qualify this path in the row note as 'Modern label scheme'. Add: 'For the classic label scheme, select + Create a label on the Sensitivity labels page.' The cited page documents both schemes. | Source: https://learn.microsoft.com/purview/create-sensitivity-labels
+- [supported, minor] controls[1].ui; Governance controls: second row; Scope: Roles / admin-path: Sensitivity-label publishing is reached through Purview > Solutions > Information Protection > Publishing policies > Publish label. | Found: Solutions > Information Protection > Publishing policies. ... select Publish label to start the Create policy configuration. ... On the Choose sensitivity labels to publish page, select the Choose sensitivity labels to publish link. | Fix: The printed route correctly opens policy creation but stops before choosing labels. Extend it to 'Solutions > Information Protection > Publishing policies > Publish label > Choose sensitivity labels to publish > Choose sensitivity labels to publish', and state in the note that policy prompts select the recipient users and groups. | Source: https://learn.microsoft.com/purview/create-sensitivity-labels
 -->

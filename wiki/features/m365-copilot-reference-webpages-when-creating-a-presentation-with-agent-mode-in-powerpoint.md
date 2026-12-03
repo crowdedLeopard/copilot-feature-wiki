@@ -78,15 +78,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 65 statements not yet confirmed"
   - date: "2026-12-01"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 65 statements not yet confirmed"
+  - date: "2026-12-03"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 69 statements not yet confirmed"
 version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-01"
+  date: "2026-12-03"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 65
-  confirmed: 65
+  claims: 69
+  confirmed: 69
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -193,9 +195,9 @@ cost: Low. No licence or meter specific to this feature is published. Copilot in
 impact: Medium. People who build presentations with Copilot in PowerPoint on the web notice it. Microsoft's release note names no administrator action.
 -->
 
-<!-- verifier-findings (2026-12-01, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-03, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[0].ui; Governance controls table / admin-path: Microsoft 365 admin center > Copilot > Settings > Data access > Web search for Microsoft Copilot and Microsoft Copilot Chat provides the web-search policy shortcut. | Found: Web search for Microsoft Copilot and Microsoft Copilot Chat ... Follow the link from Copilot settings to create an Allow web search in Copilot cloud policy in the Microsoft 365 Apps admin center. | Fix: Keep the shortcut and append to the row note: 'In the Microsoft 365 Apps admin center, continue through Customization > Policy Management > Create > Choose the scope > Configure Settings > Allow web search in Copilot.' This continuation is documented at https://learn.microsoft.com/microsoft-365-apps/admin-center/overview-cloud-policy and the policy name at https://learn.microsoft.com/copilot/plan/manage-public-web-access, both already cited. | Source: https://learn.microsoft.com/copilot/implement/configure-copilot-admin-center
-- [supported, minor] controls[0].api; controls[0].note; Governance controls table / command: POST /beta/admin/configurationManagement/configurationMonitors can apply a desired-state baseline once to configure tenant-level web search. | Found: Create a new configurationMonitor object that runs periodically in the background at a scheduled frequency to detect configuration drift in monitorOnly mode, or applies a desired-state baseline once in applyOnce mode. | Fix: Keep the call unchanged and append to the row note: 'Set the baseline resource properties.value to "0" to enable web search in both experiences, "1" to disable it in both, or "2" to disable Work mode while enabling Web mode and Copilot Chat.' The deciding property and values are documented at https://learn.microsoft.com/graph/utcm-copilot-resources#allowwebsearch-resource-type, already cited. | Source: https://learn.microsoft.com/graph/api/configurationmanagement-post-configurationmonitors?view=graph-rest-beta
+- [supported, minor] controls[0].ui; Governance controls table / admin-path: Microsoft 365 admin center > Copilot > Settings > Data access > Web search for Microsoft Copilot and Microsoft Copilot Chat links to the web-search cloud policy. | Found: Web search for Microsoft Copilot and Microsoft Copilot Chat Follow the link from Copilot settings to create an Allow web search in Copilot cloud policy in the Microsoft 365 Apps admin center. | Fix: Keep the shortcut and append to the row note: 'In the Microsoft 365 Apps admin center, continue through Customization > Policy Management > Create > Choose the scope > Configure Settings > Allow web search in Copilot.' The continuation is documented at https://learn.microsoft.com/microsoft-365-apps/admin-center/overview-cloud-policy and the policy name at https://learn.microsoft.com/copilot/plan/manage-public-web-access, both already cited. | Source: https://learn.microsoft.com/copilot/implement/configure-copilot-admin-center
+- [supported, minor] controls[0].api; controls[0].note; Governance controls table / command: POST /beta/admin/configurationManagement/configurationMonitors supports a one-time application of a web-search configuration baseline. | Found: Create a new configurationMonitor object that runs periodically in the background at a scheduled frequency to detect configuration drift in monitorOnly mode, or applies a desired-state baseline once in applyOnce mode. | Fix: Keep the call unchanged and append to the row note: 'Set the baseline resource properties.value to "0" to enable web search in both experiences, "1" to disable it in both, or "2" to disable Work mode while enabling Web mode and Copilot Chat.' The property and values are documented at https://learn.microsoft.com/graph/utcm-copilot-resources#allowwebsearch-resource-type, already cited. | Source: https://learn.microsoft.com/graph/api/configurationmanagement-post-configurationmonitors?view=graph-rest-beta
 -->

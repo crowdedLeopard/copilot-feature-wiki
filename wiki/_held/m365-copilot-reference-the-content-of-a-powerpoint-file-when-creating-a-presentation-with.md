@@ -69,18 +69,20 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 48 statements not yet confirmed"
   - date: "2026-12-01"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 50 statements not yet confirmed"
+  - date: "2026-12-03"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 2 of 46 statements contradicted, 0 unconfirmed; taken offline until corrected"
 version: 2
 verification:
-  status: "verified-with-gaps"
-  date: "2026-12-01"
+  status: "held"
+  date: "2026-12-03"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 50
-  confirmed: 49
+  claims: 46
+  confirmed: 44
   unconfirmed: 0
-  contradicted: 1
-  attempts: 0
+  contradicted: 2
+  attempts: 1
   hash: "974d34d8ef1a708e266f3ddd26fdd458"
 ---
 
@@ -172,9 +174,12 @@ cost: Low. No separate charge or meter is published for this feature, and the Co
 impact: Medium. Users who build decks with Copilot in PowerPoint on the web notice it; the roadmap lists this item for the web only, and Microsoft lists desktop and Mac under separate roadmap items.
 -->
 
-<!-- verifier-findings (2026-12-01, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-03, held; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [contradicted, blocker] front matter: licensing.notes; controls[0].note; Cost and licensing; Scope; Open questions; rationale: cost / licensing: Microsoft has not published whether Basic or Premium covers this feature's Edit with Copilot experience. | Found: Edit with Copilot in Word, Excel, PowerPoint, and OneNote ... ^2^ ^2^**Microsoft 365 Copilot (Premium) features:** A Microsoft 365 Copilot license is required to access this feature. | Fix: Replace the tier-unpublished statements with: "The release note directs users to Edit with Copilot. Microsoft's service description lists Edit with Copilot in Word, Excel, PowerPoint, and OneNote as a Premium feature requiring a Microsoft 365 Copilot license." Cite https://learn.microsoft.com/office365/servicedescriptions/office-365-platform-service-description/microsoft-365-copilot. Remove the licence-tier Open question and the claim that an unpublished tier explains differing access. In Governance guidance, replace the with-and-without-licence test bullet with "Check a test user with a Microsoft 365 Copilot licence to confirm that Reference file appears." Retain only the narrower uncertainty about any feature-specific price or meter. | Source: https://learn.microsoft.com/office365/servicedescriptions/office-365-platform-service-description/microsoft-365-copilot
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] front matter: licensing.notes; controls[0].note; Cost and licensing; Scope; Governance guidance / licensing: The overview ties the full Copilot in PowerPoint experience to the Microsoft 365 Copilot add-on licence. | Found: You **have** the Microsoft 365 Copilot add-on license with access to the full experience of Copilot in Word, Excel, PowerPoint, and OneNote. | Fix: After the overview's full-experience licensing statement, add: "Microsoft's licensing-options page also lists Microsoft 365 E7 as including Microsoft Copilot." Cite https://learn.microsoft.com/copilot/plan/copilot-license-options, which states "Microsoft Copilot is available with Microsoft 365 E7 or as an add-on"; retain the narrower uncertainty about this feature's tier. | Source: https://learn.microsoft.com/copilot/plan/copilot-overview
-- [contradicted, minor] Governance guidance: Before rollout; Governance controls / consistency: The source-deck sharing control that the governance checklist tells readers to review is represented in the controls table. | Found: Review sharing on decks that users are likely to reference, such as shared templates and board packs / The only control in the table is the Copilot licence | Fix: The Before rollout step 'Review sharing on decks that users are likely to reference' has no corresponding controls-table row. Remove that checklist bullet to align the checklist with the table; retain the existing permission-hygiene analysis elsewhere. Do not add a control row.
+- [supported, minor] front matter: licensing.notes; controls[0].note; Cost and licensing; Scope; Governance guidance / licensing: The overview associates the full Copilot in PowerPoint experience with the Microsoft 365 Copilot add-on licence. | Found: You **have** the Microsoft 365 Copilot add-on license with access to the full experience of Copilot in Word, Excel, PowerPoint, and OneNote. | Fix: Retain the overview statement, then add: "Microsoft's licensing-options page also lists Microsoft 365 E7 as including Microsoft Copilot." Cite https://learn.microsoft.com/copilot/plan/copilot-license-options, which states "Microsoft Copilot is available with Microsoft 365 E7 or as an add-on". | Source: https://learn.microsoft.com/copilot/plan/copilot-overview
+- [contradicted, minor] Governance guidance: Before rollout; Governance controls / consistency: The source-file sharing control the governance checklist tells administrators to review is represented in the controls table. | Found: "Review sharing on decks that users are likely to reference" / "The only control in the table is the Copilot licence" | Fix: Remove the Before rollout bullet beginning "Review sharing on decks that users are likely to reference" because it names a control with no table row. Retain the permission-hygiene analysis elsewhere; do not add a control row.
+- [supported, minor] title; summary; What's changing / behaviour: Agent Mode is the name used for the presentation-editing experience in this briefing. | Found: In previous releases, this was marketed as "Agent Mode" but is now integrated into the regular Copilot experience. | Fix: Use "Edit with Copilot" for the current experience in the title, summary and unquoted explanatory prose, introducing it as "Edit with Copilot (previously Agent Mode)". Preserve Agent Mode inside the exact roadmap quotation. Cite https://support.microsoft.com/office/copilot-frontier/get-started-editing-with-copilot-in-office. | Source: https://support.microsoft.com/office/copilot-frontier/get-started-editing-with-copilot-in-office
 -->

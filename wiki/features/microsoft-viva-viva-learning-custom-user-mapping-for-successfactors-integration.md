@@ -4,7 +4,7 @@ slug: "microsoft-viva-viva-learning-custom-user-mapping-for-successfactors-integ
 roadmapId: 470026
 topic: "modern-work"
 products: ["Microsoft Viva"]
-summary: "Viva Learning admins will be able to choose which attributes link SAP SuccessFactors learners to Microsoft Entra accounts, in the LMS setup form. Only tenants that sync SuccessFactors learner records are affected. Review fit; no action is forced."
+summary: "Viva Learning admins will be able to choose which attributes link SAP SuccessFactors learners to Microsoft Entra accounts, in the LMS setup form. Review this if you integrate SuccessFactors with Viva Learning. Review fit; no action is forced."
 status: "in-development"
 releasePhase: ["General Availability","Preview"]
 clouds: ["Worldwide (Standard Multi-Tenant)"]
@@ -49,7 +49,7 @@ sources:
   - title: "learningProvider resource type"
     url: "https://learn.microsoft.com/graph/api/resources/learningprovider?view=graph-rest-1.0"
     kind: "learn"
-  - title: "Who manages Viva Learning content sources (Knowledge Administrator role) (Microsoft Entra admin center)"
+  - title: "Assign Microsoft Entra roles"
     url: "https://learn.microsoft.com/entra/identity/role-based-access-control/manage-roles-portal"
     kind: "learn"
 videos: []
@@ -78,7 +78,7 @@ controls:
       kind: "graph"
       call: "POST /v1.0/roleManagement/directory/roleAssignments"
       docs: "https://learn.microsoft.com/entra/identity/role-based-access-control/manage-roles-portal"
-    note: "Needs at least Privileged Role Administrator. The request body names the role definition and the principal."
+    note: "Needs at least Privileged Role Administrator. The request body sets roleDefinitionId and principalId, with directoryScopeId set to / for tenant scope."
 confidence: "medium"
 created: "2026-12-03"
 updated: "2026-12-03"
@@ -88,19 +88,23 @@ changes:
     note: "New briefing: planned custom user mapping for the Viva Learning SuccessFactors integration, today's employeeID rule, licensing and who can configure it."
   - date: "2026-12-03"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 0 of 45 statements contradicted, 2 unconfirmed; taken offline until corrected"
-version: 1
+  - date: "2026-12-03"
+    note: "Corrected: the summary, Why it matters and Scope no longer say only learner record sync tenants are affected; the data exposure bullet now gives Learn's duplicate employeeId warning; the Graph role assignment note names the request body properties."
+  - date: "2026-12-03"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 47 statements not yet confirmed"
+version: 2
 verification:
-  status: "held"
+  status: "verified-with-gaps"
   date: "2026-12-03"
-  version: 1
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 45
-  confirmed: 43
-  unconfirmed: 2
+  claims: 47
+  confirmed: 47
+  unconfirmed: 0
   contradicted: 0
-  attempts: 1
-  hash: "7db9dba7d82dd407680296b328aaba19"
+  attempts: 0
+  hash: "5f7e03504356d7a7679224f7dcb8b2b1"
 ---
 
 ## What's changing
@@ -115,12 +119,12 @@ The roadmap item is **In development**, with a preview date of September CY2025 
 
 The fixed employeeID rule forces organisations to populate a unique employeeID in Microsoft Entra ID, which Learn says needs inbound user provisioning from SuccessFactors or an equivalent sync. Choosing the attributes could let tenants whose identifiers live elsewhere sync learner records without reshaping Entra ID. The flip side is that the mapping decides whose training records each person sees: Learn already warns that duplicate employeeId values can map a learner record to the wrong user, and a freely chosen attribute widens the room for that mistake.
 
-Microsoft has not stated whether existing integrations keep the employeeID rule if nobody touches the new fields; no source says existing behaviour changes. Tenants not using SuccessFactors learner record sync are not affected.
+Microsoft has not stated whether existing integrations keep the employeeID rule if nobody touches the new fields; no source says existing behaviour changes.
 
 ## Risk assessment
 
 **Data exposure**
-- A mapping attribute that is empty or shared by several Entra accounts can attach one learner's assignments and completions to another account. Learn documents this for duplicate employeeId values.
+- Duplicate employeeId values in Microsoft Entra ID can map a SuccessFactors learner record to the wrong user, according to Learn.
 - Learn states that LMS user information is used only for user mapping and does not remain in storage.
 
 **Security & identity**
@@ -141,7 +145,7 @@ Microsoft has not stated whether existing integrations keep the employeeID rule 
 
 ## Scope
 
-- **Who:** tenants that have added SAP SuccessFactors as a provider in Viva Learning and enabled learner record sync. Learn states learning management systems are not enabled by default.
+- **Who:** Tenants integrating SAP SuccessFactors with Viva Learning should review fit; Microsoft has not detailed the new mapping option's scope. Learn states learning management systems are not enabled by default.
 - **Roles:** the set-up page lists Microsoft Teams admin, Microsoft 365 global admin or SharePoint admin (to configure SharePoint as a learning content source), and Knowledge admin for setting up learning content sources; SuccessFactors-side work needs Learning Administration access in SAP SuccessFactors.
 - **Clouds:** Worldwide (Standard Multi-Tenant) only, as the record lists.
 - **Platforms:** Desktop and Web.
@@ -172,7 +176,7 @@ Microsoft has not stated whether existing integrations keep the employeeID rule 
 <tbody>
 <tr><td data-label="Control"><strong>Which SuccessFactors and Microsoft Entra attributes link learner records to accounts</strong><br><small>Tenant</small><br><small class="controls__note">The roadmap places this in the LMS setup form; Learn documents only the fixed PERSON_ID_EXTERNAL to employeeID match at the time of writing (December 2026).</small></td><td data-label="Admin UI"><em class="controls__gap">Not yet documented</em></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
 <tr><td data-label="Control"><strong>SuccessFactors provider configuration in Viva Learning (edit settings, sync status, logs)</strong><br><small>Tenant</small><br><small class="controls__note">Configured in the Viva Learning app's Admin tab. The Graph learningProvider resource has no SFTP, PGP or user mapping properties.</small></td><td data-label="Admin UI"><strong>Viva Learning (app in Teams or on the web)</strong><br>Admin › Manage Providers › SuccessFactors Provider <a href="https://learn.microsoft.com/viva/learning/successfactors-integration-add-as-content-source" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
-<tr><td data-label="Control"><strong>Who manages Viva Learning content sources (Knowledge Administrator role)</strong><br><small>Tenant</small><br><small class="controls__note">Needs at least Privileged Role Administrator. The request body names the role definition and the principal.</small></td><td data-label="Admin UI"><strong>Microsoft Entra admin center</strong><br>Identity › Roles &amp; admins › role › Add assignments <a href="https://learn.microsoft.com/entra/identity/role-based-access-control/manage-roles-portal" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>Microsoft Graph</strong><br><code>POST /v1.0/roleManagement/directory/roleAssignments</code> <a href="https://learn.microsoft.com/entra/identity/role-based-access-control/manage-roles-portal" rel="noopener" class="controls__docs">Learn</a></td></tr>
+<tr><td data-label="Control"><strong>Who manages Viva Learning content sources (Knowledge Administrator role)</strong><br><small>Tenant</small><br><small class="controls__note">Needs at least Privileged Role Administrator. The request body sets roleDefinitionId and principalId, with directoryScopeId set to / for tenant scope.</small></td><td data-label="Admin UI"><strong>Microsoft Entra admin center</strong><br>Identity › Roles &amp; admins › role › Add assignments <a href="https://learn.microsoft.com/entra/identity/role-based-access-control/manage-roles-portal" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>Microsoft Graph</strong><br><code>POST /v1.0/roleManagement/directory/roleAssignments</code> <a href="https://learn.microsoft.com/entra/identity/role-based-access-control/manage-roles-portal" rel="noopener" class="controls__docs">Learn</a></td></tr>
 </tbody>
 </table>
 
@@ -192,12 +196,8 @@ cost: Low. The SuccessFactors integration already needs a Viva Learning or Viva 
 impact: Low. Viva Learning and SuccessFactors administrators set it. Learners notice only if their assigned and completed courses start or stop appearing because the mapping changed.
 -->
 
-<!-- verifier-findings (2026-12-03, held; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-03, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, blocker] summary; Why it matters: last sentence; Scope: Who / applicability: Only tenants using SuccessFactors learner record sync are affected. | Found: Searched: "Viva Learning" "SuccessFactors" "custom user mapping" "permissions"; read roadmap, learner sync and Manage permissions for SAP SuccessFactors. The roadmap states no such exclusion; catalog permissions also use user mapping. | Fix: Replace the summary's 'Only tenants that sync SuccessFactors learner records are affected' with 'Review this if you integrate SuccessFactors with Viva Learning.' Remove 'Tenants not using SuccessFactors learner record sync are not affected.' Replace Scope's Who sentence with 'Tenants integrating SAP SuccessFactors with Viva Learning should review fit; Microsoft has not detailed the new mapping option's scope.'
-- [unsupported, major] Risk assessment: Data exposure, first bullet / behaviour: An empty mapping attribute can attach one learner's assignments and completions to another account. | Found: Searched: "Viva Learning" "SuccessFactors" "mapping" "empty"; read Enable Learner Record Sync and SuccessFactors onboarding. Learn describes wrong-user matches for duplicate employeeId values, not the matching behavior of empty attributes. | Fix: Replace the first Data exposure bullet with 'Duplicate employeeId values in Microsoft Entra ID can map a SuccessFactors learner record to the wrong user, according to Learn.' Keep the advice to check attribute population, but do not assert undocumented empty-value matching behavior.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Risk assessment: Autonomy & actions / behaviour: Existing SuccessFactors synchronization runs twice a day. | Found: Synchronization occurs twice a day. Sync status and error logs can be reviewed on the dashboard. | Fix: Replace the parenthetical 'twice a day for SuccessFactors' with 'the SuccessFactors setup page says twice a day, while the general LMS page describes a refresh every 24 hours'. Keep both cited sources: https://learn.microsoft.com/viva/learning/successfactors-integration-add-as-content-source and https://learn.microsoft.com/viva/learning/configure-lms. | Source: https://learn.microsoft.com/viva/learning/successfactors-integration-add-as-content-source
-- [supported, minor] controls[2].api; controls[2].note; Governance controls table / command: POST /v1.0/roleManagement/directory/roleAssignments assigns an Entra role, with the principal and role definition in the request body. | Found: POST https://graph.microsoft.com/v1.0/roleManagement/directory/roleAssignments {"@odata.type":"#microsoft.graph.unifiedRoleAssignment","principalId":"<Object ID of user or group>","roleDefinitionId":"<ID of role definition>","directoryScopeId":"/"} | Fix: Keep the call unchanged. Replace the note's second sentence with 'The request body sets roleDefinitionId and principalId, with directoryScopeId set to / for tenant scope.' Apply the same note in the rendered table. | Source: https://learn.microsoft.com/entra/identity/role-based-access-control/manage-roles-portal
+- [supported, minor] Risk assessment: Autonomy & actions / behaviour: SuccessFactors synchronization already runs on a schedule, twice a day. | Found: Synchronization occurs twice a day. Sync status and error logs can be reviewed on the dashboard. | Fix: Replace the schedule sentence with: 'The SuccessFactors-specific setup page says synchronization occurs twice a day; the general LMS page describes a refresh every 24 hours.' Both sources are already cited: https://learn.microsoft.com/viva/learning/successfactors-integration-add-as-content-source and https://learn.microsoft.com/viva/learning/configure-lms. | Source: https://learn.microsoft.com/viva/learning/successfactors-integration-add-as-content-source
 -->

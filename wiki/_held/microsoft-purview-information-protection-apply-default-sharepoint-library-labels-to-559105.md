@@ -116,18 +116,20 @@ changes:
     note: "Corrected after the independent check: the GCC item's target is January CY2027, the licensing statement now follows Learn's licensing matrix wording, and the Before rollout list points to Scope and Risk assessment."
   - date: "2026-11-24"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 96 statements not yet confirmed"
+  - date: "2026-12-03"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 87 statements contradicted, 0 unconfirmed; taken offline until corrected"
 version: 4
 verification:
-  status: "verified-with-gaps"
-  date: "2026-11-24"
+  status: "held"
+  date: "2026-12-03"
   version: 4
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 96
-  confirmed: 96
+  claims: 87
+  confirmed: 86
   unconfirmed: 0
-  contradicted: 0
-  attempts: 0
+  contradicted: 1
+  attempts: 1
   hash: "10c52cea3ee085e25d30731bcd5716ac"
 ---
 
@@ -232,8 +234,11 @@ cost: Low. For service-side auto-labeling, Learn points to the Client and servic
 impact: Low. Microsoft's notice says users are affected only if administrators enable and configure the policy; the people who notice are Purview and SharePoint administrators, then owners of the labelled libraries.
 -->
 
-<!-- verifier-findings (2026-11-24, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-03, held; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [contradicted, blocker] What's changing / government-cloud item / record: The government-cloud item 575283 has a target of January CY2027. | Found: "id": 575283, "targetDate": "December CY2026", "modified": "2026-11-26T00:16:54" | Fix: Replace 'target January CY2027' with 'target December CY2026' in What's changing, matching the current raw/roadmap/items/575283.json record.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[0].ui; Governance controls / admin-path: The Purview path Solutions > Information Protection > Policies > Auto-labeling policies > + Create auto-labeling policy leads into creation and site selection. | Found: Sign in to the Microsoft Purview portal > **Solutions** > **Information Protection** > **Policies** > **Auto-labeling policies**. Select **+ Create auto-labeling policy**. | Fix: Narrow controls[0].governs to 'Opening the auto-labeling policy creation wizard' in front matter and the rendered table. Keep the documented path and existing note: the path ends at wizard entry, while the note correctly explains the subtype and specific-site choices. | Source: https://learn.microsoft.com/purview/apply-sensitivity-label-automatically
+- [supported, minor] What's changing; Scope / Clouds and platform / record: Roadmap item 575283 tracks the same feature for GCC, GCC High and DoD. | Found: "id": 575283, "title": "Microsoft Purview: Information Protection - Apply default SharePoint library labels to data at rest", "clouds": ["GCC", "GCC High", "DoD"] | Fix: Add https://www.microsoft.com/microsoft-365/roadmap?id=575283 to sources for the government-cloud record facts; the linked wiki briefing is not primary evidence.
+- [supported, minor] controls[0].ui; Governance controls / admin-path: Purview's Solutions > Information Protection > Policies > Auto-labeling policies > + Create auto-labeling policy opens the creation wizard used for this policy. | Found: **Solutions** > **Information Protection** > **Policies** > **Auto-labeling policies**. ... Select **+ Create auto-labeling policy**. | Fix: Change controls[0].governs and the matching rendered table label to 'Opening the auto-labeling policy creation wizard'. Keep its documented path and note: the path stops at wizard entry, while the note explains the subsequent subtype and site choices. | Source: https://learn.microsoft.com/purview/apply-sensitivity-label-automatically
 -->
