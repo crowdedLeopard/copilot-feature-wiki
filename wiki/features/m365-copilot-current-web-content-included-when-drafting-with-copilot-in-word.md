@@ -43,6 +43,9 @@ sources:
   - title: "Craft content with Copilot in Microsoft Word"
     url: "https://learn.microsoft.com/training/modules/draft-impactful-documents-using-ai/2-get-started-word-copilot"
     kind: "learn"
+  - title: "Whether Microsoft Copilot can use Bing web search, for all users or chosen groups (Microsoft 365 Apps admin center)"
+    url: "https://learn.microsoft.com/copilot/plan/manage-public-web-access#controls-available-to-manage-web-search"
+    kind: "learn"
   - title: "Whether Microsoft Copilot can use Bing web search, for all users or chosen groups (Microsoft Graph)"
     url: "https://learn.microsoft.com/graph/api/configurationmanagement-post-configurationmonitors?view=graph-rest-beta&preserve-view=true"
     kind: "learn"
@@ -54,7 +57,7 @@ controls:
     ui:
       surface: "Microsoft 365 Apps admin center"
       path: "Customization > Policy Management > Create > Choose the scope > Configure Settings > Allow web search in Copilot"
-      docs: "https://learn.microsoft.com/microsoft-365-apps/admin-center/overview-cloud-policy"
+      docs: "https://learn.microsoft.com/copilot/plan/manage-public-web-access#controls-available-to-manage-web-search"
     api:
       kind: "graph"
       call: "POST /beta/admin/configurationManagement/configurationMonitors"
@@ -78,19 +81,23 @@ changes:
     note: "Corrected the Cloud Policy path to start from Create, removed the audit and eDiscovery checklist step, reworded the impact rationale and cited the Word drafting training page."
   - date: "2026-12-03"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 0 of 57 statements contradicted, 1 unconfirmed; taken offline until corrected"
-version: 2
+  - date: "2026-12-03"
+    note: "Pointed the Admin UI link for Allow web search in Copilot to the web search page section that documents the setting; the Cloud Policy overview stays a source for the route into policy creation."
+  - date: "2026-12-03"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 56 statements not yet confirmed"
+version: 3
 verification:
-  status: "held"
+  status: "verified-with-gaps"
   date: "2026-12-03"
-  version: 2
+  version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 57
+  claims: 56
   confirmed: 56
-  unconfirmed: 1
+  unconfirmed: 0
   contradicted: 0
-  attempts: 2
-  hash: "e8bbdc5a3da556684ed5d199d2ce0c9d"
+  attempts: 0
+  hash: "44b7adf47edd50a6f8b433bd2e1e0bc2"
 ---
 
 ## What's changing
@@ -160,7 +167,7 @@ Microsoft has not stated what happens on arrival. For web search generally, the 
 <table class="controls">
 <thead><tr><th>Control</th><th>Admin UI</th><th>API and automation</th></tr></thead>
 <tbody>
-<tr><td data-label="Control"><strong>Whether Microsoft Copilot can use Bing web search, for all users or chosen groups</strong><br><small>Group</small><br><small class="controls__note">Policy named for Microsoft Copilot and Copilot Chat, not Draft with Copilot. API is preview: mode applyOnce with the microsoft.copilot.allowwebsearch resource, tenant-level only; AI Administrator signs in.</small></td><td data-label="Admin UI"><strong>Microsoft 365 Apps admin center</strong><br>Customization › Policy Management › Create › Choose the scope › Configure Settings › Allow web search in Copilot <a href="https://learn.microsoft.com/microsoft-365-apps/admin-center/overview-cloud-policy" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>Microsoft Graph</strong><br><code>POST /beta/admin/configurationManagement/configurationMonitors</code> <a href="https://learn.microsoft.com/graph/api/configurationmanagement-post-configurationmonitors?view=graph-rest-beta&amp;preserve-view=true" rel="noopener" class="controls__docs">Learn</a></td></tr>
+<tr><td data-label="Control"><strong>Whether Microsoft Copilot can use Bing web search, for all users or chosen groups</strong><br><small>Group</small><br><small class="controls__note">Policy named for Microsoft Copilot and Copilot Chat, not Draft with Copilot. API is preview: mode applyOnce with the microsoft.copilot.allowwebsearch resource, tenant-level only; AI Administrator signs in.</small></td><td data-label="Admin UI"><strong>Microsoft 365 Apps admin center</strong><br>Customization › Policy Management › Create › Choose the scope › Configure Settings › Allow web search in Copilot <a href="https://learn.microsoft.com/copilot/plan/manage-public-web-access#controls-available-to-manage-web-search" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>Microsoft Graph</strong><br><code>POST /beta/admin/configurationManagement/configurationMonitors</code> <a href="https://learn.microsoft.com/graph/api/configurationmanagement-post-configurationmonitors?view=graph-rest-beta&amp;preserve-view=true" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>A setting for web content in Draft with Copilot separately from other Copilot web search</strong><br><small>Tenant</small><br><small class="controls__note">Microsoft Learn documents no drafting-specific setting at the time of writing (December 2026).</small></td><td data-label="Admin UI"><em class="controls__gap">Not yet documented</em></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
 </tbody>
 </table>
@@ -181,10 +188,8 @@ cost: Low. Microsoft lists drafting in Word under Microsoft 365 Copilot (Basic),
 impact: Medium. People who draft with Copilot in Word for the web notice it: Microsoft plans for drafts to include information from Bing search.
 -->
 
-<!-- verifier-findings (2026-12-03, held; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-03, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, blocker] controls[0].ui.docs; Governance controls table: Admin UI Learn link / admin-path: The UI documentation link documents the control-specific end of the route, Allow web search in Copilot. | Found: Searched: "Allow web search in Copilot" "Configure Settings". Read overview-cloud-policy in full: it gives generic policy creation, not the named setting. Read manage-public-web-access: it names the setting and links to Cloud Policy. | Fix: Set controls[0].ui.docs and the corresponding rendered Admin UI Learn link to https://learn.microsoft.com/copilot/plan/manage-public-web-access#controls-available-to-manage-web-search. Keep overview-cloud-policy in sources for the route into policy creation; do not change the path.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[0].api; controls[0].note; Governance controls table / command: POST /beta/admin/configurationManagement/configurationMonitors can apply the microsoft.copilot.allowwebsearch baseline using mode applyOnce. | Found: POST https://graph.microsoft.com/beta/admin/configurationManagement/configurationMonitors ... mode ... monitorOnly, applyOnce ... An active applyOnce monitor runs in the background on behalf of the signed-in administrator and then becomes inactive. | Fix: Keep the call unchanged. Add to controls[0].note and the rendered note: 'In baseline.resources, set resourceType to microsoft.copilot.allowwebsearch and properties.value to "0" to enable web search, "1" to disable it, or "2" to disable it in Work mode only.' These values are documented at https://learn.microsoft.com/graph/utcm-copilot-resources#allowwebsearch-resource-type. | Source: https://learn.microsoft.com/graph/api/configurationmanagement-post-configurationmonitors?view=graph-rest-beta&preserve-view=true
+- [supported, minor] controls[0].api; controls[0].note; Governance controls table / command: POST /beta/admin/configurationManagement/configurationMonitors can apply the web-search policy using applyOnce and the microsoft.copilot.allowwebsearch resource. | Found: POST /admin/configurationManagement/configurationMonitors mode | monitorMode | The monitor mode. The possible values are: monitorOnly, applyOnce, unknownFutureValue. Optional; defaults to monitorOnly. | Fix: Keep the call unchanged. Add to controls[0].note and the rendered note: "The baseline resource sets properties.value: '0' enables web search in both services, '1' disables it in both, and '2' disables it in Microsoft Copilot Work mode only." The property and values are documented at https://learn.microsoft.com/graph/utcm-copilot-resources#allowwebsearch-resource-type. | Source: https://learn.microsoft.com/graph/api/configurationmanagement-post-configurationmonitors?view=graph-rest-beta&preserve-view=true
 -->

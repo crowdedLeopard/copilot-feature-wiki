@@ -71,15 +71,17 @@ changes:
     note: "New briefing: DLP event data planned for Graph security alerts, with the app permission controls that decide who can read it."
   - date: "2026-11-26"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 54 statements not yet confirmed"
+  - date: "2026-12-03"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 61 statements not yet confirmed"
 version: 1
 verification:
   status: "verified-with-gaps"
-  date: "2026-11-26"
+  date: "2026-12-03"
   version: 1
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 54
-  confirmed: 54
+  claims: 61
+  confirmed: 61
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -173,10 +175,10 @@ cost: Low. The only cost the sources show is admin and integration time; Microso
 impact: Low. Only security teams and owners of SIEM, automation and reporting integrations that call the Graph security API notice; end users see nothing.
 -->
 
-<!-- verifier-findings (2026-11-26, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-03, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[0].note; Why it matters; Risk assessment; Governance controls; rationale: risk / applicability: SecurityAlert.Read.All grants access across security alert sources rather than being limited to DLP alerts. | Found: Allows the app to read all security alerts, without a signed-in user. ... Allows the app to read all security alerts, on behalf of the signed-in user. | Fix: Add https://learn.microsoft.com/graph/permissions-reference#securityalertreadall to sources for the statement that alert-read access covers all security alerts rather than DLP alone. | Source: https://learn.microsoft.com/graph/permissions-reference#securityalertreadall
-- [supported, minor] controls[0].governs; Governance controls / applicability: The Graph alerts API includes Microsoft Purview DLP alerts, so its application-permission grants govern access to those alerts. | Found: Alerts from the following security providers are available via these rich alerts and incidents: ... Microsoft Purview Data Loss Prevention | Fix: Add https://learn.microsoft.com/graph/api/resources/security-api-overview?view=graph-rest-1.0#alerts to sources for DLP's inclusion among providers of Graph alerts. | Source: https://learn.microsoft.com/graph/api/resources/security-api-overview?view=graph-rest-1.0#alerts
-- [supported, minor] Scope: Who; Governance guidance: At rollout / command: GET /security/alerts_v2 is the operation used to list Graph security alerts. | Found: GET /security/alerts_v2 ... GET https://graph.microsoft.com/v1.0/security/alerts_v2 | Fix: Replace the two occurrences of GET /security/alerts_v2 with GET /v1.0/security/alerts_v2 to give the documented version explicitly. This versions the existing read operation, not a claim that the enrichment itself is documented in v1.0. | Source: https://learn.microsoft.com/graph/api/security-list-alerts_v2?view=graph-rest-1.0
+- [supported, minor] controls[0].note; Why it matters; Risk assessment; Governance controls; rationale: risk / applicability: SecurityAlert.Read.All permits reading all security alerts, not just DLP alerts. | Found: Allows the app to read all security alerts, without a signed-in user. | Allows the app to read all security alerts, on behalf of the signed-in user. | Fix: Add https://learn.microsoft.com/graph/permissions-reference#securityalertreadall to sources for the scope of SecurityAlert.Read.All. | Source: https://learn.microsoft.com/graph/permissions-reference#securityalertreadall
+- [supported, minor] controls[0].governs; Governance controls / applicability: Microsoft Purview DLP is a provider of Graph security alerts, so alert-read permission grants govern access to its Graph alerts. | Found: Alerts from the following security providers are available via these rich alerts and incidents: ... Microsoft Purview Data Loss Prevention | Fix: Add https://learn.microsoft.com/graph/api/resources/security-api-overview?view=graph-rest-1.0#alerts to sources for DLP's inclusion among Graph security alert providers. | Source: https://learn.microsoft.com/graph/api/resources/security-api-overview?view=graph-rest-1.0#alerts
+- [supported, minor] Scope: Who; Governance guidance: At rollout / command: GET /security/alerts_v2 is the documented operation to list Graph security alerts. | Found: GET /security/alerts_v2 ... GET https://graph.microsoft.com/v1.0/security/alerts_v2 | Fix: Replace both occurrences of GET /security/alerts_v2 with GET /v1.0/security/alerts_v2. This explicitly versions the documented read operation without asserting that the enrichment is documented for v1.0. | Source: https://learn.microsoft.com/graph/api/security-list-alerts_v2?view=graph-rest-1.0
 -->

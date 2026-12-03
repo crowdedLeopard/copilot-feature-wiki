@@ -64,15 +64,17 @@ changes:
     note: "Correction: removed the claim that rollout mechanics are not stated, recorded the general Microsoft Copilot licence statement, and trimmed the impact rationale."
   - date: "2026-11-25"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 38 statements not yet confirmed"
+  - date: "2026-12-03"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 39 statements not yet confirmed"
 version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-11-25"
+  date: "2026-12-03"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 38
-  confirmed: 37
+  claims: 39
+  confirmed: 38
   unconfirmed: 0
   contradicted: 1
   attempts: 0
@@ -162,9 +164,9 @@ cost: Low. The only cost the sources show is admin and user time; a licence or m
 impact: Medium. People who build lists notice it: Copilot users get a prompt-driven way to start a Microsoft List.
 -->
 
-<!-- verifier-findings (2026-11-25, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-03, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[0].ui; Governance guidance: Before rollout; rendered controls table / admin-path: The documented blocking route is Microsoft 365 admin center > Agents > All agents > agent > Block. | Found: Select Agents > All agents. In the All agents page, select an agent from the list of agents. In the agent details pane that opens, immediately under the agent's name, select Block or Unblock. | Fix: The cited action page supports the printed route, but https://learn.microsoft.com/microsoft-agent-365/admin/agent-registry-overview explicitly includes Registry. Cite that page and use 'Agents > All agents > Registry > agent > Block'; include Registry in the Before rollout inventory-check route too. | Source: https://learn.microsoft.com/microsoft-agent-365/admin/agent-actions
-- [contradicted, minor] Governance guidance: Before rollout and After rollout / consistency: The checklist's checks of list access permissions have corresponding governance-control rows. | Found: Before rollout: "record which site each list lands on and who can open it." After rollout: "Review the lists the pilot group created for column quality and permissions." The sole control row covers blocking or unblocking an agent. | Fix: The Before rollout check of who can open each list and the After rollout review of list permissions have no corresponding controls-table row; identify these as the checklist-to-table coverage gap.
+- [supported, minor] controls[0].ui; Governance guidance: Before rollout; Governance controls / admin-path: The documented blocking route is Microsoft 365 admin center > Agents > All agents > agent > Block. | Found: Select **Agents** > **All agents**. 3. In the **All agents** page, select an agent from the list of agents. 4. In the agent details pane that opens, immediately under the agent's name, select **Block** or **Unblock**. | Fix: The cited action page supports the printed route, but https://learn.microsoft.com/microsoft-agent-365/admin/agent-registry-overview explicitly includes Registry. Add that source and use 'Agents > All agents > Registry > agent > Block' in controls[0].ui and the rendered table. Use 'Microsoft 365 admin center > Agents > All agents > Registry' for the Before rollout inventory check. | Source: https://learn.microsoft.com/microsoft-agent-365/admin/agent-actions
+- [contradicted, minor] Governance guidance: Before rollout and After rollout / consistency: The checklist's checks of list access permissions have corresponding governance-control rows. | Found: Before rollout: "record which site each list lands on and who can open it." After rollout: "Review the lists the pilot group created for column quality and permissions." The sole control row covers blocking or unblocking an agent. | Fix: The Before rollout check of who can open each list and the After rollout review of list permissions have no corresponding controls-table row. Remove 'and who can open it' from the first Before rollout bullet and 'and permissions' from the first After rollout bullet to resolve this coverage gap without adding a control row.
 -->

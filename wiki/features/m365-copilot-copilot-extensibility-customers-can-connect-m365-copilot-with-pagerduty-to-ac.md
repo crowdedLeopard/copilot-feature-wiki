@@ -118,15 +118,17 @@ changes:
     note: "Corrected after verification: replaced the unsupported statement about Graph deletion scope with the documented permissions, attributed PagerDuty OAuth setup to the Schedules deployment guide, and trimmed checklist items with no matching control."
   - date: "2026-11-29"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 94 statements confirmed"
+  - date: "2026-12-03"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 88 statements confirmed"
 version: 3
 verification:
   status: "verified"
-  date: "2026-11-29"
+  date: "2026-12-03"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 94
-  confirmed: 94
+  claims: 88
+  confirmed: 88
   unconfirmed: 0
   contradicted: 0
   attempts: 0

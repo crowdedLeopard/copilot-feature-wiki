@@ -115,15 +115,17 @@ changes:
     note: "Corrected the Graph role requirement for assigning Insights Analyst, completed the two Power Platform setting paths, removed an unsupported autonomy claim and two checklist items without table rows, and changed action to prepare."
   - date: "2026-11-25"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 75 statements not yet confirmed"
+  - date: "2026-12-03"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 88 statements not yet confirmed"
 version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-11-25"
+  date: "2026-12-03"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 75
-  confirmed: 75
+  claims: 88
+  confirmed: 88
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -223,7 +225,7 @@ cost: Low. Microsoft Copilot plans include Viva Insights advanced analysis; the 
 impact: Low. Insights Analysts and the agent makers they report to notice; end users see nothing new.
 -->
 
-<!-- verifier-findings (2026-11-25, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-03, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
 - [supported, minor] What's changing: Maker-led inputs / behaviour: Makers configure savings inputs in Copilot Studio. | Found: In Copilot Studio, you can calculate how much time or money an agent saves compared to other methods. | Fix: Add https://learn.microsoft.com/microsoft-copilot-studio/analytics-cost-savings to sources for the statement that maker-led savings inputs are set in Copilot Studio. | Source: https://learn.microsoft.com/microsoft-copilot-studio/analytics-cost-savings

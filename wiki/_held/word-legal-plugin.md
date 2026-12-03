@@ -9,7 +9,7 @@ status: "in-development"
 releasePhase: ["General Availability","Preview"]
 clouds: ["GCC"]
 platforms: ["Desktop"]
-targetDate: "December CY2026"
+targetDate: "January CY2027"
 previewDate: "April CY2026"
 risk: "medium"
 cost: "low"
@@ -35,7 +35,7 @@ sources:
     url: "https://www.microsoft.com/microsoft-365/roadmap?id=571885"
     kind: "roadmap"
 videos: []
-related: ["cloud-policy","word-copilot-edit-mode-is-available-to-users-in-office-365-gcc","m365-copilot-copilot-can-edit-your-document-by-default-in-word","m365-copilot-copilot-cowork-for-government-clouds"]
+related: ["cloud-policy","word-copilot-edit-mode-is-available-to-users-in-office-365-gcc","m365-copilot-copilot-can-edit-your-document-by-default-in-word"]
 controls:
   - governs: "Whether the legal plugin is available in Copilot in Word desktop, per user group"
     scope: "group"
@@ -47,8 +47,8 @@ controls:
     note: "Select the policy named \"Legal Skills in M365 Copilot in Word\" (named on the Manage Copilot for legal page). Applies when the Office app restarts. Does not govern the Cowork legal plugin."
 confidence: "medium"
 created: "2026-11-22"
-updated: "2026-11-22"
-roadmapModified: "2026-11-17T18:36:41"
+updated: "2026-12-03"
+roadmapModified: "2026-12-02T23:58:27"
 changes:
   - date: "2026-11-22"
     note: "First briefing: roadmap item 571885 plus the Learn page on managing Copilot for legal, which gives the default and the Cloud Policy setting."
@@ -60,19 +60,23 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 50 statements not yet confirmed"
   - date: "2026-11-29"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 51 statements not yet confirmed"
-version: 2
+  - date: "2026-12-03"
+    note: "Correction: removed the After rollout step to check the Purview audit log, which had no matching control row; general availability target updated to January CY2027 to match the roadmap record."
+  - date: "2026-12-03"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 0 of 43 statements contradicted, 1 unconfirmed; taken offline until corrected"
+version: 3
 verification:
-  status: "verified-with-gaps"
-  date: "2026-11-29"
-  version: 2
+  status: "held"
+  date: "2026-12-03"
+  version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 51
-  confirmed: 50
-  unconfirmed: 0
-  contradicted: 1
-  attempts: 0
-  hash: "17b1dabe914acaed1d14560a026b558e"
+  claims: 43
+  confirmed: 42
+  unconfirmed: 1
+  contradicted: 0
+  attempts: 1
+  hash: "d857b218abc5fc77e972564c40370664"
 ---
 
 ## What's changing
@@ -81,7 +85,7 @@ Microsoft is adding a legal plugin to Copilot in Word. The roadmap item describe
 
 Microsoft Learn describes the plugin in "Manage Copilot for legal". It says Microsoft offers a set of legal plugins so that Copilot can help legal professionals understand, summarise, draft, redline and review legal documents. Within Word desktop, Learn says the legal plugin is enabled for all Microsoft 365 Copilot commercial subscribers by default, and that Copilot can then use legal skills to complete legal tasks in Word. The same page describes a separate legal plugin for Copilot Cowork, which is managed in a different admin centre and is not covered by this briefing.
 
-The roadmap item is In development, with a preview target of April CY2026 and a general availability target of December CY2026. Learn describes the plugin as enabled today, without dates, so the two sources differ on timing. The roadmap dates are targets, and a tenant's own rollout timing is not stated on either source.
+The roadmap item is In development, with a preview target of April CY2026 and a general availability target of January CY2027. Learn describes the plugin as enabled today, without dates, so the two sources differ on timing. The roadmap dates are targets, and a tenant's own rollout timing is not stated on either source.
 
 ## Why it matters
 
@@ -105,7 +109,7 @@ The wiki's view is that legal documents (contracts, policies, correspondence) ar
 
 **Change & support**
 - Cloud Policy settings take effect when the Office app is restarted after the device has retrieved the applicable settings. Retrieval follows the service's check-in interval, so the next restart alone does not guarantee that a newly changed policy has arrived.
-- Expect questions from legal teams about when skills appear, because the roadmap targets preview in April CY2026 and general availability in December CY2026 while Learn already describes the plugin as enabled.
+- Expect questions from legal teams about when skills appear, because the roadmap targets preview in April CY2026 and general availability in January CY2027 while Learn already describes the plugin as enabled.
 
 ## Cost and licensing
 
@@ -121,7 +125,7 @@ The wiki's view is that legal documents (contracts, policies, correspondence) ar
 
 **Roles.** The Cloud Policy overview lists Office Apps Administrator (recommended), Security Administrator and Global Administrator as built-in roles that can manage the service.
 
-**Rollout.** The roadmap item is In development, with preview targeted for April CY2026 and general availability for December CY2026. For government customers (GCC, GCC High and DoD), the Cloud Policy overview gives Version 2402 as the minimum Office client version for policies delivered to Microsoft 365 Apps on Windows.
+**Rollout.** The roadmap item is In development, with preview targeted for April CY2026 and general availability for January CY2027. For government customers (GCC, GCC High and DoD), the Cloud Policy overview gives Version 2402 as the minimum Office client version for policies delivered to Microsoft 365 Apps on Windows.
 
 **Not covered.** The legal plugin for Copilot Cowork is a separate plugin that users add in Cowork and that admins govern from the Agent Tools page of the Microsoft 365 admin center.
 
@@ -139,7 +143,6 @@ The wiki's view is that legal documents (contracts, policies, correspondence) ar
 - Test one non-sensitive and one labelled legal document in the pilot group to see how the plugin behaves with your sensitivity labels.
 
 ### After rollout
-- Check the Microsoft Purview audit log for changes to the policy configuration, if auditing is enabled.
 - Review the Learn page and Message center for GCC wording and for any price or meter for the plugin.
 - Gather feedback from legal users on accuracy and on any need for a narrower group.
 
@@ -164,7 +167,7 @@ The control does not govern the Cowork legal plugin, which is managed from the A
 - Will a price, credit rate or separate licence be published for the plugin? "Manage Copilot for legal" names none at the time of writing.
 - Which data does the plugin read beyond the open document, and is that covered by existing sensitivity labels and Purview policies?
 - Is there any API or script for the "Legal Skills in M365 Copilot in Word" policy, or only the admin centre?
-- How do the roadmap's April CY2026 preview and December CY2026 general availability targets relate to Learn's description of the plugin as already enabled?
+- How do the roadmap's April CY2026 preview and January CY2027 general availability targets relate to Learn's description of the plugin as already enabled?
 
 <!-- rationale
 risk: Medium. Learn says the legal plugin is enabled by default in Word desktop for Microsoft 365 Copilot commercial subscribers, and a policy in the Microsoft 365 Apps admin center can restrict it.
@@ -172,8 +175,8 @@ cost: Low. Learn names no separate licence or meter for the plugin; the cost sho
 impact: Medium. People who work on legal documents in Word desktop notice it first; Learn says the plugin is enabled by default for Microsoft 365 Copilot commercial subscribers.
 -->
 
-<!-- verifier-findings (2026-11-29, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-03, held; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [contradicted, minor] Governance guidance: After rollout; Governance controls: table / consistency: The governance checklist asks administrators to check the Purview audit log, but no audit control appears in the controls table. | Found: Check the Microsoft Purview audit log for changes to the policy configuration, if auditing is enabled. | Whether the legal plugin is available in Copilot in Word desktop, per user group | Fix: Remove the After rollout bullet 'Check the Microsoft Purview audit log for changes to the policy configuration, if auditing is enabled.' Retain the supported audit-support statement in Governance controls; do not add a controls-table row.
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [unsupported, blocker] controls[0].ui; Governance controls: Admin UI / admin-path: The UI reference documents the printed route through Customization, Policy Management, Create and Configure Settings to Legal Skills in M365 Copilot in Word. | Found: Searched: "Legal Skills in M365 Copilot in Word" Cloud Policy API PowerShell Microsoft Graph. Read overview-cloud-policy and manage-copilot-for-legal. The overview gives the wizard; only the legal page names its final policy. | Fix: Set controls[0].ui.docs, and the matching rendered table Learn link, to https://learn.microsoft.com/microsoft-365/admin/manage/manage-copilot-for-legal?view=o365-worldwide, which documents the legal policy. Keep the existing path and retain the Cloud Policy overview in sources for the wizard steps.
 -->

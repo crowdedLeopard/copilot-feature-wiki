@@ -3,39 +3,33 @@
   "kind": "concept",
   "roadmapId": null,
   "title": "Intune settings catalog: how are individual device settings built into a policy and assigned?",
-  "status": "held",
+  "status": "verified-with-gaps",
   "date": "2026-12-03",
-  "version": 1,
+  "version": 2,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
-  "attempts": 1,
+  "attempts": 0,
   "standard": "8d9ea11d6387",
   "writerStandard": "09a7e0bf2292",
-  "verifierVerdict": "hold",
+  "verifierVerdict": "pass",
   "notes": [],
-  "hold": {
-    "reason": "failed",
-    "since": "2026-12-03",
-    "reasons": [
-      "1 blocking finding (claim 71)"
-    ]
-  },
+  "hold": null,
   "counts": {
-    "claims": 84,
-    "confirmed": 81,
-    "unconfirmed": 1,
-    "contradicted": 2,
-    "blocker": 1,
-    "major": 1,
-    "minor": 6
+    "claims": 94,
+    "confirmed": 94,
+    "unconfirmed": 0,
+    "contradicted": 0,
+    "blocker": 0,
+    "major": 0,
+    "minor": 1
   },
-  "summary": "The page sends readers to View report for per-setting counts, but Microsoft documents Per setting status as a separate report. The main controls and licensing statements are supported; the categorical statement that removing a setting never restores a value is not established by the cited documentation.",
+  "summary": "The catalog's behaviour, licensing statements, admin paths and automation calls are supported by Microsoft documentation. The endpoint flagged by the automatic pre-check is present in its reference. Add the Microsoft sources supporting the caveat that a configured feature can have its own licensing requirements.",
   "claims": [
     {
       "n": 1,
       "where": "summary; What it is",
       "type": "behaviour",
-      "claim": "The settings catalog lists all configurable settings together.",
+      "claim": "The settings catalog lists all configurable settings for a platform in one place.",
       "status": "supported",
       "source": "https://learn.microsoft.com/intune/device-configuration/settings-catalog/",
       "quote": "The settings catalog lists all the settings you can configure and puts them all in one place.",
@@ -44,7 +38,7 @@
     },
     {
       "n": 2,
-      "where": "What it is",
+      "where": "summary; What it is",
       "type": "behaviour",
       "claim": "Settings catalog is an Intune profile type.",
       "status": "supported",
@@ -55,6 +49,17 @@
     },
     {
       "n": 3,
+      "where": "What it is; How it works: A policy starts empty; Why it matters",
+      "type": "behaviour",
+      "claim": "A catalog policy starts from scratch and manages only the individual settings added by the administrator.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/intune/device-configuration/settings-catalog/",
+      "quote": "When you create the policy, you start from scratch. You add only the settings you want to control and manage.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 4,
       "where": "What it is",
       "type": "behaviour",
       "claim": "Creating a catalog policy creates a device configuration profile.",
@@ -65,19 +70,19 @@
       "fix": null
     },
     {
-      "n": 4,
+      "n": 5,
       "where": "summary; What it is",
       "type": "behaviour",
-      "claim": "Catalog profiles can be assigned to users or device and user groups.",
+      "claim": "Catalog profiles can be assigned to groups of users or devices.",
       "status": "supported",
       "source": "https://learn.microsoft.com/intune/device-configuration/settings-catalog/",
-      "quote": "In Assignments, select the users or groups that receive your profile. ... Device and user groups are used when you assign your policies.",
+      "quote": "Device and user groups are used when you assign your policies.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 5,
-      "where": "What it is: Where the settings come from",
+      "n": 6,
+      "where": "How it works: Where the settings come from",
       "type": "behaviour",
       "claim": "Windows catalog settings are generated directly from Windows CSPs.",
       "status": "supported",
@@ -87,10 +92,10 @@
       "fix": null
     },
     {
-      "n": 6,
-      "where": "What it is: Where the settings come from",
+      "n": 7,
+      "where": "How it works: Where the settings come from",
       "type": "behaviour",
-      "claim": "Windows catalog settings include administrative templates (ADMX).",
+      "claim": "The Windows catalog includes administrative templates (ADMX).",
       "status": "supported",
       "source": "https://learn.microsoft.com/intune/device-configuration/settings-catalog/",
       "quote": "There are thousands of settings, including administrative templates (ADMX), and more settings are continually added.",
@@ -98,19 +103,19 @@
       "fix": null
     },
     {
-      "n": 7,
-      "where": "What it is: Where the settings come from",
+      "n": 8,
+      "where": "How it works: Where the settings come from",
       "type": "behaviour",
       "claim": "CSPs are interfaces exposing Windows configuration settings to device management.",
       "status": "supported",
       "source": "https://learn.microsoft.com/windows/configuration/provisioning-packages/how-it-pros-can-use-configuration-service-providers",
       "quote": "CSPs expose device configuration settings in Windows client. The CSPs are used by mobile device management (MDM) service providers",
-      "severity": "minor",
-      "fix": "Add https://learn.microsoft.com/windows/configuration/provisioning-packages/how-it-pros-can-use-configuration-service-providers to sources for the explanation of CSPs."
+      "severity": null,
+      "fix": null
     },
     {
-      "n": 8,
-      "where": "What it is: Where the settings come from",
+      "n": 9,
+      "where": "How it works: Where the settings come from",
       "type": "behaviour",
       "claim": "Apple catalog settings are generated from Apple's profile-specific payload keys.",
       "status": "supported",
@@ -120,10 +125,10 @@
       "fix": null
     },
     {
-      "n": 9,
-      "where": "What it is: Where the settings come from",
-      "type": "applicability",
-      "claim": "Apple declarative device management is built into the settings catalog.",
+      "n": 10,
+      "where": "How it works: Where the settings come from",
+      "type": "behaviour",
+      "claim": "Apple DDM is built into the settings catalog.",
       "status": "supported",
       "source": "https://learn.microsoft.com/intune/device-configuration/settings-catalog/",
       "quote": "Apple's declarative device management (DDM) is also built into the settings catalog.",
@@ -131,10 +136,10 @@
       "fix": null
     },
     {
-      "n": 10,
-      "where": "What it is: Where the settings come from",
+      "n": 11,
+      "where": "How it works: Where the settings come from",
       "type": "availability",
-      "claim": "The Android catalog lists settings for Android AOSP and corporate-owned Android Enterprise devices.",
+      "claim": "The Android catalog includes settings for Android (AOSP).",
       "status": "supported",
       "source": "https://learn.microsoft.com/intune/device-configuration/settings-catalog/",
       "quote": "The settings catalog for Android lists settings available for Android (AOSP) and corporate-owned Android Enterprise devices.",
@@ -142,8 +147,19 @@
       "fix": null
     },
     {
-      "n": 11,
-      "where": "What it is: Where the settings come from",
+      "n": 12,
+      "where": "How it works: Where the settings come from",
+      "type": "availability",
+      "claim": "The Android catalog includes settings for corporate-owned Android Enterprise devices.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/intune/device-configuration/settings-catalog/",
+      "quote": "The settings catalog for Android lists settings available for Android (AOSP) and corporate-owned Android Enterprise devices.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 13,
+      "where": "How it works: Where the settings come from",
       "type": "behaviour",
       "claim": "Microsoft points to IntunePMFiles/DeviceConfig for the current settings list.",
       "status": "supported",
@@ -153,43 +169,43 @@
       "fix": null
     },
     {
-      "n": 12,
-      "where": "What it is: A policy starts empty; Why it matters",
-      "type": "behaviour",
-      "claim": "A catalog policy starts from scratch and manages only settings added to it.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/intune/device-configuration/settings-catalog/",
-      "quote": "When you create the policy, you start from scratch. You add only the settings you want to control and manage.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 13,
-      "where": "What it is: A policy starts empty",
-      "type": "default",
-      "claim": "Added settings display default values that Microsoft says match the OS defaults.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/intune/device-configuration/settings-catalog/",
-      "quote": "All the settings are shown and configured with a default value, such as Block or Allow. These default values are the same default values in the OS.",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 14,
-      "where": "What it is: A policy starts empty; controls[1].note; Risks and limits",
-      "type": "behaviour",
-      "claim": "Selecting the minus sign is equivalent to Not configured and stops management of that setting.",
+      "where": "How it works: A policy starts empty",
+      "type": "default",
+      "claim": "Added settings initially show a default value.",
       "status": "supported",
       "source": "https://learn.microsoft.com/intune/device-configuration/settings-catalog/",
-      "quote": "Intune doesn't change or update this setting. The minus is the same as Not configured. When set to Not configured, the setting is no longer managed.",
+      "quote": "After you add your settings, close the settings picker. All the settings are shown and configured with a default value, such as Block or Allow.",
       "severity": null,
       "fix": null
     },
     {
       "n": 15,
-      "where": "What it is: A policy starts empty; controls[1].note",
+      "where": "How it works: A policy starts empty",
+      "type": "default",
+      "claim": "Microsoft says the displayed default values match the OS defaults.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/intune/device-configuration/settings-catalog/",
+      "quote": "These default values are the same default values in the OS.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 16,
+      "where": "How it works: A policy starts empty; controls[1].note; Risks and limits",
       "type": "behaviour",
-      "claim": "The minus sign removes the setting from the policy.",
+      "claim": "Selecting the minus sign is equivalent to Not configured.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/intune/device-configuration/settings-catalog/",
+      "quote": "The minus is the same as Not configured.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 17,
+      "where": "How it works: A policy starts empty; controls[1].note",
+      "type": "behaviour",
+      "claim": "Selecting the minus sign removes the setting from the policy.",
       "status": "supported",
       "source": "https://learn.microsoft.com/intune/device-configuration/settings-catalog/",
       "quote": "The setting is removed from the policy. The next time you open your policy, the setting isn't shown. But you can re-add it.",
@@ -197,43 +213,87 @@
       "fix": null
     },
     {
-      "n": 16,
-      "where": "What it is: User or device scope",
-      "type": "behaviour",
-      "claim": "Windows user-scoped settings write to HKEY_CURRENT_USER.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/intune/device-configuration/settings-catalog/",
-      "quote": "User scoped policy writes to HKEY_CURRENT_USER (HKCU).",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 17,
-      "where": "What it is: User or device scope",
-      "type": "behaviour",
-      "claim": "Windows device-scoped settings write to HKEY_LOCAL_MACHINE.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/intune/device-configuration/settings-catalog/",
-      "quote": "Device scoped policy writes to HKEY_LOCAL_MACHINE (HKLM).",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 18,
-      "where": "What it is: User or device scope",
+      "where": "Risks and limits: Removing a setting unlocks it",
       "type": "behaviour",
-      "claim": "User and Device tags indicate enforcement scope, which is distinct from assignment group type.",
+      "claim": "A setting set to Not configured is no longer managed by that policy.",
       "status": "supported",
       "source": "https://learn.microsoft.com/intune/device-configuration/settings-catalog/",
-      "quote": "These tags indicate that the policy affects only the user scope or the device scope. ... Device and user scopes describe how a policy is enforced.",
+      "quote": "Intune doesn't change or update this setting. The minus is the same as Not configured. When set to Not configured, the setting is no longer managed.",
       "severity": null,
       "fix": null
     },
     {
       "n": 19,
-      "where": "What it is: Delivery",
+      "where": "Risks and limits: Removing a setting unlocks it; What to check",
       "type": "behaviour",
-      "claim": "An assigned device applies configured settings when it next checks for configuration updates.",
+      "claim": "After removal, the setting is no longer locked on the device at its next check-in.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/intune/device-configuration/settings-catalog/",
+      "quote": "The next time devices check in, the setting is no longer locked on the device.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 20,
+      "where": "Risks and limits: Removing a setting unlocks it",
+      "type": "behaviour",
+      "claim": "Another policy can change the setting after it is no longer locked.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/intune/device-configuration/settings-catalog/",
+      "quote": "Another policy or device user can change the policy.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 21,
+      "where": "Risks and limits: Removing a setting unlocks it",
+      "type": "behaviour",
+      "claim": "The device user can change the setting after it is no longer locked.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/intune/device-configuration/settings-catalog/",
+      "quote": "Another policy or device user can change the policy.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 22,
+      "where": "How it works: User or device scope",
+      "type": "behaviour",
+      "claim": "Windows User-scoped settings write to HKEY_CURRENT_USER.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/intune/device-configuration/settings-catalog/",
+      "quote": "User scoped policy writes to `HKEY_CURRENT_USER (HKCU)`.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 23,
+      "where": "How it works: User or device scope",
+      "type": "behaviour",
+      "claim": "Windows Device-scoped settings write to HKEY_LOCAL_MACHINE.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/intune/device-configuration/settings-catalog/",
+      "quote": "Device scoped policy writes to `HKEY_LOCAL_MACHINE (HKLM)`.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 24,
+      "where": "How it works: User or device scope",
+      "type": "behaviour",
+      "claim": "User and Device tags describe setting enforcement scope rather than the type of target group.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/intune/device-configuration/settings-catalog/",
+      "quote": "These tags indicate that the policy affects only the user scope or the device scope.\n\nDevice and user groups are used when you assign your policies. Device and user scopes describe how a policy is enforced.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 25,
+      "where": "How it works: Delivery",
+      "type": "behaviour",
+      "claim": "Assigned devices apply configured settings at their next configuration update check.",
       "status": "supported",
       "source": "https://learn.microsoft.com/intune/device-configuration/settings-catalog/",
       "quote": "The next time the device checks for configuration updates, it applies the settings you configured.",
@@ -241,21 +301,21 @@
       "fix": null
     },
     {
-      "n": 20,
-      "where": "What it is: comparison table",
+      "n": 26,
+      "where": "How it works: Settings catalog versus Templates table",
       "type": "behaviour",
-      "claim": "Templates provide logical groups of settings such as kiosk, VPN and Wi-Fi.",
+      "claim": "Templates provide logical groups of settings such as kiosk, VPN and Wi-Fi for configuring those scenarios.",
       "status": "supported",
       "source": "https://learn.microsoft.com/intune/device-configuration/settings-catalog/",
-      "quote": "The Templates include a logical group of settings, such as kiosk, VPN, Wi-Fi, and more.",
+      "quote": "The Templates include a logical group of settings, such as kiosk, VPN, Wi-Fi, and more. Use this option if you want to use these groupings to configure your settings.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 21,
-      "where": "What it is: comparison table",
+      "n": 27,
+      "where": "How it works: Settings catalog versus Templates table",
       "type": "behaviour",
-      "claim": "The catalog is suited to finding a specific setting or all available settings for a feature such as BitLocker.",
+      "claim": "The catalog is suited to finding a specific setting or seeing all available settings for a feature such as BitLocker.",
       "status": "supported",
       "source": "https://learn.microsoft.com/intune/device-configuration/settings-catalog/",
       "quote": "If you want to see all the available firewall settings or all the available BitLocker settings, use this option. Also, use this option if you're looking for specific settings.",
@@ -263,10 +323,10 @@
       "fix": null
     },
     {
-      "n": 22,
-      "where": "What it is: closing paragraph",
+      "n": 28,
+      "where": "How it works: Group Policy transition",
       "type": "behaviour",
-      "claim": "Microsoft describes the catalog as a natural transition from on-premises GPOs to cloud policy.",
+      "claim": "Microsoft describes the catalog as a natural transition from granular on-premises GPO configuration to cloud policy.",
       "status": "supported",
       "source": "https://learn.microsoft.com/intune/device-configuration/settings-catalog/",
       "quote": "If you prefer to configure settings at a granular level, similar to on-premises Group Policy Objects (GPOs), the settings catalog is a natural transition to cloud-based policy.",
@@ -274,21 +334,21 @@
       "fix": null
     },
     {
-      "n": 23,
+      "n": 29,
       "where": "Why it matters: Recovery Lock example",
       "type": "applicability",
-      "claim": "Recovery Lock on macOS is a documented settings catalog scenario.",
+      "claim": "Microsoft documents Recovery Lock for Macs as a settings catalog scenario.",
       "status": "supported",
       "source": "https://learn.microsoft.com/intune/device-configuration/settings-catalog/",
-      "quote": "macOS ... Some common scenarios include: ... Configure Recovery Lock to help protect your devices against unauthorized reinstallation and wiping.",
+      "quote": "# [macOS](#tab/macos)\nSome common scenarios include:\n\n    - [Configure Recovery Lock](configure-recovery-lock-macos) to help protect your devices against unauthorized reinstallation and wiping.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 24,
+      "n": 30,
       "where": "Why it matters; Risks and limits: Conflicts",
       "type": "behaviour",
-      "claim": "Policies setting the same setting to different values can conflict, including catalog policies.",
+      "claim": "Policies setting the same setting to different values can conflict, including settings catalog policies.",
       "status": "supported",
       "source": "https://learn.microsoft.com/intune/device-configuration/settings-catalog/",
       "quote": "Conflicts happen when you update the same setting to different values. This conflict includes policies that you configure by using the settings catalog.",
@@ -296,18 +356,29 @@
       "fix": null
     },
     {
-      "n": 25,
-      "where": "Cost and licensing: opening sentence",
-      "type": "absence",
-      "claim": "Microsoft publishes no separate settings catalog price or meter.",
+      "n": 31,
+      "where": "summary; Why it matters",
+      "type": "behaviour",
+      "claim": "Intune reports configuration policy conflicts in policy status.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: Intune settings catalog separate pricing meter Plan 1 settings catalog license. Opened settings catalog, Microsoft Intune licensing and Microsoft Intune pricing; found no separate catalog price or meter.",
+      "source": "https://learn.microsoft.com/intune/device-configuration/monitor-device-profile",
+      "quote": "These reports show the status of a policy, like it being successfully assigned to devices, or if the policy shows a conflict.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 26,
+      "n": 32,
+      "where": "Cost and licensing: separate price or meter",
+      "type": "absence",
+      "claim": "Microsoft publishes no separate settings catalog price or meter.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Intune \"settings catalog\" \"price\" \"license\" \"Plan 1\"; \"Intune\" \"settings catalog\" \"separate\" \"meter\". Read catalog, Intune licensing and microsoft.com/en-us/security/microsoft-intune-pricing; no separate catalog price or meter stated.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 33,
       "where": "Cost and licensing",
       "type": "licensing",
       "claim": "Intune is licensed through three plans.",
@@ -318,8 +389,8 @@
       "fix": null
     },
     {
-      "n": 27,
-      "where": "Cost and licensing; Open questions",
+      "n": 34,
+      "where": "Cost and licensing",
       "type": "licensing",
       "claim": "Microsoft Intune Plan 1 is the base service.",
       "status": "supported",
@@ -329,7 +400,7 @@
       "fix": null
     },
     {
-      "n": 28,
+      "n": 35,
       "where": "Cost and licensing",
       "type": "licensing",
       "claim": "Microsoft Intune Plan 2 is additive to Plan 1.",
@@ -340,7 +411,7 @@
       "fix": null
     },
     {
-      "n": 29,
+      "n": 36,
       "where": "Cost and licensing",
       "type": "licensing",
       "claim": "Microsoft Intune Suite is additive to Plan 1.",
@@ -351,10 +422,10 @@
       "fix": null
     },
     {
-      "n": 30,
+      "n": 37,
       "where": "Cost and licensing",
       "type": "licensing",
-      "claim": "Most organizations get Intune through a Microsoft 365 bundle such as E3, E5 or E7.",
+      "claim": "Most organisations obtain Intune through Microsoft 365 bundles such as E3, E5 or E7.",
       "status": "supported",
       "source": "https://learn.microsoft.com/intune/fundamentals/licensing",
       "quote": "Most organizations get Intune as part of a Microsoft 365 bundle (such as Microsoft 365 E3, E5, or E7) rather than buying these plans directly.",
@@ -362,21 +433,32 @@
       "fix": null
     },
     {
-      "n": 31,
+      "n": 38,
       "where": "Cost and licensing",
       "type": "licensing",
-      "claim": "Users or devices benefiting directly or indirectly from Intune, including API access, require an Intune license.",
+      "claim": "An Intune licence is required for users or devices benefiting directly or indirectly from Intune.",
       "status": "supported",
       "source": "https://learn.microsoft.com/intune/fundamentals/licensing",
-      "quote": "An Intune license is required for any user or device that benefits directly or indirectly from the Microsoft Intune service, including access through a Microsoft API.",
+      "quote": "An Intune license is required for any user or device that benefits directly or indirectly from the Microsoft Intune service",
       "severity": null,
       "fix": null
     },
     {
-      "n": 32,
+      "n": 39,
       "where": "Cost and licensing",
       "type": "licensing",
-      "claim": "A device-only subscription can cover devices not affiliated with a specific user.",
+      "claim": "The beneficiary licensing requirement includes access through a Microsoft API.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/intune/fundamentals/licensing",
+      "quote": "including access through a Microsoft API.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 40,
+      "where": "Cost and licensing",
+      "type": "licensing",
+      "claim": "Devices not affiliated with specific users can be covered by an Intune device-only subscription.",
       "status": "supported",
       "source": "https://learn.microsoft.com/intune/fundamentals/licensing",
       "quote": "Intune offers a device-only subscription for managing devices that aren't affiliated with specific users, such as kiosks, dedicated devices, phone-room devices, IoT, and other single-use devices.",
@@ -384,10 +466,10 @@
       "fix": null
     },
     {
-      "n": 33,
+      "n": 41,
       "where": "Cost and licensing",
       "type": "licensing",
-      "claim": "Using the Intune Graph API for catalog policies requires an active Intune tenant license.",
+      "claim": "The Graph API for catalog policies requires an active Intune licence for the tenant.",
       "status": "supported",
       "source": "https://learn.microsoft.com/graph/api/intune-deviceconfigv2-devicemanagementconfigurationpolicy-create?view=graph-rest-beta",
       "quote": "The Microsoft Graph API for Intune requires an active Intune license for the tenant.",
@@ -395,54 +477,21 @@
       "fix": null
     },
     {
-      "n": 34,
-      "where": "Cost and licensing: closing sentence",
+      "n": 42,
+      "where": "Cost and licensing: configured feature's own plan",
       "type": "licensing",
-      "claim": "The configured capability can have its own higher-plan requirement.",
+      "claim": "A feature configured through a catalog setting may have its own higher-plan licensing requirement.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/intune/fundamentals/licensing",
-      "quote": "The Intune documentation and the Microsoft Intune admin center use these names to indicate which capabilities require which plan",
-      "severity": null,
-      "fix": null
+      "source": "https://learn.microsoft.com/windows/security/operating-system-security/data-protection/personal-data-encryption/",
+      "quote": "| Windows Pro/Pro Education/SE | Windows Enterprise E3 | Windows Enterprise E5 | Windows Education A3 | Windows Education A5 |\n| --- | --- | --- | --- | --- |\n| No | Yes | Yes | Yes | Yes |",
+      "severity": "minor",
+      "fix": "Add https://learn.microsoft.com/windows/security/operating-system-security/data-protection/personal-data-encryption/ and https://learn.microsoft.com/windows/security/operating-system-security/data-protection/personal-data-encryption/configure to sources. These pages respectively document a configured feature's higher Windows licence entitlements and its settings catalog configuration; the existing Intune licensing citation alone does not establish that connection."
     },
     {
-      "n": 35,
-      "where": "Risks and limits: Removing a setting unlocks it; What to check",
-      "type": "behaviour",
-      "claim": "Removing a setting unlocks it on the device at the next check-in.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/intune/device-configuration/settings-catalog/",
-      "quote": "The next time devices check in, the setting is no longer locked on the device.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 36,
-      "where": "Risks and limits: Removing a setting unlocks it",
-      "type": "behaviour",
-      "claim": "Another policy or device user can change a setting that is no longer managed.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/intune/device-configuration/settings-catalog/",
-      "quote": "The next time devices check in, the setting is no longer locked on the device. Another policy or device user can change the policy.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 37,
-      "where": "Risks and limits: Removing a setting unlocks it",
-      "type": "behaviour",
-      "claim": "Removing a catalog setting does not put a value back.",
-      "status": "unsupported",
-      "source": null,
-      "quote": "Searched: Intune settings catalog remove setting not configured revert original value; remove individual setting default value depends CSP. Read settings catalog and troubleshoot-device-profiles. Neither establishes that removing every catalog setting preserves its value.",
-      "severity": "major",
-      "fix": "Remove the sentence 'It does not put a value back.' Retain the documented statements that the setting is no longer managed and is unlocked at the next check-in."
-    },
-    {
-      "n": 38,
+      "n": 43,
       "where": "Risks and limits: Scope reaches further than the group; What to check",
       "type": "behaviour",
-      "claim": "A device-scoped policy assigned to a user applies to all device users after that user's sign-in and an Intune sync.",
+      "claim": "Device-scoped settings assigned to a user apply to all device users after that user's sign-in and an Intune sync.",
       "status": "supported",
       "source": "https://learn.microsoft.com/intune/device-configuration/settings-catalog/",
       "quote": "If you assign a device scope policy to a user, once that user signs in and an Intune sync occurs, the device scope settings apply to all users on the device.",
@@ -450,10 +499,10 @@
       "fix": null
     },
     {
-      "n": 39,
+      "n": 44,
       "where": "Risks and limits: Scope reaches further than the group",
       "type": "behaviour",
-      "claim": "A user-scoped policy assigned to a device applies to all users of that device.",
+      "claim": "User-scoped settings assigned to a device apply to all users on that device.",
       "status": "supported",
       "source": "https://learn.microsoft.com/intune/device-configuration/settings-catalog/",
       "quote": "If you assign a user scope policy to a device, all users on that device have that setting applied.",
@@ -461,10 +510,10 @@
       "fix": null
     },
     {
-      "n": 40,
+      "n": 45,
       "where": "Risks and limits: Scope reaches further than the group",
       "type": "behaviour",
-      "claim": "For settings available in both scopes, user scope takes precedence when both scopes are assigned.",
+      "claim": "For settings available in both scopes and assigned in both, user scope takes precedence.",
       "status": "supported",
       "source": "https://learn.microsoft.com/intune/device-configuration/settings-catalog/",
       "quote": "Some settings are available in both the user scope and the device scope. If you assign one of these settings to both user and device scope, user scope takes precedence over device scope.",
@@ -472,10 +521,10 @@
       "fix": null
     },
     {
-      "n": 41,
+      "n": 46,
       "where": "Risks and limits: Early check-ins",
       "type": "behaviour",
-      "claim": "Some user-scoped settings can report not applicable during initial check-ins before a user hive exists.",
+      "claim": "Some user-scoped settings can report not applicable during initial check-ins without a user hive.",
       "status": "supported",
       "source": "https://learn.microsoft.com/intune/device-configuration/settings-catalog/",
       "quote": "If there isn't a user hive during initial check-ins, you can see some user scope settings marked as not applicable.",
@@ -483,10 +532,10 @@
       "fix": null
     },
     {
-      "n": 42,
+      "n": 47,
       "where": "Risks and limits: Edition filters hide settings",
       "type": "behaviour",
-      "claim": "Filtering the settings picker to a Windows edition hides Edge, Office and OneDrive settings.",
+      "claim": "Filtering the settings picker to an edition such as Windows Professional hides Edge, Office and OneDrive settings.",
       "status": "supported",
       "source": "https://learn.microsoft.com/intune/device-configuration/settings-catalog/",
       "quote": "So, if you filter to a specific edition, like Windows Professional, the Microsoft Edge, Office, and OneDrive settings aren't shown.",
@@ -494,10 +543,10 @@
       "fix": null
     },
     {
-      "n": 43,
+      "n": 48,
       "where": "Risks and limits: Edition filters hide settings",
       "type": "behaviour",
-      "claim": "The Windows edition does not determine applicability of Edge, Office and OneDrive settings.",
+      "claim": "OS edition does not determine whether Edge, Office and OneDrive settings apply.",
       "status": "supported",
       "source": "https://learn.microsoft.com/intune/device-configuration/settings-catalog/",
       "quote": "For the Microsoft Edge, Office, and OneDrive settings, the OS version or edition doesn't determine if the settings apply.",
@@ -505,18 +554,18 @@
       "fix": null
     },
     {
-      "n": 44,
+      "n": 49,
       "where": "Risks and limits: Multi-value fields",
       "type": "behaviour",
-      "claim": "Microsoft instructs administrators to enter each multi-value setting value separately on its own line.",
+      "claim": "Microsoft instructs administrators to enter each value separately on a separate line in multi-value settings.",
       "status": "supported",
       "source": "https://learn.microsoft.com/intune/device-configuration/settings-catalog/",
-      "quote": "When a setting allows multiple values, add each value separately. ... Enter each value on a separate line",
+      "quote": "When a setting allows multiple values, add each value separately.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 45,
+      "n": 50,
       "where": "Risks and limits: Multi-value fields",
       "type": "behaviour",
       "claim": "Putting multiple values in one field can encounter a character limit.",
@@ -527,10 +576,10 @@
       "fix": null
     },
     {
-      "n": 46,
+      "n": 51,
       "where": "Risks and limits: Duplicates are unassigned",
       "type": "behaviour",
-      "claim": "Duplicate copies the original profile's configured settings.",
+      "claim": "Duplicate copies an existing profile's setting configurations.",
       "status": "supported",
       "source": "https://learn.microsoft.com/intune/device-configuration/settings-catalog/",
       "quote": "The copy contains the same setting configurations and scope tags as the original profile but doesn't have assignments attached to it.",
@@ -538,18 +587,18 @@
       "fix": null
     },
     {
-      "n": 47,
+      "n": 52,
       "where": "Risks and limits: Duplicates are unassigned",
       "type": "behaviour",
-      "claim": "Duplicate copies the original profile's scope tags.",
+      "claim": "Duplicate copies an existing profile's scope tags.",
       "status": "supported",
       "source": "https://learn.microsoft.com/intune/device-configuration/settings-catalog/",
-      "quote": "The copy contains the same setting configurations and scope tags as the original profile",
+      "quote": "The copy contains the same setting configurations and scope tags as the original profile but doesn't have assignments attached to it.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 48,
+      "n": 53,
       "where": "Risks and limits: Duplicates are unassigned",
       "type": "behaviour",
       "claim": "Duplicate does not copy assignments.",
@@ -560,32 +609,32 @@
       "fix": null
     },
     {
-      "n": 49,
+      "n": 54,
       "where": "Risks and limits: tvOS and visionOS imports",
       "type": "behaviour",
-      "claim": "tvOS imports from Apple Configurator or Profile Manager do not support variables or placeholders.",
+      "claim": "tvOS can import Apple Configurator or Profile Manager files, but variables and placeholders do not apply.",
       "status": "supported",
       "source": "https://learn.microsoft.com/intune/device-configuration/settings-catalog/",
-      "quote": "tvOS ... You can import a file you created with the Apple Configurator or Apple Profile Manager. Variables aren't supported, so any placeholders or variables in the profile won't apply.",
+      "quote": "You can import a file you created with the Apple Configurator or Apple Profile Manager. Variables aren't supported, so any placeholders or variables in the profile won't apply.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 50,
+      "n": 55,
       "where": "Risks and limits: tvOS and visionOS imports",
       "type": "behaviour",
-      "claim": "visionOS imports from Apple Configurator or Profile Manager do not support variables or placeholders.",
+      "claim": "visionOS can import Apple Configurator or Profile Manager files, but variables and placeholders do not apply.",
       "status": "supported",
       "source": "https://learn.microsoft.com/intune/device-configuration/settings-catalog/",
-      "quote": "visionOS ... You can import a file you created with the Apple Configurator or Apple Profile Manager. Variables aren't supported, so any placeholders or variables in the profile won't apply.",
+      "quote": "You can import a file you created with the Apple Configurator or Apple Profile Manager. Variables aren't supported, so any placeholders or variables in the profile won't apply.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 51,
+      "n": 56,
       "where": "Risks and limits: Beta API; What to check",
       "type": "behaviour",
-      "claim": "The documented catalog policy Graph calls use beta APIs subject to more frequent change.",
+      "claim": "The cited catalog Graph operations are beta APIs, subject to more frequent change.",
       "status": "supported",
       "source": "https://learn.microsoft.com/graph/api/intune-deviceconfigv2-devicemanagementconfigurationpolicy-create?view=graph-rest-beta",
       "quote": "Microsoft supports Intune /beta APIs, but they are subject to more frequent change.",
@@ -593,120 +642,10 @@
       "fix": null
     },
     {
-      "n": 52,
-      "where": "controls[0].ui",
-      "type": "admin-path",
-      "claim": "The printed admin-center creation route reaches Configuration settings > Add settings.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/intune/device-configuration/settings-catalog/",
-      "quote": "Select Devices > Manage devices > Configuration > Create > New policy. ... Profile type: Select Settings catalog. ... In Basics ... In Configuration settings, select Add settings.",
-      "severity": "minor",
-      "fix": "Include the omitted Basics wizard page: Devices > Manage devices > Configuration > Create > New policy > platform > Settings catalog > Create > Basics > Configuration settings > Add settings. Update the rendered table to match."
-    },
-    {
-      "n": 53,
-      "where": "controls[0].api",
-      "type": "command",
-      "claim": "POST /beta/deviceManagement/configurationPolicies creates a policy with name, platforms and technologies request properties.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/graph/api/intune-deviceconfigv2-devicemanagementconfigurationpolicy-create?view=graph-rest-beta",
-      "quote": "POST https://graph.microsoft.com/beta/deviceManagement/configurationPolicies ... \"name\": \"Name value\", ... \"platforms\": \"android\", \"technologies\": \"mdm\"",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 54,
-      "where": "controls[1].ui",
-      "type": "admin-path",
-      "claim": "Devices > Manage devices > Configuration > policy > Configuration settings reaches the existing policy's settings.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/intune/device-configuration/settings-catalog/",
-      "quote": "select Devices > Manage devices > Configuration. In the list, select the policy ... You can also change or update your policy in the Configuration settings section",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 55,
-      "where": "controls[1].api",
-      "type": "command",
-      "claim": "POST /beta/deviceManagement/configurationPolicies/{deviceManagementConfigurationPolicyId}/settings adds a setting.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/graph/api/intune-deviceconfigv2-devicemanagementconfigurationsetting-create?view=graph-rest-beta",
-      "quote": "POST /deviceManagement/configurationPolicies/{deviceManagementConfigurationPolicyId}/settings ... settingInstance | deviceManagementConfigurationSettingInstance | Setting Instance",
-      "severity": "minor",
-      "fix": "Append 'The request body supplies settingInstance.' to controls[1].note and the rendered note. The cited beta reference explicitly lists the configurationPolicies settings endpoint, so the automatic pre-check's missing-endpoint lead is not confirmed."
-    },
-    {
-      "n": 56,
-      "where": "controls[2].ui",
-      "type": "admin-path",
-      "claim": "The printed creation wizard route reaches Assignments, where users or groups are selected.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/intune/device-configuration/settings-catalog/",
-      "quote": "In Basics ... In Configuration settings, select Add settings. ... In Scope tags (optional) ... In Assignments, select the users or groups that receive your profile.",
-      "severity": "minor",
-      "fix": "Include the intervening wizard pages: Devices > Manage devices > Configuration > Create > New policy > platform > Settings catalog > Create > Basics > Configuration settings > Scope tags > Assignments. Update the rendered table to match."
-    },
-    {
       "n": 57,
-      "where": "controls[2].api",
-      "type": "command",
-      "claim": "The Microsoft.Graph.Beta.DeviceManagement assignment cmdlet accepts the printed policy-ID and Target parameters and creates an assignment.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/powershell/module/microsoft.graph.beta.devicemanagement/new-mgbetadevicemanagementconfigurationpolicyassignment?view=graph-powershell-beta",
-      "quote": "New-MgBetaDeviceManagementConfigurationPolicyAssignment ... -DeviceManagementConfigurationPolicyId <string> ... [-Target <IMicrosoftGraphDeviceAndAppManagementAssignmentTarget>]",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 58,
-      "where": "controls[2].note",
-      "type": "command",
-      "claim": "An assignment Target can include an assignment filter ID.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/powershell/module/microsoft.graph.beta.devicemanagement/new-mgbetadevicemanagementconfigurationpolicyassignment?view=graph-powershell-beta",
-      "quote": "[DeviceAndAppManagementAssignmentFilterId <String>]: The ID of the filter for the target assignment.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 59,
-      "where": "controls[2].note",
-      "type": "command",
-      "claim": "An assignment Target can include an assignment filter type.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/powershell/module/microsoft.graph.beta.devicemanagement/new-mgbetadevicemanagementconfigurationpolicyassignment?view=graph-powershell-beta",
-      "quote": "[DeviceAndAppManagementAssignmentFilterType <DeviceAndAppManagementAssignmentFilterType?>]: Represents type of the assignment filter.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 60,
-      "where": "controls[3].ui",
-      "type": "admin-path",
-      "claim": "The printed creation wizard route reaches Scope tags.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/intune/device-configuration/settings-catalog/",
-      "quote": "In Basics ... In Configuration settings, select Add settings. ... In Scope tags (optional), assign a tag to filter the profile to specific IT groups",
-      "severity": "minor",
-      "fix": "Include the intervening wizard pages: Devices > Manage devices > Configuration > Create > New policy > platform > Settings catalog > Create > Basics > Configuration settings > Scope tags. Update the rendered table to match."
-    },
-    {
-      "n": 61,
-      "where": "controls[3].api; controls[3].note",
-      "type": "command",
-      "claim": "POST /beta/deviceManagement/configurationPolicies can set roleScopeTagIds during policy creation.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/graph/api/intune-deviceconfigv2-devicemanagementconfigurationpolicy-create?view=graph-rest-beta",
-      "quote": "POST https://graph.microsoft.com/beta/deviceManagement/configurationPolicies ... roleScopeTagIds | String collection | List of Scope Tags for this Entity instance.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 62,
-      "where": "controls[0].note; Governance controls: first paragraph",
+      "where": "controls[0].note; Governance controls: role",
       "type": "role",
-      "claim": "Microsoft's catalog creation procedure requires at least the Policy and Profile Manager built-in role.",
+      "claim": "Creating a catalog policy in the admin centre needs at least Policy and Profile Manager.",
       "status": "supported",
       "source": "https://learn.microsoft.com/intune/device-configuration/settings-catalog/",
       "quote": "Sign in to the Microsoft Intune admin center with an account that has at least the Policy and Profile Manager built-in role.",
@@ -714,43 +653,197 @@
       "fix": null
     },
     {
-      "n": 63,
-      "where": "controls[3]; Governance controls; What to check",
-      "type": "applicability",
-      "claim": "Scope tags filter catalog profiles to specific IT groups.",
+      "n": 58,
+      "where": "controls[0].ui",
+      "type": "admin-path",
+      "claim": "The creation route is Microsoft Intune admin center > Devices > Manage devices > Configuration > Create > New policy > platform > Settings catalog > Create > Basics > Configuration settings > Add settings.",
       "status": "supported",
       "source": "https://learn.microsoft.com/intune/device-configuration/settings-catalog/",
-      "quote": "In Scope tags (optional), assign a tag to filter the profile to specific IT groups",
+      "quote": "Select Devices > Manage devices > Configuration > Create > New policy.\nProfile type: Select Settings catalog.\nIn Configuration settings, select Add settings.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 59,
+      "where": "controls[0].api",
+      "type": "command",
+      "claim": "POST /beta/deviceManagement/configurationPolicies creates a catalog configuration policy.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/api/intune-deviceconfigv2-devicemanagementconfigurationpolicy-create?view=graph-rest-beta",
+      "quote": "Create a new deviceManagementConfigurationPolicy object.\nPOST https://graph.microsoft.com/beta/deviceManagement/configurationPolicies",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 60,
+      "where": "controls[0].note",
+      "type": "command",
+      "claim": "The create-policy request body supports name.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/api/intune-deviceconfigv2-devicemanagementconfigurationpolicy-create?view=graph-rest-beta",
+      "quote": "| name | String | Policy name |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 61,
+      "where": "controls[0].note",
+      "type": "command",
+      "claim": "The create-policy request body supports platforms.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/api/intune-deviceconfigv2-devicemanagementconfigurationpolicy-create?view=graph-rest-beta",
+      "quote": "\"platforms\": \"android\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 62,
+      "where": "controls[0].note",
+      "type": "command",
+      "claim": "The create-policy request body supports technologies.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/api/intune-deviceconfigv2-devicemanagementconfigurationpolicy-create?view=graph-rest-beta",
+      "quote": "\"technologies\": \"mdm\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 63,
+      "where": "controls[1].ui",
+      "type": "admin-path",
+      "claim": "An existing catalog policy's settings can be changed through Microsoft Intune admin center > Devices > Manage devices > Configuration > policy > Configuration settings.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/intune/device-configuration/settings-catalog/",
+      "quote": "select Devices > Manage devices > Configuration. In the list, select the policy you created using the settings catalog.\nYou can also change or update your policy in the Configuration settings section",
       "severity": null,
       "fix": null
     },
     {
       "n": 64,
-      "where": "Governance controls: first paragraph",
-      "type": "role",
-      "claim": "Creating a policy through Graph requires DeviceManagementConfiguration.ReadWrite.All or DeviceManagementEndpointSecurity.ReadWrite.All.",
+      "where": "controls[1].api",
+      "type": "command",
+      "claim": "POST /beta/deviceManagement/configurationPolicies/{deviceManagementConfigurationPolicyId}/settings adds a setting to the identified configuration policy.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/graph/api/intune-deviceconfigv2-devicemanagementconfigurationpolicy-create?view=graph-rest-beta",
-      "quote": "One of the following permissions is required to call this API. ... DeviceManagementConfiguration.ReadWrite.All, DeviceManagementEndpointSecurity.ReadWrite.All",
+      "source": "https://learn.microsoft.com/graph/api/intune-deviceconfigv2-devicemanagementconfigurationsetting-create?view=graph-rest-beta",
+      "quote": "Create a new deviceManagementConfigurationSetting object.\nPOST /deviceManagement/configurationPolicies/{deviceManagementConfigurationPolicyId}/settings",
       "severity": null,
       "fix": null
     },
     {
       "n": 65,
-      "where": "Governance controls: first paragraph",
-      "type": "role",
-      "claim": "Adding a setting through Graph requires DeviceManagementConfiguration.ReadWrite.All.",
+      "where": "controls[1].note",
+      "type": "command",
+      "claim": "The create-setting request body supplies settingInstance.",
       "status": "supported",
       "source": "https://learn.microsoft.com/graph/api/intune-deviceconfigv2-devicemanagementconfigurationsetting-create?view=graph-rest-beta",
-      "quote": "Delegated (work or school account) | DeviceManagementConfiguration.ReadWrite.All ... Application | DeviceManagementConfiguration.ReadWrite.All",
+      "quote": "| settingInstance | [deviceManagementConfigurationSettingInstance](resources/intune-deviceconfigv2-devicemanagementconfigurationsettinginstance?view=graph-rest-beta) | Setting Instance |",
       "severity": null,
       "fix": null
     },
     {
       "n": 66,
+      "where": "controls[2].ui",
+      "type": "admin-path",
+      "claim": "The assignment route is Microsoft Intune admin center > Devices > Manage devices > Configuration > Create > New policy > platform > Settings catalog > Create > Basics > Configuration settings > Scope tags > Assignments.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/intune/device-configuration/settings-catalog/",
+      "quote": "In Scope tags (optional), assign a tag to filter the profile to specific IT groups\nSelect Next.\nIn Assignments, select the users or groups that receive your profile.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 67,
+      "where": "controls[2].api",
+      "type": "command",
+      "claim": "New-MgBetaDeviceManagementConfigurationPolicyAssignment assigns a configuration policy using -DeviceManagementConfigurationPolicyId <string> and -Target <IMicrosoftGraphDeviceAndAppManagementAssignmentTarget>.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/microsoft.graph.beta.devicemanagement/new-mgbetadevicemanagementconfigurationpolicyassignment?view=graph-powershell-beta",
+      "quote": "New-MgBetaDeviceManagementConfigurationPolicyAssignment\n    -DeviceManagementConfigurationPolicyId <string>\n    [-Target <IMicrosoftGraphDeviceAndAppManagementAssignmentTarget>]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 68,
+      "where": "controls[2].note",
+      "type": "command",
+      "claim": "The assignment target supports an assignment filter ID.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/microsoft.graph.beta.devicemanagement/new-mgbetadevicemanagementconfigurationpolicyassignment?view=graph-powershell-beta",
+      "quote": "[DeviceAndAppManagementAssignmentFilterId <String>]: The ID of the filter for the target assignment.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 69,
+      "where": "controls[2].note",
+      "type": "command",
+      "claim": "The assignment target supports an assignment filter type.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/microsoft.graph.beta.devicemanagement/new-mgbetadevicemanagementconfigurationpolicyassignment?view=graph-powershell-beta",
+      "quote": "[DeviceAndAppManagementAssignmentFilterType <DeviceAndAppManagementAssignmentFilterType?>]: Represents type of the assignment filter.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 70,
+      "where": "controls[3].ui",
+      "type": "admin-path",
+      "claim": "The scope-tag route is Microsoft Intune admin center > Devices > Manage devices > Configuration > Create > New policy > platform > Settings catalog > Create > Basics > Configuration settings > Scope tags.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/intune/device-configuration/settings-catalog/",
+      "quote": "In Configuration settings, select Add settings.\nIn Scope tags (optional), assign a tag to filter the profile to specific IT groups",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 71,
+      "where": "controls[3].api",
+      "type": "command",
+      "claim": "POST /beta/deviceManagement/configurationPolicies sets a new policy's scope tags through roleScopeTagIds.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/api/intune-deviceconfigv2-devicemanagementconfigurationpolicy-create?view=graph-rest-beta",
+      "quote": "POST https://graph.microsoft.com/beta/deviceManagement/configurationPolicies\n| roleScopeTagIds | String collection | List of Scope Tags for this Entity instance. |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 72,
+      "where": "controls[3]; Governance controls; What to check",
+      "type": "applicability",
+      "claim": "Scope tags filter a catalog profile to specific IT groups.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/intune/device-configuration/settings-catalog/",
+      "quote": "In Scope tags (optional), assign a tag to filter the profile to specific IT groups, such as `US-NC IT Team` or `JohnGlenn_ITDepartment`.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 73,
+      "where": "Governance controls: Graph permissions",
+      "type": "role",
+      "claim": "Creating a configuration policy requires DeviceManagementConfiguration.ReadWrite.All or DeviceManagementEndpointSecurity.ReadWrite.All.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/api/intune-deviceconfigv2-devicemanagementconfigurationpolicy-create?view=graph-rest-beta",
+      "quote": "| Application | DeviceManagementConfiguration.ReadWrite.All, DeviceManagementEndpointSecurity.ReadWrite.All |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 74,
+      "where": "Governance controls: Graph permissions",
+      "type": "role",
+      "claim": "Adding settings requires DeviceManagementConfiguration.ReadWrite.All.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/api/intune-deviceconfigv2-devicemanagementconfigurationsetting-create?view=graph-rest-beta",
+      "quote": "| Application | DeviceManagementConfiguration.ReadWrite.All |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 75,
       "where": "Governance controls: Assignment filters",
       "type": "behaviour",
-      "claim": "Assignment filters narrow policy targeting using device properties.",
+      "claim": "Assignment filters narrow policy targeting based on device properties.",
       "status": "supported",
       "source": "https://learn.microsoft.com/intune/fundamentals/filters/ref-supported-workloads",
       "quote": "Assignment filters in Intune help you target policies to specific devices and apps based on criteria, like OS version or device properties.",
@@ -758,65 +851,65 @@
       "fix": null
     },
     {
-      "n": 67,
+      "n": 76,
       "where": "Governance controls: Assignment filters",
       "type": "applicability",
-      "claim": "Settings catalog profiles support assignment filters.",
+      "claim": "The assignment-filter support list includes settings catalog profiles.",
       "status": "supported",
       "source": "https://learn.microsoft.com/intune/fundamentals/filters/ref-supported-workloads",
-      "quote": "Windows ... Settings catalog | ![](../../media/icons/16/check.svg)",
+      "quote": "| Settings catalog | ![](../../media/icons/16/check.svg) |",
       "severity": null,
       "fix": null
     },
     {
-      "n": 68,
+      "n": 77,
       "where": "Governance controls: Assignment filters",
       "type": "applicability",
-      "claim": "Microsoft's Apple filter-support tables list separate supported Settings catalog MDM and DDM rows.",
+      "claim": "Apple platform tables separately list supported settings catalog MDM and DDM profiles.",
       "status": "supported",
       "source": "https://learn.microsoft.com/intune/fundamentals/filters/ref-supported-workloads",
-      "quote": "Settings catalog (MDM) | ![](../../media/icons/16/check.svg) ... Settings catalog (DDM) | ![](../../media/icons/16/check.svg)",
+      "quote": "| Settings catalog (MDM) | ![](../../media/icons/16/check.svg) |\n| Settings catalog (DDM) | ![](../../media/icons/16/check.svg) |",
       "severity": null,
       "fix": null
     },
     {
-      "n": 69,
+      "n": 78,
       "where": "Governance controls: Watching it",
       "type": "admin-path",
       "claim": "Selecting a catalog policy under Devices > Manage devices > Configuration displays its device status.",
       "status": "supported",
       "source": "https://learn.microsoft.com/intune/device-configuration/settings-catalog/",
-      "quote": "select Devices > Manage devices > Configuration. In the list, select the policy ... When you select the policy, the device status is displayed.",
+      "quote": "select Devices > Manage devices > Configuration. In the list, select the policy you created using the settings catalog.\nWhen you select the policy, the device status is displayed.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 70,
+      "n": 79,
       "where": "Governance controls: Watching it",
-      "type": "behaviour",
-      "claim": "View report provides per-device policy detail.",
+      "type": "admin-path",
+      "claim": "View report from the selected policy provides per-device details, separately from per-setting status.",
       "status": "supported",
       "source": "https://learn.microsoft.com/intune/device-configuration/settings-catalog/",
-      "quote": "Select View report. The report shows detailed information, including the device name, the policy status, and more.",
+      "quote": "Select View report. The report shows detailed information, including the device name, the policy status, and more.\nYou can also look at the status of each setting using the per-setting status",
       "severity": null,
       "fix": null
     },
     {
-      "n": 71,
-      "where": "Governance controls: Watching it",
-      "type": "admin-path",
-      "claim": "View report gives per-setting counts of succeeded, conflicted or errored devices.",
-      "status": "contradicted",
-      "source": "https://learn.microsoft.com/intune/device-configuration/monitor-device-profile",
-      "quote": "Go back to Device and user check-in status and select Per setting status: ... This report shows the individual settings in the policy, and their status. ... Go back to Device and user check-in status and select View report:",
-      "severity": "blocker",
-      "fix": "Replace 'View report gives per-device detail and per-setting status counts of devices succeeded, in conflict or in error' with 'View report gives per-device detail; the separate per-setting status report counts devices succeeded, in conflict or in error.' The cited settings catalog page documents the two reports separately."
+      "n": 80,
+      "where": "summary; Risks and limits: Conflicts; Governance controls: Watching it",
+      "type": "behaviour",
+      "claim": "Per-setting status counts devices with each setting successfully applied, in conflict or in error.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/intune/device-configuration/settings-catalog/",
+      "quote": "See the number of devices with the setting successfully applied, in conflict, or in error.",
+      "severity": null,
+      "fix": null
     },
     {
-      "n": 72,
-      "where": "Risks and limits: Conflicts; Governance controls: Watching it; What to check",
+      "n": 81,
+      "where": "Risks and limits: Conflicts; Governance controls: Watching it",
       "type": "admin-path",
-      "claim": "Devices > Monitor > Assignment failures lists catalog policies that failed because of an error or conflict.",
+      "claim": "Devices > Monitor > Assignment failures lists catalog policies that failed to deploy because of error or conflict.",
       "status": "supported",
       "source": "https://learn.microsoft.com/intune/device-configuration/settings-catalog/",
       "quote": "In the admin center, select Devices > Monitor > Assignment failures. If your settings catalog policy failed to deploy because of an error or conflict, it shows in this list.",
@@ -824,18 +917,62 @@
       "fix": null
     },
     {
-      "n": 73,
+      "n": 82,
       "where": "Governance controls: Watching it",
       "type": "behaviour",
-      "claim": "Intune create, edit, delete and assign actions generate audit events.",
+      "claim": "Intune create actions generate audit events.",
       "status": "supported",
       "source": "https://learn.microsoft.com/intune/governance/monitor-audit-logs",
-      "quote": "In Microsoft Intune, there are audit logs that include a record of activities that generate a change. For example, the create, update (edit), delete, assign, and remote actions all create audit events.",
+      "quote": "For example, the create, update (edit), delete, assign, and remote actions all create audit events.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 74,
+      "n": 83,
+      "where": "Governance controls: Watching it",
+      "type": "behaviour",
+      "claim": "Intune edit actions generate audit events.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/intune/governance/monitor-audit-logs",
+      "quote": "For example, the create, update (edit), delete, assign, and remote actions all create audit events.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 84,
+      "where": "Governance controls: Watching it",
+      "type": "behaviour",
+      "claim": "Intune delete actions generate audit events.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/intune/governance/monitor-audit-logs",
+      "quote": "For example, the create, update (edit), delete, assign, and remote actions all create audit events.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 85,
+      "where": "Governance controls: Watching it",
+      "type": "behaviour",
+      "claim": "Intune assign actions generate audit events.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/intune/governance/monitor-audit-logs",
+      "quote": "For example, the create, update (edit), delete, assign, and remote actions all create audit events.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 86,
+      "where": "Governance controls: Watching it",
+      "type": "admin-path",
+      "claim": "Audit logs are under Microsoft Intune admin center > Tenant administration > Audit logs.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/intune/governance/monitor-audit-logs",
+      "quote": "Sign in to the Microsoft Intune admin center.\nSelect Tenant administration > Audit logs.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 87,
       "where": "Governance controls: Watching it",
       "type": "default",
       "claim": "Auditing is enabled for all Intune customers.",
@@ -846,7 +983,7 @@
       "fix": null
     },
     {
-      "n": 75,
+      "n": 88,
       "where": "Governance controls: Watching it",
       "type": "behaviour",
       "claim": "Intune auditing cannot be disabled.",
@@ -857,7 +994,7 @@
       "fix": null
     },
     {
-      "n": 76,
+      "n": 89,
       "where": "Governance controls: Watching it",
       "type": "behaviour",
       "claim": "Graph can retrieve two years of Intune audit events.",
@@ -868,43 +1005,21 @@
       "fix": null
     },
     {
-      "n": 77,
-      "where": "Governance controls: Watching it",
-      "type": "admin-path",
-      "claim": "Intune audit events are available under Tenant administration > Audit logs.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/intune/governance/monitor-audit-logs",
-      "quote": "Sign in to the Microsoft Intune admin center. ... Select Tenant administration > Audit logs.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 78,
+      "n": 90,
       "where": "Governance controls: Watching it",
       "type": "role",
-      "claim": "The Intune Administrator Microsoft Entra role can review audit logs.",
+      "claim": "Audit-log readers need the Intune Administrator Microsoft Entra role or an Intune role with Audit data - Read.",
       "status": "supported",
       "source": "https://learn.microsoft.com/intune/governance/monitor-audit-logs",
-      "quote": "Users with the following permissions can review audit logs: ... Intune Administrator Microsoft Entra role",
+      "quote": "Users with the following permissions can review audit logs:\n- Intune Administrator Microsoft Entra role\n- Administrators assigned to an Intune role with Audit data - Read permissions.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 79,
-      "where": "Governance controls: Watching it",
-      "type": "role",
-      "claim": "An Intune role with Audit data - Read permission can review audit logs.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/intune/governance/monitor-audit-logs",
-      "quote": "Administrators assigned to an Intune role with Audit data - Read permissions.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 80,
-      "where": "What to check: first bullet",
+      "n": 91,
+      "where": "What to check: List the profiles",
       "type": "admin-path",
-      "claim": "The configuration profiles list identifies catalog policies with Profile type Settings Catalog.",
+      "claim": "The configuration policy list under Devices > Manage devices > Configuration identifies catalog profiles with Profile type Settings Catalog.",
       "status": "supported",
       "source": "https://learn.microsoft.com/intune/device-configuration/settings-catalog/",
       "quote": "select Devices > Manage devices > Configuration. In the list, select the policy you created using the settings catalog. The Profile type column shows Settings Catalog",
@@ -912,54 +1027,43 @@
       "fix": null
     },
     {
-      "n": 81,
-      "where": "Open questions: licensing",
+      "n": 92,
+      "where": "Open questions: Intune plan",
       "type": "absence",
-      "claim": "The cited Intune licensing page does not assign individual profile types to plans.",
+      "claim": "The Intune licensing page names Plan 1 as the base service but does not name settings catalog profile types or expressly allocate them to a plan.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Intune settings catalog separate pricing meter Plan 1 settings catalog license; settings catalog Plan 1 license. Read the full cited Microsoft Intune licensing page: it describes the plans but does not name settings catalog or allocate profile types.",
+      "quote": "Searched: Intune \"settings catalog\" \"price\" \"license\" \"Plan 1\"; \"settings catalog\" \"Plan 2\" licensing. Read learn.microsoft.com/intune/fundamentals/licensing and the catalog page; neither expressly assigns the catalog profile type to an Intune plan.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 82,
+      "n": 93,
       "where": "Open questions: Graph v1.0",
       "type": "absence",
-      "claim": "A publication date for these configurationPolicies APIs in Graph v1.0 is not established.",
+      "claim": "A publication date for these configurationPolicies operations in Graph v1.0 remains open.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: configurationPolicies Microsoft Graph v1.0 availability settings catalog. Opened create-policy and create-setting beta references and requested the policy resource with view=graph-rest-1.0; it returned beta documentation. No publication date found.",
+      "quote": "Searched: \"configurationPolicies\" \"v1.0\" Microsoft Graph availability; \"configurationPolicies\" \"v1.0\" \"release date\". Read beta create-policy and create-setting references and list/get search excerpts; no v1.0 publication date found.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 83,
-      "where": "Open questions: conflicting values",
+      "n": 94,
+      "where": "Open questions: value retained in a conflict",
       "type": "absence",
-      "claim": "Which value a device keeps when two catalog configuration policies conflict remains unanswered.",
+      "claim": "The precise value retained on a device when two catalog policies conflict remains an open question, rather than a documented automatic winner.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Intune settings catalog conflicting policies which value device keeps conflict resolution. Read settings catalog and troubleshoot-device-profiles; search also returned endpoint-security-policies. They require manual resolution, without stating a general retained-value rule.",
+      "quote": "Searched: Intune two settings catalog policies conflict which value wins device. Read catalog and monitoring pages, troubleshoot-device-profiles and tutorial-group-policy-migration excerpts: manual resolution or setting not applied; no retained-device-value selection rule stated.",
       "severity": null,
       "fix": null
-    },
-    {
-      "n": 84,
-      "where": "What to check: Assignment failures and per-setting status",
-      "type": "consistency",
-      "claim": "Every control the checklist tells readers to review has a controls-table row.",
-      "status": "contradicted",
-      "source": "page",
-      "quote": "What to check: 'Review Devices > Monitor > Assignment failures and each policy's per-setting status'. The four controls rows cover creation, settings, assignments and scope tags, not reporting.",
-      "severity": "minor",
-      "fix": "The Assignment failures and per-setting-status checklist step has no corresponding controls-table row. Remove this bullet from What to check; retain the reporting guidance in Governance controls."
     }
   ],
   "precheck": {
-    "at": "2026-12-03T02:09:50.458Z",
+    "at": "2026-12-03T03:54:56.373Z",
     "summary": {
-      "links": 7,
+      "links": 9,
       "unreachable": 0,
       "uiPaths": 4,
       "uiPathsWithMissingWords": 0,
@@ -970,6 +1074,16 @@
     "linkChecks": [
       {
         "url": "https://learn.microsoft.com/intune/device-configuration/settings-catalog/",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/intune/device-configuration/monitor-device-profile",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/windows/configuration/provisioning-packages/how-it-pros-can-use-configuration-service-providers",
         "ok": true,
         "status": 200
       },
@@ -1020,6 +1134,7 @@
           "platform",
           "Settings catalog",
           "Create",
+          "Basics",
           "Configuration settings",
           "Add settings"
         ],
@@ -1072,6 +1187,9 @@
           "platform",
           "Settings catalog",
           "Create",
+          "Basics",
+          "Configuration settings",
+          "Scope tags",
           "Assignments"
         ],
         "missing": []
@@ -1100,6 +1218,8 @@
           "platform",
           "Settings catalog",
           "Create",
+          "Basics",
+          "Configuration settings",
           "Scope tags"
         ],
         "missing": []
@@ -1116,5 +1236,12 @@
     ],
     "roadmapDrift": []
   },
-  "history": []
+  "history": [
+    {
+      "date": "2026-12-03",
+      "status": "held",
+      "version": 1,
+      "model": "gpt-6.1-sol"
+    }
+  ]
 }

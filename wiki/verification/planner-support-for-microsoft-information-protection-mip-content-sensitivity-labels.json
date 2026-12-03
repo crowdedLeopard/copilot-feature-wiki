@@ -1,0 +1,779 @@
+{
+  "slug": "planner-support-for-microsoft-information-protection-mip-content-sensitivity-labels",
+  "roadmapId": 523819,
+  "title": "Planner: Microsoft Purview sensitivity labels on plan content",
+  "status": "held",
+  "date": "2026-12-03",
+  "version": 1,
+  "model": "gpt-6.1-sol",
+  "engine": "copilot",
+  "attempts": 1,
+  "standard": "8d9ea11d6387",
+  "writerStandard": "09a7e0bf2292",
+  "verifierVerdict": "hold",
+  "notes": [],
+  "hold": {
+    "reason": "failed",
+    "since": "2026-12-03",
+    "reasons": [
+      "1 blocking finding (claim 48)"
+    ]
+  },
+  "counts": {
+    "claims": 56,
+    "confirmed": 54,
+    "unconfirmed": 1,
+    "contradicted": 1,
+    "blocker": 1,
+    "major": 1,
+    "minor": 3
+  },
+  "summary": "The roadmap facts and the listed control operations are supported, but the Graph permission note omits the different permission required for application access. The claim that encrypted Loop tasks stop updating without warning is also unsubstantiated. The wider uncertainty about Planner content protection remains justified.",
+  "claims": [
+    {
+      "n": 1,
+      "where": "front matter: status; summary; What's changing",
+      "type": "record",
+      "claim": "The roadmap lists the feature as Launched.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"status\": \"Launched\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 2,
+      "where": "front matter: releasePhase; What's changing",
+      "type": "record",
+      "claim": "The roadmap release phase is General Availability.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"releasePhase\": [\"General Availability\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 3,
+      "where": "front matter: targetDate; What's changing",
+      "type": "record",
+      "claim": "The roadmap target is November CY2025.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"targetDate\": \"November CY2025\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 4,
+      "where": "front matter: clouds; What's changing; Scope",
+      "type": "record",
+      "claim": "The record lists Worldwide (Standard Multi-Tenant), with no US Government cloud listed.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 5,
+      "where": "front matter: platforms; What's changing; Scope",
+      "type": "record",
+      "claim": "The record lists Teams and Surface Devices and Web.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"platforms\": [\"Teams and Surface Devices\", \"Web\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 6,
+      "where": "front matter: previewDate",
+      "type": "record",
+      "claim": "The record supplies no preview date.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"previewDate\": null",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 7,
+      "where": "front matter: roadmapModified",
+      "type": "record",
+      "claim": "The record was modified on 2026-02-03T00:15:51.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"modified\": \"2026-02-03T00:15:51\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 8,
+      "where": "summary; What's changing; Why it matters; rationale: risk",
+      "type": "record",
+      "claim": "The roadmap describes MIP sensitivity labels enabling encryption and content-level protection in Planner.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Microsoft Information Protection (MIP) content sensitivity label support in Planner will enable encryption",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 9,
+      "where": "summary; What's changing; Why it matters; Risk assessment; Governance guidance",
+      "type": "record",
+      "claim": "The roadmap describes restrictions on copying, printing and exporting plan contents.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "restrict unauthorised actions such as copying, printing, or exporting plan contents",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 10,
+      "where": "summary; What's changing; Governance guidance",
+      "type": "record",
+      "claim": "The roadmap describes visual markings such as watermarks.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "add visual markings like watermarks for clear sensitivity awareness",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 11,
+      "where": "front matter: defaultState; Why it matters; rationale: risk",
+      "type": "default",
+      "claim": "The default state of this Planner content-protection feature is not stated.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Planner content sensitivity labels plan encryption watermark default mandatory publishing labels scope enable admin license pricing; opened Planner security, Purview labeling and Graph roster references. None states this content feature's arrival default.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 12,
+      "where": "front matter: licensing.model",
+      "type": "licensing",
+      "claim": "Licensing is unknown, with no feature-specific Planner entitlement published.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/planner/get-planner-set-up-for-your-organization",
+      "quote": "People with a Microsoft 365 license can use the Planner app.",
+      "severity": "minor",
+      "fix": "Set licensing.model to included under the standard's product-level entitlement rule. Add: 'The Planner app is available to people with a Microsoft 365 license; licensing specific to Planner content sensitivity labels is not yet published.' Cite https://learn.microsoft.com/planner/get-planner-set-up-for-your-organization and retain the separate Purview licensing caveats."
+    },
+    {
+      "n": 13,
+      "where": "front matter: licensing.notes; Cost and licensing; Open questions; rationale: cost",
+      "type": "absence",
+      "claim": "No Planner-content-label-specific licence requirement is published.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Planner\" \"sensitivity\" \"license\"; Planner content sensitivity labels plan encryption watermark default mandatory publishing labels scope enable admin license pricing. Opened Planner service description, Planner security, Purview service description and Get started with sensitivity labels.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 14,
+      "where": "Cost and licensing; rationale: cost",
+      "type": "absence",
+      "claim": "No meter or charge specific to Planner content labels is published.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Planner content sensitivity labels plan encryption watermark default mandatory publishing labels scope enable admin license pricing; \"Planner\" \"sensitivity\" \"license\". Opened Planner and Purview service descriptions and sensitivity-label licensing guidance; no feature-specific meter found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 15,
+      "where": "Cost and licensing: Sensitivity labels in general",
+      "type": "licensing",
+      "claim": "The Purview table includes Manual Sensitivity Labeling in Microsoft 365 E5/A5/G5/E3/A3/G3/F1/F3/Business Premium and other listed plans.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description",
+      "quote": "Microsoft 365 E5/A5/G5/E3/A3/G3/F1/F3/Business Premium\n| Manual Sensitivity Labeling | Included | Included | Included | Included | Included |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 16,
+      "where": "Cost and licensing: Sensitivity labels in general",
+      "type": "licensing",
+      "claim": "The same Purview section says sensitivity labelling, including automatic or policy-based labelling, requires Microsoft 365 E5 or Microsoft 365 Information Protection and Governance.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description",
+      "quote": "Sensitivity labeling, including automatic or policy‑based labeling, requires a Microsoft 365 E5 license or Microsoft 365 Information Protection and Governance (IPG).",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 17,
+      "where": "Cost and licensing: Admins",
+      "type": "licensing",
+      "claim": "Admins need a licence to manage sensitivity labels.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/get-started-with-sensitivity-labels",
+      "quote": "Admins also need a license to manage sensitivity labels.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 18,
+      "where": "front matter: licensing.notes; Cost and licensing: Planner",
+      "type": "licensing",
+      "claim": "Planner's Purview integration depends on an appropriate Purview licence, such as E5.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/planner/planner-security-privacy-compliance",
+      "quote": "Purview integration depends on an appropriate license for Purview (like the E5 license).",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 19,
+      "where": "What's changing; Cost and licensing: Planner",
+      "type": "absence",
+      "claim": "The Planner security page discusses eDiscovery, audit logs and retention but does not mention sensitivity labels.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: sensitivity labels in the fully opened Planner security, privacy, and compliance page. Its Purview section covers eDiscovery/history, audit logs and unsupported retention, with no sensitivity-label passage.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 20,
+      "where": "summary; What's changing; Why it matters; front matter: changes",
+      "type": "absence",
+      "claim": "Learn does not yet describe the roadmap's Planner content encryption, action restrictions and watermark behaviour.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Planner\" \"sensitivity\" \"content\" \"labels\" encryption; Planner content sensitivity labels plan encryption watermark default mandatory publishing labels scope enable admin license pricing. Opened Planner security, Loop labels and Graph roster assignment; no content-protection instructions found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 21,
+      "where": "What's changing; Why it matters; Open questions; front matter: changes",
+      "type": "behaviour",
+      "claim": "The Loop sensitivity-label page says Planner and To Do task management tools do not support encryption.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/sensitivity-labels-loop",
+      "quote": "Because the task management tools in Microsoft Planner and Microsoft To Do don't support encryption",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 22,
+      "where": "What's changing; Risk assessment: Data exposure; Governance guidance: Before rollout",
+      "type": "behaviour",
+      "claim": "Planner and To Do stop synchronising Loop components or pages encrypted by sensitivity labels.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/sensitivity-labels-loop",
+      "quote": "they stop synchronizing a Loop component or page that's encrypted by a sensitivity label.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 23,
+      "where": "Risk assessment: Data exposure",
+      "type": "behaviour",
+      "claim": "Encrypted Loop tasks can go stale without warning.",
+      "status": "unsupported",
+      "source": null,
+      "quote": "Searched: \"Planner\" \"sensitivity\" \"content\" \"labels\" encryption; read Use sensitivity labels with Microsoft Loop, especially Limitations for Loop components and pages. It states synchronisation stops, not whether users receive a warning.",
+      "severity": "major",
+      "fix": "Remove 'without warning'; retain 'so tasks tracked that way can go stale.'"
+    },
+    {
+      "n": 24,
+      "where": "What's changing: container labels",
+      "type": "applicability",
+      "claim": "Planner is listed as supporting sensitivity labels configured for groups and sites.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/sensitivity-labels-teams-groups-sites",
+      "quote": "The following apps and services support sensitivity labels configured for sites and group settings:\n    - Planner",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 25,
+      "where": "What's changing: container labels",
+      "type": "behaviour",
+      "claim": "Container-label protection is distinct from content-level markings and encryption.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/sensitivity-labels-teams-groups-sites",
+      "quote": "Items in these containers however, do not inherit the labels and therefore don't apply any item-level label settings, such as content markings and encryption.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 26,
+      "where": "Why it matters: opening sentence",
+      "type": "behaviour",
+      "claim": "Plans contain task titles, notes, checklists and attachments.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/office365/servicedescriptions/microsoft-planner-service-description",
+      "quote": "Simple task editing includes creating and assigning tasks and editing title, bucket, start and due date, priority, status, percent complete, labels, checklists, notes (rich text), attachments and recurrence.",
+      "severity": "minor",
+      "fix": "Add https://learn.microsoft.com/office365/servicedescriptions/microsoft-planner-service-description to sources."
+    },
+    {
+      "n": 27,
+      "where": "Risk assessment: Security & identity; Governance guidance: After rollout",
+      "type": "behaviour",
+      "claim": "A plan's container, including a group, meeting or channel, defines access to the plan.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/planner/planner-security-privacy-compliance",
+      "quote": "Within Planner, each Plan is inside a container, and access to the plan is defined by the container.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 28,
+      "where": "Scope: Roles",
+      "type": "role",
+      "claim": "There are no special administrative roles for Planner.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/planner/planner-security-privacy-compliance",
+      "quote": "There are no special administrative roles for Planner.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 29,
+      "where": "Scope: Plan types",
+      "type": "applicability",
+      "claim": "Planner's documented Purview eDiscovery support is for basic plans contained by groups, not premium or non-group plans.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/planner/planner-security-privacy-compliance",
+      "quote": "Purview eDiscovery and history are supported for basic plans contained by groups. Premium plans and non-group plans aren't currently supported.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 30,
+      "where": "Scope: Plan types",
+      "type": "behaviour",
+      "claim": "Premium plan data is stored in Dataverse.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/planner/planner-security-privacy-compliance",
+      "quote": "The data of premium plans are stored in Dataverse.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 31,
+      "where": "Scope: Plan types; Open questions",
+      "type": "absence",
+      "claim": "Coverage of basic versus premium plans by the roadmap's content protections is not documented.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Planner content sensitivity labels plan encryption watermark default mandatory publishing labels scope enable admin license pricing; \"Planner\" \"sensitivity\" \"content\" \"labels\" encryption. Read Planner security, service description and Graph roster references; no basic/premium protection matrix found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 32,
+      "where": "Risk assessment: Data exposure; Open questions",
+      "type": "absence",
+      "claim": "Which plan elements the content label protects is not documented.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Planner\" \"sensitivity\" \"notes\" \"attachments\"; \"Planner\" \"sensitivity\" \"content\" \"labels\" encryption. Read Planner security and Graph roster assignment; neither specifies label protection for notes, checklists, attachments or comments.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 33,
+      "where": "Why it matters; rationale: impact",
+      "type": "absence",
+      "claim": "Microsoft does not state who automatically sees the content-label option in Planner.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Planner\" \"sensitivity label\" \"enable\" \"portal\"; Planner roster sensitivity label assign user interface plan sensitivity label settings. Read Planner security, general label publishing and Graph roster assignment; no Planner content-label UI availability rule found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 34,
+      "where": "Why it matters: mandatory labelling; Open questions",
+      "type": "absence",
+      "claim": "Microsoft does not state whether existing mandatory label policies start applying to plan content when this roadmap feature arrives.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Planner\" \"sensitivity labels\" \"default\" \"mandatory\". Read Graph roster assignment/resource and general label publishing. The roster references enforce mandatory labels when enabled, but do not establish this roadmap feature's arrival behaviour or content-policy mapping.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 35,
+      "where": "Why it matters; Risk assessment: Autonomy & actions; Open questions",
+      "type": "absence",
+      "claim": "Whether default label-policy labels are automatically applied to plans is not stated.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Planner\" \"sensitivity labels\" \"default\" \"mandatory\"; opened general label policies, Planner security and Graph roster resource/assignment. They do not state a default content-label policy mapping for plans.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 36,
+      "where": "Why it matters; Scope: Prerequisites; Governance controls; Open questions",
+      "type": "absence",
+      "claim": "The label scope required for Planner content labels is not documented.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Planner content sensitivity labels plan encryption watermark default mandatory publishing labels scope enable admin license pricing; read Create and configure sensitivity labels, container labels and Graph roster assignment. No required Planner content-label scope found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 37,
+      "where": "Why it matters; rationale: risk",
+      "type": "absence",
+      "claim": "No source states that existing plans change automatically when this capability arrives.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Planner\" \"sensitivity labels\" \"existing plans\"; read the roadmap record, Planner security, container-label support and Graph roster assignment. No automatic alteration of existing plan content is stated.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 38,
+      "where": "Risk assessment: Security & identity",
+      "type": "absence",
+      "claim": "The interaction of content-label encryption permissions and plan-container membership is not documented.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Planner\" \"sensitivity\" \"content\" \"labels\" encryption; Planner roster sensitivity label assign user interface plan sensitivity label settings. Read Planner security, Loop labels and Graph roster resource/assignment; no content-encryption membership rule found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 39,
+      "where": "Risk assessment: Autonomy & actions",
+      "type": "absence",
+      "claim": "Whether auto-labelling policy rules reach plan content is not stated.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Planner\" \"sensitivity labels\" \"default\" \"mandatory\"; Planner content sensitivity labels plan encryption watermark default mandatory publishing labels scope enable admin license pricing. Read Graph roster assignment: its auto assignmentMethod does not document policy-driven plan-content labelling.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 40,
+      "where": "Risk assessment: Autonomy & actions",
+      "type": "record",
+      "claim": "The roadmap describes no autonomous task execution or other automated action.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "By enforcing content-level protections, Planner will help organisations prevent data leaks, maintain compliance, and enable secure collaboration without affecting productivity.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 41,
+      "where": "controls[0].ui; Governance controls table",
+      "type": "admin-path",
+      "claim": "Sensitivity labels can be created through Microsoft Purview portal > Solutions > Information Protection > Sensitivity labels > + Create > Label.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/create-sensitivity-labels",
+      "quote": "On the **Sensitivity labels** page, select **+ Create** and then **Label** to start the new sensitivity label configuration.",
+      "severity": "minor",
+      "fix": "Qualify this path in the row note as 'Modern label scheme'. Add: 'For the classic label scheme, select + Create a label on the Sensitivity labels page.' The cited page documents both schemes."
+    },
+    {
+      "n": 42,
+      "where": "controls[0].api; Governance controls table",
+      "type": "command",
+      "claim": "Set-Label -Identity <label> -EncryptionEnabled $true enables encryption for the selected sensitivity label.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/set-label",
+      "quote": "The EncryptionEnabled parameter specifies whether encryption in enabled. Valid values are:\n\n- $true: Encryption is enabled.\n- $false: Encryption is disabled.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 43,
+      "where": "controls[0].note; Governance controls table",
+      "type": "command",
+      "claim": "ApplyWaterMarkingEnabled is the Set-Label parameter that enables watermarking.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/set-label",
+      "quote": "The ApplyWaterMarkingEnabled parameter enables or disables the Apply Watermarking Header action for the label.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 44,
+      "where": "controls[1].ui; Governance guidance; Governance controls table; Scope: Roles",
+      "type": "admin-path",
+      "claim": "Label publishing is reached through Microsoft Purview portal > Solutions > Information Protection > Publishing policies > Publish label.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/create-sensitivity-labels",
+      "quote": "Sign in to the Microsoft Purview portal > **Solutions** > **Information Protection** > **Publishing policies**.\n2. On the **Label policies** page, select **Publish label** to start the **Create policy** configuration.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 45,
+      "where": "controls[1].api; Governance guidance; Governance controls table",
+      "type": "command",
+      "claim": "Set-LabelPolicy -Identity <policy> -AddLabels <labels> adds sensitivity labels to a label policy.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/set-labelpolicy",
+      "quote": "The AddLabels parameter specifies the sensitivity labels that you want to add to the policy. You can use any value that uniquely identifies the label.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 46,
+      "where": "controls[2].ui; Governance controls table",
+      "type": "absence",
+      "claim": "No administrator UI for assigning a sensitivity label to a roster-contained plan is documented.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Planner roster sensitivity label assign user interface plan sensitivity label settings; \"Planner\" \"sensitivity label\" \"enable\" \"portal\". Opened Graph roster assignment/resource and Planner security; results supplied APIs and PowerShell, not a roster-label admin UI.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 47,
+      "where": "controls[2].api; Governance controls table; Risk assessment; Governance controls",
+      "type": "command",
+      "claim": "POST /beta/planner/rosters/{rosterId}/assignSensitivityLabel assigns a sensitivity label to a roster associated with a plan.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/api/plannerroster-assignsensitivitylabel?view=graph-rest-beta",
+      "quote": "Assign a sensitivity label to a [plannerRoster](resources/plannerroster?view=graph-rest-beta) object.\n\nPOST /planner/rosters/{rosterId}/assignSensitivityLabel",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 48,
+      "where": "controls[2].note; Governance controls table",
+      "type": "role",
+      "claim": "The roster label operation needs Tasks.ReadWrite.",
+      "status": "contradicted",
+      "source": "https://learn.microsoft.com/graph/api/plannerroster-assignsensitivitylabel?view=graph-rest-beta",
+      "quote": "| Delegated (work or school account) | Tasks.ReadWrite | Not available. |\n| Delegated (personal Microsoft account) | Not supported. | Not supported. |\n| Application | Tasks.ReadWrite.All | Not available. |",
+      "severity": "blocker",
+      "fix": "Replace 'Needs Tasks.ReadWrite' with 'Delegated work or school access needs Tasks.ReadWrite; application access needs Tasks.ReadWrite.All.' Apply the same correction to the rendered table note."
+    },
+    {
+      "n": 49,
+      "where": "controls[2].note; Governance controls table",
+      "type": "command",
+      "claim": "The roster assignment request body uses sensitivityLabelId and assignmentMethod.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/api/plannerroster-assignsensitivitylabel?view=graph-rest-beta",
+      "quote": "assignmentMethod | [sensitivityLabelAssignmentMethod]\nsensitivityLabelId | String | The ID of the label that's applied to the roster.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 50,
+      "where": "controls[2].note; Risk assessment: Change & support; Governance controls",
+      "type": "availability",
+      "claim": "The documented roster assignment endpoint is beta and is not supported for production applications.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/api/plannerroster-assignsensitivitylabel?view=graph-rest-beta",
+      "quote": "APIs under the `/beta` version in Microsoft Graph are subject to change. Use of these APIs in production applications is not supported.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 51,
+      "where": "Governance controls: closing paragraph",
+      "type": "role",
+      "claim": "Set-Label and Set-LabelPolicy run in Security & Compliance PowerShell and require assigned Purview permissions.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/create-sensitivity-labels",
+      "quote": "Additional label settings are available with the [Set-Label](/en-us/powershell/module/exchange/set-label) cmdlet from [Security & Compliance PowerShell](/en-us/powershell/exchange/scc-powershell).",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 52,
+      "where": "controls[0].note; controls[1].note; Governance controls",
+      "type": "absence",
+      "claim": "Microsoft does not document which general label encryption and marking settings or Office-style publishing-policy behaviour Planner content labels honour.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Planner content sensitivity labels plan encryption watermark default mandatory publishing labels scope enable admin license pricing. Read general label creation/publishing, Planner security, Loop labels and Graph roster assignment; no Planner content-settings compatibility list found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 53,
+      "where": "controls[2].note; Governance controls",
+      "type": "absence",
+      "claim": "Microsoft does not identify roster assignment as the implementation of this roadmap item's content protection.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Planner roster sensitivity label assign user interface plan sensitivity label settings; \"Planner\" \"sensitivity\" \"content\" \"labels\" encryption. Read roadmap, Graph roster assignment/resource and Planner security; none links roster assignment to roadmap 523819 or its content restrictions.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 54,
+      "where": "Governance controls; Open questions",
+      "type": "absence",
+      "claim": "No separate Planner-level on/off switch for content sensitivity labels is documented.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Planner\" \"sensitivity label\" \"enable\" \"portal\"; Planner content sensitivity labels plan encryption watermark default mandatory publishing labels scope enable admin license pricing. Read Planner security and Graph roster references; no content-label enable/disable switch found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 55,
+      "where": "Scope: Prerequisites; Governance guidance",
+      "type": "behaviour",
+      "claim": "Labels must be published before users can select them in supporting applications and services.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/create-sensitivity-labels",
+      "quote": "Until you publish your labels, they won't be available to select in apps or for services. To publish the labels, they must be added to a label policy.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 56,
+      "where": "front matter: licensing.notes; Cost and licensing",
+      "type": "absence",
+      "claim": "The Purview service description has no Planner-specific sensitivity-labelling row.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Planner and Manual Sensitivity in the fetched Microsoft Purview service description; read its Information Protection sensitivity labeling text and plan tables. No Planner entry was present.",
+      "severity": null,
+      "fix": null
+    }
+  ],
+  "precheck": {
+    "at": "2026-12-03T03:55:08.627Z",
+    "summary": {
+      "links": 11,
+      "unreachable": 0,
+      "uiPaths": 2,
+      "uiPathsWithMissingWords": 0,
+      "apiCalls": 3,
+      "apiCallsNotOnPage": 0,
+      "roadmapDrift": 0
+    },
+    "linkChecks": [
+      {
+        "url": "https://www.microsoft.com/microsoft-365/roadmap?id=523819",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/planner/planner-security-privacy-compliance",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/purview/sensitivity-labels-loop",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/purview/sensitivity-labels-teams-groups-sites",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/purview/get-started-with-sensitivity-labels",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/purview/create-sensitivity-labels",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/powershell/module/exchangepowershell/set-label",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/powershell/module/exchangepowershell/set-labelpolicy",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/graph/api/plannerroster-assignsensitivitylabel?view=graph-rest-beta",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description#microsoft-purview-information-protection-sensitivity-labeling",
+        "ok": true,
+        "status": 200
+      }
+    ],
+    "controlChecks": [
+      {
+        "index": 0,
+        "side": "ui",
+        "governs": "Which sensitivity labels exist and their encryption and marking settings",
+        "docs": "https://learn.microsoft.com/purview/create-sensitivity-labels",
+        "reachable": true,
+        "segments": [
+          "Solutions",
+          "Information Protection",
+          "Sensitivity labels",
+          "+ Create",
+          "Label"
+        ],
+        "missing": []
+      },
+      {
+        "index": 0,
+        "side": "api",
+        "governs": "Which sensitivity labels exist and their encryption and marking settings",
+        "docs": "https://learn.microsoft.com/powershell/module/exchangepowershell/set-label",
+        "reachable": true,
+        "token": "Set-Label",
+        "found": true
+      },
+      {
+        "index": 1,
+        "side": "ui",
+        "governs": "Which users and groups receive published sensitivity labels",
+        "docs": "https://learn.microsoft.com/purview/create-sensitivity-labels",
+        "reachable": true,
+        "segments": [
+          "Solutions",
+          "Information Protection",
+          "Publishing policies",
+          "Publish label"
+        ],
+        "missing": []
+      },
+      {
+        "index": 1,
+        "side": "api",
+        "governs": "Which users and groups receive published sensitivity labels",
+        "docs": "https://learn.microsoft.com/powershell/module/exchangepowershell/set-labelpolicy",
+        "reachable": true,
+        "token": "Set-LabelPolicy",
+        "found": true
+      },
+      {
+        "index": 2,
+        "side": "api",
+        "governs": "Sensitivity label assigned to a roster-contained plan",
+        "docs": "https://learn.microsoft.com/graph/api/plannerroster-assignsensitivitylabel?view=graph-rest-beta",
+        "reachable": true,
+        "token": "/beta/planner/rosters",
+        "found": true
+      }
+    ],
+    "roadmapDrift": []
+  },
+  "history": []
+}

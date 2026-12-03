@@ -74,15 +74,17 @@ changes:
     note: "Corrected after the independent check: cost rating raised to medium, because Microsoft Copilot is included with Microsoft 365 E7 or needs an add-on for eligible plans."
   - date: "2026-11-25"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 48 statements confirmed"
+  - date: "2026-12-03"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 50 statements confirmed"
 version: 3
 verification:
   status: "verified"
-  date: "2026-11-25"
+  date: "2026-12-03"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 48
-  confirmed: 48
+  claims: 50
+  confirmed: 50
   unconfirmed: 0
   contradicted: 0
   attempts: 0

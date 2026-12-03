@@ -88,15 +88,17 @@ changes:
     note: "First briefing for this roadmap item: the roadmap shows Launched, and Learn documents the Egnyte connector, its deployment, licensing context and controls."
   - date: "2026-11-25"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 77 statements not yet confirmed"
+  - date: "2026-12-03"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 73 statements not yet confirmed"
 version: 1
 verification:
   status: "verified-with-gaps"
-  date: "2026-11-25"
+  date: "2026-12-03"
   version: 1
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 77
-  confirmed: 75
+  claims: 73
+  confirmed: 71
   unconfirmed: 1
   contradicted: 1
   attempts: 0
@@ -207,13 +209,12 @@ cost: Low. Learn says indexing synced connector data incurs no extra cost for te
 impact: Low. Admins deploy it; users notice only once a connection exists, when Egnyte files can appear in Copilot answers and search results.
 -->
 
-<!-- verifier-findings (2026-11-25, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-03, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, major] Why it matters; Open questions: first bullet / behaviour: The Egnyte deployment and overview pages state different default visibility settings. | Found: Searched: 'Egnyte connector default access permissions quick setup Everyone Only people default'; opened egnyte-deployment and egnyte-overview. Deployment states a default; overview describes both choices and recommends source-restricted access, without specifying a different setup default. | Fix: Replace 'The two Learn pages also differ on default visibility (see Data exposure below), which is the point to resolve before the first crawl.' with 'The deployment guide lists tenant-wide visibility by default, while the overview recommends restricting access to people with access to the data source.' Remove the first Open questions bullet; the overview's recommendation does not establish a competing default.
+- [unsupported, major] Why it matters: second paragraph; Open questions: first bullet / behaviour: The overview and deployment guide state different default visibility settings. | Found: Searched: Egnyte connector default access permissions quick setup Everyone Only people default. Opened egnyte-deployment and egnyte-overview: deployment states a default; overview lists choices and recommends one without stating another default. | Fix: Replace the sentence about differing defaults with 'The deployment guide lists tenant-wide visibility by default, while the overview recommends restricting access to people with access to the data source.' Remove the first Open questions bullet: a recommendation does not establish a competing default.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[0].ui; Governance controls table; What's changing / admin-path: Access permissions are reached through Microsoft 365 admin center > Copilot > Connectors > Gallery > Egnyte > Custom setup > Customize user settings > Access permissions. | Found: Select the Connectors tab, and then choose Gallery. ... From the list of available connectors, select Egnyte. ... To customize these values, choose Custom setup. ... Customize user settings ... Access permissions | Fix: The cited staged-rollout guide supports going from Copilot > Connectors to Gallery, so the shorter route is supported. To match the Egnyte deployment guide explicitly, use 'Copilot > Connectors > Connectors > Gallery > Egnyte > Custom setup > Customize user settings > Access permissions', explaining that the second Connectors is the tab; use 'Copilot > Connectors > Connectors > Gallery' in the deployment prose. | Source: https://learn.microsoft.com/microsoft-365/copilot/connectors/egnyte-deployment
-- [supported, minor] controls[2].governs; Governance controls table / behaviour: Deleting the connection removes the items indexed through it. | Found: To remove all items that were indexed via a connection, you can delete a connection. | Fix: Add https://learn.microsoft.com/graph/connecting-external-content-manage-connections to sources; it explicitly supports the row's indexed-data removal claim. | Source: https://learn.microsoft.com/graph/connecting-external-content-manage-connections
-- [supported, minor] Scope / behaviour: The Egnyte instance URL has the form https://<domain>.egnyte.com. | Found: Egnyte Domain: Enter only the domain prefix (for example, if your Egnyte URL is https://<your-domain>.egnyte.com, enter your-domain). | Fix: Add https://learn.microsoft.com/microsoft-365/copilot/connectors/egnyte-admin-setup to sources; its example explicitly supplies the domain placeholder lost in the deployment page's rendered URL. | Source: https://learn.microsoft.com/microsoft-365/copilot/connectors/egnyte-admin-setup
-- [contradicted, minor] Governance guidance: Before rollout; Governance controls table / consistency: The checklist names identity mapping, but the controls table has no identity-mapping row. | Found: Check whether Egnyte user emails match Microsoft Entra ID user principal names, to choose the identity mapping option. ... Table controls: access permissions; staged rollout; delete connection. | Fix: The Before rollout identity-mapping checklist step has no controls-table row. Remove that checklist bullet; retain the supported identity-mapping description in Risk assessment.
+- [supported, minor] controls[2].governs; Governance controls table / behaviour: Deleting a connection removes the items indexed through it. | Found: To remove all items that were indexed via a connection, you can delete a connection. | Fix: Add https://learn.microsoft.com/graph/connecting-external-content-manage-connections to sources; it explicitly documents removal of the indexed items. | Source: https://learn.microsoft.com/graph/connecting-external-content-manage-connections
+- [supported, minor] Scope: second paragraph / behaviour: The Egnyte instance URL has the form https://<domain>.egnyte.com. | Found: Egnyte Domain: Enter only the domain prefix (for example, if your Egnyte URL is https://<your-domain>.egnyte.com, enter your-domain). | Fix: Add https://learn.microsoft.com/microsoft-365/copilot/connectors/egnyte-admin-setup to sources; it explicitly supplies the domain placeholder missing from the deployment page's rendered URL. | Source: https://learn.microsoft.com/microsoft-365/copilot/connectors/egnyte-admin-setup
+- [contradicted, minor] Governance guidance; Governance controls table / consistency: The checklist's controls are represented in the controls table. | Found: Check whether Egnyte user emails match Microsoft Entra ID user principal names, to choose the identity mapping option. ... Check the connection state ... Watch for Failed ... Table: access permissions; staged rollout; delete. | Fix: The identity-mapping checklist bullet and the connection-state/service-health monitoring checklist bullets have no corresponding controls-table rows. Remove those checklist bullets to align the checklist with the existing table; retain the supported factual descriptions elsewhere.
 -->

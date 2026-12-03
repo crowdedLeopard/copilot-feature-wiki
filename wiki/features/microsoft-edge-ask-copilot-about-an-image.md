@@ -81,15 +81,17 @@ changes:
     note: "Corrected after verification: EdgeEntraCopilotPageContext now documents image sharing from the context menu and its DLP exclusion; licensing model set to included for the product-level entitlement."
   - date: "2026-11-25"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 66 statements not yet confirmed"
+  - date: "2026-12-03"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 69 statements not yet confirmed"
 version: 3
 verification:
   status: "verified-with-gaps"
-  date: "2026-11-25"
+  date: "2026-12-03"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 66
-  confirmed: 65
+  claims: 69
+  confirmed: 68
   unconfirmed: 0
   contradicted: 1
   attempts: 0
@@ -194,8 +196,8 @@ cost: Low. The only cost the sources show is admin time to review two Edge polic
 impact: Medium. Users signed in to Edge with a work account who right-click images would notice it; Microsoft has not stated whether it arrives on by default.
 -->
 
-<!-- verifier-findings (2026-11-25, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-03, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [contradicted, minor] Governance guidance: Before rollout, DLP bullet / consistency: The checklist asks readers to take stock of DLP protection, but the controls table has no DLP row. | Found: Identify which pages your DLP policies protect, so a pilot can test whether an image on such a page can be sent to Copilot. The table contains only EdgeEntraCopilotPageContext and Microsoft365CopilotChatIconEnabled. | Fix: Remove the Before rollout bullet 'Identify which pages your DLP policies protect, so a pilot can test whether an image on such a page can be sent to Copilot.' It names a checklist control without a table row; retain the sourced DLP exclusion and pilot advice in Risk assessment.
+- [contradicted, minor] Governance guidance: Before rollout, DLP bullet / consistency: The checklist asks readers to take stock of DLP protection, but the controls table has no corresponding row. | Found: Identify which pages your DLP policies protect, so a pilot can test whether an image on such a page can be sent to Copilot. The table contains only EdgeEntraCopilotPageContext and Microsoft365CopilotChatIconEnabled. | Fix: Remove the Before rollout bullet 'Identify which pages your DLP policies protect, so a pilot can test whether an image on such a page can be sent to Copilot.' Retain the sourced DLP exclusion and pilot advice in Risk assessment.
 -->

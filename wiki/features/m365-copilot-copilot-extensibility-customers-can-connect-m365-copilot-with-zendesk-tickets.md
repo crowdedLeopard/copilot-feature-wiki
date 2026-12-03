@@ -100,15 +100,17 @@ changes:
     note: "Corrected: the Confidential OAuth client is Microsoft's recommendation, not a requirement; removed the Copilot Visibility row and instruction as unconfirmed for this connector; dropped an unsupported cost statement; completed the creation path."
   - date: "2026-12-02"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 83 statements not yet confirmed"
+  - date: "2026-12-03"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 85 statements not yet confirmed"
 version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-02"
+  date: "2026-12-03"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 83
-  confirmed: 82
+  claims: 85
+  confirmed: 84
   unconfirmed: 0
   contradicted: 1
   attempts: 0
@@ -207,9 +209,9 @@ cost: Low. Microsoft says synced connector indexing costs nothing extra for tena
 impact: Low. Only administrators are involved until a connection is deployed; after that, support staff and others granted access see Zendesk tickets in Copilot and search results.
 -->
 
-<!-- verifier-findings (2026-12-02, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-03, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Governance controls / applicability: The Microsoft Graph connection API manages only connections an app created or was explicitly authorised to manage. | Found: You can only view and manage the connections that you created or were explicitly authorized to manage. | Fix: Replace this clause with: 'The Graph connection-management overview says apps can manage connections they created or were explicitly authorised to manage; however, the permissions reference documents ExternalConnection.ReadWrite.All as allowing an app to read and write all external connections.' Cite https://learn.microsoft.com/graph/permissions-reference#externalconnectionreadwriteall alongside the existing overview. | Source: https://learn.microsoft.com/graph/connecting-external-content-manage-connections
-- [contradicted, minor] Governance guidance: After rollout; Governance controls / consistency: The monitoring control named in the governance checklist is represented in the controls table. | Found: Watch the connection state on Your Connections. ... The controls table lists connection creation, access permissions, identity mapping and staged rollout, but not connection-state monitoring. | Fix: Remove the checklist bullet 'Watch the connection state on Your Connections.' It names a monitoring control that has no table row; do not add a new row as part of this correction.
+- [supported, minor] Governance controls / applicability: The Graph connection-management API manages only connections an app created or was explicitly authorized to manage. | Found: You can only view and manage the connections that you created or were explicitly authorized to manage. | Fix: Replace this clause with: 'The Graph connection-management overview says apps can manage connections they created or were explicitly authorised to manage; however, the permissions reference documents ExternalConnection.ReadWrite.All as allowing an app to read and write all external connections.' Add https://learn.microsoft.com/graph/permissions-reference#externalconnectionreadwriteall to sources; its description says 'Allows the app to read and write all external connections without a signed-in user.' | Source: https://learn.microsoft.com/graph/connecting-external-content-manage-connections
+- [contradicted, minor] Governance guidance: After rollout; Governance controls table / consistency: The governance checklist's connection-state monitoring control is represented in the controls table. | Found: Watch the connection state on Your Connections. ... The controls table lists connection creation, access permissions, identity mapping and staged rollout, but no connection-state monitoring control. | Fix: Remove the checklist bullet 'Watch the connection state on Your Connections.' It names a monitoring control that has no controls-table row; do not add a row as part of this correction.
 -->

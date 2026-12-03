@@ -86,15 +86,17 @@ changes:
     note: "Corrected the service-side auto-labeling licensing statement to the Microsoft Purview service description row, and removed the auditing and reporting checklist steps and the reporting-switch absence."
   - date: "2026-11-25"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 70 statements not yet confirmed"
+  - date: "2026-12-03"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 68 statements not yet confirmed"
 version: 3
 verification:
   status: "verified-with-gaps"
-  date: "2026-11-25"
+  date: "2026-12-03"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 70
-  confirmed: 69
+  claims: 68
+  confirmed: 67
   unconfirmed: 0
   contradicted: 1
   attempts: 0
@@ -189,10 +191,10 @@ cost: Low. The only cost the sources show is admin time to revisit policies. Mic
 impact: Low. Compliance and information protection admins notice the new limits and reports; Microsoft's notice expects no impact on end users.
 -->
 
-<!-- verifier-findings (2026-11-25, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-03, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[0].ui; Governance controls table / admin-path: Solutions > Information Protection > Policies > Auto-labeling policies > Create auto-labeling policy is the portal entry point for explicit SharePoint targeting. | Found: Sign in to the Microsoft Purview portal ... **Solutions** > **Information Protection** > **Policies** > **Auto-labeling policies**. ... Select **+ Create auto-labeling policy**. | Fix: The path stops at the creation wizard. Extend it to 'Solutions > Information Protection > Policies > Auto-labeling policies > Create auto-labeling policy > Automatically apply label only > Choose info you want this label applied to > Custom > Custom policy > Choose a label to auto-apply > Assign admin units > Choose locations where you want to apply the label > SharePoint > Included', following https://learn.microsoft.com/purview/apply-sensitivity-label-automatically#creating-an-auto-labeling-policy. | Source: https://learn.microsoft.com/purview/apply-sensitivity-label-automatically
-- [supported, minor] controls[1].ui; Governance controls table / admin-path: Settings > Roles and scopes > Adaptive scopes opens the portal page for configuring adaptive scopes. | Found: Sign in to the Microsoft Purview portal > **Settings** > **Roles and scopes** > **Adaptive scopes**. ... On the **Adaptive scopes** page, select **+ Create scope**. | Fix: The path stops on the scope-list page. Extend it to 'Settings > Roles and scopes > Adaptive scopes > Create scope > Full directory > SharePoint sites > Advanced query builder' to reach the documented SharePoint membership-query control at https://learn.microsoft.com/purview/purview-adaptive-scopes#how-to-configure-an-adaptive-scope. | Source: https://learn.microsoft.com/purview/purview-adaptive-scopes
-- [contradicted, minor] Governance guidance: Before rollout and At rollout; Governance controls table / consistency: Every control the governance checklist asks administrators to check is represented in the controls table. | Found: Checklist: 'Confirm that the roles you need are assigned'; 'Check whether any policy in your tenant uses administrative units'; 'Test any enlarged policy in simulation first'. The table has only explicit site selection and adaptive-scope targeting rows. | Fix: The role-assignment check, policy administrative-unit check and simulation step have no corresponding controls-table rows. Remove those three checklist bullets if strict checklist/table alignment is required; do not add control rows as part of this correction.
+- [supported, minor] controls[0].ui; Governance controls table / admin-path: Solutions > Information Protection > Policies > Auto-labeling policies > Create auto-labeling policy is the Purview portal entry point for explicit SharePoint targeting. | Found: Sign in to the Microsoft Purview portal ... **Solutions** > **Information Protection** > **Policies** > **Auto-labeling policies**. ... Select **+ Create auto-labeling policy**. | Fix: The path stops at the creation wizard. Extend it to 'Solutions > Information Protection > Policies > Auto-labeling policies > Create auto-labeling policy > Automatically apply label only > Choose info you want this label applied to > Custom > Custom policy > Choose a label to auto-apply > Assign admin units > Full directory > Choose locations where you want to apply the label > SharePoint > Included', following https://learn.microsoft.com/purview/apply-sensitivity-label-automatically#creating-an-auto-labeling-policy. | Source: https://learn.microsoft.com/purview/apply-sensitivity-label-automatically
+- [supported, minor] controls[1].ui; Governance controls table / admin-path: Settings > Roles and scopes > Adaptive scopes opens the Purview portal page for adaptive scope configuration. | Found: Sign in to the Microsoft Purview portal > **Settings** > **Roles and scopes** > **Adaptive scopes**. ... On the **Adaptive scopes** page, select **+ Create scope**. | Fix: The path stops on the scope-list page. Extend it to 'Settings > Roles and scopes > Adaptive scopes > Create scope > Full directory > SharePoint sites > Advanced query builder' to reach the documented SharePoint membership-query control at https://learn.microsoft.com/purview/purview-adaptive-scopes#how-to-configure-an-adaptive-scope. | Source: https://learn.microsoft.com/purview/purview-adaptive-scopes
+- [contradicted, minor] Governance guidance: Before rollout; Governance controls / consistency: The checklist asks administrators to check role assignments and administrative-unit restrictions, but the controls table has no corresponding rows. | Found: 'Confirm that the roles you need are assigned' and 'Check whether any policy in your tenant uses administrative units' versus table rows limited to explicit SharePoint site selection and adaptive SharePoint targeting. | Fix: Remove the second and third bullets under Governance guidance > Before rollout; their role and administrative-unit facts already remain in Risk assessment and Governance controls. Do not add control rows.
 -->

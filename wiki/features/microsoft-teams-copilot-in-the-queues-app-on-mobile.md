@@ -135,15 +135,17 @@ changes:
     note: "Corrected: added the SharePoint site administrator requirement for assigning the recording template, replaced the claim that licence assignment is the only documented control with the notice's Copilot licence statement, and marked rollout completion dates as expected."
   - date: "2026-11-25"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 70 statements not yet confirmed"
+  - date: "2026-12-03"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 75 statements not yet confirmed"
 version: 5
 verification:
   status: "verified-with-gaps"
-  date: "2026-11-25"
+  date: "2026-12-03"
   version: 5
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 70
-  confirmed: 70
+  claims: 75
+  confirmed: 75
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -249,9 +251,10 @@ cost: Medium. Users need a Teams Premium licence for the Queues app and a Micros
 impact: Low. Only calling reps and supervisor leads in call queues, with the right licences and recorded calls, will see it; most Teams users are unaffected.
 -->
 
-<!-- verifier-findings (2026-11-25, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-03, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[0].api / command: POST /v1.0/users/{id | userPrincipalName}/assignLicense assigns or removes user licences. | Found: Add or remove licenses for the user to enable or disable their use of Microsoft cloud offerings that the company has licenses to. POST /users/{id | userPrincipalName}/assignLicense | Fix: Keep the call unchanged. Add to controls[0].note: 'The request body uses addLicenses to assign licences and removeLicenses to remove them.' The v1.0 reference documents both properties. | Source: https://learn.microsoft.com/graph/api/user-assignlicense
-- [supported, minor] Governance guidance: Before rollout, automatic recording bullet / admin-path: Teams admin center > Voice > Call queue is the starting page for checking automatic recording. | Found: go to Voice > Call queue. Select the call queue you want to have automatic recording for. On the Templates tab, scroll to find the Automatic recording template section. | Fix: Expand the shortened parenthetical path to 'Teams admin center > Voice > Call queue > call queue > Templates > Automatic recording template', matching controls[1].ui. | Source: https://learn.microsoft.com/microsoftteams/aa-cq-setup-call-queue-template-recording-automatic
+- [supported, minor] controls[0].api; Governance controls: licence assignment row / command: POST /v1.0/users/{id | userPrincipalName}/assignLicense assigns or removes user licences. | Found: POST /users/{id | userPrincipalName}/assignLicense ... addLicenses ... licenses to add. ... removeLicenses ... licenses to remove. | Fix: Keep the call unchanged. Add to controls[0].note: 'The request body uses addLicenses to assign licences and removeLicenses to remove them.' | Source: https://learn.microsoft.com/graph/api/user-assignlicense
+- [supported, minor] controls[3].note; Risk assessment: Change & support; Governance controls / behaviour: Turning off Microsoft apps disables Queues together with Insights and Tasks rather than disabling Copilot alone. | Found: You can turn off the Queues app via the Teams admin center. However, doing so also turns off other Microsoft apps like Insights and Tasks. | Fix: Retain the cited Queues guidance, but add: 'Microsoft's app-centric management guidance qualifies this: org-wide app settings do not override app availability individually saved for Specific users and groups, Everyone or No one.' Cite https://learn.microsoft.com/microsoftteams/app-centric-management#default-settings-for-app-availability alongside the Queues page. | Source: https://learn.microsoft.com/microsoftteams/manage-queues-app
+- [supported, minor] Governance guidance: Before rollout, automatic recording bullet / admin-path: Teams admin center > Voice > Call queue is the starting page for checking automatic recording. | Found: go to Voice > Call queue. Select the call queue you want to have automatic recording for. On the Templates tab, scroll to find the Automatic recording template section. | Fix: Expand the parenthetical path to 'Teams admin center > Voice > Call queue > call queue > Templates > Automatic recording template', matching controls[1].ui. | Source: https://learn.microsoft.com/microsoftteams/aa-cq-setup-call-queue-template-recording-automatic
 -->

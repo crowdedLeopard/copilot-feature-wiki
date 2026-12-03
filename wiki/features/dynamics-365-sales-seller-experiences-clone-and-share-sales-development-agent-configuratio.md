@@ -88,19 +88,23 @@ changes:
     note: "Corrected after verification: the controls notes now say the Graph activate action is a reviewed beta contract whose availability depends on the schema and backend release."
   - date: "2026-12-03"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 65 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 4
+  - date: "2026-12-03"
+    note: "Corrected after verification: the Sales Development agent's public preview availability and start of consumption billing is now December 3, 2026, as the service description gives it."
+  - date: "2026-12-03"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 74 statements confirmed"
+version: 5
 verification:
-  status: "held"
+  status: "verified"
   date: "2026-12-03"
-  version: 4
+  version: 5
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 65
-  confirmed: 64
+  claims: 74
+  confirmed: 74
   unconfirmed: 0
-  contradicted: 1
-  attempts: 1
-  hash: "b56189a4f5c11c27dcfad515b4cb715b"
+  contradicted: 0
+  attempts: 0
+  hash: "f340f2ec3b551f824b43818d294074c9"
 ---
 
 ## What's changing
@@ -137,7 +141,7 @@ Microsoft has not stated what happens on arrival, so base your plan on the fact 
 
 Microsoft Learn's copy-configuration page names no licence and no meter for the copy. The activation page for the Sales Development agent (preview) says to have "the required subscriptions and licenses for Microsoft 365, Microsoft 365 Copilot, and Microsoft Teams", and its enablement steps have an administrator purchase the $0 Agent 365 SKU, which includes a license for 25 agent instances. Those are the requirements for the agent the copy runs inside, and the wiki reads them as covering this feature too; Microsoft has not published anything more specific.
 
-The Microsoft 365 Resources for Agents service description lists Sales Development Agent public preview availability as December 1, 2026, when consumption billing begins. It publishes 100 Copilot Credits per agent per month for the agent account and persistent resource access, and says all agent activity, including model, context, tools and runtime usage, is billed consumptively. The activation page still describes the $0 preview SKU; that SKU price does not establish that agent activity is unmetered.
+The Microsoft 365 Resources for Agents service description lists Sales Development Agent public preview availability as December 3, 2026, when consumption billing begins. It publishes 100 Copilot Credits per agent per month for the agent account and persistent resource access, and says all agent activity, including model, context, tools and runtime usage, is billed consumptively. The activation page still describes the $0 preview SKU; that SKU price does not establish that agent activity is unmetered.
 
 A credit rate or price specific to exporting or importing a configuration is not yet published. The indirect cost is manager time to export, import and validate each target agent, and to re-add knowledge sources by hand.
 
@@ -190,12 +194,6 @@ No tenant-wide switch for exporting or importing a configuration is documented, 
 
 <!-- rationale
 risk: Medium. The export is a downloadable file of business-specific playbook and guideline content, and Microsoft Learn documents no admin control over exporting or importing it.
-cost: Variable. Microsoft publishes consumption billing via Copilot Credits for Sales Development agents from December 1, 2026; no export/import-specific rate is published.
+cost: Variable. Microsoft publishes consumption billing via Copilot Credits for Sales Development agents from December 3, 2026; no export/import-specific rate is published.
 impact: Low. Per the Learn page, those who manage both agents carry out the copy; sellers notice only that a new agent starts with the same playbook and settings.
--->
-
-<!-- verifier-findings (2026-12-03, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] Cost and licensing; rationale: cost / date: The service description lists December 1, 2026 as Sales Development Agent public preview availability and the start of consumption billing. | Found: Public Preview availability | November 30, 2026 | December 3, 2026 | December 3, 2026 Consumption billing begins when each product becomes available. | Fix: Replace 'December 1, 2026' with 'December 3, 2026' in Cost and licensing and the cost rationale. The service description's Sales Development Agent and Service Agent column gives December 3, 2026; its footnote says consumption billing begins when each product becomes available. | Source: https://learn.microsoft.com/office365/servicedescriptions/office-365-platform-service-description/microsoft-365-resources-for-agents
 -->

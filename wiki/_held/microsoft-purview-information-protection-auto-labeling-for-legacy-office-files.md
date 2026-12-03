@@ -115,18 +115,20 @@ changes:
     note: "Corrected after verification: the comparison of the notice's dates with the roadmap's target months now says preview completion falls after the roadmap's November CY2026 preview target month."
   - date: "2026-11-25"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 84 statements confirmed"
+  - date: "2026-12-03"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 3 of 76 statements contradicted, 0 unconfirmed; taken offline until corrected"
 version: 5
 verification:
-  status: "verified"
-  date: "2026-11-25"
+  status: "held"
+  date: "2026-12-03"
   version: 5
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 84
-  confirmed: 84
+  claims: 76
+  confirmed: 73
   unconfirmed: 0
-  contradicted: 0
-  attempts: 0
+  contradicted: 3
+  attempts: 1
   hash: "8fd9f19c159843b4e75875de8a34ba0a"
 ---
 
@@ -233,4 +235,13 @@ The cmdlet reference states that Set-AutoSensitivityLabelPolicy is available onl
 risk: Medium. Once a policy covers legacy files, enforcement can label older files at scale; Microsoft's notice advises running a new or updated policy in simulation and reviewing the results before enabling it.
 cost: Low. Microsoft's service description lists client and service-side automatic sensitivity labeling as included with Microsoft 365 E5-tier licences, and no separate licence or meter for legacy formats is published; the known cost is admin time to edit and rerun policies.
 impact: Medium. People who own legacy files in the SharePoint sites and OneDrive accounts a policy covers may find them labelled; users outside those locations are not affected by the notice.
+-->
+
+<!-- verifier-findings (2026-12-03, held; checked by gpt-6.1-sol)
+The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [contradicted, blocker] Governance guidance: After rollout; What's changing / absence: The Learn auto-labeling page does not yet mention or describe legacy formats. | Found: PDF documents and Office files for Word (.doc, .docx), PowerPoint (.ppt, .pptx), and Excel (.xls, .xlsx) are supported by Microsoft Purview auto-labeling policies. | Fix: Replace the documentation-gap statements in What's changing and After rollout with: 'Learn now documents .doc, .xls and .ppt support in SharePoint and OneDrive, while the supplied roadmap record still says In development and MC1530948 gives the preview and general availability rollout windows.' Retain the roadmap and notice dates as attributed targets, not proof of tenant availability. | Source: https://learn.microsoft.com/purview/apply-sensitivity-label-automatically
+- [contradicted, blocker] front matter: defaultState; summary; Why it matters; Risk assessment; Scope / default: Legacy-format coverage is admin-opt-in: existing policies stay unchanged until an administrator edits and reruns them. | Found: Auto-labeling policies created before support for legacy Office files (.doc, .ppt, and .xls) was added automatically label new and modified legacy files that match the policy conditions. | Fix: Set defaultState to 'on'. Replace unqualified statements that existing policies stay unchanged or require an edit for all legacy-file coverage with: 'Learn says existing policies automatically label new and modified legacy files that match their conditions. To scan existing legacy files previously skipped, edit and save the policy; MC1530948 also instructs administrators to run the policy again.' Apply this distinction in the summary, What's changing, Why it matters, Risk assessment and Scope; keep the notice's instructions explicitly attributed. | Source: https://learn.microsoft.com/purview/apply-sensitivity-label-automatically
+These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
+- [contradicted, minor] front matter: action / consistency: The review action rating fits an optional change that does nothing until an administrator chooses it. | Found: action: "review"; risk: "medium"; previewDate: "November CY2026"; targetDate: "December CY2026". Learn says existing policies automatically label new and modified legacy files that match policy conditions. | Fix: Set action to 'act-now': as of December 3, 2026, the supplied rollout window is current, the page rates risk medium, and Learn documents automatic coverage of new and modified legacy files under existing policies. The schema's act-now definition applies; no new control row is needed.
 -->

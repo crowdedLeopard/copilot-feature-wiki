@@ -1,0 +1,874 @@
+{
+  "slug": "m365-copilot-identify-the-group-of-decision-makers-to-engage-in-each-account",
+  "roadmapId": 582570,
+  "title": "Copilot Cowork: Customer Insights - Journeys skill suggests the decision makers to target in each account",
+  "status": "verified-with-gaps",
+  "date": "2026-12-03",
+  "version": 1,
+  "model": "gpt-6.1-sol",
+  "engine": "copilot",
+  "attempts": 0,
+  "standard": "8d9ea11d6387",
+  "writerStandard": "09a7e0bf2292",
+  "verifierVerdict": "pass",
+  "notes": [],
+  "hold": null,
+  "counts": {
+    "claims": 62,
+    "confirmed": 61,
+    "unconfirmed": 0,
+    "contradicted": 1,
+    "blocker": 0,
+    "major": 0,
+    "minor": 3
+  },
+  "summary": "The roadmap facts, licensing prerequisites, plugin controls and Graph operations are supported. Minor corrections should complete the spending-policy route, qualify access for inactive policies, and reconcile the checklist with the controls table.",
+  "claims": [
+    {
+      "n": 1,
+      "where": "front matter: status; What's changing",
+      "type": "record",
+      "claim": "The roadmap item is In development.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"status\": \"In development\", \"statusKey\": \"in-development\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 2,
+      "where": "front matter: targetDate; What's changing; Scope",
+      "type": "record",
+      "claim": "General availability is targeted for June CY2027.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"targetDate\": \"June CY2027\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 3,
+      "where": "summary; front matter: previewDate; What's changing; Scope",
+      "type": "record",
+      "claim": "Preview is targeted for February CY2027.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"previewDate\": \"February CY2027\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 4,
+      "where": "front matter: clouds; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap lists Worldwide (Standard Multi-Tenant).",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 5,
+      "where": "front matter: platforms; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap lists the Web platform.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"platforms\": [\"Web\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 6,
+      "where": "front matter: releasePhase",
+      "type": "record",
+      "claim": "The release phases are General Availability and Preview.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"releasePhase\": [\"General Availability\", \"Preview\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 7,
+      "where": "front matter: products; What's changing",
+      "type": "record",
+      "claim": "The item is listed against Microsoft Copilot (Microsoft 365) and Dynamics 365 Customer Insights - Journeys.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"products\": [\"Microsoft Copilot (Microsoft 365)\", \"Dynamics 365 Customer Insights - Journeys\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 8,
+      "where": "title; summary; What's changing; Why it matters",
+      "type": "record",
+      "claim": "The planned Target Group skill in Cowork uses an outreach goal and account list to suggest contacts and their buying-decision roles for each account.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "The Target Group skill in Cowork uses your outreach goal and account list to suggest target groups, identifying key stakeholders and their roles in the buying decision.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 9,
+      "where": "What's changing; Risk assessment: Data exposure; rationale: risk",
+      "type": "record",
+      "claim": "Suggestions are based on contacts' roles and previous interactions.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Share your outreach goal and receive suggested target group of contact for each account, based on their role and previous interactions.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 10,
+      "where": "What's changing; Governance guidance: At rollout",
+      "type": "record",
+      "claim": "Users can review excluded contacts, including inactive contacts.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Check the list of contact that were excluded, such as inactive contacts, and correct any role.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 11,
+      "where": "What's changing; Governance guidance: At rollout",
+      "type": "record",
+      "claim": "Users can correct a contact's role.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Check the list of contact that were excluded, such as inactive contacts, and correct any role.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 12,
+      "where": "summary; What's changing; Risk assessment: Autonomy & actions",
+      "type": "record",
+      "claim": "The roadmap places target-group validation before segment creation.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Validate the target group for this outreach before the segment is created.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 13,
+      "where": "front matter: roadmapModified",
+      "type": "record",
+      "claim": "The roadmap record was modified at 2026-12-02T23:58:27.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"modified\": \"2026-12-02T23:58:27\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 14,
+      "where": "What's changing",
+      "type": "date",
+      "claim": "Microsoft announced the Customer Insights marketing plugin and skills as generally available in the October 2026 update.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/dynamics365/customer-insights/journeys/whats-new-marketing",
+      "quote": "### October 2026 update\n#### General availability\n- **Marketing tools, skills, and plugin are now available in Copilot Cowork**",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 15,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "The plugin documentation lists Customer brief and value metrics, Customer outreach, and Email content advisor as its three skills.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/dynamics365/customer-insights/journeys/use-customer-insights-copilot-cowork-skills",
+      "quote": "The Customer Insights plugin contributes three skills",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 16,
+      "where": "What's changing; Risk assessment: Autonomy & actions",
+      "type": "absence",
+      "claim": "Learn does not yet describe the Target Group skill or how its validated group becomes a segment.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Customer Insights\" \"Target Group\" \"Cowork\" skill setting enabled default API. Opened use-customer-insights-copilot-cowork-skills and whats-new-marketing; neither describes Target Group or its segment-creation mechanism.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 17,
+      "where": "What's changing; Risk assessment: Autonomy & actions",
+      "type": "behaviour",
+      "claim": "The Customer Insights plugin requests explicit confirmation before creating or changing a record.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/dynamics365/customer-insights/journeys/use-customer-insights-copilot-cowork-skills",
+      "quote": "the plugin asks for explicit confirmation before it creates or changes a record",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 18,
+      "where": "Why it matters; Risk assessment: Data exposure; Risk assessment: Security & identity",
+      "type": "behaviour",
+      "claim": "All plugin Dataverse access uses the Dataverse MCP server with the user's delegated identity.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/dynamics365/customer-insights/journeys/use-customer-insights-copilot-cowork-skills",
+      "quote": "All Dataverse access flows through the Dataverse MCP server using your delegated identity",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 19,
+      "where": "Why it matters; Risk assessment; rationale: risk",
+      "type": "applicability",
+      "claim": "The user's existing Dataverse permissions bound the Customer Insights records Cowork can access.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/dynamics365/customer-insights/journeys/use-customer-insights-copilot-cowork-skills",
+      "quote": "Work within permissions already in place. All Dataverse access flows through the Dataverse MCP server using your delegated identity, so Cowork sees exactly the records you can see.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 20,
+      "where": "Why it matters",
+      "type": "behaviour",
+      "claim": "Marketing segments can supply the audience for journeys that send email.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/dynamics365/customer-insights/journeys/use-customer-insights-copilot-cowork-skills",
+      "quote": "Customer outreach | Resolves marketing segments and audiences in Customer Insights - Journeys, applies the consent gate, creates and publishes emails and customer journeys. | \"Create a journey that emails this segment after a form submission.\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 21,
+      "where": "Risk assessment: Change & support; Governance guidance: At rollout",
+      "type": "behaviour",
+      "claim": "The user selects the environment in the plugin's settings, determining where prompts run.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/dynamics365/customer-insights/journeys/use-customer-insights-copilot-cowork-skills",
+      "quote": "select the settings icon and then select the environment from the Choose which environment to connect to drop-down list. Environment selection determines which Dynamics 365 environment your Cowork prompts run against.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 22,
+      "where": "front matter: defaultState; Why it matters; Open questions",
+      "type": "default",
+      "claim": "The Target Group skill's default state, including whether existing plugin users receive it automatically, is not stated.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Customer Insights\" \"Target Group\" \"Cowork\" skill setting enabled default API. Read roadmap, use-customer-insights-copilot-cowork-skills and cowork-manage-plugins; none states this skill's default.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 23,
+      "where": "Why it matters",
+      "type": "absence",
+      "claim": "No source states that this planned skill changes existing behaviour for users without Cowork and the Customer Insights plugin.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Cowork\" \"Target Group\" skill default enable disable license credits pricing; \"Customer Insights\" \"Target Group\" \"Cowork\" skill setting enabled default API. Read roadmap and plugin prerequisites; no such existing-behaviour change is stated.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 24,
+      "where": "front matter: licensing; Cost and licensing: Licences; Scope; rationale: cost",
+      "type": "licensing",
+      "claim": "Using the Customer Insights plugin requires a Microsoft 365 Copilot licence.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/dynamics365/customer-insights/journeys/use-customer-insights-copilot-cowork-skills",
+      "quote": "A Microsoft 365 Copilot license, which gives you access to Cowork.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 25,
+      "where": "front matter: licensing; Cost and licensing: Licences; Scope; rationales",
+      "type": "licensing",
+      "claim": "Only users with the appropriate Dynamics 365 Customer Insights licence can use the plugin to reach Customer Insights data.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/dynamics365/customer-insights/journeys/use-customer-insights-copilot-cowork-skills",
+      "quote": "The appropriate Dynamics 365 Customer Insights license. The plugin is available to Cowork users, but only users licensed for Customer Insights can use it to reach Customer Insights data.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 26,
+      "where": "Cost and licensing: Meter; front matter: licensing",
+      "type": "licensing",
+      "claim": "Administrators must enable usage-based billing for users to access Cowork.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/cowork/cowork-admin-governance",
+      "quote": "To allow users to access Cowork, admins must enable usage-based billing.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 27,
+      "where": "front matter: licensing.model; front matter: cost; rationale: cost",
+      "type": "licensing",
+      "claim": "The mixed licensing model and variable cost reflect prerequisite licences plus metered Cowork consumption.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/cowork/cowork-admin-governance",
+      "quote": "Cowork uses a usage-based billing model. Activities such as model responses, tool and skill calls, image generation, and browser tasks count toward your organization's consumption.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 28,
+      "where": "Cost and licensing: Meter",
+      "type": "cost",
+      "claim": "Model responses and tool and skill calls contribute to the organisation's Cowork consumption.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/cowork/cowork-admin-governance",
+      "quote": "Activities such as model responses, tool and skill calls, image generation, and browser tasks count toward your organization's consumption.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 29,
+      "where": "Cost and licensing: Meter; Governance guidance: After rollout",
+      "type": "cost",
+      "claim": "Administrators can view Cowork usage in the Microsoft 365 admin center.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/cowork/cowork-admin-governance",
+      "quote": "Admins see usage in the Microsoft 365 admin center",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 30,
+      "where": "Cost and licensing: Meter; Governance guidance: After rollout",
+      "type": "cost",
+      "claim": "Administrators can set per-user or per-group consumption limits.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/cowork/cowork-admin-governance",
+      "quote": "Admins see usage in the Microsoft 365 admin center and can set per-user or per-group limits.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 31,
+      "where": "Cost and licensing: Meter; rationale: cost",
+      "type": "cost",
+      "claim": "Cowork consumption uses Copilot Credits and its administration page links to the Copilot Credits Guide.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/cowork/cowork-admin-governance",
+      "quote": "Learn more about usage-based billing in the following links:\n- Copilot Credits Guide",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 32,
+      "where": "front matter: licensing.notes; Cost and licensing: Not yet published; rationale: cost; Open questions",
+      "type": "absence",
+      "claim": "No credit rate or licence condition specific to the Target Group skill is published.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Cowork\" \"Target Group\" skill Copilot Credits licensing rate. Read cowork-admin-governance, Customer Insights plugin prerequisites, Plan licensing and cost results, and usage-based-billing-copilot-credits-cost; none gives a Target Group-specific rate or condition.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 33,
+      "where": "controls[0].ui; Governance controls table",
+      "type": "admin-path",
+      "claim": "Cowork can be selected via Microsoft 365 admin center > Copilot > Cost Management > Configuration > + Add spending policy > Select agents and services > Cowork.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/cowork/cowork-admin-governance",
+      "quote": "On the Scope user and group step, choose Specific groups and select the security group.\nOn the Select agents and services step, select Cowork.",
+      "severity": "minor",
+      "fix": "Complete the documented group-scoped route in controls[0].ui.path and its rendered table cell: Copilot > Cost Management > Configuration > + Add spending policy > Scope user and group > Specific groups > group > Select agents and services > Cowork. The omitted step chooses the policy's target scope, not a different control."
+    },
+    {
+      "n": 34,
+      "where": "controls[0].api; controls[0].note; Governance controls table",
+      "type": "command",
+      "claim": "POST /beta/copilot/costManagement/spendingPolicies/{id}/serviceSettings adds the Cowork service setting using serviceId and state.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/cost-management/spendingpolicyservicesetting-create",
+      "quote": "Required properties are serviceId and state.\nPOST https://graph.microsoft.com/beta/copilot/costManagement/spendingPolicies/3f9e2c1a-0000-0000-0000-00000000c21b/serviceSettings",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 35,
+      "where": "controls[0].note; Governance guidance: Before rollout; Governance controls",
+      "type": "applicability",
+      "claim": "Any spending policy selecting Cowork grants access to users in its scope.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/cowork/cowork-admin-governance",
+      "quote": "Users in the scope of a spending policy that selects Cowork can use Cowork.",
+      "severity": "minor",
+      "fix": "Qualify each occurrence as 'An enabled spending policy that selects Cowork grants access to users in its scope.' The cited resource reference at https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/cost-management/resources/spendingpolicyservicesetting adds: 'A service setting has no effect while the parent policy is disabled or provisioning.'"
+    },
+    {
+      "n": 36,
+      "where": "Governance controls",
+      "type": "applicability",
+      "claim": "Removing a user's Cowork access requires removing them from every spending policy that includes Cowork.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/cowork/cowork-admin-governance",
+      "quote": "To remove access for a user, remove them from every spending policy that includes Cowork.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 37,
+      "where": "controls[0].note; Cost and licensing: Meter; Governance controls",
+      "type": "cost",
+      "claim": "A low credit limit does not block Cowork access.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/cowork/cowork-admin-governance",
+      "quote": "A low credit limit doesn't block access.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 38,
+      "where": "controls[1].ui; Governance controls table",
+      "type": "admin-path",
+      "claim": "Plugin visibility is controlled in Microsoft 365 admin center > Agents > Tools > plugin > Users > Available to specific users or groups.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/cowork/cowork-manage-plugins",
+      "quote": "select Agents > Tools.\nFind the plugin you want to manage and go to the Users tab.\nAvailable to specific users or groups: Only the users or security groups you specify can view the plugin.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 39,
+      "where": "controls[1].api; controls[1].note; Governance controls table",
+      "type": "command",
+      "claim": "PATCH /beta/copilot/admin/catalog/packages/{id} sets package availability using availableTo and allowedUsersAndGroups.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/package/copilotpackagedetail-update",
+      "quote": "PATCH https://graph.microsoft.com/beta/copilot/admin/catalog/packages/{id}\navailableTo: Enum value specifying which users or groups within the tenant can access this package. Required if updating allowedUsersAndGroups.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 40,
+      "where": "controls[2].ui; Governance controls table",
+      "type": "admin-path",
+      "claim": "Automatic plugin installation is managed in Microsoft 365 admin center > Agents > Tools > plugin > Installed for.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/cowork/cowork-manage-plugins",
+      "quote": "Select Agents along with either All agents or Tools.\nSelect the plugin to open its details.\nSelect Installed for, and select All users or Specific users/groups.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 41,
+      "where": "controls[2].api; controls[2].note; Governance controls table",
+      "type": "command",
+      "claim": "PATCH /beta/copilot/admin/catalog/packages/{id} sets automatic deployment using deployedTo and acquireUsersAndGroups.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/package/copilotpackagedetail-update",
+      "quote": "PATCH https://graph.microsoft.com/beta/copilot/admin/catalog/packages/{id}\nacquireUsersAndGroups: Users/groups for whom the package is deployed.\ndeployedTo: Enum value indicating the deployment scope of the package. Required if updating acquireUsersAndGroups.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 42,
+      "where": "controls[3].ui; Governance controls table",
+      "type": "admin-path",
+      "claim": "Tenant-wide plugin blocking is in Microsoft 365 admin center > Agents > Tools > plugin > Users > Block.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/cowork/cowork-manage-plugins",
+      "quote": "select Agents > Tools.\nFind the plugin you want to manage and go to the Users tab.\nSelect Block: No users in your tenant can access the plugin.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 43,
+      "where": "controls[3].api; Governance controls table",
+      "type": "command",
+      "claim": "POST /beta/copilot/admin/catalog/packages/{id}/block blocks the plugin package.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/package/copilotpackage-block",
+      "quote": "Block a Copilot package to prevent its usage.\nPOST https://graph.microsoft.com/beta/copilot/admin/catalog/packages/{id}/block",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 44,
+      "where": "Scope: Admin roles; controls[1].note",
+      "type": "role",
+      "claim": "Managing Cowork plugins requires a tenant administrator or the Copilot administrator role.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/cowork/cowork-manage-plugins",
+      "quote": "Microsoft 365 admin center access: You must be a tenant administrator, or have the Copilot administrator role.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 45,
+      "where": "controls[1].note; controls[3].note; Governance controls",
+      "type": "licensing",
+      "claim": "The Graph Package Management API requires a Microsoft Agent 365 licence.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/package/copilotpackage-block",
+      "quote": "Access to the Package Management API requires a Microsoft Agent 365 license.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 46,
+      "where": "controls[0].note; Governance controls",
+      "type": "behaviour",
+      "claim": "The listed Graph operations use beta APIs.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/package/copilotpackagedetail-update",
+      "quote": "APIs under the /beta version are subject to change. Use of these APIs in production applications is not supported.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 47,
+      "where": "controls[4]; Governance controls; Open questions",
+      "type": "absence",
+      "claim": "No separate admin UI or API switch is documented for the Target Group skill itself.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Customer Insights\" \"Target Group\" \"Cowork\" skill setting enabled default API. Opened the Customer Insights skills and Cowork plugin-management pages and Graph package update/block references; no Target Group-specific setting or property is documented.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 48,
+      "where": "controls[2].note; Governance controls",
+      "type": "behaviour",
+      "claim": "Target users cannot remove admin-deployed plugins.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/cowork/cowork-manage-plugins",
+      "quote": "Users can't remove these plugins, but they can enable or disable them for their own conversations from the Sources & Skills panel.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 49,
+      "where": "controls[3].note; Governance controls",
+      "type": "behaviour",
+      "claim": "Plugin blocking affects new conversations; conversations already using the plugin continue until they end.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/cowork/cowork-manage-plugins",
+      "quote": "Blocking takes effect for new conversations. Conversations already in progress that use the plugin continue until they end.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 50,
+      "where": "Scope: Users and Prerequisite; rationale: impact",
+      "type": "applicability",
+      "claim": "The Customer Insights plugin requires a Customer Insights environment that the user's account can access.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/dynamics365/customer-insights/journeys/use-customer-insights-copilot-cowork-skills",
+      "quote": "A Dynamics 365 Customer Insights environment — Data, Journeys, or both — that your account can access.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 51,
+      "where": "Scope: Prerequisite",
+      "type": "behaviour",
+      "claim": "The plugin reads and writes segment and other marketing records in Dataverse.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/dynamics365/customer-insights/journeys/use-customer-insights-copilot-cowork-skills",
+      "quote": "journey, segment, email, and consent records are read from and written to Dataverse.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 52,
+      "where": "Governance controls",
+      "type": "role",
+      "claim": "Accessing Dataverse MCP environment settings requires the Power Platform administrator role.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-apps/maker/data-platform/data-platform-mcp-disable",
+      "quote": "Power Platform administrator role in order to access Dataverse MCP server environment settings",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 53,
+      "where": "Governance controls",
+      "type": "applicability",
+      "claim": "Disabling an environment's Dataverse MCP server stops every tool and agent relying on it, not just Cowork.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-apps/maker/data-platform/data-platform-mcp-disable",
+      "quote": "Disabling the Dataverse MCP Server stops all tools and agents that rely on it.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 54,
+      "where": "Governance guidance: After rollout; Governance controls",
+      "type": "applicability",
+      "claim": "Cowork and plugin interactions appear under Copilot activities in Microsoft Purview audit logs.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/cowork/cowork-manage-plugins",
+      "quote": "Microsoft Purview audit logs capture Copilot activities for your organization, including interactions with Cowork and its plugins. Audit entries appear under Copilot activities in Microsoft Purview. Audit Standard provides these logs at no extra cost.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 55,
+      "where": "Governance guidance; Governance controls table",
+      "type": "consistency",
+      "claim": "The governance checklist names controls that the controls table does not cover.",
+      "status": "contradicted",
+      "source": "page",
+      "quote": "Confirm ... which security roles marketers hold ...\nTell marketers to check the environment selected ...\nSearch the Microsoft Purview audit log ...\nTable: Cowork access; plugin visibility; plugin installation; plugin blocking; separate skill switch.",
+      "severity": "minor",
+      "fix": "The checklist steps to review Customer Insights security roles, check the plugin's selected environment, and search Purview audit logs have no corresponding controls-table rows. These are the unmatched steps; this finding does not request additional control rows."
+    },
+    {
+      "n": 56,
+      "where": "Governance controls; controls[4].note",
+      "type": "applicability",
+      "claim": "The documented availability and block controls govern the Customer Insights plugin as a whole rather than an individual skill.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/cowork/cowork-manage-plugins",
+      "quote": "A Cowork plugin is a package distributed through the Microsoft 365 App Store that can contain:\nSkills\nConnectors\nSelect Block: No users in your tenant can access the plugin.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 57,
+      "where": "controls[0].note; Governance controls table",
+      "type": "command",
+      "claim": "The serviceId value cowork identifies the governed Cowork service category.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/cost-management/resources/spendingpolicyservicesetting",
+      "quote": "serviceId: The key identifying a governed service category, such as cowork or workIQ.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 58,
+      "where": "controls[2].note; Governance controls",
+      "type": "behaviour",
+      "claim": "Users can turn plugins off for their own conversations through Sources & Skills, including admin-deployed plugins.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/cowork/cowork-manage-plugins",
+      "quote": "Users can enable or disable any plugin—including admin-deployed ones—from the Sources & Skills panel.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 59,
+      "where": "Scope: Prerequisite",
+      "type": "applicability",
+      "claim": "The Dataverse MCP server must be enabled for the Customer Insights environment used by the plugin.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/dynamics365/customer-insights/journeys/use-customer-insights-copilot-cowork-skills",
+      "quote": "The Dataverse MCP server enabled for that environment",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 60,
+      "where": "Governance controls",
+      "type": "admin-path",
+      "claim": "Dataverse MCP environment settings are managed in Power Platform admin center.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-apps/maker/data-platform/data-platform-mcp-disable",
+      "quote": "Go to Power Platform admin center. Select Manage > Environments.\nSelect the Environment Name ... select Settings ... Product > Features ... Dataverse Model Context Protocol",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 61,
+      "where": "Governance controls",
+      "type": "cost",
+      "claim": "Audit Standard provides the described Cowork and plugin audit logs at no extra cost.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/cowork/cowork-manage-plugins",
+      "quote": "Audit Standard provides these logs at no extra cost.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 62,
+      "where": "Scope: Users; rationale: impact",
+      "type": "applicability",
+      "claim": "Using the Customer Insights plugin's skills requires turning the plugin on.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/dynamics365/customer-insights/journeys/use-customer-insights-copilot-cowork-skills",
+      "quote": "In the list of installed plugins, turn on the Dynamics 365 Customer Insights toggle.",
+      "severity": null,
+      "fix": null
+    }
+  ],
+  "precheck": {
+    "at": "2026-12-03T03:55:07.610Z",
+    "summary": {
+      "links": 10,
+      "unreachable": 0,
+      "uiPaths": 4,
+      "uiPathsWithMissingWords": 0,
+      "apiCalls": 4,
+      "apiCallsNotOnPage": 0,
+      "roadmapDrift": 0
+    },
+    "linkChecks": [
+      {
+        "url": "https://www.microsoft.com/microsoft-365/roadmap?id=582570",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/dynamics365/customer-insights/journeys/use-customer-insights-copilot-cowork-skills",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/dynamics365/customer-insights/journeys/whats-new-marketing",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/copilot/cowork/cowork-admin-governance",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/copilot/cowork/cowork-manage-plugins",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/cost-management/resources/spendingpolicyservicesetting",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/power-apps/maker/data-platform/data-platform-mcp-disable",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/cost-management/spendingpolicyservicesetting-create",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/package/copilotpackagedetail-update",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/package/copilotpackage-block",
+        "ok": true,
+        "status": 200
+      }
+    ],
+    "controlChecks": [
+      {
+        "index": 0,
+        "side": "ui",
+        "governs": "Which users can use Copilot Cowork at all (spending policy that selects Cowork)",
+        "docs": "https://learn.microsoft.com/copilot/cowork/cowork-admin-governance",
+        "reachable": true,
+        "segments": [
+          "Copilot",
+          "Cost Management",
+          "Configuration",
+          "+ Add spending policy",
+          "Select agents and services",
+          "Cowork"
+        ],
+        "missing": []
+      },
+      {
+        "index": 0,
+        "side": "api",
+        "governs": "Which users can use Copilot Cowork at all (spending policy that selects Cowork)",
+        "docs": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/cost-management/spendingpolicyservicesetting-create",
+        "reachable": true,
+        "token": "/beta/copilot/costManagement",
+        "found": true
+      },
+      {
+        "index": 1,
+        "side": "ui",
+        "governs": "Which users or groups can see the Dynamics 365 Customer Insights plugin",
+        "docs": "https://learn.microsoft.com/copilot/cowork/cowork-manage-plugins",
+        "reachable": true,
+        "segments": [
+          "Agents",
+          "Tools",
+          "plugin",
+          "Users",
+          "Available to specific users or groups"
+        ],
+        "missing": []
+      },
+      {
+        "index": 1,
+        "side": "api",
+        "governs": "Which users or groups can see the Dynamics 365 Customer Insights plugin",
+        "docs": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/package/copilotpackagedetail-update",
+        "reachable": true,
+        "token": "/beta/copilot/admin",
+        "found": true
+      },
+      {
+        "index": 2,
+        "side": "ui",
+        "governs": "Which users or groups have the plugin installed for them automatically",
+        "docs": "https://learn.microsoft.com/copilot/cowork/cowork-manage-plugins",
+        "reachable": true,
+        "segments": [
+          "Agents",
+          "Tools",
+          "plugin",
+          "Installed for"
+        ],
+        "missing": []
+      },
+      {
+        "index": 2,
+        "side": "api",
+        "governs": "Which users or groups have the plugin installed for them automatically",
+        "docs": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/package/copilotpackagedetail-update",
+        "reachable": true,
+        "token": "/beta/copilot/admin",
+        "found": true
+      },
+      {
+        "index": 3,
+        "side": "ui",
+        "governs": "Blocking the Dynamics 365 Customer Insights plugin for everyone in the tenant",
+        "docs": "https://learn.microsoft.com/copilot/cowork/cowork-manage-plugins",
+        "reachable": true,
+        "segments": [
+          "Agents",
+          "Tools",
+          "plugin",
+          "Users",
+          "Block"
+        ],
+        "missing": []
+      },
+      {
+        "index": 3,
+        "side": "api",
+        "governs": "Blocking the Dynamics 365 Customer Insights plugin for everyone in the tenant",
+        "docs": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/package/copilotpackage-block",
+        "reachable": true,
+        "token": "/beta/copilot/admin",
+        "found": true
+      }
+    ],
+    "roadmapDrift": []
+  },
+  "history": []
+}

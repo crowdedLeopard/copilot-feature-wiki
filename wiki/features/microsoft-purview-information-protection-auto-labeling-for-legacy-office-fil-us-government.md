@@ -96,19 +96,23 @@ changes:
     note: "Corrected after verification: Learn now documents .doc, .xls and .ppt support and how existing policies treat legacy files, so the default state is on and the action is act-now; removed the documentation-absence statements and the open question they answered."
   - date: "2026-12-03"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 60 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 4
+  - date: "2026-12-03"
+    note: "Corrected after verification: removed the statement that Learn does not describe file-extension conditions and exceptions for legacy files, and the open question that rested on it."
+  - date: "2026-12-03"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 60 statements confirmed"
+version: 5
 verification:
-  status: "held"
+  status: "verified"
   date: "2026-12-03"
-  version: 4
+  version: 5
   model: "gpt-6.1-sol"
   engine: "copilot"
   claims: 60
-  confirmed: 59
+  confirmed: 60
   unconfirmed: 0
-  contradicted: 1
-  attempts: 2
-  hash: "aede97a56784ef692157511dc5983553"
+  contradicted: 0
+  attempts: 0
+  hash: "25c9451381dc1f28b795cf5fecb08c9e"
 ---
 
 ## What's changing
@@ -189,13 +193,12 @@ Review existing policy scope and simulation results before support reaches the t
 </tbody>
 </table>
 
-Both controls already exist for auto-labeling policies, and neither is specific to legacy formats. Learn documents an Attachment or file extension is condition and rule exceptions for auto-labeling policies, but does not yet describe their use with .doc, .xls or .ppt files.
+Both controls already exist for auto-labeling policies, and neither is specific to legacy formats. Learn documents an Attachment or file extension is condition and rule exceptions for auto-labeling policies.
 
 Set-AutoSensitivityLabelPolicy is available only in Security & Compliance PowerShell. Turning a policy on needs the Compliance Administrator or Compliance Data Administrator role; without one, the Turn on policy button appears greyed out.
 
 ## Open questions
 
-- How will existing file-extension conditions and exceptions apply to legacy formats once support arrives? Watch the Learn auto-labeling page.
 - Will auto-labeling of legacy formats in GCC, GCC High and DoD carry the same entitlement as the client and service-side automatic sensitivity labeling entry in the Microsoft Purview service description? Watch that service description.
 - When will the roadmap status move from In development, and will this item's December CY2026 target hold? Watch roadmap item 578872 and Message center.
 
@@ -203,10 +206,4 @@ Set-AutoSensitivityLabelPolicy is available only in Security & Compliance PowerS
 risk: Medium. Learn says existing auto-labeling policies automatically label matching new and modified legacy files once support reaches the tenant, so a policy in enforcement mode can label older files without a user acting; previously skipped existing files need an edit and save of the policy to trigger a new scan.
 cost: Low. The service-description matrix lists service-side automatic sensitivity labeling in qualifying subscriptions and names no separate meter for legacy formats; the known cost is admin time to review policies and simulation results. Nothing specific to legacy formats is published.
 impact: Medium. Owners of older Office files in the SharePoint sites and OneDrive accounts a policy covers may see labels appear; people outside those locations are not affected by the roadmap description.
--->
-
-<!-- verifier-findings (2026-12-03, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] Governance controls: first paragraph; Open questions: first bullet / absence: Learn has not documented the applicability of existing file-extension conditions and exceptions to .doc, .xls and .ppt files. | Found: automatically label new and modified legacy files that match the policy conditions. ... Other conditions that you can select: ... Attachment or file extension is ... create new rules by using conditions and exceptions. | Fix: Replace the final sentence of the first Governance controls paragraph with 'Learn documents an Attachment or file extension is condition and rule exceptions for auto-labeling policies.' Remove the first Open questions bullet. The cited article explicitly includes .doc, .xls and .ppt in supported files and says existing policies evaluate matching legacy files under their policy conditions; it does not exclude them from the documented conditions and exceptions. No legacy-specific configuration procedure is needed to establish that general applicability. | Source: https://learn.microsoft.com/purview/apply-sensitivity-label-automatically
 -->

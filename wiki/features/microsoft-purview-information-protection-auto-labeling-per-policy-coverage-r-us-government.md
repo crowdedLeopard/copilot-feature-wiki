@@ -76,15 +76,17 @@ changes:
     note: "Correction: licensing now follows the Purview service description's service-side automatic labeling entitlement (AIP P2 standalone and E5 Compliance removed), with matching cost and impact rationales."
   - date: "2026-11-25"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 75 statements confirmed"
+  - date: "2026-12-03"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 77 statements not yet confirmed"
 version: 3
 verification:
-  status: "verified"
-  date: "2026-11-25"
+  status: "verified-with-gaps"
+  date: "2026-12-03"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 75
-  confirmed: 75
+  claims: 77
+  confirmed: 77
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -180,4 +182,10 @@ The second row is today's alternative: it reports labeling progress for enabled 
 risk: Low. The report is a view of labeling outcomes for policies already turned on, and the roadmap description says nothing about it labelling, moving or deleting files itself.
 cost: Low. The Microsoft Purview service description lists service-side automatic sensitivity labeling in its included feature matrix; no separate report-specific charge is documented, so the cost to plan for is admin time.
 impact: Low. The roadmap describes a report for administrators monitoring enforced auto-labeling policies; end users are not mentioned in its description.
+-->
+
+<!-- verifier-findings (2026-12-03, verified-with-gaps; checked by gpt-6.1-sol)
+The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
+- [supported, minor] Governance guidance: At rollout / behaviour: The View details review experience has Labeled items and Labeling failures tabs for comparison. | Found: Earlier portal experiences might open Activity explorer instead. [...] The newer review page has separate **Overview**, **Labeled items**, and **Labeling failures** tabs. | Fix: Replace the first At rollout bullet with: 'Open View coverage on one policy and, in the newer portal experience, compare its buckets with the Labeled items and Labeling failures tabs under View details. Earlier portal experiences might open Activity explorer instead.' | Source: https://learn.microsoft.com/purview/apply-sensitivity-label-automatically
 -->

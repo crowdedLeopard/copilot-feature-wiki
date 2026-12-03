@@ -5,12 +5,18 @@ slug: "settings-catalog"
 summary: "The settings catalog is the Intune profile type that lists every configurable setting for a platform, so administrators build a policy from individual settings, decide which users or devices receive it and see per-setting status and conflicts."
 created: "2026-12-03"
 updated: "2026-12-03"
-version: 1
+version: 2
 tags: ["settings-catalog","intune","policy","macos","ios","declarative-device-management","assignment-filters","group-policy","microsoft-graph","powershell"]
 covers: []
 sources:
   - title: "Use the Intune settings catalog to configure settings"
     url: "https://learn.microsoft.com/intune/device-configuration/settings-catalog/"
+    kind: "learn"
+  - title: "View and monitor device configuration policies in Microsoft Intune"
+    url: "https://learn.microsoft.com/intune/device-configuration/monitor-device-profile"
+    kind: "learn"
+  - title: "Configuration service providers for IT pros"
+    url: "https://learn.microsoft.com/windows/configuration/provisioning-packages/how-it-pros-can-use-configuration-service-providers"
     kind: "learn"
   - title: "Create deviceManagementConfigurationPolicy"
     url: "https://learn.microsoft.com/graph/api/intune-deviceconfigv2-devicemanagementconfigurationpolicy-create?view=graph-rest-beta"
@@ -36,7 +42,7 @@ controls:
     scope: "tenant"
     ui:
       surface: "Microsoft Intune admin center"
-      path: "Devices > Manage devices > Configuration > Create > New policy > platform > Settings catalog > Create > Configuration settings > Add settings"
+      path: "Devices > Manage devices > Configuration > Create > New policy > platform > Settings catalog > Create > Basics > Configuration settings > Add settings"
       docs: "https://learn.microsoft.com/intune/device-configuration/settings-catalog/"
     api:
       kind: "graph"
@@ -53,12 +59,12 @@ controls:
       kind: "graph"
       call: "POST /beta/deviceManagement/configurationPolicies/{deviceManagementConfigurationPolicyId}/settings"
       docs: "https://learn.microsoft.com/graph/api/intune-deviceconfigv2-devicemanagementconfigurationsetting-create?view=graph-rest-beta"
-    note: "The minus sign in the UI sets a setting to Not configured and removes it from the policy. The Graph call adds a setting."
+    note: "The minus sign in the UI sets a setting to Not configured and removes it from the policy. The Graph call adds a setting. The request body supplies settingInstance."
   - governs: "Which users or groups receive a catalog policy"
     scope: "group"
     ui:
       surface: "Microsoft Intune admin center"
-      path: "Devices > Manage devices > Configuration > Create > New policy > platform > Settings catalog > Create > Assignments"
+      path: "Devices > Manage devices > Configuration > Create > New policy > platform > Settings catalog > Create > Basics > Configuration settings > Scope tags > Assignments"
       docs: "https://learn.microsoft.com/intune/device-configuration/settings-catalog/"
     api:
       kind: "powershell"
@@ -69,7 +75,7 @@ controls:
     scope: "other"
     ui:
       surface: "Microsoft Intune admin center"
-      path: "Devices > Manage devices > Configuration > Create > New policy > platform > Settings catalog > Create > Scope tags"
+      path: "Devices > Manage devices > Configuration > Create > New policy > platform > Settings catalog > Create > Basics > Configuration settings > Scope tags"
       docs: "https://learn.microsoft.com/intune/device-configuration/settings-catalog/"
     api:
       kind: "graph"
@@ -83,18 +89,22 @@ changes:
     note: "New concept page explaining the Intune settings catalog: how policies are built from individual settings, scope behaviour, conflicts, licensing and the admin centre and Graph controls."
   - date: "2026-12-03"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 2 of 84 statements contradicted, 1 unconfirmed; taken offline until corrected"
+  - date: "2026-12-03"
+    note: "Corrected the reporting note so View report and the per-setting status report are described separately, removed an unsupported claim about removed settings, and completed the wizard paths in the controls table."
+  - date: "2026-12-03"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 94 statements not yet confirmed"
 verification:
-  status: "held"
+  status: "verified-with-gaps"
   date: "2026-12-03"
-  version: 1
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 84
-  confirmed: 81
-  unconfirmed: 1
-  contradicted: 2
-  attempts: 1
-  hash: "4274b566ec75e0c878e6f554a74fc2c7"
+  claims: 94
+  confirmed: 94
+  unconfirmed: 0
+  contradicted: 0
+  attempts: 0
+  hash: "ab4cd7280516171b90e03b79b160aea2"
 ---
 
 ## What it is
@@ -127,7 +137,7 @@ Microsoft publishes no separate price or meter for the settings catalog; it is a
 
 ## Risks and limits
 
-- **Removing a setting unlocks it.** The minus sign (Not configured) stops Intune managing the setting: at the next check-in it is no longer locked, and another policy or the device user can change it. It does not put a value back.
+- **Removing a setting unlocks it.** The minus sign (Not configured) stops Intune managing the setting: at the next check-in it is no longer locked, and another policy or the device user can change it.
 - **Conflicts.** Setting the same setting to different values in two policies, including catalog policies, causes a conflict. The setting shows in per-setting status, and the policy under **Assignment failures**.
 - **Scope reaches further than the group.** A device-scoped setting assigned to a user applies to all users on the device once that user signs in and Intune syncs; a user-scoped setting assigned to a device applies to all users of that device. Where both scopes of a setting are assigned, user scope takes precedence.
 - **Early check-ins.** Before a user hive exists, some user-scoped settings show as *not applicable*, which can be misread as a failure.
@@ -144,10 +154,10 @@ Microsoft publishes no separate price or meter for the settings catalog; it is a
 <table class="controls">
 <thead><tr><th>Control</th><th>Admin UI</th><th>API and automation</th></tr></thead>
 <tbody>
-<tr><td data-label="Control"><strong>Creation of a settings catalog policy for a platform and the settings it manages</strong><br><small>Tenant</small><br><small class="controls__note">Needs at least the Policy and Profile Manager role. The request body sets name, platforms and technologies.</small></td><td data-label="Admin UI"><strong>Microsoft Intune admin center</strong><br>Devices › Manage devices › Configuration › Create › New policy › platform › Settings catalog › Create › Configuration settings › Add settings <a href="https://learn.microsoft.com/intune/device-configuration/settings-catalog/" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>Microsoft Graph</strong><br><code>POST /beta/deviceManagement/configurationPolicies</code> <a href="https://learn.microsoft.com/graph/api/intune-deviceconfigv2-devicemanagementconfigurationpolicy-create?view=graph-rest-beta" rel="noopener" class="controls__docs">Learn</a></td></tr>
-<tr><td data-label="Control"><strong>Which settings an existing catalog policy manages and their values</strong><br><small class="controls__note">The minus sign in the UI sets a setting to Not configured and removes it from the policy. The Graph call adds a setting.</small></td><td data-label="Admin UI"><strong>Microsoft Intune admin center</strong><br>Devices › Manage devices › Configuration › policy › Configuration settings <a href="https://learn.microsoft.com/intune/device-configuration/settings-catalog/" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>Microsoft Graph</strong><br><code>POST /beta/deviceManagement/configurationPolicies/{deviceManagementConfigurationPolicyId}/settings</code> <a href="https://learn.microsoft.com/graph/api/intune-deviceconfigv2-devicemanagementconfigurationsetting-create?view=graph-rest-beta" rel="noopener" class="controls__docs">Learn</a></td></tr>
-<tr><td data-label="Control"><strong>Which users or groups receive a catalog policy</strong><br><small>Group</small><br><small class="controls__note">The target can carry an assignment filter ID and filter type.</small></td><td data-label="Admin UI"><strong>Microsoft Intune admin center</strong><br>Devices › Manage devices › Configuration › Create › New policy › platform › Settings catalog › Create › Assignments <a href="https://learn.microsoft.com/intune/device-configuration/settings-catalog/" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>New-MgBetaDeviceManagementConfigurationPolicyAssignment -DeviceManagementConfigurationPolicyId &lt;string&gt; -Target &lt;IMicrosoftGraphDeviceAndAppManagementAssignmentTarget&gt;</code> <a href="https://learn.microsoft.com/powershell/module/microsoft.graph.beta.devicemanagement/new-mgbetadevicemanagementconfigurationpolicyassignment?view=graph-powershell-beta" rel="noopener" class="controls__docs">Learn</a></td></tr>
-<tr><td data-label="Control"><strong>Which IT teams' scope tags a catalog policy carries</strong><br><small class="controls__note">The request body sets roleScopeTagIds when the policy is created. Scope tags are explained on the Intune RBAC concept page.</small></td><td data-label="Admin UI"><strong>Microsoft Intune admin center</strong><br>Devices › Manage devices › Configuration › Create › New policy › platform › Settings catalog › Create › Scope tags <a href="https://learn.microsoft.com/intune/device-configuration/settings-catalog/" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>Microsoft Graph</strong><br><code>POST /beta/deviceManagement/configurationPolicies</code> <a href="https://learn.microsoft.com/graph/api/intune-deviceconfigv2-devicemanagementconfigurationpolicy-create?view=graph-rest-beta" rel="noopener" class="controls__docs">Learn</a></td></tr>
+<tr><td data-label="Control"><strong>Creation of a settings catalog policy for a platform and the settings it manages</strong><br><small>Tenant</small><br><small class="controls__note">Needs at least the Policy and Profile Manager role. The request body sets name, platforms and technologies.</small></td><td data-label="Admin UI"><strong>Microsoft Intune admin center</strong><br>Devices › Manage devices › Configuration › Create › New policy › platform › Settings catalog › Create › Basics › Configuration settings › Add settings <a href="https://learn.microsoft.com/intune/device-configuration/settings-catalog/" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>Microsoft Graph</strong><br><code>POST /beta/deviceManagement/configurationPolicies</code> <a href="https://learn.microsoft.com/graph/api/intune-deviceconfigv2-devicemanagementconfigurationpolicy-create?view=graph-rest-beta" rel="noopener" class="controls__docs">Learn</a></td></tr>
+<tr><td data-label="Control"><strong>Which settings an existing catalog policy manages and their values</strong><br><small class="controls__note">The minus sign in the UI sets a setting to Not configured and removes it from the policy. The Graph call adds a setting. The request body supplies settingInstance.</small></td><td data-label="Admin UI"><strong>Microsoft Intune admin center</strong><br>Devices › Manage devices › Configuration › policy › Configuration settings <a href="https://learn.microsoft.com/intune/device-configuration/settings-catalog/" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>Microsoft Graph</strong><br><code>POST /beta/deviceManagement/configurationPolicies/{deviceManagementConfigurationPolicyId}/settings</code> <a href="https://learn.microsoft.com/graph/api/intune-deviceconfigv2-devicemanagementconfigurationsetting-create?view=graph-rest-beta" rel="noopener" class="controls__docs">Learn</a></td></tr>
+<tr><td data-label="Control"><strong>Which users or groups receive a catalog policy</strong><br><small>Group</small><br><small class="controls__note">The target can carry an assignment filter ID and filter type.</small></td><td data-label="Admin UI"><strong>Microsoft Intune admin center</strong><br>Devices › Manage devices › Configuration › Create › New policy › platform › Settings catalog › Create › Basics › Configuration settings › Scope tags › Assignments <a href="https://learn.microsoft.com/intune/device-configuration/settings-catalog/" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>New-MgBetaDeviceManagementConfigurationPolicyAssignment -DeviceManagementConfigurationPolicyId &lt;string&gt; -Target &lt;IMicrosoftGraphDeviceAndAppManagementAssignmentTarget&gt;</code> <a href="https://learn.microsoft.com/powershell/module/microsoft.graph.beta.devicemanagement/new-mgbetadevicemanagementconfigurationpolicyassignment?view=graph-powershell-beta" rel="noopener" class="controls__docs">Learn</a></td></tr>
+<tr><td data-label="Control"><strong>Which IT teams' scope tags a catalog policy carries</strong><br><small class="controls__note">The request body sets roleScopeTagIds when the policy is created. Scope tags are explained on the Intune RBAC concept page.</small></td><td data-label="Admin UI"><strong>Microsoft Intune admin center</strong><br>Devices › Manage devices › Configuration › Create › New policy › platform › Settings catalog › Create › Basics › Configuration settings › Scope tags <a href="https://learn.microsoft.com/intune/device-configuration/settings-catalog/" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>Microsoft Graph</strong><br><code>POST /beta/deviceManagement/configurationPolicies</code> <a href="https://learn.microsoft.com/graph/api/intune-deviceconfigv2-devicemanagementconfigurationpolicy-create?view=graph-rest-beta" rel="noopener" class="controls__docs">Learn</a></td></tr>
 </tbody>
 </table>
 
@@ -155,12 +165,11 @@ Creating a catalog policy in the admin centre needs at least the **Policy and Pr
 
 Assignment filters narrow an assignment by device properties; Microsoft's filter support list includes settings catalog profiles, with separate MDM and DDM rows for Apple platforms. For Apple DDM filters, see the [DDM filters briefing](/features/microsoft-intune-assignment-filters-support-for-apple-declarative-device-management-ddm/).
 
-**Watching it.** Selecting a policy under **Devices > Manage devices > Configuration** shows device status; **View report** gives per-device detail and per-setting status counts of devices succeeded, in conflict or in error. **Devices > Monitor > Assignment failures** lists catalog policies that failed through an error or conflict. Create, edit, delete and assign actions create Intune audit events under **Tenant administration > Audit logs**; auditing is enabled for all customers and can't be disabled, and Graph returns two years of audit events. Reading them needs the Intune Administrator Microsoft Entra role or an Intune role with **Audit data - Read**.
+**Watching it.** Selecting a policy under **Devices > Manage devices > Configuration** shows device status; **View report** gives per-device detail; the separate per-setting status report counts devices succeeded, in conflict or in error. **Devices > Monitor > Assignment failures** lists catalog policies that failed through an error or conflict. Create, edit, delete and assign actions create Intune audit events under **Tenant administration > Audit logs**; auditing is enabled for all customers and can't be disabled, and Graph returns two years of audit events. Reading them needs the Intune Administrator Microsoft Entra role or an Intune role with **Audit data - Read**.
 
 ## What to check
 
 - List the profiles under Devices > Manage devices > Configuration whose Profile type is Settings Catalog, and confirm each one's assignments.
-- Review Devices > Monitor > Assignment failures and each policy's per-setting status for settings in conflict.
 - Decide which value each setting should hold before removing it from a policy, since removal unlocks it on devices.
 - Check the scope tags on catalog policies so that they are filtered to the intended IT teams.
 - Confirm whether settings you assign to user groups are device-scoped, and so reach every user on shared devices.
@@ -172,16 +181,8 @@ Assignment filters narrow an assignment by device properties; Microsoft's filter
 - When will the configurationPolicies endpoints used for catalog policies be published in Microsoft Graph v1.0?
 - How does Intune choose the value a device keeps when two catalog policies conflict on a setting?
 
-<!-- verifier-findings (2026-12-03, held; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-03, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, major] Risks and limits: Removing a setting unlocks it / behaviour: Removing a catalog setting does not put a value back. | Found: Searched: Intune settings catalog remove setting not configured revert original value; remove individual setting default value depends CSP. Read settings catalog and troubleshoot-device-profiles. Neither establishes that removing every catalog setting preserves its value. | Fix: Remove the sentence 'It does not put a value back.' Retain the documented statements that the setting is no longer managed and is unlocked at the next check-in.
-- [contradicted, blocker] Governance controls: Watching it / admin-path: View report gives per-setting counts of succeeded, conflicted or errored devices. | Found: Go back to Device and user check-in status and select Per setting status: ... This report shows the individual settings in the policy, and their status. ... Go back to Device and user check-in status and select View report: | Fix: Replace 'View report gives per-device detail and per-setting status counts of devices succeeded, in conflict or in error' with 'View report gives per-device detail; the separate per-setting status report counts devices succeeded, in conflict or in error.' The cited settings catalog page documents the two reports separately. | Source: https://learn.microsoft.com/intune/device-configuration/monitor-device-profile
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] What it is: Where the settings come from / behaviour: CSPs are interfaces exposing Windows configuration settings to device management. | Found: CSPs expose device configuration settings in Windows client. The CSPs are used by mobile device management (MDM) service providers | Fix: Add https://learn.microsoft.com/windows/configuration/provisioning-packages/how-it-pros-can-use-configuration-service-providers to sources for the explanation of CSPs. | Source: https://learn.microsoft.com/windows/configuration/provisioning-packages/how-it-pros-can-use-configuration-service-providers
-- [supported, minor] controls[0].ui / admin-path: The printed admin-center creation route reaches Configuration settings > Add settings. | Found: Select Devices > Manage devices > Configuration > Create > New policy. ... Profile type: Select Settings catalog. ... In Basics ... In Configuration settings, select Add settings. | Fix: Include the omitted Basics wizard page: Devices > Manage devices > Configuration > Create > New policy > platform > Settings catalog > Create > Basics > Configuration settings > Add settings. Update the rendered table to match. | Source: https://learn.microsoft.com/intune/device-configuration/settings-catalog/
-- [supported, minor] controls[1].api / command: POST /beta/deviceManagement/configurationPolicies/{deviceManagementConfigurationPolicyId}/settings adds a setting. | Found: POST /deviceManagement/configurationPolicies/{deviceManagementConfigurationPolicyId}/settings ... settingInstance | deviceManagementConfigurationSettingInstance | Setting Instance | Fix: Append 'The request body supplies settingInstance.' to controls[1].note and the rendered note. The cited beta reference explicitly lists the configurationPolicies settings endpoint, so the automatic pre-check's missing-endpoint lead is not confirmed. | Source: https://learn.microsoft.com/graph/api/intune-deviceconfigv2-devicemanagementconfigurationsetting-create?view=graph-rest-beta
-- [supported, minor] controls[2].ui / admin-path: The printed creation wizard route reaches Assignments, where users or groups are selected. | Found: In Basics ... In Configuration settings, select Add settings. ... In Scope tags (optional) ... In Assignments, select the users or groups that receive your profile. | Fix: Include the intervening wizard pages: Devices > Manage devices > Configuration > Create > New policy > platform > Settings catalog > Create > Basics > Configuration settings > Scope tags > Assignments. Update the rendered table to match. | Source: https://learn.microsoft.com/intune/device-configuration/settings-catalog/
-- [supported, minor] controls[3].ui / admin-path: The printed creation wizard route reaches Scope tags. | Found: In Basics ... In Configuration settings, select Add settings. ... In Scope tags (optional), assign a tag to filter the profile to specific IT groups | Fix: Include the intervening wizard pages: Devices > Manage devices > Configuration > Create > New policy > platform > Settings catalog > Create > Basics > Configuration settings > Scope tags. Update the rendered table to match. | Source: https://learn.microsoft.com/intune/device-configuration/settings-catalog/
-- [contradicted, minor] What to check: Assignment failures and per-setting status / consistency: Every control the checklist tells readers to review has a controls-table row. | Found: What to check: 'Review Devices > Monitor > Assignment failures and each policy's per-setting status'. The four controls rows cover creation, settings, assignments and scope tags, not reporting. | Fix: The Assignment failures and per-setting-status checklist step has no corresponding controls-table row. Remove this bullet from What to check; retain the reporting guidance in Governance controls.
+- [supported, minor] Cost and licensing: configured feature's own plan / licensing: A feature configured through a catalog setting may have its own higher-plan licensing requirement. | Found: | Windows Pro/Pro Education/SE | Windows Enterprise E3 | Windows Enterprise E5 | Windows Education A3 | Windows Education A5 | | --- | --- | --- | --- | --- | | No | Yes | Yes | Yes | Yes | | Fix: Add https://learn.microsoft.com/windows/security/operating-system-security/data-protection/personal-data-encryption/ and https://learn.microsoft.com/windows/security/operating-system-security/data-protection/personal-data-encryption/configure to sources. These pages respectively document a configured feature's higher Windows licence entitlements and its settings catalog configuration; the existing Intune licensing citation alone does not establish that connection. | Source: https://learn.microsoft.com/windows/security/operating-system-security/data-protection/personal-data-encryption/
 -->

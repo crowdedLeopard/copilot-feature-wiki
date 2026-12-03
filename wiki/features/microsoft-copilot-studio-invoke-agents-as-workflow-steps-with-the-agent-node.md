@@ -249,15 +249,17 @@ changes:
     note: "Corrected after verification: the cost text now gives the 0.13 Copilot Credits charge for calling an agent node plus usage-based charges, the capacity-block statement follows Learn, and build-time billing is stated precisely."
   - date: "2026-11-25"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 102 statements confirmed"
+  - date: "2026-12-03"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 94 statements confirmed"
 version: 36
 verification:
   status: "verified"
-  date: "2026-11-25"
+  date: "2026-12-03"
   version: 36
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 102
-  confirmed: 102
+  claims: 94
+  confirmed: 94
   unconfirmed: 0
   contradicted: 0
   attempts: 0

@@ -46,6 +46,9 @@ sources:
   - title: "Key management in Azure"
     url: "https://learn.microsoft.com/azure/security/fundamentals/key-management"
     kind: "learn"
+  - title: "Understand Cost Management data"
+    url: "https://learn.microsoft.com/azure/cost-management-billing/costs/understand-cost-mgt-data"
+    kind: "learn"
 videos: []
 related: ["microsoft-purview-ediscovery-cmk-customer-managed-key-for-ediscovery-direct-export","ediscovery"]
 controls:
@@ -102,19 +105,23 @@ changes:
     note: "Roadmap targets moved: preview now July CY2027 (was December CY2026), general availability August CY2027 (was February CY2027); added the multi-workload DEP assignment and eDiscovery Manager role group controls."
   - date: "2026-12-03"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 68 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 4
+  - date: "2026-12-03"
+    note: "Correction: the DEP check step now names Get-M365DataAtRestEncryptionPolicyAssignment, which shows the assigned policy, instead of the assignment cmdlet in the table; added the Azure Cost Management data page as a source."
+  - date: "2026-12-03"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 68 statements confirmed"
+version: 5
 verification:
-  status: "held"
+  status: "verified"
   date: "2026-12-03"
-  version: 4
+  version: 5
   model: "gpt-6.1-sol"
   engine: "copilot"
   claims: 68
-  confirmed: 67
+  confirmed: 68
   unconfirmed: 0
-  contradicted: 1
-  attempts: 1
-  hash: "a352cea1a79feeeaef565a220be405ae"
+  contradicted: 0
+  attempts: 0
+  hash: "c125fc8d3f20089e3ff7d0233da7a294"
 ---
 
 ## What's changing
@@ -164,7 +171,7 @@ Learn's review set page ties customer-managed key encryption to tenants configur
 
 ### Before rollout
 - Confirm with your Customer Key service owner whether the tenant already uses Customer Key and who owns the Azure Key Vault or Managed HSM resources behind it.
-- Check whether a multi-workload DEP is assigned in the tenant, using the DEP assignment cmdlet in the controls table.
+- Check whether a multi-workload DEP is assigned in the tenant using Get-M365DataAtRestEncryptionPolicyAssignment in Exchange Online PowerShell.
 - Confirm that, for Customer Key for Multiple Workloads, the tenant has at least as many Customer Key licences as users assigned Exchange or Teams licences, whichever is greater; Learn says insufficient eligible licences cause encryption to revert to default service encryption.
 - Ask your Microsoft contact which data encryption policy type covers review sets before you commit to a key design.
 
@@ -204,12 +211,4 @@ Microsoft Learn documents no review-set-specific switch for customer-managed key
 risk: Low. The roadmap describes customer-managed keys as an option added to the Microsoft-managed encryption already in place, so existing protection stays; the risk that remains is key-management mistakes if you adopt it.
 cost: Variable. Customer Key set-up requires paid Azure resources: Key Vault bills transactions and premium hardware-backed keys monthly, while Managed HSM bills at a fixed hourly rate. No review-set-specific charge is published.
 impact: Low. Compliance admins, key vault administrators and eDiscovery managers are the people who would notice; reviewers using a review set are not described as changing how they work.
--->
-
-<!-- verifier-findings (2026-12-03, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] Governance guidance: Before rollout, second bullet / command: Administrators can check whether a multi-workload DEP is assigned using the DEP assignment cmdlet in the controls table. | Found: To identify which DEP is assigned to your tenant, connect to Exchange Online PowerShell and run: Get-M365DataAtRestEncryptionPolicyAssignment | Fix: Replace the bullet with: 'Check whether a multi-workload DEP is assigned in the tenant using Get-M365DataAtRestEncryptionPolicyAssignment in Exchange Online PowerShell.' The table's Set-M365DataAtRestEncryptionPolicyAssignment assigns a policy rather than inspecting it; keep that table row unchanged. Reference: https://learn.microsoft.com/purview/customer-key-manage#get-multi-workload-dep-assignment-information. | Source: https://learn.microsoft.com/purview/customer-key-manage
-These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Cost and licensing / cost: The Azure key-management resource charges appear on Azure subscriptions. | Found: It includes resources, resource groups, and subscriptions that might be stopped, deleted, or canceled. ... After an invoice is issued, charges in Cost Management are updated and they should match the invoice. | Fix: Add https://learn.microsoft.com/azure/cost-management-billing/costs/understand-cost-mgt-data to sources for the Azure subscription billing statement. | Source: https://learn.microsoft.com/azure/cost-management-billing/costs/understand-cost-mgt-data
 -->

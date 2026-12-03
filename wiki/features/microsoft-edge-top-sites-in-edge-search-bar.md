@@ -105,19 +105,23 @@ changes:
     note: "Target moved from January to February CY2027; added the SearchbarAllowed policy as a broader control and the quick links URL rules."
   - date: "2026-12-03"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 0 of 60 statements contradicted, 1 unconfirmed; taken offline until corrected"
-version: 3
+  - date: "2026-12-03"
+    note: "Removed the unsupported statement that the target moved from January CY2027; the February CY2027 target from the roadmap record stands."
+  - date: "2026-12-03"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 72 statements confirmed"
+version: 4
 verification:
-  status: "held"
+  status: "verified"
   date: "2026-12-03"
-  version: 3
+  version: 4
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 60
-  confirmed: 59
-  unconfirmed: 1
+  claims: 72
+  confirmed: 72
+  unconfirmed: 0
   contradicted: 0
-  attempts: 1
-  hash: "2c932ac25d74f162459d4d0bb2e9e558"
+  attempts: 0
+  hash: "7a759b0f9f6547630ddfdca736c69fd4"
 ---
 
 ## What's changing
@@ -126,7 +130,7 @@ The roadmap item says Microsoft is adding easy access to top sites in the Micros
 
 Microsoft Learn has no page for the feature itself at the time of writing (December 2026), so what follows about behaviour is the roadmap's description plus what the Edge policy pages state. Both named policy pages link their policy to this feature: the NewTabPageManagedQuickLinks page says "Quick links configured by this policy are also included in Top Sites in the Microsoft Edge search bar", and the NewTabPageQuickLinksEnabled page says "Disabling this policy also hides Top Sites in the Microsoft Edge search bar." The SearchbarAllowed policy page describes the search bar itself as a search box, powered by the Edge default search engine, that can be launched from the "More tools" menu or jump list in Microsoft Edge.
 
-The roadmap status is In development, with a target date of February CY2027 (moved from January CY2027 since the previous version of this page) and a release phase of General Availability. The cloud listed is Worldwide (Standard Multi-Tenant) and the platform listed is Web. These dates are Microsoft's targets, not commitments.
+The roadmap status is In development, with a target date of February CY2027 and a release phase of General Availability. The cloud listed is Worldwide (Standard Multi-Tenant) and the platform listed is Web. These dates are Microsoft's targets, not commitments.
 
 ## Why it matters
 
@@ -216,10 +220,4 @@ NewTabPageQuickLinksEnabled can be mandatory but not recommended, and supports d
 risk: Low. It is a browser interface change on desktop, and existing Edge policies are documented to hide or fix Top Sites in the search bar, so little exposure is left if nobody configures them.
 cost: Low. The only cost the sources show is admin time to review existing Edge policies; a licence for this feature is not yet published.
 impact: Medium. Desktop Edge users who open the search bar would see a new list of sites they can add, edit, remove or hide, according to the roadmap; the rollout scope is not stated.
--->
-
-<!-- verifier-findings (2026-12-03, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, blocker] What's changing / date: The target moved from January CY2027 since the previous version of the page. | Found: Searched: '"579193" "January" "February"'; inspected the supplied roadmap record and raw/**/579193*. Only the current February target was available; no Microsoft passage or historical record establishes the January target. | Fix: Remove '(moved from January CY2027 since the previous version of this page)' from What's changing. Retain the verified February CY2027 target.
 -->
