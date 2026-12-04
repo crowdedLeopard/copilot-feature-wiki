@@ -61,6 +61,15 @@ sources:
   - title: "How data is protected and audited in Microsoft 365 and Microsoft Copilot"
     url: "https://learn.microsoft.com/copilot/plan/architecture-data-protection-auditing"
     kind: "learn"
+  - title: "Overview of Cloud Policy service for Microsoft 365"
+    url: "https://learn.microsoft.com/microsoft-365-apps/admin-center/overview-cloud-policy"
+    kind: "learn"
+  - title: "Microsoft Q&A: saving emails with embedded content"
+    url: "https://learn.microsoft.com/answers/a/12251248"
+    kind: "learn"
+  - title: "Microsoft Information Protection SDK: email file processing"
+    url: "https://learn.microsoft.com/information-protection/develop/concept-email"
+    kind: "learn"
   - title: "Whether users can upload files, including email files, to Copilot and Copilot Chat (Microsoft Graph)"
     url: "https://learn.microsoft.com/graph/api/configurationmanagement-post-configurationmonitors?view=graph-rest-beta"
     kind: "learn"
@@ -72,12 +81,15 @@ related: ["enterprise-data-protection","m365-copilot-copilot-extensibility-users
 controls:
   - governs: "Whether users can upload files, including email files, to Copilot and Copilot Chat"
     scope: "tenant"
-    ui: null
+    ui:
+      surface: "Microsoft 365 Apps admin center"
+      path: "Customization > Policy Management > Create > Start with the basics > Choose the scope > Configure Settings"
+      docs: "https://learn.microsoft.com/microsoft-365-apps/admin-center/overview-cloud-policy"
     api:
       kind: "graph"
       call: "POST /beta/admin/configurationManagement/configurationMonitors"
       docs: "https://learn.microsoft.com/graph/api/configurationmanagement-post-configurationmonitors?view=graph-rest-beta"
-    note: "Preview. Create in applyOnce mode with resource microsoft.copilot.allowfileupload, value \"1\" to block or \"2\" for Work mode only. Signed-in user needs AI Administrator."
+    note: "Preview. API: applyOnce mode, resource microsoft.copilot.allowfileupload, value \"1\" blocks or \"2\" Work mode only; needs AI Administrator. UI: Cloud Policy, role such as Office Apps Administrator."
   - governs: "Whether the Microsoft Copilot app, including Copilot Chat, is available"
     scope: "app"
     ui:
@@ -99,19 +111,23 @@ changes:
     note: "Corrected: Microsoft Support now cited as listing .eml and .msg; clouds stated as listed on the roadmap; dropped unsupported claims about other mail clients, attachment handling and Copilot in Teams; removed checklist steps without a control row."
   - date: "2026-12-04"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 3 of 57 statements contradicted, 1 unconfirmed; taken offline until corrected"
-version: 2
+  - date: "2026-12-04"
+    note: "Corrected: the file-upload control now gives its Microsoft 365 Apps admin center (Cloud Policy) route; removed an unsupported 'context only' claim; narrowed the impact rationale and the after-rollout step."
+  - date: "2026-12-04"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 62 statements not yet confirmed"
+version: 3
 verification:
-  status: "held"
+  status: "verified-with-gaps"
   date: "2026-12-04"
-  version: 2
+  version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 57
-  confirmed: 53
+  claims: 62
+  confirmed: 61
   unconfirmed: 1
-  contradicted: 3
-  attempts: 2
-  hash: "dbe54e9af8ff2371cdf9371fda1815c2"
+  contradicted: 0
+  attempts: 0
+  hash: "edeb00e1d0c48d5ebc048a52d4a7e4c6"
 ---
 
 ## What's changing
@@ -139,7 +155,7 @@ The tenant setting that turns off file uploads in Copilot Chat already exists. O
 - Saved emails from outside senders can carry untrusted instructions (prompt injection). The preview Purview rule that excludes external email from grounding evaluates mailbox metadata; Microsoft has not said whether it applies to uploaded files.
 
 **Autonomy & actions**
-- The feature adds context only. Copilot reads the uploaded message; Microsoft has not described any action taken on the mailbox.
+- The roadmap describes uploading .eml and .msg files as chat context. Copilot reads the uploaded message; Microsoft has not described any action taken on the mailbox.
 
 **Change & support**
 - Users may expect attachments inside a .msg file to be read too. Microsoft has not documented how embedded attachments are handled.
@@ -167,7 +183,7 @@ Copilot Chat is included with eligible Microsoft 365 subscriptions and some feat
 - Tell users that uploaded emails are stored in their OneDrive and remain subject to retention and eDiscovery.
 
 ### After rollout
-- Revisit the decision when Microsoft documents supported file types, limits and attachment handling.
+- Revisit the decision when Microsoft documents email-specific limits and embedded attachment handling.
 
 ## Governance controls
 
@@ -176,12 +192,12 @@ Copilot Chat is included with eligible Microsoft 365 subscriptions and some feat
 <table class="controls">
 <thead><tr><th>Control</th><th>Admin UI</th><th>API and automation</th></tr></thead>
 <tbody>
-<tr><td data-label="Control"><strong>Whether users can upload files, including email files, to Copilot and Copilot Chat</strong><br><small>Tenant</small><br><small class="controls__note">Preview. Create in applyOnce mode with resource microsoft.copilot.allowfileupload, value &quot;1&quot; to block or &quot;2&quot; for Work mode only. Signed-in user needs AI Administrator.</small></td><td data-label="Admin UI"><em class="controls__gap">Not yet documented</em></td><td data-label="API and automation"><strong>Microsoft Graph</strong><br><code>POST /beta/admin/configurationManagement/configurationMonitors</code> <a href="https://learn.microsoft.com/graph/api/configurationmanagement-post-configurationmonitors?view=graph-rest-beta" rel="noopener" class="controls__docs">Learn</a></td></tr>
+<tr><td data-label="Control"><strong>Whether users can upload files, including email files, to Copilot and Copilot Chat</strong><br><small>Tenant</small><br><small class="controls__note">Preview. API: applyOnce mode, resource microsoft.copilot.allowfileupload, value &quot;1&quot; blocks or &quot;2&quot; Work mode only; needs AI Administrator. UI: Cloud Policy, role such as Office Apps Administrator.</small></td><td data-label="Admin UI"><strong>Microsoft 365 Apps admin center</strong><br>Customization › Policy Management › Create › Start with the basics › Choose the scope › Configure Settings <a href="https://learn.microsoft.com/microsoft-365-apps/admin-center/overview-cloud-policy" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>Microsoft Graph</strong><br><code>POST /beta/admin/configurationManagement/configurationMonitors</code> <a href="https://learn.microsoft.com/graph/api/configurationmanagement-post-configurationmonitors?view=graph-rest-beta" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Whether the Microsoft Copilot app, including Copilot Chat, is available</strong><br><small>App</small><br><small class="controls__note">Global Administrator only. Blocks the whole app, not just uploads.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Settings › Integrated Apps › Available Apps › app › Block app <a href="https://learn.microsoft.com/microsoft-365/admin/manage/teams-apps-work-on-outlook-and-m365" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
 </tbody>
 </table>
 
-The file-upload control is tenant-wide and applies to all file types, so it cannot allow documents while blocking email files. Its Tenant Configuration Management form is in preview on the Graph beta endpoint; it fails if the same setting is configured in a group-level Cloud Policy. Blocking the Copilot app in Integrated Apps removes the whole app, not only uploads. Purview DLP evaluates prompt text but not uploaded file contents.
+The file-upload control is tenant-wide and applies to all file types, so it cannot allow documents while blocking email files. Its Tenant Configuration Management form is in preview on the Graph beta endpoint; it fails if the same setting is configured in a group-level Cloud Policy. The UI route opens the Cloud Policy settings list in the Microsoft 365 Apps admin center; configure the file-upload policy there. Microsoft identifies the corresponding Tenant Configuration Management resource as microsoft.copilot.allowfileupload. Blocking the Copilot app in Integrated Apps removes the whole app, not only uploads. Purview DLP evaluates prompt text but not uploaded file contents.
 
 ## Open questions
 
@@ -194,18 +210,14 @@ The file-upload control is tenant-wide and applies to all file types, so it cann
 <!-- rationale
 risk: Medium. Saved emails can carry external content and attachments into a prompt, and Purview DLP cannot scan the contents of files uploaded directly into prompts.
 cost: Low. Copilot Chat is included with eligible Microsoft 365 subscriptions and subject to fair use limits; uploaded files are stored in the user's OneDrive for Business and count against that storage.
-impact: Medium. Every Copilot Chat and Microsoft Copilot app user on desktop and web notices a new kind of file they can attach; service desks and compliance teams will field questions.
+impact: Medium. Users who work with saved email messages gain a new upload option; service desks and compliance teams may need to explain it.
 -->
 
-<!-- verifier-findings (2026-12-04, held; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-04, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, major] Risk assessment: Autonomy & actions / behaviour: The feature adds context only. | Found: Searched: Copilot Chat email files mailbox; Copilot saved email attachments msg. Read privacy-and-protections and supported-formats. The roadmap establishes uploading messages as context, but no read passage states the exclusive behavioral restriction 'only'. | Fix: Replace 'The feature adds context only.' with 'The roadmap describes uploading .eml and .msg files as chat context.'
-- [contradicted, blocker] controls[0].ui; Governance controls: first row / absence: No admin UI control is documented for allowing or restricting Copilot file uploads. | Found: The 20 Copilot resources are Office Cloud Policy Service (OCPS) settings. TCM supports these settings only in tenant-level policies in the Microsoft 365 Apps admin center. | Fix: Replace the UI absence with surface 'Microsoft 365 Apps admin center' and path 'Customization > Policy Management > Create > Start with the basics > Choose the scope > Configure Settings', ending at the policy settings list rather than inventing a setting label. Set ui.docs to https://learn.microsoft.com/microsoft-365-apps/admin-center/overview-cloud-policy and add that URL to sources. In the note add: 'The UI route opens the Cloud Policy settings list; configure the file-upload policy there. Microsoft identifies the corresponding TCM resource as microsoft.copilot.allowfileupload. Cloud Policy management requires an appropriate role such as Office Apps Administrator.' The resource-to-Cloud-Policy connection is documented at https://learn.microsoft.com/graph/utcm-copilot-resources. | Source: https://learn.microsoft.com/graph/utcm-copilot-resources
+- [unsupported, major] What's changing / behaviour: Users can ask Copilot to draft a reply to an uploaded saved email message. | Found: Searched: Copilot Chat upload file reply saved email; Copilot Chat email file draft; Microsoft Copilot upload file saved email eml msg draft reply summarise reason. Opened cited file-formats Support page and Copilot privacy/overview pages; found generic content generation, not this reply scenario. | Fix: Replace 'summarise, draft a reply to, or reason over a message' with 'summarise or reason over a message'.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Why it matters / behaviour: A saved email message can contain embedded links. | Found: When you try to save an email as an file, especially one with embedded content like images or links, the save process sometimes fails. | Fix: Add https://learn.microsoft.com/answers/a/12251248 to sources for the statement that saved emails can contain links. | Source: https://learn.microsoft.com/answers/a/12251248
-- [supported, minor] Why it matters; Risk assessment: Change & support; rationale: risk / behaviour: A saved .msg message can contain embedded attachments. | Found: By default, the File SDK attempts to process all attachments that are part of an MSG file, or a message.rpmsg file when using the inspection APIs. | Fix: Add https://learn.microsoft.com/information-protection/develop/concept-email to sources for the statement that .msg files can contain attachments; do not describe the SDK's processing behavior as Copilot behavior. | Source: https://learn.microsoft.com/information-protection/develop/concept-email
-- [supported, minor] Cost and licensing / licensing: Purview DLP for prompts is available to all users of Microsoft Copilot and Copilot Chat. | Found: Purview DLP for prompts is available to all users of Microsoft Copilot and Copilot Chat | Fix: Retain the licensing statement, but add: 'The sensitive-prompt blocking feature is in preview and rolling out; check whether rollout has reached your tenant.' This qualification is stated at https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about#block-sensitive-information-types-in-prompts. | Source: https://learn.microsoft.com/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description
-- [contradicted, minor] front matter: impact; rationale: impact / consistency: A medium impact rating agrees with a rationale describing every Copilot Chat and app user noticing the change. | Found: impact: "medium"; rationale: "Every Copilot Chat and Microsoft Copilot app user on desktop and web notices a new kind of file they can attach". The scale reserves medium for specific roles or a business unit, and high for most users. | Fix: Change the impact rationale to 'Medium. Users who work with saved email messages gain a new upload option; service desks and compliance teams may need to explain it.' This limits the judgement to the affected workflow rather than claiming every user notices it.
-- [contradicted, minor] Governance guidance: After rollout / consistency: The instruction to wait for Microsoft to document supported file types agrees with the page's cited support documentation. | Found: After rollout: "Revisit the decision when Microsoft documents supported file types, limits and attachment handling." What's changing: "Microsoft Support also lists .eml and .msg". | Fix: Replace the After rollout bullet with 'Revisit the decision when Microsoft documents email-specific limits and embedded attachment handling.'
+- [supported, minor] Cost and licensing / licensing: The Microsoft Copilot license is needed on top of a qualifying prerequisite license. | Found: Microsoft 365 Copilot is an add-on plan with specific licensing prerequisites. | Fix: Replace 'on top of a qualifying prerequisite licence' with 'with licences for the Microsoft 365 apps and services the user plans to use'. Add: 'Microsoft documentation differs: the service description calls Copilot an add-on with prerequisites, while the requirements and licence-options pages also permit purchase without a qualifying Microsoft 365 subscription.' Cite https://learn.microsoft.com/office365/servicedescriptions/office-365-platform-service-description/microsoft-365-copilot and https://learn.microsoft.com/copilot/plan/copilot-license-options alongside the already cited requirements page. | Source: https://learn.microsoft.com/office365/servicedescriptions/office-365-platform-service-description/microsoft-365-copilot
+- [supported, minor] Cost and licensing / licensing: Purview DLP for prompts is available to all users of Microsoft Copilot and Copilot Chat. | Found: Purview DLP for prompts is available to all users of Microsoft Copilot and Copilot Chat | Fix: After this sentence add: 'Prompt blocking is in preview and rolling out to tenants with access to Microsoft 365 Copilot and Copilot Chat; check whether rollout has reached your tenant.' The qualification is in the already cited https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about#block-sensitive-information-types-in-prompts. | Source: https://learn.microsoft.com/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description
 -->

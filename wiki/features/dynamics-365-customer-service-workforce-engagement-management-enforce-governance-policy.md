@@ -76,7 +76,7 @@ controls:
     note: "The request body sets msdyn_name to name the new policy record. This Create operation does not document configuring content checks or enforcement strictness; use the documented UI for those settings."
 confidence: "high"
 created: "2026-11-19"
-updated: "2026-11-19"
+updated: "2026-12-04"
 roadmapModified: "2026-10-23T22:46:02"
 changes:
   - date: "2026-11-19"
@@ -93,19 +93,23 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 72 statements not yet confirmed"
   - date: "2026-12-04"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 3 of 72 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 2
+  - date: "2026-12-04"
+    note: "Correction: removed the statements that Learn names no column for a policy's enforcement level or strictness, and dropped governance checklist steps that had no matching control row."
+  - date: "2026-12-04"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 74 statements confirmed"
+version: 3
 verification:
-  status: "held"
+  status: "verified"
   date: "2026-12-04"
-  version: 2
+  version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 72
-  confirmed: 69
+  claims: 74
+  confirmed: 74
   unconfirmed: 0
-  contradicted: 3
-  attempts: 1
-  hash: "632a56e4f6d121ed7140ab4cf8b84c77"
+  contradicted: 0
+  attempts: 0
+  hash: "b5aa0e489baeab5697bf0b3c476c4876"
 ---
 
 ## What's changing
@@ -157,19 +161,12 @@ Prerequisites on the Learn page: the **CSR Manager** role for administrators, th
 ## Governance guidance
 
 ### Before rollout
-- Note the **CSR Manager** role holders and the table privileges for custom administrator and representative roles that the Learn page lists as prerequisites.
-- Note that Microsoft Copilot credits must be set up for the environment (prepaid capacity or pay-as-you-go), and agree who owns the spend.
-- Decide whether the organisation can provide consent for potential cross-region data movement, and confirm AI agents are enabled for the Dynamics 365 environment in Power Platform admin center.
 - Agree with legal and HR how users are notified that communications may be monitored, as Microsoft requires; Microsoft also encourages informing service representatives.
 
 ### At rollout
 - Turn on the governance toggle in Copilot Service admin center, then start with the default system policies on **Flag** or **Warn**.
-- Run a simulation on sample emails before publishing any **Block** policy.
-- Ask developers to confirm that every custom **Send** command calls `validateForSend` where needed.
 
 ### After rollout
-- Review the **Policy flags/blocks log** regularly for repeated patterns and adjust policy descriptions to refine the prompts.
-- Watch Copilot credits consumption after each round of prompt generation.
 - Re-test policies when you change strictness, and move to **Block** only when false positives are acceptable.
 
 ## Governance controls
@@ -186,7 +183,7 @@ Prerequisites on the Learn page: the **CSR Manager** role for administrators, th
 
 Enabling governance requires the **CSR Manager** role on the Learn page, and the toggle is on the **Governance** page in Copilot Service admin center. Policies are authored in Copilot Service workspace, a different app, so plan both sets of access.
 
-The table rows list the Dataverse tables that Learn names in its prerequisites. Learn does not say which column holds a policy's enforcement level or strictness, and does not say that the toggle writes `msdyn_isenabled`; the reference describes that column as indicating whether the governance agent is enabled. Credits setup, cross-region consent and the Power Platform admin center AI agents setting are prerequisites with their own pages, linked from the Learn prerequisites.
+The table rows list the Dataverse tables that Learn names in its prerequisites. Learn does not say that the toggle writes `msdyn_isenabled`; the reference describes that column as indicating whether the governance agent is enabled. Credits setup, cross-region consent and the Power Platform admin center AI agents setting are prerequisites with their own pages, linked from the Learn prerequisites.
 
 A custom **Send** command bypasses built-in validation until it calls `validateForSend`; that is a developer task, not a toggle.
 
@@ -202,13 +199,4 @@ A custom **Send** command bypasses built-in validation until it calls `validateF
 risk: Medium. The checks read outgoing email content and can block or warn on it, but Learn has an administrator turn governance on, and cross-region data movement needs consent.
 cost: Variable. Learn lists Microsoft Copilot credits setup as a prerequisite and says each prompt generation consumes Copilot credits; a rate for checking emails at send time is not yet published.
 impact: Medium. Service representatives and supervisors who send email, and anyone running autonomous email agents, notice warnings or blocks once policies are published; other users do not.
--->
-
-<!-- verifier-findings (2026-12-04, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] Governance controls: paragraph after table / absence: Learn does not say which column holds a policy's enforcement level. | Found: msdyn\_detectionaction Description | **type of action to be taken after guardrail execution** 192350000 | **Log Only** 192350001 | **Log and Block** 192350002 | **Log and Warn** | Fix: Remove the clause saying Learn does not identify a column for a policy's enforcement level. The msdyn_guardrail_consumer_mapping reference documents msdyn_detectionaction with Log Only, Log and Block, and Log and Warn options: https://learn.microsoft.com/dynamics365/developer/reference/entities/msdyn_guardrail_consumer_mapping. Do not change the existing policy-record creation row, which is correctly limited to creating records. | Source: https://learn.microsoft.com/dynamics365/developer/reference/entities/msdyn_guardrail_consumer_mapping
-- [contradicted, blocker] Governance controls: paragraph after table / absence: Learn does not say which column holds policy strictness. | Found: msdyn\_decisionthreshold Description | **Score threshold for violation determination. LLM score less than threshold equals violated, score greater than or equal to threshold equals pass.** | Fix: Remove the remaining assertion that Learn documents no strictness column. If retaining a narrower gap, replace the whole sentence with: 'The version reference documents msdyn_decisionthreshold as the score threshold for determining a violation; it does not map the UI choices Low, Medium, High and Very High to threshold values.' Source: https://learn.microsoft.com/dynamics365/developer/reference/entities/msdyn_guardrail_rule_version. Retain the separate statement about the absence of an explicit toggle-to-column mapping. | Source: https://learn.microsoft.com/dynamics365/developer/reference/entities/msdyn_guardrail_rule_version
-These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [contradicted, minor] Governance guidance; Governance controls / consistency: Every control the governance checklist tells readers to set, check or take stock of has a corresponding controls-table row. | Found: Checklist: role privileges, credits setup, cross-region consent, AI agents, simulations, custom Send validation, logs and consumption. Table: Whether governance is turned on for the environment; Creation of governance policy records. | Fix: Remove checklist instructions to take stock of role privileges, check credits setup, provide cross-region consent, confirm AI agents enablement, run simulations, check custom Send integration, review logs and monitor credits, because these have no corresponding controls-table rows. Retain the sourced explanatory prose; do not add rows.
 -->

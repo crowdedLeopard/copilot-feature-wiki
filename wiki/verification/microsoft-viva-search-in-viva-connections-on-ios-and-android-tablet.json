@@ -4,10 +4,10 @@
   "title": "Viva Connections: search on iOS and Android tablets",
   "status": "held",
   "date": "2026-12-04",
-  "version": 1,
+  "version": 2,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
-  "attempts": 1,
+  "attempts": 2,
   "standard": "8d9ea11d6387",
   "writerStandard": "09a7e0bf2292",
   "verifierVerdict": "hold",
@@ -16,7 +16,7 @@
     "reason": "failed",
     "since": "2026-12-04",
     "reasons": [
-      "2 blocking findings (claims 19, 38)"
+      "2 blocking findings (claims 34, 39)"
     ]
   },
   "counts": {
@@ -26,15 +26,15 @@
     "contradicted": 2,
     "blocker": 2,
     "major": 0,
-    "minor": 1
+    "minor": 0
   },
-  "summary": "Hold: Microsoft Support documents search on mobile devices and tablets, including results across Microsoft 365 apps, contrary to the briefing's central claim that its scope is unpublished. The blocking command also needs correction: its reference describes the printed example as unblocking, so it does not establish that the supplied value blocks access.",
+  "summary": "Hold: the briefing incorrectly makes tenant setup a prerequisite even though Microsoft documents an out-of-the-box Connections experience without initial setup. Its app-blocking guidance also omits the requirement to synchronize blocking in both admin centres for tenants not yet on unified app management. The roadmap facts and revised search description are supported.",
   "claims": [
     {
       "n": 1,
-      "where": "summary; What's changing; Why it matters; Scope; rationale: impact",
+      "where": "summary; What's changing; Why it matters; Risk assessment; Scope; rationale: risk and impact",
       "type": "record",
-      "claim": "The roadmap adds a search entry point to Viva Connections on iOS and Android tablets.",
+      "claim": "The change adds a search entry point for Viva Connections users on iOS and Android tablets.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "This adds a search entry point and a new tailored experience for Viva Connection users on iOS and Android tablets.",
@@ -45,10 +45,10 @@
       "n": 2,
       "where": "summary; What's changing; Risk assessment: Change & support; rationale: impact",
       "type": "record",
-      "claim": "The roadmap describes a new tablet-tailored experience.",
+      "claim": "The item adds a new tablet-tailored experience.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "a new tailored experience for Viva Connection users on iOS and Android tablets.",
+      "quote": "This adds a search entry point and a new tailored experience for Viva Connection users on iOS and Android tablets.",
       "severity": null,
       "fix": null
     },
@@ -109,31 +109,20 @@
     },
     {
       "n": 8,
-      "where": "front matter: previewDate",
-      "type": "record",
-      "claim": "The record gives no preview date.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"previewDate\": null",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 9,
       "where": "Scope: Platforms; rationale: impact",
       "type": "record",
       "claim": "The item names tablets, not desktop or phones.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "Microsoft Viva: Search in Viva Connections on iOS and Android tablet",
+      "quote": "This adds a search entry point and a new tailored experience for Viva Connection users on iOS and Android tablets.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 10,
-      "where": "summary; What's changing; Risk assessment: Change & support",
+      "n": 9,
+      "where": "summary; What's changing; Scope; Governance guidance",
       "type": "behaviour",
-      "claim": "Microsoft Learn now calls Viva Connections the SharePoint app in Teams.",
+      "claim": "Viva Connections has been renamed the SharePoint app in Teams.",
       "status": "supported",
       "source": "https://learn.microsoft.com/sharepoint/homesites/sharepoint-app-in-teams-overview",
       "quote": "The SharePoint app in Teams, formerly Viva Connections, brings full SharePoint capabilities into Microsoft Teams.",
@@ -141,10 +130,10 @@
       "fix": null
     },
     {
-      "n": 11,
+      "n": 10,
       "where": "What's changing",
       "type": "behaviour",
-      "claim": "The SharePoint app in Teams is built on SharePoint home site technology.",
+      "claim": "The app is built on SharePoint home site technology.",
       "status": "supported",
       "source": "https://learn.microsoft.com/sharepoint/homesites/sharepoint-app-in-teams-overview",
       "quote": "It is built on the SharePoint home site technology.",
@@ -152,10 +141,21 @@
       "fix": null
     },
     {
+      "n": 11,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "Tablet and mobile access provides a more compact dashboard, News and resources experience.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/homesites/sharepoint-app-in-teams-overview",
+      "quote": "Accessing the SharePoint app in Teams from a tablet or mobile device features a more compact experience for the three components and uses tabs to make it easier to scroll through content.",
+      "severity": null,
+      "fix": null
+    },
+    {
       "n": 12,
       "where": "What's changing",
       "type": "behaviour",
-      "claim": "Tablet and mobile access provides a compact dashboard, News and resources experience with tabs.",
+      "claim": "The compact tablet and mobile experience uses tabs to scroll through content.",
       "status": "supported",
       "source": "https://learn.microsoft.com/sharepoint/homesites/sharepoint-app-in-teams-overview",
       "quote": "Accessing the SharePoint app in Teams from a tablet or mobile device features a more compact experience for the three components and uses tabs to make it easier to scroll through content.",
@@ -166,7 +166,7 @@
       "n": 13,
       "where": "What's changing; Governance guidance: At rollout",
       "type": "behaviour",
-      "claim": "Noncustomized experiences change their Teams desktop and mobile branding from Viva Connections to SharePoint.",
+      "claim": "Noncustomised experiences change their Teams desktop and mobile branding from Viva Connections to SharePoint.",
       "status": "supported",
       "source": "https://learn.microsoft.com/sharepoint/homesites/home-sites-improvements",
       "quote": "The Teams desktop and mobile branding change from the default Viva Connections to SharePoint for noncustomized experiences.",
@@ -177,7 +177,7 @@
       "n": 14,
       "where": "What's changing; Governance guidance: Before rollout",
       "type": "behaviour",
-      "claim": "An organization's customized app name can remain in use.",
+      "claim": "Existing custom app names and logos can remain in use after the rename.",
       "status": "supported",
       "source": "https://learn.microsoft.com/sharepoint/homesites/home-sites-improvements",
       "quote": "Existing Viva Connections configurations, including customized app names and logos, keep working as configured.",
@@ -186,9 +186,86 @@
     },
     {
       "n": 15,
+      "where": "What's changing; Governance guidance: After rollout",
+      "type": "absence",
+      "claim": "Microsoft Learn does not yet describe this tablet search entry point.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Viva Connections tablet search entry point disable admin setting PowerShell search default 382643; Viva Connections tablet search entry point default automatically admin action. Opened Learn overview, setup and home-sites-improvements; search instructions found on Microsoft Support instead.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 16,
+      "where": "front matter: defaultState; What's changing; Why it matters",
+      "type": "default",
+      "claim": "Microsoft has not stated the arrival default or admin-enablement requirement specific to the tablet search entry point.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Viva Connections tablet search entry point default automatically admin action; Viva Connections tablet search entry point disable admin setting PowerShell search default 382643. Read roadmap, Learn overview and setup, Support mobile guide; no tablet-search default stated.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 17,
+      "where": "Why it matters; Scope: Prerequisites; Governance controls",
+      "type": "default",
+      "claim": "The setup guide says the app is auto enabled in the Teams app bar by default.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/homesites/set-up-admin-center",
+      "quote": "The app is auto enabled in the Teams app bar by default.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 18,
+      "where": "Why it matters; Risk assessment: Data exposure and Autonomy & actions",
+      "type": "behaviour",
+      "claim": "Users start Connections search by selecting the search icon in the upper-right of the mobile device or tablet.",
+      "status": "supported",
+      "source": "https://support.microsoft.com/office/viva-connections-on-the-go-753e0607-0bfd-4712-ad7e-18490dd565a2",
+      "quote": "To search within the Connections app and across the Teams mobile app, select the search icon in the upper-right of your device.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 19,
+      "where": "Why it matters; Risk assessment: Data exposure and Autonomy & actions",
+      "type": "behaviour",
+      "claim": "The user enters a query in the search bar.",
+      "status": "supported",
+      "source": "https://support.microsoft.com/office/viva-connections-on-the-go-753e0607-0bfd-4712-ad7e-18490dd565a2",
+      "quote": "Enter your search information in the search bar.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 20,
+      "where": "Why it matters; Risk assessment: Data exposure; rationale: risk",
+      "type": "behaviour",
+      "claim": "Search results come from across Microsoft 365 apps.",
+      "status": "supported",
+      "source": "https://support.microsoft.com/office/viva-connections-on-the-go-753e0607-0bfd-4712-ad7e-18490dd565a2",
+      "quote": "Results will populate below the search bar and show results from across your Microsoft 365 apps.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 21,
+      "where": "Why it matters; Risk assessment: Data exposure",
+      "type": "behaviour",
+      "claim": "Search results can be filtered by All, People, Group Chats, Files and Teams.",
+      "status": "supported",
+      "source": "https://support.microsoft.com/office/viva-connections-on-the-go-753e0607-0bfd-4712-ad7e-18490dd565a2",
+      "quote": "You can filter results by All, People, Group Chats, Files, and Teams.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 22,
       "where": "Risk assessment: Data exposure",
       "type": "behaviour",
-      "claim": "The app is based on SharePoint and its overall experience can use SharePoint navigation and search.",
+      "claim": "Organisations can use SharePoint navigation and search to design and configure the app experience.",
       "status": "supported",
       "source": "https://learn.microsoft.com/sharepoint/homesites/sharepoint-app-in-teams-overview",
       "quote": "Since the SharePoint app in Teams is based on the SharePoint platform, you can fully leverage SharePoint navigation, search, pages, web parts, lists, and libraries to design and configure your overall experience.",
@@ -196,87 +273,32 @@
       "fix": null
     },
     {
-      "n": 16,
-      "where": "Risk assessment: Security & identity",
-      "type": "behaviour",
-      "claim": "Tablet users reach the app through Microsoft Teams.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/sharepoint/homesites/sharepoint-app-in-teams-overview",
-      "quote": "Easily accessed through the desktop, tablet, or mobile versions of the Microsoft Teams app, or through your company's SharePoint home site on the Web.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 17,
-      "where": "What's changing: first paragraph",
-      "type": "absence",
-      "claim": "Microsoft Learn does not yet describe the tablet search entry point.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Viva Connections iOS Android tablet search entry point search results scope default enabled admin action; \"Viva Connections\" \"search\" \"mobile\" tablet. Opened the cited Learn overview and setup guide; neither describes this entry point. Microsoft Support does describe it.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 18,
-      "where": "front matter: defaultState; What's changing; Why it matters",
-      "type": "default",
-      "claim": "The tablet search default and any required administrator action are not stated, so defaultState is unknown.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Viva Connections iOS Android tablet search entry point search results scope default enabled admin action. Read roadmap, Learn overview, setup guide, and Support's Viva Connections on mobile devices; none states a tablet-search rollout default or required admin action.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 19,
-      "where": "Why it matters; Risk assessment: Data exposure; Open questions; rationale: risk",
-      "type": "absence",
-      "claim": "Microsoft has not described what the tablet search queries or whether its results extend beyond the home site.",
-      "status": "contradicted",
-      "source": "https://support.microsoft.com/office/viva-connections-on-the-go-753e0607-0bfd-4712-ad7e-18490dd565a2",
-      "quote": "Results will populate below the search bar and show results from across your Microsoft 365 apps. You can filter results by All, People, Group Chats, Files, and Teams.",
-      "severity": "blocker",
-      "fix": "Replace the search-scope absence in Why it matters and Data exposure with: 'Microsoft Support documents search in Connections on mobile devices and tablets: select the search icon in the upper-right and enter a query; results come from across Microsoft 365 apps and can be filtered by All, People, Group Chats, Files and Teams.' Cite https://support.microsoft.com/office/viva-connections-on-the-go-753e0607-0bfd-4712-ad7e-18490dd565a2 in sources. Remove the first Open questions bullet and the claim in the risk rationale that Microsoft has not described its reach. In What's changing, replace 'what follows about its behaviour is the roadmap's description' with 'The roadmap describes the added entry point; Microsoft Support describes search in the mobile and tablet experience.'"
-    },
-    {
-      "n": 20,
-      "where": "Risk assessment: Security & identity",
-      "type": "record",
-      "claim": "The roadmap mentions no new sign-in or permission model.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "This adds a search entry point and a new tailored experience for Viva Connection users on iOS and Android tablets.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 21,
-      "where": "Risk assessment: Autonomy & actions",
-      "type": "behaviour",
-      "claim": "The search entry point operates when the user searches.",
-      "status": "supported",
-      "source": "https://support.microsoft.com/office/viva-connections-on-the-go-753e0607-0bfd-4712-ad7e-18490dd565a2",
-      "quote": "To search within the Connections app and across the Teams mobile app, select the search icon in the upper-right of your device. Enter your search information in the search bar.",
-      "severity": "minor",
-      "fix": "Replace 'which acts only when a user searches' with 'Microsoft Support describes a user selecting the search icon and entering a query', and cite https://support.microsoft.com/office/viva-connections-on-the-go-753e0607-0bfd-4712-ad7e-18490dd565a2."
-    },
-    {
-      "n": 22,
-      "where": "Why it matters: final sentence",
-      "type": "record",
-      "claim": "The item describes no existing-behaviour change beyond the entry point and tailored experience.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "This adds a search entry point and a new tailored experience for Viva Connection users on iOS and Android tablets.",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 23,
-      "where": "front matter: licensing.model; Cost and licensing: Licence",
+      "where": "Risk assessment: Security & identity; Scope: Users",
+      "type": "behaviour",
+      "claim": "The mobile and tablet Connections app is accessed through the Microsoft Teams app.",
+      "status": "supported",
+      "source": "https://support.microsoft.com/office/viva-connections-on-the-go-753e0607-0bfd-4712-ad7e-18490dd565a2",
+      "quote": "The Connections app can be accessed from the Microsoft Teams app on your mobile device or tablet.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 24,
+      "where": "Risk assessment: Security & identity",
+      "type": "record",
+      "claim": "The roadmap description mentions no new sign-in or permission model.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "This adds a search entry point and a new tailored experience for Viva Connection users on iOS and Android tablets.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 25,
+      "where": "front matter: licensing.model and cost; Cost and licensing; rationale: cost",
       "type": "licensing",
-      "claim": "The included licensing model is supported by the Viva Connections desktop, dashboard and mobile plan entitlement.",
+      "claim": "The base Viva Connections desktop, dashboard and mobile capability is included in the product licences listed in the service description.",
       "status": "supported",
       "source": "https://learn.microsoft.com/office365/servicedescriptions/microsoft-viva-service-description",
       "quote": "| Viva Connections | Viva Connections - Desktop, Dashboard, Mobile | Yes | Yes | Yes | Yes | Yes | Yes |",
@@ -284,10 +306,10 @@
       "fix": null
     },
     {
-      "n": 24,
-      "where": "front matter: licensing.notes; Cost and licensing: Licence; rationale: cost",
+      "n": 26,
+      "where": "front matter: licensing.notes; Cost and licensing: Licence; Scope: Users; rationale: cost",
       "type": "licensing",
-      "claim": "The service description includes Viva Connections in the listed frontline, academic, enterprise and Business plans.",
+      "claim": "The service-description table includes Microsoft 365 F1/F3, Office 365 F3, A1 and E1, Microsoft 365/Office 365 E3/A3 and E5/A5, and Business Basic, Standard and Premium.",
       "status": "supported",
       "source": "https://learn.microsoft.com/office365/servicedescriptions/microsoft-viva-service-description",
       "quote": "Microsoft 365 F1/F3Office 365 F3 | Office 365 A1 | Office 365 E1 | Microsoft 365 E3/A3Office 365 E3/A3 | Microsoft 365 E5/A5Office 365 E5/A5 | Microsoft 365 Business Basic, Standard, and Premium",
@@ -295,7 +317,7 @@
       "fix": null
     },
     {
-      "n": 25,
+      "n": 27,
       "where": "Cost and licensing: Licence",
       "type": "licensing",
       "claim": "The service description says Viva Connections is available to all Microsoft 365 or Office 365 enterprise plan users.",
@@ -306,10 +328,10 @@
       "fix": null
     },
     {
-      "n": 26,
+      "n": 28,
       "where": "Cost and licensing: Multiple experiences",
       "type": "licensing",
-      "claim": "Users with an E, F or A subscription are limited to creating and using one experience.",
+      "claim": "Users with an E, F or A Microsoft 365 subscription are limited to creating and using one experience under that entitlement.",
       "status": "supported",
       "source": "https://learn.microsoft.com/sharepoint/homesites/sharepoint-app-in-teams-overview",
       "quote": "Users with a Microsoft 365 subscription (E, F, or A license) are limited to creating and using one SharePoint app in Teams experience.",
@@ -317,10 +339,10 @@
       "fix": null
     },
     {
-      "n": 27,
+      "n": 29,
       "where": "front matter: licensing.notes; Cost and licensing: Multiple experiences",
       "type": "licensing",
-      "claim": "Creating or using two or more experiences requires Viva Suite or Viva Communications and Communities for every tenant user.",
+      "claim": "Creating or using two or more experiences requires every tenant user to have Microsoft Viva Suite or Viva Communications and Communities.",
       "status": "supported",
       "source": "https://learn.microsoft.com/sharepoint/homesites/sharepoint-app-in-teams-overview",
       "quote": "If you want to create or use two or more experiences (up to 50), then every user in your tenant must have a Microsoft Viva Suite or Viva Communications and Communities license.",
@@ -328,35 +350,13 @@
       "fix": null
     },
     {
-      "n": 28,
+      "n": 30,
       "where": "Cost and licensing: Multiple experiences",
       "type": "licensing",
       "claim": "The documented multiple-experience limit is 50.",
       "status": "supported",
       "source": "https://learn.microsoft.com/sharepoint/homesites/sharepoint-app-in-teams-overview",
-      "quote": "two or more experiences (up to 50)",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 29,
-      "where": "Cost and licensing: Multiple experiences",
-      "type": "applicability",
-      "claim": "The multiple-experience licensing condition concerns the app's experiences, not tablet search specifically.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/sharepoint/homesites/sharepoint-app-in-teams-overview",
-      "quote": "The SharePoint app in Teams allows for multiple home sites across multiple experiences",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 30,
-      "where": "front matter: cost; rationale: cost",
-      "type": "cost",
-      "claim": "The change's cost rating is none because mobile Viva Connections is included in the documented base plans.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/office365/servicedescriptions/microsoft-viva-service-description",
-      "quote": "| Viva Connections | Viva Connections - Desktop, Dashboard, Mobile | Yes | Yes | Yes | Yes | Yes | Yes |",
+      "quote": "If you want to create or use two or more experiences (up to 50), then every user in your tenant must have a Microsoft Viva Suite or Viva Communications and Communities license.",
       "severity": null,
       "fix": null
     },
@@ -364,10 +364,10 @@
       "n": 31,
       "where": "Cost and licensing: Meter; rationale: cost",
       "type": "absence",
-      "claim": "The service description publishes no separate tablet-search charge or Viva Connections usage meter.",
+      "claim": "The service description publishes no separate tablet-search charge or consumption meter for Viva Connections.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Viva Connections licensing tablet search pricing meter charge. Read Microsoft Viva service description including feature table and footnotes, overview licensing note and setup prerequisites; no tablet-search charge or Viva Connections meter is specified.",
+      "quote": "Searched: Viva Connections tablet search licensing meter charge. Read Microsoft Viva service description in full, including its feature table and footnotes, and SharePoint app in Teams overview licensing note; no tablet-search price or Viva Connections consumption meter is stated.",
       "severity": null,
       "fix": null
     },
@@ -375,7 +375,7 @@
       "n": 32,
       "where": "Scope: Roles; Governance guidance: Before rollout",
       "type": "role",
-      "claim": "The setup guide requires SharePoint administrator permissions to manage home sites and experiences.",
+      "claim": "The setup guide names SharePoint administrator permissions for managing home sites and Connections experiences.",
       "status": "supported",
       "source": "https://learn.microsoft.com/sharepoint/homesites/set-up-admin-center",
       "quote": "SharePoint administrator permissions to manage home sites and Viva Connection experiences.",
@@ -386,10 +386,10 @@
       "n": 33,
       "where": "Scope: Roles",
       "type": "role",
-      "claim": "Pinning the app in Teams admin center requires Teams administrator or higher permissions.",
+      "claim": "Pinning the app in the Teams admin center requires Teams administrator or higher permissions.",
       "status": "supported",
       "source": "https://learn.microsoft.com/sharepoint/homesites/set-up-admin-center",
-      "quote": "Pin the Viva Connections app in Teams ... Teams administrator (or higher) permissions are required.",
+      "quote": "Teams administrator (or higher) permissions are required.",
       "severity": null,
       "fix": null
     },
@@ -397,29 +397,18 @@
       "n": 34,
       "where": "Scope: Prerequisites",
       "type": "behaviour",
-      "claim": "The experience is set up for the tenant and powered by a SharePoint home site.",
-      "status": "supported",
+      "claim": "A Viva Connections experience or home site set up for the tenant is a prerequisite.",
+      "status": "contradicted",
       "source": "https://learn.microsoft.com/sharepoint/homesites/set-up-admin-center",
-      "quote": "The Viva Connections experience is deployed and accessed in Microsoft Teams, and each experience is powered by a SharePoint home site.",
-      "severity": null,
-      "fix": null
+      "quote": "Viva Connections offers a default out-of-the-box experience without any initial setup. This experience shows tailored out-of-the-box dashboard cards to information workers and frontline workers.",
+      "severity": "blocker",
+      "fix": "Remove the sentence 'Prerequisites: a Viva Connections experience (home site) set up for the tenant.' The cited setup guide explicitly documents a default out-of-the-box experience without initial setup; it does not establish a configured home site as a prerequisite for tablet search."
     },
     {
       "n": 35,
-      "where": "Why it matters; Scope: Prerequisites; Governance controls",
+      "where": "Scope: Prerequisites; Governance controls: final bullet",
       "type": "default",
-      "claim": "The setup guide says the app itself is auto enabled in the Teams app bar by default.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/sharepoint/homesites/set-up-admin-center",
-      "quote": "The app is auto enabled in the Teams app bar by default.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 36,
-      "where": "Scope: Prerequisites; Governance controls",
-      "type": "default",
-      "claim": "Frontline users with the tailored experience have Viva Connections pinned first on mobile and desktop.",
+      "claim": "Frontline users receiving the tailored app experience have Viva Connections pinned first on mobile and desktop.",
       "status": "supported",
       "source": "https://learn.microsoft.com/sharepoint/homesites/set-up-admin-center",
       "quote": "Frontline users who see the tailored app experience have Viva Connections pinned in the first position in the Teams app bar on both mobile and desktop.",
@@ -427,10 +416,10 @@
       "fix": null
     },
     {
-      "n": 37,
-      "where": "controls[0].ui; Governance controls table; Governance guidance: Before rollout",
+      "n": 36,
+      "where": "controls[0].ui; Governance controls table",
       "type": "admin-path",
-      "claim": "Teams admin center > Teams apps > Manage apps > app > Block reaches the app blocking control.",
+      "claim": "The app can be blocked at Teams admin center > Teams apps > Manage apps > app > Block.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/manage-apps",
       "quote": "Sign in to the Teams admin center and access Teams apps > Manage apps. Select the app on the Manage apps page and select Allow or Block option.",
@@ -438,76 +427,76 @@
       "fix": null
     },
     {
-      "n": 38,
+      "n": 37,
       "where": "controls[0].api; Governance controls table",
       "type": "command",
-      "claim": "Update-M365TeamsApp -Id <app ID> -IsBlocked $true blocks the app.",
-      "status": "contradicted",
-      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/update-m365teamsapp",
-      "quote": "Update-M365TeamsApp -Id 4c4ec2e8-4a2c-4bce-8d8f-00fc664a4e5b -IsBlocked $true\nUnblocks Bookings app (App ID 4c4ec2e8-4a2c-4bce-8d8f-00fc664a4e5b).",
-      "severity": "blocker",
-      "fix": "Replace the call with 'Update-M365TeamsApp -Id <app ID> -IsBlocked <Boolean>' in front matter and the rendered table. Add to the row note: 'The reference documents -IsBlocked as the app state but describes its $true example as unblocking; use the documented Teams admin center Block option rather than treating $true as a verified blocking value.' Keep the existing warning and Get-M365TeamsApp verification advice; do not substitute $false, since the reference does not establish that as the blocking value either."
-    },
-    {
-      "n": 39,
-      "where": "controls[0].note; Risk assessment: Change & support; Governance controls",
-      "type": "applicability",
-      "claim": "App-level blocking governs the whole Teams app across platforms rather than just its tablet-search entry point.",
+      "claim": "MicrosoftTeams PowerShell documents Update-M365TeamsApp -Id <app ID> -IsBlocked <Boolean> to modify tenant app state.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/manage-apps",
-      "quote": "As an admin, you control access to all types of agents and apps that are used across your organization.",
+      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/update-m365teamsapp",
+      "quote": "Update-M365TeamsApp -Id <String> [-IsBlocked <Boolean>]\n-IsBlocked: The state of the app in the tenant.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 40,
-      "where": "Governance controls: first bullet",
-      "type": "applicability",
-      "claim": "App centric assignment can block apps created by Microsoft.",
+      "n": 38,
+      "where": "controls[1].ui and .api; summary; Risk assessment: Change & support; Open questions",
+      "type": "absence",
+      "claim": "Microsoft documents no tenant-wide UI or automation switch specific to the tablet search entry point.",
       "status": "supported",
+      "source": null,
+      "quote": "Searched: Viva Connections tablet search entry point disable admin setting PowerShell search default 382643; \"Viva Connections\" \"search\" \"Set-SPO\"; \"Viva Connections\" \"search\" \"policy\" tablet tenant switch. Opened setup, overview, manage-access-policies and Teams manage-apps; no such switch found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 39,
+      "where": "controls[0].note; Risk assessment: Change & support; Governance controls: first bullet",
+      "type": "applicability",
+      "claim": "Blocking the app in the Teams admin center alone removes the whole Connections experience on every platform.",
+      "status": "contradicted",
       "source": "https://learn.microsoft.com/microsoftteams/manage-apps",
-      "quote": "With app centric assignment you can also block apps created by Microsoft.",
+      "quote": "If your organization isn't migrated to unified app management, allow or block the agent or app in Teams admin center and under the Integrated apps page in Microsoft 365 admin center.",
+      "severity": "blocker",
+      "fix": "Replace the unqualified blocking statements and qualify controls[0].note with: 'This blocks the app in Teams, not tablet search alone. For tenants not migrated to unified app management, Microsoft requires blocking in both the Teams admin center and the Integrated apps page in the Microsoft 365 admin center; migrated tenants can use either admin centre.' Cite https://learn.microsoft.com/microsoftteams/manage-apps. Do not describe this as disabling the underlying SharePoint home site or all access outside Teams."
+    },
+    {
+      "n": 40,
+      "where": "controls[0].note; Governance controls: second bullet",
+      "type": "command",
+      "claim": "Update-M365TeamsApp Example 3 pairs -IsBlocked $true with the description 'Unblocks Bookings app'.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/update-m365teamsapp",
+      "quote": "Update-M365TeamsApp -Id 4c4ec2e8-4a2c-4bce-8d8f-00fc664a4e5b -IsBlocked $true\nUnblocks Bookings app (App ID 4c4ec2e8-4a2c-4bce-8d8f-00fc664a4e5b).",
       "severity": null,
       "fix": null
     },
     {
       "n": 41,
       "where": "Governance controls: second bullet",
-      "type": "behaviour",
-      "claim": "The Update-M365TeamsApp reference's Example 3 pairs -IsBlocked $true with the description Unblocks Bookings app.",
+      "type": "command",
+      "claim": "Get-M365TeamsApp reports app state with IsBlocked values Blocked or Unblocked.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/update-m365teamsapp",
-      "quote": "Update-M365TeamsApp -Id 4c4ec2e8-4a2c-4bce-8d8f-00fc664a4e5b -IsBlocked $true\nUnblocks Bookings app (App ID 4c4ec2e8-4a2c-4bce-8d8f-00fc664a4e5b).",
+      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/get-m365teamsapp",
+      "quote": "IsBlocked The state of the app in the tenant. Values:\n- Blocked\n- Unblocked",
       "severity": null,
       "fix": null
     },
     {
       "n": 42,
-      "where": "Governance controls: second bullet",
-      "type": "command",
-      "claim": "Get-M365TeamsApp can verify app state through IsBlocked output with Blocked and Unblocked values.",
+      "where": "controls[1].note; Governance controls: third bullet",
+      "type": "absence",
+      "claim": "The documented feature-access-management module IDs list Engage, Glint, Insights, Pulse and Skills, not Connections.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/get-m365teamsapp",
-      "quote": "This cmdlet returns app availability and state for the Microsoft Teams app. ... IsBlocked The state of the app in the tenant. Values: Blocked Unblocked",
+      "source": "https://learn.microsoft.com/viva/manage-access-policies",
+      "quote": "App | ModuleID\nEngage | VivaEngage\nGlint | VivaGlint\nInsights | VivaInsights\nPulse | VivaPulse\nSkills* | PeopleSkills*",
       "severity": null,
       "fix": null
     },
     {
       "n": 43,
-      "where": "controls[1].note; Governance controls: third bullet",
-      "type": "absence",
-      "claim": "The documented feature access management module IDs do not include Viva Connections or its tablet-search control.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: \"Viva Connections\" \"search\" \"disable\" ModuleId Graph. Read manage-access-policies Module IDs (Engage, Glint, Insights, Pulse, Skills) and feature-access-management feature table; neither lists Connections or tablet search.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 44,
-      "where": "Governance controls: fourth bullet",
+      "where": "Governance controls: final bullet",
       "type": "admin-path",
-      "claim": "Teams app setup policies, rather than Manage apps, provide the documented app pinning settings.",
+      "claim": "App pinning is configured through Teams app setup policies rather than the Manage apps page.",
       "status": "supported",
       "source": "https://learn.microsoft.com/sharepoint/homesites/set-up-admin-center",
       "quote": "Navigate to Teams admin center > Teams apps > Setup policies. Select Global (Org-wide default) (default policy for all users). Scroll down to Pinned apps.",
@@ -515,21 +504,32 @@
       "fix": null
     },
     {
-      "n": 45,
-      "where": "controls[1].ui and controls[1].api; summary; Risk assessment: Change & support; Open questions",
-      "type": "absence",
-      "claim": "No tenant-wide UI or API switch specifically for the tablet-search entry point is documented as of December 2026.",
+      "n": 44,
+      "where": "Governance guidance: Before rollout; Governance controls: first bullet",
+      "type": "admin-path",
+      "claim": "Teams admin center > Teams apps > Manage apps is the page for checking app availability, including Microsoft-created apps.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: Viva Connections tablet search disable setting SharePoint Online PowerShell search entry point; \"Viva Connections\" \"search\" \"disable\" ModuleId Graph. Read overview, setup, feature-access-management and manage-access-policies; search hits cover analytics and suite-navigation search, not this switch.",
+      "source": "https://learn.microsoft.com/microsoftteams/manage-apps",
+      "quote": "The Manage apps page displays all the available agents and apps and the current org-level app status.\nWith app centric assignment you can also block apps created by Microsoft.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 45,
+      "where": "front matter: previewDate",
+      "type": "record",
+      "claim": "The roadmap gives no preview date.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"previewDate\": null",
       "severity": null,
       "fix": null
     }
   ],
   "precheck": {
-    "at": "2026-12-04T14:10:13.303Z",
+    "at": "2026-12-04T20:11:32.714Z",
     "summary": {
-      "links": 9,
+      "links": 10,
       "unreachable": 0,
       "uiPaths": 1,
       "uiPathsWithMissingWords": 0,
@@ -540,6 +540,11 @@
     "linkChecks": [
       {
         "url": "https://www.microsoft.com/microsoft-365/roadmap?id=382643",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://support.microsoft.com/office/viva-connections-on-the-go-753e0607-0bfd-4712-ad7e-18490dd565a2",
         "ok": true,
         "status": 200
       },
@@ -610,5 +615,12 @@
     ],
     "roadmapDrift": []
   },
-  "history": []
+  "history": [
+    {
+      "date": "2026-12-04",
+      "status": "held",
+      "version": 1,
+      "model": "gpt-6.1-sol"
+    }
+  ]
 }

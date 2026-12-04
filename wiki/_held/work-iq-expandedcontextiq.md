@@ -102,18 +102,20 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 71 statements confirmed"
   - date: "2026-11-28"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 84 statements confirmed"
+  - date: "2026-12-04"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 2 of 74 statements contradicted, 0 unconfirmed; taken offline until corrected"
 version: 4
 verification:
-  status: "verified"
-  date: "2026-11-28"
+  status: "held"
+  date: "2026-12-04"
   version: 4
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 84
-  confirmed: 84
+  claims: 74
+  confirmed: 72
   unconfirmed: 0
-  contradicted: 0
-  attempts: 0
+  contradicted: 2
+  attempts: 1
   hash: "e008712ab42afaadb60c36110be221cc"
 ---
 
@@ -214,4 +216,11 @@ Business Applications in Work IQ has its own tenant setting in the Microsoft 365
 risk: Medium. The roadmap says users will select more agents, skills and content sources in the prompt, but Microsoft has not described which of them appear, the default, or a switch for the menu.
 cost: Low. No separate charge for this change is published; the costs the sources show are admin and communication time, and existing agent usage under published billing rules, which is not confirmed to apply to the new menu.
 impact: Medium. It changes the prompt box in Copilot Chat on the web for users who compose prompts, but the roadmap does not say which licensed or unlicensed users get the new choices.
+-->
+
+<!-- verifier-findings (2026-12-04, held; checked by gpt-6.1-sol)
+The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [contradicted, blocker] Governance controls: paragraph beginning The agent row / applicability: Microsoft has not confirmed that the Context IQ menu respects the agent block control. | Found: Block and unblock | Restrict access to an agent across the organization, preventing any user from using it. Blocking or unblocking an agent that you created by using Microsoft Copilot Agent Builder and Microsoft Copilot Studio affects its availability and functionality in Microsoft Copilot. | Fix: Replace 'Microsoft has not confirmed that the Context IQ menu respects it.' with 'Blocking restricts access to the selected agent across the organisation, preventing users from using it.' Keep the open question limited to how blocked agents appear in the expanded menu, rather than whether blocking governs their use. Source: https://learn.microsoft.com/microsoft-agent-365/admin/agent-actions. | Source: https://learn.microsoft.com/microsoft-agent-365/admin/agent-actions
+- [contradicted, blocker] rationale: cost / consistency: The cost rationale says existing agent billing rules are not confirmed to apply to the new menu, whereas the cost section says existing agent usage remains subject to those rules. | Found: Existing agent usage remains subject to published licensing and billing rules existing agent usage under published billing rules, which is not confirmed to apply to the new menu | Fix: Replace the cost rationale with 'Low. No separate charge for the new menu interaction is published; the known indirect costs are admin and communication time. Existing agent usage remains subject to published licensing and billing rules.' The cited https://learn.microsoft.com/copilot/manage/manage-agents-copilot-chat states that agents accessing shared tenant data are metered for Basic licences without an invocation-menu exception.
 -->

@@ -124,14 +124,16 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 101 statements confirmed"
   - date: "2026-11-26"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 119 statements not yet confirmed"
+  - date: "2026-12-04"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 143 statements not yet confirmed"
 verification:
   status: "verified-with-gaps"
-  date: "2026-11-26"
+  date: "2026-12-04"
   version: 4
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 119
-  confirmed: 119
+  claims: 143
+  confirmed: 143
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -224,8 +226,11 @@ Microsoft's setup page is inconsistent about License Administrator: it also list
 - When is excess per-user usage billed, given Microsoft's "sole discretion" wording?
 - How soon does a limit change take effect for identity-based policies? The 12-minute figure is stated only for resource-based policies.
 
-<!-- verifier-findings (2026-11-26, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-04, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Risks and limits: Moving groups / behaviour: After a group move, the Consumption tab shows only current usage against the current policy at user level. | Found: Only the current usage against the current spending policy is displayed at a user level in the Consumption tab view. | Fix: Add after this sentence: 'Microsoft's monitoring page also says the Users details panel shows spending policy history and credits spent by policy for the past month; the usage-based billing overview likewise describes daily usage and credits spent by policy, so the documentation is inconsistent about this view.' Both pages are already cited: https://learn.microsoft.com/copilot/implement/usage-based-billing-copilot-credits-monitor-spending and https://learn.microsoft.com/copilot/plan/usage-based-billing-overview-copilot-credits. | Source: https://learn.microsoft.com/copilot/implement/usage-based-billing-copilot-credits-monitor-spending
+- [supported, minor] Risks and limits: Moving groups / behaviour: After a group move, the Consumption tab shows only current usage against the current policy at user level. | Found: Only the current usage against the current spending policy is displayed at a user level in the Consumption tab view. | Fix: Append: 'Microsoft's monitoring page also says the Users details panel shows spending policy history and credits spent by policy for the past month; its usage-based billing overview describes daily usage and credits spent by policy. The documentation is inconsistent about this view.' Both sources are already cited: https://learn.microsoft.com/copilot/implement/usage-based-billing-copilot-credits-monitor-spending and https://learn.microsoft.com/copilot/plan/usage-based-billing-overview-copilot-credits. | Source: https://learn.microsoft.com/copilot/implement/usage-based-billing-copilot-credits-monitor-spending
+- [supported, minor] controls[0].ui; What it is: How it works; Governance controls table / admin-path: The default policy activation workflow starts at Microsoft 365 admin center > Copilot > Cost Management > Get Started. | Found: To unlock AI experiences enabled by usage-based billing, select Get Started. / A side-panel with the title Activate the default spending policy for your organization opens. / Select Activate. | Fix: Extend controls[0].ui.path and its rendered equivalent to 'Copilot > Cost Management > Get Started > Activate the default spending policy for your organization > Activate'. The current route reaches the setup panel but not its activation control. | Source: https://learn.microsoft.com/copilot/implement/usage-based-billing-copilot-credits-setup
+- [supported, minor] controls[1].ui; Governance controls table / admin-path: Identity policy creation starts at Copilot > Cost Management > Configuration > + Add spending policy > Identity. | Found: Select the Configuration tab and then select + Add spending policy. / Create and name the policy and then choose Identity as the scope. / Select Create spending policy to complete the setup. | Fix: Extend controls[1].ui.path and its rendered equivalent to 'Copilot > Cost Management > Configuration > + Add spending policy > Policy scope > Identity > Select agents and services > Set limits and alerts > Select billing method > Review and add the policy > Create spending policy'. Add the qualification: 'When Cowork is selected, the workflow also includes Model templates before billing method selection.' The current path stops at scope selection. | Source: https://learn.microsoft.com/copilot/implement/usage-based-billing-manage-copilot-credits
+- [supported, minor] controls[4].ui; Governance controls table / admin-path: Resource policy creation starts at Copilot > Cost Management > Configuration > Add spending policy > Resources. | Found: Select Configuration, and then select Add spending policy. Enter a name for the policy, then select Resources as its scope. | Fix: Clarify the continuation in controls[4].note and the rendered note: 'After Resources, choose Specific resources for agents, Specific environments for selected environments, or All environments for the tenant; then set the policy and optional per-agent monthly limits, alert thresholds and recipients, and billing method before creating the policy.' The current path stops at the scope selector; Microsoft documents the remaining choices at https://learn.microsoft.com/copilot/implement/usage-based-billing-manage-copilot-studio-costs. | Source: https://learn.microsoft.com/copilot/implement/usage-based-billing-manage-copilot-studio-costs
 -->

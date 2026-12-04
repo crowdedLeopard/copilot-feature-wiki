@@ -14,7 +14,7 @@ previewDate: "December CY2026"
 risk: "medium"
 cost: "variable"
 impact: "low"
-defaultState: "unknown"
+defaultState: "user-opt-in"
 action: "review"
 licensing:
   model: "consumption"
@@ -60,7 +60,7 @@ controls:
     api: null
 confidence: "medium"
 created: "2026-11-14"
-updated: "2026-11-20"
+updated: "2026-12-04"
 roadmapModified: "2026-11-19T23:44:17"
 changes:
   - date: "2026-11-14"
@@ -89,19 +89,9 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 54 statements confirmed"
   - date: "2026-12-04"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 5 of 48 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 6
-verification:
-  status: "held"
-  date: "2026-12-04"
-  version: 6
-  model: "gpt-6.1-sol"
-  engine: "copilot"
-  claims: 48
-  confirmed: 43
-  unconfirmed: 0
-  contradicted: 5
-  attempts: 1
-  hash: "329c19aa2ab68ba9f13a8f3fc738b026"
+  - date: "2026-12-04"
+    note: "Corrected: Learn now documents the GitHub connection in preview, so the default is maker opt-in; replaced the GPT-4.1-only and undocumented data-flow statements with Learn's GitHub terms and AI Credits wording."
+version: 7
 ---
 
 ## What's changing
@@ -110,21 +100,21 @@ Microsoft plans to let makers connect a GitHub account to reach additional model
 
 The roadmap item also says the integration brings Maker Studio generative page authoring to regions without dedicated Power Apps GPU capacity. It states that model availability through GitHub may evolve and that requests made through the connection consume the maker's GitHub credits.
 
-Microsoft Learn does not yet describe the GitHub connection for generative pages (November 2026). Its generative pages article describes in-browser authoring as available in the United States, Great Britain, Australia and Singapore, and says GPT-4.1 is currently the only model available in that experience. Microsoft's separate responsible-AI FAQ still says generative pages are only available in US environments. The same article recommends AI code generation tools such as GitHub Copilot CLI, which it describes as available worldwide on public clouds. What follows about the GitHub connection is therefore the roadmap's description.
+Learn's generative pages article describes in-browser authoring as available in the United States, Great Britain, Australia and Singapore, and Learn now documents a preview GitHub connection for additional advanced AI models in the designer; using these models consumes GitHub AI Credits. Microsoft's separate responsible-AI FAQ still says generative pages are only available in US environments. The same article recommends AI code generation tools such as GitHub Copilot CLI, which it describes as available worldwide on public clouds.
 
-The roadmap record gives status In development, a preview target of December CY2026 and a target of March CY2027, with release phases General Availability and Preview. Worldwide (Standard Multi-Tenant) is the only cloud listed. Microsoft has not stated what happens on arrival, including whether an administrator or each maker turns the connection on.
+The roadmap still lists In development, with a December CY2026 preview target and March CY2027 target, and release phases General Availability and Preview, while Learn now documents the GitHub connection in preview. Worldwide (Standard Multi-Tenant) is the only cloud listed. Learn documents a preview connection that each maker chooses: the maker reviews the **Connect GitHub account** dialog and selects **Proceed** to connect. No generative-page-specific tenant switch is documented.
 
 ## Why it matters
 
-The roadmap plans a GitHub-account connection inside the generative page designer. For canvas studio's separate authoring agent, Learn states that prompts and application context are sent to GitHub and processed and stored under the GitHub terms of the maker's account. Learn does not say the same of this feature, so treat that as the thing to confirm, not as established behaviour.
+The roadmap plans a GitHub-account connection inside the generative page designer. For the generative pages GitHub preview, Learn says prompts and application context are sent to GitHub for processing and storage under the GitHub terms applicable to the maker's or the organisation's account, and either the GitHub General Privacy Statement or GitHub DPA.
 
-The planned connection introduces GitHub credit consumption. Learn says the current maker experience for generative pages needs no additional AI or message credits, but the roadmap says the GitHub path consumes GitHub credits. Because Microsoft has not stated the default, plan on the assumption that nothing changes for existing makers until the feature is announced as available, and decide beforehand who may connect an account and who pays.
+The planned connection introduces GitHub credit consumption. The article's FAQ still says the maker experience needs no additional AI or message credits, while its GitHub preview section explicitly says those models consume GitHub AI Credits and GitHub bills the connected account. Because Learn documents the connection as a choice each maker makes in the designer, decide beforehand who may connect an account and who pays.
 
 ## Risk assessment
 
 **Data exposure**
-- The roadmap says requests go through the maker's GitHub connection. Microsoft has not published which inputs (prompts, selected Dataverse table metadata, attached images) this sends, or where GitHub processes them. Until it does, keep prompts and attachments free of sensitive data.
-- For a different feature, the canvas authoring agent, Learn says prompts and application context are processed and stored under the GitHub terms of the maker's account. Do not assume the same terms apply here until Learn says so.
+- The roadmap says requests go through the maker's GitHub connection. Learn says prompts and application context are sent to GitHub; it does not enumerate whether that context includes selected Dataverse table metadata or attached images. Keep prompts and attachments free of sensitive data.
+- For the generative pages GitHub preview, Learn says prompts and application context are sent to GitHub for processing and storage under the GitHub terms applicable to the maker's or the organisation's account, and either the GitHub General Privacy Statement or GitHub DPA.
 
 **Security & identity**
 - Each maker would sign in with a GitHub account. Whether that is a personal or organisational account, and who owns it when the maker leaves, is not stated for this feature. The canvas authoring agent page shows a Disconnect account option, which is not documented for generative pages.
@@ -140,7 +130,7 @@ The planned connection introduces GitHub credit consumption. Learn says the curr
 
 **Meter.** The roadmap item states that requests made through the GitHub connection consume the maker's GitHub credits. A credit rate for this feature is not yet published.
 
-**Existing experience.** Learn's generative pages FAQ says the maker experience for generative pages does not require any additional AI or message credits. The page lists no Power Apps licence among its prerequisites; its prerequisites are an environment in a supported region and, for preview extras, connections, custom APIs or Application Insights export. The two statements describe the current in-browser experience and the roadmap's planned GitHub path, so report both and do not combine them.
+**Existing experience.** Learn's generative pages article lists no Power Apps licence among its prerequisites; its prerequisites are an environment in a supported region and, for preview extras, connections, custom APIs or Application Insights export. The article's FAQ still says the maker experience needs no additional AI or message credits, while its GitHub preview section explicitly says those models consume GitHub AI Credits and GitHub bills the connected account.
 
 **Caps.** Microsoft Learn documents no spending limit on the GitHub connection for generative pages at the time of writing (November 2026).
 
@@ -154,18 +144,18 @@ The planned connection introduces GitHub credit consumption. Learn says the curr
 
 **When.** The record shows a preview target of December CY2026 and a target of March CY2027, both Microsoft's targets. The release channel is listed as not applicable.
 
-**Prerequisites.** A GitHub account for each maker who uses the connection, per the roadmap. Other prerequisites are not yet documented for this feature.
+**Prerequisites.** A GitHub account for each maker who uses the connection, per the roadmap. Learn's preview section has the maker review the **Connect GitHub account** dialog and select **Proceed** to connect.
 
 ## Governance guidance
 
 ### Before rollout
-- Decide whether prompts for generative pages may leave the Power Platform boundary for GitHub, and tell makers what they must not type or attach until Microsoft documents the data flow.
+- Decide whether prompts for generative pages may leave the Power Platform boundary for GitHub, and tell makers what they must not type or attach.
 - Agree who funds GitHub credit use and whether makers may connect personal GitHub accounts or only organisational ones.
 - Check the Tenant settings page in the Power Platform admin center for **Agentic coauthoring in Power Apps using GitHub (preview)** and record its current state, noting that Learn describes it for the canvas studio authoring agent.
 
 ### At rollout
 - Watch Message center and the roadmap item for the preview in December CY2026 and for any note on whether a tenant or environment setting applies to generative pages.
-- Tell makers how to connect and disconnect GitHub once Microsoft documents the steps, and who to ask when a prompt fails.
+- Tell makers that connecting means reviewing the **Connect GitHub account** dialog and selecting **Proceed**, and who to ask when a prompt fails.
 
 ### After rollout
 - Review generated pages as part of normal solution review before **Save and Publish**, since Learn says the maker must validate the generated code.
@@ -190,25 +180,13 @@ Microsoft Learn lists no property for that setting in the tenant settings API re
 ## Open questions
 
 - Can an administrator block the GitHub connection for generative pages, and does the canvas studio setting **Agentic coauthoring in Power Apps using GitHub (preview)** apply? Watch the Tenant settings and generative pages Learn pages.
-- Which inputs does the generative page agent send to GitHub, and where are they processed and stored? Watch the generative pages Learn page.
+- Does the application context Learn says is sent to GitHub include selected Dataverse table metadata or attached images? Watch the generative pages Learn page.
 - For regions without Power Apps GPU capacity, which service processes the requests, and does the environment's **Move data across regions** setting apply?
 - Which models will be offered through GitHub, and what is the GitHub credit rate for generative page requests?
 - Which GitHub account types can fund usage, and what happens to a maker's connection when the account is removed?
 
 <!-- rationale
-risk: Medium. The roadmap describes requests running through a maker's GitHub account, and Microsoft has not published what data that path sends or where it is processed; no generative-page-specific admin switch is documented.
+risk: Medium. Learn says prompts and application context are sent to GitHub when a maker connects an account; it does not enumerate whether that context includes selected Dataverse table metadata or attached images, and no generative-page-specific admin switch is documented.
 cost: Variable. The roadmap item states that requests consume the maker's GitHub credits, which is a GitHub meter, not a Power Platform one; a credit rate for this feature is not yet published.
 impact: Low. Makers building generative pages in model-driven apps are the people who would notice; end users of published pages and most admins see no change.
--->
-
-<!-- verifier-findings (2026-12-04, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] front matter: defaultState; What's changing; Why it matters / default: Microsoft has not stated whether an administrator or each maker turns the GitHub connection on, so its default is unknown. | Found: Optionally choose the AI model you want to use to generate the page. ... Select Proceed to continue connecting your account. | Fix: Set defaultState to user-opt-in. Replace the unknown-default statements with: 'Learn documents a preview connection that each maker chooses: review the Connect GitHub account dialog and select Proceed to connect. No generative-page-specific tenant switch is documented.' Searches for generative pages GitHub admin enable/disable/default found no such switch; the cited Tenant settings page describes only the canvas authoring agent switch. | Source: https://learn.microsoft.com/power-apps/maker/model-driven-apps/generative-pages
-- [contradicted, blocker] What's changing; Scope: Prerequisites; Governance guidance: At rollout / absence: Learn does not yet describe the generative pages GitHub connection, so its behaviour and connection steps remain roadmap-only. | Found: Currently in preview, you can connect your GitHub account to access additional advanced AI models directly in the generative page designer. | Fix: Replace the documentation-gap statements with: 'The roadmap still lists In development, with a December CY2026 preview target and March CY2027 target, while Learn now documents the GitHub connection in preview. Makers review the Connect GitHub account dialog and select Proceed to connect; using these models consumes GitHub AI Credits.' Remove the instruction to wait for Microsoft to document connection steps, without adding a disconnect procedure. | Source: https://learn.microsoft.com/power-apps/maker/model-driven-apps/generative-pages
-- [contradicted, blocker] What's changing / availability: GPT-4.1 is currently the only model available in the browser experience. | Found: You can connect your GitHub account to access additional advanced AI models when creating and refining generative pages directly in the Power Apps designer. | Fix: Replace the GPT-4.1-only clause with: 'Learn now documents a preview GitHub connection for additional advanced AI models in the designer.' Do not add a model list: the article does not enumerate those models. | Source: https://learn.microsoft.com/power-apps/maker/model-driven-apps/generative-pages
-- [contradicted, blocker] Why it matters; Risk assessment: Data exposure; Open questions / absence: Learn does not state that the generative pages connection uses the GitHub account's terms for processing and storage. | Found: Your prompts and application context will be sent to GitHub to be processed and stored under the GitHub terms applicable to your or your organization's GitHub account | Fix: Replace the statements that these terms are unconfirmed for generative pages with: 'For the generative pages GitHub preview, Learn says prompts and application context are sent to GitHub for processing and storage under the GitHub terms applicable to your or your organisation's account, and either the GitHub General Privacy Statement or GitHub DPA.' | Source: https://learn.microsoft.com/power-apps/maker/model-driven-apps/generative-pages
-- [contradicted, blocker] Risk assessment: Data exposure; rationale: risk; Open questions / absence: Microsoft has not published what inputs the generative pages GitHub connection sends. | Found: Your prompts and application context will be sent to GitHub | Fix: Replace the blanket input-data gap, including in the risk rationale and open question, with: 'Learn says prompts and application context are sent to GitHub; it does not enumerate whether that context includes selected Dataverse table metadata or attached images.' Retain the advice not to put sensitive data in prompts and attachments. | Source: https://learn.microsoft.com/power-apps/maker/model-driven-apps/generative-pages
-These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Why it matters; Cost and licensing: Existing experience / cost: The generative pages FAQ says the maker experience does not require additional AI or message credits. | Found: No, the maker experience for generative pages (and plans) don't require any additional AI or message credits. | Fix: Replace the explanation that the difference is merely between the current experience and a future roadmap path with: 'The article's FAQ still says the maker experience needs no additional AI or message credits, while its GitHub preview section explicitly says those models consume GitHub AI Credits and GitHub bills the connected account.' | Source: https://learn.microsoft.com/power-apps/maker/model-driven-apps/generative-pages
 -->

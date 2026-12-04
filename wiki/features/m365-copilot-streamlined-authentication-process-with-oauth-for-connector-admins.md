@@ -55,6 +55,12 @@ sources:
   - title: "Federated connectors overview"
     url: "https://learn.microsoft.com/microsoft-365/copilot/connectors/federated-connectors-overview"
     kind: "learn"
+  - title: "Supported Agent resources for Tenant Configuration Management (preview)"
+    url: "https://learn.microsoft.com/graph/utcm-agent-resources"
+    kind: "learn"
+  - title: "configurationDrift: remediate"
+    url: "https://learn.microsoft.com/graph/api/configurationdrift-remediate?view=graph-rest-beta"
+    kind: "learn"
   - title: "Which users can use agents and plugins, including connectors (Microsoft 365 admin center)"
     url: "https://learn.microsoft.com/microsoft-agent-365/admin/agent-settings#user-access"
     kind: "learn"
@@ -75,8 +81,11 @@ controls:
       surface: "Microsoft 365 admin center"
       path: "Agents > Settings > User access"
       docs: "https://learn.microsoft.com/microsoft-agent-365/admin/agent-settings#user-access"
-    api: null
-    note: "Options are All users (the default), No users and Specific users or groups. A connector's staged rollout cannot go beyond this setting."
+    api:
+      kind: "graph"
+      call: "POST /beta/admin/configurationManagement/configurationDrifts/{configurationDrift-id}/remediate"
+      docs: "https://learn.microsoft.com/graph/api/configurationdrift-remediate?view=graph-rest-beta"
+    note: "Options are All users (the default), No users and Specific users or groups. A connector's staged rollout cannot go beyond this setting. Graph remediate (preview) restores a baseline of everyone or noOne only."
   - governs: "Whether indexed connector data is visible to everyone or only people with access to the source"
     scope: "other"
     ui:
@@ -87,7 +96,7 @@ controls:
     note: "Set when the connection is created; Microsoft says updating it afterwards isn't currently supported."
 confidence: "medium"
 created: "2026-11-18"
-updated: "2026-11-19"
+updated: "2026-12-04"
 roadmapModified: "2026-11-06T23:04:41"
 changes:
   - date: "2026-11-18"
@@ -102,24 +111,28 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 68 statements not yet confirmed"
   - date: "2026-12-04"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 67 statements contradicted, 1 unconfirmed; taken offline until corrected"
-version: 2
+  - date: "2026-12-04"
+    note: "Corrected after the independent check: reworded the opening sentence to drop the general pop-up claim, added the Graph beta remediate action as the User access automation, noted the monday.com page's differing guidance on access permissions, and removed a federated connectors sentence."
+  - date: "2026-12-04"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 72 statements confirmed"
+version: 3
 verification:
-  status: "held"
+  status: "verified"
   date: "2026-12-04"
-  version: 2
+  version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 67
-  confirmed: 65
-  unconfirmed: 1
-  contradicted: 1
-  attempts: 1
-  hash: "163dde4547375015985bf7ff5f534e28"
+  claims: 72
+  confirmed: 72
+  unconfirmed: 0
+  contradicted: 0
+  attempts: 0
+  hash: "e7039a785f7a6dab694f817ff3e32e81"
 ---
 
 ## What's changing
 
-Microsoft 365 Copilot connector setup now offers a guided OAuth sign-in, so an admin authorises the connector to its source system by consenting in a pop-up flow. The roadmap description reads: "Effortless authentication, unified through OAuth — empowering Connector Admins to connect in just a few clicks." It names no connectors; Microsoft's Copilot release notes name Gong, GitHub and Monday.
+Microsoft 365 Copilot connector setup now offers a guided OAuth sign-in, so an admin signs in and grants the connector access to its source system. The roadmap description reads: "Effortless authentication, unified through OAuth — empowering Connector Admins to connect in just a few clicks." It names no connectors; Microsoft's Copilot release notes name Gong, GitHub and Monday.
 
 The release notes say "The connector setup flow now uses a streamlined OAuth process that replaces lengthy manual steps." Microsoft Learn deployment pages show what an admin does. For Gong: select OAuth 2.0, select Authorize, sign in with a Gong administrator account and complete the OAuth consent flow. For GitHub Cloud Knowledge: choose OAuth (Recommended), install the GitHub Knowledge GitHub app in the GitHub organisation, enter the organisation name and choose Authorize. For monday.com: choose OAuth (recommended), install the Microsoft 365 Copilot monday app in your monday workspaces and choose Authorize; a separate option, OAuth 2.0 with a customised monday.com app, remains for organisations that need their own app.
 
@@ -141,7 +154,7 @@ Microsoft has not stated what happens on arrival, so this page does not claim th
 - The GitHub Cloud Knowledge OAuth option is described as in preview on its Learn page, while the roadmap lists General Availability.
 
 **Autonomy & actions**
-- No change documented: the monday.com page describes the OAuth consent as granting read permissions required for content ingestion. Federated connectors that can write to source systems are a separate feature (see /features/m365-copilot-federated-connectors-write-update-delete/).
+- No change documented: the monday.com page describes the OAuth consent as granting read permissions required for content ingestion.
 
 **Change & support**
 - The GitHub page lists a customised GitHub app (on behalf of user) method as deprecated. Existing connections that use an older authentication type will need review; Microsoft Learn does not say here whether they move to OAuth.
@@ -184,14 +197,16 @@ To configure and deploy Copilot connectors you must be an AI administrator in th
 <thead><tr><th>Control</th><th>Admin UI</th><th>API and automation</th></tr></thead>
 <tbody>
 <tr><td data-label="Control"><strong>Which users and groups see a connector's data during a staged rollout</strong><br><small>Group</small><br><small class="controls__note">Requires the AI administrator role. Up to 100 users and 15 Microsoft 365 groups. Applies to Search and Copilot experiences.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Copilot › Connectors › Your Connections › connector › Staged Rollout › Edit <a href="https://learn.microsoft.com/microsoft-365/copilot/connectors/staged-rollout" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
-<tr><td data-label="Control"><strong>Which users can use agents and plugins, including connectors</strong><br><small>Tenant</small><br><small class="controls__note">Options are All users (the default), No users and Specific users or groups. A connector's staged rollout cannot go beyond this setting.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Agents › Settings › User access <a href="https://learn.microsoft.com/microsoft-agent-365/admin/agent-settings#user-access" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
+<tr><td data-label="Control"><strong>Which users can use agents and plugins, including connectors</strong><br><small>Tenant</small><br><small class="controls__note">Options are All users (the default), No users and Specific users or groups. A connector's staged rollout cannot go beyond this setting. Graph remediate (preview) restores a baseline of everyone or noOne only.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Agents › Settings › User access <a href="https://learn.microsoft.com/microsoft-agent-365/admin/agent-settings#user-access" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>Microsoft Graph</strong><br><code>POST /beta/admin/configurationManagement/configurationDrifts/{configurationDrift-id}/remediate</code> <a href="https://learn.microsoft.com/graph/api/configurationdrift-remediate?view=graph-rest-beta" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Whether indexed connector data is visible to everyone or only people with access to the source</strong><br><small class="controls__note">Set when the connection is created; Microsoft says updating it afterwards isn't currently supported.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Copilot › Connectors › Connectors › Gallery › connector › Custom setup › Users › Access Permissions <a href="https://learn.microsoft.com/microsoft-365/copilot/connectors/deployment-overview" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
 </tbody>
 </table>
 
 A staged rollout cannot extend beyond the users allowed by User access: the federated connectors overview says staging can't extend beyond them. Staged rollout takes up to 100 users and 15 Microsoft 365 groups, and you must be an AI administrator to use it.
 
-None of these controls governs the OAuth step itself; they govern who sees the connector afterwards. Access permissions are chosen at creation: the Manage access permissions page says updating them after creation isn't currently supported, so fixing a wrong choice means deleting and recreating the connection.
+The automation in row 2 is the Tenant Configuration Management (preview) remediate action in Microsoft Graph beta. It restores a detected drift on the microsoft.agent.useraccess resource (resourceVersion 1) to its baseline, where valueObject.userAssignmentCategory is everyone or noOne; this route does not document assigning specific users or groups. Remediation needs the calling app's delegated ConfigurationMonitoring.ReadWrite.All permission, the delegated CopilotPolicySettings.ReadWrite permission for the TCM service principal, and a signed-in user with the AI Administrator role.
+
+None of these controls governs the OAuth step itself; they govern who sees the connector afterwards. Access permissions are chosen at creation: the Manage access permissions page says updating them after creation isn't currently supported, so fixing a wrong choice means deleting and recreating the connection. The monday.com deployment page differs: it says default values can be customised after creation through Custom setup, and lists Access permissions among those settings.
 
 ## Open questions
 
@@ -204,14 +219,4 @@ None of these controls governs the OAuth step itself; they govern who sees the c
 risk: Low. The change alters how an admin authorises a connector to its source system; Microsoft Learn shows the connector's access permissions still default to only people with access to the data source.
 cost: Low. The only cost the sources show is admin time; Microsoft Learn publishes no separate price or meter for the OAuth setup flow, and connector licensing is the existing Microsoft 365 and Copilot licensing.
 impact: Low. Admins who deploy Copilot connectors notice it at setup; end users see no new feature beyond the connector content itself.
--->
-
-<!-- verifier-findings (2026-12-04, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, major] What's changing: first paragraph / behaviour: The guided OAuth experience generally authorises connectors through consent in a pop-up flow. | Found: Searched: connectors OAuth pop-up Gong. Opened Gong, GitHub Cloud Knowledge and monday.com deployment pages and release-note excerpts. Only monday.com describes a pop-up installation window; no passage establishes pop-up consent for the experience generally. | Fix: Replace the first sentence with: 'Microsoft 365 Copilot connector setup now offers a guided OAuth sign-in, so an admin signs in and grants the connector access to its source system.'
-- [contradicted, blocker] controls[1].api; Governance controls: row 2 / absence: Microsoft has not documented API automation for the tenant-wide User access setting. | Found: These resources also support remediation and applyOnce. ... userAssignmentCategory | Write | String | Specifies whether all users or no users can access agents and plugins. | everyone, noOne | Fix: Replace controls[1].api null with kind 'graph', call 'POST /beta/admin/configurationManagement/configurationDrifts/{configurationDrift-id}/remediate', and docs 'https://learn.microsoft.com/graph/api/configurationdrift-remediate?view=graph-rest-beta'. Append to the note: 'Preview automation can restore a detected drift to its baseline for microsoft.agent.useraccess, resourceVersion 1; baseline properties.valueObject.userAssignmentCategory is everyone or noOne. This route does not document assigning specific users or groups. Remediation requires delegated ConfigurationMonitoring.ReadWrite.All for the calling app, delegated CopilotPolicySettings.ReadWrite for the TCM service principal, and an AI Administrator signed-in user; TCM is global-service only.' Cite https://learn.microsoft.com/graph/utcm-agent-resources#useraccess-resource-type and https://learn.microsoft.com/graph/utcm-remediation-applyonce-resources. Mirror the replacement in the rendered table. | Source: https://learn.microsoft.com/graph/utcm-agent-resources#useraccess-resource-type
-These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[2].note; Risk assessment: Data exposure; Governance controls / behaviour: The Manage access permissions page says updating access permissions after connection creation is not supported. | Found: Updating access permissions after you create the connection isn't currently supported. | Fix: After the attributed guidance in Governance controls, add: 'The monday.com deployment page differs: it says default values can be customized after creation through Custom setup and includes Access permissions among those settings.' Cite https://learn.microsoft.com/microsoft-365/copilot/connectors/monday-deployment#customize-settings-optional. | Source: https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-access-permissions
-- [supported, minor] Risk assessment: Autonomy & actions / behaviour: Federated connectors that can write to source systems are distinct from this synced connector OAuth setup change. | Found: Where a connector provides the tools, Copilot can also create, update, or delete data in the connected system on the user's behalf. | Fix: Remove the sentence 'Federated connectors that can write to source systems are a separate feature (see /features/m365-copilot-federated-connectors-write-update-delete/).' The cited federated overview supports it, but https://learn.microsoft.com/microsoft-365/copilot/connectors/overview#types-of-copilot-connectors still says federated connectors are read-only alongside an October 2026 write-actions note. | Source: https://learn.microsoft.com/microsoft-365/copilot/connectors/federated-connectors-overview
 -->

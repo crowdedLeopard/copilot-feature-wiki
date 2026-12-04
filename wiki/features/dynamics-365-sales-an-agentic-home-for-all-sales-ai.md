@@ -47,7 +47,7 @@ sources:
     url: "https://learn.microsoft.com/power-apps/maker/model-driven-apps/add-microsoft-365-copilot"
     kind: "learn"
 videos: []
-related: ["m365-copilot-discover-and-act-on-recommended-lead-and-opportunity-actions-in-sales-agent","microsoft-dataverse-enable-semantic-data-understanding-for-agentic-use","work-iq"]
+related: ["microsoft-dataverse-enable-semantic-data-understanding-for-agentic-use","work-iq"]
 controls:
   - governs: "Whether sellers land in Sales agent instead of the dashboard"
     scope: "tenant"
@@ -66,7 +66,7 @@ controls:
     scope: "environment"
     ui:
       surface: "Power Platform admin center"
-      path: "Copilot > Settings > Power Apps > Chat Agent > Microsoft Copilot > environment > Edit Setting"
+      path: "Copilot > Settings > Power Apps > Chat Agent > Microsoft Copilot > environment > Edit Setting > On"
       docs: "https://learn.microsoft.com/power-apps/maker/model-driven-apps/add-microsoft-365-copilot"
     api: null
     note: "Learn ties Sales agent in Dynamics 365 to this setting. Whether it governs the new home is not confirmed."
@@ -80,7 +80,7 @@ controls:
     note: "General control for Sales agent. Use System Administrator or System Customizer in Dynamics 365; with a custom security role, additional Sales agent privileges might be needed."
 confidence: "medium"
 created: "2026-11-17"
-updated: "2026-11-19"
+updated: "2026-12-04"
 roadmapModified: "2026-11-17T18:36:41"
 changes:
   - date: "2026-11-17"
@@ -101,26 +101,30 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 63 statements not yet confirmed"
   - date: "2026-12-04"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 3 of 62 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 3
+  - date: "2026-12-04"
+    note: "Correction: Learn now documents the Sales agent Home tab; replaced the claim that meeting preparation is not accessible in Dynamics 365, described documented recommendation review and confirmed CRM updates, and extended the environment Copilot path to On."
+  - date: "2026-12-04"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 72 statements not yet confirmed"
+version: 4
 verification:
-  status: "held"
+  status: "verified-with-gaps"
   date: "2026-12-04"
-  version: 3
+  version: 4
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 62
-  confirmed: 59
+  claims: 72
+  confirmed: 72
   unconfirmed: 0
-  contradicted: 3
-  attempts: 1
-  hash: "ad6dcda57f610013059f8f6c8cf507bd"
+  contradicted: 0
+  attempts: 0
+  hash: "57be33c6223579a88393caef660bb636"
 ---
 
 ## What's changing
 
 Microsoft plans to make Sales agent the first thing sellers see in Dynamics 365 Sales. The roadmap item says sellers "can land in Sales agent: an agentic home for all sales AI instead of a traditional dashboard", with structured workflows that bring agent recommendations and customer-engagement preparation together. From that home sellers can review prioritised recommendations and next steps from their agents, prepare for upcoming customer meetings, and review past meetings when the required meeting information is available.
 
-Microsoft Learn does not describe this home experience yet, so what follows about its behaviour is the roadmap's description. Learn does document Sales agent in Dynamics 365 today as a preview capability: it is reachable only if an administrator has enabled Microsoft 365 Copilot in model-driven apps, and the same page says the meeting preparation features are not accessible there at the time of writing (November 2026). The roadmap item lists meeting preparation as part of the home, so the two descriptions differ and the final design is not confirmed.
+Learn now documents a Home tab in Sales agent that combines recommended actions, upcoming meetings and chat. Home appears for Dynamics 365 Sales connections when recommended actions are enabled for the Sales Qualification Agent, the Sales Opportunity Agent, or both. This does not establish that the roadmap change to the Dynamics 365 opening screen has launched. Learn limits the Meetings tab to the full-screen Sales agent experience and says upcoming meeting preparation can also open from Home when available to the user.
 
 The roadmap record lists the item as In development, with a preview target of December CY2026 and a general availability target of January CY2027, for Worldwide (Standard Multi-Tenant) on the web. These are Microsoft's targets, not commitments. The record lists both Preview and General Availability as release phases and does not say which features arrive in which phase.
 
@@ -144,7 +148,7 @@ For the service owner the questions are data and licences. Sales agent reads CRM
 
 **Autonomy & actions**
 
-- The roadmap says sellers move from an insight to the next action and that agents provide recommendations. Microsoft has not said which actions can be taken from the home or whether any write to CRM, so confirm this at preview.
+- The roadmap says sellers move from an insight to the next action and that agents provide recommendations. Learn now documents reviewing recommendations and supporting research on Home, with underlying recommended sales tasks completed in Dynamics 365 Sales. Sales agent chat can add notes and update opportunities, and confirmation is required before a CRM update is saved. Confirm how these capabilities appear in the planned Dynamics 365 landing experience.
 
 **Change & support**
 
@@ -180,7 +184,7 @@ Learn says access to Dynamics 365 Sales Enterprise or Premium can make a user el
 
 ### After rollout
 
-- Ask pilot sellers whether meeting preparation and past-meeting review appear in the home, since Learn's current preview page says meeting preparation is not accessible in Dynamics 365.
+- Ask pilot sellers whether meeting preparation and past-meeting review appear in the planned Dynamics 365 landing experience.
 - Collect seller feedback on recommendations and record the questions for Microsoft.
 
 ## Governance controls
@@ -192,7 +196,7 @@ Learn says access to Dynamics 365 Sales Enterprise or Premium can make a user el
 <tbody>
 <tr><td data-label="Control"><strong>Whether sellers land in Sales agent instead of the dashboard</strong><br><small>Tenant</small><br><small class="controls__note">Not yet documented for the home. Microsoft Learn describes no such switch at the time of writing (November 2026).</small></td><td data-label="Admin UI"><em class="controls__gap">Not yet documented</em></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
 <tr><td data-label="Control"><strong>Access to Sales agent in Microsoft 365 Copilot in Dynamics 365</strong><br><small>Group</small><br><small class="controls__note">General control: Microsoft has not confirmed it applies to the new home. Needs Global, Exchange or Power Platform Administrator.</small></td><td data-label="Admin UI"><strong>Microsoft Teams</strong><br>Sales › Settings › Tenant › Access settings › Allow access to Sales agent › Dynamics 365 <a href="https://learn.microsoft.com/microsoft-sales-copilot/access-settings-apps" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
-<tr><td data-label="Control"><strong>Whether Microsoft Copilot is available in an environment's model-driven apps</strong><br><small>Environment</small><br><small class="controls__note">Learn ties Sales agent in Dynamics 365 to this setting. Whether it governs the new home is not confirmed.</small></td><td data-label="Admin UI"><strong>Power Platform admin center</strong><br>Copilot › Settings › Power Apps › Chat Agent › Microsoft Copilot › environment › Edit Setting <a href="https://learn.microsoft.com/power-apps/maker/model-driven-apps/add-microsoft-365-copilot" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
+<tr><td data-label="Control"><strong>Whether Microsoft Copilot is available in an environment's model-driven apps</strong><br><small>Environment</small><br><small class="controls__note">Learn ties Sales agent in Dynamics 365 to this setting. Whether it governs the new home is not confirmed.</small></td><td data-label="Admin UI"><strong>Power Platform admin center</strong><br>Copilot › Settings › Power Apps › Chat Agent › Microsoft Copilot › environment › Edit Setting › On <a href="https://learn.microsoft.com/power-apps/maker/model-driven-apps/add-microsoft-365-copilot" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
 <tr><td data-label="Control"><strong>Which CRM tables Sales agent can read</strong><br><small>Environment</small><br><small class="controls__note">General control for Sales agent. Use System Administrator or System Customizer in Dynamics 365; with a custom security role, additional Sales agent privileges might be needed.</small></td><td data-label="Admin UI"><strong>Microsoft Teams</strong><br>Sales › Settings › Features › Sales Chat › Add <a href="https://learn.microsoft.com/microsoft-sales-copilot/set-up-sales-chat" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
 </tbody>
 </table>
@@ -208,7 +212,7 @@ Microsoft Learn documents no API or PowerShell cmdlet for the Sales agent access
 - Is the agentic home on by default for Dynamics 365 Sales users, or does an administrator or maker choose it? Watch Message center and the roadmap item.
 - Is there a setting that keeps the existing dashboard as the landing page, or turns the home off for a group of sellers?
 - Does the **Dynamics 365** access setting in the Sales agent access settings govern the home?
-- Will meeting preparation and past-meeting review be available in Dynamics 365 at preview, given that Learn's preview page says they are not accessible there today?
+- How will meeting preparation and past-meeting review appear in the planned Dynamics 365 landing experience?
 - Will the home need licensing beyond what Learn publishes for Sales agent today, which is CRM-only use with Sales Enterprise or Premium and Microsoft 365 Copilot for Graph grounding?
 
 <!-- rationale
@@ -217,12 +221,9 @@ cost: Low. Known costs are administrator time, seller communication and possible
 impact: Medium. The planned home is aimed at sellers in Dynamics 365 Sales, rather than the wider workforce; Microsoft has not stated whether it replaces the opening screen for every seller.
 -->
 
-<!-- verifier-findings (2026-12-04, held; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-04, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] What's changing / second paragraph / absence: Microsoft Learn does not yet describe the Sales agent home experience. | Found: For eligible Dynamics 365 Sales users, Sales agent opens to the Home tab. Home is available wherever you use Sales agent in Microsoft 365 Copilot, on the web and in the desktop apps. | Fix: Replace the first two sentences of the second paragraph with: 'Learn now documents a Home tab in Sales agent that combines recommended actions, upcoming meetings and chat. Home appears for Dynamics 365 Sales connections when recommended actions are enabled for the Sales Qualification Agent, the Sales Opportunity Agent, or both. This does not establish that the roadmap change to the Dynamics 365 opening screen has launched.' Cite https://learn.microsoft.com/microsoft-sales-copilot/use-sales-chat and https://learn.microsoft.com/microsoft-sales-copilot/set-up-sales-chat. Retain the roadmap status and target dates. | Source: https://learn.microsoft.com/microsoft-sales-copilot/use-sales-chat
-- [contradicted, blocker] What's changing; Governance guidance / After rollout; Open questions / meeting preparation / availability: The current Learn usage page says meeting preparation is not accessible in Dynamics 365. | Found: The Meetings tab is available only in the full-screen Sales agent experience. You can also open upcoming meeting preparation from Home when it's available to you. | Fix: Replace the claim of a Dynamics 365-wide exclusion with: 'Learn limits the Meetings tab to the full-screen Sales agent experience and says upcoming meeting preparation can also open from Home when available to the user.' Cite https://learn.microsoft.com/microsoft-sales-copilot/use-sales-chat. Remove the sentence claiming that the roadmap and Learn differ because meeting preparation is inaccessible in Dynamics 365. In After rollout, use 'Ask pilot sellers whether meeting preparation and past-meeting review appear in the planned Dynamics 365 landing experience.' Replace the corresponding open question with 'How will meeting preparation and past-meeting review appear in the planned Dynamics 365 landing experience?' | Source: https://learn.microsoft.com/microsoft-sales-copilot/use-sales-chat
-- [contradicted, blocker] Risk assessment / Autonomy & actions / absence: Microsoft has not said which actions can be taken from Home or whether any can write to CRM. | Found: On the Home tab, select a lead or opportunity recommendation to review the agent's reasoning and supporting research. Complete the underlying sales task in Dynamics 365 Sales. ... Confirmation is required before any update is saved to your CRM. | Fix: Replace the second sentence of Autonomy & actions with: 'Learn now documents reviewing recommendations and supporting research on Home, with underlying recommended sales tasks completed in Dynamics 365 Sales. Sales agent chat can add notes and update opportunities, and confirmation is required before a CRM update is saved. Confirm how these capabilities appear in the planned Dynamics 365 landing experience.' Cite https://learn.microsoft.com/microsoft-sales-copilot/use-sales-chat; do not imply that the roadmap opening-screen replacement has launched. | Source: https://learn.microsoft.com/microsoft-sales-copilot/use-sales-chat
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[2].ui; Governance controls / environment Copilot row / admin-path: The environment Copilot control is under Power Platform admin center > Copilot > Settings > Power Apps > Chat Agent > Microsoft Copilot > environment > Edit Setting. | Found: go to Copilot > Settings. Under Power Apps, expand Chat Agent and choose Microsoft Copilot. ... Select an environment group or an environment name, then select Edit Setting. ... Select On | Fix: Extend controls[2].ui.path and the matching rendered path to 'Copilot > Settings > Power Apps > Chat Agent > Microsoft Copilot > environment > Edit Setting > On', as documented at https://learn.microsoft.com/power-apps/maker/model-driven-apps/add-microsoft-365-copilot. | Source: https://learn.microsoft.com/power-apps/maker/model-driven-apps/add-microsoft-365-copilot
+- [supported, minor] Risk assessment: Change & support; Scope; Governance guidance: Before rollout / behaviour: Existing Sales agent access in Dynamics 365 requires Microsoft 365 Copilot to be enabled for the environment. | Found: The Sales agent is available in Dynamics 365 only when Microsoft 365 Copilot is enabled for the environment and app module. | Fix: Add: 'The Use Sales agent page currently labels access within Dynamics 365 as preview.' The passage is under Access Sales agent at https://learn.microsoft.com/microsoft-sales-copilot/use-sales-chat; distinguish that integration from the Home tab itself. | Source: https://learn.microsoft.com/microsoft-sales-copilot/install-sales-app
+- [supported, minor] front matter: licensing.notes; Cost and licensing; Open questions / licensing: Dynamics 365 Sales Enterprise or Premium access without Microsoft 365 Copilot permits CRM-only use of Sales agent. | Found: Dynamics 365 Sales Enterprise or Premium access, without a Microsoft 365 Copilot license | CRM data only | Fix: Retain the licensing-table rule, but add: 'Microsoft's Sales agent FAQ still says a Microsoft 365 Copilot licence is required to access Sales agent, which conflicts with the CRM-only option in the usage and setup licensing tables.' Cite https://learn.microsoft.com/microsoft-sales-copilot/sales-m365-copilot-faq#sales-agent-in-microsoft-365-copilot. | Source: https://learn.microsoft.com/microsoft-sales-copilot/use-sales-chat
 -->

@@ -79,7 +79,7 @@ controls:
       path: "Copilot & agent capabilities > Allow data movement toggle"
       docs: "https://learn.microsoft.com/dynamics365/business-central/enable-ai"
     api: null
-    note: "General control for Copilot and agent capabilities; appears only when relevant. Learn does not say it applies to Custom Agent."
+    note: "General control; appears only when relevant. Applies to geographic processing for Business Central Copilot and agent capabilities that use Microsoft-managed AI resources through Business Central."
   - governs: "Copilot Credit capacity available to the environment's agents"
     scope: "environment"
     ui:
@@ -93,7 +93,7 @@ controls:
     note: "Body sets scope.environmentId, allocatedEntitlements[].entitlementId MCSMessages and .allocation.quantity. Needs Power Platform Administrator or Global Administrator. Applies once linked (internal admins only)."
 confidence: "medium"
 created: "2026-11-16"
-updated: "2026-11-19"
+updated: "2026-12-04"
 roadmapModified: "2026-10-23T22:46:03"
 changes:
   - date: "2026-11-16"
@@ -122,19 +122,23 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 109 statements not yet confirmed"
   - date: "2026-12-04"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 3 of 100 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 5
+  - date: "2026-12-04"
+    note: "Corrected the custom agent model update (GPT-5.6-Ceres and GPT-6-Luna, gradual rollout across all regions) and stated that Allow data movement applies to Business Central Copilot and agent capabilities; dropped the related open question."
+  - date: "2026-12-04"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 103 statements not yet confirmed"
+version: 6
 verification:
-  status: "held"
+  status: "verified-with-gaps"
   date: "2026-12-04"
-  version: 5
+  version: 6
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 100
-  confirmed: 97
+  claims: 103
+  confirmed: 102
   unconfirmed: 0
-  contradicted: 3
-  attempts: 1
-  hash: "f2e27ddf090611bb7b904a93a3dc207f"
+  contradicted: 1
+  attempts: 0
+  hash: "ecf7cdbd7362083a46d5ed08175e2b94"
 ---
 
 ## What's changing
@@ -168,7 +172,7 @@ The Business Central capabilities page says Copilot and agent capabilities are a
 - The roadmap description says there are no built-in email, event or scheduled triggers for custom agents yet; professional developers can implement these using the APIs in the AI Development Toolkit.
 
 **Change & support**
-- Learn describes a gradual move of agents to GPT-5.3-chat as the default model for version 28 and onwards, with environments in the UK, India and Australia excluded from the initial rollout. It recommends re-evaluating agents when the model updates, because behaviour and accuracy may change.
+- Learn says that in late November and early December 2026, the models used for custom agent execution are being updated to GPT-5.6-Ceres and GPT-6-Luna, with a gradual rollout to environments across all regions ([Configure Copilot and agent capabilities](https://learn.microsoft.com/dynamics365/business-central/enable-ai)). It recommends re-evaluating agents when the model updates, because behaviour and accuracy may change.
 - Preview documentation is subject to change, so settings and limits described here may move before general availability.
 
 ## Cost and licensing
@@ -213,7 +217,7 @@ The record lists Worldwide (Standard Multi-Tenant) and the web client. Default s
 <thead><tr><th>Control</th><th>Admin UI</th><th>API and automation</th></tr></thead>
 <tbody>
 <tr><td data-label="Control"><strong>Whether the Custom Agent (agent design) capability is active in a Business Central environment</strong><br><small>Environment</small><br><small class="controls__note">Reached through Search (Alt+Q). Needs SUPER permission or a listed admin licence. Design capability sits under Production ready previews.</small></td><td data-label="Admin UI"><strong>Business Central</strong><br>Copilot &amp; agent capabilities › select the feature › Activate or Deactivate <a href="https://learn.microsoft.com/dynamics365/business-central/enable-ai" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
-<tr><td data-label="Control"><strong>Cross-geography processing of Copilot and agent data</strong><br><small>Environment</small><br><small class="controls__note">General control for Copilot and agent capabilities; appears only when relevant. Learn does not say it applies to Custom Agent.</small></td><td data-label="Admin UI"><strong>Business Central</strong><br>Copilot &amp; agent capabilities › Allow data movement toggle <a href="https://learn.microsoft.com/dynamics365/business-central/enable-ai" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
+<tr><td data-label="Control"><strong>Cross-geography processing of Copilot and agent data</strong><br><small>Environment</small><br><small class="controls__note">General control; appears only when relevant. Applies to geographic processing for Business Central Copilot and agent capabilities that use Microsoft-managed AI resources through Business Central.</small></td><td data-label="Admin UI"><strong>Business Central</strong><br>Copilot &amp; agent capabilities › Allow data movement toggle <a href="https://learn.microsoft.com/dynamics365/business-central/enable-ai" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
 <tr><td data-label="Control"><strong>Copilot Credit capacity available to the environment's agents</strong><br><small>Environment</small><br><small class="controls__note">Body sets scope.environmentId, allocatedEntitlements[].entitlementId MCSMessages and .allocation.quantity. Needs Power Platform Administrator or Global Administrator. Applies once linked (internal admins only).</small></td><td data-label="Admin UI"><strong>Power Platform admin center</strong><br>Licensing › Products › Copilot Studio › Summary › Prepaid capacity › Manage Capacity › environment › Copilot Credits <a href="https://learn.microsoft.com/power-platform/admin/manage-copilot-studio-copilot-credits-capacity" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>Power Platform API</strong><br><code>PUT https://api.powerplatform.com/licensing/allocationsV2?api-version=2024-10-01</code> <a href="https://learn.microsoft.com/power-platform/admin/programmability-tutorial-manage-copilot-credit-allocations" rel="noopener" class="controls__docs">Learn</a></td></tr>
 </tbody>
 </table>
@@ -224,7 +228,7 @@ To configure a blank agent, select Agent > Create > Create agent from scratch. A
 
 The Copilot & agent capabilities page needs SUPER permission or one of the listed administrator licences, and Learn says there are no granular permissions yet for only specific administrators to configure Copilot. Design rights come from the AGENT - ADMIN permission set; the page on [assigning permissions in Business Central](https://learn.microsoft.com/dynamics365/business-central/ui-define-granular-permissions) covers how to grant it.
 
-The Allow data movement toggle appears only when a capability might process data outside the environment's Azure geography. Learn does not say whether it affects the Custom Agent capability.
+The Allow data movement toggle appears only when a capability might process data outside the environment's Azure geography. It applies to geographic processing for Business Central Copilot and agent capabilities that use Microsoft-managed AI resources through Business Central ([Configure Copilot and agent capabilities](https://learn.microsoft.com/dynamics365/business-central/enable-ai)).
 
 The capacity row limits credits for the linked environment, but it cannot be set per feature, and the quota for this feature's own billing is not yet published. The Power Platform API call needs an app registration configured for the Power Platform API and a user with the Power Platform Administrator or Global Administrator role, or an equivalent role that can manage licensing and capacity. In the allocation, the TenantPool enforcement rule maps to Draw from the available capacity in my tenant: when enabled, the environment draws on unallocated tenant capacity after its allocation is used; when disabled, the allocation tutorial describes the environment as capped at its allocation. The capacity-management page also lists Bill to my pay-as-you-go billing plan as an overage option and says that if no overage source is enabled, the environment can consume only its allocated prepaid credits, so clear both options for a cap. A published environment group rule that governs this setting blocks changes for an individual environment, which are rejected with the TenantPoolLockedByPolicy error.
 
@@ -233,7 +237,6 @@ The capacity row limits credits for the linked environment, but it cannot be set
 - What billing events and Copilot Credit rates will apply to custom agents built with the AI development toolkit? The billing page says they will be announced in a future update.
 - When will the designer move beyond sandbox-only preview, and will production use be allowed? The roadmap target of October CY2026 has passed with the status still In development.
 - Is the exported agent definition JSON, as the roadmap states, or XML, as the Learn page states? Watch the Learn export page.
-- Does the Allow data movement toggle govern custom agents? Watch the Configure Copilot and agent capabilities page.
 
 <!-- rationale
 risk: Medium. Designed agents act through the Business Central UI under an assigned profile and permission sets, and sandboxes can hold copies of production data; Learn documents the capability as sandbox-only preview.
@@ -241,12 +244,8 @@ cost: Variable. Business Central bills agent capabilities in Copilot Credits (pr
 impact: Low. Learn aims the designer at product owners, domain experts, consultants and developers working in sandboxes; most Business Central users will not see it in day-to-day work.
 -->
 
-<!-- verifier-findings (2026-12-04, held; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-04, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] Risk assessment: Change & support, first bullet / behaviour: Learn currently describes a move to GPT-5.3-chat as the default agent model for version 28 onwards. | Found: In late November and early December 2026, the AI models used for custom agent execution in Business Central are being updated to GPT-5.6-Ceres and GPT-6-Luna | Fix: Replace the model-and-version wording with: 'Learn says that in late November and early December 2026, the models used for custom agent execution are being updated to GPT-5.6-Ceres and GPT-6-Luna.' Cite https://learn.microsoft.com/dynamics365/business-central/enable-ai. | Source: https://learn.microsoft.com/dynamics365/business-central/enable-ai
-- [contradicted, blocker] Risk assessment: Change & support, first bullet / availability: The United Kingdom, India and Australia are excluded from the initial model rollout described by Learn. | Found: The update rolls out gradually to environments across all regions. | Fix: Replace 'with environments in the UK, India and Australia excluded from the initial rollout' with 'with a gradual rollout to environments across all regions'. Cite https://learn.microsoft.com/dynamics365/business-central/enable-ai. | Source: https://learn.microsoft.com/dynamics365/business-central/enable-ai
-- [contradicted, blocker] Governance controls, data-movement paragraph; Open questions, final bullet / absence: Learn does not say whether the Allow data movement toggle affects the Custom Agent capability. | Found: The Allow data movement setting described in the next section applies to geographic processing for Business Central Copilot and agent capabilities that use Microsoft-managed AI resources through Business Central. | Fix: Replace 'Learn does not say whether it affects the Custom Agent capability' with 'It applies to geographic processing for Business Central Copilot and agent capabilities that use Microsoft-managed AI resources through Business Central.' Remove the final Open questions bullet asking whether the toggle governs custom agents. Cite https://learn.microsoft.com/dynamics365/business-central/enable-ai. | Source: https://learn.microsoft.com/dynamics365/business-central/enable-ai
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[1].note; Governance controls, second row note / applicability: The correctly documented general data-movement control is qualified as not confirmed for Custom Agent. | Found: The Allow data movement setting described in the next section applies to geographic processing for Business Central Copilot and agent capabilities that use Microsoft-managed AI resources through Business Central. | Fix: Replace 'Learn does not say it applies to Custom Agent' in the row note and rendered table with 'Applies to geographic processing for Business Central Copilot and agent capabilities that use Microsoft-managed AI resources through Business Central.' Cite https://learn.microsoft.com/dynamics365/business-central/enable-ai. | Source: https://learn.microsoft.com/dynamics365/business-central/enable-ai
+- [contradicted, minor] Governance guidance: Before rollout, third bullet / consistency: The checklist tells readers to check the linked Power Platform environment and points to the third row, but that row documents credit allocation, not the environment-link setting. | Found: check prepaid Copilot Credit capacity or pay-as-you-go, and the Power Platform environment linked to each sandbox (third control row). / Copilot Credit capacity available to the environment's agents | Fix: Replace the third Before rollout bullet with: 'Agree who pays: check prepaid Copilot Credit capacity or pay-as-you-go (third control row).' This removes the checklist control that has no corresponding row without adding a control.
 -->

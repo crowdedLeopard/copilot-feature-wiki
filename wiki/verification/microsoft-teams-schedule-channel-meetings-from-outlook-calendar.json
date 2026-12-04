@@ -1,0 +1,535 @@
+{
+  "slug": "microsoft-teams-schedule-channel-meetings-from-outlook-calendar",
+  "roadmapId": 571388,
+  "title": "Microsoft Teams: schedule channel meetings from Outlook Calendar",
+  "status": "verified",
+  "date": "2026-12-04",
+  "version": 1,
+  "model": "gpt-6.1-sol",
+  "engine": "copilot",
+  "attempts": 0,
+  "standard": "8d9ea11d6387",
+  "writerStandard": "09a7e0bf2292",
+  "verifierVerdict": "pass",
+  "notes": [],
+  "hold": null,
+  "counts": {
+    "claims": 38,
+    "confirmed": 38,
+    "unconfirmed": 0,
+    "contradicted": 0,
+    "blocker": 0,
+    "major": 0,
+    "minor": 0
+  },
+  "summary": "The briefing matches the roadmap and accurately gives the documented meeting-policy paths and PowerShell commands. It distinguishes the planned Outlook capability from existing Learn guidance and leaves the new client's behaviour and prerequisites open rather than inventing them.",
+  "claims": [
+    {
+      "n": 1,
+      "where": "title; summary; What's changing; rationale: risk",
+      "type": "record",
+      "claim": "Microsoft plans to let users schedule Teams channel meetings directly from Outlook Calendar.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Users will be able to schedule Microsoft Teams channel meetings directly from Outlook Calendar.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 2,
+      "where": "What's changing",
+      "type": "record",
+      "claim": "The roadmap describes the change as streamlining meeting creation.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "This streamlines meeting creation and helps keep discussions and meeting content connected in the appropriate channel.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 3,
+      "where": "What's changing",
+      "type": "record",
+      "claim": "The roadmap says the change helps keep discussions and meeting content connected in the appropriate channel.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "This streamlines meeting creation and helps keep discussions and meeting content connected in the appropriate channel.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 4,
+      "where": "front matter: status; summary; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap status is Rolling out.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"status\": \"Rolling out\", \"statusKey\": \"rolling-out\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 5,
+      "where": "front matter: targetDate; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap target is November CY2026.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"targetDate\": \"November CY2026\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 6,
+      "where": "front matter: releasePhase; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap lists General Availability and Targeted Release.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"releasePhase\": [\"General Availability\", \"Targeted Release\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 7,
+      "where": "front matter: platforms; summary; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap platforms are Desktop and Mac.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"platforms\": [\"Desktop\", \"Mac\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 8,
+      "where": "front matter: clouds; What's changing; Scope",
+      "type": "record",
+      "claim": "Worldwide (Standard Multi-Tenant) is the only cloud listed in the roadmap record.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 9,
+      "where": "front matter: previewDate",
+      "type": "record",
+      "claim": "The roadmap supplies no preview date.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"previewDate\": null",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 10,
+      "where": "What's changing",
+      "type": "absence",
+      "claim": "Microsoft Learn does not yet describe the new capability for scheduling channel meetings from Outlook Calendar.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'schedule Teams channel meetings from Outlook Calendar'; opened outlook-add-in-authentication-policy-requirements and manage-who-can-schedule-meetings. Results describe the existing add-in and channel scheduling separately, not the new capability.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 11,
+      "where": "What's changing; Risk assessment: Change & support; Governance guidance",
+      "type": "behaviour",
+      "claim": "The existing Teams Meeting add-in documentation says the add-in is for meetings with specific participants, not channel meetings.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/outlook-add-in-authentication-policy-requirements",
+      "quote": "The add-in is for scheduled meetings with specific participants, not for meetings in a channel.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 12,
+      "where": "What's changing; Risk assessment: Change & support; Governance guidance",
+      "type": "behaviour",
+      "claim": "The existing add-in documentation tells users to schedule channel meetings within Teams, in contrast to the roadmap plan.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/outlook-add-in-authentication-policy-requirements",
+      "quote": "Your users must schedule channel meetings within Teams.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 13,
+      "where": "What's changing; Why it matters; Risk assessment: Data exposure; Governance guidance",
+      "type": "behaviour",
+      "claim": "Everybody in a team can see that a channel meeting exists.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/overview-meetings-events",
+      "quote": "With channel meetings, everybody in a team can see there's a meeting, join the meeting, and use the meeting chat.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 14,
+      "where": "What's changing; Why it matters; Risk assessment: Data exposure",
+      "type": "behaviour",
+      "claim": "Everybody in a team can join a channel meeting.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/overview-meetings-events",
+      "quote": "With channel meetings, everybody in a team can see there's a meeting, join the meeting, and use the meeting chat.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 15,
+      "where": "What's changing; Why it matters; Risk assessment: Data exposure",
+      "type": "behaviour",
+      "claim": "Everybody in a team can use a channel meeting's chat.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/overview-meetings-events",
+      "quote": "With channel meetings, everybody in a team can see there's a meeting, join the meeting, and use the meeting chat.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 16,
+      "where": "front matter: defaultState; What's changing; Why it matters; Open questions",
+      "type": "default",
+      "claim": "Microsoft has not stated whether the new Outlook channel-meeting option appears automatically on arrival.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Teams schedule channel meetings Outlook Calendar prerequisites clients default license meter AllowOutlookAddIn AllowChannelMeetingScheduling'; opened the scheduling and Outlook add-in Learn pages; neither describes the new option's arrival default.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 17,
+      "where": "What's changing",
+      "type": "absence",
+      "claim": "Microsoft has not documented what the new channel-meeting scheduling form in Outlook will look like.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'schedule Teams channel meetings from Outlook Calendar'; opened outlook-add-in-authentication-policy-requirements and manage-who-can-schedule-meetings. Neither describes a channel selector or the new scheduling form in Outlook.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 18,
+      "where": "Risk assessment: Change & support; Open questions",
+      "type": "absence",
+      "claim": "The specific Outlook client variants receiving the new option are not documented beyond the roadmap's Desktop and Mac platform list.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: '\"channel meetings\" \"Outlook\" \"Calendar\" scheduling new Outlook Mac prerequisites automatically' and 'schedule Teams channel meetings from Outlook Calendar'; opened the Outlook add-in Learn page, which describes existing private-meeting clients.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 19,
+      "where": "Scope: Prerequisites",
+      "type": "absence",
+      "claim": "Prerequisites specific to the new Outlook channel-meeting capability are not yet documented.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Teams schedule channel meetings Outlook Calendar prerequisites clients default license meter AllowOutlookAddIn AllowChannelMeetingScheduling'; read the Outlook add-in prerequisites, whose page explicitly excludes channel meetings.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 20,
+      "where": "controls[0].note; controls[1].scope; Why it matters; Risk assessment; Governance controls",
+      "type": "applicability",
+      "claim": "The Channel meeting scheduling and Outlook add-in settings are per-user meeting policies.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/manage-who-can-schedule-meetings",
+      "quote": "These settings are per-user policies and they apply before a meeting starts.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 21,
+      "where": "controls[0].note; Why it matters",
+      "type": "default",
+      "claim": "Channel meeting scheduling is turned on by default.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/manage-who-can-schedule-meetings",
+      "quote": "The meeting scheduling policy settings are all turned on by default.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 22,
+      "where": "summary; controls[0].governs; Why it matters; Risk assessment; Scope; rationale: risk",
+      "type": "applicability",
+      "claim": "Channel meeting scheduling controls whether a user can schedule meetings in a channel.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/manage-who-can-schedule-meetings",
+      "quote": "Channel meeting scheduling: Controls whether a user can schedule a meeting in a channel.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 23,
+      "where": "controls[0].note; Governance controls; Governance guidance",
+      "type": "behaviour",
+      "claim": "Turning off Channel meeting scheduling prevents users assigned that policy from creating new channel meetings.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/manage-who-can-schedule-meetings",
+      "quote": "If this setting is turned off, users can't create new channel meetings, but the event organizer can edit existing channel meetings.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 24,
+      "where": "controls[0].note; Governance controls",
+      "type": "behaviour",
+      "claim": "An event organiser can still edit existing channel meetings when Channel meeting scheduling is off.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/manage-who-can-schedule-meetings",
+      "quote": "If this setting is turned off, users can't create new channel meetings, but the event organizer can edit existing channel meetings.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 25,
+      "where": "controls[0].ui; Governance controls table; Governance guidance: Before rollout",
+      "type": "admin-path",
+      "claim": "The channel scheduling control is at Teams admin center > Meetings > Meeting policies > policy > Meeting scheduling > Channel meeting scheduling.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/manage-who-can-schedule-meetings",
+      "quote": "In the Teams admin center, expand Meetings > Meeting policies and choose the policy you want to update. Under Meeting scheduling ... toggle Channel meeting scheduling to Off.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 26,
+      "where": "controls[0].api; Governance controls table; Scope",
+      "type": "command",
+      "claim": "Set-CsTeamsMeetingPolicy -Identity <policy name> -AllowChannelMeetingScheduling $False disables channel meeting scheduling for that policy.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/manage-who-can-schedule-meetings",
+      "quote": "Set-CsTeamsMeetingPolicy -Identity <policy name> -AllowChannelMeetingScheduling $False",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 27,
+      "where": "controls[1].ui; Governance controls table",
+      "type": "admin-path",
+      "claim": "The Outlook control is at Teams admin center > Meetings > Meeting policies > policy > Meeting scheduling > Outlook add-in.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/manage-who-can-schedule-meetings",
+      "quote": "From the Teams admin center, expand Meetings > Meeting policies and choose the policy you want to update. Under Meeting scheduling ... toggle both Private meeting scheduling and Outlook add-in to Off.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 28,
+      "where": "controls[1].api; Governance controls table",
+      "type": "command",
+      "claim": "Set-CsTeamsMeetingPolicy -Identity <policy name> -AllowOutlookAddIn $False turns off the Outlook add-in policy setting.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/manage-who-can-schedule-meetings",
+      "quote": "Set-CsTeamsMeetingPolicy -Identity <policy name> -AllowOutlookAddIn $False",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 29,
+      "where": "controls[1].note; Governance controls",
+      "type": "applicability",
+      "claim": "Microsoft describes Outlook add in as controlling whether a user can schedule a private meeting from Outlook.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/manage-who-can-schedule-meetings",
+      "quote": "Outlook add in: Controls whether a user can schedule a private meeting from Outlook.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 30,
+      "where": "controls[1].governs; controls[1].note; Governance controls",
+      "type": "applicability",
+      "claim": "Microsoft also describes Outlook add-in as controlling whether Teams meetings can be scheduled from within Outlook.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/manage-who-can-schedule-meetings",
+      "quote": "This setting controls whether Teams meetings can be scheduled from within Outlook (Windows, Mac, web, and mobile).",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 31,
+      "where": "controls[1].note; Governance controls; Open questions",
+      "type": "absence",
+      "claim": "Documentation does not specifically explain the Outlook add-in setting's interaction with the new Outlook channel-meeting option.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: '\"channel\" \"Outlook\" \"AllowOutlookAddIn\" \"AllowChannelMeetingScheduling\"'; opened scheduling and Outlook add-in Learn pages. One gives broad Teams-meeting reach and private-meeting wording; the other explicitly excludes channel meetings.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 32,
+      "where": "Risk assessment: Security & identity",
+      "type": "applicability",
+      "claim": "When a delegate sends an invitation on someone's behalf, the meeting policy of the person granting delegate permission applies.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/manage-who-can-schedule-meetings",
+      "quote": "When a delegate authorized to send meeting invitations for someone else sends a meeting, the meeting policy applies to the person who granted the delegate permission.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 33,
+      "where": "Governance controls",
+      "type": "behaviour",
+      "claim": "Turning off a scheduling policy setting stops join links for existing meetings of that type previously organised by the affected user.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/manage-who-can-schedule-meetings",
+      "quote": "The meeting join links and conference IDs of all existing meetings of that type that the user previously started or scheduled don't work.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 34,
+      "where": "Governance controls",
+      "type": "behaviour",
+      "claim": "Content associated with those existing meetings is retained when the policy setting is turned off.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/manage-who-can-schedule-meetings",
+      "quote": "The conversations, files, whiteboards, recordings, transcripts, and other content related to the meeting are retained and users can still access them.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 35,
+      "where": "front matter: licensing.model and notes; Cost and licensing; rationale: cost",
+      "type": "licensing",
+      "claim": "The included licensing model rests on Teams meeting capabilities being covered by qualifying Microsoft 365 offerings or a standalone Teams SKU.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/office365/servicedescriptions/teams-service-description",
+      "quote": "Microsoft Teams can be licensed as part of qualifying Microsoft 365 offerings or as a standalone SKU. ... | Meetings | Yes | Yes | Yes | Yes | Yes | Yes |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 36,
+      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
+      "type": "absence",
+      "claim": "Microsoft publishes no licence, add-on, price or meter specific to scheduling channel meetings from Outlook.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: '\"channel meetings\" \"Outlook\" license pricing meter add-on' and 'Teams channel meeting Outlook licensing service description'; opened Teams service description and Outlook add-in Learn page. Neither publishes a feature-specific entitlement or charge.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 37,
+      "where": "Why it matters; Risk assessment: Security & identity",
+      "type": "absence",
+      "claim": "Sources do not describe changes to existing meetings, meeting policies or identity behaviour caused by this new scheduling entry point.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'schedule Teams channel meetings from Outlook Calendar' and the query naming both AllowOutlookAddIn and AllowChannelMeetingScheduling; read the roadmap, scheduling policy page and Outlook add-in page. None describes such changes for the new option.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 38,
+      "where": "Risk assessment: Autonomy & actions",
+      "type": "record",
+      "claim": "The roadmap describes user-initiated scheduling, not an automated action.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Users will be able to schedule Microsoft Teams channel meetings directly from Outlook Calendar.",
+      "severity": null,
+      "fix": null
+    }
+  ],
+  "precheck": {
+    "at": "2026-12-04T20:11:28.424Z",
+    "summary": {
+      "links": 5,
+      "unreachable": 0,
+      "uiPaths": 2,
+      "uiPathsWithMissingWords": 0,
+      "apiCalls": 2,
+      "apiCallsNotOnPage": 0,
+      "roadmapDrift": 0
+    },
+    "linkChecks": [
+      {
+        "url": "https://learn.microsoft.com/microsoftteams/manage-who-can-schedule-meetings",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoftteams/outlook-add-in-authentication-policy-requirements",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoftteams/overview-meetings-events",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/office365/servicedescriptions/teams-service-description",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://www.microsoft.com/microsoft-365/roadmap?id=571388",
+        "ok": true,
+        "status": 200
+      }
+    ],
+    "controlChecks": [
+      {
+        "index": 0,
+        "side": "ui",
+        "governs": "Which users can schedule meetings in a channel",
+        "docs": "https://learn.microsoft.com/microsoftteams/manage-who-can-schedule-meetings",
+        "reachable": true,
+        "segments": [
+          "Meetings",
+          "Meeting policies",
+          "Meeting scheduling",
+          "Channel meeting scheduling"
+        ],
+        "missing": []
+      },
+      {
+        "index": 0,
+        "side": "api",
+        "governs": "Which users can schedule meetings in a channel",
+        "docs": "https://learn.microsoft.com/microsoftteams/manage-who-can-schedule-meetings",
+        "reachable": true,
+        "token": "Set-CsTeamsMeetingPolicy",
+        "found": true
+      },
+      {
+        "index": 1,
+        "side": "ui",
+        "governs": "Whether users can schedule Teams meetings from Outlook",
+        "docs": "https://learn.microsoft.com/microsoftteams/manage-who-can-schedule-meetings",
+        "reachable": true,
+        "segments": [
+          "Meetings",
+          "Meeting policies",
+          "Meeting scheduling",
+          "Outlook add-in"
+        ],
+        "missing": []
+      },
+      {
+        "index": 1,
+        "side": "api",
+        "governs": "Whether users can schedule Teams meetings from Outlook",
+        "docs": "https://learn.microsoft.com/microsoftteams/manage-who-can-schedule-meetings",
+        "reachable": true,
+        "token": "Set-CsTeamsMeetingPolicy",
+        "found": true
+      }
+    ],
+    "roadmapDrift": []
+  },
+  "history": []
+}

@@ -18,7 +18,7 @@ defaultState: "unknown"
 action: "review"
 licensing:
   model: "consumption"
-  notes: "Public-preview terms: Copilot Credits billing from December 1, 2026, with general-availability pricing for meeting scheduling not yet published. The preview activation page also lists Microsoft 365, Microsoft 365 Copilot and Teams licences plus Copilot Frontier as prerequisites."
+  notes: "Public-preview terms: Copilot Credits billing from December 7, 2026, with general-availability pricing for meeting scheduling not yet published. The preview activation page also lists Microsoft 365, Microsoft 365 Copilot and Teams licences plus Copilot Frontier as prerequisites."
 audiences: ["m365-admin","service-owner","security","change-adoption"]
 tags: ["sales-development-agent","agent-365","agents","autonomous-agents","m365-copilot","m365-admin-center","agent-registry"]
 sources:
@@ -99,7 +99,7 @@ controls:
     note: "No page documents one at the time of writing (November 2026)."
 confidence: "medium"
 created: "2026-11-18"
-updated: "2026-11-19"
+updated: "2026-12-04"
 roadmapModified: "2026-10-22T22:58:40"
 changes:
   - date: "2026-11-18"
@@ -120,19 +120,23 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 86 statements not yet confirmed"
   - date: "2026-12-04"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 85 statements contradicted, 2 unconfirmed; taken offline until corrected"
-version: 3
+  - date: "2026-12-04"
+    note: "Corrected after the independent check: preview Copilot Credits billing now starts December 7, 2026, the date Microsoft currently gives, and the unsupported $0 Agent 365 SKU sentence was removed."
+  - date: "2026-12-04"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 0 of 80 statements contradicted, 1 unconfirmed; taken offline until corrected"
+version: 4
 verification:
   status: "held"
   date: "2026-12-04"
-  version: 3
+  version: 4
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 85
-  confirmed: 82
-  unconfirmed: 2
-  contradicted: 1
-  attempts: 1
-  hash: "782804ce0e801659c2556245b2d693fb"
+  claims: 80
+  confirmed: 79
+  unconfirmed: 1
+  contradicted: 0
+  attempts: 2
+  hash: "22a8fb35f689d6a16c0b8c18665eabbb"
 ---
 
 ## What's changing
@@ -173,9 +177,9 @@ Microsoft has not stated what happens on arrival: the roadmap and Learn do not s
 
 ## Cost and licensing
 
-Microsoft publishes Copilot Credits billing for the Sales Development agent public preview from December 1, 2026: 100 Copilot Credits per agent per month for its account and persistent Microsoft 365 resources, plus consumption charges for agent activity. The accountable user must have consumption billing enabled. These are public-preview terms, not confirmed general-availability pricing for meeting scheduling, and the roadmap's November CY2026 target for scheduling is separate from that date.
+Microsoft publishes Copilot Credits billing for the Sales Development agent public preview from December 7, 2026, the public preview availability date the Microsoft 365 Resources for Agents page gives at the time of writing (December 2026): 100 Copilot Credits per agent per month for its account and persistent Microsoft 365 resources, plus consumption charges for agent activity. The accountable user must have consumption billing enabled. These are public-preview terms, not confirmed general-availability pricing for meeting scheduling, and the roadmap's November CY2026 target for scheduling is separate from that date.
 
-The preview activation page lists these prerequisites: the required subscriptions and licences for Microsoft 365, Microsoft 365 Copilot and Microsoft Teams, and Copilot Frontier enabled in the Microsoft 365 admin center. It also says to purchase the $0 Agent 365 SKU, which includes a licence for 25 agent instances, when enabling the Agent 365 public preview. That is preview-period guidance and is not a statement of general-availability pricing.
+The preview activation page lists these prerequisites: the required subscriptions and licences for Microsoft 365, Microsoft 365 Copilot and Microsoft Teams, and Copilot Frontier enabled in the Microsoft 365 admin center.
 
 The Agent 365 overview page says Microsoft Agent 365 is licensed on a per-user basis, and refers to Microsoft's pricing pages. Whether the Sales Development agent at general availability needs an Agent 365 licence or a Copilot licence is not yet published. Indirect costs are admin time to scope activation and seller time to handle handoffs.
 
@@ -229,18 +233,15 @@ The Block action works on the agent as a whole. The [Agent 365 agent management]
 
 <!-- rationale
 risk: Medium. The agent would act on its own, writing to a seller's calendar and sending invitations to an external prospect; Microsoft documents admin activation scoping and a Block action, but no switch for scheduling alone.
-cost: Variable. Microsoft publishes Copilot Credits consumption billing for the Sales Development agent public preview from December 1, 2026; general-availability pricing for meeting scheduling is not yet confirmed.
+cost: Variable. Microsoft publishes Copilot Credits consumption billing for the Sales Development agent public preview from December 7, 2026; general-availability pricing for meeting scheduling is not yet confirmed.
 impact: Low. Sellers and prospects of the sales teams that use a Sales Development agent notice it; the preview page lets admins choose which users or groups can create instances.
 -->
 
 <!-- verifier-findings (2026-12-04, held; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] front matter: licensing.notes; Cost and licensing; rationale: cost / date: Copilot Credits billing for the Sales Development agent public preview begins December 1, 2026. | Found: | Public Preview availability³ | November 30, 2026 | December 3, 2026 | December 3, 2026 | Consumption billing begins when each product becomes available. | Fix: Replace 'December 1, 2026' with 'December 3, 2026' in licensing.notes, Cost and licensing, and the cost rationale. The Resources for Agents table gives December 3 for Sales Development Agent and says consumption billing begins when each product becomes available. | Source: https://learn.microsoft.com/office365/servicedescriptions/office-365-platform-service-description/microsoft-365-resources-for-agents
-- [unsupported, blocker] Cost and licensing / licensing: The preview activation page instructs administrators to purchase a $0 Agent 365 SKU when enabling the public preview. | Found: Searched: "Sales Development agent" "$0" "25"; Sales Development agent consumption billing general availability licensing. Read current Activate Sales Development agent, Frontier enrollment and Resources for Agents. No current passage instructs this $0 SKU purchase. | Fix: Remove 'It also says to purchase the $0 Agent 365 SKU, which includes a licence for 25 agent instances, when enabling the Agent 365 public preview.' The current activation page gives no such purchase instruction.
-- [unsupported, blocker] Cost and licensing / licensing: That $0 Agent 365 SKU includes a licence for 25 agent instances. | Found: Searched: "Sales Development agent" "$0" "25". Read activation, Resources for Agents and Frontier. Frontier mentions 25 Microsoft 365 Frontier for AI Teammates licenses, but does not identify the claimed $0 Agent 365 SKU; public-preview blueprints instead use Resources for Agents. | Fix: Remove the sentence claiming a $0 Agent 365 SKU includes 25 instance licences. Do not substitute the separate Frontier license allocation as the Sales Development public-preview entitlement.
+- [unsupported, blocker] Governance guidance: After rollout; Governance controls / applicability: Blocking the parent agent turns off all instances created under it, as stated by the cited Agent 365 agent management page. | Found: Searched: "blocking an agent" "instances"; "blocking" "all instances" "agent"; "turns off all instances". Read manage-agents, agent-actions and manage-agent-instances. Found organisation-wide access blocking and individual-instance stopping, not parent blocking stopping every instance. | Fix: In Governance guidance, replace 'blocking an agent turns off all instances created under it' with 'Microsoft documents blocking agent access across the organisation'. In Governance controls, replace the sentence attributing the all-instances shutdown to the agent management page with 'The agent actions page documents blocking agent access across the organisation.' Link that sentence to https://learn.microsoft.com/microsoft-agent-365/admin/agent-actions#block-or-unblock-agents. Do not promise that this stops every running instance.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] front matter: licensing.notes; Cost and licensing / licensing: The preview activation page lists Microsoft 365 Copilot licences as a prerequisite. | Found: You have the required subscriptions and licenses for Microsoft 365, Microsoft 365 Copilot, and Microsoft Teams. | Fix: After the preview prerequisites paragraph, add: 'Microsoft's enrollment pages give different prerequisites: the Agent 365 Frontier page requires at least one Microsoft E7 license, while Microsoft 365 Resources for Agents permits at least one Microsoft 365 Copilot or E7 license.' Cite https://learn.microsoft.com/microsoft-agent-365/frontier and the existing Resources for Agents source. | Source: https://learn.microsoft.com/dynamics365/sales/sales-dev-agent/activate-agent
-- [supported, minor] Scope / availability: The preview overview says the agent is available to customers opting into Microsoft 365 Targeted release. | Found: The Sales Development agent is available to customers who opt into the Microsoft 365 Targeted release program. | Fix: After that sentence, add: 'The Agent 365 use page instead describes availability for customers who opt in to the Microsoft 365 Frontier Public program.' Cite the already-listed https://learn.microsoft.com/microsoft-agent-365/use so readers see both published availability statements. | Source: https://learn.microsoft.com/dynamics365/sales/sales-dev-agent/sales-development-agent-overview
-- [supported, minor] controls[0].api; Governance controls table and prose / command: POST /beta/copilot/admin/catalog/packages/{id}/activate activates an onboarded template for the permitted manager audience. | Found: Activate an already-onboarded agent template for the users or groups allowed to create instances from it, and apply the selected policy template. POST https://graph.microsoft.com/beta/copilot/admin/catalog/packages/{id}/activate | Fix: Append to controls[0].note and the rendered table note: 'The request body sets agentManagerScope for users or groups allowed to create instances and policyTemplateId for the saved policy template.' The prose already correctly explains these properties. | Source: https://learn.microsoft.com/microsoft-365-copilot/extensibility/api/admin-settings/package/copilotpackageactivationresult-activate
+- [supported, minor] Scope / role: Enabling the Agent 365 Frontier preview requires a tenant Global Administrator. | Found: Only a global admin for the tenant can enable Agent 365 Frontier, and the preview disclaimers in your customer agreements apply. | Fix: Add https://learn.microsoft.com/microsoft-agent-365/frontier to sources for the Global Administrator requirement. | Source: https://learn.microsoft.com/microsoft-agent-365/frontier
+- [supported, minor] controls[0].api; Governance controls / command: POST /beta/copilot/admin/catalog/packages/{id}/activate activates an onboarded agent template for permitted instance creators. | Found: Activate an already-onboarded agent template for the users or groups allowed to create instances from it, and apply the selected policy template. POST https://graph.microsoft.com/beta/copilot/admin/catalog/packages/{id}/activate | Fix: Append to controls[0].note: 'The request body uses agentManagerScope to select permitted instance creators and policyTemplateId to select the saved policy template.' The body properties are correctly explained in the prose but should also be named in the row note. | Source: https://learn.microsoft.com/microsoft-365-copilot/extensibility/api/admin-settings/package/copilotpackageactivationresult-activate
 -->

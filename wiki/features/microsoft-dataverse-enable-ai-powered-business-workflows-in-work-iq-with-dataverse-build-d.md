@@ -140,10 +140,12 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 77 statements not yet confirmed"
   - date: "2026-11-27"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 80 statements not yet confirmed"
+  - date: "2026-12-04"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 80 statements not yet confirmed"
 version: 5
 verification:
   status: "verified-with-gaps"
-  date: "2026-11-27"
+  date: "2026-12-04"
   version: 5
   model: "gpt-6.1-sol"
   engine: "copilot"
@@ -252,9 +254,9 @@ cost: Variable. Copilot Credits meter Dataverse MCP tool calls and direct Work I
 impact: Medium. It affects developers and makers building Dataverse solutions, and the environments they use.
 -->
 
-<!-- verifier-findings (2026-11-27, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-04, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Scope: Work IQ defaults / default: The Work IQ default-settings article says Business Applications in Work IQ is on by default for new public production environments. | Found: Business Applications in Work IQ is on by default for new public production environments created for new or existing tenants. | Fix: After the default-enablement paragraph, add: 'Microsoft's general Manage feature settings article still lists the default for "Turn on Dataverse intelligence (Work IQ) for agents and AI experiences" as Off, unlike the new-production-environment default in the Work IQ article.' Cite https://learn.microsoft.com/power-platform/admin/settings-features#dataverse-intelligence-preview. | Source: https://learn.microsoft.com/power-platform/admin/business-applications-work-iq/default-settings
-- [supported, minor] front matter: sources titles / behaviour: The cited business-skills and general Work IQ administration articles cover the described functionality, but their reference titles retain obsolete preview suffixes. | Found: Create and use business skills This article explains how to create and manage business skills that ground agents in your organization's processes. | Fix: Remove ' (preview)' from these six source titles: 'Create and use business skills', 'Business skills overview', 'Business Applications in Work IQ default settings', 'Manage AI experience access to Business Applications in Work IQ', 'Manage participation in Business Applications in Work IQ', and 'Understand costs for Business Applications in Work IQ'. Keep the Dataverse plugin preview labels. | Source: https://learn.microsoft.com/power-apps/maker/data-platform/data-platform-business-skills
+- [supported, minor] Scope: Work IQ defaults / default: The Work IQ default-settings article says Business Applications in Work IQ is on by default for new public production environments. | Found: Business Applications in Work IQ is on by default for new public production environments created for new or existing tenants. | Fix: After the defaults paragraph add: 'Microsoft's general Manage feature settings article still lists the default for "Turn on Dataverse intelligence (Work IQ) for agents and AI experiences" as Off, unlike the new-production-environment default in the Work IQ article.' Cite https://learn.microsoft.com/power-platform/admin/settings-features#dataverse-intelligence-preview, whose table gives that setting a default value of Off. | Source: https://learn.microsoft.com/power-platform/admin/business-applications-work-iq/default-settings
+- [supported, minor] front matter: sources titles / behaviour: The six business-skills and general Work IQ administration references describe the cited functionality, but their titles still label those articles preview. | Found: Create and use business skills This article explains how to create and manage business skills that ground agents in your organization's processes. | Fix: Remove ' (preview)' from these six source titles to match the opened articles: 'Create and use business skills', 'Business skills overview', 'Business Applications in Work IQ default settings', 'Manage AI experience access to Business Applications in Work IQ', 'Manage participation in Business Applications in Work IQ', and 'Understand costs for Business Applications in Work IQ'. Keep the Dataverse plugin preview labels. | Source: https://learn.microsoft.com/power-apps/maker/data-platform/data-platform-business-skills
 -->

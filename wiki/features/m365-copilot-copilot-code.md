@@ -74,7 +74,7 @@ controls:
     scope: "user"
     ui:
       surface: "Microsoft 365 admin center"
-      path: "Copilot > Cost management > Configuration > + Add spending policy > Identity > Specific groups > Select agents and services > Copilot Code > Set limits and alerts"
+      path: "Copilot > Cost management > Configuration > + Add spending policy > Define the policy scope > Identity > Specific groups > Select agents and services > Copilot Code > Set limits and alerts"
       docs: "https://learn.microsoft.com/copilot/implement/usage-based-billing-manage-copilot-credits"
     api:
       kind: "graph"
@@ -94,7 +94,7 @@ controls:
     note: "Import the Microsoft Copilot ADMX templates first. Device policy for local sessions only; it does not affect Copilot Code cloud agent sessions."
 confidence: "medium"
 created: "2026-11-18"
-updated: "2026-11-19"
+updated: "2026-12-04"
 roadmapModified: "2026-11-17T18:36:41"
 changes:
   - date: "2026-11-18"
@@ -115,19 +115,23 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 101 statements not yet confirmed"
   - date: "2026-12-04"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 0 of 93 statements contradicted, 1 unconfirmed; taken offline until corrected"
-version: 3
+  - date: "2026-12-04"
+    note: "Removed the unsupported statement that usage-based billing requires a Microsoft 365 Copilot (Premium) licence, and added the Define the policy scope step to the spending policy path."
+  - date: "2026-12-04"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 101 statements not yet confirmed"
+version: 4
 verification:
-  status: "held"
+  status: "verified-with-gaps"
   date: "2026-12-04"
-  version: 3
+  version: 4
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 93
-  confirmed: 92
-  unconfirmed: 1
+  claims: 101
+  confirmed: 101
+  unconfirmed: 0
   contradicted: 0
-  attempts: 1
-  hash: "86d63a1c6f92dcaf4b0d1a427277b541"
+  attempts: 0
+  hash: "22974212881a93a4c79ab8fc6a65e315"
 ---
 
 ## What's changing
@@ -167,7 +171,7 @@ Microsoft Learn says the feature needs a Microsoft Copilot licence with the Code
 
 ## Cost and licensing
 
-**Licence.** For a work account, Microsoft Learn lists a Microsoft Copilot licence and the Code tab enabled by your organisation as the requirement ([Copilot Code requirements](https://learn.microsoft.com/copilot/code/code-requirements)). The Copilot Managed Runtime licensing page says the licence does not include Cowork or Code usage, which is billed in Copilot Credits. The [Copilot overview](https://learn.microsoft.com/copilot/plan/copilot-overview#copilot-features-in-microsoft-365-apps) is more specific, stating that usage-based billing capabilities require a Microsoft 365 Copilot (Premium) licence.
+**Licence.** For a work account, Microsoft Learn lists a Microsoft Copilot licence and the Code tab enabled by your organisation as the requirement ([Copilot Code requirements](https://learn.microsoft.com/copilot/code/code-requirements)). The Copilot Managed Runtime licensing page says the licence does not include Cowork or Code usage, which is billed in Copilot Credits.
 
 **Meter.** Copilot Code is a usage-based billing feature and requires a spending policy. You create it in the Microsoft 365 admin center under Copilot > Cost management > Configuration > + Add spending policy, choose Identity as the scope, select Copilot Code under Select agents and services, and can set a per-user limit under Set limits and alerts. Spending policies are limits, not purchases: a policy does not reserve credits, and you pay for what is consumed. See [Copilot Credits](/concepts/copilot-credits/). The same page says building is the most credit-intensive part of the app lifecycle and advises sizing build limits separately from run limits.
 
@@ -208,7 +212,7 @@ Microsoft Learn says the feature needs a Microsoft Copilot licence with the Code
 <table class="controls">
 <thead><tr><th>Control</th><th>Admin UI</th><th>API and automation</th></tr></thead>
 <tbody>
-<tr><td data-label="Control"><strong>Who can use and build with Copilot Code, and their monthly spend limit</strong><br><small>User</small><br><small class="controls__note">Beta API. Body sets periodLimit, perUserLimit, serviceSettings; displayName and @odata.type required. Created disabled. Example shows serviceId cowork and workIQ, not Copilot Code. Needs Billing Administrator or Global Administrator.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Copilot › Cost management › Configuration › + Add spending policy › Identity › Specific groups › Select agents and services › Copilot Code › Set limits and alerts <a href="https://learn.microsoft.com/copilot/implement/usage-based-billing-manage-copilot-credits" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>Microsoft Graph</strong><br><code>POST https://graph.microsoft.com/beta/copilot/costManagement/spendingPolicies</code> <a href="https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/cost-management/spendingpolicy-create" rel="noopener" class="controls__docs">Learn</a></td></tr>
+<tr><td data-label="Control"><strong>Who can use and build with Copilot Code, and their monthly spend limit</strong><br><small>User</small><br><small class="controls__note">Beta API. Body sets periodLimit, perUserLimit, serviceSettings; displayName and @odata.type required. Created disabled. Example shows serviceId cowork and workIQ, not Copilot Code. Needs Billing Administrator or Global Administrator.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Copilot › Cost management › Configuration › + Add spending policy › Define the policy scope › Identity › Specific groups › Select agents and services › Copilot Code › Set limits and alerts <a href="https://learn.microsoft.com/copilot/implement/usage-based-billing-manage-copilot-credits" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>Microsoft Graph</strong><br><code>POST https://graph.microsoft.com/beta/copilot/costManagement/spendingPolicies</code> <a href="https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/cost-management/spendingpolicy-create" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Whether the local sandbox is required and what outbound network access it allows</strong><br><small>Tenant</small><br><small class="controls__note">Import the Microsoft Copilot ADMX templates first. Device policy for local sessions only; it does not affect Copilot Code cloud agent sessions.</small></td><td data-label="Admin UI"><strong>Microsoft Intune (Microsoft Copilot ADMX templates)</strong><br>Devices › Manage devices › Configuration › Create › New policy › Windows 10 and later › Templates › Imported Administrative templates (Preview) › Create › Configuration settings › Microsoft Copilot › Code Tab <a href="https://learn.microsoft.com/copilot/code/code-admin" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>API</strong><br><code>macOS: set CopilotDeviceCodeTabSandboxEnabled and CopilotDeviceCodeTabOutboundNetworkAccessMode in domain com.microsoft.Copilot</code> <a href="https://learn.microsoft.com/copilot/code/code-admin" rel="noopener" class="controls__docs">Learn</a></td></tr>
 </tbody>
 </table>
@@ -233,12 +237,8 @@ cost: Variable. Usage is metered in Copilot Credits through a spending policy, o
 impact: Medium. Makers and developers who are included notice it; Microsoft Learn says only users in a spending policy for Copilot Code can build apps, so other users are not reached until included.
 -->
 
-<!-- verifier-findings (2026-12-04, held; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-04, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, blocker] Cost and licensing: Licence / licensing: The Copilot overview states that usage-based billing capabilities require a Microsoft 365 Copilot (Premium) licence. | Found: Searched: "Copilot Code" "Premium" "required" license; "usage-based billing capabilities" "require" "Premium". Read copilot-overview and code-requirements: overview says "If you have" Premium, not that Premium is required; requirements names a Microsoft Copilot license. | Fix: Remove the final sentence of the Licence paragraph beginning 'The Copilot overview is more specific'. Retain the directly documented Microsoft Copilot licence and separate Copilot Credits requirements; do not convert the overview's conditional Premium-access statement into a prerequisite.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[0].ui; Cost and licensing: Meter; Governance controls / admin-path: The printed Microsoft 365 admin center path reaches group-scoped Copilot Code spending limits. | Found: Select the **Configuration** tab and then select **+ Add spending policy**. ... Define the policy scope ... choose **Identity** as the scope. ... **Specific groups** ... Select agents and services ... Set limits and alerts | Fix: Insert the documented heading: 'Copilot > Cost management > Configuration > + Add spending policy > Define the policy scope > Identity > Specific groups > Select agents and services > Copilot Code > Set limits and alerts'. The already-cited apps/licensing-credits page confirms selecting Copilot Code. | Source: https://learn.microsoft.com/copilot/implement/usage-based-billing-manage-copilot-credits
-- [supported, minor] controls[1].ui; Governance controls / admin-path: The printed Intune imported-template path reaches Microsoft Copilot > Code Tab. | Found: import the policy file (windows/admx/copilotapp.admx). ... Configure the policies - Policy location: **Microsoft Copilot > Code Tab**. | Fix: Keep the navigation, which is supported by the already-cited Intune import-custom-admx-templates page. Name the controls available at the final page: 'Copilot sandbox required' and 'Copilot sandbox outbound network access mode', as documented at https://learn.microsoft.com/copilot/code/code-admin. | Source: https://learn.microsoft.com/copilot/code/code-admin
-- [supported, minor] controls[1].api; Governance guidance: At rollout; Governance controls / command: The administration page documents macOS keys CopilotDeviceCodeTabSandboxEnabled and CopilotDeviceCodeTabOutboundNetworkAccessMode in com.microsoft.Copilot. | Found: Domain: **com.microsoft.Copilot**. ... CopilotDeviceCodeTabSandboxEnabled ... CopilotDeviceCodeTabOutboundNetworkAccessMode | Fix: Add the qualification: 'The separate Microsoft Copilot policy reference instead names the macOS sandbox preference CopilotDeviceCodeTabSandbox; consult the policy reference for the deployed app version.' Cite https://learn.microsoft.com/windows/client-management/configure-microsoft-copilot-policies, which lists 'Preference Key Name: CopilotDeviceCodeTabSandbox'. | Source: https://learn.microsoft.com/copilot/code/code-admin
+- [supported, minor] controls[1].api; Governance controls table; Governance guidance: At rollout / command: macOS configures the sandbox using CopilotDeviceCodeTabSandboxEnabled and CopilotDeviceCodeTabOutboundNetworkAccessMode in com.microsoft.Copilot. | Found: Domain: com.microsoft.Copilot. Copilot sandbox required ... CopilotDeviceCodeTabSandboxEnabled Copilot sandbox outbound network access mode ... CopilotDeviceCodeTabOutboundNetworkAccessMode | Fix: Append to controls[1].note and the rendered note: 'Microsoft documentation differs on the macOS sandbox key: the Code admin page lists CopilotDeviceCodeTabSandboxEnabled, while https://learn.microsoft.com/windows/client-management/configure-microsoft-copilot-policies lists Preference Key Name: CopilotDeviceCodeTabSandbox for version 152 or later.' Add that reference URL to sources; keep the call supported by its current cited page. | Source: https://learn.microsoft.com/copilot/code/code-admin
 -->

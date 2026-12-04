@@ -1,0 +1,793 @@
+{
+  "slug": "image-generation",
+  "kind": "concept",
+  "roadmapId": null,
+  "title": "AI image generation in Microsoft 365: who can create pictures with Copilot and Designer, and where to stop it",
+  "status": "held",
+  "date": "2026-12-04",
+  "version": 1,
+  "model": "gpt-6.1-sol",
+  "engine": "copilot",
+  "attempts": 1,
+  "standard": "8d9ea11d6387",
+  "writerStandard": "09a7e0bf2292",
+  "verifierVerdict": "hold",
+  "notes": [],
+  "hold": {
+    "reason": "failed",
+    "since": "2026-12-04",
+    "reasons": [
+      "2 blocking findings (claims 25, 29)"
+    ]
+  },
+  "counts": {
+    "claims": 55,
+    "confirmed": 53,
+    "unconfirmed": 1,
+    "contradicted": 1,
+    "blocker": 2,
+    "major": 0,
+    "minor": 2
+  },
+  "summary": "Hold: Microsoft documents automation for Designer-based image generation in Copilot chat, so the blanket automation gap is misleading. The Designer control also links to a generic policy overview that does not document the named setting; its path can be substantiated using the watermark documentation.",
+  "claims": [
+    {
+      "n": 1,
+      "where": "summary; What it is",
+      "type": "behaviour",
+      "claim": "Image generation creates pictures from user prompts.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/plugins/image-generator",
+      "quote": "The image generator capability enables declarative agents for Microsoft 365 Copilot to generate images based on user prompts.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 2,
+      "where": "summary; What it is",
+      "type": "behaviour",
+      "claim": "Users can modify existing generated images through subsequent prompts.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/plugins/image-generator",
+      "quote": "Users can follow up with subsequent prompts to modify the original images without losing context.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 3,
+      "where": "What it is: Word, PowerPoint and Designer",
+      "type": "applicability",
+      "claim": "Designer supplies image-generation capabilities in Microsoft 365 apps including Word and PowerPoint, governed by the Designer policy.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/manage/watermarks",
+      "quote": "This policy affects Microsoft Designer and image generation capabilities in Microsoft 365 apps, such as Word and PowerPoint, that make use of Designer's capabilities.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 4,
+      "where": "What it is: Copilot Chat; controls[0].note",
+      "type": "applicability",
+      "claim": "Copilot actions govern whether users can generate images in Copilot Chat.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/plan/copilot-overview",
+      "quote": "Manage whether users can generate images in Copilot Chat by configuring Copilot actions.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 5,
+      "where": "What it is: Declarative agents",
+      "type": "behaviour",
+      "claim": "The declarative-agent image generator uses Designer.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/plugins/image-generator",
+      "quote": "Image generator uses the existing Designer functionality to create visually appealing and contextually relevant graphics",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 6,
+      "where": "What it is: Declarative agents",
+      "type": "behaviour",
+      "claim": "The declarative-agent image generator produces four images per prompt.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/plugins/image-generator",
+      "quote": "For each user prompt, the agent generates four images.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 7,
+      "where": "What it is: Declarative agents",
+      "type": "behaviour",
+      "claim": "Users can view content credentials for generated images.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/plugins/image-generator",
+      "quote": "They can download, copy, or view content credentials for the full-size image.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 8,
+      "where": "What it is: Microsoft Edge",
+      "type": "behaviour",
+      "claim": "Edge's AI theme generator creates browser-theme images from text prompts.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-relnote-archive-stable-channel#version-1260259256-june-13,-2024",
+      "quote": "Microsoft Edge includes an AI theme generator that allows users to input a text prompt and generate a series of images to preview as browser themes.",
+      "severity": "minor",
+      "fix": "Add the Microsoft pages relied on but absent from sources: https://learn.microsoft.com/deployedge/microsoft-edge-relnote-archive-stable-channel#version-1260259256-june-13,-2024, https://learn.microsoft.com/graph/utcm-copilot-resources#imagegeneration-resource-type, and https://learn.microsoft.com/microsoft-365/copilot/release-notes#june-16,-2026."
+    },
+    {
+      "n": 9,
+      "where": "What it is: Models and provenance",
+      "type": "behaviour",
+      "claim": "Microsoft hosts Black Forest Labs FLUX on Azure and provides it directly to customers.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/plan/ai-models-overview",
+      "quote": "Certain AI models used in Microsoft Online Services are hosted on Azure and provided to customers directly by Microsoft (such as Azure OpenAI or Black Forest Labs FLUX).",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 10,
+      "where": "What it is: Models and provenance",
+      "type": "behaviour",
+      "claim": "Data does not leave Microsoft for the models hosted and operated by Microsoft.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/plan/ai-models-overview",
+      "quote": "Data does not leave Microsoft.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 11,
+      "where": "What it is: Models and provenance; Governance controls: User-side control",
+      "type": "behaviour",
+      "claim": "AI-generated or altered images receive additional metadata even without visible watermarks.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/manage/watermarks",
+      "quote": "Even if your users don't turn on watermarks for images, additional information is added to the metadata of images that your users generate or alter by using AI in Microsoft 365.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 12,
+      "where": "What it is: Models and provenance",
+      "type": "behaviour",
+      "claim": "The additional metadata might identify the AI model, generating app and generation time.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/manage/watermarks",
+      "quote": "the additional information added to the metadata of the content might include which AI model was used, which app generated the content, or when the content was generated.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 13,
+      "where": "Why it matters",
+      "type": "behaviour",
+      "claim": "Users can create photo-like images and copy or share generated images into other applications.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/plugins/image-generator",
+      "quote": "\"Create a photo of a happy puppy running around in a yard.\"\nUsers can copy the generated images to their clipboard to paste into other applications, or they can share the generated images directly from the interface.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 14,
+      "where": "Why it matters",
+      "type": "behaviour",
+      "claim": "The organisation remains responsible for the Microsoft Enterprise AI Services Code of Conduct, including not generating or sharing deceptive AI content.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/manage/watermarks",
+      "quote": "Your organization is always responsible for following the Microsoft Enterprise AI Services Code of Conduct, including not generating or sharing deceptive AI content.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 15,
+      "where": "Why it matters: control interaction",
+      "type": "absence",
+      "claim": "Microsoft does not document that switching off one of the listed controls switches off all the other surfaces, including Edge themes.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Copilot image generation\" \"Designer\" setting same; \"Copilot image generation\" \"policy\" \"admin\". Read configure-copilot-admin-center, watermarks, utcm-copilot-resources and AIGenThemesEnabled; no statement that one switch disables all three surfaces.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 16,
+      "where": "Cost and licensing",
+      "type": "cost",
+      "claim": "Declarative-agent image generation is available to Copilot Chat users without metered usage.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/plugins/image-generator",
+      "quote": "The image generator capability is available to Copilot Chat users with no metered usage or Microsoft 365 Copilot license.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 17,
+      "where": "Cost and licensing",
+      "type": "licensing",
+      "claim": "Declarative-agent image generation does not require a Microsoft 365 Copilot licence for Copilot Chat users.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/plugins/image-generator",
+      "quote": "The image generator capability is available to Copilot Chat users with no metered usage or Microsoft 365 Copilot license.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 18,
+      "where": "Cost and licensing",
+      "type": "availability",
+      "claim": "Image-generator availability depends on the user's licence and tenant configuration.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/plugins/image-generator",
+      "quote": "The availability of the image generator capability depends on the user's license and tenant configuration.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 19,
+      "where": "Cost and licensing; Risks and limits: Fair use limits",
+      "type": "licensing",
+      "claim": "Users without a Microsoft 365 Copilot licence face fair use limits for image generation.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/partner-center/announcements/2026-november",
+      "quote": "Microsoft uses fair use limits for some Copilot features, such as image generation, for users without a Microsoft 365 Copilot license.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 20,
+      "where": "Cost and licensing; Risks and limits: Fair use limits",
+      "type": "behaviour",
+      "claim": "Microsoft sets and manages the fair use limits.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/partner-center/announcements/2026-november",
+      "quote": "Microsoft sets and manages these limits.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 21,
+      "where": "Cost and licensing; Risks and limits: Fair use limits",
+      "type": "behaviour",
+      "claim": "Administrators cannot view the fair use limits.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/partner-center/announcements/2026-november",
+      "quote": "Admins can't view or adjust them",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 22,
+      "where": "Cost and licensing; Risks and limits: Fair use limits",
+      "type": "behaviour",
+      "claim": "Administrators cannot adjust the fair use limits.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/partner-center/announcements/2026-november",
+      "quote": "Admins can't view or adjust them",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 23,
+      "where": "Cost and licensing",
+      "type": "absence",
+      "claim": "Microsoft does not publish specific fair use limits.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/partner-center/announcements/2026-november",
+      "quote": "Microsoft doesn't publish specific limits because they're subject to change.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 24,
+      "where": "controls[0].ui",
+      "type": "admin-path",
+      "claim": "The Copilot image generation control is at Microsoft 365 admin center > Copilot > Settings > Copilot actions > Copilot image generation.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/implement/configure-copilot-admin-center",
+      "quote": "Copilot image generation | Allow or prevent supported image-generation experiences. | Copilot > Settings > Copilot actions > Copilot image generation.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 25,
+      "where": "controls[0].api",
+      "type": "absence",
+      "claim": "Automation for allowing or blocking supported Copilot chat image-generation experiences is not yet documented.",
+      "status": "contradicted",
+      "source": "https://learn.microsoft.com/graph/utcm-copilot-resources#imagegeneration-resource-type",
+      "quote": "Controls tenant access to Designer Image Generation in AppChat, BizChat, Copilot Visual Creator, and compliant web Copilot experiences.",
+      "severity": "blocker",
+      "fix": "Replace the blanket automation gap with graph call 'PATCH https://graph.microsoft.com/beta/copilot/admin/policySettings/{id}', docs https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/copilotpolicysetting-update. Qualify its note: 'Designer-based Copilot chat image generation: id microsoft.copilot.imagegeneration; request-body property value; preview, tenant-level only. The TCM resource reference documents value \"1\" as blocking access and \"0\" as retaining access. This does not establish that the admin-center switch writes the same setting.' Cite https://learn.microsoft.com/graph/utcm-copilot-resources#imagegeneration-resource-type for the reach and values."
+    },
+    {
+      "n": 26,
+      "where": "controls[0].scope",
+      "type": "applicability",
+      "claim": "Copilot image-generation access can be governed at tenant scope.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/utcm-copilot-resources#imagegeneration-resource-type",
+      "quote": "Controls tenant access to Designer Image Generation in AppChat, BizChat, Copilot Visual Creator, and compliant web Copilot experiences.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 27,
+      "where": "controls[0].note; Governance controls: Roles",
+      "type": "role",
+      "claim": "An appropriate role such as AI Administrator can manage Copilot settings in the Microsoft 365 admin center.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/implement/configure-copilot-admin-center",
+      "quote": "To manage Copilot settings in the Microsoft 365 admin center, use an appropriate admin role, such as AI Administrator.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 28,
+      "where": "Governance controls: Roles",
+      "type": "role",
+      "claim": "Global Reader can view but cannot change Copilot settings.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/implement/configure-copilot-admin-center",
+      "quote": "If you have the Global Reader role, you can view but not change settings.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 29,
+      "where": "controls[1].ui",
+      "type": "admin-path",
+      "claim": "The linked Cloud Policy overview documents the route ending at Control access to Designer Image Generation.",
+      "status": "unsupported",
+      "source": null,
+      "quote": "Searched: Control access to Designer Image Generation in the full overview-cloud-policy page; the setting is absent. Read watermarks, which names it and links Cloud Policy. The overview documents the generic route through Configure Settings, not this control's own last step.",
+      "severity": "blocker",
+      "fix": "Keep the path, but replace controls[1].ui.docs and its rendered Learn link with https://learn.microsoft.com/copilot/manage/watermarks#watermarks-for-images. That page documents the named policy; the already-cited Cloud Policy overview supplies the preceding wizard route."
+    },
+    {
+      "n": 30,
+      "where": "controls[1].api",
+      "type": "command",
+      "claim": "PATCH https://graph.microsoft.com/beta/copilot/admin/policySettings/{id} updates a Copilot policy setting.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/copilotpolicysetting-update",
+      "quote": "PATCH https://graph.microsoft.com/beta/copilot/admin/policySettings/{id}",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 31,
+      "where": "controls[1].note; Governance controls: How they interact",
+      "type": "command",
+      "claim": "microsoft.copilot.imagegeneration identifies Control access to Designer Image Generation.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/resources/copilotpolicysetting",
+      "quote": "microsoft.copilot.imagegeneration | Control access to Designer Image Generation",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 32,
+      "where": "controls[1].note",
+      "type": "command",
+      "claim": "The update request sets the policy through the value body property.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/copilotpolicysetting-update",
+      "quote": "value | String | The new value to set for the setting. The format is setting-specific and might be a digit, URL, XML string, or JSON string. Required.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 33,
+      "where": "controls[1].note; Risks and limits: The Designer policy reads backwards; What to check",
+      "type": "behaviour",
+      "claim": "Enabling Control access to Designer Image Generation blocks Designer-based image generation.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/manage/watermarks",
+      "quote": "If you don't want your users to be able to generate images by using AI in Microsoft 365, you can set the \"Control access to Designer Image Generation\" policy to Enabled in Cloud Policy.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 34,
+      "where": "controls[1].scope; controls[2].scope; Governance controls: How they interact",
+      "type": "applicability",
+      "claim": "Cloud Policy configurations can target all users or specific groups.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/admin-center/overview-cloud-policy",
+      "quote": "On the Choose the scope page, determine whether the policy configuration applies to all users, specific groups, or to users who anonymously access documents using Office for the web.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 35,
+      "where": "controls[1].note; Governance controls: Roles",
+      "type": "role",
+      "claim": "Creating Cloud Policy settings requires the Office Apps admin role.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/implement/configure-copilot-admin-center",
+      "quote": "For example, creating Cloud Policy settings for Microsoft 365 apps requires the Office Apps admin role.",
+      "severity": "minor",
+      "fix": "Replace the categorical role requirement with 'Office Apps Administrator is the recommended role for Cloud Policy; the Cloud Policy overview also lists Security Administrator and Global Administrator as supported roles.' The existing Copilot configuration source says Office Apps admin is required, while https://learn.microsoft.com/microsoft-365-apps/admin-center/overview-cloud-policy#supported-built-in-admin-roles lists these alternatives."
+    },
+    {
+      "n": 36,
+      "where": "controls[1].note; Risks and limits: The Graph API",
+      "type": "availability",
+      "claim": "The Graph policy API is beta and is not supported in production applications.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/copilotpolicysetting-update",
+      "quote": "APIs under the /beta version are subject to change. Use of these APIs in production applications is not supported.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 37,
+      "where": "controls[1].note; Risks and limits: The Graph API; Governance controls: How they interact",
+      "type": "applicability",
+      "claim": "The Graph policy API supports tenant-level policies, not user-level or group-level policies.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/resources/copilotpolicysetting",
+      "quote": "The API addresses settings individually by their identifier, and only tenant-level policies are supported. User-level and group-level policies aren't supported.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 38,
+      "where": "Risks and limits: The Graph API",
+      "type": "behaviour",
+      "claim": "Updating a setting scoped to a group-level policy returns an error.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/copilotpolicysetting-update",
+      "quote": "The following example shows a request to update a supported setting that is configured in a group-level policy, which this endpoint doesn't support. The API returns 422 Unprocessable Content.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 39,
+      "where": "controls[2].ui",
+      "type": "admin-path",
+      "claim": "The Cloud Policy creation route reaches Include a watermark when content from Microsoft 365 is generated or altered by AI.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/manage/watermarks",
+      "quote": "you need to use the \"Include a watermark when content from Microsoft 365 is generated or altered by AI\" policy. This policy is available only in Cloud Policy service for Microsoft 365.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 40,
+      "where": "controls[2].api",
+      "type": "absence",
+      "claim": "No automation operation is documented for the AI-generated video and audio watermark policy.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Include a watermark\" Cloud Policy API PowerShell; \"Cloud Policy\" \"watermark\" \"Graph\"; \"Cloud Policy\" \"API\" \"watermarks\". Read watermarks, overview-cloud-policy and copilotPolicySetting supported settings; no operation for this watermark policy.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 41,
+      "where": "controls[2].note; Risks and limits: Image watermarks",
+      "type": "applicability",
+      "claim": "The Cloud Policy watermark setting governs AI-generated video and audio, not images.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/manage/watermarks",
+      "quote": "If you want to add a watermark to video and audio content, you need to set this policy to Enabled. If you set this policy to Disabled or Not configured, a visual or audio watermark isn't added. This policy doesn't apply to images.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 42,
+      "where": "controls[2].note; Risks and limits: Watermark policy",
+      "type": "availability",
+      "claim": "The watermark policy is unavailable in GCC, GCC High and DoD.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/manage/watermarks",
+      "quote": "This policy isn't available to United States government customers using Microsoft 365 (or Office 365) Government Community Cloud (GCC), GCC High, or DoD offerings.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 43,
+      "where": "Governance controls: User-side control; Risks and limits: Image watermarks; What to check",
+      "type": "admin-path",
+      "claim": "Users enable image watermarks at My Account > Data and Privacy > Data options > Watermarks for AI-generated content.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/manage/watermarks",
+      "quote": "your users will be able to turn on watermarks for images by going to My Account > Data and Privacy > Data options > Watermarks for AI-generated content at https://myaccount.microsoft.com.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 44,
+      "where": "Risks and limits: Image watermarks",
+      "type": "behaviour",
+      "claim": "Visible image watermarks are a user choice applying to newly generated or altered images.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/manage/watermarks",
+      "quote": "If your users decide to turn on watermarks for images, any new image they generate or existing images they alter by using AI in Microsoft 365 will have a visual watermark added.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 45,
+      "where": "controls[3].ui",
+      "type": "admin-path",
+      "claim": "The Edge Group Policy control is Administrative Templates > Microsoft Edge > Enables DALL-E themes generation.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/aigenthemesenabled",
+      "quote": "GP name: Enables DALL-E themes generation\n- GP path (Mandatory): Administrative Templates/Microsoft Edge",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 46,
+      "where": "controls[3].api",
+      "type": "command",
+      "claim": "The Windows policy registry value is AIGenThemesEnabled, type REG_DWORD, under SOFTWARE\\Policies\\Microsoft\\Edge.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/aigenthemesenabled",
+      "quote": "Path (Mandatory): SOFTWARE\\Policies\\Microsoft\\Edge\n- Path (Recommended): N/A\n- Value name: AIGenThemesEnabled\n- Value type: REG_DWORD",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 47,
+      "where": "controls[3].note; Why it matters; Risks and limits: Edge AI themes",
+      "type": "default",
+      "claim": "Edge AI themes are enabled when AIGenThemesEnabled is enabled or not configured.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/aigenthemesenabled",
+      "quote": "If you enable or don't configure this policy, the AI generated themes are enabled.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 48,
+      "where": "Risks and limits: Edge AI themes; What to check",
+      "type": "behaviour",
+      "claim": "Disabling AIGenThemesEnabled disables AI-generated Edge themes.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/aigenthemesenabled",
+      "quote": "If you disable this policy, the AI generated themes are disabled for your organization.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 49,
+      "where": "controls[3].scope",
+      "type": "applicability",
+      "claim": "The Edge theme policy supports per-user-profile application.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/aigenthemesenabled",
+      "quote": "Per Profile: Yes",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 50,
+      "where": "Risks and limits: Edge AI themes",
+      "type": "applicability",
+      "claim": "The Edge theme policy does not apply to profiles signed in with a Microsoft account.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/aigenthemesenabled",
+      "quote": "Applies to a profile that is signed in with a Microsoft account: No",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 51,
+      "where": "controls[3].note",
+      "type": "availability",
+      "claim": "The Edge theme policy is supported on Windows from version 122.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/aigenthemesenabled",
+      "quote": "Windows: ≥ 122",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 52,
+      "where": "controls[3].note",
+      "type": "availability",
+      "claim": "The Edge theme policy is supported on macOS from version 122.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/aigenthemesenabled",
+      "quote": "macOS: ≥ 122",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 53,
+      "where": "Open questions: image-model selection premise",
+      "type": "behaviour",
+      "claim": "Users can choose a FLUX image model in Copilot in PowerPoint.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/release-notes#june-16,-2026",
+      "quote": "Users can now select FLUX.2 Flex when generating images in PowerPoint.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 54,
+      "where": "Governance controls: Roles",
+      "type": "role",
+      "claim": "Updating the Graph policy setting requires delegated CopilotPolicySettings.ReadWrite permission.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/copilotpolicysetting-update",
+      "quote": "Delegated (work or school account) | CopilotPolicySettings.ReadWrite | Not available.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 55,
+      "where": "Governance controls: Roles",
+      "type": "role",
+      "claim": "The Graph policy-setting update does not support application permissions.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/copilotpolicysetting-update",
+      "quote": "Application | Not supported. | Not supported.",
+      "severity": null,
+      "fix": null
+    }
+  ],
+  "precheck": {
+    "at": "2026-12-04T20:11:27.642Z",
+    "summary": {
+      "links": 10,
+      "unreachable": 0,
+      "uiPaths": 4,
+      "uiPathsWithMissingWords": 2,
+      "apiCalls": 2,
+      "apiCallsNotOnPage": 0,
+      "roadmapDrift": 0
+    },
+    "linkChecks": [
+      {
+        "url": "https://learn.microsoft.com/copilot/implement/configure-copilot-admin-center",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/copilot/plan/copilot-overview",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/copilot/manage/watermarks",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoft-365-apps/admin-center/overview-cloud-policy",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/resources/copilotpolicysetting",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/copilotpolicysetting-update",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/aigenthemesenabled",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/plugins/image-generator",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/partner-center/announcements/2026-november",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/copilot/plan/ai-models-overview",
+        "ok": true,
+        "status": 200
+      }
+    ],
+    "controlChecks": [
+      {
+        "index": 0,
+        "side": "ui",
+        "governs": "Whether supported Copilot image-generation experiences are allowed",
+        "docs": "https://learn.microsoft.com/copilot/implement/configure-copilot-admin-center",
+        "reachable": true,
+        "segments": [
+          "Copilot",
+          "Settings",
+          "Copilot actions",
+          "Copilot image generation"
+        ],
+        "missing": []
+      },
+      {
+        "index": 1,
+        "side": "ui",
+        "governs": "Whether users can generate images with Designer in Microsoft 365 apps such as Word and PowerPoint",
+        "docs": "https://learn.microsoft.com/microsoft-365-apps/admin-center/overview-cloud-policy",
+        "reachable": true,
+        "segments": [
+          "Customization",
+          "Policy Management",
+          "Create",
+          "Choose the scope",
+          "Configure Settings",
+          "Control access to Designer Image Generation"
+        ],
+        "missing": [
+          "Control access to Designer Image Generation"
+        ]
+      },
+      {
+        "index": 1,
+        "side": "api",
+        "governs": "Whether users can generate images with Designer in Microsoft 365 apps such as Word and PowerPoint",
+        "docs": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/copilotpolicysetting-update",
+        "reachable": true,
+        "token": "/beta/copilot/admin",
+        "found": true
+      },
+      {
+        "index": 2,
+        "side": "ui",
+        "governs": "Whether a visual or audio watermark is added to AI-generated video and audio",
+        "docs": "https://learn.microsoft.com/copilot/manage/watermarks",
+        "reachable": true,
+        "segments": [
+          "Customization",
+          "Policy Management",
+          "Create",
+          "Choose the scope",
+          "Configure Settings",
+          "Include a watermark when content from Microsoft 365 is generated or altered by AI"
+        ],
+        "missing": [
+          "Customization",
+          "Policy Management",
+          "Create",
+          "Choose the scope",
+          "Configure Settings"
+        ]
+      },
+      {
+        "index": 3,
+        "side": "ui",
+        "governs": "Whether users can generate and apply AI themes in Microsoft Edge",
+        "docs": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/aigenthemesenabled",
+        "reachable": true,
+        "segments": [
+          "Administrative Templates",
+          "Microsoft Edge",
+          "Enables DALL-E themes generation"
+        ],
+        "missing": []
+      },
+      {
+        "index": 3,
+        "side": "api",
+        "governs": "Whether users can generate and apply AI themes in Microsoft Edge",
+        "docs": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/aigenthemesenabled",
+        "reachable": true,
+        "token": "Registry value",
+        "found": true
+      }
+    ],
+    "roadmapDrift": []
+  },
+  "history": []
+}

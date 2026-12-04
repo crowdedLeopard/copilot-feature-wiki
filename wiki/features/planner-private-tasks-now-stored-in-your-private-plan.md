@@ -83,15 +83,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 56 statements not yet confirmed"
   - date: "2026-11-28"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 64 statements not yet confirmed"
+  - date: "2026-12-04"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 63 statements not yet confirmed"
 version: 3
 verification:
   status: "verified-with-gaps"
-  date: "2026-11-28"
+  date: "2026-12-04"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 64
-  confirmed: 64
+  claims: 63
+  confirmed: 63
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -189,9 +191,9 @@ cost: Low. The only cost the sources show is admin and support time; Microsoft h
 impact: High. It changes default behaviour for users who create private tasks: new ones are stored in Planner and, per Microsoft's notice, no longer appear in Microsoft To Do.
 -->
 
-<!-- verifier-findings (2026-11-28, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-04, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] What's changing / record: Microsoft's notice says the change enables task history. | Found: This enables richer Planner capabilities, such as labels and task history, while maintaining the same private experience. | Fix: Keep the notice attribution and add: 'The Planner service description separately lists task history as included with Planner and Project Plan 3 and Microsoft 365 Copilot, but not with Microsoft 365 alone or Planner Plan 1.' Cite https://learn.microsoft.com/office365/servicedescriptions/microsoft-planner-service-description, whose Task history row is No / No / Yes / Yes. Do not imply every user receives task history.
-- [supported, minor] front matter: licensing.notes; Cost and licensing / licensing: The Teams Planner page says users with a Microsoft 365 licence are entitled to the Planner app. | Found: Users with a Microsoft 365 license are entitled to the Planner app. | Fix: Replace the broad entitlement sentence in licensing.notes and Cost and licensing with: 'Users with a qualifying Microsoft 365 licence have access to Planner task creation and editing and My Tasks; the Planner for admins page lists the eligible subscriptions.' Cite https://learn.microsoft.com/office365/planner/planner-for-admins, which explicitly qualifies entitlement as 'qualifying' and 'eligible'; the cited Teams page gives the broader wording. | Source: https://learn.microsoft.com/microsoftteams/manage-planner-app
+- [supported, minor] What's changing / record: Microsoft's notice says the change enables task history. | Found: This enables richer Planner capabilities, such as labels and task history, while maintaining the same private experience. | Fix: Keep the notice attribution and add: 'The Planner service description separately lists task history as included with Planner and Project Plan 3 and Microsoft 365 Copilot, but not with Microsoft 365 alone or Planner Plan 1.' Cite and add to sources https://learn.microsoft.com/office365/servicedescriptions/microsoft-planner-service-description; its Task history row is No / No / Yes / Yes. Do not imply task history is included for every user.
+- [supported, minor] front matter: licensing.notes; Cost and licensing / licensing: The cited Teams Planner page says users with a Microsoft 365 licence are entitled to the Planner app. | Found: Users with a Microsoft 365 license are entitled to the Planner app. | Fix: Replace the broad Microsoft 365 entitlement sentence in licensing.notes and Cost and licensing with: 'Users with a qualifying Microsoft 365 licence have access to Planner task creation and editing and My Tasks; the Planner for admins page lists the eligible subscriptions.' Cite https://learn.microsoft.com/office365/planner/planner-for-admins, which qualifies entitlement as 'qualifying' and 'eligible', rather than implying every Microsoft 365 licence includes Planner. | Source: https://learn.microsoft.com/microsoftteams/manage-planner-app
 -->

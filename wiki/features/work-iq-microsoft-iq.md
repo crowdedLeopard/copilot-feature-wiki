@@ -97,15 +97,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 88 statements not yet confirmed"
   - date: "2026-11-28"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 80 statements not yet confirmed"
+  - date: "2026-12-04"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 87 statements not yet confirmed"
 version: 3
 verification:
   status: "verified-with-gaps"
-  date: "2026-11-28"
+  date: "2026-12-04"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 80
-  confirmed: 79
+  claims: 87
+  confirmed: 86
   unconfirmed: 0
   contradicted: 1
   attempts: 0
@@ -209,10 +211,10 @@ cost: Low. The known cost for this roadmap change is admin review time; licensin
 impact: Medium. Makers, developers and agent owners who build on Work IQ are most likely to notice; Microsoft has not said whether ordinary Microsoft 365 Copilot users see any change.
 -->
 
-<!-- verifier-findings (2026-11-28, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-04, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[0].ui; Governance controls: table / admin-path: Microsoft 365 admin center > Agents > Tools > Work IQ MCP > Policy reaches the tenant policy page. | Found: select Agents > Tools. ... select Work IQ MCP. ... select the Policy tab when it's available. ... Review the current policy state, then turn policy on or off for the tenant as needed. | Fix: Keep the documented route and add to controls[0].note: 'On the Policy tab, review the current policy state and turn policy on or off for the tenant as needed.' The cited guide continues from the tab to that control. | Source: https://learn.microsoft.com/microsoft-365/copilot/extensibility/work-iq/mcp/policy-governance-mcp
-- [supported, minor] summary / cost: The summary describes Work IQ usage as billed in Copilot Credits without distinguishing licensed Copilot experiences. | Found: For Microsoft 365 Copilot licensed users, Work IQ is available in all Microsoft 365 Copilot experiences and agents. It is subject to usage-based billing for custom and third-party agents. | Fix: Replace the summary clause 'Work IQ usage is billed in Copilot Credits' with 'custom and third-party agents using Work IQ are subject to usage-based billing in Copilot Credits'. Preserve the body, which already states the qualification. | Source: https://learn.microsoft.com/microsoft-365/copilot/extensibility/work-iq/
-- [contradicted, minor] Governance guidance: Before rollout / consistency: The checklist asks administrators to review SharePoint and mailbox oversharing without a corresponding controls-table row. | Found: Review SharePoint and mailbox oversharing, since Work IQ requests run with the user's permissions. ... Table rows: Work IQ MCP tenant policy; Spending policies and consumption for Work IQ API usage. | Fix: Remove the Before rollout bullet 'Review SharePoint and mailbox oversharing, since Work IQ requests run with the user's permissions.' Keep the verified permissions and oversharing analysis in Risk assessment; do not add an unverified control row.
+- [supported, minor] controls[0].ui; Governance controls: table / admin-path: Microsoft 365 admin center > Agents > Tools > Work IQ MCP > Policy reaches the Work IQ MCP tenant-policy page. | Found: select Agents > Tools. ... select Work IQ MCP. ... select the Policy tab when it's available. ... Review the current policy state, then turn policy on or off for the tenant as needed. | Fix: Keep the route and add to controls[0].note: 'On the Policy tab, review the current policy state and turn policy on or off for the tenant as needed.' Mirror this in the rendered table note. | Source: https://learn.microsoft.com/microsoft-365/copilot/extensibility/work-iq/mcp/policy-governance-mcp
+- [supported, minor] summary / cost: The summary describes Work IQ usage as billed in Copilot Credits without the qualification given in the body. | Found: For Microsoft 365 Copilot licensed users, Work IQ is available in all Microsoft 365 Copilot experiences and agents. It is subject to usage-based billing for custom and third-party agents. | Fix: Replace 'Work IQ usage is billed in Copilot Credits' in the summary with 'custom and third-party agents using Work IQ are subject to usage-based billing in Copilot Credits'. Keep the qualified body text. | Source: https://learn.microsoft.com/microsoft-365/copilot/extensibility/work-iq/
+- [contradicted, minor] Governance guidance: Before rollout / consistency: The governance checklist asks readers to review SharePoint and mailbox oversharing without a corresponding controls-table row. | Found: Review SharePoint and mailbox oversharing, since Work IQ requests run with the user's permissions. ... Controls table: Work IQ MCP tenant policy; Spending policies and consumption for Work IQ API usage. | Fix: Remove the Before rollout bullet 'Review SharePoint and mailbox oversharing, since Work IQ requests run with the user's permissions.' Keep the permissions and oversharing analysis in Risk assessment; do not add a control row.
 -->

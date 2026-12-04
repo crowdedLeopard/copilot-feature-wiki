@@ -1,0 +1,924 @@
+{
+  "slug": "screen-sharing",
+  "kind": "concept",
+  "roadmapId": null,
+  "title": "Screen sharing in Teams meetings: who can share what, and who can take control?",
+  "status": "held",
+  "date": "2026-12-04",
+  "version": 1,
+  "model": "gpt-6.1-sol",
+  "engine": "copilot",
+  "attempts": 1,
+  "standard": "8d9ea11d6387",
+  "writerStandard": "09a7e0bf2292",
+  "verifierVerdict": "hold",
+  "notes": [],
+  "hold": {
+    "reason": "failed",
+    "since": "2026-12-04",
+    "reasons": [
+      "4 blocking findings (claims 2, 4, 12, 56)"
+    ]
+  },
+  "counts": {
+    "claims": 61,
+    "confirmed": 57,
+    "unconfirmed": 3,
+    "contradicted": 1,
+    "blocker": 4,
+    "major": 0,
+    "minor": 2
+  },
+  "summary": "Hold: three PowerShell controls link to a Graph configuration schema that does not document their commands, although the commands themselves are valid. The sensitivity-label licensing statement also omits Microsoft's qualifying subscription requirement.",
+  "claims": [
+    {
+      "n": 1,
+      "where": "controls[0].ui",
+      "type": "admin-path",
+      "claim": "Screen sharing mode is in Teams admin center > Meetings > Meeting policies > policy > Content sharing.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/meeting-policies-content-sharing",
+      "quote": "go to **Meetings** > **Meeting policies**.\n2. Select the policy that you want to edit.\n3. Go to the **Content sharing** section.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 2,
+      "where": "controls[0].api",
+      "type": "command",
+      "claim": "The linked Graph reference documents Set-CsTeamsMeetingPolicy -Identity <policy name> -ScreenSharingMode <EntireScreen | SingleApplication | Disabled>.",
+      "status": "unsupported",
+      "source": null,
+      "quote": "Searched: Set-CsTeamsMeetingPolicy throughout /graph/utcm-teams-resources: absent. Read its meetingPolicy properties and /powershell/module/microsoftteams/set-csteamsmeetingpolicy: the cmdlet, parameter and three values are valid, but the linked page does not document the call.",
+      "severity": "blocker",
+      "fix": "Keep the call unchanged and replace controls[0].api.docs with https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmeetingpolicy; update the rendered table link to match."
+    },
+    {
+      "n": 3,
+      "where": "controls[1].ui",
+      "type": "admin-path",
+      "claim": "Who can present is in Teams admin center > Meetings > Meeting policies > policy > Content sharing.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/meeting-who-present-request-control",
+      "quote": "go to **Meetings** > **Meeting policies**.\n2. Select the policy that you want to edit or create a new one.\n3. Go to the **Content sharing** section.\n4. Select the values you want for **Who can present**",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 4,
+      "where": "controls[1].api",
+      "type": "command",
+      "claim": "The linked Graph reference documents Set-CsTeamsMeetingPolicy with DesignatedPresenterRoleMode and the three printed UserOverride values.",
+      "status": "unsupported",
+      "source": null,
+      "quote": "Searched: Set-CsTeamsMeetingPolicy throughout /graph/utcm-teams-resources: absent. Read DesignatedPresenterRoleMode there and in /powershell/module/microsoftteams/set-csteamsmeetingpolicy: all three printed values are allowed, but the linked page does not document the cmdlet.",
+      "severity": "blocker",
+      "fix": "Keep the call unchanged and replace controls[1].api.docs with https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmeetingpolicy; update the rendered table link to match."
+    },
+    {
+      "n": 5,
+      "where": "controls[2].ui",
+      "type": "admin-path",
+      "claim": "Participants can give or request control is in Teams admin center > Meetings > Meeting policies > policy > Content sharing.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/meeting-who-present-request-control",
+      "quote": "Go to the **Content sharing** section.\n4. Select the values you want for **Who can present**, **Participants can give or request control**, and **External participants can give or request control** settings.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 6,
+      "where": "controls[2].api",
+      "type": "command",
+      "claim": "Set-CsTeamsMeetingPolicy -Identity <policy name> -AllowParticipantGiveRequestControl $False prevents giving, receiving and requesting control.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/meeting-who-present-request-control",
+      "quote": "To prevent users from giving, being given, and requesting control during meetings and events, run the following command:\n\n```powershell\nSet-CsTeamsMeetingPolicy -Identity <policy name> -AllowParticipantGiveRequestControl $False",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 7,
+      "where": "controls[3].ui",
+      "type": "admin-path",
+      "claim": "External participants can give or request control is in Teams admin center > Meetings > Meeting policies > policy > Content sharing.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/meeting-who-present-request-control",
+      "quote": "Go to the **Content sharing** section.\n4. Select the values you want for **Who can present**, **Participants can give or request control**, and **External participants can give or request control** settings.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 8,
+      "where": "controls[3].api",
+      "type": "command",
+      "claim": "Set-CsTeamsMeetingPolicy -Identity <policy name> -AllowExternalParticipantGiveRequestControl $False prevents external participants from giving, receiving and requesting control.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/meeting-who-present-request-control",
+      "quote": "Set-CsTeamsMeetingPolicy -Identity <policy name> -AllowExternalParticipantGiveRequestControl $False",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 9,
+      "where": "controls[4].ui",
+      "type": "admin-path",
+      "claim": "Collaborative annotations is in Teams admin center > Meetings > Meeting policies > policy > Content sharing.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/meeting-policies-content-sharing",
+      "quote": "Go to the **Content sharing** section.\n4. Select the settings you want to use. These settings are described in the Screen sharing mode, PowerPoint Live, Whiteboard, Live share, and Shared notes sections in this article.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 10,
+      "where": "controls[4].api",
+      "type": "command",
+      "claim": "Set-CsTeamsMeetingPolicy -Identity <policy name> -AllowCollaborativeAnnotations $true enables collaborative annotations.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/meeting-policies-content-sharing",
+      "quote": "To enable **Collaborative Annotations** using PowerShell, set the **`-AllowCollaborativeAnnotations`** parameter to $true from [Set-CsTeamsMeetingPolicy]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 11,
+      "where": "controls[5].ui",
+      "type": "admin-path",
+      "claim": "Whiteboard is in Teams admin center > Meetings > Meeting policies > policy > Content sharing.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/meeting-policies-content-sharing",
+      "quote": "Go to the **Content sharing** section.\n4. Select the settings you want to use. These settings are described in the Screen sharing mode, PowerPoint Live, Whiteboard, Live share, and Shared notes sections in this article.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 12,
+      "where": "controls[5].api",
+      "type": "command",
+      "claim": "The linked Graph reference documents Set-CsTeamsMeetingPolicy -Identity <policy name> -AllowWhiteboard $false.",
+      "status": "unsupported",
+      "source": null,
+      "quote": "Searched: Set-CsTeamsMeetingPolicy throughout /graph/utcm-teams-resources: absent. Read AllowWhiteboard there, the content-sharing article and /powershell/module/microsoftteams/set-csteamsmeetingpolicy: the Boolean parameter is valid, but the linked page does not document the cmdlet.",
+      "severity": "blocker",
+      "fix": "Keep the call unchanged and replace controls[5].api.docs with https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmeetingpolicy; update the rendered table link to match."
+    },
+    {
+      "n": 13,
+      "where": "controls[6].ui",
+      "type": "admin-path",
+      "claim": "Sensitive content detection is in Teams admin center > Meetings > policy > Content Protection > Detect sensitive content during screen sharing.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/detect-sensitive-content",
+      "quote": "Expand **Meetings** from the navigation pane.\n3. Either select an existing policy or create a new one.\n4. Within your chosen policy, navigate to the **Content Protection** section.",
+      "severity": "minor",
+      "fix": "Expand the path to 'Meetings > Meeting policies > policy > Content Protection > Detect sensitive content during screen sharing'. The policy-list step is documented at the already-cited https://learn.microsoft.com/microsoftteams/meeting-policies-content-sharing. Update the rendered path too."
+    },
+    {
+      "n": 14,
+      "where": "controls[6].api",
+      "type": "command",
+      "claim": "Set-CsTeamsMeetingPolicy -Identity <policy name> -DetectSensitiveContentDuringScreenSharing $false controls sensitive content detection.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmeetingpolicy",
+      "quote": "### -DetectSensitiveContentDuringScreenSharing\n\nAllows the admin to enable sensitive content detection during screen share.\n\n#### Parameter properties\n\n| Type: | Boolean |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 15,
+      "where": "summary; What it is",
+      "type": "behaviour",
+      "claim": "Screen sharing lets a Teams meeting participant show a whole desktop or an application window.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/meeting-policies-content-sharing",
+      "quote": "The setting controls whether a user can share a desktop and window in a Teams meeting.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 16,
+      "where": "What it is, opening paragraph",
+      "type": "behaviour",
+      "claim": "Microsoft groups screen or app presentation with PowerPoint, Whiteboard and shared notes as content sharing.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/meeting-policies-content-sharing",
+      "quote": "Content sharing settings control how users present a screen or app during a chat, meeting, or event. You can configure admin settings for screen sharing mode, PowerPoint sharing, whiteboard, and shared notes.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 17,
+      "where": "What it is, meeting policy paragraph; Governance controls",
+      "type": "applicability",
+      "claim": "The listed controls belong to Teams meeting policies assigned at user or group level.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/meeting-templates-sensitivity-labels-policies",
+      "quote": "Teams policies—including meeting policies—apply at the user or group level.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 18,
+      "where": "summary; What it is, meeting policy paragraph",
+      "type": "behaviour",
+      "claim": "Per-user sharing controls can follow the sharing user rather than the meeting organizer.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/meeting-who-present-request-control",
+      "quote": "Daniela can give control of the shared desktop or window to other participants in a meeting or event Adele organizes. However, Adele can't give control to other participants.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 19,
+      "where": "controls[0].governs; What it is, Screen sharing mode row",
+      "type": "behaviour",
+      "claim": "Entire screen permits both full desktop and application sharing.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/meeting-policies-content-sharing",
+      "quote": "**Entire screen** | Full desktop sharing and application sharing are allowed in the meeting.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 20,
+      "where": "controls[0].governs; What it is, Screen sharing mode row",
+      "type": "behaviour",
+      "claim": "Single application restricts the user to application sharing.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/meeting-policies-content-sharing",
+      "quote": "**Single application** | Application sharing is allowed in the meeting.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 21,
+      "where": "controls[0].governs; What it is, Screen sharing mode row",
+      "type": "behaviour",
+      "claim": "The disabled screen-sharing option turns off screen and application sharing.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/meeting-policies-content-sharing",
+      "quote": "**Not enabled** | Screen sharing and application sharing turned off in the meeting.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 22,
+      "where": "controls[0].note; Risks and limits, Single application",
+      "type": "behaviour",
+      "claim": "Single application functions as Not enabled for Teams users in a web browser.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/meeting-policies-content-sharing",
+      "quote": "If your users are using Teams in a web browser and are assigned this value, this setting functions as **Not enabled**.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 23,
+      "where": "controls[1].governs; What it is, Who can present row",
+      "type": "behaviour",
+      "claim": "Who can present is a per-user policy setting the default shown to organizers in Meeting options.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/meeting-who-present-request-control",
+      "quote": "This setting is a per-user policy that lets you choose the default value for the **Who can present** setting that organizers see in their Meeting options.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 24,
+      "where": "controls[1].note; Why it matters; What to check",
+      "type": "default",
+      "claim": "Who can present defaults to Everyone.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/meeting-who-present-request-control",
+      "quote": "Everyone | **This is the default.** Everyone attending the meeting or event joins as a presenter and can present.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 25,
+      "where": "controls[1].note; Risks and limits, Who can present",
+      "type": "behaviour",
+      "claim": "Organizers can override the default presenter setting unless a sensitivity label enforces a value.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/manage-meeting-presentation-experience",
+      "quote": "This setting doesn't enforce the value, but rather specifies the default for new meetings created by users. Users can override this setting and choose any of the other options unless a sensitivity label enforces a specific value.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 26,
+      "where": "controls[2].governs; What it is, Give or request control row",
+      "type": "behaviour",
+      "claim": "The participant control policy governs whether its assigned user can give, receive or request control of a shared desktop or window.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/meeting-who-present-request-control",
+      "quote": "This setting is a per-user policy that controls whether users with this assigned policy can give, be given, or request control of the shared desktop or window.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 27,
+      "where": "controls[2].note; Why it matters",
+      "type": "default",
+      "claim": "Participants can give or request control is On by default.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/manage-meeting-presentation-experience",
+      "quote": "**Participants can give or request control** - This setting determines whether the user with this policy can give control of their shared desktop or window to other meeting participants. It's **On** by default.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 28,
+      "where": "controls[3].governs; Governance controls, external participants",
+      "type": "applicability",
+      "claim": "The external control policy applies to meetings created by organizers assigned that policy.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/meeting-who-present-request-control",
+      "quote": "This policy controls whether external participants can give, be given, or request control of the sharer's screen in meetings and events that organizers with this policy create.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 29,
+      "where": "Governance controls, external participants",
+      "type": "applicability",
+      "claim": "An organization's external control setting does not govern external participants' behavior in other organizations' meetings.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/meeting-who-present-request-control",
+      "quote": "**External participants can give or request control** doesn't control what external participants can do in meetings and events they attend.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 30,
+      "where": "Why it matters, give-control sentence",
+      "type": "applicability",
+      "claim": "External give-control settings include guest and anonymous participants.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/meeting-who-present-request-control",
+      "quote": "External participants in Teams meetings can be categorized as follows:\n\n- Anonymous participant\n- Guests\n- External access users",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 31,
+      "where": "controls[3].note; Why it matters",
+      "type": "default",
+      "claim": "External participants can give or request control is Off by default.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/manage-meeting-presentation-experience",
+      "quote": "**External participants can give or request control** - This setting determines a guest or anonymous participant can be given control of an internal user's shared screen. It's **Off** by default.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 32,
+      "where": "controls[3].note; Risks and limits, External control",
+      "type": "applicability",
+      "claim": "For external access users to give control to other external participants, both organizations must enable the policy.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/meeting-who-present-request-control",
+      "quote": "For external access users to give control to other external participants, both you and the other org's admin must have this policy set to **On**.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 33,
+      "where": "controls[4].governs; What it is, Collaborative annotations row",
+      "type": "behaviour",
+      "claim": "Collaborative annotations is a per-user policy permitting collaboration over a shared screen.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/meeting-policies-content-sharing",
+      "quote": "these users can use annotations, a feature that allows participants to collaborate while sharing their screen in a Teams meeting.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 34,
+      "where": "controls[4].note; What it is; Risks and limits",
+      "type": "applicability",
+      "claim": "Collaborative annotations requires Whiteboard to be enabled first.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/meeting-policies-content-sharing",
+      "quote": "To enable **Collaborative annotations**, a per-user policy, you must first enable **Whiteboard**.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 35,
+      "where": "Risks and limits, Annotations depend on Whiteboard",
+      "type": "behaviour",
+      "claim": "Disabling either Whiteboard or Collaborative annotations removes access to annotations.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/meeting-policies-content-sharing",
+      "quote": "If **Whiteboard** or **Collaborative annotations** are disabled, users don't have access to annotations.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 36,
+      "where": "controls[5].governs",
+      "type": "applicability",
+      "claim": "The Whiteboard meeting-policy setting governs whether the assigned user can share Whiteboard.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/meeting-policies-content-sharing",
+      "quote": "The **Whiteboard** setting for Teams meetings is a per-user setting. This setting controls whether a user can share the Whiteboard in a meeting.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 37,
+      "where": "controls[5].note",
+      "type": "applicability",
+      "claim": "External participants inherit the organizer's Whiteboard policy.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/meeting-policies-content-sharing",
+      "quote": "External participants, including anonymous, guest, and external access users, inherit the meeting organizer's policy.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 38,
+      "where": "controls[5].note; Risks and limits, Annotations",
+      "type": "applicability",
+      "claim": "The Whiteboard app on/off switch applies organization-wide, not just to Teams.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/meeting-policies-content-sharing",
+      "quote": "Keep in mind that this setting enables or disables Whiteboard for your entire organization, and not just for Teams.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 39,
+      "where": "summary; controls[6].governs; What it is",
+      "type": "behaviour",
+      "claim": "Sensitive content detection identifies information such as credit card and account numbers in shared screen content.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/detect-sensitive-content",
+      "quote": "sensitive information like credit card and account numbers in shared screen content is identified during their meetings.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 40,
+      "where": "controls[6].note; Cost and licensing; What to check",
+      "type": "licensing",
+      "claim": "Sensitive content detection works for meeting organizers with a Teams Premium license.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/detect-sensitive-content",
+      "quote": "When you turn on the **Detect sensitive content during screen sharing** policy setting for organizers with a Teams Premium license",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 41,
+      "where": "controls[6].note",
+      "type": "default",
+      "claim": "The sensitive content detection admin setting is On by default.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/detect-sensitive-content",
+      "quote": "Toggle the **Detect sensitive content during screen sharing** setting **On** (default) or **Off**.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 42,
+      "where": "What it is, sensitive detection row; Risks and limits",
+      "type": "behaviour",
+      "claim": "Sensitive content detection notifies both the presenter and meeting organizer.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/detect-sensitive-content",
+      "quote": "When sensitive content is detected, both the presenter and the meeting organizer receive notifications to stop sharing",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 43,
+      "where": "Risks and limits, Sensitive content detection",
+      "type": "behaviour",
+      "claim": "The presenter sees a Stop sharing button when sensitive content is detected.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/detect-sensitive-content",
+      "quote": "the presenter sees a **Stop sharing** button.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 44,
+      "where": "Risks and limits, Sensitive content detection",
+      "type": "availability",
+      "claim": "Sensitive content detection supports a defined English-language list of card, bank, passport, tax and identity number categories.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/detect-sensitive-content",
+      "quote": "We currently support the following sensitive content categories in English:\n\n- Credit Card Numbers\n- U.S. Bank Account Numbers\n- ABA Routing Numbers\n- EU Debit Card Numbers",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 45,
+      "where": "Risks and limits, Sensitive content detection",
+      "type": "availability",
+      "claim": "End-to-end encryption is unavailable in meetings where sensitive content detection is on.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/detect-sensitive-content",
+      "quote": "End-to-end encryption isn't available in meetings where sensitive content detection is turned on.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 46,
+      "where": "controls[6].note",
+      "type": "applicability",
+      "claim": "Sensitive content detection can be configured through admin policy, sensitivity labels, templates and organizer options.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/detect-sensitive-content",
+      "quote": "| Setting | Admin policy | Sensitivity label | Template | Meeting organizer |\n| --- | --- | --- | --- | --- |\n| Detect sensitive content during screen sharing | Yes | Yes | Yes | Yes |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 47,
+      "where": "Governance controls, sensitivity label enforcement",
+      "type": "applicability",
+      "claim": "A sensitivity label can enforce sensitive content detection even if the organizer's admin policy is Off.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/meeting-templates-sensitivity-labels-policies",
+      "quote": "Can enforce sensitive content detection even if the admin policy is **Off** for the organizer.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 48,
+      "where": "Risks and limits, Screen sharing mode is admin policy only",
+      "type": "applicability",
+      "claim": "Screen sharing mode is configured by admin policy, not by a sensitivity label, template or organizer.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/manage-meeting-presentation-experience",
+      "quote": "| Setting | Admin policy | Sensitivity label | Template | Meeting organizer |\n| --- | --- | --- | --- | --- |\n| Screen sharing | Yes | No | No | No |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 49,
+      "where": "What it is, Manage what attendees see",
+      "type": "behaviour",
+      "claim": "Manage what attendees see requires organizers to bring shared content on screen before attendees can see it.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/manage-meeting-presentation-experience",
+      "quote": "Organizers must intentionally bring shared content and video on screen before attendees can see it.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 50,
+      "where": "What it is, Manage what attendees see",
+      "type": "applicability",
+      "claim": "Manage what attendees see is configured by organizers or templates, not admin policy.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/manage-meeting-presentation-experience",
+      "quote": "| Manage what attendees see | No | No | Yes | Yes |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 51,
+      "where": "Why it matters, accidental disclosure",
+      "type": "behaviour",
+      "claim": "Microsoft warns that sharing an entire screen increases the risk of accidentally sharing an email or open document.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/manage-meeting-presentation-experience",
+      "quote": "Sharing the entire screen can be convenient, but it can increase the chances of accidentally sharing inappropriate information such as an email or open document.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 52,
+      "where": "Why it matters, single-application advice",
+      "type": "behaviour",
+      "claim": "Microsoft suggests considering single-application sharing restrictions for users or departments presenting sensitive information.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/manage-meeting-presentation-experience",
+      "quote": "Consider if you want to restrict sharing to a single application for users or departments that often present sensitive information.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 53,
+      "where": "Why it matters, intelligent recap",
+      "type": "behaviour",
+      "claim": "Intelligent recap provides timeline markers showing when screens were shared.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/intelligent-recap-calls-meetings",
+      "quote": "Personalized timeline markers show when users' names were mentioned, when screens were shared, and when they joined or left the meeting.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 54,
+      "where": "Cost and licensing, opening sentence",
+      "type": "absence",
+      "claim": "Microsoft does not document a separate license or meter for core screen sharing in Teams meetings.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Microsoft Teams screen sharing separate license pricing metered screen sharing meeting policy'. Read content-sharing policy, Teams Premium licensing and Teams interoperability pricing; no separate core screen-sharing license or meter for built-in Teams clients was found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 55,
+      "where": "Cost and licensing, custom meeting templates",
+      "type": "licensing",
+      "claim": "Meeting settings in custom meeting templates require Teams Premium.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/manage-meeting-presentation-experience",
+      "quote": "Meeting settings in sensitivity labels and custom meeting templates require Teams Premium.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 56,
+      "where": "Cost and licensing, sensitivity labels",
+      "type": "licensing",
+      "claim": "The page gives Teams Premium as the requirement for meeting settings in sensitivity labels without the qualifying subscription requirement.",
+      "status": "contradicted",
+      "source": "https://learn.microsoft.com/microsoftteams/teams-add-on-licensing/licensing-enhance-teams",
+      "quote": "This feature is only available to Teams Premium users with a Microsoft 365 E5, E5 Compliance, F5 Compliance, or F5 Security + Compliance subscription.",
+      "severity": "blocker",
+      "fix": "Replace the second licensing bullet with: 'Custom meeting templates require Teams Premium. Assigning Microsoft Purview Information Protection sensitivity labels for meetings requires Teams Premium with a Microsoft 365 E5, E5 Compliance, F5 Compliance, or F5 Security + Compliance subscription.' Cite https://learn.microsoft.com/microsoftteams/teams-add-on-licensing/licensing-enhance-teams in sources."
+    },
+    {
+      "n": 57,
+      "where": "Risks and limits, Large events",
+      "type": "role",
+      "claim": "Only presenters, organizers and co-organizers can share screens in events optimized for large audiences.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/meeting-policies-content-sharing",
+      "quote": "In events [optimized for large audiences](plan-events), only presenters, organizers, and co-organizers can use shared notes and screen sharing.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 58,
+      "where": "Risks and limits, Large events",
+      "type": "availability",
+      "claim": "Give or request control is available only in Teams events with up to 1,000 attendees.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/meeting-who-present-request-control",
+      "quote": "In Teams events, this feature is available only in events with up to 1,000 attendees.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 59,
+      "where": "Governance controls, Who can present locations",
+      "type": "admin-path",
+      "claim": "Microsoft's sensitive-meetings article places Who can present under Meeting join & lobby, unlike the cited presenter article's Content sharing route.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/manage-meeting-presentation-experience",
+      "quote": "In the **Meeting join & lobby** section, select a value for **Who can present**.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 60,
+      "where": "Open questions, Screen sharing mode default",
+      "type": "absence",
+      "claim": "The content-sharing article does not state the default Screen sharing mode.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Teams meeting policy ScreenSharingMode default Global EntireScreen'. Read the content-sharing article: no default stated. Read Teams settings and policies reference: 'Screen sharing | Entire screen' under Setting, Default, Description.",
+      "severity": "minor",
+      "fix": "Replace this open-question bullet with: 'Microsoft lists Entire screen as the Screen sharing default in its Teams settings and policies reference.' Cite and add https://learn.microsoft.com/microsoftteams/settings-policies-reference to sources; the narrower statement about the content-sharing article is true, but the general default is published elsewhere."
+    },
+    {
+      "n": 61,
+      "where": "Open questions, AllowScreenContentDigitization",
+      "type": "command",
+      "claim": "The Set-CsTeamsMeetingPolicy reference lists an AllowScreenContentDigitization parameter.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmeetingpolicy",
+      "quote": "### -AllowScreenContentDigitization\n\nThis parameter is reserved for internal Microsoft use.",
+      "severity": null,
+      "fix": null
+    }
+  ],
+  "precheck": {
+    "at": "2026-12-04T20:11:28.934Z",
+    "summary": {
+      "links": 8,
+      "unreachable": 0,
+      "uiPaths": 7,
+      "uiPathsWithMissingWords": 0,
+      "apiCalls": 7,
+      "apiCallsNotOnPage": 3,
+      "roadmapDrift": 0
+    },
+    "linkChecks": [
+      {
+        "url": "https://learn.microsoft.com/microsoftteams/meeting-policies-content-sharing",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoftteams/meeting-who-present-request-control",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoftteams/manage-meeting-presentation-experience",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoftteams/detect-sensitive-content",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoftteams/meeting-templates-sensitivity-labels-policies",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/graph/utcm-teams-resources",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmeetingpolicy",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoftteams/intelligent-recap-calls-meetings",
+        "ok": true,
+        "status": 200
+      }
+    ],
+    "controlChecks": [
+      {
+        "index": 0,
+        "side": "ui",
+        "governs": "What a user can share: entire screen, a single application, or nothing",
+        "docs": "https://learn.microsoft.com/microsoftteams/meeting-policies-content-sharing",
+        "reachable": true,
+        "segments": [
+          "Meetings",
+          "Meeting policies",
+          "Content sharing",
+          "Screen sharing mode"
+        ],
+        "missing": []
+      },
+      {
+        "index": 0,
+        "side": "api",
+        "governs": "What a user can share: entire screen, a single application, or nothing",
+        "docs": "https://learn.microsoft.com/graph/utcm-teams-resources",
+        "reachable": true,
+        "token": "Set-CsTeamsMeetingPolicy",
+        "found": false
+      },
+      {
+        "index": 1,
+        "side": "ui",
+        "governs": "Default for who can present, shown to organisers in Meeting options",
+        "docs": "https://learn.microsoft.com/microsoftteams/meeting-who-present-request-control",
+        "reachable": true,
+        "segments": [
+          "Meetings",
+          "Meeting policies",
+          "Content sharing",
+          "Who can present"
+        ],
+        "missing": []
+      },
+      {
+        "index": 1,
+        "side": "api",
+        "governs": "Default for who can present, shown to organisers in Meeting options",
+        "docs": "https://learn.microsoft.com/graph/utcm-teams-resources",
+        "reachable": true,
+        "token": "Set-CsTeamsMeetingPolicy",
+        "found": false
+      },
+      {
+        "index": 2,
+        "side": "ui",
+        "governs": "Whether users can give, be given or request control of a shared desktop or window",
+        "docs": "https://learn.microsoft.com/microsoftteams/meeting-who-present-request-control",
+        "reachable": true,
+        "segments": [
+          "Meetings",
+          "Meeting policies",
+          "Content sharing",
+          "Participants can give or request control"
+        ],
+        "missing": []
+      },
+      {
+        "index": 2,
+        "side": "api",
+        "governs": "Whether users can give, be given or request control of a shared desktop or window",
+        "docs": "https://learn.microsoft.com/microsoftteams/meeting-who-present-request-control",
+        "reachable": true,
+        "token": "Set-CsTeamsMeetingPolicy",
+        "found": true
+      },
+      {
+        "index": 3,
+        "side": "ui",
+        "governs": "Whether external participants can give, be given or request control in meetings the user organises",
+        "docs": "https://learn.microsoft.com/microsoftteams/meeting-who-present-request-control",
+        "reachable": true,
+        "segments": [
+          "Meetings",
+          "Meeting policies",
+          "Content sharing",
+          "External participants can give or request control"
+        ],
+        "missing": []
+      },
+      {
+        "index": 3,
+        "side": "api",
+        "governs": "Whether external participants can give, be given or request control in meetings the user organises",
+        "docs": "https://learn.microsoft.com/microsoftteams/meeting-who-present-request-control",
+        "reachable": true,
+        "token": "Set-CsTeamsMeetingPolicy",
+        "found": true
+      },
+      {
+        "index": 4,
+        "side": "ui",
+        "governs": "Whether users can use annotations over a shared screen",
+        "docs": "https://learn.microsoft.com/microsoftteams/meeting-policies-content-sharing",
+        "reachable": true,
+        "segments": [
+          "Meetings",
+          "Meeting policies",
+          "Content sharing",
+          "Collaborative annotations"
+        ],
+        "missing": []
+      },
+      {
+        "index": 4,
+        "side": "api",
+        "governs": "Whether users can use annotations over a shared screen",
+        "docs": "https://learn.microsoft.com/microsoftteams/meeting-policies-content-sharing",
+        "reachable": true,
+        "token": "Set-CsTeamsMeetingPolicy",
+        "found": true
+      },
+      {
+        "index": 5,
+        "side": "ui",
+        "governs": "Whether a user can share Whiteboard in meetings, which annotations depend on",
+        "docs": "https://learn.microsoft.com/microsoftteams/meeting-policies-content-sharing",
+        "reachable": true,
+        "segments": [
+          "Meetings",
+          "Meeting policies",
+          "Content sharing",
+          "Whiteboard"
+        ],
+        "missing": []
+      },
+      {
+        "index": 5,
+        "side": "api",
+        "governs": "Whether a user can share Whiteboard in meetings, which annotations depend on",
+        "docs": "https://learn.microsoft.com/graph/utcm-teams-resources",
+        "reachable": true,
+        "token": "Set-CsTeamsMeetingPolicy",
+        "found": false
+      },
+      {
+        "index": 6,
+        "side": "ui",
+        "governs": "Whether meetings detect sensitive content such as card and account numbers during screen sharing",
+        "docs": "https://learn.microsoft.com/microsoftteams/detect-sensitive-content",
+        "reachable": true,
+        "segments": [
+          "Meetings",
+          "Content Protection",
+          "Detect sensitive content during screen sharing"
+        ],
+        "missing": []
+      },
+      {
+        "index": 6,
+        "side": "api",
+        "governs": "Whether meetings detect sensitive content such as card and account numbers during screen sharing",
+        "docs": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmeetingpolicy",
+        "reachable": true,
+        "token": "Set-CsTeamsMeetingPolicy",
+        "found": true
+      }
+    ],
+    "roadmapDrift": []
+  },
+  "history": []
+}

@@ -4,7 +4,7 @@ slug: "m365-copilot-infinite-scroll-chat-history"
 roadmapId: 557348
 topic: "m365-copilot"
 products: ["Microsoft Copilot (Microsoft 365)"]
-summary: "On the web, the Copilot Chat history list now loads older conversations automatically as users scroll, instead of on a click. It has launched; there is no setting to change and no admin action is needed."
+summary: "On the web, the Copilot Chat history list now loads older conversations automatically as users scroll, instead of on a click. It has launched; no setting is documented and no admin action is needed."
 status: "launched"
 releasePhase: ["General Availability"]
 clouds: ["Worldwide (Standard Multi-Tenant)"]
@@ -49,6 +49,9 @@ sources:
   - title: "copilotPolicySetting resource type"
     url: "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/resources/copilotpolicysetting"
     kind: "learn"
+  - title: "Set-AppRetentionCompliancePolicy"
+    url: "https://learn.microsoft.com/powershell/module/exchangepowershell/set-appretentioncompliancepolicy"
+    kind: "learn"
 videos: []
 related: ["m365-copilot-app-navigation-pane-update","m365-copilot-simplified-design-for-the-m365-copilot-app"]
 controls:
@@ -81,19 +84,23 @@ changes:
     note: "Corrected the hold condition for Copilot retention (another retention policy for the same location) and the storage and autonomy wording; removed the My Account checklist step."
   - date: "2026-12-04"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 0 of 46 statements contradicted, 2 unconfirmed; taken offline until corrected"
-version: 2
+  - date: "2026-12-04"
+    note: "Narrowed the statements that there is no setting for infinite scroll to say none is documented, and reworded the impact rationale; added the cmdlet reference to sources."
+  - date: "2026-12-04"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 44 statements not yet confirmed"
+version: 3
 verification:
-  status: "held"
+  status: "verified-with-gaps"
   date: "2026-12-04"
-  version: 2
+  version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 46
+  claims: 44
   confirmed: 44
-  unconfirmed: 2
+  unconfirmed: 0
   contradicted: 0
-  attempts: 2
-  hash: "222ba58ade2b4f364b03dbcf4b24c5f5"
+  attempts: 0
+  hash: "e42355230237f2eae17ad1ffcac1cb4e"
 ---
 
 ## What's changing
@@ -106,7 +113,7 @@ The roadmap item is **Launched**, in **General Availability**, for **Web**, in t
 
 ## Why it matters
 
-This is a usability change with no governance surface of its own. Microsoft describes no new data, permission or setting, and it reached users without an administrator doing anything. Expect it to go unnoticed by most service owners, and plan at most a line in Copilot adoption material for users who relied on the old load-more click.
+This is a usability change with no feature-specific governance setting documented. Microsoft describes no new data, permission or setting, and it reached users without an administrator doing anything. Expect it to go unnoticed by most service owners, and plan at most a line in Copilot adoption material for users who relied on the old load-more click.
 
 The one practical consequence is that older conversations are easier to reach. How far back a user's history goes is decided by what is kept, not by how the list loads: users can delete their own Copilot activity history, and a Microsoft Purview retention policy for the **Microsoft Copilot experiences** location deletes expired prompts and responses, with the deletion relayed to the Copilot app. Organisations that want older chats gone should look there, not at this change.
 
@@ -141,7 +148,7 @@ The one practical consequence is that older conversations are easier to reach. H
 ## Governance guidance
 
 ### Before rollout
-- Note that the change has already launched; there is no setting to prepare.
+- Note that the change has already launched; no feature-specific setting is documented to prepare.
 - Check whether your Microsoft 365 Copilot interactions are covered by a retention policy for the **Microsoft Copilot experiences** location, if your organisation wants old chats deleted rather than kept in the history list.
 
 ### At rollout
@@ -176,14 +183,12 @@ The retention row does not govern how the list loads. It governs how long Micros
 <!-- rationale
 risk: Low. The change only alters how the history list loads the user's own past chats; Microsoft describes the change as automatically loading older conversations while users scroll.
 cost: Low. Microsoft publishes no licence or meter for this change; Copilot Chat itself is included with eligible Microsoft 365 licences, so the only cost is a line in user communications.
-impact: High. It changes default behaviour for every Copilot Chat user on the web: older chats appear as they scroll, with no click to load them, although the effect on each user is small.
+impact: High. It changes default chat-history behaviour in Copilot Chat on the web: older chats appear as users scroll, with no click to load them, although the effect on each user is small.
 -->
 
-<!-- verifier-findings (2026-12-04, held; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-04, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, blocker] summary; Why it matters; Governance guidance: Before rollout / absence: There is no setting to change or prepare for infinite scroll. | Found: Searched: Copilot "infinite scroll" "settings"; "Copilot" "infinite scroll" "Graph". Read configure-copilot-admin-center, copilotPolicySetting and release-notes. These establish no documented switch, not that no switch exists. | Fix: In the summary replace 'there is no setting to change' with 'no setting is documented'. In Why it matters replace 'with no governance surface of its own' with 'with no feature-specific governance setting documented'. In Before rollout replace 'there is no setting to prepare' with 'no feature-specific setting is documented to prepare'.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[1].api; controls[1].note; Governance controls table / command: Set-AppRetentionCompliancePolicy -Identity "<policy name>" -Applications "User:M365Copilot" adds Copilot interactions to an existing policy for newer locations, using that policy's retention settings. | Found: To add Microsoft 365 Copilot interactions to an existing retention policy for newer locations, such as Teams private channel messages and Viva Engage: Set-AppRetentionCompliancePolicy -Identity “<policy name>” -Applications "User:M365Copilot" | Fix: Keep the call as supported by its cited configuration guide, but append to the row note: 'Microsoft documentation differs: the cmdlet reference marks Microsoft Copilot experiences as Preview and requires all application values together, rather than only User:M365Copilot.' Cite https://learn.microsoft.com/powershell/module/exchangepowershell/set-appretentioncompliancepolicy#-applications, which requires "User:M365Copilot,CopilotForSecurity,CopilotinFabricPowerBI,CopilotStudio,CopilotinBusinessApplicationplatformsSales,SQLCopilot". | Source: https://learn.microsoft.com/purview/create-retention-policies
-- [unsupported, minor] rationale: impact / availability: The change affects every Copilot Chat user on the web. | Found: Searched: "Copilot" "infinite scroll" "all users"; "Copilot" "infinite scroll" "without" license. Read release-notes, copilot-overview and licensing search results; none confirms every web user's entitlement across licences. | Fix: Replace the impact rationale with: 'High. It changes default chat-history behaviour in Copilot Chat on the web: older chats appear as users scroll, with no click to load them, although the effect on each user is small.' Retain the existing open question about users without a Microsoft 365 Copilot licence.
+- [supported, minor] controls[1].ui; Governance controls table / admin-path: The printed Microsoft Purview wizard route reaches the retention and deletion configuration for Microsoft Copilot experiences. | Found: For the **Assign admin units** page, keep the default of **Full directory**. Currently, admin units aren't supported for this policy. | Fix: Expand the front-matter and rendered UI route to 'Solutions > Data Lifecycle Management > Policies > Retention policies > New retention policy > Assign admin units > Full directory > Choose the type of retention policy to create > Static > Choose locations to apply the policy > Microsoft Copilot experiences > Decide if you want to retain content, delete it, or both'. The omitted scope step keeps its documented default; the other additions name the wizard pages. Source: https://learn.microsoft.com/purview/create-retention-policies. | Source: https://learn.microsoft.com/purview/create-retention-policies
+- [supported, minor] controls[1].api; Governance controls table / command: The creation guide documents Set-AppRetentionCompliancePolicy -Identity "<policy name>" -Applications "User:M365Copilot". | Found: Set-AppRetentionCompliancePolicy -Identity “<policy name>” -Applications "User:M365Copilot" | Fix: Append to the retention row's note: 'Microsoft's creation guide shows User:M365Copilot alone, but the cmdlet reference marks Microsoft Copilot experiences as Preview and says all six application identifiers must be used together.' Link that qualification to https://learn.microsoft.com/powershell/module/exchangepowershell/set-appretentioncompliancepolicy#-applications. This reports the disagreement between the two cited Microsoft pages rather than silently presenting one instruction as unqualified. | Source: https://learn.microsoft.com/purview/create-retention-policies
 -->

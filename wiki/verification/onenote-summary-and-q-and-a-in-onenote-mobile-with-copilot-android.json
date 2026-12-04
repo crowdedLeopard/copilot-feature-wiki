@@ -3,7 +3,7 @@
   "roadmapId": 422323,
   "title": "OneNote for Android: Copilot chat pane with page summaries and questions",
   "status": "verified-with-gaps",
-  "date": "2026-11-26",
+  "date": "2026-12-04",
   "version": 3,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
@@ -12,20 +12,20 @@
   "writerStandard": "09a7e0bf2292",
   "verifierVerdict": "hold",
   "notes": [
-    "claim 46: severity blocker on a rationale: risk rating lowered to minor; ratings are judgements and cannot hold a page",
+    "claim 48: severity blocker on a rationale: risk rating lowered to minor; ratings are judgements and cannot hold a page",
     "the verifier wrote \"hold\" but listed no blocker and fewer than three majors; the claims decide, so the page is not held"
   ],
   "hold": null,
   "counts": {
-    "claims": 46,
-    "confirmed": 45,
+    "claims": 51,
+    "confirmed": 50,
     "unconfirmed": 1,
     "contradicted": 0,
     "blocker": 0,
     "major": 0,
     "minor": 2
   },
-  "summary": "The notice supports automatic availability of the pane, not automatic analysis of notes. The risk rationale says generative AI will read note content by default, which Microsoft has not stated; it should describe availability separately from the summaries and answers users request.",
+  "summary": "The notice supports automatic availability of the pane, not the risk rationale's claim that AI reads note content by default. Replace that claim with user-requested summaries and answers; the governance path also needs its final setting name. The changed Copilot overview still supports the Premium add-on licensing description.",
   "claims": [
     {
       "n": 1,
@@ -40,20 +40,20 @@
     },
     {
       "n": 2,
-      "where": "summary; What's changing",
+      "where": "summary; What's changing; Risk assessment",
       "type": "record",
-      "claim": "Users can generate a short summary of a longer OneNote page.",
+      "claim": "The Summary feature lets users generate concise summaries of longer OneNote pages.",
       "status": "supported",
-      "source": "roadmap record",
-      "quote": "With this new Summary feature in OneNote mobile, you can create a short and fluent summary of your longer pages",
+      "source": "Message Center post MC1309746",
+      "quote": "This update adds a new Summary feature that allows users to generate concise summaries of longer OneNote pages",
       "severity": null,
       "fix": null
     },
     {
       "n": 3,
-      "where": "summary; What's changing; Governance guidance",
+      "where": "summary; What's changing; Risk assessment",
       "type": "record",
-      "claim": "Users can ask questions about their notes directly within the OneNote mobile app.",
+      "claim": "Users can ask questions about their notes without leaving the OneNote mobile app.",
       "status": "supported",
       "source": "Message Center post MC1309746",
       "quote": "as well as ask questions about their notes, directly within the OneNote mobile app.",
@@ -62,31 +62,31 @@
     },
     {
       "n": 4,
-      "where": "summary; licensing.notes; What's changing; Cost and licensing; Scope; rationale: cost and impact",
+      "where": "What's changing",
       "type": "record",
-      "claim": "The pane requires a Microsoft 365 Copilot (Premium) licence for each user who should have access.",
+      "claim": "The roadmap describes question answering directly within notes.",
       "status": "supported",
-      "source": "Message Center post MC1309746",
-      "quote": "Microsoft is introducing a new Copilot chat pane in OneNote Mobile (Android) for users licensed with Microsoft 365 Copilot (Premium).",
+      "source": "roadmap record",
+      "quote": "With the Question and Answer at your fingertips, you can get real-time answers to your queries directly within your notes",
       "severity": null,
       "fix": null
     },
     {
       "n": 5,
-      "where": "front matter: licensing.model; licensing.notes; Cost and licensing; rationale: cost",
+      "where": "summary; licensing.notes; What's changing; Cost and licensing; Scope; rationale: cost and impact",
       "type": "licensing",
-      "claim": "Microsoft 365 Copilot (Premium) is the full add-on licensed experience, supporting licensing.model add-on.",
+      "claim": "MC1309746 says the pane is for users licensed with Microsoft 365 Copilot (Premium).",
       "status": "supported",
-      "source": "https://learn.microsoft.com/copilot/plan/copilot-overview",
-      "quote": "Microsoft 365 Copilot (Premium) is the full add-on licensed experience",
+      "source": "Message Center post MC1309746",
+      "quote": "Users with a Microsoft 365 Copilot (Premium) license will see a Copilot chat pane in the OneNote mobile app on Android",
       "severity": null,
       "fix": null
     },
     {
       "n": 6,
-      "where": "summary; What's changing; Why it matters; Risk assessment: Change & support",
+      "where": "summary; What's changing; Why it matters; Risk assessment",
       "type": "record",
-      "claim": "Microsoft's notice says no admin action is required before rollout.",
+      "claim": "Microsoft says no admin action is required before rollout.",
       "status": "supported",
       "source": "Message Center post MC1309746",
       "quote": "No admin action is required before rollout.",
@@ -95,18 +95,7 @@
     },
     {
       "n": 7,
-      "where": "front matter: defaultState; What's changing; Risk assessment: Change & support",
-      "type": "default",
-      "claim": "The pane appears for licensed Android users without an admin enabling it, supporting defaultState on.",
-      "status": "supported",
-      "source": "Message Center post MC1309746",
-      "quote": "Users with a Microsoft 365 Copilot (Premium) license will see a Copilot chat pane in the OneNote mobile app on Android:",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 8,
-      "where": "What's changing; Risk assessment: Data exposure; Governance controls; rationale: risk",
+      "where": "What's changing; Governance controls; rationale: risk",
       "type": "record",
       "claim": "Existing Microsoft 365 Copilot controls, permissions and policies continue to apply.",
       "status": "supported",
@@ -116,7 +105,7 @@
       "fix": null
     },
     {
-      "n": 9,
+      "n": 8,
       "where": "front matter: status; What's changing",
       "type": "record",
       "claim": "The roadmap status is In development.",
@@ -127,7 +116,7 @@
       "fix": null
     },
     {
-      "n": 10,
+      "n": 9,
       "where": "front matter: releasePhase; What's changing; Scope",
       "type": "record",
       "claim": "The roadmap release phase is General Availability.",
@@ -138,7 +127,7 @@
       "fix": null
     },
     {
-      "n": 11,
+      "n": 10,
       "where": "front matter: clouds; What's changing; Scope",
       "type": "record",
       "claim": "The roadmap lists Worldwide (Standard Multi-Tenant).",
@@ -149,7 +138,7 @@
       "fix": null
     },
     {
-      "n": 12,
+      "n": 11,
       "where": "front matter: platforms; What's changing; Scope",
       "type": "record",
       "claim": "Android is the only platform covered by this roadmap item.",
@@ -160,7 +149,7 @@
       "fix": null
     },
     {
-      "n": 13,
+      "n": 12,
       "where": "front matter: targetDate; What's changing; Scope",
       "type": "record",
       "claim": "The roadmap target is November CY2026.",
@@ -171,10 +160,10 @@
       "fix": null
     },
     {
-      "n": 14,
+      "n": 13,
       "where": "front matter: previewDate",
       "type": "record",
-      "claim": "The roadmap record supplies no preview date.",
+      "claim": "The roadmap gives no preview date.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"previewDate\": null",
@@ -182,21 +171,43 @@
       "fix": null
     },
     {
-      "n": 15,
-      "where": "What's changing",
+      "n": 14,
+      "where": "front matter: roadmapModified",
       "type": "record",
-      "claim": "The supplied notice was updated on 6 November 2026.",
+      "claim": "The roadmap record was modified on 2026-11-06T23:04:41.",
       "status": "supported",
-      "source": "Message Center post MC1309746",
-      "quote": "Updated November 6, 2026: We have updated the timeline. Thank you for your patience.",
+      "source": "roadmap record",
+      "quote": "\"modified\": \"2026-11-06T23:04:41\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 15,
+      "where": "front matter: products",
+      "type": "record",
+      "claim": "The roadmap lists Microsoft Copilot (Microsoft 365) and OneNote as products.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"products\": [\"Microsoft Copilot (Microsoft 365)\", \"OneNote\"]",
       "severity": null,
       "fix": null
     },
     {
       "n": 16,
+      "where": "What's changing",
+      "type": "record",
+      "claim": "Microsoft updated the notice's timeline on 6 November 2026.",
+      "status": "supported",
+      "source": "Message Center post MC1309746",
+      "quote": "Updated November 6, 2026: We have updated the timeline.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 17,
       "where": "What's changing; Scope",
       "type": "record",
-      "claim": "The notice says rollout begins at the end of November 2026.",
+      "claim": "The notice says Worldwide General Availability rollout begins at the end of November 2026.",
       "status": "supported",
       "source": "Message Center post MC1309746",
       "quote": "General Availability (Worldwide): We will begin rolling out end of November 2026 (previously end of October)",
@@ -204,18 +215,18 @@
       "fix": null
     },
     {
-      "n": 17,
+      "n": 18,
       "where": "What's changing; Why it matters; Scope; Open questions",
       "type": "record",
       "claim": "The notice expects rollout to complete at the end of November 2026.",
       "status": "supported",
       "source": "Message Center post MC1309746",
-      "quote": "and expect to complete end of November 2026 (previously end of October).",
+      "quote": "expect to complete end of November 2026 (previously end of October).",
       "severity": null,
       "fix": null
     },
     {
-      "n": 18,
+      "n": 19,
       "where": "What's changing; Governance guidance: At rollout; Open questions",
       "type": "record",
       "claim": "The notice moved the rollout window from the end of October to the end of November.",
@@ -226,10 +237,10 @@
       "fix": null
     },
     {
-      "n": 19,
+      "n": 20,
       "where": "What's changing",
       "type": "record",
-      "claim": "The supplied notice sets no act-by date.",
+      "claim": "Microsoft has not set an act-by date in the supplied notice.",
       "status": "supported",
       "source": "Message Center post MC1309746",
       "quote": "Act by: none",
@@ -237,21 +248,21 @@
       "fix": null
     },
     {
-      "n": 20,
+      "n": 21,
       "where": "What's changing",
       "type": "absence",
-      "claim": "Microsoft Learn has no page describing this Android Summary and Q&A pane at the time of this check.",
+      "claim": "Microsoft Learn has no dedicated page for this Android Summary and Q&A feature.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: OneNote Android Copilot chat pane Summary 422323 licensing price fair use limits feature documentation; \"OneNote\" \"Android\" \"422323\". Read Copilot overview and release-note excerpts; results described other OneNote features, not this pane.",
+      "quote": "Searched: OneNote Android Copilot Summary question answer mobile chat pane documentation. Read Learn release-notes excerpts and Copilot overview; results cover other platforms or Copilot Notebooks, not this pane.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 21,
-      "where": "Why it matters; Risk assessment: Data exposure and Security & identity; Governance guidance",
+      "n": 22,
+      "where": "Why it matters; Risk assessment: Data exposure; Governance guidance",
       "type": "record",
-      "claim": "Copilot chat processes OneNote content the user already has permission to access for summaries and answers.",
+      "claim": "The pane processes OneNote content the user can already access to generate summaries and answers.",
       "status": "supported",
       "source": "Message Center post MC1309746",
       "quote": "Copilot chat processes OneNote content that users already have access to in order to generate summaries and answer questions",
@@ -259,35 +270,24 @@
       "fix": null
     },
     {
-      "n": 22,
+      "n": 23,
       "where": "Why it matters; rationale: risk",
       "type": "record",
-      "claim": "The notice says the change alters how existing customer data is processed.",
+      "claim": "The notice says this introduces AI capabilities interacting with customer data.",
       "status": "supported",
       "source": "Message Center post MC1309746",
-      "quote": "Does the change alter how existing customer data is processed, stored, or accessed?Yes. Copilot chat processes OneNote content that users already have access to",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 23,
-      "where": "Why it matters",
-      "type": "record",
-      "claim": "The change introduces generative AI interacting with customer note content.",
-      "status": "supported",
-      "source": "Message Center post MC1309746",
-      "quote": "This update introduces Copilot chat capabilities within OneNote Mobile, allowing generative AI to analyze note content that the user has permission to access.",
+      "quote": "Yes. This update introduces Copilot chat capabilities within OneNote Mobile, allowing generative AI to analyze note content that the user has permission to access.",
       "severity": null,
       "fix": null
     },
     {
       "n": 24,
       "where": "Risk assessment: Data exposure",
-      "type": "behaviour",
-      "claim": "Copilot only surfaces organisational data to which the user has at least view permissions.",
+      "type": "record",
+      "claim": "The pane follows existing Microsoft 365 Copilot data handling, permissions and security controls.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/copilot/plan/microsoft-365-copilot-privacy",
-      "quote": "Microsoft Copilot only surfaces organizational data to which individual users have at least view permissions.",
+      "source": "Message Center post MC1309746",
+      "quote": "in accordance with existing Microsoft 365 Copilot data handling, permissions, and security controls.",
       "severity": null,
       "fix": null
     },
@@ -295,10 +295,10 @@
       "n": 25,
       "where": "Risk assessment: Data exposure",
       "type": "behaviour",
-      "claim": "Prompts from interactions with Copilot in OneNote are stored as part of the user's Copilot activity history.",
+      "claim": "Microsoft Copilot only surfaces organisational data for which the individual user has at least view permissions.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/plan/microsoft-365-copilot-privacy",
-      "quote": "When a user interacts with Microsoft Copilot (using apps such as Word, PowerPoint, Excel, OneNote, Loop, or Whiteboard), we store data about these interactions. The stored data includes the user's prompt and Copilot's response",
+      "quote": "Microsoft Copilot only surfaces organizational data to which individual users have at least view permissions.",
       "severity": null,
       "fix": null
     },
@@ -306,18 +306,29 @@
       "n": 26,
       "where": "Risk assessment: Data exposure",
       "type": "behaviour",
-      "claim": "Copilot responses are stored in the user's Copilot activity history.",
+      "claim": "Copilot interactions in apps including OneNote store the user's prompt and Copilot's response.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/plan/microsoft-365-copilot-privacy",
-      "quote": "We refer to the user's prompt and Copilot's response to that prompt as the \"content of interactions\" and the record of those interactions is the user's Copilot activity history.",
+      "quote": "When a user interacts with Microsoft Copilot (using apps such as Word, PowerPoint, Excel, OneNote, Loop, or Whiteboard), we store data about these interactions. The stored data includes the user's prompt and Copilot's response",
       "severity": null,
       "fix": null
     },
     {
       "n": 27,
-      "where": "Risk assessment: Security & identity; Scope; Governance controls; rationale: impact",
+      "where": "Risk assessment: Data exposure",
+      "type": "behaviour",
+      "claim": "Microsoft calls the stored record of these interactions the user's Copilot activity history.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/plan/microsoft-365-copilot-privacy",
+      "quote": "the record of those interactions is the user's Copilot activity history.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 28,
+      "where": "Risk assessment: Security & identity; Scope; rationale: impact",
       "type": "record",
-      "claim": "Users without a Microsoft 365 Copilot (Premium) licence are not impacted by this pane rollout.",
+      "claim": "The notice says users without a Microsoft 365 Copilot (Premium) licence are not impacted.",
       "status": "supported",
       "source": "Message Center post MC1309746",
       "quote": "Users without a Microsoft 365 Copilot (Premium) license are not impacted.",
@@ -325,54 +336,54 @@
       "fix": null
     },
     {
-      "n": 28,
-      "where": "controls[0].note; Risk assessment: Security & identity; Governance guidance; Governance controls",
-      "type": "applicability",
-      "claim": "Disabling connected experiences that analyse content makes Copilot features unavailable in OneNote on Android.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/copilot/plan/microsoft-365-copilot-privacy",
-      "quote": "If you turn off connected experiences that analyze your content on devices in your organization, Microsoft Copilot features won't be available to your users in the following apps:\n- Excel\n- OneNote\n- Outlook\n- PowerPoint\n- Word",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 29,
-      "where": "controls[0].note; Risk assessment: Security & identity; Governance controls",
+      "where": "controls[0].governs and note; Risk assessment; Governance guidance; Governance controls",
       "type": "applicability",
-      "claim": "The connected-experiences switch is broader than this pane and affects Copilot in multiple apps and platforms.",
+      "claim": "Turning off connected experiences that analyse content removes Copilot features in OneNote on Android.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/plan/microsoft-365-copilot-privacy",
-      "quote": "This applies to when you're running the most current version of these apps on Windows, Mac, iOS, or Android devices.",
+      "quote": "If you turn off connected experiences that analyze your content on devices in your organization, Microsoft Copilot features won't be available ... OneNote ... This applies to when you're running the most current version of these apps on Windows, Mac, iOS, or Android devices.",
       "severity": null,
       "fix": null
     },
     {
       "n": 30,
-      "where": "Risk assessment: Security & identity; Open questions",
-      "type": "absence",
-      "claim": "The connected-experiences content-analysis setting is the one documented switch that removes Copilot features in OneNote on Android, rather than a pane-specific switch.",
+      "where": "controls[0].note; Risk assessment: Security & identity; Governance controls",
+      "type": "applicability",
+      "claim": "The connected-experiences control is broader than this pane and also affects other apps and platforms.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: \"OneNote\" \"Android\" \"Copilot\" disable admin chat pane summary; \"OneNote\" \"Android\" \"optional connected experiences\" Copilot disable. Read Copilot privacy, Android privacy controls, Cloud Policy overview and search excerpts; no pane-specific switch found.",
+      "source": "https://learn.microsoft.com/copilot/plan/microsoft-365-copilot-privacy",
+      "quote": "Excel ... OneNote ... Outlook ... PowerPoint ... Word ... This applies to when you're running the most current version of these apps on Windows, Mac, iOS, or Android devices.",
       "severity": null,
       "fix": null
     },
     {
       "n": 31,
-      "where": "Risk assessment: Autonomy & actions",
-      "type": "record",
-      "claim": "The supplied roadmap and notice describe summaries and question answering, not note editing or autonomous actions.",
+      "where": "Risk assessment: Security & identity; Governance controls; Open questions",
+      "type": "absence",
+      "claim": "No separate setting for this Android pane was found beyond the documented connected-experiences lever.",
       "status": "supported",
-      "source": "Message Center post MC1309746",
-      "quote": "The Copilot chat pane allows users to generate concise summaries of longer OneNote pages and ask questions about their notes:",
+      "source": null,
+      "quote": "Searched: \"OneNote\" \"Android\" \"Copilot\" \"policy\" disable. Read Copilot privacy, Android privacy controls and Cloud Policy overview; Intune search results concern the Microsoft 365 mobile app, not this OneNote pane.",
       "severity": null,
       "fix": null
     },
     {
       "n": 32,
+      "where": "Risk assessment: Autonomy & actions",
+      "type": "record",
+      "claim": "Neither the roadmap nor the supplied notice describes the pane changing notes or taking actions.",
+      "status": "supported",
+      "source": "Message Center post MC1309746",
+      "quote": "The Copilot chat pane allows users to generate concise summaries of longer OneNote pages and ask questions about their notes",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 33,
       "where": "Risk assessment: Change & support; Governance guidance: At rollout",
       "type": "behaviour",
-      "claim": "Copilot responses are not guaranteed to be factual.",
+      "claim": "Microsoft says generative AI responses are not guaranteed to be factual.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/plan/microsoft-365-copilot-privacy",
       "quote": "The responses that generative AI produces aren't guaranteed to be 100% factual.",
@@ -380,10 +391,10 @@
       "fix": null
     },
     {
-      "n": 33,
+      "n": 34,
       "where": "Risk assessment: Change & support; Governance guidance: Before rollout",
       "type": "record",
-      "claim": "The notice suggests informing helpdesk staff and users about the pane and Summary feature.",
+      "claim": "The notice suggests informing helpdesk staff about Copilot chat and Summary in OneNote mobile.",
       "status": "supported",
       "source": "Message Center post MC1309746",
       "quote": "Consider informing helpdesk staff and users about the availability of Copilot chat and the Summary feature in OneNote mobile.",
@@ -391,21 +402,32 @@
       "fix": null
     },
     {
-      "n": 34,
-      "where": "Cost and licensing",
+      "n": 35,
+      "where": "Risk assessment: Change & support",
       "type": "record",
-      "claim": "Microsoft asks administrators to ensure intended users are assigned a Microsoft 365 Copilot (Premium) licence.",
+      "claim": "The notice also suggests informing users about Copilot chat and Summary in OneNote mobile.",
       "status": "supported",
       "source": "Message Center post MC1309746",
-      "quote": "Ensure that users who should access this feature are assigned a Microsoft 365 Copilot (Premium) license.",
+      "quote": "Consider informing helpdesk staff and users about the availability of Copilot chat and the Summary feature in OneNote mobile.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 35,
+      "n": 36,
+      "where": "front matter: licensing.model and notes; Cost and licensing; rationale: cost",
+      "type": "licensing",
+      "claim": "The licensing model is add-on: the overview describes Microsoft 365 Copilot (Premium) as the full add-on licensed experience.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/plan/copilot-overview",
+      "quote": "Microsoft 365 Copilot (Premium) is the full add-on licensed experience",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 37,
       "where": "Cost and licensing",
       "type": "licensing",
-      "claim": "The Copilot overview says some Premium features are subject to fair-use limits.",
+      "claim": "The Copilot overview says some features are subject to fair use limits.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/plan/copilot-overview",
       "quote": "Microsoft 365 Copilot (Premium) is the full add-on licensed experience (some features are subject to fair use limits)",
@@ -413,65 +435,87 @@
       "fix": null
     },
     {
-      "n": 36,
-      "where": "Cost and licensing; rationale: cost",
-      "type": "absence",
-      "claim": "The supplied notice names no separate meter or charge for this pane.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: OneNote Android Copilot chat pane Summary 422323 licensing price fair use limits feature documentation. Read the full supplied MC1309746 notice, including preparation and compliance sections; it names the Premium licence but no separate meter or charge.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 37,
-      "where": "Cost and licensing",
-      "type": "cost",
-      "claim": "The Copilot overview's usage-based billing section lists Cowork, Code and Autopilot, not OneNote.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/copilot/plan/copilot-overview",
-      "quote": "Microsoft Copilot Cowork ... Microsoft Copilot Code (Frontier) ... Autopilot (Frontier)",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 38,
-      "where": "licensing.notes; Cost and licensing; Open questions",
-      "type": "absence",
-      "claim": "No price specific to this Android pane is stated in the supplied notice or the Microsoft documentation found.",
+      "where": "Cost and licensing",
+      "type": "record",
+      "claim": "The notice asks administrators to ensure intended users are assigned Microsoft 365 Copilot (Premium).",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: OneNote Android Copilot chat pane Summary 422323 licensing price fair use limits feature documentation. Read MC1309746 and Microsoft Copilot overview, including usage-based billing; no pane-specific price found.",
+      "source": "Message Center post MC1309746",
+      "quote": "Ensure that users who should access this feature are assigned a Microsoft 365 Copilot (Premium) license.",
       "severity": null,
       "fix": null
     },
     {
       "n": 39,
-      "where": "Cost and licensing; Open questions",
+      "where": "licensing.notes; Cost and licensing; rationale: cost",
       "type": "absence",
-      "claim": "No fair-use limit specific to this Android pane was published in the Microsoft material found.",
+      "claim": "The notice states no separate meter, charge or feature-specific price for the pane.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: OneNote Android Summary chat pane feature specific fair use limit price \"limits-for-features-copilot-chat\". Read Copilot overview and November 2026 announcements excerpts; no limit specific to this Premium Android pane found.",
+      "quote": "Searched: Read the complete supplied MC1309746 notice, including preparation and compliance considerations, for a separate meter, charge or feature-specific price. It names the Premium licence but states none of those.",
       "severity": null,
       "fix": null
     },
     {
       "n": 40,
+      "where": "Cost and licensing",
+      "type": "cost",
+      "claim": "The overview's usage-based billing section lists Cowork, Code and Autopilot rather than OneNote.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/plan/copilot-overview",
+      "quote": "You must set up usage-based billing to use Copilot Cowork, Copilot Code (Frontier) and Autopilot (Frontier) capabilities.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 41,
+      "where": "Cost and licensing; Open questions",
+      "type": "absence",
+      "claim": "A price specific to this Android Summary and Q&A feature is not stated.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"OneNote\" \"Android\" \"Copilot\" \"price\" \"limits\". Read MC1309746 and Copilot overview, including its updated usage-based billing section; no feature-specific price was found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 42,
+      "where": "Cost and licensing; Open questions",
+      "type": "absence",
+      "claim": "A fair-use limit specific to this Android feature is not stated.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: OneNote Android Copilot chat pane Summary license price fair use limits admin control. Read Copilot overview and its linked Limits for features in Microsoft Copilot Chat; neither gives a limit specific to this pane.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 43,
       "where": "controls[0].ui; Governance controls: table",
       "type": "admin-path",
-      "claim": "The listed Microsoft 365 Apps admin center path reaches Configure Settings when creating a Cloud Policy configuration.",
+      "claim": "The listed Microsoft 365 Apps admin center route reaches Configure Settings while creating a Cloud Policy configuration.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365-apps/admin-center/overview-cloud-policy",
       "quote": "On the Configure Settings page, select the policies that you want to include in the policy configuration. You can search for the policy by name, or you can create a custom filter.",
       "severity": "minor",
-      "fix": "Append ' > Allow the use of connected experiences in Office that analyze content' to controls[0].ui.path and its rendered table path. The existing route correctly reaches the settings page; the setting name is documented at https://learn.microsoft.com/microsoft-365-apps/privacy/android-privacy-controls."
+      "fix": "Set controls[0].ui.path and the rendered route to 'Customization > Policy Management > Policy configurations > Create > Start with the basics > Choose the scope > Configure Settings > Allow the use of connected experiences in Office that analyze content'. The current route stops on the right page; the final setting name is documented at https://learn.microsoft.com/microsoft-365-apps/privacy/android-privacy-controls."
     },
     {
-      "n": 41,
+      "n": 44,
+      "where": "controls[0].api; Governance controls",
+      "type": "absence",
+      "claim": "Microsoft Learn documents no API that sets this connected-experiences policy through Cloud Policy.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Cloud Policy service Microsoft 365 API create update policy configurations automation; \"Cloud Policy\" \"analyze content\" API PowerShell. Read Cloud Policy overview and Android privacy controls; results document UI configuration or audit access, not a settings-write API.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 45,
       "where": "controls[0].note; Governance controls: table",
       "type": "admin-path",
-      "claim": "The Android policy is named Allow the use of connected experiences in Office that analyze content.",
+      "claim": "The policy label is Allow the use of connected experiences in Office that analyze content.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365-apps/privacy/android-privacy-controls",
       "quote": "Allow the use of connected experiences in Office that analyze content",
@@ -479,18 +523,7 @@
       "fix": null
     },
     {
-      "n": 42,
-      "where": "controls[0].scope; Governance controls",
-      "type": "applicability",
-      "claim": "Cloud Policy settings apply to users in the scope selected on Choose the scope.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365-apps/admin-center/overview-cloud-policy",
-      "quote": "On the Choose the scope page, determine whether the policy configuration applies to all users, specific groups, or to users who anonymously access documents using Office for the web.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 43,
+      "n": 46,
       "where": "controls[0].note; Governance controls",
       "type": "role",
       "claim": "Microsoft recommends the Office Apps Administrator role for Cloud Policy management.",
@@ -501,21 +534,10 @@
       "fix": null
     },
     {
-      "n": 44,
-      "where": "controls[0].api; Governance controls",
-      "type": "absence",
-      "claim": "Microsoft Learn documents no API or automation operation that sets this Cloud Policy setting.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Cloud Policy service Office policy configurations Microsoft Graph API PowerShell configure connected experiences analyze content OneNote Android; \"Cloud Policy\" \"API\" policy configuration settings Graph PowerShell. Read Cloud Policy overview and Graph search excerpts; no setter found.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 45,
-      "where": "Governance controls",
+      "n": 47,
+      "where": "controls[0].scope; Governance controls",
       "type": "applicability",
-      "claim": "Cloud Policy is how the documented privacy policy settings are applied to Office on Android.",
+      "claim": "This Android privacy policy is applied through Cloud Policy.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365-apps/privacy/android-privacy-controls",
       "quote": "To apply any of these four policy settings for Office on Android devices, you need to use Cloud Policy.",
@@ -523,19 +545,52 @@
       "fix": null
     },
     {
-      "n": 46,
+      "n": 48,
       "where": "rationale: risk",
       "type": "default",
       "claim": "Generative AI will read note content on Android phones for licensed users by default.",
       "status": "unsupported",
       "source": null,
-      "quote": "Searched: OneNote Android Copilot chat pane Summary automatically processes reads notes by default user generates summary. Read MC1309746, roadmap record, Copilot privacy and Learn search excerpts; automatic pane availability is stated, automatic note analysis is not.",
+      "quote": "Searched: \"OneNote\" \"Android\" \"Copilot\" automatic summary default. Read MC1309746, roadmap record, Copilot privacy and release-note search excerpts. Automatic pane availability is stated; automatic note analysis without a user request is not.",
       "severity": "minor",
-      "fix": "Replace the risk rationale's first clause with 'Medium. The Copilot pane will appear for licensed Android users without admin action and lets them request summaries and answers about accessible note content'. Retain the existing clause about changed processing and existing permissions and policies. MC1309746 states availability and these capabilities, not automatic analysis."
+      "fix": "Replace the first clause of the risk rationale with 'Medium. The Copilot pane will appear for licensed Android users without admin action and lets them request summaries and answers about accessible note content'. Retain the existing clause about changed customer-data processing and existing Copilot permissions and policies. Keep defaultState as 'on': MC1309746 supports automatic pane availability, not automatic reading of notes."
+    },
+    {
+      "n": 49,
+      "where": "front matter: defaultState; What's changing; Why it matters",
+      "type": "default",
+      "claim": "The pane's default state is on: it reaches licensed Android users without an admin enabling it.",
+      "status": "supported",
+      "source": "Message Center post MC1309746",
+      "quote": "Users with a Microsoft 365 Copilot (Premium) license will see a Copilot chat pane in the OneNote mobile app on Android ... No admin action is required before rollout.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 50,
+      "where": "controls[0].scope; Governance controls",
+      "type": "applicability",
+      "claim": "The policy applies to users in the policy configuration's scope, selected on Choose the scope.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/admin-center/overview-cloud-policy",
+      "quote": "On the Choose the scope page, determine whether the policy configuration applies to all users, specific groups, or to users who anonymously access documents using Office for the web.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 51,
+      "where": "Why it matters; rationale: risk",
+      "type": "record",
+      "claim": "The notice says this change alters how existing customer data is processed, stored or accessed.",
+      "status": "supported",
+      "source": "Message Center post MC1309746",
+      "quote": "Does the change alter how existing customer data is processed, stored, or accessed?Yes. Copilot chat processes OneNote content that users already have access to in order to generate summaries and answer questions",
+      "severity": null,
+      "fix": null
     }
   ],
   "precheck": {
-    "at": "2026-11-26T20:14:57.222Z",
+    "at": "2026-12-04T20:11:39.255Z",
     "summary": {
       "links": 6,
       "unreachable": 0,
@@ -614,6 +669,12 @@
     {
       "date": "2026-11-19",
       "status": "verified",
+      "version": 3,
+      "model": "gpt-6.1-sol"
+    },
+    {
+      "date": "2026-11-26",
+      "status": "verified-with-gaps",
       "version": 3,
       "model": "gpt-6.1-sol"
     }
