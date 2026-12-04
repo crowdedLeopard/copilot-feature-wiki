@@ -90,15 +90,17 @@ changes:
     note: "Corrected after the independent check: the spending policy path now ends at Set limits and alerts, the Anthropic path now includes the subprocessor heading and the user and group access step, and License administrator is removed from the policy-editing roles."
   - date: "2026-11-24"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 78 statements not yet confirmed"
+  - date: "2026-12-04"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 83 statements not yet confirmed"
 version: 3
 verification:
   status: "verified-with-gaps"
-  date: "2026-11-24"
+  date: "2026-12-04"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 78
-  confirmed: 78
+  claims: 83
+  confirmed: 83
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -215,9 +217,9 @@ cost: Variable. Microsoft's notice MC1560920 says each video and each refinement
 impact: Low. Per Microsoft's notice, users covered by a spending policy that includes the feature can create videos; Learn says Auto-apply new services can cover newly supported services automatically, so check which users your policies already reach.
 -->
 
-<!-- verifier-findings (2026-11-24, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-04, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] What's changing; Scope; Risk assessment: Autonomy & actions / record: The notice directs users to Video Hub, Create video, prompt, preview and refine, then Export as MP4. | Found: Go to Create video in the left menu- Describe the video, and add files if needed.- Preview the video, refine it.- Select Export to save it as an MP4. | Fix: Add to What's changing: 'The support article linked from Learn's billing overview describes Clipchamp Home and further editing in the Clipchamp editor, unlike the Video Hub conversational preview in MC1560920; this briefing follows the notice for this update.' Cite https://support.microsoft.com/clipchamp/how-to-create-video-with-copilot, which says 'To keep working on your video, open it in Clipchamp' and 'The video editor opens in a new browser tab'.
-- [supported, minor] controls[0].ui; rendered Governance controls table / admin-path: The printed spending-policy route reaches Set limits and alerts through Copilot, Cost Management, Configuration, Add spending policy and Identity scope. | Found: go to Copilot > Cost Management. ... Configuration ... + Add spending policy ... Define the policy scope ... Select agents and services ... Set limits and alerts ... choose Identity as the scope. | Fix: Extend controls[0].ui.path and its rendered copy to 'Copilot > Cost Management > Configuration > + Add spending policy > Define the policy scope > Identity > Select agents and services > Set limits and alerts > Limited monthly budget'. In the row note add: 'On Set limits and alerts, select monthly budget limits for users to set the optional per-user limit.' The cited page documents both settings. | Source: https://learn.microsoft.com/copilot/implement/usage-based-billing-manage-copilot-credits
+- [supported, minor] What's changing; Scope; Risk assessment: Autonomy & actions / record: The notice directs users to Video Hub, Create video, prompt, preview and refine, then Export. | Found: Open Clipchamp Video Hub - [CompanyName].sharepoint.com/_layouts/15/videohub.aspx?vhnav=video-agent-home- Go to Create video in the left menu | Fix: Add to What's changing: 'The support article linked from Learn's billing overview instead describes creating in Clipchamp Home and opening the Clipchamp editor for further editing; this briefing follows MC1560920 for the Video Hub preview.' Cite https://support.microsoft.com/clipchamp/how-to-create-video-with-copilot, which says 'To keep working on your video, open it in Clipchamp' and 'The video editor opens in a new browser tab'.
+- [supported, minor] controls[0].ui; Governance controls table / admin-path: The printed spending-policy route reaches Set limits and alerts through Copilot, Cost Management, Configuration, Add spending policy and Identity scope. | Found: go to Copilot > Cost Management. ... Configuration ... + Add spending policy ... Define the policy scope ... Select agents and services ... Set limits and alerts ... choose Identity as the scope. | Fix: Extend controls[0].ui.path and the rendered route to 'Copilot > Cost Management > Configuration > + Add spending policy > Define the policy scope > Identity > Select agents and services > Set limits and alerts > Limited monthly budget'. Add to its note: 'On Set limits and alerts, select monthly budget limits for users to set the optional per-user limit.' | Source: https://learn.microsoft.com/copilot/implement/usage-based-billing-manage-copilot-credits
 -->

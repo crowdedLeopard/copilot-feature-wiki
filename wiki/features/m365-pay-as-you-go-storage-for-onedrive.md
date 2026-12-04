@@ -100,15 +100,17 @@ changes:
     note: "Corrected after the independent check: the data-exposure bullet now states only what the setup documentation covers; admin paths are given in full; status now reads Rolling out, as the roadmap record does."
   - date: "2026-11-25"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 74 statements confirmed"
+  - date: "2026-12-04"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 71 statements not yet confirmed"
 version: 2
 verification:
-  status: "verified"
-  date: "2026-11-25"
+  status: "verified-with-gaps"
+  date: "2026-12-04"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 74
-  confirmed: 74
+  claims: 71
+  confirmed: 71
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -210,4 +212,11 @@ The budget page gives the path Copilot > Billing & usage, while the Billing node
 risk: Medium. Nothing is billed until an administrator connects a billing policy, but once connected, a budget only sends alerts: Microsoft states that reaching 100% of the budget does not stop the service or billing.
 cost: Variable. Metered per GB per month of OneDrive data above each account's licensed entitlement; Microsoft's pricing page lists $0.20/GB/month, billed through an Azure subscription.
 impact: Low. Administrators set it up, and only the users whose storage limit is raised see more space; users who stay within their licensed quota notice nothing.
+-->
+
+<!-- verifier-findings (2026-12-04, verified-with-gaps; checked by gpt-6.1-sol)
+The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
+- [supported, minor] Risk assessment: Security & identity; Scope: Roles / role: SharePoint Administrator or Global Administrator can perform setup, attributed to the OneDrive Learn page. | Found: You must have one of the following roles to complete the tasks in this article: SharePoint Administrator; Billing Administrator; AI Administrator; Global Administrator | Fix: Replace the outdated separate-role-list attribution in Scope with: 'The OneDrive Learn page now refers to the shared Billing node prerequisites, which list SharePoint Administrator, Billing Administrator, AI Administrator or Global Administrator.' In Security & identity, attribute the roles to the Billing node page. Source: https://learn.microsoft.com/microsoft-365/commerce/services/pay-as-you-go-setup-billing-node. | Source: https://learn.microsoft.com/microsoft-365/commerce/services/pay-as-you-go-setup-billing-node
+- [supported, minor] licensing.notes; Cost and licensing: Meter; rationale: cost / cost: Microsoft publishes a price of $0.20 per GB per month for OneDrive Storage. | Found: All four options have a list price of $0.20 USD per GB per month. If your organization has an Azure consumption discount, it applies to the two pay-as-you-go options, not to storage packs. | Fix: Describe $0.20 USD/GB/month as the list price in the licensing notes, Meter paragraph and cost rationale. Add to the Meter paragraph: 'An Azure consumption discount, where held, applies to pay-as-you-go storage.' Source: https://learn.microsoft.com/microsoft-365/commerce/add-storage-space. | Source: https://learn.microsoft.com/microsoft-365/commerce/add-storage-space
 -->

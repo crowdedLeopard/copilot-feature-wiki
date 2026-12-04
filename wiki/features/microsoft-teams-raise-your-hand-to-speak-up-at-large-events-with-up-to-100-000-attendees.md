@@ -5,7 +5,7 @@ roadmapId: 581720
 topic: "modern-work"
 products: ["Microsoft Teams"]
 summary: "Microsoft plans to let attendees raise their hand in Teams events of up to 100,000 people, and organisers let them speak on mic and camera. It affects organisers of the largest events; no admin switch for it is documented yet."
-status: "in-development"
+status: "rolling-out"
 releasePhase: ["General Availability"]
 clouds: ["Worldwide (Standard Multi-Tenant)"]
 platforms: ["Android","Desktop","iOS","Mac","Web"]
@@ -124,11 +124,11 @@ controls:
       kind: "powershell"
       call: "Set-CsTeamsMeetingPolicy -Identity <policy name> -AllowMeetingReactions Disabled"
       docs: "https://learn.microsoft.com/microsoftteams/manage-reactions-meetings"
-    note: "Sets a default only; organisers can change it for each meeting and event. Learn notes that turning reactions off disables hand raise."
+    note: "Sets a default only; organisers can change it for each meeting and event. Learn notes that turning reactions off disables hand raise. Plan for Teams events lists no admin control for attendee reactions in large-audience events."
 confidence: "medium"
 created: "2026-11-26"
-updated: "2026-12-03"
-roadmapModified: "2026-11-25T00:10:31"
+updated: "2026-12-04"
+roadmapModified: "2026-12-04T00:17:04"
 changes:
   - date: "2026-11-26"
     note: "New briefing: planned raise hand at events of up to 100,000 attendees, with today's 20,000 limit, attendee pack licensing and the events policy controls."
@@ -148,19 +148,23 @@ changes:
     note: "Corrected: attendance value described from the cmdlet reference; noted the events policy is in preview and the reactions parameter is Boolean; added the MC1577287 rollout window."
   - date: "2026-12-03"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 66 statements not yet confirmed"
-version: 4
+  - date: "2026-12-04"
+    note: "Corrected: the Reactions control note now says Plan for Teams events lists no admin control for attendee reactions in large-audience events; status updated to Rolling out to match the roadmap."
+  - date: "2026-12-04"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 67 statements confirmed"
+version: 5
 verification:
-  status: "verified-with-gaps"
-  date: "2026-12-03"
-  version: 4
+  status: "verified"
+  date: "2026-12-04"
+  version: 5
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 66
-  confirmed: 66
+  claims: 67
+  confirmed: 67
   unconfirmed: 0
   contradicted: 0
   attempts: 0
-  hash: "5d9af0e4cbd12e4c9111504826ed54ec"
+  hash: "c1bbb07468069e2a0f28095b67149e28"
 ---
 
 ## What's changing
@@ -171,7 +175,7 @@ Microsoft Learn does not describe this change yet, so what follows about its beh
 
 Microsoft's admin release notes for November 13, 2025 describe a related town hall capability: attendees raise their hand, and organisers and presenters bring them on screen to share camera and microphone. Whether the 100,000-attendee version works the same way is not stated.
 
-The roadmap item is **In development**, targeted for **December CY2026**, as General Availability, for Worldwide (Standard Multi-Tenant), on Android, Desktop, iOS, Mac and Web. Microsoft's notice MC1577287 gives the General Availability (Worldwide) rollout as beginning mid-December 2026 and expected to complete by late December 2026; it sets no act-by date and recommends updating internal documentation. Microsoft has not stated whether raise hand will be on by default for events above 20,000 attendees.
+The roadmap item is **Rolling out**, targeted for **December CY2026**, as General Availability, for Worldwide (Standard Multi-Tenant), on Android, Desktop, iOS, Mac and Web. Microsoft's notice MC1577287 gives the General Availability (Worldwide) rollout as beginning mid-December 2026 and expected to complete by late December 2026; it sets no act-by date and recommends updating internal documentation. Microsoft has not stated whether raise hand will be on by default for events above 20,000 attendees.
 
 ## Why it matters
 
@@ -211,7 +215,7 @@ Microsoft has not stated what happens on arrival: whether raise hand appears in 
 - **Admin roles:** assigning attendee packs needs the Global Administrator role; the Teams Administrator role sees the License Management section read-only.
 - **Clouds:** Worldwide (Standard Multi-Tenant), as the roadmap record lists.
 - **Platforms:** Android, Desktop, iOS, Mac and Web.
-- **Rollout:** In development, target December CY2026. Microsoft recommends Teams Events Services for events with more than 20,000 attendees.
+- **Rollout:** Rolling out, target December CY2026. Microsoft recommends Teams Events Services for events with more than 20,000 attendees.
 
 ## Governance guidance
 
@@ -239,7 +243,7 @@ Microsoft has not stated what happens on arrival: whether raise hand appears in 
 <tr><td data-label="Control"><strong>Whether users can create events optimised for a large audience (town halls)</strong><br><small>User</small><br><small class="controls__note">Blunt fallback: removes large events for organisers with the policy, not raise hand alone.</small></td><td data-label="Admin UI"><strong>Teams admin center</strong><br>Meetings › Events policies › policy › Events optimized for a large audience <a href="https://learn.microsoft.com/microsoftteams/set-up-events" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-CsTeamsEventsPolicy -Identity &lt;policy name&gt; -AllowTownhalls Disabled</code> <a href="https://learn.microsoft.com/microsoftteams/set-up-events" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Who can attend events optimised for a large audience</strong><br><small>User</small><br><small class="controls__note">Default is Everyone. Applies to large events created by organisers with this policy.</small></td><td data-label="Admin UI"><strong>Teams admin center</strong><br>Meetings › Events policies › policy › Who can attend events optimized for a large audience <a href="https://learn.microsoft.com/microsoftteams/set-up-events" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-CsTeamsEventsPolicy -Identity &lt;policy name&gt; -TownhallEventAttendeeAccess EveryoneInOrganizationAndGuests</code> <a href="https://learn.microsoft.com/microsoftteams/set-up-events" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Which organisers can host events above 3,000 attendees, and up to what size (Attendee Capacity Pack)</strong><br><small>User</small><br><small class="controls__note">UI needs Global Administrator; Teams Administrator is read-only. One pack per organiser. Graph call is general user-licence assignment: addLicenses specifies the licences to add; removeLicenses the skuIds to remove.</small></td><td data-label="Admin UI"><strong>Teams admin center</strong><br>Add-on Licenses › Teams Events › Licenses › Attendee pack <a href="https://learn.microsoft.com/microsoftteams/attendee-capacity-pack-manage" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>Microsoft Graph</strong><br><code>POST /v1.0/users/{id}/assignLicense</code> <a href="https://learn.microsoft.com/graph/api/user-assignlicense?view=graph-rest-1.0" rel="noopener" class="controls__docs">Learn</a></td></tr>
-<tr><td data-label="Control"><strong>Default value of Reactions in organisers' Meeting options</strong><br><small>User</small><br><small class="controls__note">Sets a default only; organisers can change it for each meeting and event. Learn notes that turning reactions off disables hand raise.</small></td><td data-label="Admin UI"><strong>Teams admin center</strong><br>Meetings › Meeting policies › policy › Meeting engagement › Reactions <a href="https://learn.microsoft.com/microsoftteams/manage-reactions-meetings" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-CsTeamsMeetingPolicy -Identity &lt;policy name&gt; -AllowMeetingReactions Disabled</code> <a href="https://learn.microsoft.com/microsoftteams/manage-reactions-meetings" rel="noopener" class="controls__docs">Learn</a></td></tr>
+<tr><td data-label="Control"><strong>Default value of Reactions in organisers' Meeting options</strong><br><small>User</small><br><small class="controls__note">Sets a default only; organisers can change it for each meeting and event. Learn notes that turning reactions off disables hand raise. Plan for Teams events lists no admin control for attendee reactions in large-audience events.</small></td><td data-label="Admin UI"><strong>Teams admin center</strong><br>Meetings › Meeting policies › policy › Meeting engagement › Reactions <a href="https://learn.microsoft.com/microsoftteams/manage-reactions-meetings" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-CsTeamsMeetingPolicy -Identity &lt;policy name&gt; -AllowMeetingReactions Disabled</code> <a href="https://learn.microsoft.com/microsoftteams/manage-reactions-meetings" rel="noopener" class="controls__docs">Learn</a></td></tr>
 </tbody>
 </table>
 
@@ -263,10 +267,4 @@ The meeting policy **Reactions** setting only sets the default in organisers' **
 risk: Medium. Organisers will be able to put attendees live on mic and camera before audiences of up to 100,000, and large-audience events admit anyone by default; the events policy has no documented raise-hand setting.
 cost: Medium. Events above 3,000 attendees with engagement features need an Attendee Capacity Pack add-on licence assigned to the organiser; the roadmap item names no other licence for this change.
 impact: Medium. Noticed by the organisers, producers and audiences of events above 20,000 attendees, such as all-company town halls, rather than by most users.
--->
-
-<!-- verifier-findings (2026-12-03, verified-with-gaps; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[4]; Governance controls / applicability: Reactions is a general meetings-and-events admin default control, presented here among the controls relevant to large-event governance. | Found: As an admin, you can use the Teams admin center or PowerShell to set the default value for reactions in your organizers' Meeting options. Organizers can change the setting for each meeting and event they create. | Fix: Append to the Reactions row's note: 'The Plan for Teams events table for events optimized for large audiences instead lists no admin control for attendee reactions.' Cite https://learn.microsoft.com/microsoftteams/plan-events, whose large-audience table says 'Attendee reactions | No control.' Keep the correctly documented general default control. | Source: https://learn.microsoft.com/microsoftteams/manage-reactions-meetings
 -->

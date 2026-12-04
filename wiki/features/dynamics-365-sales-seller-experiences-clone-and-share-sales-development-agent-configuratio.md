@@ -18,7 +18,7 @@ defaultState: "unknown"
 action: "review"
 licensing:
   model: "mixed"
-  notes: "The Sales Development agent's activation page lists Microsoft 365, Microsoft 365 Copilot and Microsoft Teams licences as prerequisites and a $0 Agent 365 SKU with 25 agent instances. Nothing specific to the configuration copy is published."
+  notes: "The Sales Development agent's activation page lists Microsoft 365, Microsoft 365 Copilot and Microsoft Teams licences as prerequisites, and agent activity is billed in Copilot Credits. Nothing specific to the configuration copy is published."
 audiences: ["m365-admin","service-owner","change-adoption"]
 tags: ["sales-development-agent","dynamics-365","teams","agent-365","frontier-program","agents"]
 sources:
@@ -67,7 +67,7 @@ controls:
     note: "AI Administrator or Global Administrator. Sets who can create instances, not who can copy a configuration. Beta request sets agentManagerScope, needs policyTemplateId; API needs an Agent 365 licence. Preview."
 confidence: "medium"
 created: "2026-11-20"
-updated: "2026-12-03"
+updated: "2026-12-04"
 roadmapModified: "2026-12-02T23:58:27"
 changes:
   - date: "2026-11-20"
@@ -94,19 +94,23 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 74 statements confirmed"
   - date: "2026-12-04"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 0 of 74 statements contradicted, 2 unconfirmed; taken offline until corrected"
-version: 5
+  - date: "2026-12-04"
+    note: "Corrected after verification: removed the unsupported $0 Agent 365 SKU and 25-instance licence statements from the licensing notes and Cost and licensing."
+  - date: "2026-12-04"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 74 statements not yet confirmed"
+version: 6
 verification:
-  status: "held"
+  status: "verified-with-gaps"
   date: "2026-12-04"
-  version: 5
+  version: 6
   model: "gpt-6.1-sol"
   engine: "copilot"
   claims: 74
-  confirmed: 72
-  unconfirmed: 2
+  confirmed: 73
+  unconfirmed: 1
   contradicted: 0
-  attempts: 1
-  hash: "f340f2ec3b551f824b43818d294074c9"
+  attempts: 0
+  hash: "e4ab878ec4169ceebf0b87223d480fd9"
 ---
 
 ## What's changing
@@ -141,9 +145,9 @@ Microsoft has not stated what happens on arrival, so base your plan on the fact 
 
 ## Cost and licensing
 
-Microsoft Learn's copy-configuration page names no licence and no meter for the copy. The activation page for the Sales Development agent (preview) says to have "the required subscriptions and licenses for Microsoft 365, Microsoft 365 Copilot, and Microsoft Teams", and its enablement steps have an administrator purchase the $0 Agent 365 SKU, which includes a license for 25 agent instances. Those are the requirements for the agent the copy runs inside, and the wiki reads them as covering this feature too; Microsoft has not published anything more specific.
+Microsoft Learn's copy-configuration page names no licence and no meter for the copy. The activation page for the Sales Development agent (preview) says to have "the required subscriptions and licenses for Microsoft 365, Microsoft 365 Copilot, and Microsoft Teams". Those are the requirements for the agent the copy runs inside, and the wiki reads them as covering this feature too; Microsoft has not published anything more specific.
 
-The Microsoft 365 Resources for Agents service description lists Sales Development Agent public preview availability as December 3, 2026, when consumption billing begins. It publishes 100 Copilot Credits per agent per month for the agent account and persistent resource access, and says all agent activity, including model, context, tools and runtime usage, is billed consumptively. The activation page still describes the $0 preview SKU; that SKU price does not establish that agent activity is unmetered.
+The Microsoft 365 Resources for Agents service description lists Sales Development Agent public preview availability as December 3, 2026, when consumption billing begins. It publishes 100 Copilot Credits per agent per month for the agent account and persistent resource access, and says all agent activity, including model, context, tools and runtime usage, is billed consumptively.
 
 A credit rate or price specific to exporting or importing a configuration is not yet published. The indirect cost is manager time to export, import and validate each target agent, and to re-add knowledge sources by hand.
 
@@ -200,11 +204,8 @@ cost: Variable. Microsoft publishes consumption billing via Copilot Credits for 
 impact: Low. Per the Learn page, those who manage both agents carry out the copy; sellers notice only that a new agent starts with the same playbook and settings.
 -->
 
-<!-- verifier-findings (2026-12-04, held; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-04, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, blocker] front matter: licensing.notes; Cost and licensing, paragraphs 1 and 2 / licensing: The activation page instructs an administrator to purchase a $0 Agent 365 SKU and still describes that preview SKU. | Found: Searched: "Sales Development agent" "$0"; "Sales Development" "Agent 365" "$0" "25". Read current activate-agent and Microsoft 365 Resources for Agents; neither documents purchasing a $0 Agent 365 SKU. | Fix: Remove the $0 Agent 365 SKU purchase claim from licensing.notes and the first Cost and licensing paragraph. Delete 'The activation page still describes the $0 preview SKU; that SKU price does not establish that agent activity is unmetered.' Keep the documented subscription prerequisites and Copilot Credits billing.
-- [unsupported, blocker] front matter: licensing.notes; Cost and licensing, paragraph 1 / licensing: The Agent 365 SKU includes a licence for 25 agent instances. | Found: Searched: "Sales Development agent" "25 agent instances"; "Sales Development" "Agent 365" "$0" "25". Read activate-agent, create-instance search excerpts and Microsoft 365 Resources for Agents; no 25-instance entitlement found. | Fix: Remove 'with 25 agent instances' from licensing.notes and 'which includes a license for 25 agent instances' from Cost and licensing. Do not replace it with an instance entitlement: the current sources read do not publish one.
-These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Cost and licensing, paragraph 2 / cost: The service description says all agent activity, including model, context, tools and runtime usage, is billed consumptively. | Found: All agent activity is billed consumptively. Any model, context, tools, or runtime usage. | Fix: Qualify this source's broad statement by adding: 'The Sales Development agent spending-policy page says failed attempts are not charged and new activity after credits run out is not recorded for billing.' Cite https://learn.microsoft.com/dynamics365/sales/sales-dev-agent/spend-policy, which gives those exceptions. | Source: https://learn.microsoft.com/office365/servicedescriptions/office-365-platform-service-description/microsoft-365-resources-for-agents
+- [unsupported, major] Risk assessment: Change & support / behaviour: Learn specifically identifies editing the export file as a cause of parsing failure. | Found: Searched: site:learn.microsoft.com "sales-dev-agent/copy-configuration" "edit". Read copy-configuration, including export instructions and Common mistakes: editing is prohibited, but the stated parsing consequence names renaming or unzipping only. | Fix: Replace the first clause with: 'Learn says to keep the file exactly as downloaded, without renaming, unzipping or editing it; its mistakes table warns that renaming or unzipping might prevent the target agent from parsing it.' Source: https://learn.microsoft.com/dynamics365/sales/sales-dev-agent/copy-configuration
 -->

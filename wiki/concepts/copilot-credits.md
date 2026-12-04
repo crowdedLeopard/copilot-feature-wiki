@@ -167,14 +167,16 @@ changes:
     note: "Corrected after the independent check: agent-flow test runs are now excluded from the other-triggers statement, the blocked-requests bullet now notes the 125% enforcement rule, the credits-versus-currency statement reports the Cost field, and two admin paths were extended."
   - date: "2026-11-25"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 133 statements confirmed"
+  - date: "2026-12-04"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 135 statements confirmed"
 verification:
   status: "verified"
-  date: "2026-11-25"
+  date: "2026-12-04"
   version: 5
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 133
-  confirmed: 133
+  claims: 135
+  confirmed: 135
   unconfirmed: 0
   contradicted: 0
   attempts: 0

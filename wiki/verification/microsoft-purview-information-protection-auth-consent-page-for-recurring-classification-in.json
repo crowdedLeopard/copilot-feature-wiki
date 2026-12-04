@@ -1,0 +1,623 @@
+{
+  "slug": "microsoft-purview-information-protection-auth-consent-page-for-recurring-classification-in",
+  "roadmapId": 582702,
+  "title": "Microsoft Purview: consent page before recurring classification of existing content",
+  "status": "held",
+  "date": "2026-12-04",
+  "version": 1,
+  "model": "gpt-6.1-sol",
+  "engine": "copilot",
+  "attempts": 1,
+  "standard": "8d9ea11d6387",
+  "writerStandard": "09a7e0bf2292",
+  "verifierVerdict": "hold",
+  "notes": [],
+  "hold": {
+    "reason": "failed",
+    "since": "2026-12-04",
+    "reasons": [
+      "1 blocking finding (claim 35)"
+    ]
+  },
+  "counts": {
+    "claims": 46,
+    "confirmed": 43,
+    "unconfirmed": 1,
+    "contradicted": 2,
+    "blocker": 1,
+    "major": 1,
+    "minor": 3
+  },
+  "summary": "Hold: the scan command does not configure the classifiers and file filters that its control row promises. The roadmap facts and the distinction between planned recurring classification and today's on-demand scans are supported, but the assertion that the consent page reads no data is not documented.",
+  "claims": [
+    {
+      "n": 1,
+      "where": "title; summary; What's changing",
+      "type": "record",
+      "claim": "Microsoft plans an authentication consent page for recurring classification in Purview Information Protection.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Microsoft Purview: Information Protection - Auth Consent Page for Recurring Classification in Purview",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 2,
+      "where": "What's changing",
+      "type": "record",
+      "claim": "Recurring classification refresh is intended to keep existing content classification current as data and context change.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Recurring classification refresh helps keep existing content classification current as data and context change.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 3,
+      "where": "summary; What's changing; Why it matters; rationale: risk",
+      "type": "record",
+      "claim": "Recurring classification requires the customer to grant consent before it can be carried out.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "In order to carry out recurring classification, customer would need to grant consent.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 4,
+      "where": "front matter: status; What's changing",
+      "type": "record",
+      "claim": "The roadmap status is In development.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"status\": \"In development\", \"statusKey\": \"in-development\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 5,
+      "where": "front matter: clouds; What's changing; Scope",
+      "type": "record",
+      "claim": "The record lists Worldwide (Standard Multi-Tenant) and does not list US Government clouds.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 6,
+      "where": "front matter: platforms; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap platform is Web.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"platforms\": [\"Web\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 7,
+      "where": "front matter: releasePhase; What's changing",
+      "type": "record",
+      "claim": "The roadmap lists General Availability and Preview release phases.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"releasePhase\": [\"General Availability\", \"Preview\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 8,
+      "where": "front matter: targetDate; What's changing; Scope",
+      "type": "record",
+      "claim": "General availability is targeted for January CY2027, not committed for that date.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"targetDate\": \"January CY2027\", \"status\": \"In development\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 9,
+      "where": "front matter: previewDate; What's changing; Scope",
+      "type": "record",
+      "claim": "Preview is targeted for December CY2026.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"previewDate\": \"December CY2026\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 10,
+      "where": "What's changing; Risk assessment: Security & identity",
+      "type": "record",
+      "claim": "The roadmap record does not identify the role that grants consent.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "In order to carry out recurring classification, customer would need to grant consent.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 11,
+      "where": "What's changing; Risk assessment: Security & identity",
+      "type": "record",
+      "claim": "The record does not specify whether consent covers content access, billing, an Entra application permission or a portal setting.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "In order to carry out recurring classification, customer would need to grant consent.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 12,
+      "where": "What's changing",
+      "type": "record",
+      "claim": "The roadmap record does not say whether consent can be withdrawn.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "In order to carry out recurring classification, customer would need to grant consent.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 13,
+      "where": "What's changing",
+      "type": "record",
+      "claim": "The roadmap does not give a navigation path to the consent page.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Microsoft Purview: Information Protection - Auth Consent Page for Recurring Classification in Purview",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 14,
+      "where": "Risk assessment: Autonomy & actions",
+      "type": "record",
+      "claim": "The record does not specify whether an administrator starts each recurring refresh.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Recurring classification refresh helps keep existing content classification current as data and context change. In order to carry out recurring classification, customer would need to grant consent.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 15,
+      "where": "front matter: defaultState; Why it matters",
+      "type": "default",
+      "claim": "Microsoft has not stated what the new consent control does on arrival.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Purview recurring classification consent refresh licensing default pause PowerShell; Purview recurring classification licensing billing default permissions. Read the record, on-demand-classification and purview-payg-consent-based-enablement; none states this control's default.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 16,
+      "where": "front matter: licensing.model; Cost and licensing: Licence; rationale: cost",
+      "type": "licensing",
+      "claim": "A licensing entitlement specific to recurring classification or its consent page is not yet published.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Purview recurring classification licensing billing default permissions. Read purview-billing-models and on-demand-classification; searched the Purview service description for recurring and classification. No recurring-classification entitlement was found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 17,
+      "where": "controls[0]; summary; Risk assessment: Change & support; Governance controls",
+      "type": "absence",
+      "claim": "No UI setting or automation for granting or withdrawing recurring-classification consent is documented.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Purview recurring classification consent Set-SensitiveInformationScan schedule cancel. Read on-demand-classification, pay-as-you-go consent, New-SensitiveInformationScan and Set-SensitiveInformationScan syntax; no recurring consent operation found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 18,
+      "where": "What's changing",
+      "type": "absence",
+      "claim": "Learn does not yet describe the planned recurring-classification consent page.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Purview recurring classification consent; Purview recurring classification data access consent page. Read on-demand-classification and purview-payg-consent-based-enablement; neither describes this roadmap consent page.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 19,
+      "where": "Risk assessment: Data exposure",
+      "type": "absence",
+      "claim": "The data recurring classification would read after consent is not documented.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Purview recurring classification data access consent page. Read on-demand-classification and the roadmap; they do not specify recurring-classification data access.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 20,
+      "where": "Why it matters; Risk assessment: Autonomy & actions",
+      "type": "absence",
+      "claim": "It is not documented whether recurring refreshes trigger the policy actions documented for on-demand classification.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Purview recurring classification consent refresh licensing default pause PowerShell; Purview recurring classification data access consent page. Read on-demand-classification; its policy-action description covers on-demand scans, not recurring refreshes.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 21,
+      "where": "Cost and licensing: Meter; rationale: cost",
+      "type": "absence",
+      "claim": "No meter or rate for recurring classification is yet published.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Purview recurring classification licensing billing default permissions. Read purview-billing-models, purview-billing-usage and on-demand-classification; the published classification meter names on-demand scans, not recurring classification.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 22,
+      "where": "controls[2].note; Cost and licensing: Spend control",
+      "type": "absence",
+      "claim": "Microsoft has not said whether recurring classification bills under the Usage center's On-Demand Classification feature.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Purview recurring classification licensing billing default permissions. Read purview-billing-usage and purview-billing-models; neither maps recurring classification to On-Demand Classification.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 23,
+      "where": "Why it matters",
+      "type": "absence",
+      "claim": "No source found says this consent page changes existing on-demand scans or real-time classification.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Purview recurring classification consent refresh licensing default pause PowerShell. Read the roadmap, on-demand-classification and pay-as-you-go consent; no change to existing on-demand or real-time classification is stated for this page.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 24,
+      "where": "Scope: Prerequisites",
+      "type": "absence",
+      "claim": "Prerequisites for the recurring-classification consent page are not stated.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Purview recurring classification consent prerequisites permissions withdraw. Read the record, on-demand-classification and purview-payg-consent-based-enablement; none gives prerequisites for this new consent page.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 25,
+      "where": "Risk assessment: Data exposure",
+      "type": "behaviour",
+      "claim": "The consent page reads no data itself.",
+      "status": "unsupported",
+      "source": null,
+      "quote": "Searched: Purview recurring classification data access consent page. Read the roadmap, on-demand-classification and purview-payg-consent-based-enablement; none states that this planned page reads no data.",
+      "severity": "major",
+      "fix": "Remove the sentence 'The consent page reads no data itself.' Keep the following sentence stating that recurring classification's data access is not documented."
+    },
+    {
+      "n": 26,
+      "where": "Risk assessment: Data exposure",
+      "type": "behaviour",
+      "claim": "Today's on-demand classification identifies and classifies historical sensitive content in SharePoint, OneDrive and endpoints.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/on-demand-classification",
+      "quote": "Microsoft Purview on-demand classification identifies and classifies sensitive content in historical data stored in SharePoint, OneDrive, and endpoints.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 27,
+      "where": "Why it matters",
+      "type": "behaviour",
+      "claim": "Updated on-demand classification results can trigger active SharePoint and OneDrive policies that apply or remove sensitivity labels.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/on-demand-classification",
+      "quote": "For SharePoint and OneDrive, updated results can trigger active policies, including policies that apply or remove sensitivity labels.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 28,
+      "where": "Risk assessment: Autonomy & actions; Governance guidance: Before rollout",
+      "type": "applicability",
+      "claim": "On-demand scanned SharePoint and OneDrive files are evaluated against DLP, Information Protection, Data Lifecycle Management and Insider Risk Management policies.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/on-demand-classification",
+      "quote": "Each file, once scanned, is evaluated against Data Loss Prevention (DLP), Information Protection (MIP), Data Lifecycle Management (DLM), and Insider Risk Management (IRM) policies, triggering appropriate actions as per matching policies.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 29,
+      "where": "front matter: licensing.notes; Cost and licensing: Licence",
+      "type": "licensing",
+      "claim": "On-demand classification uses pay-as-you-go billing or per-user licensing or both.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/on-demand-classification",
+      "quote": "This feature uses pay-as-you-go billing or per-user licensing for Microsoft Purview capabilities or both.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 30,
+      "where": "front matter: licensing.notes; Why it matters; Cost and licensing: Meter; rationale: cost",
+      "type": "cost",
+      "claim": "SharePoint and OneDrive on-demand classification has a pay-as-you-go meter based on the number of assets classified per scan.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/purview-billing-models",
+      "quote": "On-demand classification | Applies when you run a scan to identify and classify sensitive content in data stored in SharePoint and OneDrive | Asset, based on the number classified per scan",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 31,
+      "where": "Cost and licensing: Meter",
+      "type": "cost",
+      "claim": "Purview pay-as-you-go billing uses an active Azure subscription associated with the Microsoft 365 tenant.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/purview-billing-models",
+      "quote": "The billing mechanisms are Azure based, so you must associate your Microsoft 365 tenant with an active Azure subscription.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 32,
+      "where": "controls[1].note; Risk assessment: Security & identity; Scope; Governance controls",
+      "type": "role",
+      "claim": "Running an on-demand scan requires membership in the Compliance Administrator role group.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/on-demand-classification",
+      "quote": "To run a scan, you must be a member of the following role group:\n- Compliance Administrator",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 33,
+      "where": "Scope: Roles",
+      "type": "role",
+      "claim": "Viewing classification results requires Content Explorer Content Viewer or Content Explorer List Viewer membership.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/on-demand-classification",
+      "quote": "To view classification results, you must be a member of one of these role groups:\n- Content Explorer Content Viewer\n- Content Explorer List Viewer",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 34,
+      "where": "controls[1].ui",
+      "type": "admin-path",
+      "claim": "The Purview portal route Information Protection > Classifiers > On-demand classification > New scan opens the on-demand scan wizard.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/on-demand-classification",
+      "quote": "Sign in to the Microsoft Purview portal.\nGo to Data loss prevention > Classifiers > On-demand classification or Information Protection > Classifiers > On-demand classification.\nSelect New scan.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 35,
+      "where": "controls[1].api",
+      "type": "command",
+      "claim": "New-SensitiveInformationScan -Name <name> -SharePointLocation All implements the row's creation, scope, classifier and file-filter control.",
+      "status": "contradicted",
+      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/new-sensitiveinformationscan",
+      "quote": "New-SensitiveInformationScan \"SharePoint scan\" -SharePointLocation All\n\nNew-SensitiveInformationScanRule \"SharePoint scan rule\" -ContentExtensionMatchesWords \"pdf\", \"docx\" -Policy \"SharePoint scan\" -Workload SharePoint",
+      "severity": "blocker",
+      "fix": "Keep the valid call, but narrow controls[1].governs and its rendered table label to \"Creating an on-demand classification scan and its SharePoint location scope (today's alternative)\". The call sets locations, not classifiers or file filters; the cited example sets file filters with a separate New-SensitiveInformationScanRule operation."
+    },
+    {
+      "n": 36,
+      "where": "Governance controls",
+      "type": "command",
+      "claim": "The scan cmdlet runs in Security & Compliance PowerShell.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/new-sensitiveinformationscan",
+      "quote": "This cmdlet is available only in Security & Compliance PowerShell.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 37,
+      "where": "controls[2].note; Cost and licensing: Spend control; Governance controls",
+      "type": "behaviour",
+      "claim": "The Microsoft Purview Usage center is in preview.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/purview-billing-usage",
+      "quote": "The Microsoft Purview Usage center feature is in preview.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 38,
+      "where": "controls[2]; Cost and licensing: Spend control",
+      "type": "behaviour",
+      "claim": "On-Demand Classification is listed as a feature that can be toggled between paused and active in Usage center.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/purview-billing-usage",
+      "quote": "The pay-as-you-go usage page also lets you toggle the features listed between paused and active states.\nOn-Demand Classification | Yes | Yes",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 39,
+      "where": "controls[2].ui; Governance guidance: Before rollout",
+      "type": "admin-path",
+      "claim": "Microsoft Purview portal > Usage center > Pay-as-you-go is the route to the On-Demand Classification pause control.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/purview-billing-usage",
+      "quote": "To access the Usage center > Pay-as-you-go and Usage center > Premium usage pages\nThe pay-as-you-go usage page also lets you toggle the features listed between paused and active states.",
+      "severity": "minor",
+      "fix": "Extend controls[2].ui.path and its rendered route to 'Usage center > Pay-as-you-go > On-Demand Classification', ending at that feature's paused/active toggle rather than the page containing it."
+    },
+    {
+      "n": 40,
+      "where": "controls[2].api",
+      "type": "absence",
+      "claim": "No automation for the Usage center On-Demand Classification billing pause toggle is documented.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Purview pause On-Demand Classification PowerShell API; Purview Usage center pay-as-you-go pause feature PowerShell Set-PurviewConsent Graph API. Read purview-billing-usage and scan cmdlet syntax; no billing-pause operation found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 41,
+      "where": "Governance controls",
+      "type": "absence",
+      "claim": "Learn does not state how pausing On-Demand Classification billing affects an already-running scan.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Purview On-Demand Classification paused running. Read purview-billing-usage and on-demand-classification; the former documents a pause toggle and the latter scan cancellation, but neither explains their interaction for a running scan.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 42,
+      "where": "Open questions: existing pay-as-you-go consent",
+      "type": "admin-path",
+      "claim": "The existing pay-as-you-go consent experience is under Microsoft Purview portal > Settings > Account overview.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/purview-payg-consent-based-enablement",
+      "quote": "Open the Microsoft Purview portal > Settings > Account overview in the new Microsoft Purview portal.\nSelect Review Consent and switch to the pay-as-you-go model.",
+      "severity": "minor",
+      "fix": "Replace the route in the question with 'Settings > Account overview > Review Consent'. This is the documented existing consent route, not a route to the planned recurring-classification consent page."
+    },
+    {
+      "n": 43,
+      "where": "controls[1].note; Governance controls",
+      "type": "applicability",
+      "claim": "The documented scan command and wizard concern admin-created on-demand scans rather than the new recurring-classification consent page.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/on-demand-classification",
+      "quote": "Create an on-demand classification scan\nSelect New scan.\nFollow the instructions in the wizard.\nSelect Start classification.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 44,
+      "where": "rationale: impact",
+      "type": "absence",
+      "claim": "No source found describes the new consent page reaching end users.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Purview recurring classification consent prerequisites permissions withdraw; Purview recurring classification data access consent page. Read the roadmap and cited classification and consent pages; no end-user audience is specified for the new page.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 45,
+      "where": "Governance guidance: Before rollout",
+      "type": "consistency",
+      "claim": "The checklist asks readers to inventory active DLP, auto-labeling, retention and Insider Risk Management policies, but the controls table has no corresponding policy-control row.",
+      "status": "contradicted",
+      "source": "page",
+      "quote": "List the active DLP, auto-labeling, retention and Insider Risk Management policies that act on SharePoint and OneDrive files\nControls: recurring-classification consent; creating an on-demand scan; On-Demand Classification usage paused or active.",
+      "severity": "minor",
+      "fix": "The Before rollout policy-inventory step has no corresponding controls-table row. Remove that checklist bullet; do not add unverified control rows."
+    },
+    {
+      "n": 46,
+      "where": "Risk assessment: Change & support",
+      "type": "absence",
+      "claim": "No documented control specifically pauses recurring classification.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Purview recurring classification consent Set-SensitiveInformationScan schedule cancel. Read on-demand-classification, purview-billing-usage, New-SensitiveInformationScan and Set-SensitiveInformationScan syntax; only on-demand scan and billing controls were found.",
+      "severity": null,
+      "fix": null
+    }
+  ],
+  "precheck": {
+    "at": "2026-12-04T04:15:10.239Z",
+    "summary": {
+      "links": 6,
+      "unreachable": 0,
+      "uiPaths": 2,
+      "uiPathsWithMissingWords": 0,
+      "apiCalls": 1,
+      "apiCallsNotOnPage": 0,
+      "roadmapDrift": 0
+    },
+    "linkChecks": [
+      {
+        "url": "https://www.microsoft.com/microsoft-365/roadmap?id=582702",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/purview/on-demand-classification",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/purview/purview-billing-models",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/purview/purview-billing-usage",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/purview/purview-payg-consent-based-enablement",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/powershell/module/exchangepowershell/new-sensitiveinformationscan",
+        "ok": true,
+        "status": 200
+      }
+    ],
+    "controlChecks": [
+      {
+        "index": 1,
+        "side": "ui",
+        "governs": "Creating an on-demand classification scan and its scope, classifiers and file filters (today's alternative)",
+        "docs": "https://learn.microsoft.com/purview/on-demand-classification",
+        "reachable": true,
+        "segments": [
+          "Information Protection",
+          "Classifiers",
+          "On-demand classification",
+          "New scan"
+        ],
+        "missing": []
+      },
+      {
+        "index": 1,
+        "side": "api",
+        "governs": "Creating an on-demand classification scan and its scope, classifiers and file filters (today's alternative)",
+        "docs": "https://learn.microsoft.com/powershell/module/exchangepowershell/new-sensitiveinformationscan",
+        "reachable": true,
+        "token": "New-SensitiveInformationScan",
+        "found": true
+      },
+      {
+        "index": 2,
+        "side": "ui",
+        "governs": "Whether On-Demand Classification pay-as-you-go usage is paused or active",
+        "docs": "https://learn.microsoft.com/purview/purview-billing-usage",
+        "reachable": true,
+        "segments": [
+          "Usage center",
+          "Pay-as-you-go"
+        ],
+        "missing": []
+      }
+    ],
+    "roadmapDrift": []
+  },
+  "history": []
+}

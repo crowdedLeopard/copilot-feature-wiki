@@ -12,7 +12,7 @@ platforms: ["Android","iOS","Web"]
 targetDate: "April CY2026"
 previewDate: null
 risk: "medium"
-cost: "low"
+cost: "medium"
 impact: "medium"
 defaultState: "user-opt-in"
 action: "act-now"
@@ -67,6 +67,9 @@ sources:
   - title: "Attendee Capacity Pack for Teams events"
     url: "https://learn.microsoft.com/microsoftteams/teams-add-on-licensing/attendee-capacity-pack"
     kind: "learn"
+  - title: "Manage Viva Engage experiences in Microsoft Teams"
+    url: "https://learn.microsoft.com/microsoftteams/teams-viva-experiences"
+    kind: "learn"
 videos: []
 related: ["meeting-policy","microsoft-viva-anonymous-comments-in-engage-events"]
 controls:
@@ -115,19 +118,23 @@ changes:
     note: "Correction: default state now user-opt-in and licensing mixed, citing Microsoft Support's Engage events pages and the Teams Attendee Capacity Pack; Teams town hall and webinar policies now stated to govern Engage broadcasts and meetings; anonymous-post compliance wording corrected."
   - date: "2026-12-04"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 3 of 88 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 4
+  - date: "2026-12-04"
+    note: "Correction: cost rated medium for Teams Attendee Capacity Pack add-ons; the Teams Q&A mailbox-ingestion rule now stated for the Engage feed shown as Q&A in Teams; the Viva Engage sign-in prerequisite now stated for Engage experiences in Teams."
+  - date: "2026-12-04"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 84 statements confirmed"
+version: 5
 verification:
-  status: "held"
+  status: "verified"
   date: "2026-12-04"
-  version: 4
+  version: 5
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 88
-  confirmed: 85
+  claims: 84
+  confirmed: 84
   unconfirmed: 0
-  contradicted: 3
-  attempts: 2
-  hash: "0e39506279165a9b74308ade6d6ac6ed"
+  contradicted: 0
+  attempts: 0
+  hash: "3cf18fcfd09f48d3dc638c59f26b49e2"
 ---
 
 ## What's changing
@@ -150,7 +157,7 @@ Anonymous posting and large audiences also change what an organiser can be asked
 
 **Data exposure**
 
-- Anonymous questions: for Q&A in Teams meetings and events, Microsoft documents that when the organiser enables anonymous posting, the questions attendees post are ingested into the organiser's mailbox for eDiscovery. Microsoft Support says anonymous Engage event posts and comments are not associated with the user all through compliance ([Organize an Engage event](https://support.microsoft.com/viva/engage/organize-an-engage-event)), and its Engage events overview says data storage, export, eDiscovery and retention policies adhere to the Engage service description ([Engage events overview](https://support.microsoft.com/viva/engage/engage-events-overview)). Whether Engage event questions are ingested into the organiser's mailbox, as Teams Q&A questions are, is not stated.
+- Anonymous questions: for Q&A in Teams meetings and events, Microsoft documents that when the organiser enables anonymous posting, the questions attendees post are ingested into the organiser's mailbox for eDiscovery. Microsoft Support says anonymous Engage event posts and comments are not associated with the user all through compliance ([Organize an Engage event](https://support.microsoft.com/viva/engage/organize-an-engage-event)), and its Engage events overview says data storage, export, eDiscovery and retention policies adhere to the Engage service description ([Engage events overview](https://support.microsoft.com/viva/engage/engage-events-overview)). For the event feed presented as Q&A within Teams, the documented Teams Q&A mailbox-ingestion rule applies; Microsoft does not separately describe mailbox ingestion for questions posted directly in Engage.
 - Calendar invitations: Engage can send invitations to subscribed internal and external community members, subject to their preferences and organisational policies. The **Send calendar invitations** option is off by default and is set per event by the organiser.
 
 **Security & identity**
@@ -180,7 +187,7 @@ Roadmap record: Worldwide (Standard Multi-Tenant), on Android, iOS and Web, Gene
 
 People affected are event organisers, co-organisers and communications teams who create events in Viva Engage, and attendees who use the moderated feed. MC1552394 names event organisers who still create events with the legacy live event option in Engage as the affected group, on Microsoft Viva Engage.
 
-For Q&A in Teams meetings and events, Microsoft's page says sign-ins for the Office 365 Viva Engage service must be enabled in Microsoft Entra ID. Whether Engage events share that prerequisite is not stated.
+For Q&A in Teams meetings and events, Microsoft's page says sign-ins for the Office 365 Viva Engage service must be enabled in Microsoft Entra ID. This prerequisite also applies to Engage event participation through Teams: Microsoft requires enabled Office 365 Viva Engage sign-ins for Viva Engage experiences in Teams ([Manage Viva Engage experiences in Microsoft Teams](https://learn.microsoft.com/microsoftteams/teams-viva-experiences)).
 
 ## Governance guidance
 
@@ -225,14 +232,6 @@ The events policy setting decides who can create Teams events optimised for a la
 
 <!-- rationale
 risk: Medium. Attendees can post questions anonymously and events can reach large audiences, and Teams policies govern the live event layer while organisers manage feed engagement; the legacy live event creation option in Engage also ends on 7 December 2026.
-cost: Low. Migration and events within existing licensed capacity cost admin and organiser time. Larger broadcasts may require a Teams Attendee Capacity Pack add-on.
+cost: Medium. Larger broadcasts can require Teams Attendee Capacity Pack add-on licences for organisers; migration and guidance updates also take admin and organiser time.
 impact: Medium. Event organisers and communications teams notice first, because the legacy live event option in Engage is removed on 7 December 2026; attendees notice moderation and anonymous posting.
--->
-
-<!-- verifier-findings (2026-12-04, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] Risk assessment: Data exposure / absence: Whether Engage event questions are ingested into the organiser's mailbox is not stated. | Found: If the meeting organizer enables anonymous posting, the questions attendees post are ingested into the organizer's mailbox for eDiscovery. | Fix: Replace the final sentence with: 'For the event feed presented as Q&A within Teams, the documented Teams Q&A mailbox-ingestion rule applies; Microsoft does not separately describe mailbox ingestion for questions posted directly in Engage.' The class membership is stated at https://support.microsoft.com/viva/engage/broadcasts-in-engage-events and the rule at https://learn.microsoft.com/microsoftteams/manage-qna-for-teams. This does not identify the anonymous posting user. | Source: https://learn.microsoft.com/microsoftteams/manage-qna-for-teams
-- [contradicted, blocker] Scope / absence: Whether Engage events share the enabled-sign-ins prerequisite is not stated. | Found: Before rolling out Viva Engage experiences to Teams ... Enable sign-ins for the Office 365 Viva Engage service in Microsoft Entra ID | Fix: Replace 'Whether Engage events share that prerequisite is not stated' with 'This prerequisite also applies to Engage event participation through Teams: Microsoft requires enabled Office 365 Viva Engage sign-ins for Viva Engage experiences in Teams.' Cite https://learn.microsoft.com/microsoftteams/teams-viva-experiences, whose Rich Engagement Features include joining and engaging with community events. The Teams Q&A prerequisite also covers the broadcast feed displayed as Q&A in Teams. | Source: https://learn.microsoft.com/microsoftteams/teams-viva-experiences
-- [contradicted, blocker] front matter: cost; rationale: cost / consistency: The low cost rating is consistent with the documented licensing. | Found: cost: "low"; Low. Migration and events within existing licensed capacity cost admin and organiser time. Larger broadcasts may require a Teams Attendee Capacity Pack add-on. | Fix: Set cost to 'medium' and replace the cost rationale with 'Medium. Larger broadcasts can require Teams Attendee Capacity Pack add-on licences for organisers; migration and guidance updates also take admin and organiser time.' The standard defines low as indirect cost only and medium as add-on licences for a subset of users; the add-ons are confirmed at https://learn.microsoft.com/microsoftteams/teams-add-on-licensing/attendee-capacity-pack.
 -->

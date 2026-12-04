@@ -113,15 +113,17 @@ changes:
     note: "Corrected the data policy statements: Learn documents ACP and DLP checks in pa app add data-source, so the claim that no CLI policy enforcement is documented was replaced; the open question now concerns the standalone pa connection create command."
   - date: "2026-11-25"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 74 statements confirmed"
+  - date: "2026-12-04"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 82 statements confirmed"
 version: 6
 verification:
   status: "verified"
-  date: "2026-11-25"
+  date: "2026-12-04"
   version: 6
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 74
-  confirmed: 74
+  claims: 82
+  confirmed: 82
   unconfirmed: 0
   contradicted: 0
   attempts: 0

@@ -95,15 +95,17 @@ changes:
     note: "Corrected the Cowork spending-policy path to include the Identity scope and group selection, extended the plugin availability path, added the usage-based billing pages as sources, and removed the audit-log checklist step."
   - date: "2026-11-26"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 118 statements not yet confirmed"
+  - date: "2026-12-04"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 98 statements not yet confirmed"
 version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-11-26"
+  date: "2026-12-04"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 118
-  confirmed: 117
+  claims: 98
+  confirmed: 97
   unconfirmed: 0
   contradicted: 1
   attempts: 0
@@ -217,8 +219,8 @@ cost: Variable. Users need a Microsoft 365 Copilot licence, and Cowork activity,
 impact: Medium. Licensed Copilot users who work in Planner and Cowork notice it once an admin installs it or makes it available; users outside that group see nothing.
 -->
 
-<!-- verifier-findings (2026-11-26, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-04, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [contradicted, minor] Governance guidance: Before rollout; Governance controls / consistency: Every control the governance checklist asks readers to review has a corresponding controls-table row. | Found: Check whether Microsoft Purview Information Barriers are in use in the tenant / Review who can reach sensitive Planner plans / The table has only plugin availability and Cowork access and credit-limit rows. | Fix: Remove the two Before rollout checklist bullets beginning 'Check whether Microsoft Purview Information Barriers are in use' and 'Review who can reach sensitive Planner plans'. Keep the supported Information Barriers and existing-permissions facts in Risk assessment; do not add control rows.
+- [contradicted, minor] Governance guidance: Before rollout; Governance controls / consistency: Every control the governance checklist asks readers to review has a corresponding controls-table row. | Found: Check whether Microsoft Purview Information Barriers are in use in the tenant / Review who can reach sensitive Planner plans / The table covers only plugin availability and Cowork access and credit limits. | Fix: Remove the two Before rollout checklist bullets beginning 'Check whether Microsoft Purview Information Barriers are in use' and 'Review who can reach sensitive Planner plans'. Keep the supported Information Barriers and existing-permissions facts in Risk assessment; do not add control rows.
 -->

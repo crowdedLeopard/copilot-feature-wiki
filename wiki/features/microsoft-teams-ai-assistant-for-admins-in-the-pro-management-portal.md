@@ -34,6 +34,9 @@ sources:
   - title: "Microsoft Teams Rooms Pro Management"
     url: "https://learn.microsoft.com/microsoftteams/rooms/rooms-pro-management"
     kind: "learn"
+  - title: "Manage Microsoft feedback for your organization"
+    url: "https://learn.microsoft.com/privacy/microsoft-365/feedback/feedback-manage"
+    kind: "learn"
   - title: "Microsoft 365 Roadmap item 489821"
     url: "https://www.microsoft.com/microsoft-365/roadmap?id=489821"
     kind: "roadmap"
@@ -70,19 +73,23 @@ changes:
     note: "Corrected the licensing paragraph: removed the claim that tenants on Teams Rooms Basic alone can open the portal; Basic alone does not meet the assistant's prerequisite."
   - date: "2026-12-04"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 61 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 3
+  - date: "2026-12-04"
+    note: "Removed the claim that no setting governs rating feedback; added that Microsoft lists Teams Rooms feedback under the Allow users to submit feedback to Microsoft policy in Cloud Policy service."
+  - date: "2026-12-04"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 58 statements confirmed"
+version: 4
 verification:
-  status: "held"
+  status: "verified"
   date: "2026-12-04"
-  version: 3
+  version: 4
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 61
-  confirmed: 60
+  claims: 58
+  confirmed: 58
   unconfirmed: 0
-  contradicted: 1
-  attempts: 3
-  hash: "a7173493727fe54fdcb15067ba1c4bae"
+  contradicted: 0
+  attempts: 0
+  hash: "9b37dd5d8fedf42866f205252b83f94a"
 ---
 
 ## What's changing
@@ -159,11 +166,11 @@ The points to weigh are accuracy and feedback data. Microsoft warns that AI-gene
 </tbody>
 </table>
 
-Pro portal role assignments are the only documented control that shapes what the assistant returns: Microsoft states it limits results to the user's role assignment and scope. Assigning Pro portal roles needs Global Administrator, Teams Administrator, Teams Rooms Pro Manager, or a custom role with role management permissions. Entra built-in roles that give portal access are assigned in the Microsoft Entra admin center, not in the portal. Microsoft Learn documents no tenant setting to turn the assistant off, and no setting for the feedback that ratings send, at the time of writing (December 2026).
+Pro portal role assignments are the only documented control that shapes what the assistant returns: Microsoft states it limits results to the user's role assignment and scope. Assigning Pro portal roles needs Global Administrator, Teams Administrator, Teams Rooms Pro Manager, or a custom role with role management permissions. Entra built-in roles that give portal access are assigned in the Microsoft Entra admin center, not in the portal. Microsoft Learn documents no tenant setting to turn the assistant off at the time of writing (December 2026). Microsoft lists Teams Rooms in-product feedback as covered by the Allow users to submit feedback to Microsoft policy, configurable through Cloud Policy service for Microsoft 365 ([Manage Microsoft feedback for your organization](https://learn.microsoft.com/privacy/microsoft-365/feedback/feedback-manage)).
 
 ## Open questions
 
-- Will Microsoft add a tenant setting to turn the AI assistant off, or to stop rating feedback being sent? Watch the AI assistant Learn page and Message center.
+- Will Microsoft add a tenant setting to turn the AI assistant off? Watch the AI assistant Learn page and Message center.
 - Does "a valid Teams Pro license" mean every room in the user's scope must be on Teams Rooms Pro, or one Pro licence in the tenant?
 - Where are prompts and responses processed and how long are rated conversations kept?
 - When the assistant gains actions, will they follow the Pro portal's read-write permissions?
@@ -173,10 +180,4 @@ Pro portal role assignments are the only documented control that shapes what the
 risk: Low. Microsoft documents the assistant as information-only (it does not perform actions) and limits its results to each user's portal role assignment and scope.
 cost: None. The roadmap item states the assistant is available with Teams Rooms Pro and does not require a Microsoft 365 Copilot licence; tenants with only Teams Rooms Basic would need Pro.
 impact: Low. Only administrators and technicians who use the Teams Rooms Pro Management portal see it; meeting room users notice nothing.
--->
-
-<!-- verifier-findings (2026-12-04, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] Governance controls: final sentence; Open questions: first bullet / absence: Microsoft Learn documents no setting for the feedback that assistant ratings send. | Found: | Teams Rooms | Yes | Yes | Yes | No | Allow users to submit feedback to Microsoft | Controls feedback entry points across applications. To configure these policy settings, you can use Cloud Policy service for Microsoft 365. | Fix: Remove 'and no setting for the feedback that ratings send' from Governance controls. Replace the first Open questions bullet with 'Will Microsoft add a tenant setting to turn the AI assistant off? Watch the AI assistant Learn page and Message center.' Add this sentence and its source: 'Microsoft lists Teams Rooms in-product feedback as covered by the Allow users to submit feedback to Microsoft policy, configurable through Cloud Policy service for Microsoft 365 (https://learn.microsoft.com/privacy/microsoft-365/feedback/feedback-manage).' | Source: https://learn.microsoft.com/privacy/microsoft-365/feedback/feedback-manage
 -->

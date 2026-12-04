@@ -97,19 +97,23 @@ changes:
     note: "Preview target moved from November to December CY2026; added the human-review steps Copilot Studio already documents for workflows and agent flows, and the Work IQ MCP policy's role and 24-hour delay."
   - date: "2026-12-04"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 0 of 52 statements contradicted, 1 unconfirmed; taken offline until corrected"
-version: 6
+  - date: "2026-12-04"
+    note: "Corrected after a failed check: removed the unsupported statement that Ask the end user before running does not cover agents on the Microsoft Copilot harness."
+  - date: "2026-12-04"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 58 statements confirmed"
+version: 7
 verification:
-  status: "held"
+  status: "verified"
   date: "2026-12-04"
-  version: 6
+  version: 7
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 52
-  confirmed: 51
-  unconfirmed: 1
+  claims: 58
+  confirmed: 58
+  unconfirmed: 0
   contradicted: 0
-  attempts: 1
-  hash: "4442e1924e96355e3f40708c2e2a67b5"
+  attempts: 0
+  hash: "6551fc1797428f97a7414bd685e68435"
 ---
 
 ## What's changing
@@ -185,7 +189,7 @@ A credit rate or licence specific to human-in-the-loop pauses is not yet publish
 
 No admin control for human-in-the-loop pauses in Work IQ is documented at the time of writing (December 2026). The [Work IQ MCP policy](https://learn.microsoft.com/microsoft-365/copilot/extensibility/work-iq/mcp/policy-governance-mcp) is tenant-level only: per-user, per-app, per-agent and scenario-specific policy templates are not part of the initial control surface, and a change can take up to 24 hours to apply. That page says mutation operations aren't allowed by default, while the [Work IQ in Copilot Studio page](https://learn.microsoft.com/microsoft-copilot-studio/agents-experience/add-work-iq) says write operations are on by default and that allowing or disallowing tooling in the Microsoft 365 admin center might not be available in every region yet. Check your own tenant.
 
-**Ask the end user before running** is a per-tool maker setting, set to No by default, described for agents on the standard harness; it does not cover agents on the Microsoft Copilot harness.
+**Ask the end user before running** is a per-tool maker setting, set to No by default, described for agents on the standard harness.
 
 ## Open questions
 
@@ -199,12 +203,4 @@ No admin control for human-in-the-loop pauses in Work IQ is documented at the ti
 risk: Low. The roadmap describes a pause for a person's input or approval, which adds oversight rather than autonomy; how it is enforced and who approves are not yet documented.
 cost: Variable. Work IQ in Copilot Studio uses consumption billing in Copilot Credits; a charge specific to pauses or approvals is not yet published.
 impact: Medium. Makers who build agents and agent flows, and the people asked to respond to pauses, notice it; other users do not.
--->
-
-<!-- verifier-findings (2026-12-04, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, blocker] Governance controls: final sentence / applicability: The Ask the end user before running setting does not cover agents on the Microsoft Copilot harness. | Found: Searched: '"Ask the end user before running" "Microsoft Copilot harness"', '"Ask the end user before running"'. Opened Add tools to custom agents and Add a tool to an agent (Microsoft Copilot). The former scopes its article to standard harness; neither states the claimed exclusion. | Fix: Remove the final clause '; it does not cover agents on the Microsoft Copilot harness'. End the sentence after 'described for agents on the standard harness'. The cited page establishes that documentation scope, not an explicit exclusion of the setting from the other harness.
-These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[0].ui; Governance controls table / admin-path: The Work IQ MCP policy is reached in Microsoft 365 admin center through Agents > Tools > Work IQ MCP > Policy. | Found: In the left navigation, select Agents > Tools. ... In the tools registry, select Work IQ MCP. ... select the Policy tab when it's available. ... Review the current policy state, then turn policy on or off for the tenant as needed. | Fix: Keep the documented path and add to controls[0].note: 'On the Policy tab, review the current policy state and turn policy on or off for the tenant as needed.' This completes the instruction after the path stops on the right tab. | Source: https://learn.microsoft.com/microsoft-365/copilot/extensibility/work-iq/mcp/policy-governance-mcp
 -->

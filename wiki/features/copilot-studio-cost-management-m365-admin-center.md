@@ -124,15 +124,17 @@ changes:
     note: "Corrected the billing-plan CLI call to pass the Azure subscription, removed License administrator from edit rights, made the per-agent hard stop optional, stated Microsoft 365 precedence for covered agents, and completed three admin paths and the P3 purchase route."
   - date: "2026-11-26"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 103 statements not yet confirmed"
+  - date: "2026-12-04"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 101 statements not yet confirmed"
 version: 7
 verification:
   status: "verified-with-gaps"
-  date: "2026-11-26"
+  date: "2026-12-04"
   version: 7
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 103
-  confirmed: 103
+  claims: 101
+  confirmed: 101
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -241,9 +243,9 @@ cost: Variable. The governed usage is metered in Copilot Credits, billed through
 impact: Low. Administrators and finance or licensing readers configure and read the policies; nothing reaches end users unless an administrator creates a policy.
 -->
 
-<!-- verifier-findings (2026-11-26, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-04, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] What's changing; Scope / applicability: Resource collections cover supported usage in selected environments, including deployed apps and workflows. | Found: All supported usage in the environments that you select, including apps and workflows deployed in those environments. | Fix: Add this qualification to the apps statement: 'The apps licensing page separately says runtime events do not count towards a per-environment spending policy.' Cite https://learn.microsoft.com/microsoft-365/admin/manage/apps/licensing-credits, whose policy-scope table says 'Runtime events don’t count towards a per environment spending policy.' | Source: https://learn.microsoft.com/copilot/implement/usage-based-billing-manage-copilot-studio-costs
-- [supported, minor] controls[0].ui; Governance controls table; Governance guidance / admin-path: Resource-policy creation is reached through Copilot > Cost Management > Configuration > Add spending policy > Resources > Specific environments in the Microsoft 365 admin center. | Found: go to **Copilot > Cost Management**. 2. Select **Configuration**, and then select **Add spending policy**. 3. Enter a name for the policy, then select **Resources** as its scope. **Specific environments**: Choose Specific environments | Fix: Keep the path, which follows Add Resource-based spending policy. Add to its note: 'The same page's Select agents or environments section gives Resources > Resource collection > Specific environments, whereas its creation procedure goes directly from Resources to Specific environments.' | Source: https://learn.microsoft.com/copilot/implement/usage-based-billing-manage-copilot-studio-costs
+- [supported, minor] What's changing; Scope / applicability: Resource collection scope covers supported usage in selected environments, including deployed apps and workflows. | Found: All supported usage in the environments that you select, including apps and workflows deployed in those environments. | Fix: Add after the apps statement: 'The apps licensing page separately says runtime events do not count towards a per-environment spending policy.' Cite https://learn.microsoft.com/microsoft-365/admin/manage/apps/licensing-credits, whose scope table states 'Runtime events don’t count towards a per environment spending policy.' | Source: https://learn.microsoft.com/copilot/implement/usage-based-billing-manage-copilot-studio-costs
+- [supported, minor] controls[0].ui; Governance controls table; Governance guidance: At rollout / admin-path: Resource-policy creation follows Microsoft 365 admin center > Copilot > Cost Management > Configuration > Add spending policy > Resources > Specific environments. | Found: go to **Copilot > Cost Management**. 2. Select **Configuration**, and then select **Add spending policy**. 3. Enter a name for the policy, then select **Resources** as its scope. 4. Choose what the policy covers: | Fix: Keep the creation path, which matches Add Resource-based spending policy. Add this note: 'The same page’s Select agents or environments section gives Resources > Resource collection > Specific environments, whereas its creation procedure goes directly from Resources to Specific environments.' | Source: https://learn.microsoft.com/copilot/implement/usage-based-billing-manage-copilot-studio-costs
 -->

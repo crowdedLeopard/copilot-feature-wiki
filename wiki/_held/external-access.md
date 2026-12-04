@@ -5,7 +5,7 @@ slug: "external-access"
 summary: "Teams external access (federation) lets users find, chat, call and meet with people in other organisations who use Microsoft identities. Administrators use it to decide which domains are trusted or blocked, and which users may communicate externally."
 created: "2026-12-04"
 updated: "2026-12-04"
-version: 1
+version: 2
 tags: ["external-access","teams","guest-access","tenant-allow-block-list","defender-for-office-365","powershell","cross-tenant","admin-controls"]
 covers: []
 sources:
@@ -20,6 +20,9 @@ sources:
     kind: "learn"
   - title: "Set-CsExternalAccessPolicy"
     url: "https://learn.microsoft.com/powershell/module/microsoftteams/set-csexternalaccesspolicy"
+    kind: "learn"
+  - title: "Get-CsExternalAccessPolicy"
+    url: "https://learn.microsoft.com/powershell/module/microsoftteams/get-csexternalaccesspolicy"
     kind: "learn"
   - title: "Set-CsTeamsExternalAccessConfiguration"
     url: "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsexternalaccessconfiguration"
@@ -136,23 +139,27 @@ changes:
     note: "New concept page explaining Teams external access: organisation settings, external access policies, domain lists, blocked users and their controls."
   - date: "2026-12-04"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 4 of 78 statements contradicted, 0 unconfirmed; taken offline until corrected"
+  - date: "2026-12-04"
+    note: "Corrected: the Defender blocked-domains prerequisites now include the blocked-users setting; Get-CsExternalAccessPolicy no longer said to show group assignments; group-chat removal notes the initiator exception; checklist and open questions narrowed."
+  - date: "2026-12-04"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 85 statements contradicted, 0 unconfirmed; taken offline until corrected"
 verification:
   status: "held"
   date: "2026-12-04"
-  version: 1
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 78
-  confirmed: 74
+  claims: 85
+  confirmed: 84
   unconfirmed: 0
-  contradicted: 4
-  attempts: 1
-  hash: "6573bda0e7bf622a8ffd75c56ebbcfec"
+  contradicted: 1
+  attempts: 2
+  hash: "bafb08eb1fcdcdaed7b7fa09a3b90866"
 ---
 
 ## What it is
 
-External access is the Teams feature that lets your users chat and meet with people outside the organisation who use Microsoft as an identity provider: people in other Microsoft 365 organisations (chat and meetings) and Teams users not managed by an organisation, such as Microsoft Teams (free). It is sometimes called federation, which is the name its PowerShell cmdlets use. People reached this way do not get access to your teams, sites or other Microsoft 365 resources; that is what [guest access](/concepts/guest-access/) is for.
+External access is the Teams feature that lets your users chat and meet with people outside the organisation who use Microsoft as an identity provider: people in other Microsoft 365 organisations (chat and meetings) and Teams users not managed by an organisation, such as Microsoft Teams (free). Microsoft's overview on the same admin page lists unmanaged accounts as chat-only, while its dedicated unmanaged-account section describes chats and meetings. It is sometimes called federation, which is the name its PowerShell cmdlets use. People reached this way do not get access to your teams, sites or other Microsoft 365 resources; that is what [guest access](/concepts/guest-access/) is for.
 
 ### Two layers that must both allow it
 
@@ -182,7 +189,7 @@ One related option has its own prerequisite: letting the security team manage bl
 
 - **Blocking a domain does not keep its people out of meetings.** Microsoft notes that people from blocked domains can still join meetings anonymously if anonymous access is allowed.
 - **Subdomains are not blocked by default.** Blocking contoso.com leaves marketing.contoso.com allowed until `-BlockAllSubdomains` is set to True.
-- **Group chats check only the initiator by default.** With `EnableMutualFederationForChatParticipants` at its default of False, only the chat's initiator and the person being added need a mutual federation relationship, so your users can sit in group chats with external participants their own settings would not permit. When True, participants who lose a mutual relationship are removed from active group chats.
+- **Group chats check only the initiator by default.** With `EnableMutualFederationForChatParticipants` at its default of False, only the chat's initiator and the person being added need a mutual federation relationship, so your users can sit in group chats with external participants their own settings would not permit. When True, participants who lose a required mutual relationship are removed from active group chats, except that this setting never removes the chat initiator.
 - **Policy domain lists do nothing while the master switch is off.** Granular domain controls in policies do not work when `AllowFederatedUsers` is False.
 - **Documented limits.** The tenant block list supports up to 4,000 domains; each policy allow or block list is limited to 100 domains; the blocked users list takes up to 200 users.
 - **Two Microsoft pages disagree on the policy default.** The Teams admin page says user policies are on by default; the `Set-CsExternalAccessPolicy` reference says the global policy does not allow federated communication by default. Check the actual value rather than assume either.
@@ -208,7 +215,7 @@ One related option has its own prerequisite: letting the security team manage bl
 
 Managing these settings needs the Teams Administrator role, which Microsoft describes as able to manage all org-wide settings, including federation. Organisation settings can override external access policies, and `AllowFederatedUsers` set to False overrides all of them. Where a custom policy sets its own domain list, Microsoft states that list takes precedence over the organisation settings for the users assigned to it.
 
-In public preview, a Teams administrator can turn on **Allow my security team to manage blocked domains** (Users > External access). Security Administrators can then add blocked domains in the Microsoft Defender portal (Email & collaboration > Policies & rules > Threat policies > Rules > Tenant Allow/Block Lists > Teams senders > Block). Microsoft states the blocked domain list is the same in both portals, and this requires the tenant setting to be **Allow all external domains** or **Block only specific external domains**. Block entries for Teams never expire and should be active within 24 hours.
+In public preview, a Teams administrator can turn on **Allow my security team to manage blocked domains** (Users > External access). Security Administrators can then add blocked domains in the Microsoft Defender portal (Email & collaboration > Policies & rules > Threat policies > Rules > Tenant Allow/Block Lists > Teams senders > Block). Microsoft states the blocked domain list is the same in both portals, and this requires the tenant setting to be **Allow all external domains** or **Block only specific external domains**. The Organization settings tab must also have **Block specific users from communicating with people in my organization** turned on. The Teams admin article calls this tab Teams domains; the dedicated Defender instructions call it Teams senders. Block entries for Teams never expire and should be active within 24 hours.
 
 Changes made by a Teams admin through the admin centre or PowerShell are logged in the audit log as `TeamsAdminAction`; see [auditing](/concepts/auditing/). Users can also accept or block incoming chats from outside people themselves.
 
@@ -216,29 +223,20 @@ Changes made by a Teams admin through the admin centre or PowerShell are logged 
 
 - Open Users > External access in the Teams admin center and note which of the four domain choices is set for Teams and Skype for Business users in external organizations.
 - Confirm that `AllowFederatedUsers`, the allowed and blocked domain lists and `BlockAllSubdomains` match what you intend.
-- Run `Get-CsExternalAccessPolicy` to see the Global policy's `EnableFederationAccess` value and any custom policies, and which groups they are assigned to.
-- Decide whether users may communicate with unmanaged Teams accounts, and whether those accounts may start conversations.
-- Check the anonymous join and lobby settings in meeting policies, since blocked domains can still join meetings anonymously.
-- Confirm who maintains the blocked domains list if the security team is allowed to manage it from the Defender portal.
+- Run `Get-CsExternalAccessPolicy` to see the Global policy's `EnableFederationAccess` value and any custom policies.
+- Decide whether users may communicate with unmanaged Teams accounts.
 
 ## Open questions
 
 - Which default should administrators rely on for the Global external access policy, given that the Teams admin page and the `Set-CsExternalAccessPolicy` reference describe it differently?
-- How does `EnableMutualFederationForChatParticipants` treat users with different custom policy domain lists in the same group chat?
 - When does the Defender portal option for managing Teams blocked domains leave public preview, and does its licensing prerequisite change?
 - Does the External collaboration section in the Teams admin center replace the Users > External access path for these settings?
 
 <!-- verifier-findings (2026-12-04, held; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] Governance controls: Defender delegation / applicability: After delegation is enabled, Security Administrators can add Defender Teams blocks with only the stated external-domain mode prerequisite. | Found: The following settings are required to create and manage block entries for domains and senders in Teams using the Tenant Allow/Block List: - Block specific users from communicating with people in my organization On. | Fix: Add to the existing Defender prerequisites sentence: 'The Organization settings tab must also have Block specific users from communicating with people in my organization turned on.' The cited Defender page lists this as required and warns that unmet prerequisites cause errors. | Source: https://learn.microsoft.com/defender-office-365/tenant-allow-block-list-teams-domains-configure
-- [contradicted, blocker] What to check: Get-CsExternalAccessPolicy / command: Get-CsExternalAccessPolicy also shows which groups policies are assigned to. | Found: Returns information about the external access policies that have been configured for use in your organization. Outputs: Microsoft.Rtc.Management.WritableConfig.Policy.ExternalAccess.ExternalAccessPolicy | Fix: Delete ', and which groups they are assigned to' from the Get-CsExternalAccessPolicy checklist bullet. The command returns policy definitions, not group assignments; Microsoft's Get-CsGroupPolicyAssignment reference separately documents the assignment operation. | Source: https://learn.microsoft.com/powershell/module/microsoftteams/get-csexternalaccesspolicy
-- [contradicted, blocker] Open questions: different custom policy domain lists / absence: How EnableMutualFederationForChatParticipants handles participants with different custom policy domain lists is undocumented. | Found: Mutual federation relationships are determined by each user’s effective external access configuration (AllowedDomains, BlockedDomains, and ExternalAccessPolicy). All participants in the group chat must have mutual federation relationships with every other participant in the chat. | Fix: Remove the open question 'How does EnableMutualFederationForChatParticipants treat users with different custom policy domain lists in the same group chat?' The cited parameter reference explicitly includes each user's ExternalAccessPolicy in the effective configuration and describes both False and True behavior. | Source: https://learn.microsoft.com/powershell/module/microsoftteams/set-cstenantfederationconfiguration
+- [contradicted, blocker] Why it matters: first paragraph / default: A tenant that has never reviewed external access lets any user talk to any Teams organisation that also allows it. | Found: The default value for this setting is Blocked ... When set to Blocked ... your users aren't able to reach users in these trial-only tenants. | Fix: Replace 'A tenant that has never reviewed the page therefore lets any user talk to any Teams organisation that also allows it.' with 'By default, users can communicate with external Teams organisations that also allow it, except that Teams trial-only tenants are blocked.' The same cited page documents that default exception; the existing trial-tenant explanation elsewhere on the concept page can remain. | Source: https://learn.microsoft.com/microsoftteams/trusted-organizations-external-meetings-chat
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[5].ui; Governance controls table / admin-path: Users > External access > Policies > Add reaches the UI for configuring an external access policy. | Found: Select the Policies tab. 3. Select + Add. 4. Enter in a name and description for your policy. 5. Adjust the settings as you need. | Fix: The path stops on the policy-creation page. Extend controls[5].ui.path and its rendered counterpart to 'Users > External access > Policies > Add > Manage external domains for this policy', the federation control named in the cited page's granular federation instructions. | Source: https://learn.microsoft.com/microsoftteams/trusted-organizations-external-meetings-chat
-- [supported, minor] What it is; controls[4].governs / behaviour: External access includes chats and meetings with unmanaged Teams users such as Microsoft Teams (free). | Found: You can choose to enable or disable chats and meetings with external unmanaged Teams users (users not managed by an organization, such as Microsoft Teams (free)). | Fix: After this description, add: 'Microsoft's overview on the same admin page lists unmanaged accounts as chat-only, while its dedicated unmanaged-account section describes chats and meetings.' This acknowledges the conflicting introductory list without discarding the cited detailed guidance. | Source: https://learn.microsoft.com/microsoftteams/trusted-organizations-external-meetings-chat
-- [supported, minor] Risks and limits: Group chats / behaviour: When mutual-federation enforcement is True, participants losing required relationships are removed from active group chats. | Found: Participants are automatically removed from existing active group chats when required relationships are no longer valid. The user who initiated the chat is never removed from the group chat as a result of this setting. | Fix: Replace the final sentence of this bullet with: 'When True, participants who lose a required mutual relationship are removed from active group chats, except that this setting never removes the chat initiator.' The exception is stated in the cited parameter reference. | Source: https://learn.microsoft.com/powershell/module/microsoftteams/set-cstenantfederationconfiguration
-- [supported, minor] Governance controls: Defender portal path / admin-path: The Defender blocking path is Email & collaboration > Policies & rules > Threat policies > Rules > Tenant Allow/Block Lists > Teams senders > Block. | Found: Go to Email & collaboration > Policies & rules > Threat policies > Rules section > Tenant Allow/Block Lists. On the Tenant Allow/Block Lists page, select the Teams senders tab. On the Teams senders tab, select Block. | Fix: Keep the cited Defender path, but add: 'The Teams admin article calls this tab Teams domains; the dedicated Defender instructions call it Teams senders.' Both articles are already in sources. | Source: https://learn.microsoft.com/defender-office-365/tenant-allow-block-list-teams-domains-configure
-- [supported, minor] What to check: Get-CsExternalAccessPolicy / command: Get-CsExternalAccessPolicy returns Global and custom external access policies and their EnableFederationAccess values. | Found: Calling the Get-CsExternalAccessPolicy cmdlet without any additional parameters always returns the complete collection of external access policies. Get-CsExternalAccessPolicy | Where-Object {$_.EnableFederationAccess -eq $True} | Fix: Add https://learn.microsoft.com/powershell/module/microsoftteams/get-csexternalaccesspolicy to sources. This is the additional Microsoft reference relied on for the policy-inspection command and its limits. | Source: https://learn.microsoft.com/powershell/module/microsoftteams/get-csexternalaccesspolicy
-- [contradicted, minor] What to check: unmanaged inbound, meeting policies, Defender delegation / consistency: Every control the checklist asks readers to review has a corresponding controls-table row. | Found: What to check names whether unmanaged accounts may start conversations, anonymous join and lobby settings, and security-team management from Defender. The table has no dedicated row for these controls; inbound is mentioned only in a note. | Fix: Narrow the unmanaged-account checklist bullet to 'Decide whether users may communicate with unmanaged Teams accounts.' Remove the anonymous-join/lobby checklist bullet and the final Defender-maintenance checklist bullet. These are the checklist controls without rows; leave the explanatory prose intact.
+- [supported, minor] controls[5].ui / admin-path: Users > External access > Policies > Add reaches creation of a policy controlling external communication. | Found: Select the Policies tab. Select + Add. Enter in a name and description for your policy. Adjust the settings as you need. | Fix: Extend controls[5].ui.path and the corresponding rendered path to 'Users > External access > Policies > Add > Manage external domains for this policy'. The same cited page documents that setting as the federation control inside the policy; the existing path stops at its creation page. | Source: https://learn.microsoft.com/microsoftteams/trusted-organizations-external-meetings-chat
+- [supported, minor] Cost and licensing: second paragraph / licensing: Delegating blocked-domain management to the security team requires Defender for Office 365 Plan 1 or Plan 2. | Found: Prerequisites: Microsoft Defender for Office 265 Plan 1 or Plan 2. | Fix: Replace the licensing sentence with 'The Teams admin page lists Microsoft Defender for Office 365 Plan 1 or Plan 2 as a prerequisite for letting the security team manage blocked domains, and marks the option as public preview. The dedicated Defender instructions instead describe the capability as available in all organisations with Microsoft Teams and cloud mailboxes.' Both URLs are already cited: trusted-organizations-external-meetings-chat and defender-office-365/tenant-allow-block-list-teams-domains-configure. | Source: https://learn.microsoft.com/microsoftteams/trusted-organizations-external-meetings-chat
 -->

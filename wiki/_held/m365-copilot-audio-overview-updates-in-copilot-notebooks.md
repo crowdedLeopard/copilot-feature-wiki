@@ -5,7 +5,7 @@ roadmapId: 570966
 topic: "m365-copilot"
 products: ["Microsoft 365","OneNote","Microsoft Copilot (Microsoft 365)"]
 summary: "Microsoft plans new audio overview features in Copilot Notebooks, including topic episodes, Critique and Debate formats and sensitivity label support. Default and rollout controls are not stated; review the Notebooks policy."
-status: "in-development"
+status: "rolling-out"
 releasePhase: ["General Availability","Preview"]
 clouds: ["Worldwide (Standard Multi-Tenant)"]
 platforms: ["Desktop","Web"]
@@ -71,7 +71,7 @@ controls:
       kind: "graph"
       call: "POST /beta/admin/configurationManagement/configurationMonitors"
       docs: "https://learn.microsoft.com/graph/api/configurationmanagement-post-configurationmonitors?view=graph-rest-beta"
-    note: "Cloud Policy; scope to all users or a group. Covers Notebooks as a whole, not audio overview alone. Applies to Copilot Pages too. API: preview TCM applyOnce, resourceType microsoft.copilot.copilotpagesnotebooks, value 0 or 1."
+    note: "Cloud Policy; scope to all users or a group. Covers Notebooks as a whole, not audio overview alone. API: preview TCM; request body sets mode to applyOnce and resourceType to microsoft.copilot.copilotpagesnotebooks."
   - governs: "Separate switch for audio overview in Copilot Notebooks"
     scope: "tenant"
     ui: null
@@ -79,8 +79,8 @@ controls:
     note: "Microsoft Learn documents no such setting at the time of writing (November 2026)."
 confidence: "medium"
 created: "2026-11-21"
-updated: "2026-11-21"
-roadmapModified: "2026-10-08T23:04:12"
+updated: "2026-12-04"
+roadmapModified: "2026-12-04T00:17:04"
 changes:
   - date: "2026-11-21"
     note: "New briefing: roadmap-only description of audio overview updates in Copilot Notebooks, with the existing Cloud Policy control and open questions on labels."
@@ -96,19 +96,23 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 76 statements not yet confirmed"
   - date: "2026-11-28"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 79 statements not yet confirmed"
-version: 3
+  - date: "2026-12-04"
+    note: "Corrected the Graph control note to name the request-body properties (mode applyOnce, resourceType) that set the Notebooks policy, and updated the status to Rolling out from the roadmap record."
+  - date: "2026-12-04"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 2 of 75 statements contradicted, 0 unconfirmed; taken offline until corrected"
+version: 4
 verification:
-  status: "verified-with-gaps"
-  date: "2026-11-28"
-  version: 3
+  status: "held"
+  date: "2026-12-04"
+  version: 4
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 79
-  confirmed: 79
+  claims: 75
+  confirmed: 73
   unconfirmed: 0
-  contradicted: 0
-  attempts: 0
-  hash: "63e62ce01c00f5b26ff6863bfcc998c6"
+  contradicted: 2
+  attempts: 1
+  hash: "41496c0205d8e0e0d562585ff253485f"
 ---
 
 ## What's changing
@@ -117,7 +121,7 @@ Microsoft plans four updates to audio overview in Copilot Notebooks, according t
 
 Microsoft Learn does not describe these updates yet, so what follows about behaviour is the roadmap's description. The roadmap does not say which content types are added, how labels affect an audio overview, or whether users or admins turn anything on.
 
-The roadmap record lists the status as In development, with a preview date and target date of October CY2026, release phases General Availability and Preview, platforms Desktop and Web, and the Worldwide (Standard Multi-Tenant) cloud. Those are targets. At the time of writing (November 2026) the status has not moved from In development, so treat availability in your tenant as unconfirmed.
+The roadmap record lists the status as Rolling out, with a preview date and target date of October CY2026, release phases General Availability and Preview, platforms Desktop and Web, and the Worldwide (Standard Multi-Tenant) cloud. Those are targets. At the time of writing (December 2026) Learn does not yet describe the updates, so confirm availability in your tenant.
 
 ## Why it matters
 
@@ -181,7 +185,7 @@ Learn's compliance summary says Notebooks share a user-owned SharePoint Embedded
 <table class="controls">
 <thead><tr><th>Control</th><th>Admin UI</th><th>API and automation</th></tr></thead>
 <tbody>
-<tr><td data-label="Control"><strong>Whether users can create and view Copilot Notebooks, and so use their audio overview</strong><br><small>Tenant</small><br><small class="controls__note">Cloud Policy; scope to all users or a group. Covers Notebooks as a whole, not audio overview alone. Applies to Copilot Pages too. API: preview TCM applyOnce, resourceType microsoft.copilot.copilotpagesnotebooks, value 0 or 1.</small></td><td data-label="Admin UI"><strong>Microsoft 365 Apps admin center</strong><br>Customization › Policy Management › policy configuration › Choose the scope › Configure Settings › Create and view Copilot Pages and Copilot Notebooks <a href="https://learn.microsoft.com/microsoft-365/loop/cpcn-admin-configuration" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>Microsoft Graph</strong><br><code>POST /beta/admin/configurationManagement/configurationMonitors</code> <a href="https://learn.microsoft.com/graph/api/configurationmanagement-post-configurationmonitors?view=graph-rest-beta" rel="noopener" class="controls__docs">Learn</a></td></tr>
+<tr><td data-label="Control"><strong>Whether users can create and view Copilot Notebooks, and so use their audio overview</strong><br><small>Tenant</small><br><small class="controls__note">Cloud Policy; scope to all users or a group. Covers Notebooks as a whole, not audio overview alone. API: preview TCM; request body sets mode to applyOnce and resourceType to microsoft.copilot.copilotpagesnotebooks.</small></td><td data-label="Admin UI"><strong>Microsoft 365 Apps admin center</strong><br>Customization › Policy Management › policy configuration › Choose the scope › Configure Settings › Create and view Copilot Pages and Copilot Notebooks <a href="https://learn.microsoft.com/microsoft-365/loop/cpcn-admin-configuration" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>Microsoft Graph</strong><br><code>POST /beta/admin/configurationManagement/configurationMonitors</code> <a href="https://learn.microsoft.com/graph/api/configurationmanagement-post-configurationmonitors?view=graph-rest-beta" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Separate switch for audio overview in Copilot Notebooks</strong><br><small>Tenant</small><br><small class="controls__note">Microsoft Learn documents no such setting at the time of writing (November 2026).</small></td><td data-label="Admin UI"><em class="controls__gap">Not yet documented</em></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
 </tbody>
 </table>
@@ -205,8 +209,10 @@ cost: Low. Learn says Copilot Notebooks need a Microsoft Copilot or Copilot Chat
 impact: Medium. Users who build notebooks and listen to audio overviews will notice new formats and episodes; the roadmap lists Desktop and Web, and admins notice only through label and governance questions.
 -->
 
-<!-- verifier-findings (2026-11-28, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-04, held; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [contradicted, blocker] Risk assessment: Data exposure; Governance controls; Open questions / absence: Sensitivity label inheritance for generated audio overview output is not documented. | Found: When generating files with Microsoft 365 Copilot, sensitivity labels are automatically applied based on the highest label detected in the source data to protect organizational data. | Fix: Replace the blanket output-inheritance absence in Risk assessment and Governance controls with: "Microsoft's July 2026 release notes say files generated with Microsoft 365 Copilot automatically receive the highest sensitivity label in their source data; if a label cannot be applied, users are notified. Audio-overview-specific implementation details for these updates are not separately described." Cite https://learn.microsoft.com/microsoft-365/copilot/release-notes#july-01,-2026. Narrow the first Open question to: "How do these audio overview updates implement the generated-file label inheritance described in the Copilot release notes?" Keep the recommendation to test output behaviour. | Source: https://learn.microsoft.com/microsoft-365/copilot/release-notes#july-01,-2026
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[0].api; controls[0].note; Governance controls table / command: POST /beta/admin/configurationManagement/configurationMonitors can apply the Notebooks creation setting through preview TCM applyOnce. | Found: POST https://graph.microsoft.com/beta/admin/configurationManagement/configurationMonitors ... mode ... The possible values are: monitorOnly, applyOnce, unknownFutureValue. | Fix: Keep the call unchanged. In controls[0].note and the rendered row note, replace 'API: preview TCM applyOnce, resourceType microsoft.copilot.copilotpagesnotebooks, value 0 or 1.' with 'API: preview TCM; request body sets mode to applyOnce and baseline.resources[].resourceType to microsoft.copilot.copilotpagesnotebooks, resourceVersion to 1, and properties.value to the string 0 (disable) or 1 (enable).' References: https://learn.microsoft.com/graph/api/configurationmanagement-post-configurationmonitors?view=graph-rest-beta and https://learn.microsoft.com/graph/utcm-copilot-resources. | Source: https://learn.microsoft.com/graph/api/configurationmanagement-post-configurationmonitors?view=graph-rest-beta
+- [contradicted, minor] front matter: action / consistency: The prepare action rating fits a rolling-out update with medium risk and an existing access-control decision. | Found: status: "rolling-out"; risk: "medium"; action: "prepare". Why it matters: "whether to leave Copilot Notebooks available as they are, or restrict them with the existing Cloud Policy setting until the label behaviour is documented." | Fix: Set action to act-now: the roadmap says Rolling out, risk is medium, and the page identifies an access-control decision to take while rollout is underway.
 -->

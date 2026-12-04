@@ -71,10 +71,10 @@ controls:
     scope: "group"
     ui:
       surface: "Microsoft Intune admin center"
-      path: "Devices > Provision Cloud PCs > Provisioning policies > Create policy > License type > Windows 365 Flex > Windows 365 Flex type > Dedicated > Assignments > Select groups > Select one > Available sizes > Assignment > Number of licenses"
+      path: "Devices > Provision Cloud PCs > Provisioning policies > Create policy > Experience type > Access a full Cloud PC desktop > License type > Windows 365 Flex > Windows 365 Flex type > Dedicated > Assignments > Assignment > Number of licenses"
       docs: "https://learn.microsoft.com/windows-365/enterprise/create-provisioning-policy"
     api: null
-    note: "Optional step after choosing a Cloud PC size for the group. Path documented for creating a policy. License type and Experience type (Access a full Cloud PC desktop) are on the General page."
+    note: "Optional step. On Assignments, first Select groups and choose a size (Select one > Available sizes). Experience type and License type are on the General page. Path documented for creating a policy."
   - governs: "Which Entra groups a provisioning policy is assigned to"
     scope: "group"
     ui:
@@ -121,19 +121,23 @@ changes:
     note: "Corrected the Dedicated-mode session maximum (excludes Shared-mode licences), the reservation admin path (adds the Cloud PC size steps) and the alert access requirements; narrowed the data exposure statement."
   - date: "2026-12-04"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 66 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 2
+  - date: "2026-12-04"
+    note: "Corrected the reservation admin path to include the General page's Experience type choice (Access a full Cloud PC desktop) before License type; group and size selection moved to the row note."
+  - date: "2026-12-04"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 66 statements not yet confirmed"
+version: 3
 verification:
-  status: "held"
+  status: "verified-with-gaps"
   date: "2026-12-04"
-  version: 2
+  version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
   claims: 66
-  confirmed: 65
+  confirmed: 66
   unconfirmed: 0
-  contradicted: 1
-  attempts: 2
-  hash: "7802e6fbfaf3f5fadca766510658a0f2"
+  contradicted: 0
+  attempts: 0
+  hash: "49ce5a2057bef57ec1cbb8f7fa80d89f"
 ---
 
 ## What's changing
@@ -206,7 +210,7 @@ If nobody acts, the reservation is not set: Microsoft Learn presents it as an op
 <table class="controls">
 <thead><tr><th>Control</th><th>Admin UI</th><th>API and automation</th></tr></thead>
 <tbody>
-<tr><td data-label="Control"><strong>How many Windows 365 Flex licences (concurrent sessions) are reserved for each group in a Dedicated-mode policy</strong><br><small>Group</small><br><small class="controls__note">Optional step after choosing a Cloud PC size for the group. Path documented for creating a policy. License type and Experience type (Access a full Cloud PC desktop) are on the General page.</small></td><td data-label="Admin UI"><strong>Microsoft Intune admin center</strong><br>Devices › Provision Cloud PCs › Provisioning policies › Create policy › License type › Windows 365 Flex › Windows 365 Flex type › Dedicated › Assignments › Select groups › Select one › Available sizes › Assignment › Number of licenses <a href="https://learn.microsoft.com/windows-365/enterprise/create-provisioning-policy" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
+<tr><td data-label="Control"><strong>How many Windows 365 Flex licences (concurrent sessions) are reserved for each group in a Dedicated-mode policy</strong><br><small>Group</small><br><small class="controls__note">Optional step. On Assignments, first Select groups and choose a size (Select one &gt; Available sizes). Experience type and License type are on the General page. Path documented for creating a policy.</small></td><td data-label="Admin UI"><strong>Microsoft Intune admin center</strong><br>Devices › Provision Cloud PCs › Provisioning policies › Create policy › Experience type › Access a full Cloud PC desktop › License type › Windows 365 Flex › Windows 365 Flex type › Dedicated › Assignments › Assignment › Number of licenses <a href="https://learn.microsoft.com/windows-365/enterprise/create-provisioning-policy" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
 <tr><td data-label="Control"><strong>Which Entra groups a provisioning policy is assigned to</strong><br><small>Group</small><br><small class="controls__note">The request body sets assignments; the documented target has groupId and servicePlanId but no licence count. Requires CloudPC.ReadWrite.All.</small></td><td data-label="Admin UI"><strong>Microsoft Intune admin center</strong><br>Devices › Provision Cloud PCs › Provisioning policies › Create policy › Assignments › Select groups <a href="https://learn.microsoft.com/windows-365/enterprise/create-provisioning-policy" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>Microsoft Graph</strong><br><code>POST /beta/deviceManagement/virtualEndpoint/provisioningPolicies/{id}/assign</code> <a href="https://learn.microsoft.com/graph/api/cloudpcprovisioningpolicy-assign?view=graph-rest-beta" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Alerting when the Windows 365 Flex maximum concurrency threshold is reached</strong><br><small>Tenant</small><br><small class="controls__note">Conditions, Settings and Notifications are edited on the System rule page. The request body sets enabled. To see alerts: Windows 365 Enterprise and the Intune Administrator or Windows 365 Administrator role.</small></td><td data-label="Admin UI"><strong>Microsoft Intune admin center</strong><br>Tenant administration › Cloud PC Alerts › Alert rules › rule <a href="https://learn.microsoft.com/windows-365/enterprise/alerts" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>Microsoft Graph</strong><br><code>PATCH /beta/deviceManagement/monitoring/alertRules/{alertRuleId}</code> <a href="https://learn.microsoft.com/graph/api/devicemanagement-alertrule-update?view=graph-rest-beta" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Monitoring concurrent connections against the limit, by Cloud PC size and group assignment</strong><br><small>Tenant</small><br><small class="controls__note">Read-only. The report needs the SharedUseLicenseUsageReport and SharedUseServicePlans permissions.</small></td><td data-label="Admin UI"><strong>Microsoft Intune admin center</strong><br>Reports › Cloud PC overview › Connected Windows 365 Flex Cloud PCs (preview) › Cloud PC size <a href="https://learn.microsoft.com/windows-365/enterprise/report-connected-windows-365-flex-cloud-pcs" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>Microsoft Graph</strong><br><code>POST /beta/deviceManagement/virtualEndpoint/reports/getFrontlineReport</code> <a href="https://learn.microsoft.com/graph/api/cloudpcreports-getfrontlinereport?view=graph-rest-beta" rel="noopener" class="controls__docs">Learn</a></td></tr>
@@ -229,8 +233,9 @@ cost: Low. It works within the Windows 365 Flex licences a Dedicated-mode policy
 impact: Low. Endpoint administrators configure it; Flex users notice only if their group's share is set too low and they cannot connect at peak times.
 -->
 
-<!-- verifier-findings (2026-12-04, held; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-04, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] controls[0].ui / admin-path: The printed reservation route includes the wizard choices needed to reach the Dedicated-mode Number of licenses control. | Found: Choose Experience type: ... Access only apps which run on a Cloud PC: Users connect to Cloud Apps. This option is only available for Windows 365 Flex in Shared mode. | Fix: Replace the reservation path in front matter and the rendered table with 'Devices > Provision Cloud PCs > Provisioning policies > Create policy > General > Experience type > Access a full Cloud PC desktop > License type > Windows 365 Flex > Windows 365 Flex type > Dedicated > Assignments > Select groups > Select one > Available sizes > Assignment > Number of licenses'. The cited create-provisioning-policy page places Experience type before License type; its apps-only choice permits Shared mode only. The existing note mentions the desktop experience, but the route must include this deciding choice. | Source: https://learn.microsoft.com/windows-365/enterprise/create-provisioning-policy
+These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
+- [supported, minor] controls[0].ui; Governance controls table / admin-path: The reservation is reached through Create policy, the full-desktop Flex Dedicated choices, and Assignments > Assignment > Number of licenses, with group and size selection given in the note. | Found: On the **General** page, enter a **Name** and **Description** (optional) for the new policy. Choose **Experience type:** Access a full Cloud PC desktop | Fix: Insert 'General' immediately after 'Create policy' in controls[0].ui.path and its rendered table path. Keep the existing note describing Select groups and Select one > Available sizes; those choices and the remaining reservation labels are documented at https://learn.microsoft.com/windows-365/enterprise/create-provisioning-policy. | Source: https://learn.microsoft.com/windows-365/enterprise/create-provisioning-policy
+- [supported, minor] controls[2].ui; controls[2].note; Governance controls table / admin-path: Tenant administration > Cloud PC Alerts > Alert rules > rule reaches the System rule page, where Conditions, Settings and Notifications configure the alert. | Found: Select a rule from the list. 3. On the **System rule** page, make any changes that you want in the **Conditions**, **Settings**, and **Notifications** sections. | Fix: For the alert on/off control, complete controls[2].ui.path and the rendered path as 'Tenant administration > Cloud PC Alerts > Alert rules > rule > System rule > Settings'. Retain the note that Conditions and Notifications are also edited on that page, as documented at https://learn.microsoft.com/windows-365/enterprise/alerts. | Source: https://learn.microsoft.com/windows-365/enterprise/alerts
 -->

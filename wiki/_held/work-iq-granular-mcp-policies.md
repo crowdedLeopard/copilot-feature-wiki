@@ -117,19 +117,23 @@ changes:
     note: "Preview target moved to January CY2027 and general availability to February CY2027; added the Tools registry block and Entra client-assignment controls with their Graph calls."
   - date: "2026-12-04"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 0 of 69 statements contradicted, 2 unconfirmed; taken offline until corrected"
-version: 4
+  - date: "2026-12-04"
+    note: "Removed the unsupported statement about earlier preview and general availability targets; the current January CY2027 preview and February CY2027 general availability targets are unchanged."
+  - date: "2026-12-04"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 2 of 70 statements contradicted, 0 unconfirmed; taken offline until corrected"
+version: 5
 verification:
   status: "held"
   date: "2026-12-04"
-  version: 4
+  version: 5
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 69
-  confirmed: 67
-  unconfirmed: 2
-  contradicted: 0
-  attempts: 1
-  hash: "d712c756dc3c8ce5eca6ff28bba4aed3"
+  claims: 70
+  confirmed: 68
+  unconfirmed: 0
+  contradicted: 2
+  attempts: 2
+  hash: "46c0c1b7d12ec5bf89d2b0956f0a138b"
 ---
 
 ## What's changing
@@ -140,7 +144,7 @@ What Learn documents today is the policy layer for Work IQ MCP: a request-time l
 
 The same page says that by default mutation operations (create, update, delete and actions that modify data, such as sending email) aren't allowed, and that administrators can enable supported mutation scenarios through tenant policy in the Microsoft 365 admin center.
 
-The roadmap status is In development, with the preview targeted for January CY2027 and general availability for February CY2027. Both targets have moved since this page was first written (previously November CY2026 and January CY2027). The record lists Worldwide (Standard Multi-Tenant) as the cloud and Developer as the platform.
+The roadmap status is In development, with the preview targeted for January CY2027 and general availability for February CY2027. The record lists Worldwide (Standard Multi-Tenant) as the cloud and Developer as the platform.
 
 ## Why it matters
 
@@ -241,9 +245,11 @@ impact: Medium. Administrators configure it, but developers and owners of agents
 <!-- verifier-findings (2026-12-04, held; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, blocker] What's changing: previous preview target / date: The preview target was previously November CY2026. | Found: Searched: Learn for '"570671" "November" "January"'; opened the cited Microsoft roadmap URL and read the supplied record. Neither supplies previous targets; no historical record was found under raw/roadmap for this id. | Fix: Remove 'Both targets have moved since this page was first written (previously November CY2026 and January CY2027).' Keep the preceding sentence giving the current targets.
-- [unsupported, blocker] What's changing: previous general availability target / date: The general availability target was previously January CY2027. | Found: Searched: Learn for '"570671" "November" "January"'; opened the cited Microsoft roadmap URL and read the supplied record. These sources do not state a previous January CY2027 general availability target. | Fix: Remove 'Both targets have moved since this page was first written (previously November CY2026 and January CY2027).' Keep the preceding sentence giving the current targets.
+- [contradicted, blocker] Why it matters: first sentence / absence: Every documented lever over Work IQ MCP is coarse and consists of the tenant policy switch, server block and client assignment. | Found: Your agent or application needs either WorkIQ.Read or WorkIQ.Act in its access token to access the SharePoint Tools. Request the scope that matches your scenario. ... A read-only token doesn't expose paths for actions that change data. | Fix: Replace the first sentence of Why it matters with: 'The tenant-level policy switch, Tools registry server block and Entra client-app assignment are three documented controls over Work IQ MCP.' Removing 'Every' and the exhaustive framing avoids denying the documented read/read-write permission distinction. | Source: https://learn.microsoft.com/microsoft-365/copilot/extensibility/work-iq/sharepoint-iq
+- [contradicted, blocker] Why it matters: second sentence / absence: There is no documented Work IQ setting to keep one platform read-only while another has write access such as sending mail. | Found: WorkIQ.Read ... Allows the app to use WorkIQ to read Microsoft 365 data that the signed-in user can access. ... WorkIQ.Act ... Allows the app to use WorkIQ to read and make changes to Microsoft 365 data that the signed-in user can access. | Fix: Replace the second sentence of Why it matters with: 'The initial tenant policy control surface does not include per-app or scenario-specific policy templates.' This is the narrower gap stated at https://learn.microsoft.com/microsoft-365/copilot/extensibility/work-iq/mcp/policy-governance-mcp and does not deny the separate read and read/write OAuth permissions. | Source: https://learn.microsoft.com/microsoft-365/copilot/extensibility/work-iq/permissions
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] What's changing: mutation default; Risk assessment: Autonomy & actions / default: The Work IQ MCP policy page says mutation operations are not allowed by default. | Found: By default, mutation operations aren't allowed for safety. | Fix: After the mutation-default statement add: 'The Copilot Studio Work IQ page instead says write operations are on by default, subject to organizational permissions and policies; check the behaviour in the client you use.' Cite https://learn.microsoft.com/microsoft-copilot-studio/agents-experience/add-work-iq, which states 'Write operations are on by default. Your organization's permissions and policies still apply.' | Source: https://learn.microsoft.com/microsoft-365/copilot/extensibility/work-iq/mcp/policy-governance-mcp
-- [supported, minor] controls[1].api; Governance controls: second row / command: POST /beta/copilot/admin/catalog/packages/{id}/block blocks a catalog package. | Found: Block a Copilot package to prevent its usage. POST https://graph.microsoft.com/beta/copilot/admin/catalog/packages/{id}/block | Fix: Append to controls[1].note: 'The block API is beta, subject to change, and not supported for production applications.' The cited reference states this qualification. | Source: https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/package/copilotpackage-block
+- [supported, minor] What's changing: MCP definition / behaviour: MCP means Model Context Protocol and is the protocol through which agents use the tools. | Found: The Work IQ MCP server exposes Microsoft 365 intelligence capabilities and connected enterprise sources to AI agents through the Model Context Protocol (MCP). | Fix: Add https://learn.microsoft.com/microsoft-365/copilot/extensibility/work-iq/mcp/overview to sources for the MCP definition. | Source: https://learn.microsoft.com/microsoft-365/copilot/extensibility/work-iq/mcp/overview
+- [supported, minor] What's changing; Risk assessment: Autonomy & actions / default: The Work IQ MCP policy page says mutation operations are not allowed by default. | Found: By default, mutation operations aren't allowed for safety. | Fix: After the mutation-default sentence, add: 'The Copilot Studio Microsoft Copilot experience page instead says write operations are on by default, subject to organizational permissions and policies.' Cite https://learn.microsoft.com/microsoft-copilot-studio/agents-experience/add-work-iq, which states 'Write operations are on by default. Your organization's permissions and policies still apply.' Keep the existing attribution to the MCP policy page rather than treating the two experiences as interchangeable. | Source: https://learn.microsoft.com/microsoft-365/copilot/extensibility/work-iq/mcp/policy-governance-mcp
+- [supported, minor] controls[0].ui; Governance guidance: Before rollout / admin-path: The Work IQ MCP tenant policy is reached in Microsoft 365 admin center through Agents > Tools > Work IQ MCP > Policy. | Found: In the left navigation, select Agents > Tools. ... In the tools registry, select Work IQ MCP. ... select the Policy tab when it's available. ... Review the current policy state, then turn policy on or off for the tenant as needed. | Fix: Keep the path, which correctly reaches the Policy tab, and append to controls[0].note: 'On the Policy tab, review the current policy state and turn policy on or off for the tenant.' This supplies the remaining documented action without inventing a setting label. | Source: https://learn.microsoft.com/microsoft-365/copilot/extensibility/work-iq/mcp/policy-governance-mcp
+- [supported, minor] controls[1].api / command: POST /beta/copilot/admin/catalog/packages/{id}/block blocks a package to prevent its use. | Found: Block a Copilot package to prevent its usage. ... POST https://graph.microsoft.com/beta/copilot/admin/catalog/packages/{id}/block | Fix: Append to controls[1].note: 'The Package Management block API is beta; Microsoft does not support beta APIs in production applications.' The cited reference explicitly states this limitation. | Source: https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/package/copilotpackage-block
 -->

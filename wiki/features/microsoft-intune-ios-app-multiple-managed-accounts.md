@@ -106,15 +106,17 @@ changes:
     note: "Corrected two statements: the Autonomy & actions bullet now says what the feature enables, and 'No meter applies' now says Microsoft documents no feature-specific meter."
   - date: "2026-12-02"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 53 statements not yet confirmed"
+  - date: "2026-12-04"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 57 statements not yet confirmed"
 version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-02"
+  date: "2026-12-04"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 53
-  confirmed: 53
+  claims: 57
+  confirmed: 57
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -211,10 +213,10 @@ cost: Low. It works under the Intune licence that app protection policies alread
 impact: Medium. Users with more than one work account (consultants, staff in mergers, shared mailbox users) notice it first; Outlook for iOS users with mixed views also see stricter copy, paste and screenshot blocks.
 -->
 
-<!-- verifier-findings (2026-12-02, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-04, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[1].ui / admin-path: Apps > Configuration > Create > Managed devices > Basics > Platform > Targeted app > Settings > Configuration settings format > Use configuration designer reaches the single-account configuration. | Found: Select Apps > Configuration > Create > Managed devices. ... For Platform, select iOS/iPadOS. ... Use configuration designer | Fix: Replace the path with 'Apps > Configuration > Create > Managed devices > Basics > Platform > iOS/iPadOS > Targeted app > Select app > Settings > Configuration settings format > Use configuration designer'. Keep the note specifying IntuneMAMAllowedAccountsOnly = Enabled. | Source: https://learn.microsoft.com/intune/app-management/configuration/configure-managed-ios
-- [supported, minor] controls[2].ui / admin-path: The printed Apps > Protection > Create Policy > iOS/iPadOS > Basics > Apps > Select public apps > Data Protection route reaches app protection configuration. | Found: On the Apps page, click Select public apps, then find and select the Microsoft Teams apps. Click Next. ... On the Data Protection page, find the Org data notifications setting | Fix: Complete the path as 'Apps > Protection > Create policy > iOS/iPadOS > Basics > Apps > Target policy to > Selected apps > Select public apps > Data protection > Access requirements > Conditional launch'. Add https://learn.microsoft.com/intune/app-management/protection/create-policy to sources and use it for this UI docs link. That page specifies Selected apps before Select public apps, unlike the cited Teams procedure, and documents Data protection for transfer rules, Access requirements for PIN and Conditional launch for sign-in security requirements. | Source: https://learn.microsoft.com/intune/app-management/configuration/configure-teams-mobile
-- [supported, minor] controls[2].api / command: POST /v1.0/deviceAppManagement/iosManagedAppProtections can create the PIN, conditional launch and data transfer configuration. | Found: POST https://graph.microsoft.com/v1.0/deviceAppManagement/iosManagedAppProtections pinRequired ... Indicates whether an app-level pin is required. minimumRequiredOsVersion ... Versions less than the specified version will block the managed app from accessing company data. | Fix: Append to controls[2].note: 'The request body sets pinRequired and minimumPinLength for PIN requirements, minimumRequiredOsVersion for an OS-based launch requirement, and allowedInboundDataTransferSources, allowedOutboundDataTransferDestinations and allowedOutboundClipboardSharingLevel for data transfer restrictions.' | Source: https://learn.microsoft.com/graph/api/intune-mam-iosmanagedappprotection-create?view=graph-rest-1.0
+- [supported, minor] controls[1].ui; Governance controls table / admin-path: Apps > Configuration > Create > Managed devices > Basics > Platform > Targeted app > Settings > Configuration settings format > Use configuration designer reaches the account restriction configuration. | Found: Select Apps > Configuration > Create > Managed devices. ... For Platform, select iOS/iPadOS. ... Next to Targeted app, select Select app. ... Use configuration designer | Fix: Complete the path as 'Apps > Configuration > Create > Managed devices > Basics > Platform > iOS/iPadOS > Targeted app > Select app > Settings > Configuration settings format > Use configuration designer'. Retain the note specifying IntuneMAMAllowedAccountsOnly = Enabled. | Source: https://learn.microsoft.com/intune/app-management/configuration/configure-managed-ios
+- [supported, minor] controls[2].ui; Governance controls table / admin-path: Apps > Protection > Create Policy > iOS/iPadOS > Basics > Apps > Select public apps > Data Protection reaches the app protection configuration. | Found: On the Apps page, click Select public apps, then find and select the Microsoft Teams apps. Click Next. ... On the Data Protection page, find the Org data notifications setting | Fix: Use 'Apps > Protection > Create policy > iOS/iPadOS > Basics > Apps > Target policy to > Selected apps > Select public apps > Data protection > Access requirements > Conditional launch'. Set the UI docs link to https://learn.microsoft.com/intune/app-management/protection/create-policy and add it to sources. That page specifies Selected apps before Select public apps and documents the PIN and launch pages beyond Data protection, whereas the cited Teams procedure omits that selection. | Source: https://learn.microsoft.com/intune/app-management/configuration/configure-teams-mobile
+- [supported, minor] controls[2].api and controls[2].note; Governance controls table / command: POST /v1.0/deviceAppManagement/iosManagedAppProtections can set PIN, conditional launch and data transfer restrictions. | Found: POST https://graph.microsoft.com/v1.0/deviceAppManagement/iosManagedAppProtections ... pinRequired ... minimumPinLength ... minimumRequiredOsVersion ... allowedInboundDataTransferSources ... allowedOutboundDataTransferDestinations ... allowedOutboundClipboardSharingLevel | Fix: Append to controls[2].note: 'The request body sets pinRequired and minimumPinLength for PIN requirements, minimumRequiredOsVersion for an OS-based launch requirement, and allowedInboundDataTransferSources, allowedOutboundDataTransferDestinations and allowedOutboundClipboardSharingLevel for data transfer restrictions.' | Source: https://learn.microsoft.com/graph/api/intune-mam-iosmanagedappprotection-create?view=graph-rest-1.0
 -->

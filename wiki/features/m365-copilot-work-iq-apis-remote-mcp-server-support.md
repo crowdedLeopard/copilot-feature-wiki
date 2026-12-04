@@ -122,15 +122,17 @@ changes:
     note: "Corrected the WorkIQAgent.Ask scope wording, qualified the cohort-stopping step with the default-policy caveat and extended the spending policy path to the Configuration tab."
   - date: "2026-11-24"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 85 statements not yet confirmed"
+  - date: "2026-12-04"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 95 statements not yet confirmed"
 version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-11-24"
+  date: "2026-12-04"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 85
-  confirmed: 84
+  claims: 95
+  confirmed: 94
   unconfirmed: 0
   contradicted: 1
   attempts: 0
@@ -234,11 +236,11 @@ cost: Variable. Work IQ API use is metered in Copilot Credits and managed throug
 impact: Low. The roadmap lists the Developer platform, so developers, makers and administrators notice it; end users meet it only through apps that call the server.
 -->
 
-<!-- verifier-findings (2026-11-24, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-04, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[1].ui; Governance guidance; Open questions / admin-path: Microsoft 365 admin center > Agents > Tools > Work IQ MCP > Policy reaches the tenant policy on/off setting. | Found: select Agents > Tools. ... select Work IQ MCP. ... select the Policy tab when it's available. ... Review the current policy state, then turn policy on or off for the tenant as needed. | Fix: Extend controls[1].ui.path and the rendered path to 'Agents > Tools > Work IQ MCP > Policy > policy on/off'; the cited page describes the final toggle without naming a more specific label. | Source: https://learn.microsoft.com/microsoft-365/copilot/extensibility/work-iq/mcp/policy-governance-mcp
-- [supported, minor] controls[2].ui; Cost and licensing / admin-path: Copilot > Cost Management > Configuration > spending policy reaches the spending-policy settings fly-out in Microsoft 365 admin center. | Found: go to Copilot > Cost Management. ... Select the Configuration tab. ... Select the spending policy you want to edit. ... This includes: ... Billing method ... Spending limits | Fix: Extend controls[2].ui.path and its rendered path to 'Copilot > Cost Management > Configuration > spending policy > Spending limits or Billing method', matching the two settings already named in the note. | Source: https://learn.microsoft.com/copilot/implement/usage-based-billing-manage-copilot-credits#edit-spending-policy
-- [supported, minor] Why it matters / behaviour: Work IQ integrations include coding assistants, Copilot Studio agents and Foundry agents. | Found: Work IQ is generally available in Microsoft Copilot Studio and is added by default to every new agent that uses the Microsoft Copilot harness. | Fix: Add https://learn.microsoft.com/microsoft-copilot-studio/agents-experience/add-work-iq to sources for the Copilot Studio integration; the existing GitHub Copilot CLI and Foundry sources support the other named clients. | Source: https://learn.microsoft.com/microsoft-copilot-studio/agents-experience/add-work-iq
-- [contradicted, minor] Governance guidance; Governance controls / consistency: The checklist tells administrators to grant client-app consent, but the controls table has no consent row. | Found: Grant admin consent only to named client applications ... Admin consent for the Work IQ permissions is a separate step that is not a row here. | Fix: The Before rollout consent-review step and At rollout 'Grant admin consent only to named client applications' step have no corresponding row in the controls table.
+- [supported, minor] controls[1].ui; Governance guidance; Governance controls / admin-path: Microsoft 365 admin center > Agents > Tools > Work IQ MCP > Policy reaches the tenant-policy control page. | Found: select Agents > Tools. ... select Work IQ MCP. ... select the Policy tab when it's available. ... Review the current policy state, then turn policy on or off for the tenant as needed. | Fix: Extend controls[1].ui.path and the rendered path to 'Agents > Tools > Work IQ MCP > Policy > policy on/off'. The cited page describes the final on/off control without giving a more specific label. | Source: https://learn.microsoft.com/microsoft-365/copilot/extensibility/work-iq/mcp/policy-governance-mcp
+- [supported, minor] controls[2].ui and note; Cost and licensing; Governance controls / admin-path: Microsoft 365 admin center > Copilot > Cost Management > Configuration > spending policy reaches the policy details fly-out. | Found: go to Copilot > Cost Management. ... Select the Configuration tab. ... Select the spending policy you want to edit. ... The spending policy details fly-out opens ... Billing method ... Spending limits | Fix: Extend controls[2].ui.path and the rendered path to 'Copilot > Cost Management > Configuration > spending policy > Spending limits or Billing method', retaining the existing note explaining the two settings. | Source: https://learn.microsoft.com/copilot/implement/usage-based-billing-manage-copilot-credits#edit-spending-policy
+- [supported, minor] Why it matters / behaviour: Copilot Studio agents can use Work IQ MCP tools. | Found: agents can reason and take action—using Work IQ MCP tools—while the Agent 365 control plane ensures those actions remain observable, governed, and compliant. | Fix: Add https://learn.microsoft.com/microsoft-copilot-studio/agents-experience/add-work-iq to sources for the Copilot Studio integration already mentioned in Why it matters. | Source: https://learn.microsoft.com/microsoft-copilot-studio/agents-experience/add-work-iq
+- [contradicted, minor] Governance guidance: Before rollout and At rollout; Governance controls / consistency: The governance checklist's client-application admin-consent step has a corresponding controls-table row. | Found: Grant admin consent only to named client applications ... Admin consent for the Work IQ permissions is a separate step that is not a row here. | Fix: The Before rollout step about who may grant admin consent and the At rollout step 'Grant admin consent only to named client applications' have no corresponding controls-table row. Record this checklist/table gap; do not add a control row as part of this correction.
 -->

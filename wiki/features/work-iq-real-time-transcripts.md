@@ -104,7 +104,7 @@ controls:
     scope: "group"
     ui:
       surface: "Microsoft 365 admin center"
-      path: "Copilot > Cost Management > Configuration > + Add spending policy > Set limits and alerts"
+      path: "Copilot > Cost Management > Configuration > + Add spending policy > Define the policy scope > Identity > Select agents and services > Work IQ API for custom apps and agents > Set limits and alerts"
       docs: "https://learn.microsoft.com/copilot/implement/usage-based-billing-manage-copilot-credits"
     api:
       kind: "graph"
@@ -153,19 +153,23 @@ changes:
     note: "Preview target moved to December CY2026; action now review since WorkIQ access took effect on 14 November and stays off by default; added Work IQ MCP policy and spending-policy controls and corrected the transcription path."
   - date: "2026-12-04"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 78 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 6
+  - date: "2026-12-04"
+    note: "Corrected the spending-policy path to include the Identity scope and the Work IQ API for custom apps and agents service selection before Set limits and alerts."
+  - date: "2026-12-04"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 74 statements not yet confirmed"
+version: 7
 verification:
-  status: "held"
+  status: "verified-with-gaps"
   date: "2026-12-04"
-  version: 6
+  version: 7
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 78
-  confirmed: 77
+  claims: 74
+  confirmed: 73
   unconfirmed: 0
   contradicted: 1
-  attempts: 1
-  hash: "51dc08427071d84a079fbb9c505fd4c0"
+  attempts: 0
+  hash: "38eec9f9b07ea0ad9d201a626e124dcf"
 ---
 
 ## What's changing
@@ -246,7 +250,7 @@ If nobody acts, nothing flows: WorkIQ access is off by default and Work IQ reque
 <tr><td data-label="Control"><strong>Whether apps and agents can receive real-time meeting transcripts through Work IQ</strong><br><small>Tenant</small><br><small class="controls__note">Off by default. The organiser's organisation's setting applies. The parameter needs the latest Teams PowerShell module.</small></td><td data-label="Admin UI"><strong>Teams admin center</strong><br>Meetings › Meeting settings › Transcript API access › WorkIQ access <a href="https://learn.microsoft.com/microsoftteams/meeting-transcript-api-access#manage-work-iq-access-to-real-time-transcripts" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-CsTeamsMeetingConfiguration -Identity Global -EnableWorkIQTranscriptAccess $true</code> <a href="https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmeetingconfiguration" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Which apps hold admin consent for the Work IQ delegated permission</strong><br><small>App</small><br><small class="controls__note">The permission is WorkIQAgent.Ask. The request body sets clientId, consentType, resourceId and scope. Programmatic grants are not subject to review or confirmation and take effect immediately.</small></td><td data-label="Admin UI"><strong>Microsoft Entra admin center</strong><br>Entra ID › App registrations › All applications › app › Manage › API permissions › Grant admin consent <a href="https://learn.microsoft.com/entra/identity/enterprise-apps/grant-admin-consent#grant-admin-consent-in-app-registrations-pane" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>Microsoft Graph</strong><br><code>POST https://graph.microsoft.com/v1.0/oauth2PermissionGrants</code> <a href="https://learn.microsoft.com/entra/identity/enterprise-apps/grant-admin-consent" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Work IQ MCP policy on or off for the tenant</strong><br><small>Tenant</small><br><small class="controls__note">Transcript subscriptions use the create_entity, do_action and delete_entity tools, which the policy must allow. Changes can take up to 24 hours.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Agents › Tools › Work IQ MCP › Policy <a href="https://learn.microsoft.com/microsoft-365/copilot/extensibility/work-iq/mcp/policy-governance-mcp" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
-<tr><td data-label="Control"><strong>Monthly Copilot Credit limits for users of Work IQ API</strong><br><small>Group</small><br><small class="controls__note">Select Work IQ API for custom apps and agents in the policy's services. The request body sets periodLimit and perUserLimit.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Copilot › Cost Management › Configuration › + Add spending policy › Set limits and alerts <a href="https://learn.microsoft.com/copilot/implement/usage-based-billing-manage-copilot-credits" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>Microsoft Graph</strong><br><code>PATCH /beta/copilot/costManagement/spendingPolicies/{id}</code> <a href="https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/cost-management/spendingpolicy-update" rel="noopener" class="controls__docs">Learn</a></td></tr>
+<tr><td data-label="Control"><strong>Monthly Copilot Credit limits for users of Work IQ API</strong><br><small>Group</small><br><small class="controls__note">Select Work IQ API for custom apps and agents in the policy's services. The request body sets periodLimit and perUserLimit.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Copilot › Cost Management › Configuration › + Add spending policy › Define the policy scope › Identity › Select agents and services › Work IQ API for custom apps and agents › Set limits and alerts <a href="https://learn.microsoft.com/copilot/implement/usage-based-billing-manage-copilot-credits" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>Microsoft Graph</strong><br><code>PATCH /beta/copilot/costManagement/spendingPolicies/{id}</code> <a href="https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/cost-management/spendingpolicy-update" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Whether organisers and users can transcribe meetings</strong><br><small>User</small><br><small class="controls__note">Work IQ does not start transcription; an app receives a transcript only while transcription is running.</small></td><td data-label="Admin UI"><strong>Teams admin center</strong><br>Meetings › Meeting policies › policy › Transcription <a href="https://learn.microsoft.com/microsoftteams/meeting-transcription-captions" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-CsTeamsMeetingPolicy -Identity &lt;policy name&gt; -AllowTranscription $true</code> <a href="https://learn.microsoft.com/microsoftteams/meeting-transcription-captions" rel="noopener" class="controls__docs">Learn</a></td></tr>
 </tbody>
 </table>
@@ -266,8 +270,9 @@ cost: Variable. Work IQ API usage is billed in Copilot Credits through usage-bas
 impact: Low. Until an admin enables it nobody notices; afterwards it reaches the users of the specific apps the organisation consents to and the transcribed meetings they join.
 -->
 
-<!-- verifier-findings (2026-12-04, held; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-04, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] controls[3].ui; Governance controls table / admin-path: The identity-based limit-setting path is Copilot > Cost Management > Configuration > + Add spending policy > Set limits and alerts. | Found: Define the policy scope Select agents and services Set limits and alerts Select a billing method Review and add the policy Create and name the policy and then choose Identity as the scope. | Fix: Replace controls[3].ui.path and the corresponding table path with 'Copilot > Cost Management > Configuration > + Add spending policy > Define the policy scope > Identity > Select agents and services > Work IQ API for custom apps and agents > Set limits and alerts'. The cited workflow requires the Identity choice and service selection before limits; the Work IQ service label is confirmed at https://learn.microsoft.com/microsoft-365/copilot/extensibility/work-iq/claude. | Source: https://learn.microsoft.com/copilot/implement/usage-based-billing-manage-copilot-credits
+These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
+- [supported, minor] controls[3].api; controls[3].note / command: PATCH /beta/copilot/costManagement/spendingPolicies/{id} updates spending limits through periodLimit and perUserLimit. | Found: APIs under the /beta version are subject to change. Use of these APIs in production applications is not supported. The following properties can be updated: displayName, periodLimit, perUserLimit, and billingMethods. | Fix: Append to controls[3].note: 'This Microsoft Graph API is beta, is subject to change, and is not supported for production applications.' | Source: https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/cost-management/spendingpolicy-update
+- [contradicted, minor] Governance guidance: After rollout / consistency: The consumption-monitoring checklist step has no corresponding controls-table row. | Found: Checklist: 'Review Work IQ API consumption by service, policy and user in Copilot > Cost management.' The five controls rows cover transcript access, app consent, MCP policy, spending limits and transcription, not consumption monitoring. | Fix: Remove the checklist bullet 'Review Work IQ API consumption by service, policy and user in Copilot > Cost management.' It names a monitoring control that has no table row.
 -->

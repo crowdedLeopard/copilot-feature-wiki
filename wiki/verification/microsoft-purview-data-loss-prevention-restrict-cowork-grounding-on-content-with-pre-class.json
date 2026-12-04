@@ -1,0 +1,851 @@
+{
+  "slug": "microsoft-purview-data-loss-prevention-restrict-cowork-grounding-on-content-with-pre-class",
+  "roadmapId": 582559,
+  "title": "Microsoft Purview DLP: keep Cowork from grounding on content that matches sensitive information types",
+  "status": "held",
+  "date": "2026-12-04",
+  "version": 1,
+  "model": "gpt-6.1-sol",
+  "engine": "copilot",
+  "attempts": 1,
+  "standard": "8d9ea11d6387",
+  "writerStandard": "09a7e0bf2292",
+  "verifierVerdict": "hold",
+  "notes": [],
+  "hold": {
+    "reason": "failed",
+    "since": "2026-12-04",
+    "reasons": [
+      "1 blocking finding (claim 21)"
+    ]
+  },
+  "counts": {
+    "claims": 65,
+    "confirmed": 62,
+    "unconfirmed": 2,
+    "contradicted": 1,
+    "blocker": 1,
+    "major": 1,
+    "minor": 2
+  },
+  "summary": "The roadmap description, existing controls and published licensing are supported. However, Microsoft has not stated that existing policies will remain unchanged or that this condition enforces nothing until an administrator adds it, so the briefing's opt-in default is not established.",
+  "claims": [
+    {
+      "n": 1,
+      "where": "front matter: status; What's changing",
+      "type": "record",
+      "claim": "The roadmap status is In development.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"status\": \"In development\", \"statusKey\": \"in-development\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 2,
+      "where": "summary; front matter: targetDate; What's changing; controls[1].note",
+      "type": "record",
+      "claim": "General availability is targeted for January CY2027.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"targetDate\": \"January CY2027\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 3,
+      "where": "front matter: previewDate; What's changing",
+      "type": "record",
+      "claim": "Preview is targeted for January CY2027.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"previewDate\": \"January CY2027\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 4,
+      "where": "front matter: releasePhase; What's changing",
+      "type": "record",
+      "claim": "The roadmap lists General Availability and Preview release phases.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"releasePhase\": [\"General Availability\", \"Preview\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 5,
+      "where": "front matter: clouds; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap lists Worldwide (Standard Multi-Tenant).",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 6,
+      "where": "front matter: platforms; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap lists Web as the platform.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"platforms\": [\"Web\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 7,
+      "where": "title; front matter: products; What's changing",
+      "type": "record",
+      "claim": "This is a Microsoft Purview Data Loss Prevention change for Cowork.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Microsoft Purview: Data Loss Prevention - Restrict Cowork grounding on content with pre-classified sensitive info types",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 8,
+      "where": "What's changing",
+      "type": "record",
+      "claim": "The roadmap describes adding Content contains sensitive information types to a Copilot & Cowork DLP policy.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Admins can add the \"Content contains sensitive information types\" condition to a Copilot & Cowork DLP policy",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 9,
+      "where": "What's changing",
+      "type": "record",
+      "claim": "The roadmap names the action Restrict Copilot from processing content.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "choose the \"Restrict Copilot from processing content\" action.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 10,
+      "where": "title; summary; What's changing; Scope: Content; controls[1].governs",
+      "type": "record",
+      "claim": "The planned condition excludes files and emails already classified with matching SITs from Cowork grounding.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Content that has already been classified with matching SITs is excluded from Cowork grounding",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 11,
+      "where": "summary; What's changing; Why it matters; controls[1].governs",
+      "type": "record",
+      "claim": "The planned exclusion also covers matching content without a sensitivity label.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "even when it is not labeled.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 12,
+      "where": "What's changing; Risk assessment: Data exposure",
+      "type": "record",
+      "claim": "The condition does not change the user's access to the underlying content.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "This does not change the user's access to the content",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 13,
+      "where": "What's changing; Risk assessment: Data exposure",
+      "type": "record",
+      "claim": "The condition does not change content discoverability in search.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "or its discoverability in search.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 14,
+      "where": "What's changing; Open questions",
+      "type": "record",
+      "claim": "The roadmap says the condition can be combined with existing sensitivity label conditions.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "The condition can be combined with existing sensitivity label conditions.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 15,
+      "where": "What's changing: SIT definition",
+      "type": "behaviour",
+      "claim": "SITs are pattern-based classifiers used to recognize sensitive information such as card and passport numbers.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/sit-sensitive-information-type-learn-about",
+      "quote": "Sensitive information types (SITs) are pattern-based classifiers. They detect sensitive information like social security, credit card, or bank account numbers",
+      "severity": "minor",
+      "fix": "Add https://learn.microsoft.com/purview/sit-sensitive-information-type-learn-about to sources for the pattern-based-classifier definition; the cited Copilot DLP page supplies the card and passport examples."
+    },
+    {
+      "n": 16,
+      "where": "What's changing; controls[1].note",
+      "type": "behaviour",
+      "claim": "The current location documentation describes SIT detection against directly entered prompt text.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about",
+      "quote": "Detects when the text entered directly into a Copilot or Cowork prompt contains chosen sensitive information types.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 17,
+      "where": "What's changing; Why it matters; controls[2].note; Governance controls",
+      "type": "applicability",
+      "claim": "The documented sensitivity-label condition excludes matching labelled files and emails from Copilot and Cowork processing.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about",
+      "quote": "Detects when a file or an email in Exchange has a chosen sensitivity label. Copilot and Cowork don't process the content of the item or use it in the response summary",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 18,
+      "where": "What's changing; Governance guidance: Before rollout; Open questions",
+      "type": "behaviour",
+      "claim": "Current documentation disallows sensitive information type and sensitivity label conditions in the same rule.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about",
+      "quote": "You can't use both content contains sensitive info types and content contains sensitivity labels conditions in the same rule.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 19,
+      "where": "What's changing; Governance guidance: Before rollout",
+      "type": "behaviour",
+      "claim": "Current documentation permits a separate rule for each condition in one policy.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about",
+      "quote": "You can create a rule for each condition in the same policy, but not in the same rule.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 20,
+      "where": "What's changing; Open questions: combining conditions",
+      "type": "absence",
+      "claim": "How the planned content SIT condition combines with label conditions is not yet documented.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: '\"Cowork\" \"sensitive information types\" \"January 1, 2025\" combined conditions classification'; opened Copilot DLP location documentation and its supported conditions table; found only the existing separate-rule requirement.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 21,
+      "where": "front matter: defaultState; summary; Why it matters; rationale: risk",
+      "type": "default",
+      "claim": "The new condition is admin-opt-in, changes no existing policies, and excludes nothing until an administrator adds it.",
+      "status": "unsupported",
+      "source": null,
+      "quote": "Searched: '\"Cowork\" \"DLP\" \"pre-classified\" \"default\"' and '\"Cowork\" \"DLP\" \"default\" content condition policy'; read roadmap, Copilot DLP location and default-policy search excerpts. None states this condition's arrival default or existing-policy treatment.",
+      "severity": "blocker",
+      "fix": "Set defaultState to \"unknown\". Replace the summary's 'Nothing changes until an admin adds it to a policy' with 'Microsoft has not stated its arrival default'. Replace Why it matters' assertions that existing policies do not change and nothing is excluded until configuration with 'Microsoft has not stated what happens on arrival; no source says existing behaviour changes.' In the risk rationale replace the opt-in assertion with 'Low. With the arrival default unstated, this assessment assumes today's behaviour continues; Microsoft has not described a change to existing policies.'"
+    },
+    {
+      "n": 22,
+      "where": "Why it matters; rationale: risk",
+      "type": "behaviour",
+      "claim": "Unlabelled regulated content stayed available for grounding to any user who could open it, and Cowork grounds on whatever each user can access.",
+      "status": "unsupported",
+      "source": null,
+      "quote": "Searched: '\"Cowork\" \"unlabeled\" \"grounding\"'; read Copilot DLP location, Cowork Purview support and Responsible AI FAQ. They establish permission requirements and particular exclusions, not universal or historical availability of every accessible item.",
+      "severity": "major",
+      "fix": "Replace the first Why it matters sentence with 'Microsoft Learn documents file and email exclusion for this location by sensitivity label; the roadmap plans to extend exclusion to pre-classified SIT matches, including unlabelled content.' Replace 'Cowork goes on grounding on whatever each user can access' and 'Cowork keeps grounding on what users can already access, as it does today' with 'Cowork remains subject to existing permissions and applicable DLP policies.'"
+    },
+    {
+      "n": 23,
+      "where": "Risk assessment: Data exposure",
+      "type": "behaviour",
+      "claim": "Copilot and Cowork operate in the initiating user's security context rather than gaining new access.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about",
+      "quote": "All Microsoft 365 Copilot prompts run in the security context of the user who initiates the prompt. This means for a user to see an item in a prompt response, they must first have the necessary permissions to access the content of the item.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 24,
+      "where": "Risk assessment: Data exposure; Open questions; Governance guidance: At rollout",
+      "type": "behaviour",
+      "claim": "Items excluded by sensitivity-label rules can still appear in citations without their contents being used.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about",
+      "quote": "Identified items still appear in the citations of the response, but Copilot and Cowork don't access or use the content of the item in the response.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 25,
+      "where": "Risk assessment: Data exposure; Open questions: citations",
+      "type": "absence",
+      "claim": "Citation behaviour for the planned SIT-matched content exclusion is not yet documented.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: '\"Cowork\" \"SIT\" \"citations\" \"classified\"'; opened Copilot DLP location and Cowork Purview support. Citation statements concern label exclusions, not pre-classified SIT exclusions.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 26,
+      "where": "Risk assessment: Data exposure",
+      "type": "behaviour",
+      "claim": "DLP cannot scan the contents of files uploaded directly into Copilot or Cowork prompts.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about",
+      "quote": "DLP can't scan the contents of files that you upload directly into prompts, so evaluation of the uploaded file for sensitive data doesn't occur. DLP only checks the text you type into the prompt itself.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 27,
+      "where": "Risk assessment: Security & identity; Scope: Users; controls: scope",
+      "type": "applicability",
+      "claim": "Policy scoping follows the prompting user, not the content owner, so a group-scoped policy applies to that group's interactions.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about",
+      "quote": "DLP policy scoping for Microsoft 365 Copilot, Copilot Chat, and Cowork is based on the user who submits the prompt, not the owner of a file or email that the experience accesses.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 28,
+      "where": "Risk assessment: Autonomy & actions",
+      "type": "record",
+      "claim": "The roadmap describes a restriction on grounding rather than an additional action Cowork takes.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Microsoft Purview Data Loss Prevention (DLP) policies for Microsoft Cowork can now use sensitive information types (SITs) to restrict Cowork from grounding responses on files and emails that contain sensitive data.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 29,
+      "where": "Risk assessment: Change & support; Governance guidance: At rollout",
+      "type": "behaviour",
+      "claim": "DLP policy updates can take up to four hours to appear in Copilot and Cowork.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about",
+      "quote": "Updates to a DLP policy can take up to four hours to reflect in the Microsoft Copilot, Copilot Chat, and Copilot Cowork experiences.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 30,
+      "where": "Cost and licensing; front matter: licensing.notes; rationale: cost",
+      "type": "licensing",
+      "claim": "DLP restricting Copilot processing of files and emails is included in Microsoft 365 E5/A5.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description",
+      "quote": "Microsoft 365 E5/A5 ... | Purview Data Loss Prevention (DLP) to restrict Copilot from processing files and emails | Not included | Not included | Not included | Included | Included |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 31,
+      "where": "Cost and licensing; front matter: licensing.notes; rationale: cost",
+      "type": "licensing",
+      "claim": "DLP restricting Copilot processing of files and emails is included in Microsoft Purview Suite/EDU/FLW.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description",
+      "quote": "Microsoft Purview Suite/EDU/FLW ... | Purview Data Loss Prevention (DLP) to restrict Copilot from processing files and emails | Not included | Not included | Not included | Included | Included |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 32,
+      "where": "Cost and licensing",
+      "type": "licensing",
+      "claim": "DLP restricting Copilot processing of files and emails is included in Microsoft Defender + Purview Suite FLW.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description",
+      "quote": "Microsoft Defender + Purview Suite FLW ... | Purview Data Loss Prevention (DLP) to restrict Copilot from processing files and emails | Not included | Not included | Not included | Included | Included |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 33,
+      "where": "Cost and licensing; front matter: licensing.notes",
+      "type": "licensing",
+      "claim": "DLP restricting Copilot processing of files and emails is included in Microsoft 365 E5/A5/F5 Information Protection and Governance.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description",
+      "quote": "Microsoft 365 E5/A5/F5 Information Protection and Governance ... | Purview Data Loss Prevention (DLP) to restrict Copilot from processing files and emails | Not included | Not included | Not included | Included | Included |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 34,
+      "where": "Cost and licensing; front matter: licensing.notes; rationale: cost",
+      "type": "licensing",
+      "claim": "DLP restricting Copilot processing of files and emails is included in Office 365 E5/A5.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description",
+      "quote": "Office 365 E5/A5 ... | Purview Data Loss Prevention (DLP) to restrict Copilot from processing files and emails | Not included | Not included | Not included | Included | Included |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 35,
+      "where": "Cost and licensing; front matter: licensing.notes; rationale: cost",
+      "type": "licensing",
+      "claim": "DLP restricting Copilot processing of files and emails is not included in Microsoft 365 Business Basic/Standard/Premium.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description",
+      "quote": "| Purview Data Loss Prevention (DLP) to restrict Copilot from processing files and emails | Not included | Not included | Not included | Included | Included |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 36,
+      "where": "Cost and licensing; front matter: licensing.notes; rationale: cost",
+      "type": "licensing",
+      "claim": "DLP restricting Copilot processing of files and emails is not included in Microsoft 365 E3/A3/A1/G3/F3/F1.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description",
+      "quote": "| Purview Data Loss Prevention (DLP) to restrict Copilot from processing files and emails | Not included | Not included | Not included | Included | Included |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 37,
+      "where": "Cost and licensing; front matter: licensing.notes; rationale: cost",
+      "type": "licensing",
+      "claim": "DLP restricting Copilot processing of files and emails is not included in Office 365 E3/E1/A3/A1/G3/G1/F3.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description",
+      "quote": "| Purview Data Loss Prevention (DLP) to restrict Copilot from processing files and emails | Not included | Not included | Not included | Included | Included |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 38,
+      "where": "front matter: licensing.model; Cost and licensing; rationale: cost",
+      "type": "licensing",
+      "claim": "The published entitlement model is inclusion in named qualifying plans, rather than a separately documented licence for this condition.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description",
+      "quote": "| Purview Data Loss Prevention (DLP) to restrict Copilot from processing files and emails | Not included | Not included | Not included | Included | Included |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 39,
+      "where": "Cost and licensing",
+      "type": "absence",
+      "claim": "No meter is documented specifically for this DLP capability as of December 2026.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: '\"Cowork\" \"DLP\" \"meter\" licensing sensitive information types'; opened Purview service description, Copilot DLP location and Cowork Purview support. The DLP for Copilot licensing table lists plan inclusion, not a meter for this restriction.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 40,
+      "where": "front matter: licensing.notes; Cost and licensing",
+      "type": "absence",
+      "claim": "Licensing specific to the planned SIT content condition is not yet published.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: '\"Cowork\" \"sensitive information types\" \"licensing\" \"content\"'; opened Purview service description and Copilot DLP location. Found the general files-and-emails entitlement, not a separate entitlement for pre-classified SIT content.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 41,
+      "where": "Scope: Content; Open questions: pre-classification",
+      "type": "absence",
+      "claim": "The classification results that qualify as pre-classified, and their update timing, are not yet documented for this condition.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: '\"Cowork\" \"sensitive information types\" \"files\" \"classified\"' and '\"Cowork\" \"sensitive information types\" \"January 1, 2025\" combined conditions classification'; opened Copilot DLP location and SIT overview search excerpts. No feature-specific classification contract appeared.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 42,
+      "where": "Scope: Content; Open questions: email date",
+      "type": "date",
+      "claim": "The documented label-based email exclusion supports emails sent on or after January 1, 2025.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about",
+      "quote": "A rule configured to protect items with sensitivity labels applies to Microsoft 365 Copilot, Copilot Chat, and Cowork and supports the following content: ... Emails sent on or after January 1, 2025.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 43,
+      "where": "Scope: Content; Open questions: email date",
+      "type": "absence",
+      "claim": "Whether that email date limit applies to the planned SIT content condition is not yet documented.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: '\"Cowork\" \"sensitive information types\" \"January 1, 2025\" combined conditions classification'; opened Copilot DLP location. Its January 1, 2025 limit is explicitly under sensitivity-label content coverage, not SIT content exclusion.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 44,
+      "where": "Scope: Roles; Governance controls",
+      "type": "role",
+      "claim": "Microsoft Entra AI Admin can create or edit policies for this location.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about",
+      "quote": "Accounts with one of the following roles or role groups can create or edit a DLP policy for the Microsoft Copilot, Copilot Chat, and Copilot Cowork location: ... Microsoft Entra AI Admin",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 45,
+      "where": "Scope: Roles; Governance controls",
+      "type": "role",
+      "claim": "Purview Data Security AI Admin can create or edit policies for this location.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about",
+      "quote": "Purview Data Security AI Admin - Role for editing Data Loss Prevention policies related to Copilot and viewing AI content in Data Security Posture Management.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 46,
+      "where": "Scope: Roles; Governance controls",
+      "type": "role",
+      "claim": "The Purview Data Security AI Admins role group can provide editing capabilities for these policies.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about",
+      "quote": "Purview Data Security AI Admins - Use this group to assign editing capabilities for Data Loss Prevention policies related to Copilot and viewing AI content in Data Security Posture Management.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 47,
+      "where": "Scope: Roles; Governance controls",
+      "type": "role",
+      "claim": "Purview Compliance Administrator can create or edit policies for this location.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about",
+      "quote": "Accounts with one of the following roles or role groups can create or edit a DLP policy for the Microsoft Copilot, Copilot Chat, and Copilot Cowork location: ... Purview Compliance Administrator",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 48,
+      "where": "Scope: Roles; Governance controls",
+      "type": "role",
+      "claim": "Purview Compliance Data Administrator can create or edit policies for this location.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about",
+      "quote": "Accounts with one of the following roles or role groups can create or edit a DLP policy for the Microsoft Copilot, Copilot Chat, and Copilot Cowork location: ... Purview Compliance Data Administrator",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 49,
+      "where": "Scope: Roles; Governance controls",
+      "type": "role",
+      "claim": "Purview Information Protection can create or edit policies for this location.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about",
+      "quote": "Accounts with one of the following roles or role groups can create or edit a DLP policy for the Microsoft Copilot, Copilot Chat, and Copilot Cowork location: ... Purview Information Protection",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 50,
+      "where": "Scope: Roles; Governance controls",
+      "type": "role",
+      "claim": "Purview Information Protection Admin can create or edit policies for this location.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about",
+      "quote": "Accounts with one of the following roles or role groups can create or edit a DLP policy for the Microsoft Copilot, Copilot Chat, and Copilot Cowork location: ... Purview Information Protection Admin",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 51,
+      "where": "Scope: Roles; Governance controls",
+      "type": "role",
+      "claim": "Purview Security Administrator can create or edit policies for this location.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about",
+      "quote": "Accounts with one of the following roles or role groups can create or edit a DLP policy for the Microsoft Copilot, Copilot Chat, and Copilot Cowork location: ... Purview Security Administrator",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 52,
+      "where": "Scope: Roles; Governance controls",
+      "type": "role",
+      "claim": "Microsoft Entra Global Admin can create or edit policies for this location.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about",
+      "quote": "Accounts with one of the following roles or role groups can create or edit a DLP policy for the Microsoft Copilot, Copilot Chat, and Copilot Cowork location: ... Microsoft Entra Global Admin",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 53,
+      "where": "Scope: Policy template",
+      "type": "behaviour",
+      "claim": "This policy location is available only in the Custom policy template.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about",
+      "quote": "The Microsoft Copilot, Copilot Chat, and Copilot Cowork policy location is only available in the Custom policy template.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 54,
+      "where": "Scope: Policy template",
+      "type": "behaviour",
+      "claim": "Selecting this location disables other locations for the policy.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about",
+      "quote": "When you select the Microsoft Copilot, Copilot Chat, and Copilot Cowork policy location, all other locations for that policy are disabled.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 55,
+      "where": "controls[0].ui; Governance controls table",
+      "type": "admin-path",
+      "claim": "The printed Microsoft Purview portal path reaches the Copilot, Copilot Chat, and Cowork policy location.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about",
+      "quote": "Go to Data Loss Prevention > Policies and select + Create policy. ... Select the Custom template, then Custom policy. ... On the Locations page, set the Microsoft Copilot, Copilot Chat, and Copilot Cowork location to on.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 56,
+      "where": "controls[0].api; Governance controls table and prose",
+      "type": "command",
+      "claim": "New-DLPCompliancePolicy with -Locations $loc and -EnforcementPlanes CopilotExperiences creates the scoped Copilot policy.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/new-dlpcompliancepolicy",
+      "quote": "New-DLPCompliancePolicy -Name \"Copilot Policy\" -Locations $loc -EnforcementPlanes @(\"CopilotExperiences\")",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 57,
+      "where": "controls[0].note; Governance controls table",
+      "type": "command",
+      "claim": "The Microsoft 365 Copilot location ID is 470f2276-e011-4e9d-a6ec-20768be3a4b0 and $loc carries inclusion and exclusion scoping.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/new-dlpcompliancepolicy",
+      "quote": "The third command stores the Microsoft 365 Copilot location (470f2276-e011-4e9d-a6ec-20768be3a4b0) in the variable named $loc. Update the $loc value based on the Inclusions/Exclusions scoping that you want to provide.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 58,
+      "where": "controls[1].ui; controls[1].api; What's changing; Governance controls; Open questions",
+      "type": "absence",
+      "claim": "Neither an admin UI nor a PowerShell value for excluding pre-classified SIT-matched content from Cowork grounding is yet documented.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: '\"Cowork\" \"sensitive information types\" \"files\" \"classified\"'; '\"New-DlpComplianceRule\" \"ExcludeContentProcessing\" \"sensitive\"'. Read Copilot DLP location and New-DlpCompliancePolicy/Rule references; only label-based content exclusion documented.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 59,
+      "where": "controls[2].ui; Governance controls table",
+      "type": "admin-path",
+      "claim": "The printed Microsoft Purview portal path reaches Content contains > Sensitivity labels for the Copilot and Cowork location.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about",
+      "quote": "create DLP policies that use the Microsoft Copilot, Copilot Chat, and Copilot Cowork policy location with the Content contains > Sensitivity labels condition to exclude items from being processed.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 60,
+      "where": "controls[2].api; Governance controls table and prose",
+      "type": "command",
+      "claim": "The printed New-DLPComplianceRule command with AdvancedRule and RestrictAccess ExcludeContentProcessing Block creates the label exclusion rule.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/new-dlpcompliancepolicy",
+      "quote": "New-DLPComplianceRule -Name \"Copilot Rule\" -Policy \"Copilot Policy\" -AdvancedRule $advrule -RestrictAccess @(@{setting=\"ExcludeContentProcessing\";value=\"Block\"})",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 61,
+      "where": "controls[2].note; Governance controls table",
+      "type": "command",
+      "claim": "The documented $advRule variable selects sensitivity labels using their GUIDs.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/new-dlpcompliancepolicy",
+      "quote": "Select the GUID value of the sensitivity label that you want to use. ... The fifth command creates the variable named $advRule. The advanced rule needs to be updated depending on the grouping of labels you want to provide as input.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 62,
+      "where": "Governance controls: role qualification",
+      "type": "role",
+      "claim": "Purview Data Security AI Admin does not have access to read AI prompts and responses.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about",
+      "quote": "This role doesn't have access to read prompts and responses of AI interactions.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 63,
+      "where": "Governance controls; Cost and licensing; Governance guidance: At rollout",
+      "type": "applicability",
+      "claim": "Policy simulation mode is available for Microsoft 365 Copilot and Cowork.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about",
+      "quote": "Policy simulation mode is available for Microsoft 365 Copilot and Cowork.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 64,
+      "where": "controls[0].note; Governance controls",
+      "type": "command",
+      "claim": "The documented policy and rule cmdlets are in Security & Compliance PowerShell.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/new-dlpcompliancepolicy",
+      "quote": "This cmdlet is available only in Security & Compliance PowerShell.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 65,
+      "where": "Governance guidance: At rollout; Governance controls table",
+      "type": "consistency",
+      "claim": "The checklist's instruction to run the policy in simulation mode has no corresponding controls-table row.",
+      "status": "contradicted",
+      "source": "page",
+      "quote": "At rollout: 'run it in simulation mode'. The controls table covers location/user scoping, the unpublished SIT content restriction, and label-based exclusion; it does not cover policy simulation mode.",
+      "severity": "minor",
+      "fix": "Remove 'and run it in simulation mode' from the At rollout checklist: this instruction names a control that is not represented in the controls table."
+    }
+  ],
+  "precheck": {
+    "at": "2026-12-04T04:15:06.827Z",
+    "summary": {
+      "links": 6,
+      "unreachable": 0,
+      "uiPaths": 2,
+      "uiPathsWithMissingWords": 0,
+      "apiCalls": 2,
+      "apiCallsNotOnPage": 0,
+      "roadmapDrift": 0
+    },
+    "linkChecks": [
+      {
+        "url": "https://www.microsoft.com/microsoft-365/roadmap?id=582559",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/purview/ai-copilot-cowork",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/powershell/module/exchangepowershell/new-dlpcompliancerule",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/powershell/module/exchangepowershell/new-dlpcompliancepolicy",
+        "ok": true,
+        "status": 200
+      }
+    ],
+    "controlChecks": [
+      {
+        "index": 0,
+        "side": "ui",
+        "governs": "Whether a DLP policy applies to Copilot and Cowork interactions, and for which users",
+        "docs": "https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about",
+        "reachable": true,
+        "segments": [
+          "Data Loss Prevention",
+          "Policies",
+          "+ Create policy",
+          "Custom",
+          "Custom policy",
+          "Locations",
+          "Microsoft Copilot, Copilot Chat, and Copilot Cowork"
+        ],
+        "missing": []
+      },
+      {
+        "index": 0,
+        "side": "api",
+        "governs": "Whether a DLP policy applies to Copilot and Cowork interactions, and for which users",
+        "docs": "https://learn.microsoft.com/powershell/module/exchangepowershell/new-dlpcompliancepolicy",
+        "reachable": true,
+        "token": "New-DLPCompliancePolicy",
+        "found": true
+      },
+      {
+        "index": 2,
+        "side": "ui",
+        "governs": "Excluding files and emails with chosen sensitivity labels from Copilot and Cowork processing",
+        "docs": "https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about",
+        "reachable": true,
+        "segments": [
+          "Data Loss Prevention",
+          "Policies",
+          "+ Create policy",
+          "Custom",
+          "Custom policy",
+          "Locations",
+          "Microsoft Copilot, Copilot Chat, and Copilot Cowork",
+          "Content contains",
+          "Sensitivity labels"
+        ],
+        "missing": []
+      },
+      {
+        "index": 2,
+        "side": "api",
+        "governs": "Excluding files and emails with chosen sensitivity labels from Copilot and Cowork processing",
+        "docs": "https://learn.microsoft.com/powershell/module/exchangepowershell/new-dlpcompliancepolicy",
+        "reachable": true,
+        "token": "New-DLPComplianceRule",
+        "found": true
+      }
+    ],
+    "roadmapDrift": []
+  },
+  "history": []
+}

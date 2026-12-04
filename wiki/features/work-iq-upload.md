@@ -9,7 +9,7 @@ status: "in-development"
 releasePhase: ["General Availability","Preview"]
 clouds: ["Worldwide (Standard Multi-Tenant)"]
 platforms: ["Web"]
-targetDate: "October CY2026"
+targetDate: "January CY2027"
 previewDate: "October CY2026"
 risk: "medium"
 cost: "variable"
@@ -46,8 +46,11 @@ sources:
   - title: "Microsoft 365 Roadmap: Work IQ: Upload"
     url: "https://www.microsoft.com/microsoft-365/roadmap?id=570850"
     kind: "roadmap"
+  - title: "Microsoft 365 Roadmap: Work IQ: Human in the loop"
+    url: "https://www.microsoft.com/microsoft-365/roadmap?id=570672"
+    kind: "roadmap"
 videos: []
-related: ["work-iq","work-iq-agent-policy-governance","work-iq-granular-mcp-policies","mcp","copilot-credits"]
+related: ["work-iq","work-iq-agent-policy-governance","mcp","copilot-credits","work-iq-updating-documents-in-office"]
 controls:
   - governs: "Whether Work IQ MCP tool requests, including write requests, are governed by tenant policy"
     scope: "tenant"
@@ -59,8 +62,8 @@ controls:
     note: "General control: Microsoft has not confirmed it covers upload. The Policy tab shows 'when it's available'; changes can take up to 24 hours."
 confidence: "medium"
 created: "2026-11-18"
-updated: "2026-11-18"
-roadmapModified: "2026-10-12T23:01:05"
+updated: "2026-12-04"
+roadmapModified: "2026-12-04T00:17:04"
 changes:
   - date: "2026-11-18"
     note: "New briefing: roadmap-only item, with background from the Work IQ overview, SharePoint Tools and MCP policy pages."
@@ -80,11 +83,15 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 69 statements not yet confirmed"
   - date: "2026-11-28"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 70 statements not yet confirmed"
-version: 3
+  - date: "2026-12-04"
+    note: "Corrected the target date to January CY2027 to match the roadmap record, and cited the separate Work IQ: Human in the loop roadmap item as a source."
+  - date: "2026-12-04"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 70 statements confirmed"
+version: 4
 verification:
-  status: "verified-with-gaps"
-  date: "2026-11-28"
-  version: 3
+  status: "verified"
+  date: "2026-12-04"
+  version: 4
   model: "gpt-6.1-sol"
   engine: "copilot"
   claims: 70
@@ -92,7 +99,7 @@ verification:
   unconfirmed: 0
   contradicted: 0
   attempts: 0
-  hash: "faabe2e11666777a4ec6f69d05e8b546"
+  hash: "c0d11f62c18fd6e816e1d76c7464c1ef"
 ---
 
 ## What's changing
@@ -103,7 +110,7 @@ Microsoft Learn does not describe a feature of this name at the time of writing 
 
 The nearest documented material is background, not a description of this item. Microsoft's SharePoint Tools for Work IQ page, marked public preview, lists a "Prepare file transfers" scenario: agents can obtain "download instructions and upload-session details, including resumable upload sessions", and "file-transfer preparation doesn't transfer the file bytes". Whether this roadmap item builds on that scenario is not stated.
 
-The roadmap record shows status In development, with a target date and a preview date of October CY2026, and release phases General Availability and Preview. Both dates are targets, and the record does not say which phase applies to which part of the capability.
+The roadmap record shows status In development, with a target date of January CY2027 and a preview date of October CY2026, and release phases General Availability and Preview. Both dates are targets, and the record does not say which phase applies to which part of the capability.
 
 ## Why it matters
 
@@ -140,7 +147,7 @@ Not yet published: a credit rate or limit for upload, and any storage charge for
 
 - **Product and platform:** Work IQ, platform Web, per the roadmap record.
 - **Cloud:** Worldwide (Standard Multi-Tenant) only, as the record lists it. Other clouds are not listed on the item; that is a record fact, not a statement that the feature is unavailable elsewhere.
-- **Rollout:** In development, with a target date and preview date of October CY2026 (targets only). Microsoft has not stated a rollout mechanism or default.
+- **Rollout:** In development, with a target date of January CY2027 and a preview date of October CY2026 (targets only). Microsoft has not stated a rollout mechanism or default.
 - **Prerequisites documented for Work IQ:** the enablement guide lists a Global Administrator for manual one-time setup; the MCP overview also says the service principal is created automatically on first use. A usage-based billing plan is required. Applications need `WorkIQ.Read` or `WorkIQ.Act` before SharePoint Tools paths are discoverable.
 - **Destinations:** Not yet published.
 
@@ -186,10 +193,4 @@ Work IQ scopes `WorkIQ.Read` and `WorkIQ.Act` are consented by an administrator,
 risk: Medium. The roadmap says agents will write files and content into Microsoft 365, but Microsoft Learn does not yet describe which destinations are supported or which control covers uploads.
 cost: Variable. Microsoft Learn says Work IQ is available through usage-based billing and consumes Copilot Credits; no upload-specific rate is published.
 impact: Low. The roadmap item is for agents and the people building them; no source says end users see anything change, and the only platform listed is Web.
--->
-
-<!-- verifier-findings (2026-11-28, verified-with-gaps; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Risk assessment: Autonomy & actions / record: Work IQ: Human in the loop is a separate roadmap entry. | Found: "id": 570672, "title": "Work IQ: Human in the loop", "description": "Allow agents and agent flows to pause for human input or approval before continuing." | Fix: Add https://www.microsoft.com/microsoft-365/roadmap?id=570672 to sources for the sentence identifying the separate Work IQ: Human in the loop roadmap entry.
 -->

@@ -72,7 +72,7 @@ controls:
       docs: "https://learn.microsoft.com/microsoft-365/copilot/extensibility/work-iq/mcp/policy-governance-mcp"
     api: null
     note: "The Policy tab shows 'when it's available'. Tenant-level only; changes can take up to 24 hours to apply."
-  - governs: "Who can consume Copilot Credits for Work IQ API, and the monthly limits"
+  - governs: "Monthly Copilot Credit limits for a spending policy covering Work IQ API"
     scope: "tenant"
     ui:
       surface: "Microsoft 365 admin center"
@@ -82,7 +82,7 @@ controls:
       kind: "graph"
       call: "PATCH https://graph.microsoft.com/beta/copilot/costManagement/spendingPolicies/{id}"
       docs: "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/cost-management/spendingpolicy-update"
-    note: "Beta API; permission CopilotCostManagement-Policy.ReadWrite.All. Work IQ API is the service to include, per the retrieve page. The request body sets periodLimit or perUserLimit; If-Match supplies the policy ETag."
+    note: "Beta API; permission CopilotCostManagement-Policy.ReadWrite.All. The request body sets periodLimit or perUserLimit. This operation updates limits on an existing policy; it does not change policy membership or enable Work IQ API."
 confidence: "medium"
 created: "2026-11-18"
 updated: "2026-12-04"
@@ -102,19 +102,23 @@ changes:
     note: "Target date updated to January CY2027 from the record; corrected the spending-policy admin path, Graph call and workIQ service-category note; removed two checklist items that had no control row."
   - date: "2026-12-04"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 71 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 2
+  - date: "2026-12-04"
+    note: "Narrowed the spending-policy Graph row to monthly credit limits and noted that the PATCH call updates limits on an existing policy, not its membership or Work IQ API access."
+  - date: "2026-12-04"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 79 statements not yet confirmed"
+version: 3
 verification:
-  status: "held"
+  status: "verified-with-gaps"
   date: "2026-12-04"
-  version: 2
+  version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 71
-  confirmed: 70
+  claims: 79
+  confirmed: 79
   unconfirmed: 0
-  contradicted: 1
-  attempts: 1
-  hash: "407bdc716b6922fc3375092bbec458fc"
+  contradicted: 0
+  attempts: 0
+  hash: "da3ae906d25c166cf83b0927d209cc45"
 ---
 
 ## What's changing
@@ -194,7 +198,7 @@ Microsoft's billing page says Work IQ consumption through a custom integration a
 <thead><tr><th>Control</th><th>Admin UI</th><th>API and automation</th></tr></thead>
 <tbody>
 <tr><td data-label="Control"><strong>Whether Work IQ MCP tools, including retrieve, are allowed in the tenant</strong><br><small>Tenant</small><br><small class="controls__note">The Policy tab shows 'when it's available'. Tenant-level only; changes can take up to 24 hours to apply.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Agents › Tools › Work IQ MCP › Policy <a href="https://learn.microsoft.com/microsoft-365/copilot/extensibility/work-iq/mcp/policy-governance-mcp" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
-<tr><td data-label="Control"><strong>Who can consume Copilot Credits for Work IQ API, and the monthly limits</strong><br><small>Tenant</small><br><small class="controls__note">Beta API; permission CopilotCostManagement-Policy.ReadWrite.All. Work IQ API is the service to include, per the retrieve page. The request body sets periodLimit or perUserLimit; If-Match supplies the policy ETag.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Copilot › Cost Management › Configuration › + Add spending policy › Policy scope › Identity › Select agents and services › Set limits and alerts <a href="https://learn.microsoft.com/copilot/implement/usage-based-billing-manage-copilot-credits" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>Microsoft Graph</strong><br><code>PATCH https://graph.microsoft.com/beta/copilot/costManagement/spendingPolicies/{id}</code> <a href="https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/cost-management/spendingpolicy-update" rel="noopener" class="controls__docs">Learn</a></td></tr>
+<tr><td data-label="Control"><strong>Monthly Copilot Credit limits for a spending policy covering Work IQ API</strong><br><small>Tenant</small><br><small class="controls__note">Beta API; permission CopilotCostManagement-Policy.ReadWrite.All. The request body sets periodLimit or perUserLimit. This operation updates limits on an existing policy; it does not change policy membership or enable Work IQ API.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Copilot › Cost Management › Configuration › + Add spending policy › Policy scope › Identity › Select agents and services › Set limits and alerts <a href="https://learn.microsoft.com/copilot/implement/usage-based-billing-manage-copilot-credits" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>Microsoft Graph</strong><br><code>PATCH https://graph.microsoft.com/beta/copilot/costManagement/spendingPolicies/{id}</code> <a href="https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/cost-management/spendingpolicy-update" rel="noopener" class="controls__docs">Learn</a></td></tr>
 </tbody>
 </table>
 
@@ -217,8 +221,8 @@ cost: Variable. Work IQ API usage consumes Copilot Credits through usage-based b
 impact: Low. The tool is called by developers' agents and apps through the Work IQ MCP endpoint; admins and the people building agents notice first, and end users only through agents that use it.
 -->
 
-<!-- verifier-findings (2026-12-04, held; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-04, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] controls[1].api; controls[1].governs; Governance controls table / command: PATCH https://graph.microsoft.com/beta/copilot/costManagement/spendingPolicies/{id} configures both who can consume credits for Work IQ API and the monthly limits, as the row describes. | Found: In the request body, supply only the values for the properties to update. The following properties can be updated: `displayName`, `periodLimit`, `perUserLimit`, and `billingMethods`. | Fix: Keep the PATCH call, but narrow controls[1].governs and the matching rendered table label to 'Monthly Copilot Credit limits for a spending policy covering Work IQ API'. Add to that row's note: 'This operation updates limits on an existing policy; it does not change policy membership or enable Work IQ API.' The update reference documents periodLimit and perUserLimit, not membership or service access: https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/cost-management/spendingpolicy-update. | Source: https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/cost-management/spendingpolicy-update
+These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
+- [supported, minor] Risk assessment: Data exposure / behaviour: Results carry sensitivity-label metadata and a contentProtection value. | Found: Metadata fields depend on the source type and are included only when available. | Fix: Replace 'Results carry source metadata including sensitivity labels and a `contentProtection` value.' with 'Results can carry sensitivity-label metadata and a `contentProtection` value when available.' | Source: https://learn.microsoft.com/microsoft-365/copilot/extensibility/work-iq/mcp/retrieve
 -->

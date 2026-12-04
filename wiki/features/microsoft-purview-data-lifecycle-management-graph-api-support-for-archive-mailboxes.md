@@ -109,15 +109,17 @@ changes:
     note: "Status moved to Launched on the roadmap record; added the other roadmap item's clouds; noted that Microsoft's two EWS pages disagree on exceptions to organisation-wide blocking."
   - date: "2026-11-24"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 95 statements not yet confirmed"
+  - date: "2026-12-04"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 88 statements not yet confirmed"
 version: 3
 verification:
   status: "verified-with-gaps"
-  date: "2026-11-24"
+  date: "2026-12-04"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 95
-  confirmed: 95
+  claims: 88
+  confirmed: 88
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -217,9 +219,11 @@ cost: Low. The cost the sources show is developer and admin time to migrate. Mic
 impact: Medium. Admins, developers and third-party vendors that run EWS-based archive integrations notice; users do not, unless one of those tools breaks.
 -->
 
-<!-- verifier-findings (2026-11-24, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-04, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] What's changing: second roadmap item / record: Roadmap item 573701 covers Graph archive mailbox support for GCC, GCC High and DoD. | Found: 573701: "title": "Microsoft Purview: Data Lifecycle Management-Graph API Support for Archive Mailboxes"; "clouds": ["GCC", "GCC High", "DoD"] | Fix: Add https://www.microsoft.com/microsoft-365/roadmap?id=573701 to sources with kind roadmap and title Microsoft 365 Roadmap 573701.
-- [supported, minor] Risk assessment: Change & support; Open questions / behaviour: Learn's archive redirect examples use beta endpoints. | Found: GET https://graph.microsoft.com/beta/admin/exchange/mailboxes/MBX:e0643f21@a7809c93/folders/NJWt2LeVEAAAIBDAAAAA== | Fix: Add after the beta-examples sentence: 'Beta APIs are preview, subject to change and not supported for production applications.' Cite https://learn.microsoft.com/graph/archive-mailbox-mail-api, whose preview banner states this. | Source: https://learn.microsoft.com/graph/handle-archive-mailbox-redirects
+- [supported, minor] What's changing: second roadmap item / record: Roadmap item 573701 covers the archive mailbox feature for GCC, GCC High and DoD. | Found: 573701: "title": "Microsoft Purview: Data Lifecycle Management-Graph API Support for Archive Mailboxes"; "clouds": ["GCC", "GCC High", "DoD"] | Fix: Add https://www.microsoft.com/microsoft-365/roadmap?id=573701 to sources with kind roadmap and title Microsoft 365 Roadmap 573701; it supports the government-cloud scope, status and target already stated.
+- [supported, minor] summary; What's changing: act-by date; Governance guidance / record: Microsoft's act-by date was 1 October 2026, already 54 days past on the page's stated 24 November 2026 reference date. | Found: Act by: 2026-10-01; Before October 2026, we recommend that administrators and developers: | Fix: Remove '(54 days before today, 24 November 2026)' from What's changing. Retain the absolute act-by date of 1 October 2026 and the statement that it has passed; 'today' is stale for the 4 December 2026 run.
+- [supported, minor] What's changing; Risk assessment: Autonomy & actions; Governance guidance: At rollout / behaviour: An import targeting a folder in an auxiliary archive can return HTTP 409 Conflict to identify the correct mailbox. | Found: When you attempt to import an item into a folder that physically resides in an auxiliary (autoexpanded) archive mailbox, you receive an HTTP 409 Conflict response that indicates the correct target mailbox. | Fix: Retain the cited 409 example but add: 'Microsoft Learn currently gives conflicting import examples: Handle archive mailbox redirects shows HTTP 409 Conflict, while Use mailbox import and export APIs with archive mailboxes (preview) shows HTTP 308 Permanent Redirect with ErrorArchiveFolderMovedPermanently; both direct the app to create a new import session for the mailbox identified in the response.' Cite https://learn.microsoft.com/graph/work-with-archive-mailboxes alongside the existing redirect page. | Source: https://learn.microsoft.com/graph/handle-archive-mailbox-redirects
+- [supported, minor] Risk assessment: Change & support; Open questions: Graph version / behaviour: The Learn archive redirect examples use Microsoft Graph beta endpoints. | Found: GET https://graph.microsoft.com/beta/admin/exchange/mailboxes/MBX:e0643f21@a7809c93/folders/NJWt2LeVEAAAIBDAAAAA== | Fix: Add after the beta-examples sentence: 'Learn also labels its archive-mailbox guides as preview; APIs under /beta are subject to change and are not supported for production applications, despite the Launched roadmap status and the GA rollout in MC1469565.' Cite https://learn.microsoft.com/graph/work-with-archive-mailboxes and https://learn.microsoft.com/graph/archive-mailbox-mail-api. Keep the existing question about GA version support. | Source: https://learn.microsoft.com/graph/handle-archive-mailbox-redirects
 -->
