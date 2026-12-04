@@ -79,7 +79,7 @@ controls:
     note: "The block operation is preview, requires a Microsoft Agent 365 licence and delegated CopilotPackages.ReadWrite.All permission, and is not supported for production use."
 confidence: "medium"
 created: "2026-11-18"
-updated: "2026-11-19"
+updated: "2026-12-04"
 roadmapModified: "2026-09-29T23:05:21"
 changes:
   - date: "2026-11-18"
@@ -104,19 +104,23 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 84 statements confirmed"
   - date: "2026-12-04"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 2 of 74 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 4
+  - date: "2026-12-04"
+    note: "Corrected after verification: the governance notes now state that blocking restricts an agent's use across the organisation, and the cost rationale now agrees with the cost section on existing agent billing rules."
+  - date: "2026-12-04"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 80 statements confirmed"
+version: 5
 verification:
-  status: "held"
+  status: "verified"
   date: "2026-12-04"
-  version: 4
+  version: 5
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 74
-  confirmed: 72
+  claims: 80
+  confirmed: 80
   unconfirmed: 0
-  contradicted: 2
-  attempts: 1
-  hash: "e008712ab42afaadb60c36110be221cc"
+  contradicted: 0
+  attempts: 0
+  hash: "e3d4ac892c85622b10f5b142300d7317"
 ---
 
 ## What's changing
@@ -174,7 +178,7 @@ The record gives release phases of General Availability and Preview, with a prev
 - Take stock of the agents users can reach today by reading the Agents > All agents list in the Microsoft 365 admin center, so you know what could appear in a menu.
 - Block any agent you do not want users to select, using the Block action in the agent's details pane (see the controls table).
 - Brief the Copilot champions and service desk that the prompt menu is planned to offer more choices, and that the details are not yet published.
-- Ask your Microsoft account team to confirm whether the menu follows the admin allow and block decisions and the Work IQ setting, once Microsoft confirms it applies.
+- Ask your Microsoft account team to confirm how blocked agents appear in the menu and whether it follows the Work IQ setting.
 
 ### At rollout
 
@@ -200,7 +204,7 @@ The record gives release phases of General Availability and Preview, with a prev
 
 Microsoft Learn documents no tenant switch for the Context IQ menu or for its agent, skill or source choices at the time of writing (November 2026), so the first row has no path or call. The only user-level control the support article describes is the **Work IQ** button at the top right of the chat page: with it on, users can reference people, files, meetings and emails, and with it off only files.
 
-The agent row is a general control. The Manage agents page says members of an organisation can only access the agents the administrator has allowed, and the block action covers any agent in the list. Microsoft has not confirmed that the Context IQ menu respects it. The block call in the row is a preview operation documented on its own page. The registry overview labels its inventory API preview, while the List packages reference documents `GET /v1.0/copilot/admin/catalog/packages` as well as a beta version; its production-use warning is attached to beta. The API works with the AI Admin Role. The Package Management API requires a Microsoft Agent 365 licence and CopilotPackages.Read.All permission (or CopilotPackages.ReadWrite.All).
+The agent row is a general control. The Manage agents page says members of an organisation can only access the agents the administrator has allowed, and the block action covers any agent in the list. Blocking restricts access to the selected agent across the organisation, preventing users from using it. The block call in the row is a preview operation documented on its own page. The registry overview labels its inventory API preview, while the List packages reference documents `GET /v1.0/copilot/admin/catalog/packages` as well as a beta version; its production-use warning is attached to beta. The API works with the AI Admin Role. The Package Management API requires a Microsoft Agent 365 licence and CopilotPackages.Read.All permission (or CopilotPackages.ReadWrite.All).
 
 Business Applications in Work IQ has its own tenant setting in the Microsoft 365 admin center, named **Business Applications data in Work IQ available to Copilot**, which governs whether Power Apps and Dynamics 365 data can be used in Microsoft 365 Copilot Chat. Microsoft has not said whether it governs Context IQ choices. See [Work IQ](/concepts/work-iq/) and the page [Business Applications in Work IQ default settings](https://learn.microsoft.com/power-platform/admin/business-applications-work-iq/default-settings).
 
@@ -208,19 +212,12 @@ Business Applications in Work IQ has its own tenant setting in the Microsoft 365
 
 - Which agents, skills and content sources will appear in the Context IQ menu, and do they depend on the user's Microsoft 365 Copilot licence or the Work IQ button?
 - Is the expansion on by default, and is there an admin setting to turn off the new choices? Watch Message center and the Microsoft 365 Copilot release notes.
-- Do the admin block and allow decisions for agents, and the Work IQ policy controls, decide which agents and skills the menu shows?
+- How will blocked agents appear in the expanded Context IQ menu, and do the Work IQ policy controls decide which agents and skills the menu shows?
 - Does the new Context IQ menu interaction itself incur any additional charge?
 - Why does the roadmap record still show In development when its preview target of October CY2026 has passed, and when will the November CY2026 general availability target be confirmed?
 
 <!-- rationale
 risk: Medium. The roadmap says users will select more agents, skills and content sources in the prompt, but Microsoft has not described which of them appear, the default, or a switch for the menu.
-cost: Low. No separate charge for this change is published; the costs the sources show are admin and communication time, and existing agent usage under published billing rules, which is not confirmed to apply to the new menu.
+cost: Low. No separate charge for the new menu interaction is published; the known indirect costs are admin and communication time. Existing agent usage remains subject to published licensing and billing rules.
 impact: Medium. It changes the prompt box in Copilot Chat on the web for users who compose prompts, but the roadmap does not say which licensed or unlicensed users get the new choices.
--->
-
-<!-- verifier-findings (2026-12-04, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] Governance controls: paragraph beginning The agent row / applicability: Microsoft has not confirmed that the Context IQ menu respects the agent block control. | Found: Block and unblock | Restrict access to an agent across the organization, preventing any user from using it. Blocking or unblocking an agent that you created by using Microsoft Copilot Agent Builder and Microsoft Copilot Studio affects its availability and functionality in Microsoft Copilot. | Fix: Replace 'Microsoft has not confirmed that the Context IQ menu respects it.' with 'Blocking restricts access to the selected agent across the organisation, preventing users from using it.' Keep the open question limited to how blocked agents appear in the expanded menu, rather than whether blocking governs their use. Source: https://learn.microsoft.com/microsoft-agent-365/admin/agent-actions. | Source: https://learn.microsoft.com/microsoft-agent-365/admin/agent-actions
-- [contradicted, blocker] rationale: cost / consistency: The cost rationale says existing agent billing rules are not confirmed to apply to the new menu, whereas the cost section says existing agent usage remains subject to those rules. | Found: Existing agent usage remains subject to published licensing and billing rules existing agent usage under published billing rules, which is not confirmed to apply to the new menu | Fix: Replace the cost rationale with 'Low. No separate charge for the new menu interaction is published; the known indirect costs are admin and communication time. Existing agent usage remains subject to published licensing and billing rules.' The cited https://learn.microsoft.com/copilot/manage/manage-agents-copilot-chat states that agents accessing shared tenant data are metered for Basic licences without an invocation-menu exception.
 -->

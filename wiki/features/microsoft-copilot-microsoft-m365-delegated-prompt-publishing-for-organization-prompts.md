@@ -63,15 +63,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 41 statements confirmed"
   - date: "2026-11-24"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 43 statements not yet confirmed"
+  - date: "2026-12-04"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 39 statements not yet confirmed"
 version: 4
 verification:
   status: "verified-with-gaps"
-  date: "2026-11-24"
+  date: "2026-12-04"
   version: 4
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 43
-  confirmed: 43
+  claims: 39
+  confirmed: 39
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -152,10 +154,10 @@ cost: Low. Admin time to define the delegate list and a review process; no licen
 impact: Medium. Affects prompt authors and admins directly, and all users who see suggested organisation prompts indirectly.
 -->
 
-<!-- verifier-findings (2026-11-24, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-04, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] front matter: licensing.model and notes / licensing: Licensing for delegated organization-prompt publishing is not yet published. | Found: Copilot Chat (Basic) is the standalone baseline experience included with eligible Microsoft 365 licenses. | Fix: Set licensing.model to included and replace the notes with: 'Copilot Chat (Basic) is included with eligible Microsoft 365 licenses. Licensing specific to delegated organization-prompt publishing is not yet published.' Cite https://learn.microsoft.com/copilot/plan/copilot-overview. Targeted licensing searches and the organizational-prompts prerequisites did not identify delegate-specific entitlement. | Source: https://learn.microsoft.com/copilot/plan/copilot-overview
-- [supported, minor] controls[0].ui; Governance controls table / admin-path: Microsoft 365 admin center > Copilot > Prompts is the location for creating, editing, importing and pinning organization prompts. | Found: Expand Copilot and select Prompts. ... Select Create prompt. ... select Edit. ... Select Import prompts ... Select Pin prompt from the more options menu (...). | Fix: The path correctly reaches the prompt list but stops before its actions. Keep 'Copilot > Prompts' and add to the row note: 'From the prompt list, select Create prompt or Import prompts; to edit, select a prompt > Edit; to pin, select a prompt > Pin prompt from the more options menu.' These are the routes at https://learn.microsoft.com/copilot/manage/organizational-prompts. | Source: https://learn.microsoft.com/copilot/manage/organizational-prompts
-- [supported, minor] summary; What's changing; Scope / record: Administrators can delegate organization-prompt publishing to individual users. | Found: Now, admins can delegate organization prompt publishing to users, AAD security groups, and distribution groups. | Fix: Replace the summary with: 'Microsoft plans to let admins delegate organisation prompt publishing to users and groups, who would manage tenant-wide prompts in the Prompt Lab without admin centre access.' Introduce the delegation description in What's changing with 'The roadmap item describes planned delegation:' so the following capabilities are not presented as already available.
+- [supported, minor] front matter: licensing.model and notes / licensing: Licensing is unknown and not yet published. | Found: Copilot Chat (Basic) is the standalone baseline experience included with eligible Microsoft 365 licenses. | Fix: Set licensing.model to 'included' and notes to 'Copilot Chat (Basic) is included with eligible Microsoft 365 licenses. Licensing specific to delegated organisation-prompt publishing is not yet published.' Add https://learn.microsoft.com/copilot/plan/copilot-overview to sources. The product-level licence is published; targeted searches and the feature prerequisites did not identify a delegate-specific entitlement. | Source: https://learn.microsoft.com/copilot/plan/copilot-overview
+- [supported, minor] summary; What's changing; Scope / record: Administrators can delegate organization-prompt publishing to individual users. | Found: Now, admins can delegate organization prompt publishing to users, AAD security groups, and distribution groups. | Fix: Replace the summary with 'Microsoft plans to let admins delegate organisation prompt publishing to users and groups, who would manage tenant-wide prompts in the Prompt Lab without admin centre access.' Introduce the delegation description in What's changing with 'The roadmap item describes planned delegation:' and change 'Delegates may be' in Scope to 'The planned delegates are'. The record remains In development.
+- [supported, minor] controls[0].ui; Governance controls table; licensing.notes / admin-path: Microsoft 365 admin center > Copilot > Prompts is the location for creating, editing, importing and pinning organization prompts. | Found: Expand Copilot and select Prompts ... Select Create prompt. ... select Edit. ... Select Import prompts ... Select Pin prompt from the more options menu (...). | Fix: Keep 'Copilot > Prompts' and add to controls[0].note and the rendered row: 'From the prompt list, select Create prompt or Import prompts; to edit, select a prompt > Edit; to pin, select a prompt > Pin prompt from the more options menu.' The existing path stops on the correct list page; these remaining actions are documented at https://learn.microsoft.com/copilot/manage/organizational-prompts. | Source: https://learn.microsoft.com/copilot/manage/organizational-prompts
 -->

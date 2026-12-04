@@ -14,8 +14,8 @@ previewDate: null
 risk: "low"
 cost: "low"
 impact: "medium"
-defaultState: "on"
-action: "prepare"
+defaultState: "unknown"
+action: "review"
 licensing:
   model: "included"
   notes: "The Microsoft Teams service description lists Meetings and Channels - Standard as available in Teams Business and Enterprise plans. Microsoft has published nothing specific to scheduling channel meetings from classic Outlook."
@@ -40,6 +40,12 @@ sources:
   - title: "Set-CsTeamsMeetingPolicy"
     url: "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmeetingpolicy?view=teams-ps"
     kind: "learn"
+  - title: "Use Microsoft Teams administrator roles to manage Teams"
+    url: "https://learn.microsoft.com/microsoftteams/using-admin-roles"
+    kind: "learn"
+  - title: "Schedule a meeting in Microsoft Teams"
+    url: "https://support.microsoft.com/office/schedule-a-meeting-in-microsoft-teams-943507a9-8583-4c58-b5d2-8ec8265e04e5"
+    kind: "docs"
 videos: []
 related: ["meeting-policy"]
 controls:
@@ -64,7 +70,7 @@ controls:
       kind: "powershell"
       call: "Set-CsTeamsMeetingPolicy -Identity <policy name> -AllowOutlookAddIn $False"
       docs: "https://learn.microsoft.com/microsoftteams/manage-who-can-schedule-meetings"
-    note: "Learn describes it as covering Teams meetings scheduled from Outlook and private meetings from Outlook; its effect on channel meetings from Outlook is not documented."
+    note: "Learn says this setting controls whether Teams meetings can be scheduled from Outlook (Windows, Mac, web, and mobile); it also describes the setting in terms of private meetings."
   - governs: "Setting specific to scheduling channel meetings from classic Outlook"
     scope: "user"
     ui: null
@@ -79,19 +85,23 @@ changes:
     note: "New briefing: channel meetings from classic Outlook, the meeting policy settings that govern them, and Learn's conflicting add-in guidance."
   - date: "2026-12-04"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 0 of 46 statements contradicted, 1 unconfirmed; taken offline until corrected"
-version: 1
+  - date: "2026-12-04"
+    note: "Corrected: default state is now Not stated, as Microsoft has not stated the arrival default for the Outlook option, so the action moves to Review; the Outlook add-in note and admin role wording now follow Learn."
+  - date: "2026-12-04"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 41 statements confirmed"
+version: 2
 verification:
-  status: "held"
+  status: "verified"
   date: "2026-12-04"
-  version: 1
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 46
-  confirmed: 45
-  unconfirmed: 1
+  claims: 41
+  confirmed: 41
+  unconfirmed: 0
   contradicted: 0
-  attempts: 1
-  hash: "085ba2efc8078b5e56d03fbb142682b8"
+  attempts: 0
+  hash: "6026fad787b81b9077f4fbb9fb3bb9bd"
 ---
 
 ## What's changing
@@ -104,7 +114,7 @@ The roadmap item is **Rolling out**, with a target of November CY2026, for Gener
 
 ## Why it matters
 
-Classic Outlook is where many organisers already book meetings, so expect more channel meetings, created by people who did not previously open Teams to schedule them. A channel meeting is visible to the whole channel, so choosing a large or organisation-wide channel in Outlook announces the meeting to everyone in it. The roadmap names no admin step, so expect the option to reach classic Outlook organisers as it rolls out.
+Classic Outlook is where many organisers already book meetings, so expect more channel meetings, created by people who did not previously open Teams to schedule them. A channel meeting is visible to the whole channel, so choosing a large or organisation-wide channel in Outlook announces the meeting to everyone in it. Microsoft has not stated the arrival default for this new Outlook option. The roadmap names no admin step; confirm availability with a pilot organiser.
 
 The decision for a service owner is whether everyone who can create channel meetings should be doing so from Outlook as well. The setting Learn documents for who can schedule meetings in a channel is the per-user **Channel meeting scheduling** setting in Teams meeting policies, which Learn says is on by default; Learn documents nothing specific to Outlook for it.
 
@@ -161,12 +171,12 @@ The indirect cost is admin time to check meeting policy assignments and to updat
 <thead><tr><th>Control</th><th>Admin UI</th><th>API and automation</th></tr></thead>
 <tbody>
 <tr><td data-label="Control"><strong>Whether a user can schedule meetings in a channel, from Teams or, per the roadmap, from classic Outlook</strong><br><small>User</small><br><small class="controls__note">Per-user meeting policy, on by default. Turning it off stops new channel meetings; join links of the user's existing channel meetings stop working.</small></td><td data-label="Admin UI"><strong>Teams admin center</strong><br>Meetings › Meeting policies › policy › Meeting scheduling › Channel meeting scheduling <a href="https://learn.microsoft.com/microsoftteams/manage-who-can-schedule-meetings" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-CsTeamsMeetingPolicy -Identity &lt;policy name&gt; -AllowChannelMeetingScheduling $False</code> <a href="https://learn.microsoft.com/microsoftteams/manage-who-can-schedule-meetings" rel="noopener" class="controls__docs">Learn</a></td></tr>
-<tr><td data-label="Control"><strong>Whether a user can schedule Teams meetings from Outlook</strong><br><small>User</small><br><small class="controls__note">Learn describes it as covering Teams meetings scheduled from Outlook and private meetings from Outlook; its effect on channel meetings from Outlook is not documented.</small></td><td data-label="Admin UI"><strong>Teams admin center</strong><br>Meetings › Meeting policies › policy › Meeting scheduling › Outlook add-in <a href="https://learn.microsoft.com/microsoftteams/manage-who-can-schedule-meetings" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-CsTeamsMeetingPolicy -Identity &lt;policy name&gt; -AllowOutlookAddIn $False</code> <a href="https://learn.microsoft.com/microsoftteams/manage-who-can-schedule-meetings" rel="noopener" class="controls__docs">Learn</a></td></tr>
+<tr><td data-label="Control"><strong>Whether a user can schedule Teams meetings from Outlook</strong><br><small>User</small><br><small class="controls__note">Learn says this setting controls whether Teams meetings can be scheduled from Outlook (Windows, Mac, web, and mobile); it also describes the setting in terms of private meetings.</small></td><td data-label="Admin UI"><strong>Teams admin center</strong><br>Meetings › Meeting policies › policy › Meeting scheduling › Outlook add-in <a href="https://learn.microsoft.com/microsoftteams/manage-who-can-schedule-meetings" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-CsTeamsMeetingPolicy -Identity &lt;policy name&gt; -AllowOutlookAddIn $False</code> <a href="https://learn.microsoft.com/microsoftteams/manage-who-can-schedule-meetings" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Setting specific to scheduling channel meetings from classic Outlook</strong><br><small>User</small><br><small class="controls__note">Use Channel meeting scheduling to decide who can create channel meetings at all.</small></td><td data-label="Admin UI"><em class="controls__gap">Not yet documented</em></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
 </tbody>
 </table>
 
-Both rows are per-user Teams meeting policy settings and need a Teams administrator to change them. **Channel meeting scheduling** controls whether a user can schedule a meeting in a channel; when it is off, users can't create new channel meetings, but the organiser can edit existing ones. **Outlook add-in** is described on one Learn page as controlling whether Teams meetings can be scheduled from Outlook and on another as controlling private meetings from Outlook; how it interacts with channel meetings scheduled from Outlook is not documented. When a delegate sends a meeting for someone else, the meeting policy of the person who granted delegate permission applies. Microsoft Learn documents no setting specific to scheduling channel meetings from classic Outlook at the time of writing (December 2026).
+Both rows are per-user Teams meeting policy settings and can be changed by a Teams Administrator. **Channel meeting scheduling** controls whether a user can schedule a meeting in a channel; when it is off, users can't create new channel meetings, but the organiser can edit existing ones. Learn says **Outlook add-in** controls whether Teams meetings can be scheduled from Outlook (Windows, Mac, web, and mobile); it also describes the setting in terms of private meetings. When a delegate sends a meeting for someone else, the meeting policy of the person who granted delegate permission applies. Microsoft Learn documents no setting specific to scheduling channel meetings from classic Outlook at the time of writing (December 2026).
 
 ## Open questions
 
@@ -180,14 +190,4 @@ Both rows are per-user Teams meeting policy settings and need a Teams administra
 risk: Low. Channel meetings already exist in Teams under the Channel meeting scheduling policy; this adds a place to create them, so the main exposure is a meeting posted to a wider channel than the organiser meant.
 cost: Low. The Teams service description lists meetings and standard channels in Teams Business and Enterprise plans, and no separate licence or meter is published for this option. The cost is admin time and user communication.
 impact: Medium. Meeting organisers who work in classic Outlook see a new scheduling choice, and channel members start seeing meetings created from Outlook in their channels.
--->
-
-<!-- verifier-findings (2026-12-04, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, blocker] front matter: defaultState; Why it matters: expect the option to reach classic Outlook organisers / default: The new classic Outlook channel meeting scheduling capability arrives on with no administrator action. | Found: Searched: schedule channel meetings Outlook classic automatic enabled default setting; Teams channel meeting Outlook Win32 default enabled rollout administrator action schedule. Read roadmap, Learn add-in requirements and meeting scheduling pages; only the existing policy defaults are stated. | Fix: Set defaultState to "unknown". Add: "Microsoft has not stated the arrival default for this new Outlook option." Replace "The roadmap names no admin step, so expect the option to reach classic Outlook organisers as it rolls out" with "The roadmap names no admin step; confirm availability with a pilot organiser." Existing policy defaults may remain as separately documented facts.
-These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[1].note; Governance controls; Open questions: Outlook add-in / applicability: The correctly documented Outlook add-in control is presented with a caveat that its effect on channel meetings from Outlook is not documented. | Found: This setting controls whether Teams meetings can be scheduled from within Outlook (Windows, Mac, web, and mobile). When you turn off this setting, users can't schedule Teams meetings when they create a new meeting in Outlook. | Fix: Replace the applicability caveat in controls[1].note and the corresponding Governance controls sentence with: "Learn says this setting controls whether Teams meetings can be scheduled from Outlook (Windows, Mac, web, and mobile); it also describes the setting in terms of private meetings." Keep the separately reported conflict with the add-in documentation, but do not imply that Learn states no general reach for this control. | Source: https://learn.microsoft.com/microsoftteams/manage-who-can-schedule-meetings
-- [supported, minor] Governance controls: need a Teams administrator / role: A Teams administrator can change the meeting policy settings. | Found: Teams Administrator | Manage the Teams service, and manage and create Microsoft 365 Groups. Manage meetings, including meeting policies, configurations, and conference bridges. | Fix: Cite https://learn.microsoft.com/microsoftteams/using-admin-roles and replace "need a Teams administrator to change them" with "can be changed by a Teams Administrator" so the sentence does not imply this is the only authorised role. | Source: https://learn.microsoft.com/microsoftteams/using-admin-roles
-- [supported, minor] Risk assessment: Data exposure / behaviour: Posting the meeting to the wrong channel exposes its title and meeting details to that channel audience. | Found: When you have a meeting in a channel, everyone in the team will be able to see it and join it in that channel. To view and edit meeting details: 1. Open the Teams mobile app. 2. Tap Calendar. 3. Tap a meeting to view details. | Fix: Add https://support.microsoft.com/office/schedule-a-meeting-in-microsoft-teams-943507a9-8583-4c58-b5d2-8ec8265e04e5 to sources for channel meeting visibility and viewing meeting details. | Source: https://support.microsoft.com/office/schedule-a-meeting-in-microsoft-teams-943507a9-8583-4c58-b5d2-8ec8265e04e5
 -->

@@ -87,19 +87,23 @@ changes:
     note: "Corrected: Overview content is documented and stored in the SharePoint Embedded container; added the Graph TCM (beta) call for the Notebooks setting; disabling keeps existing notebooks; noted storage and licence discrepancies."
   - date: "2026-12-04"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 69 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 2
+  - date: "2026-12-04"
+    note: "Corrected: the overview's Key Insights and Summary sit in the SharePoint Embedded container while referenced files stay in their original locations; audit logging of Cloud Policy changes now noted as applying when auditing is enabled."
+  - date: "2026-12-04"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 73 statements confirmed"
+version: 3
 verification:
-  status: "held"
+  status: "verified"
   date: "2026-12-04"
-  version: 2
+  version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 69
-  confirmed: 68
+  claims: 73
+  confirmed: 73
   unconfirmed: 0
-  contradicted: 1
-  attempts: 2
-  hash: "8697bfb92d006169a5d86535012e707e"
+  contradicted: 0
+  attempts: 0
+  hash: "34f9de36e6e8b3cf59dc046ae6418ef6"
 ---
 
 ## What's changing
@@ -114,7 +118,7 @@ The roadmap item is **Launched**, with a preview date of November CY2025 and a t
 
 The overview changes what people see first when they open a notebook: a Copilot-written summary. The roadmap describes it as the landing page users will find, and the Notebooks Cloud Policy setting makes Notebooks available when it is not configured, so in a tenant that has not restricted Notebooks the overview reaches every notebook user without admin action.
 
-For the service owner this is mainly a support and expectations change. A summary of a notebook can be wrong or out of date, and users may treat it as the notebook's content. The data the overview draws on is the notebook's own content, which already sits in Copilot Notebooks storage, so the governance position for Notebooks (storage, retention, eDiscovery, the Information Barriers gap) is unchanged by this feature. Microsoft documents no setting that turns the overview off while keeping Notebooks.
+For the service owner this is mainly a support and expectations change. A summary of a notebook can be wrong or out of date, and users may treat it as the notebook's content. The overview summarises notebook content. Microsoft's [preservation guidance](https://learn.microsoft.com/microsoft-365/loop/grant-access#preserve-copilot-notebook-content) places the Overview's Key Insights and Summary in the SharePoint Embedded container, but referenced files remain in their original source locations. Microsoft documents no setting that turns the overview off while keeping Notebooks.
 
 ## Risk assessment
 
@@ -176,7 +180,7 @@ For the service owner this is mainly a support and expectations change. A summar
 - Policy changes take up to 90 minutes to apply where policy configurations already existed, and up to 24 hours where none did.
 - To target a subset of users, Microsoft documents a two-group pattern with priority ordering in Cloud Policy; lower priority numbers are evaluated first.
 - Cloud Policy is managed by the Office Apps Administrator (recommended), Security Administrator or Global Administrator role.
-- The Graph call uses Tenant Configuration Management (TCM), documented as a preview in Microsoft Graph beta. The baseline resource is copilotpagesnotebooks (resourceType `microsoft.copilot.copilotpagesnotebooks`, resourceVersion 1), with properties.value `"0"` to disable or `"1"` to enable ([TCM Copilot resources](https://learn.microsoft.com/graph/utcm-copilot-resources#copilotpagesnotebooks-resource-type)). TCM supports these settings only in tenant-level policies: if the setting is configured in any group-level policy in the Microsoft 365 Apps admin center, applyOnce fails for it, so this is not an API for group-targeted policy configurations. The calling app needs the delegated ConfigurationMonitoring.ReadWrite.All permission, the TCM service principal needs the delegated CopilotPolicySettings.ReadWrite permission, and the signed-in user needs the AI Administrator role. Changes to policy configurations are recorded in the Purview audit log.
+- The Graph call uses Tenant Configuration Management (TCM), documented as a preview in Microsoft Graph beta. The baseline resource is copilotpagesnotebooks (resourceType `microsoft.copilot.copilotpagesnotebooks`, resourceVersion 1), with properties.value `"0"` to disable or `"1"` to enable ([TCM Copilot resources](https://learn.microsoft.com/graph/utcm-copilot-resources#copilotpagesnotebooks-resource-type)). TCM supports these settings only in tenant-level policies: if the setting is configured in any group-level policy in the Microsoft 365 Apps admin center, applyOnce fails for it, so this is not an API for group-targeted policy configurations. The calling app needs the delegated ConfigurationMonitoring.ReadWrite.All permission, the TCM service principal needs the delegated CopilotPolicySettings.ReadWrite permission, and the signed-in user needs the AI Administrator role. When auditing is enabled, changes to policy configurations are recorded in the Purview audit log.
 
 ## Open questions
 
@@ -188,12 +192,4 @@ For the service owner this is mainly a support and expectations change. A summar
 risk: Low. The overview summarises a notebook the user already has open, and its content sits in the same Copilot Notebooks storage, with the same Purview coverage and gaps, that the tenant already has.
 cost: Low. Microsoft lists the Microsoft Copilot or Copilot Chat licence as the Copilot Notebooks requirement (the Graph TCM page states a Microsoft 365 Copilot license); no separate licence or meter for the overview page is published, so the known cost is user communication and admin time.
 impact: Medium. Everyone who opens a Copilot Notebook on the web now lands on the overview; people who do not use Notebooks see no change.
--->
-
-<!-- verifier-findings (2026-12-04, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] Why it matters / behaviour: The notebook content the overview draws on already sits in Copilot Notebooks storage. | Found: Referenced files (items with a hyperlink overlay in the References section) are stored in their original location and aren't deleted when the container is deleted. Only the organized collection of links in the notebook is lost. | Fix: Replace 'The data the overview draws on is the notebook’s own content, which already sits in Copilot Notebooks storage, so the governance position for Notebooks (storage, retention, eDiscovery, the Information Barriers gap) is unchanged by this feature.' with 'The overview summarises notebook content. Microsoft’s preservation guidance places the Overview’s Key Insights and Summary in the SharePoint Embedded container, but referenced files remain in their original source locations.' Cite https://learn.microsoft.com/microsoft-365/loop/grant-access#preserve-copilot-notebook-content. | Source: https://learn.microsoft.com/microsoft-365/loop/grant-access
-These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Governance controls / applicability: Changes to policy configurations are recorded in the Purview audit log. | Found: When auditing is enabled, events such as the creation, deletion, modification of policy configurations, changes to configured policy settings, and adjustments to priority order are tracked. | Fix: Replace the final sentence with 'When auditing is enabled, changes to policy configurations are recorded in the Purview audit log.' | Source: https://learn.microsoft.com/microsoft-365-apps/admin-center/overview-cloud-policy
 -->

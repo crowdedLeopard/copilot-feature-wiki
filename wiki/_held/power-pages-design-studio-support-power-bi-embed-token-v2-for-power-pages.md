@@ -74,18 +74,20 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 54 statements confirmed"
   - date: "2026-11-25"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 56 statements confirmed"
+  - date: "2026-12-04"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 2 of 58 statements contradicted, 1 unconfirmed; taken offline until corrected"
 version: 2
 verification:
-  status: "verified"
-  date: "2026-11-25"
+  status: "held"
+  date: "2026-12-04"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 56
-  confirmed: 56
-  unconfirmed: 0
-  contradicted: 0
-  attempts: 0
+  claims: 58
+  confirmed: 55
+  unconfirmed: 1
+  contradicted: 2
+  attempts: 1
   hash: "65154837924d27c8928ba7e34d345596"
 ---
 
@@ -185,4 +187,12 @@ The Power BI Embed content in apps tenant setting sits in Fabric's developer ten
 risk: Medium. The roadmap says one v2 token can grant access to several reports and datasets, and Learn says an Embed for your customers report on an anonymous page can be viewed by anyone; page permissions and Power BI roles are the documented limits.
 cost: Medium. Learn says the Power BI Embedded service needs an appropriate Power BI Embedded licence and points to capacity planning and pricing; Microsoft has not published any separate charge for Embed Token v2 itself.
 impact: Medium. Makers who embed Power BI content and the visitors of those pages notice it; nothing on the roadmap item or on Learn changes the experience for users of sites that do not embed Power BI.
+-->
+
+<!-- verifier-findings (2026-12-04, held; checked by gpt-6.1-sol)
+The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [contradicted, blocker] What's changing: Learn has not caught up / behaviour: The three cited Power Pages integration pages still say Power Pages uses version 1 of the Generate token API. | Found: Power Pages supports Power BI Embed Token v2, enabling advanced embedding scenarios such as paginated reports. | Fix: Replace the outdated Learn paragraph with: "Microsoft Learn now states that Power Pages supports Power BI Embed Token v2, enabling advanced embedding scenarios such as paginated reports." Cite https://learn.microsoft.com/power-pages/admin/set-up-power-bi-integration. The component and report pages no longer contain the cited v1 limitation; remove the advice to treat paginated report support as only a roadmap plan. | Source: https://learn.microsoft.com/power-pages/admin/set-up-power-bi-integration
+- [contradicted, blocker] What's changing: paginated limitation; Open questions: Learn limitation / behaviour: Current Power Pages Learn pages still state that paginated Power BI reports are unsupported. | Found: Power Pages supports Power BI Embed Token v2, enabling advanced embedding scenarios such as paginated reports. | Fix: Remove the claim that Learn still excludes paginated reports and remove the final Open questions bullet asking when that limitation will be updated. The current integration page explicitly confirms paginated report support; the current component and report pages no longer print the old limitation. | Source: https://learn.microsoft.com/power-pages/admin/set-up-power-bi-integration
+- [unsupported, major] Risk assessment: Change & support; Governance guidance: After rollout / behaviour: Learn currently describes the model-schema loading error as the result of embedding an item requiring version 2 of the Generate token API. | Found: Searched: "Power Pages" "Couldn't load the model schema" "version 2". Read current Set up Power BI integration, Add a Power BI component and Add a Power BI report or dashboard to a web page; none contains this error explanation. | Fix: Remove the Change & support bullet attributing "Couldn't load the model schema associated with this report" to the current Learn documentation, and remove "and Couldn't load the model schema" from the After rollout error-monitoring bullet. Keep the documented configuration-error guidance.
 -->

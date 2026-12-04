@@ -55,6 +55,9 @@ sources:
   - title: "Overview of Microsoft Agent 365"
     url: "https://learn.microsoft.com/microsoft-agent-365/overview"
     kind: "learn"
+  - title: "Preview Microsoft Agent 365 features through the Frontier program"
+    url: "https://learn.microsoft.com/microsoft-agent-365/frontier"
+    kind: "learn"
   - title: "Agent 365 Package Management API overview"
     url: "https://learn.microsoft.com/microsoft-365-copilot/extensibility/api/admin-settings/package/overview"
     kind: "learn"
@@ -124,19 +127,23 @@ changes:
     note: "Corrected after the independent check: preview Copilot Credits billing now starts December 7, 2026, the date Microsoft currently gives, and the unsupported $0 Agent 365 SKU sentence was removed."
   - date: "2026-12-04"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 0 of 80 statements contradicted, 1 unconfirmed; taken offline until corrected"
-version: 4
+  - date: "2026-12-04"
+    note: "Corrected after the independent check: the blocking guidance and notes now say Microsoft documents blocking agent access across the organisation, without claiming it turns off every instance; added the Frontier page as the source for the Global Administrator requirement."
+  - date: "2026-12-04"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 75 statements confirmed"
+version: 5
 verification:
-  status: "held"
+  status: "verified"
   date: "2026-12-04"
-  version: 4
+  version: 5
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 80
-  confirmed: 79
-  unconfirmed: 1
+  claims: 75
+  confirmed: 75
+  unconfirmed: 0
   contradicted: 0
-  attempts: 2
-  hash: "22a8fb35f689d6a16c0b8c18665eabbb"
+  attempts: 0
+  hash: "1cb760d73a8bc0a63ff81785e258cb52"
 ---
 
 ## What's changing
@@ -204,7 +211,7 @@ The preview overview page says the agent is available to customers who opt into 
 
 ### After rollout
 
-- Block the agent if booked meetings show wrong or unauthorised behaviour; blocking an agent turns off all instances created under it.
+- Block the agent if booked meetings show wrong or unauthorised behaviour; Microsoft documents blocking agent access across the organisation.
 - Watch the roadmap item and the Sales Development agent pages on Learn for documentation of the scheduling capability.
 
 ## Governance controls
@@ -222,7 +229,7 @@ The preview overview page says the agent is available to customers who opt into 
 
 The activation step is documented for the Microsoft 365 admin center and needs the AI Administrator or Global Administrator role. Microsoft documents `POST /beta/copilot/admin/catalog/packages/{id}/activate` as a reviewed beta contract for activating onboarded agent templates: `agentManagerScope` selects who may create instances and `policyTemplateId` selects the saved policy template. Availability depends on the matching schema and backend release; the reference does not confirm deployed availability or the Sales Development agent's package identifier.
 
-The Block action works on the agent as a whole. The [Agent 365 agent management](https://learn.microsoft.com/microsoft-agent-365/admin/manage-agents#actions-for-agent-365-agents) page says blocking an agent turns off all instances created under it; the [manage agent instances](https://learn.microsoft.com/microsoft-agent-365/admin/manage-agent-instances#block-agent-instances) page documents blocking individual instances in the same Agents > All Agents area. The Package Management API lists block, unblock and reassign operations for packages, but Microsoft has not confirmed that the Sales Development agent appears as a package there, and the API requires a Microsoft Agent 365 licence. No page documents a switch that disables only meeting scheduling.
+The Block action works on the agent as a whole. [The agent actions page documents blocking agent access across the organisation.](https://learn.microsoft.com/microsoft-agent-365/admin/agent-actions#block-or-unblock-agents) The [manage agent instances](https://learn.microsoft.com/microsoft-agent-365/admin/manage-agent-instances#block-agent-instances) page documents blocking individual instances in the same Agents > All Agents area. The Package Management API lists block, unblock and reassign operations for packages, but Microsoft has not confirmed that the Sales Development agent appears as a package there, and the API requires a Microsoft Agent 365 licence. No page documents a switch that disables only meeting scheduling.
 
 ## Open questions
 
@@ -235,13 +242,4 @@ The Block action works on the agent as a whole. The [Agent 365 agent management]
 risk: Medium. The agent would act on its own, writing to a seller's calendar and sending invitations to an external prospect; Microsoft documents admin activation scoping and a Block action, but no switch for scheduling alone.
 cost: Variable. Microsoft publishes Copilot Credits consumption billing for the Sales Development agent public preview from December 7, 2026; general-availability pricing for meeting scheduling is not yet confirmed.
 impact: Low. Sellers and prospects of the sales teams that use a Sales Development agent notice it; the preview page lets admins choose which users or groups can create instances.
--->
-
-<!-- verifier-findings (2026-12-04, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, blocker] Governance guidance: After rollout; Governance controls / applicability: Blocking the parent agent turns off all instances created under it, as stated by the cited Agent 365 agent management page. | Found: Searched: "blocking an agent" "instances"; "blocking" "all instances" "agent"; "turns off all instances". Read manage-agents, agent-actions and manage-agent-instances. Found organisation-wide access blocking and individual-instance stopping, not parent blocking stopping every instance. | Fix: In Governance guidance, replace 'blocking an agent turns off all instances created under it' with 'Microsoft documents blocking agent access across the organisation'. In Governance controls, replace the sentence attributing the all-instances shutdown to the agent management page with 'The agent actions page documents blocking agent access across the organisation.' Link that sentence to https://learn.microsoft.com/microsoft-agent-365/admin/agent-actions#block-or-unblock-agents. Do not promise that this stops every running instance.
-These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Scope / role: Enabling the Agent 365 Frontier preview requires a tenant Global Administrator. | Found: Only a global admin for the tenant can enable Agent 365 Frontier, and the preview disclaimers in your customer agreements apply. | Fix: Add https://learn.microsoft.com/microsoft-agent-365/frontier to sources for the Global Administrator requirement. | Source: https://learn.microsoft.com/microsoft-agent-365/frontier
-- [supported, minor] controls[0].api; Governance controls / command: POST /beta/copilot/admin/catalog/packages/{id}/activate activates an onboarded agent template for permitted instance creators. | Found: Activate an already-onboarded agent template for the users or groups allowed to create instances from it, and apply the selected policy template. POST https://graph.microsoft.com/beta/copilot/admin/catalog/packages/{id}/activate | Fix: Append to controls[0].note: 'The request body uses agentManagerScope to select permitted instance creators and policyTemplateId to select the saved policy template.' The body properties are correctly explained in the prose but should also be named in the row note. | Source: https://learn.microsoft.com/microsoft-365-copilot/extensibility/api/admin-settings/package/copilotpackageactivationresult-activate
 -->

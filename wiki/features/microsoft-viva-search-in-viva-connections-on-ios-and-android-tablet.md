@@ -46,7 +46,7 @@ sources:
   - title: "Get-M365TeamsApp"
     url: "https://learn.microsoft.com/powershell/module/microsoftteams/get-m365teamsapp"
     kind: "learn"
-  - title: "Whether the Viva Connections (SharePoint app in Teams) app is available in the tenant (Teams admin center)"
+  - title: "Overview of agent and app management and governance in Teams admin center"
     url: "https://learn.microsoft.com/microsoftteams/manage-apps"
     kind: "learn"
   - title: "Whether the Viva Connections (SharePoint app in Teams) app is available in the tenant (PowerShell)"
@@ -65,7 +65,7 @@ controls:
       kind: "powershell"
       call: "Update-M365TeamsApp -Id <app ID> -IsBlocked <Boolean>"
       docs: "https://learn.microsoft.com/powershell/module/microsoftteams/update-m365teamsapp"
-    note: "Blocks the whole app, not tablet search alone. The reference describes its -IsBlocked $true example as unblocking; use the Teams admin center Block option rather than treating $true as a verified blocking value."
+    note: "Blocks the app in Teams, not tablet search alone. Tenants not migrated to unified app management block in both the Teams admin center and Integrated apps in the Microsoft 365 admin center; migrated tenants can use either."
   - governs: "Tenant-wide switch for the search entry point on tablets"
     scope: "tenant"
     ui: null
@@ -82,19 +82,23 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 2 of 45 statements contradicted, 0 unconfirmed; taken offline until corrected"
   - date: "2026-12-04"
     note: "Corrected: search scope now given from Microsoft Support (results from across Microsoft 365 apps, with filters); the PowerShell call shows -IsBlocked <Boolean>, since the reference describes its $true example as unblocking."
-version: 2
+  - date: "2026-12-04"
+    note: "Corrected: removed the claim that a configured home site is a prerequisite, and qualified app blocking: tenants not migrated to unified app management block in both the Teams and Microsoft 365 admin centres."
+  - date: "2026-12-04"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 55 statements confirmed"
+version: 3
 verification:
-  status: "held"
+  status: "verified"
   date: "2026-12-04"
-  version: 2
+  version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 45
-  confirmed: 43
+  claims: 55
+  confirmed: 55
   unconfirmed: 0
-  contradicted: 2
-  attempts: 2
-  hash: "adf14f4f9f29dda576de9b4977c72e73"
+  contradicted: 0
+  attempts: 0
+  hash: "61d41da632e97e1a18f8e8d9c659705e"
 ---
 
 ## What's changing
@@ -123,7 +127,7 @@ The open point is scope. [Microsoft Support](https://support.microsoft.com/offic
 - No change: the roadmap item describes a search entry point, and [Microsoft Support](https://support.microsoft.com/office/viva-connections-on-the-go-753e0607-0bfd-4712-ad7e-18490dd565a2) describes a user selecting the search icon and entering a query.
 
 **Change & support**
-- Tablet users see a new search entry point and a different layout. Combined with the rename to the SharePoint app in Teams, expect questions from users who no longer recognise the app; brief the help desk. Microsoft Learn documents no setting for the tablet search alone at the time of writing (December 2026); blocking the whole app in the Teams admin center removes it along with everything else in the app (see the controls table).
+- Tablet users see a new search entry point and a different layout. Combined with the rename to the SharePoint app in Teams, expect questions from users who no longer recognise the app; brief the help desk. Microsoft Learn documents no setting for the tablet search alone at the time of writing (December 2026); blocking the app blocks it in Teams, not tablet search alone, and tenants not migrated to unified app management block it in both the Teams admin center and the Integrated apps page in the Microsoft 365 admin center (see the controls table).
 
 ## Cost and licensing
 
@@ -142,7 +146,7 @@ The open point is scope. [Microsoft Support](https://support.microsoft.com/offic
 - **Clouds:** Worldwide (Standard Multi-Tenant), per the roadmap record.
 - **Release:** General Availability; status Launched, target April CY2024.
 - **Roles:** the set-up guide names SharePoint administrator permissions to manage home sites and Viva Connections experiences, and Teams administrator (or higher) permissions to pin the app in the Teams admin center.
-- **Prerequisites:** a Viva Connections experience (home site) set up for the tenant. The set-up guide says the app is auto enabled in the Teams app bar by default, and frontline users who see the tailored app experience have it pinned in the first position on mobile and desktop.
+- **Default placement:** the set-up guide says the app is auto enabled in the Teams app bar by default, and frontline users who see the tailored app experience have it pinned in the first position on mobile and desktop.
 
 ## Governance guidance
 
@@ -166,12 +170,12 @@ The open point is scope. [Microsoft Support](https://support.microsoft.com/offic
 <table class="controls">
 <thead><tr><th>Control</th><th>Admin UI</th><th>API and automation</th></tr></thead>
 <tbody>
-<tr><td data-label="Control"><strong>Whether the Viva Connections (SharePoint app in Teams) app is available in the tenant</strong><br><small>Tenant</small><br><small class="controls__note">Blocks the whole app, not tablet search alone. The reference describes its -IsBlocked $true example as unblocking; use the Teams admin center Block option rather than treating $true as a verified blocking value.</small></td><td data-label="Admin UI"><strong>Teams admin center</strong><br>Teams apps › Manage apps › app › Block <a href="https://learn.microsoft.com/microsoftteams/manage-apps" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Update-M365TeamsApp -Id &lt;app ID&gt; -IsBlocked &lt;Boolean&gt;</code> <a href="https://learn.microsoft.com/powershell/module/microsoftteams/update-m365teamsapp" rel="noopener" class="controls__docs">Learn</a></td></tr>
+<tr><td data-label="Control"><strong>Whether the Viva Connections (SharePoint app in Teams) app is available in the tenant</strong><br><small>Tenant</small><br><small class="controls__note">Blocks the app in Teams, not tablet search alone. Tenants not migrated to unified app management block in both the Teams admin center and Integrated apps in the Microsoft 365 admin center; migrated tenants can use either.</small></td><td data-label="Admin UI"><strong>Teams admin center</strong><br>Teams apps › Manage apps › app › Block <a href="https://learn.microsoft.com/microsoftteams/manage-apps" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Update-M365TeamsApp -Id &lt;app ID&gt; -IsBlocked &lt;Boolean&gt;</code> <a href="https://learn.microsoft.com/powershell/module/microsoftteams/update-m365teamsapp" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Tenant-wide switch for the search entry point on tablets</strong><br><small>Tenant</small><br><small class="controls__note">Microsoft Learn documents no setting for this search entry point at the time of writing (December 2026); Viva feature access management lists no Viva Connections module.</small></td><td data-label="Admin UI"><em class="controls__gap">Not yet documented</em></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
 </tbody>
 </table>
 
-- Blocking the app in the Teams admin center removes the whole Viva Connections (SharePoint app in Teams) experience on every platform, not the tablet search alone. The Teams admin page says that with app centric assignment you can also block apps created by Microsoft.
+- Blocking the Viva Connections (SharePoint app in Teams) app blocks it in Teams, not tablet search alone. For tenants not migrated to unified app management, the Teams admin page says to allow or block the app in both the Teams admin center and the Integrated apps page in the Microsoft 365 admin center; migrated tenants can use either admin centre. The Teams admin page says that with app centric assignment you can also block apps created by Microsoft.
 - In the Update-M365TeamsApp reference, Example 3 pairs -IsBlocked $true with the description "Unblocks Bookings app". Test on one app first and confirm the result with Get-M365TeamsApp, whose IsBlocked output reads Blocked or Unblocked.
 - Viva feature access management does not list Viva Connections among its module IDs (Engage, Glint, Insights, Pulse, Skills), so it offers no feature-level policy here at the time of writing (December 2026).
 - Pinning is set in Teams app setup policies, not on the Manage apps page: the set-up guide says the app is auto enabled in the Teams app bar by default and pinned first for frontline users who see tailored apps.
@@ -185,11 +189,4 @@ The open point is scope. [Microsoft Support](https://support.microsoft.com/offic
 risk: Low. The roadmap describes a new way into search inside an app users already have; Microsoft Support says its results come from across Microsoft 365 apps.
 cost: None. Microsoft's Viva service description lists Viva Connections desktop, dashboard and mobile as included in Microsoft 365 and Office 365 F, A, E and Business plans, and publishes no separate charge for tablet search.
 impact: Medium. People who open Viva Connections on an iOS or Android tablet see the new search entry point and layout; the roadmap item names tablets only.
--->
-
-<!-- verifier-findings (2026-12-04, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] Scope: Prerequisites / behaviour: A Viva Connections experience or home site set up for the tenant is a prerequisite. | Found: Viva Connections offers a default out-of-the-box experience without any initial setup. This experience shows tailored out-of-the-box dashboard cards to information workers and frontline workers. | Fix: Remove the sentence 'Prerequisites: a Viva Connections experience (home site) set up for the tenant.' The cited setup guide explicitly documents a default out-of-the-box experience without initial setup; it does not establish a configured home site as a prerequisite for tablet search. | Source: https://learn.microsoft.com/sharepoint/homesites/set-up-admin-center
-- [contradicted, blocker] controls[0].note; Risk assessment: Change & support; Governance controls: first bullet / applicability: Blocking the app in the Teams admin center alone removes the whole Connections experience on every platform. | Found: If your organization isn't migrated to unified app management, allow or block the agent or app in Teams admin center and under the Integrated apps page in Microsoft 365 admin center. | Fix: Replace the unqualified blocking statements and qualify controls[0].note with: 'This blocks the app in Teams, not tablet search alone. For tenants not migrated to unified app management, Microsoft requires blocking in both the Teams admin center and the Integrated apps page in the Microsoft 365 admin center; migrated tenants can use either admin centre.' Cite https://learn.microsoft.com/microsoftteams/manage-apps. Do not describe this as disabling the underlying SharePoint home site or all access outside Teams. | Source: https://learn.microsoft.com/microsoftteams/manage-apps
 -->

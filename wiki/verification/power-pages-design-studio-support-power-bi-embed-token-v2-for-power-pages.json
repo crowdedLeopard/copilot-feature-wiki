@@ -2,107 +2,36 @@
   "slug": "power-pages-design-studio-support-power-bi-embed-token-v2-for-power-pages",
   "roadmapId": 576793,
   "title": "Power Pages: Power BI Embed Token v2 support for paginated reports and multi-report embedding",
-  "status": "verified",
-  "date": "2026-11-25",
+  "status": "held",
+  "date": "2026-12-04",
   "version": 2,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
-  "attempts": 0,
+  "attempts": 1,
   "standard": "8d9ea11d6387",
   "writerStandard": "09a7e0bf2292",
-  "verifierVerdict": "pass",
+  "verifierVerdict": "hold",
   "notes": [],
-  "hold": null,
+  "hold": {
+    "reason": "failed",
+    "since": "2026-12-04",
+    "reasons": [
+      "2 blocking findings (claims 18, 19)"
+    ]
+  },
   "counts": {
-    "claims": 56,
-    "confirmed": 56,
-    "unconfirmed": 0,
-    "contradicted": 0,
-    "blocker": 0,
-    "major": 0,
+    "claims": 58,
+    "confirmed": 55,
+    "unconfirmed": 1,
+    "contradicted": 2,
+    "blocker": 2,
+    "major": 1,
     "minor": 0
   },
-  "summary": "The briefing passes: its roadmap facts, site control path and licensing statements are supported. It correctly distinguishes the launched roadmap capability from Learn's conflicting v1 and paginated-report guidance, and keeps undocumented v2 configuration and migration behaviour open.",
+  "summary": "Hold: the briefing's warning that Microsoft Learn still documents only Embed Token v1 and excludes paginated reports is out of date. Learn now explicitly confirms Embed Token v2 and paginated report support, and the old model-schema error explanation could not be confirmed in the current documentation.",
   "claims": [
     {
       "n": 1,
-      "where": "title; summary; What's changing",
-      "type": "record",
-      "claim": "The roadmap states that Power Pages now supports Power BI Embed Token v2.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "Power Pages now supports Power BI Embed Token v2",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 2,
-      "where": "What's changing",
-      "type": "record",
-      "claim": "The roadmap describes these embedding scenarios as unsupported with Embed Token v1.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "unlocking modern Power BI embedding scenarios that weren't supported with Embed Token v1.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 3,
-      "where": "title; summary; What's changing",
-      "type": "record",
-      "claim": "The roadmap includes paginated RDL reports using Power BI datasets or requiring multi-resource tokens.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "Paginated (RDL) reports, including reports that use Power BI datasets as a data source or require multi-resource tokens.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 4,
-      "where": "summary; What's changing; Risk assessment: Data exposure",
-      "type": "record",
-      "claim": "The roadmap includes data lake-based semantic models requiring dataset and identity permissions in a v2 token.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "Reports backed by data lake–based semantic models, where v2 tokens are required to include dataset and identity permissions in the embed token.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 5,
-      "where": "summary; What's changing; Risk assessment: Data exposure; rationale: risk",
-      "type": "record",
-      "claim": "One v2 token can grant access to multiple reports and datasets.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "Multi‑artifact embedding scenarios, where a single token can grant access to multiple reports and datasets",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 6,
-      "where": "What's changing; controls[1].note; Governance controls",
-      "type": "record",
-      "claim": "The roadmap says makers must use Embed Token v2 to configure these scenarios.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "To use these scenarios, makers must use Embed Token v2 when configuring Power BI embedding in their Power Pages sites.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 7,
-      "where": "What's changing",
-      "type": "record",
-      "claim": "The roadmap describes the capability as enabled by admins, makers or marketers for end users.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "Enabled by admins/makers/marketers for end users",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 8,
       "where": "front matter: status; What's changing; Scope",
       "type": "record",
       "claim": "The roadmap status is Launched.",
@@ -113,7 +42,7 @@
       "fix": null
     },
     {
-      "n": 9,
+      "n": 2,
       "where": "front matter: targetDate; What's changing",
       "type": "record",
       "claim": "The roadmap target is July CY2026.",
@@ -124,7 +53,18 @@
       "fix": null
     },
     {
-      "n": 10,
+      "n": 3,
+      "where": "front matter: previewDate",
+      "type": "record",
+      "claim": "The roadmap provides no preview date.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"previewDate\": null",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 4,
       "where": "front matter: releasePhase; What's changing; Scope",
       "type": "record",
       "claim": "The roadmap release phase is General Availability.",
@@ -135,10 +75,10 @@
       "fix": null
     },
     {
-      "n": 11,
+      "n": 5,
       "where": "front matter: clouds; What's changing; Scope",
       "type": "record",
-      "claim": "The roadmap lists Worldwide (Standard Multi-Tenant).",
+      "claim": "The roadmap lists only Worldwide (Standard Multi-Tenant), without declaring other clouds unavailable.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"clouds\": [\n    \"Worldwide (Standard Multi-Tenant)\"\n  ]",
@@ -146,7 +86,7 @@
       "fix": null
     },
     {
-      "n": 12,
+      "n": 6,
       "where": "front matter: platforms; What's changing; Scope",
       "type": "record",
       "claim": "The roadmap platform is Web.",
@@ -157,29 +97,106 @@
       "fix": null
     },
     {
-      "n": 13,
-      "where": "front matter: previewDate",
+      "n": 7,
+      "where": "title; summary; What's changing",
       "type": "record",
-      "claim": "The record publishes no preview date.",
+      "claim": "The roadmap states that Power Pages now supports Power BI Embed Token v2.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"previewDate\": null",
+      "quote": "Power Pages now supports Power BI Embed Token v2, unlocking modern Power BI embedding scenarios that weren't supported with Embed Token v1.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 8,
+      "where": "What's changing",
+      "type": "record",
+      "claim": "The roadmap describes the listed modern embedding scenarios as unsupported by Embed Token v1.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "unlocking modern Power BI embedding scenarios that weren't supported with Embed Token v1.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 9,
+      "where": "What's changing",
+      "type": "record",
+      "claim": "The roadmap includes paginated RDL reports using Power BI datasets as a data source.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Paginated (RDL) reports, including reports that use Power BI datasets as a data source or require multi-resource tokens.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 10,
+      "where": "What's changing",
+      "type": "record",
+      "claim": "The roadmap includes paginated reports requiring multi-resource tokens.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Paginated (RDL) reports, including reports that use Power BI datasets as a data source or require multi-resource tokens.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 11,
+      "where": "summary; What's changing",
+      "type": "record",
+      "claim": "The roadmap includes reports backed by data lake-based semantic models.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Reports backed by data lake–based semantic models, where v2 tokens are required to include dataset and identity permissions in the embed token.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 12,
+      "where": "What's changing; Risk assessment: Data exposure",
+      "type": "record",
+      "claim": "The roadmap says those data lake-based scenarios require dataset and identity permissions in v2 tokens.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "where v2 tokens are required to include dataset and identity permissions in the embed token.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 13,
+      "where": "summary; What's changing; Risk assessment; rationale: risk",
+      "type": "record",
+      "claim": "The roadmap says one token can grant access to multiple reports and datasets.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Multi‑artifact embedding scenarios, where a single token can grant access to multiple reports and datasets",
       "severity": null,
       "fix": null
     },
     {
       "n": 14,
-      "where": "Scope",
+      "where": "What's changing; controls[1].note; Governance controls",
       "type": "record",
-      "claim": "The record lists no other cloud and does not state that other clouds are unavailable.",
+      "claim": "The roadmap says makers must use Embed Token v2 to use the listed scenarios.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"clouds\": [\n    \"Worldwide (Standard Multi-Tenant)\"\n  ]",
+      "quote": "To use these scenarios, makers must use Embed Token v2 when configuring Power BI embedding in their Power Pages sites.",
       "severity": null,
       "fix": null
     },
     {
       "n": 15,
+      "where": "What's changing",
+      "type": "record",
+      "claim": "The roadmap identifies admins, makers or marketers as enabling the feature for end users.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Enabled by admins/makers/marketers for end users",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 16,
       "where": "What's changing",
       "type": "record",
       "claim": "The roadmap does not explain how a maker selects v2.",
@@ -190,65 +207,43 @@
       "fix": null
     },
     {
-      "n": 16,
-      "where": "What's changing; Why it matters; Open questions",
-      "type": "absence",
-      "claim": "Microsoft has not documented whether existing Power Pages embeds automatically change to v2.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Power Pages Power BI embed token v2 default existing reports automatic; read roadmap, Set up Power BI integration, Add a Power BI component and Add a Power BI report or dashboard to a web page; no v2 migration behaviour stated.",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 17,
-      "where": "front matter: defaultState; Why it matters",
-      "type": "default",
-      "claim": "The arrival default of the v2 change is not stated, so defaultState is unknown.",
+      "where": "What's changing",
+      "type": "record",
+      "claim": "The roadmap does not specify what happens to existing embeds.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: Power Pages Power BI embed token v2 default existing reports automatic; read roadmap and the three cited Power Pages integration/component/Liquid pages; enablement of embedding is documented, but no v2 arrival default is stated.",
+      "source": "roadmap record",
+      "quote": "Power Pages now supports Power BI Embed Token v2, unlocking modern Power BI embedding scenarios that weren't supported with Embed Token v1.",
       "severity": null,
       "fix": null
     },
     {
       "n": 18,
-      "where": "What's changing",
+      "where": "What's changing: Learn has not caught up",
       "type": "behaviour",
-      "claim": "Learn's integration page still says Power Pages uses version 1 of the Generate token API.",
-      "status": "supported",
+      "claim": "The three cited Power Pages integration pages still say Power Pages uses version 1 of the Generate token API.",
+      "status": "contradicted",
       "source": "https://learn.microsoft.com/power-pages/admin/set-up-power-bi-integration",
-      "quote": "Power Pages uses version 1 of the Generate token API.",
-      "severity": null,
-      "fix": null
+      "quote": "Power Pages supports Power BI Embed Token v2, enabling advanced embedding scenarios such as paginated reports.",
+      "severity": "blocker",
+      "fix": "Replace the outdated Learn paragraph with: \"Microsoft Learn now states that Power Pages supports Power BI Embed Token v2, enabling advanced embedding scenarios such as paginated reports.\" Cite https://learn.microsoft.com/power-pages/admin/set-up-power-bi-integration. The component and report pages no longer contain the cited v1 limitation; remove the advice to treat paginated report support as only a roadmap plan."
     },
     {
       "n": 19,
-      "where": "What's changing; Open questions",
+      "where": "What's changing: paginated limitation; Open questions: Learn limitation",
       "type": "behaviour",
-      "claim": "Learn's component page still says paginated Power BI reports are unsupported.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/power-pages/getting-started/add-power-bi",
-      "quote": "Paginated Power BI reports aren't supported.",
-      "severity": null,
-      "fix": null
+      "claim": "Current Power Pages Learn pages still state that paginated Power BI reports are unsupported.",
+      "status": "contradicted",
+      "source": "https://learn.microsoft.com/power-pages/admin/set-up-power-bi-integration",
+      "quote": "Power Pages supports Power BI Embed Token v2, enabling advanced embedding scenarios such as paginated reports.",
+      "severity": "blocker",
+      "fix": "Remove the claim that Learn still excludes paginated reports and remove the final Open questions bullet asking when that limitation will be updated. The current integration page explicitly confirms paginated report support; the current component and report pages no longer print the old limitation."
     },
     {
       "n": 20,
-      "where": "What's changing",
-      "type": "behaviour",
-      "claim": "Learn's Liquid embedding page also still says paginated reports are unsupported.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/power-pages/configure/add-powerbi-report",
-      "quote": "Paginated Power BI reports are not supported.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 21,
       "where": "Why it matters",
       "type": "licensing",
-      "claim": "Embed for your customers lets external viewers consume reports without a Power BI licence.",
+      "claim": "Embed for your customers lets external viewers see reports and dashboards without a Power BI licence.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-pages/getting-started/add-power-bi",
       "quote": "Allows you to securely share the Power BI dashboards or reports to external users without a Power BI license or Microsoft Entra authentication setup.",
@@ -256,7 +251,7 @@
       "fix": null
     },
     {
-      "n": 22,
+      "n": 21,
       "where": "Why it matters",
       "type": "behaviour",
       "claim": "Embed for your customers does not require Microsoft Entra authentication setup for those external viewers.",
@@ -267,10 +262,21 @@
       "fix": null
     },
     {
+      "n": 22,
+      "where": "Why it matters; Scope",
+      "type": "behaviour",
+      "claim": "Embed for your customers uses Power BI Embedded services.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-pages/getting-started/add-power-bi",
+      "quote": "This option uses Power BI Embedded services to integrate Power BI dashboards or reports into your portal.",
+      "severity": null,
+      "fix": null
+    },
+    {
       "n": 23,
       "where": "Risk assessment: Data exposure; rationale: risk",
       "type": "behaviour",
-      "claim": "Anyone can view a dashboard embedded with Embed for your customers on an anonymously accessible webpage.",
+      "claim": "Anyone can view a dashboard embedded with Embed for your customers on an anonymously accessible page.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-pages/getting-started/add-power-bi",
       "quote": "If you add Power BI with Embed for your customers on a webpage that's available anonymously, anyone can view the dashboard.",
@@ -281,7 +287,7 @@
       "n": 24,
       "where": "Risk assessment: Data exposure; rationale: risk",
       "type": "applicability",
-      "claim": "Learn directs administrators to page permissions to secure that embedded dashboard's page.",
+      "claim": "Learn points to page permissions to secure the page containing this embedded content.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-pages/getting-started/add-power-bi",
       "quote": "To secure this page, read Page permissions in Power Pages.",
@@ -290,9 +296,9 @@
     },
     {
       "n": 25,
-      "where": "Risk assessment: Security & identity; rationale: risk",
-      "type": "applicability",
-      "claim": "Apply roles must contain the appropriate Power BI roles when roles have been defined and assigned to reports.",
+      "where": "Risk assessment: Security & identity",
+      "type": "behaviour",
+      "claim": "The Apply roles field must contain the appropriate Power BI roles when roles have been defined and assigned to reports.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-pages/getting-started/add-power-bi",
       "quote": "Apply roles: If you have defined roles in Power BI and assigned them to reports, you must enter the appropriate roles in this field.",
@@ -302,7 +308,7 @@
     {
       "n": 26,
       "where": "Risk assessment: Security & identity",
-      "type": "availability",
+      "type": "applicability",
       "claim": "Apply roles is available only for Embed for your customers.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-pages/getting-started/add-power-bi",
@@ -314,7 +320,7 @@
       "n": 27,
       "where": "Risk assessment: Security & identity; Governance guidance: After rollout",
       "type": "behaviour",
-      "claim": "An RLS-enabled report with no roles passed can produce the configuration error Learn lists.",
+      "claim": "Learn lists missing roles for an RLS-enabled report as a cause of the rendering configuration error.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-pages/admin/set-up-power-bi-integration",
       "quote": "Row-level security in Power BI is enabled, but roles aren't passed in the Power BI component configuration (Advanced settings), or in the roles parameter in the powerbi liquid tag.",
@@ -325,7 +331,7 @@
       "n": 28,
       "where": "Risk assessment: Security & identity; Scope; Governance controls",
       "type": "applicability",
-      "claim": "Embed content in apps must be enabled or the portal cannot render embedded Power BI reports and dashboards.",
+      "claim": "Embed content in apps must be enabled or the portal cannot render embedded Power BI dashboards and reports.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-pages/admin/set-up-power-bi-integration",
       "quote": "Ensure that Embed content in apps is Enabled in your Power BI tenant Developer settings. When disabled, a portal can't render embedded Power BI dashboards or reports.",
@@ -336,10 +342,10 @@
       "n": 29,
       "where": "Risk assessment: Autonomy & actions",
       "type": "absence",
-      "claim": "The roadmap and Learn describe report embedding rather than autonomous actions for this change.",
+      "claim": "No autonomous behaviour is described for this embedding feature.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Power Pages Power BI embedding autonomous actions; read roadmap and cited Power Pages integration, component and Liquid embedding pages; no autonomous behaviour described for Embed Token v2.",
+      "quote": "Searched: Power Pages Power BI autonomous. Read the roadmap record and the cited integration, component and report pages; they describe embedding and viewing, not autonomous actions.",
       "severity": null,
       "fix": null
     },
@@ -347,21 +353,21 @@
       "n": 30,
       "where": "Risk assessment: Change & support; Governance guidance: After rollout",
       "type": "behaviour",
-      "claim": "Learn associates the model-schema loading error with embedded items requiring Generate token API v2.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/power-pages/admin/set-up-power-bi-integration",
-      "quote": "Power Pages uses version 1 of the Generate token API. If any embedded item requires version 2 of the Generate token API, you see this error.",
-      "severity": null,
-      "fix": null
+      "claim": "Learn currently describes the model-schema loading error as the result of embedding an item requiring version 2 of the Generate token API.",
+      "status": "unsupported",
+      "source": null,
+      "quote": "Searched: \"Power Pages\" \"Couldn't load the model schema\" \"version 2\". Read current Set up Power BI integration, Add a Power BI component and Add a Power BI report or dashboard to a web page; none contains this error explanation.",
+      "severity": "major",
+      "fix": "Remove the Change & support bullet attributing \"Couldn't load the model schema associated with this report\" to the current Learn documentation, and remove \"and Couldn't load the model schema\" from the After rollout error-monitoring bullet. Keep the documented configuration-error guidance."
     },
     {
       "n": 31,
-      "where": "Risk assessment: Change & support",
+      "where": "Why it matters; Risk assessment: Change & support; Open questions",
       "type": "absence",
-      "claim": "Microsoft has not documented whether Power Pages v2 support removes that error for existing pages.",
+      "claim": "Microsoft does not document how existing Power Pages embeds change on arrival, including whether v2 removes their old errors.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Power Pages Power BI embed token v2 default existing reports automatic; read Set up Power BI integration and its model-schema error explanation, plus the component and Liquid pages; no existing-page v2 remediation statement.",
+      "quote": "Searched: Power Pages Power BI Embed Token v2 default automatic existing embeds select version site setting; Power Pages Couldn't load the model schema version 2. Opened all three cited Power Pages integration pages; no v2 migration or existing-embed error-remediation statement found.",
       "severity": null,
       "fix": null
     },
@@ -369,7 +375,7 @@
       "n": 32,
       "where": "front matter: licensing.notes; Cost and licensing",
       "type": "licensing",
-      "claim": "Set up Power BI integration requires an appropriate Power BI licence.",
+      "claim": "The Power Pages integration page requires an appropriate Power BI licence.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-pages/admin/set-up-power-bi-integration",
       "quote": "You must have an appropriate Power BI license.",
@@ -389,20 +395,9 @@
     },
     {
       "n": 34,
-      "where": "front matter: licensing.model",
-      "type": "licensing",
-      "claim": "The briefing classifies the separately licensed Power BI Embedded dependency as add-on licensing.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/power-pages/admin/set-up-power-bi-integration",
-      "quote": "You must have an appropriate Power BI license. To use Power BI Embedded service, you must have an appropriate Power BI Embedded license.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 35,
       "where": "Cost and licensing; rationale: cost",
       "type": "cost",
-      "claim": "The Power Pages integration documentation directs administrators to Power BI Embedded capacity planning and pricing.",
+      "claim": "Microsoft directs administrators to Power BI Embedded capacity planning and pricing.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-pages/admin/set-up-power-bi-integration",
       "quote": "Ensure you review capacity planning, and pricing for Power BI Embedded.",
@@ -410,10 +405,10 @@
       "fix": null
     },
     {
-      "n": 36,
+      "n": 35,
       "where": "Cost and licensing",
       "type": "licensing",
-      "claim": "For customer embedding with a Power BI semantic model, the paginated report and model must reside in Premium per capacity or Embedded workspaces.",
+      "claim": "For customer embedding with a Power BI semantic model data source, the paginated report and semantic model must reside in Premium per capacity or Embedded workspaces.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-bi/developer/embedded/embed-paginated-reports",
       "quote": "The paginated report and the Power BI semantic model must reside in a Premium per capacity or Embedded workspace (they can reside in two different workspaces).",
@@ -421,43 +416,43 @@
       "fix": null
     },
     {
+      "n": 36,
+      "where": "Cost and licensing",
+      "type": "applicability",
+      "claim": "The cited paginated-report capacity requirement is a general Power BI embedding rule rather than a Power Pages-specific statement.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-bi/developer/embedded/embed-paginated-reports",
+      "quote": "This article describes how to embed paginated reports using the embedding sample tutorials.",
+      "severity": null,
+      "fix": null
+    },
+    {
       "n": 37,
-      "where": "front matter: licensing.notes; Cost and licensing",
+      "where": "front matter: licensing.notes; Cost and licensing; Open questions; rationale: cost",
       "type": "absence",
-      "claim": "No separate licence specific to Embed Token v2 in Power Pages is published.",
+      "claim": "No separate licence, meter or price specifically for Embed Token v2 in Power Pages is published.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Power Pages Power BI Embed Token v2 licensing price meter capacity; read integration prerequisites and licensing search results, including Power Platform licensing FAQs and Power BI capacity guidance; no separate v2 licence.",
+      "quote": "Searched: Power Pages Embed Token v2 licensing price meter additional capacity; Power Pages Embed Token v2 price license. Read integration licensing notes, paginated-report prerequisites and Power Platform licensing FAQ search excerpts; no separate v2 entitlement or charge found.",
       "severity": null,
       "fix": null
     },
     {
       "n": 38,
-      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
+      "where": "Cost and licensing; Open questions",
       "type": "absence",
-      "claim": "No meter or price specific to Embed Token v2 in Power Pages is published.",
+      "claim": "No additional Power Pages v2-scenario licensing requirement beyond the stated Power BI requirements is documented.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Power Pages Power BI Embed Token v2 licensing price meter capacity; read integration page, Power BI capacity/SKU billing excerpts and Power Platform licensing FAQ excerpts; general capacity charges found, no Power Pages v2-specific charge.",
+      "quote": "Searched: Power Pages Embed Token v2 licensing price meter additional capacity. Opened Set up Power BI integration and Embed Power BI paginated reports and read licensing FAQ excerpts; no additional Power Pages v2-specific licensing requirement found.",
       "severity": null,
       "fix": null
     },
     {
       "n": 39,
-      "where": "Cost and licensing; Scope; Open questions",
-      "type": "absence",
-      "claim": "Power Pages-specific additional prerequisites or licence requirements for the new v2 scenarios are not documented.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Power Pages Power BI Embed Token v2 licensing price meter capacity; Power Pages Power BI Embed token version 2 select configuration. Read cited Power Pages pages and Embed Power BI paginated reports; no Power Pages v2-specific prerequisites.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 40,
       "where": "Scope; rationale: impact",
       "type": "behaviour",
-      "claim": "Makers can add Power BI components to display reports and dashboards on site pages.",
+      "claim": "Makers can add Power BI components to Power Pages pages to display reports and dashboards to visitors.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-pages/getting-started/add-power-bi",
       "quote": "You can add a Power BI component on a page to display Power BI dashboards and reports on your portal.",
@@ -465,10 +460,10 @@
       "fix": null
     },
     {
-      "n": 41,
+      "n": 40,
       "where": "Scope",
       "type": "behaviour",
-      "claim": "Power BI reports and dashboards can also be added using Liquid tags.",
+      "claim": "Power BI reports and dashboards can also be added using the powerbi Liquid tag.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-pages/configure/add-powerbi-report",
       "quote": "You can add a Power BI report or dashboard to a web page by using the powerbi Liquid tag.",
@@ -476,10 +471,10 @@
       "fix": null
     },
     {
-      "n": 42,
+      "n": 41,
       "where": "Scope",
       "type": "applicability",
-      "claim": "Power BI visualization must be enabled on the site before embedding.",
+      "claim": "Power BI visualization must be enabled on the site to embed this content.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-pages/admin/set-up-power-bi-integration",
       "quote": "To view dashboards and reports from Power BI on webpages on a website, you must enable Power BI visualization from the Power Platform admin center.",
@@ -487,7 +482,7 @@
       "fix": null
     },
     {
-      "n": 43,
+      "n": 42,
       "where": "Scope",
       "type": "applicability",
       "claim": "Embed for your customers requires the Power BI Embedded service to be enabled.",
@@ -498,10 +493,10 @@
       "fix": null
     },
     {
-      "n": 44,
+      "n": 43,
       "where": "Scope",
       "type": "applicability",
-      "claim": "The documented setup requires selecting the workspaces whose reports and dashboards the site displays.",
+      "claim": "Power BI Embedded setup includes selecting the workspaces whose dashboards and reports the site displays.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-pages/admin/set-up-power-bi-integration",
       "quote": "Select the Edit workspaces link and choose the workspaces you want to display dashboards and reports from in your portal. Move these workspaces to the Selected Workspaces list.",
@@ -509,21 +504,43 @@
       "fix": null
     },
     {
+      "n": 44,
+      "where": "Scope",
+      "type": "absence",
+      "claim": "Learn does not give additional Power Pages setup prerequisites specifically for selecting v2.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Power Pages Power BI Embed Token v2 default automatic existing embeds select version site setting. Read integration setup, component properties, Liquid report embedding and Configure site settings; no v2-specific selector prerequisites found.",
+      "severity": null,
+      "fix": null
+    },
+    {
       "n": 45,
-      "where": "controls[0].ui; Governance guidance: Before rollout; Governance controls",
+      "where": "controls[0].ui; Governance controls table; Governance guidance: Before rollout",
       "type": "admin-path",
-      "claim": "The enablement path is Power Platform admin center > Resources > Power Pages sites > site > Manage > Services > Enable Power BI Embedded.",
+      "claim": "Power Platform admin center > Resources > Power Pages sites > site > Manage > Services > Enable Power BI Embedded reaches the site control.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-pages/admin/set-up-power-bi-integration",
-      "quote": "Under Resources choose Power Pages sites. Select the site where you want to enable Power BI Embedded service. Select Manage from the main menu. On the site information page, in the Services section, enable the Enable Power BI Embedded toggle.",
+      "quote": "Under Resources choose Power Pages sites. ... Select Manage from the main menu. ... On the site information page, in the Services section, enable the Enable Power BI Embedded toggle.",
       "severity": null,
       "fix": null
     },
     {
       "n": 46,
+      "where": "controls[0].note; Governance controls table",
+      "type": "behaviour",
+      "claim": "Enabling or disabling Power BI integration restarts the website and makes it unavailable for a few minutes.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-pages/admin/set-up-power-bi-integration",
+      "quote": "While Power BI Embedded service is being enabled, the website restarts and is unavailable for a few minutes. ... While Power BI Embedded service is being disabled, the website restarts and is unavailable for a few minutes.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 47,
       "where": "controls[0].note; Governance controls",
       "type": "admin-path",
-      "claim": "A separate Power BI Visualization toggle is in the site's Services section.",
+      "claim": "The same site's Services section has a separate Power BI Visualization toggle.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-pages/admin/set-up-power-bi-integration",
       "quote": "On the site information page, in the Services section, enable the Power BI Visualization toggle.",
@@ -531,32 +548,10 @@
       "fix": null
     },
     {
-      "n": 47,
-      "where": "controls[0].note; Governance controls",
-      "type": "behaviour",
-      "claim": "Enabling the integration restarts the site and makes it unavailable for a few minutes.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/power-pages/admin/set-up-power-bi-integration",
-      "quote": "While Power BI Embedded service is being enabled, the website restarts and is unavailable for a few minutes.",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 48,
-      "where": "controls[0].note; Governance controls",
-      "type": "behaviour",
-      "claim": "Disabling the integration also restarts the site and makes it unavailable for a few minutes.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/power-pages/admin/set-up-power-bi-integration",
-      "quote": "While Power BI Embedded service is being disabled, the website restarts and is unavailable for a few minutes.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 49,
-      "where": "controls[0].note; Governance controls",
+      "where": "controls[0].note; Governance controls table",
       "type": "role",
-      "claim": "Learn names the Global administrator account for the Power BI Embedded setup.",
+      "claim": "Learn names a Global administrator account for Power BI Embedded setup.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-pages/admin/set-up-power-bi-integration",
       "quote": "You must sign in with the same Global administrator account that you used to enable the Power BI Embedded service.",
@@ -564,65 +559,76 @@
       "fix": null
     },
     {
-      "n": 50,
-      "where": "controls[0].api; Governance controls",
+      "n": 49,
+      "where": "controls[0].api; Governance controls: site toggles not documented as scriptable",
       "type": "absence",
-      "claim": "No documented automation operation sets the site's Power BI visualization or Embedded service toggles.",
+      "claim": "No documented automation operation sets the site's Power BI visualization or Power BI Embedded integration toggles.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Power Pages enable Power BI Embedded visualization PowerShell pac admin Power Platform API site settings automation; Power BI adx_sitesetting. Read admin-api, Websites API operations, pac pages and configure-site-settings; no toggle operation.",
+      "quote": "Searched: Power Pages Power BI Embedded enable disable API PowerShell pac admin; Microsoft.PowerApps.Administration.PowerShell Power BI portal; Power BI pac pages pac admin. Read admin-api and pac pages references; searched Power Platform API and PowerShell results. No toggle operation found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 50,
+      "where": "controls[1].ui and controls[1].api; Governance controls; Open questions",
+      "type": "absence",
+      "claim": "Microsoft documents no site-level UI or automation selector between Embed Token v1 and v2.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Power Pages Power BI token version setting; Power Pages Power BI site setting token; Power BI powerpages api.powerplatform.com. Read integration, component, report, admin-api, pac pages and Configure site settings pages; no Power Pages token-version selector found.",
       "severity": null,
       "fix": null
     },
     {
       "n": 51,
-      "where": "controls[1].ui; controls[1].api; controls[1].note; Governance guidance: At rollout; Governance controls",
-      "type": "absence",
-      "claim": "Learn documents neither a UI selector nor an automation control choosing v1 or v2 for Power Pages embeds.",
+      "where": "front matter: defaultState; Why it matters",
+      "type": "default",
+      "claim": "The default state of the v2 change on arrival is not stated.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Power Pages Power BI Embed token version 2 select configuration; Power Pages Power BI token version v2 Dataverse site setting adx_sitesetting. Read integration, component, Liquid, site-settings, pac pages and Websites API references; no selector.",
+      "quote": "Searched: Power Pages Power BI Embed Token v2 default automatic existing embeds select version site setting. Read roadmap, integration, component and report pages. They describe enabling integration but do not state v2 arrival behaviour for existing embeds or a v2 default.",
       "severity": null,
       "fix": null
     },
     {
       "n": 52,
-      "where": "controls[0].scope; Governance controls",
-      "type": "applicability",
-      "claim": "The documented Power BI embedding toggles apply per site rather than selecting a token version.",
+      "where": "front matter: licensing.model",
+      "type": "licensing",
+      "claim": "The add-on licensing model reflects the separately required Power BI Embedded entitlement for customer embedding.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-pages/admin/set-up-power-bi-integration",
-      "quote": "Select the site where you want to enable Power BI Embedded service. Select Manage from the main menu.",
+      "quote": "To use Power BI Embedded service, you must have an appropriate Power BI Embedded license.",
       "severity": null,
       "fix": null
     },
     {
       "n": 53,
-      "where": "Governance controls",
-      "type": "behaviour",
-      "claim": "The Power Pages admin API page lists site start, stop, WAF and visibility operations.",
+      "where": "front matter: cost; rationale: cost",
+      "type": "cost",
+      "claim": "The medium cost rating is consistent with the documented additional Power BI Embedded licensing requirement.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/power-pages/admin/admin-api",
-      "quote": "Start Website; Stop Website; Create WAF Rules; Disable WAF; Enable WAF; Update Site Visibility",
+      "source": "https://learn.microsoft.com/power-pages/admin/set-up-power-bi-integration",
+      "quote": "To use Power BI Embedded service, you must have an appropriate Power BI Embedded license. Ensure you review capacity planning, and pricing for Power BI Embedded.",
       "severity": null,
       "fix": null
     },
     {
       "n": 54,
-      "where": "Governance controls",
-      "type": "role",
-      "claim": "Managing Power BI developer settings requires the Fabric administrator role.",
+      "where": "Governance controls: Power Pages admin API page",
+      "type": "behaviour",
+      "claim": "The cited Power Pages admin API page lists start, stop, WAF and visibility operations but no Power BI operation.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/fabric/admin/service-admin-portal-developer",
-      "quote": "To manage Power BI developer settings, you must be a Fabric administrator.",
+      "source": "https://learn.microsoft.com/power-pages/admin/admin-api",
+      "quote": "Start Website ... Stop Website ... Create WAF Rules ... Disable WAF ... Enable WAF ... Update Site Visibility",
       "severity": null,
       "fix": null
     },
     {
       "n": 55,
-      "where": "Governance controls",
+      "where": "Governance controls: Fabric developer tenant settings",
       "type": "admin-path",
-      "claim": "The developer settings page gives OneLake catalog > Govern > Configurations > Tenant settings as the route to tenant settings.",
+      "claim": "The Developer tenant settings page gives OneLake catalog > Govern > Configurations > Tenant settings as the configuration route.",
       "status": "supported",
       "source": "https://learn.microsoft.com/fabric/admin/service-admin-portal-developer",
       "quote": "These settings are configured in OneLake catalog > Govern > Configurations > Tenant settings.",
@@ -631,23 +637,45 @@
     },
     {
       "n": 56,
-      "where": "Risk assessment: Data exposure; Open questions",
+      "where": "Governance controls: Fabric developer tenant settings",
+      "type": "role",
+      "claim": "Managing Power BI developer settings requires a Fabric administrator.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/fabric/admin/service-admin-portal-developer",
+      "quote": "To manage Power BI developer settings, you must be a Fabric administrator.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 57,
+      "where": "rationale: impact",
       "type": "absence",
-      "claim": "The identity supplying dataset and identity permissions for Power Pages v2 data lake-based embeds is not described.",
+      "claim": "Neither the roadmap nor the checked Learn pages describes a changed experience for visitors of sites that do not embed Power BI.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Power Pages Power BI embed token v2 version select site setting automatic existing embeds identity. Read roadmap, integration/component/Liquid pages and generic Power BI identity excerpts; none specifies the Power Pages v2 data lake identity mapping.",
+      "quote": "Searched: Power Pages Power BI Embed Token v2 default automatic existing embeds select version site setting. Read roadmap and the integration, component and report pages; no change for non-embedding sites is described.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 58,
+      "where": "Risk assessment: Data exposure; Open questions: identity",
+      "type": "absence",
+      "claim": "The identity supplying dataset and identity permissions for Power Pages data lake-backed v2 embeds is not specifically described.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Power Pages Embed Token v2 licensing price meter additional capacity identity permissions. Read roadmap, integration setup and Generate an embed token search excerpts; general effective-identity rules do not identify the Power Pages data lake scenario's supplying identity.",
       "severity": null,
       "fix": null
     }
   ],
   "precheck": {
-    "at": "2026-11-25T14:00:41.069Z",
+    "at": "2026-12-04T22:05:17.928Z",
     "summary": {
       "links": 7,
-      "unreachable": 5,
+      "unreachable": 0,
       "uiPaths": 1,
-      "uiPathsWithMissingWords": 1,
+      "uiPathsWithMissingWords": 0,
       "apiCalls": 0,
       "apiCallsNotOnPage": 0,
       "roadmapDrift": 0
@@ -660,18 +688,18 @@
       },
       {
         "url": "https://learn.microsoft.com/power-pages/admin/set-up-power-bi-integration",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/power-pages/getting-started/add-power-bi",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/power-pages/configure/add-powerbi-report",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/power-pages/admin/admin-api",
@@ -680,13 +708,13 @@
       },
       {
         "url": "https://learn.microsoft.com/power-bi/developer/embedded/embed-paginated-reports",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/fabric/admin/service-admin-portal-developer",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       }
     ],
     "controlChecks": [
@@ -695,7 +723,7 @@
         "side": "ui",
         "governs": "Whether Power BI visualization and the Power BI Embedded service are enabled on a site",
         "docs": "https://learn.microsoft.com/power-pages/admin/set-up-power-bi-integration",
-        "reachable": false,
+        "reachable": true,
         "segments": [
           "Resources",
           "Power Pages sites",
@@ -703,13 +731,7 @@
           "Services",
           "Enable Power BI Embedded"
         ],
-        "missing": [
-          "Resources",
-          "Power Pages sites",
-          "Manage",
-          "Services",
-          "Enable Power BI Embedded"
-        ]
+        "missing": []
       }
     ],
     "roadmapDrift": []
@@ -723,6 +745,12 @@
     },
     {
       "date": "2026-11-18",
+      "status": "verified",
+      "version": 2,
+      "model": "gpt-6.1-sol"
+    },
+    {
+      "date": "2026-11-25",
       "status": "verified",
       "version": 2,
       "model": "gpt-6.1-sol"

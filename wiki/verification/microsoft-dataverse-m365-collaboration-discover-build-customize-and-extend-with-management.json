@@ -3,7 +3,7 @@
   "roadmapId": 576752,
   "title": "Microsoft Dataverse: management MCP server for building and governing MCP servers",
   "status": "verified-with-gaps",
-  "date": "2026-11-26",
+  "date": "2026-12-04",
   "version": 4,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
@@ -14,24 +14,24 @@
   "notes": [],
   "hold": null,
   "counts": {
-    "claims": 65,
-    "confirmed": 65,
+    "claims": 68,
+    "confirmed": 68,
     "unconfirmed": 0,
     "contradicted": 0,
     "blocker": 0,
     "major": 0,
     "minor": 2
   },
-  "summary": "The briefing passes: its roadmap facts and documented controls are supported, including the updated Microsoft 365 server-blocking guidance. The connector-policy path stops early, and the general premium-connector licensing statement needs an additional citation. Management-endpoint licensing and specific governance remain documented gaps, not promises of free use or inherited protection.",
+  "summary": "The briefing passes: its roadmap facts, documented controls and narrowly stated management-endpoint gaps are supported. Two minor corrections remain: cite the premium-connector licensing evidence and finish the connector-policy navigation path.",
   "claims": [
     {
       "n": 1,
-      "where": "title; front matter: products",
+      "where": "front matter: products; title",
       "type": "record",
-      "claim": "The roadmap identifies this as a Microsoft Dataverse management MCP server feature.",
+      "claim": "The roadmap product is Microsoft Dataverse.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "Microsoft Dataverse: Microsoft 365 collaboration - Discover, build, customize, and extend with management MCP server",
+      "quote": "\"products\": [\"Microsoft Dataverse\"]",
       "severity": null,
       "fix": null
     },
@@ -39,7 +39,7 @@
       "n": 2,
       "where": "front matter: status",
       "type": "record",
-      "claim": "The feature is in development.",
+      "claim": "The roadmap status is In development.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"status\": \"In development\", \"statusKey\": \"in-development\"",
@@ -50,7 +50,7 @@
       "n": 3,
       "where": "front matter: releasePhase",
       "type": "record",
-      "claim": "The roadmap lists General Availability and Preview release phases.",
+      "claim": "The release phases are General Availability and Preview.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"releasePhase\": [\"General Availability\", \"Preview\"]",
@@ -61,7 +61,7 @@
       "n": 4,
       "where": "front matter: clouds; What's changing; Scope",
       "type": "record",
-      "claim": "The roadmap scope is Worldwide (Standard Multi-Tenant).",
+      "claim": "The roadmap lists Worldwide (Standard Multi-Tenant).",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\"]",
@@ -72,7 +72,7 @@
       "n": 5,
       "where": "front matter: platforms",
       "type": "record",
-      "claim": "The roadmap lists Web as the platform.",
+      "claim": "The roadmap platform is Web.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"platforms\": [\"Web\"]",
@@ -94,7 +94,7 @@
       "n": 7,
       "where": "front matter: previewDate; What's changing",
       "type": "record",
-      "claim": "The roadmap preview target is March CY2026.",
+      "claim": "March CY2026 is the roadmap preview target.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"previewDate\": \"March CY2026\"",
@@ -103,20 +103,9 @@
     },
     {
       "n": 8,
-      "where": "front matter: roadmapModified",
-      "type": "record",
-      "claim": "The roadmap record was modified at 2026-10-16T19:08:36.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"modified\": \"2026-10-16T19:08:36\"",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 9,
       "where": "front matter: defaultState; What's changing",
       "type": "default",
-      "claim": "The feature reaches its intended administrators, makers and marketers automatically, supporting defaultState on.",
+      "claim": "The default state is on, based on automatic enablement for admins, makers and marketers.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "Enabled for admins/makers/marketers automatically",
@@ -124,8 +113,19 @@
       "fix": null
     },
     {
+      "n": 9,
+      "where": "front matter: roadmapModified",
+      "type": "record",
+      "claim": "The roadmap modification timestamp is 2026-10-16T19:08:36.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"modified\": \"2026-10-16T19:08:36\"",
+      "severity": null,
+      "fix": null
+    },
+    {
       "n": 10,
-      "where": "What's changing; title",
+      "where": "title; What's changing; Why it matters",
       "type": "record",
       "claim": "The management MCP server is a build surface and registry for agent-ready tools within an environment.",
       "status": "supported",
@@ -138,10 +138,10 @@
       "n": 11,
       "where": "summary; What's changing; Scope",
       "type": "behaviour",
-      "claim": "The management server exposes an environment-scoped HTTP URL.",
+      "claim": "The management server has an environment-scoped endpoint.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-copilot-studio/mcp-management",
-      "quote": "Environment-level URL ... https://agent365.svc.cloud.microsoft/mcp/environments/{environmentId}/servers/MCPManagement",
+      "quote": "| `MCPManagement` | `https://agent365.svc.cloud.microsoft/mcp/environments/{environmentId}/servers/MCPManagement` | Microsoft management MCP server | `McpServers.Management.All` |",
       "severity": null,
       "fix": null
     },
@@ -152,7 +152,7 @@
       "claim": "Developers and agents can discover Microsoft-authored or certified MCP servers.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "developers and agents can discover, assemble, and deploy MCP servers ... Find MCP servers authored, hosted, or certified by Microsoft",
+      "quote": "Find MCP servers authored, hosted, or certified by Microsoft",
       "severity": null,
       "fix": null
     },
@@ -160,7 +160,7 @@
       "n": 13,
       "where": "What's changing",
       "type": "record",
-      "claim": "The roadmap describes access to more than 1,470 connectors.",
+      "claim": "The roadmap describes querying more than 1,470 connectors and their individual actions.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "Query and explore over 1,470 connectors and their individual actions",
@@ -171,26 +171,15 @@
       "n": 14,
       "where": "What's changing",
       "type": "behaviour",
-      "claim": "The server can retrieve connectors and their individual operations.",
+      "claim": "The management server can discover custom APIs in the environment.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-copilot-studio/mcp-management",
-      "quote": "GetConnectorsAsync ... Gets all connectors. ... GetConnectorOperationsAsync ... Gets operations for a specific connector.",
+      "quote": "GetCustomAPIs\n\nGets all available custom APIs in the current environment.",
       "severity": null,
       "fix": null
     },
     {
       "n": 15,
-      "where": "What's changing",
-      "type": "behaviour",
-      "claim": "The server can discover custom APIs available in the current environment.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-copilot-studio/mcp-management",
-      "quote": "GetCustomAPIs ... Gets all available custom APIs in the current environment.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 16,
       "where": "summary; What's changing",
       "type": "record",
       "claim": "New MCP servers can be assembled from connector actions, APIs and reusable tools.",
@@ -201,10 +190,21 @@
       "fix": null
     },
     {
+      "n": 16,
+      "where": "What's changing",
+      "type": "record",
+      "claim": "An existing MCP server such as the Dataverse MCP server can be cloned.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Clone an existing MCP server, such as a Dataverse MCP, and tailor it by adding or removing tools to match your scenario",
+      "severity": null,
+      "fix": null
+    },
+    {
       "n": 17,
       "where": "What's changing",
       "type": "record",
-      "claim": "An existing server such as Dataverse MCP can be cloned and customized by adding or removing tools.",
+      "claim": "A cloned server can be tailored by adding or removing tools.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "Clone an existing MCP server, such as a Dataverse MCP, and tailor it by adding or removing tools to match your scenario",
@@ -213,20 +213,97 @@
     },
     {
       "n": 18,
-      "where": "What's changing: reusable tools",
-      "type": "record",
-      "claim": "The resulting modular MCP endpoints can be reused across agents.",
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "Learn documents a tool for creating an MCP server.",
       "status": "supported",
-      "source": "roadmap record",
-      "quote": "Use MCP servers as modular, scenario-focused endpoints that can be reused across agents",
+      "source": "https://learn.microsoft.com/microsoft-copilot-studio/mcp-management",
+      "quote": "CreateMCPServer\n\nCreates a new MCP server instance in the current environment.",
       "severity": null,
       "fix": null
     },
     {
       "n": 19,
-      "where": "What's changing; Scope",
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "Learn documents a tool for updating an MCP server.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-copilot-studio/mcp-management",
+      "quote": "UpdateMCPServer\n\nUpdates an existing MCP server instance.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 20,
+      "where": "What's changing; Risk assessment",
+      "type": "behaviour",
+      "claim": "Learn documents a tool for publishing an MCP server.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-copilot-studio/mcp-management",
+      "quote": "PublishMCPServer\n\nPublishes an environment-level MCP server to tenant scope.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 21,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "Learn documents a tool for deleting an MCP server.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-copilot-studio/mcp-management",
+      "quote": "DeleteMCPServer\n\nDeletes an MCP server instance.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 22,
+      "where": "What's changing; Risk assessment: Data exposure",
+      "type": "behaviour",
+      "claim": "MCP server tools can be backed by connector operations.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-copilot-studio/mcp-management",
+      "quote": "CreateToolWithConnector\n\nCreates a new tool with a connector in an MCP server.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 23,
+      "where": "summary; What's changing",
+      "type": "behaviour",
+      "claim": "Microsoft Graph API operations can be used as MCP tools.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-copilot-studio/mcp-management",
+      "quote": "CreateToolWithGraph\n\nCreates a new tool with a Graph API operation in an MCP server.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 24,
+      "where": "summary; What's changing; Risk assessment",
+      "type": "behaviour",
+      "claim": "Custom APIs can be associated with tools in an MCP server.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-copilot-studio/mcp-management",
+      "quote": "CreateToolWithCustomAPI\n\n- Creates a new tool with a custom API in an MCP server.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 25,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "Remote APIs can back MCP server tools.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-copilot-studio/mcp-management",
+      "quote": "CreateToolWithRemoteAPI\n\nCreates a new tool with a remote API in an MCP server.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 26,
+      "where": "What's changing",
       "type": "record",
-      "claim": "The roadmap describes use from Visual Studio Code, Claude and HTTP-capable agents or tools.",
+      "claim": "The roadmap describes using the management server from Visual Studio Code.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "Use in Visual Studio Code, Claude, or any agent or tool that supports HTTP",
@@ -234,29 +311,51 @@
       "fix": null
     },
     {
-      "n": 20,
-      "where": "Why it matters; Risk assessment: Change & support; rationale: risk",
+      "n": 27,
+      "where": "What's changing",
       "type": "record",
-      "claim": "Servers can be composed, published and maintained through API calls without a UI.",
+      "claim": "The roadmap describes using the management server from Claude.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "Accessible as a simple environment scoped URL—no UI required ... Compose, publish, and maintain MCP servers entirely through API calls",
+      "quote": "Use in Visual Studio Code, Claude, or any agent or tool that supports HTTP",
       "severity": null,
       "fix": null
     },
     {
-      "n": 21,
+      "n": 28,
+      "where": "What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap describes compatibility with agents or tools that support HTTP.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Use in Visual Studio Code, Claude, or any agent or tool that supports HTTP",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 29,
+      "where": "What's changing; Why it matters; Risk assessment; rationale: risk",
+      "type": "record",
+      "claim": "The management experience can compose, publish and maintain servers entirely through API calls without a UI.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Accessible as a simple environment scoped URL—no UI required\n- Use in Visual Studio Code, Claude, or any agent or tool that supports HTTP\n- Compose, publish, and maintain MCP servers entirely through API calls",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 30,
       "where": "summary; Why it matters; controls[4].note; rationale: risk",
       "type": "record",
-      "claim": "The roadmap says DLP policies apply to the management MCP server.",
+      "claim": "The roadmap says DLP policies can be enforced.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "Enterprise ready governance and control ... Enforce data loss prevention (DLP) policies",
+      "quote": "Enterprise ready governance and control\n\n- Enforce data loss prevention (DLP) policies",
       "severity": null,
       "fix": null
     },
     {
-      "n": 22,
+      "n": 31,
       "where": "summary; Risk assessment: Security & identity; controls[4].note",
       "type": "record",
       "claim": "The roadmap says access controls apply at MCP server level.",
@@ -267,10 +366,10 @@
       "fix": null
     },
     {
-      "n": 23,
-      "where": "Why it matters; Risk assessment: Security & identity; controls[4].note; rationale: risk",
+      "n": 32,
+      "where": "Risk assessment: Security & identity; Why it matters; controls[4].note; rationale: risk",
       "type": "record",
-      "claim": "The roadmap says access controls apply to individual tools.",
+      "claim": "The roadmap says access controls apply at individual tool level.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "Apply access controls at both the MCP server and individual tool level",
@@ -278,123 +377,24 @@
       "fix": null
     },
     {
-      "n": 24,
-      "where": "What's changing: Learn tool operations",
-      "type": "behaviour",
-      "claim": "Learn documents an operation for creating MCP servers.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-copilot-studio/mcp-management",
-      "quote": "CreateMCPServer ... Creates a new MCP server instance in the current environment.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 25,
-      "where": "What's changing: Learn tool operations",
-      "type": "behaviour",
-      "claim": "Learn documents an operation for updating MCP servers.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-copilot-studio/mcp-management",
-      "quote": "UpdateMCPServer ... Updates an existing MCP server instance.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 26,
-      "where": "What's changing: Learn tool operations",
-      "type": "behaviour",
-      "claim": "Learn documents an operation for publishing MCP servers.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-copilot-studio/mcp-management",
-      "quote": "PublishMCPServer ... Publishes an environment-level MCP server to tenant scope.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 27,
-      "where": "What's changing: Learn tool operations",
-      "type": "behaviour",
-      "claim": "Learn documents an operation for deleting MCP servers.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-copilot-studio/mcp-management",
-      "quote": "DeleteMCPServer ... Deletes an MCP server instance.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 28,
-      "where": "What's changing; Risk assessment: Data exposure",
-      "type": "behaviour",
-      "claim": "The management reference supports connector-backed tools.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-copilot-studio/mcp-management",
-      "quote": "CreateToolWithConnector ... Creates a new tool with a connector in an MCP server.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 29,
-      "where": "summary; What's changing",
-      "type": "behaviour",
-      "claim": "The management reference supports Microsoft Graph API-backed tools.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-copilot-studio/mcp-management",
-      "quote": "GetGraphApisAsync ... Gets all Microsoft Graph APIs. ... CreateToolWithGraph ... Creates a new tool with a Graph API operation in an MCP server.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 30,
-      "where": "summary; What's changing; Risk assessment: Data exposure",
-      "type": "behaviour",
-      "claim": "The management reference supports Dataverse custom API-backed tools.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-copilot-studio/mcp-management",
-      "quote": "CreateToolWithCustomAPI ... Creates a new tool with a custom API in an MCP server.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 31,
-      "where": "What's changing",
-      "type": "behaviour",
-      "claim": "The management reference supports remote API-backed tools.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-copilot-studio/mcp-management",
-      "quote": "CreateToolWithRemoteAPI ... Creates a new tool with a remote API in an MCP server.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 32,
+      "n": 33,
       "where": "Why it matters; Risk assessment: Autonomy & actions",
       "type": "behaviour",
-      "claim": "API-backed tools can include actions that write business data.",
+      "claim": "APIs included in MCP tools can perform writes rather than only reads.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-apps/developer/data-platform/custom-actions",
-      "quote": "An Action is an operation that makes changes to data in the system. ... Custom API provides the option to define custom Functions.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 33,
-      "where": "Risk assessment: Autonomy & actions; rationale: impact",
-      "type": "behaviour",
-      "claim": "Agents can invoke write-capable MCP tools.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-copilot-studio/mcp-dataverse",
-      "quote": "create_record and update_record – Allow copilots to log new actions or modify existing records as part of conversational workflows.",
+      "quote": "An Action is an operation that makes changes to data in the system. It's invoked using the Http POST method and parameters are passed in the body of the request.",
       "severity": null,
       "fix": null
     },
     {
       "n": 34,
-      "where": "Why it matters: central place to see what exists",
-      "type": "behaviour",
-      "claim": "The management server offers an environment inventory of MCP server instances.",
+      "where": "Risk assessment: Autonomy & actions; rationale: impact",
+      "type": "record",
+      "claim": "The resulting servers provide tools for agents to use.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-copilot-studio/mcp-management",
-      "quote": "GetMCPServers ... Gets all MCP server instances in the current environment.",
+      "source": "roadmap record",
+      "quote": "Use MCP servers as modular, scenario-focused endpoints that can be reused across agents",
       "severity": null,
       "fix": null
     },
@@ -402,10 +402,10 @@
       "n": 35,
       "where": "front matter: licensing.model; Cost and licensing; rationale: cost",
       "type": "absence",
-      "claim": "Licensing for the management MCP server itself is not yet published, supporting model unknown.",
+      "claim": "A licence entitlement specific to the management server is not yet published.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: MCPManagement licensing price Copilot Credits; management MCP licensing. Opened mcp-management and billing-licensing; searched Dataverse MCP costs. Published Dataverse data-tool and consuming-agent rules do not name entitlement for this management endpoint.",
+      "quote": "Searched: 'management MCP server' licensing; 'mcp-management' licensing management server. Read mcp-management, billing-licensing and tooling-servers-overview; Dataverse data-endpoint billing is documented separately, not as management-server entitlement.",
       "severity": null,
       "fix": null
     },
@@ -413,10 +413,10 @@
       "n": 36,
       "where": "front matter: licensing.notes; Cost and licensing",
       "type": "behaviour",
-      "claim": "Learn labels the management MCP reference as preview.",
+      "claim": "Learn labels the management MCP server reference as preview.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-copilot-studio/mcp-management",
-      "quote": "This is a preview feature. ... Preview features have restricted functionality and aren't meant for production use.",
+      "quote": "This is a preview feature.",
       "severity": null,
       "fix": null
     },
@@ -424,10 +424,10 @@
       "n": 37,
       "where": "front matter: licensing.notes; Cost and licensing",
       "type": "absence",
-      "claim": "The preview management reference does not publish a charge for the management server.",
+      "claim": "The management server's preview reference does not publish a charge.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: MCPManagement licensing price Copilot Credits; management MCP licensing. Opened the full mcp-management reference and billing-licensing; the management reference gives an endpoint and tool schemas, not a management-server price or billing meter.",
+      "quote": "Searched: 'mcp-management' quota billing pricing; 'management MCP server' licensing. Read the complete mcp-management reference and Copilot Studio billing-licensing; the reference lists tools and parameters but no management-server charge.",
       "severity": null,
       "fix": null
     },
@@ -435,7 +435,7 @@
       "n": 38,
       "where": "Cost and licensing; rationale: cost",
       "type": "cost",
-      "claim": "Copilot Studio consuming agents may use Copilot Credits under their existing billing model.",
+      "claim": "Consuming Copilot Studio agents may use Copilot Credits under their existing billing model.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-copilot-studio/billing-licensing",
       "quote": "Copilot Credits measure the time and effort your agent needs to retrieve information, respond to prompts, and use any actions or custom Azure Bot Service skills.",
@@ -446,32 +446,32 @@
       "n": 39,
       "where": "Cost and licensing: premium connectors",
       "type": "licensing",
-      "claim": "Whether premium connectors need a licence depends on the consuming product and its licence.",
+      "claim": "Whether premium connectors require a licence depends on the consuming product and its licence.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/power-platform/admin/power-automate-licensing/faqs#how-do-power-automate-license-plans-work-for-flow-runs",
-      "quote": "If an instant flow has premium connectors, every user who runs the flow needs a Power Automate Premium license. In such cases, instead of licensing every user, you can license the flow with a Process license.",
+      "source": "https://learn.microsoft.com/power-platform/admin/power-automate-licensing/faqs",
+      "quote": "Users with the free plan or one of the Microsoft 365 license plans can only access standard connectors, but most of the other license plans and trials provide access to premium connectors.",
       "severity": "minor",
-      "fix": "Add https://learn.microsoft.com/power-platform/admin/power-automate-licensing/faqs#how-do-power-automate-license-plans-work-for-flow-runs to sources for this general statement. The already-cited Copilot Studio billing page says its standalone subscription includes premium connectors."
+      "fix": "Add https://learn.microsoft.com/power-platform/admin/power-automate-licensing/faqs to sources for this general statement. The already-cited Copilot Studio billing page separately states that its standalone subscription connects to data using premium connectors."
     },
     {
       "n": 40,
-      "where": "Cost and licensing: Dataverse service protection",
+      "where": "Cost and licensing: service protection",
       "type": "behaviour",
       "claim": "Dataverse service protection limits constrain underlying Dataverse API calls.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-apps/developer/data-platform/api-limits",
-      "quote": "Dataverse applies limits to how APIs are used. ... They affect only client applications that perform an extraordinary volume of API requests.",
+      "quote": "To ensure consistent availability and performance for everyone, Dataverse applies limits to how APIs are used. These limits detect when client applications make extraordinary demands on server resources.",
       "severity": null,
       "fix": null
     },
     {
       "n": 41,
-      "where": "Cost and licensing: management-server quota or meter",
+      "where": "Cost and licensing: management-server quota or pricing meter",
       "type": "absence",
-      "claim": "The Dataverse service protection page does not publish a management-server quota or pricing meter.",
+      "claim": "The cited Dataverse service protection limits are not a published management-server quota or pricing meter.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: management MCP server quota; MCPManagement licensing price Copilot Credits. Opened api-limits and mcp-management; api-limits describes Dataverse request throttling, not a management MCP quota or charge.",
+      "quote": "Searched: 'mcp-management' quota billing pricing; Dataverse management MCP server licensing price. Read api-limits, mcp-management, billing-licensing and data-platform-mcp; no management-server-specific quota or meter was stated.",
       "severity": null,
       "fix": null
     },
@@ -479,10 +479,10 @@
       "n": 42,
       "where": "controls[0].ui; Governance controls table",
       "type": "admin-path",
-      "claim": "Dataverse MCP availability is controlled in Power Platform admin center at Manage > Environments > environment > Settings > Product > Features > Dataverse Model Context Protocol > Allow MCP clients to interact with Dataverse MCP server.",
+      "claim": "The Dataverse MCP availability setting is at Manage > Environments > environment > Settings > Product > Features > Dataverse Model Context Protocol > Allow MCP clients to interact with Dataverse MCP server in Power Platform admin center.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-apps/maker/data-platform/data-platform-mcp-disable",
-      "quote": "Select Manage > Environments. ... select Settings ... Product > Features. ... locate Dataverse Model Context Protocol ... Allow MCP clients to interact with Dataverse MCP server",
+      "quote": "Select Manage > Environments. ... select Settings. Under Settings, select Product > Features. Scroll down to locate Dataverse Model Context Protocol and make sure Allow MCP clients to interact with Dataverse MCP server is turned on.",
       "severity": null,
       "fix": null
     },
@@ -490,32 +490,32 @@
       "n": 43,
       "where": "controls[0].api; Governance controls table",
       "type": "absence",
-      "claim": "An API or command setting the Dataverse MCP environment availability switch is not yet documented.",
+      "claim": "An automation equivalent for the environment's Dataverse MCP availability switch is not yet documented.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Dataverse MCP disable API PowerShell Organization IsMCPEnabled; Dataverse MCP PowerShell enabled; Dataverse MCP Organization Web API enable. Opened data-platform-mcp-disable and CLI reference; found client allow automation, not an availability-switch operation.",
+      "quote": "Searched: Dataverse MCP disable PowerShell; MCP Power Platform API disable; organization MCP EntityType; Set-AdminPowerAppEnvironment MCP. Read organization entity reference, CLI reference and MCP configuration; no equivalent setting operation found.",
       "severity": null,
       "fix": null
     },
     {
       "n": 44,
-      "where": "controls[0].note; controls[1].note; Governance controls prose; Scope",
-      "type": "applicability",
-      "claim": "The documented Dataverse client allow-list control covers the /api/mcp data entrypoint.",
+      "where": "controls[0].note; controls[1].note; Scope; Governance controls prose",
+      "type": "absence",
+      "claim": "Microsoft has not established that the Dataverse data-endpoint switch or client allow list grants or revokes access to the management endpoint.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/power-apps/maker/data-platform/data-platform-mcp-disable",
-      "quote": "MCP allow listing applies only to the /api/mcp agent entrypoint. MCP-named custom APIs are regular Dataverse APIs and aren't restricted by this setting.",
+      "source": null,
+      "quote": "Searched: management MCP server disable; Dataverse management MCP server controls permissions. Read data-platform-mcp-disable, CLI reference and mcp-management; allow listing is scoped to /api/mcp, while management has a separate environment-level URL.",
       "severity": null,
       "fix": null
     },
     {
       "n": 45,
-      "where": "controls[0].note; Governance controls prose; Scope",
-      "type": "absence",
-      "claim": "Microsoft has not documented that the Dataverse environment switch or client allow-list governs the management MCP endpoint.",
+      "where": "controls[0].note; Governance controls prose",
+      "type": "applicability",
+      "claim": "Dataverse MCP client allow listing is limited to the /api/mcp agent entrypoint.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: management MCP server disable; management MCP server access controls DLP roles audit disable. Opened data-platform-mcp-disable and mcp-management; one documents /api/mcp controls, the other the separate agent365.svc.cloud.microsoft management URL, without that relationship.",
+      "source": "https://learn.microsoft.com/power-apps/maker/data-platform/data-platform-mcp-disable",
+      "quote": "MCP allow listing applies only to the `/api/mcp` agent entrypoint. MCP-named custom APIs are regular Dataverse APIs and aren't restricted by this setting.",
       "severity": null,
       "fix": null
     },
@@ -526,7 +526,7 @@
       "claim": "Allowed clients are configured at Manage > Environments > environment > Settings > Product > Features > Dataverse Model Context Protocol > Advanced Settings > client > Is Enabled in Power Platform admin center.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-apps/maker/data-platform/data-platform-mcp-disable",
-      "quote": "Select Advanced Settings. ... Open the client record you want. ... On the MCP client record, set Is Enabled to Yes.",
+      "quote": "Select Advanced Settings. ... The list of available clients is shown. Open the client record you want. ... On the MCP client record, set Is Enabled to Yes.",
       "severity": null,
       "fix": null
     },
@@ -534,7 +534,7 @@
       "n": 47,
       "where": "controls[1].api; Governance controls table",
       "type": "command",
-      "claim": "dataverse mcp allow <appId> allows the specified application as a Dataverse MCP client.",
+      "claim": "dataverse mcp allow <appId> allows an application as a Dataverse MCP client in the current profile's environment.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-apps/developer/data-platform/cli/reference",
       "quote": "Ensure that a Microsoft Entra application is in the Dataverse MCP allowed clients list for the current profile's environment. ... dataverse mcp allow <appId> [options]",
@@ -548,7 +548,7 @@
       "claim": "The Dataverse CLI is preview.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-apps/developer/data-platform/cli/reference",
-      "quote": "Dataverse CLI reference (preview) ... This is a preview feature.",
+      "quote": "Dataverse CLI reference (preview)\n\nThis is a preview feature.",
       "severity": null,
       "fix": null
     },
@@ -556,7 +556,7 @@
       "n": 49,
       "where": "controls[1].note; Governance controls table",
       "type": "role",
-      "claim": "The CLI client-allow command requires Dataverse admin permissions on the target environment.",
+      "claim": "The mcp allow command requires Dataverse admin permissions on the target environment.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-apps/developer/data-platform/cli/reference",
       "quote": "The authenticated user must have Dataverse admin permissions on the target environment.",
@@ -567,7 +567,7 @@
       "n": 50,
       "where": "controls[2].ui; Governance controls table",
       "type": "admin-path",
-      "claim": "A registered MCP server can be blocked in Microsoft 365 admin center at Agents > Tools > Registry > MCP server > Block.",
+      "claim": "A registered MCP server can be blocked at Agents > Tools > Registry > MCP server > Block in Microsoft 365 admin center.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-agent-365/admin/manage-plugins-skills-mcp-servers",
       "quote": "Select Agents > Tools, and then select the Registry tab. ... Select an MCP server from the list to open its overview pane. ... Select Block to restrict the server across your organization",
@@ -576,9 +576,31 @@
     },
     {
       "n": 51,
-      "where": "controls[2].note: Single tools; Governance controls table",
+      "where": "controls[2].api; Governance controls table",
+      "type": "absence",
+      "claim": "An automation equivalent for tenant registry MCP server blocking is not yet documented.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Microsoft Graph admin MCP server block tools registry API agent365; MCP block Graph API tools registry. Read manage-plugins-skills-mcp-servers, Graph agent-registry search results and MCPServer reference; no tenant-registry blocking call established.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 52,
+      "where": "controls[2].governs; controls[2].scope; controls[2].note; Governance controls table",
+      "type": "applicability",
+      "claim": "The tenant registry Block action blocks a whole registered server and all its tools through governed consumption paths.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-agent-365/admin/manage-plugins-skills-mcp-servers",
+      "quote": "Blocking an MCP server (including WorkIQ MCP) blocks usage through governed Agent 365 and Microsoft 365 admin center (MAC) pathways. It doesn't automatically disable the underlying API or service endpoint outside that governed path",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 53,
+      "where": "controls[2].note; Governance controls table",
       "type": "admin-path",
-      "claim": "Inside the selected MCP server, individual tools can be controlled through Tools > tool toggle.",
+      "claim": "Inside the registered MCP server pane, Tools > tool toggle controls individual tools.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-agent-365/admin/manage-plugins-skills-mcp-servers",
       "quote": "Select the Tools tab. The list shows every tool the server exposes, along with its description and an Enabled or Disabled toggle. ... Turn individual tools on or off as needed.",
@@ -586,10 +608,10 @@
       "fix": null
     },
     {
-      "n": 52,
+      "n": 54,
       "where": "controls[2].note; Governance controls table",
       "type": "applicability",
-      "claim": "Individual-tool controls support only specific registered MCP server types.",
+      "claim": "Individual tool control is limited to supported MCP server types.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-agent-365/admin/manage-plugins-skills-mcp-servers",
       "quote": "Tool-level granular control is rolling out to tenants and supports only specific types of MCP servers registered on Agent 365.",
@@ -597,10 +619,10 @@
       "fix": null
     },
     {
-      "n": 53,
+      "n": 55,
       "where": "controls[2].note; Governance controls table",
       "type": "applicability",
-      "claim": "The documented individual-tool policy is enforced for supported experiences using the Agent 365 Tooling Gateway.",
+      "claim": "The documented Agent 365 tool-toggle enforcement applies to supported experiences using the Tooling Gateway.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-agent-365/admin/manage-plugins-skills-mcp-servers",
       "quote": "The Agent 365 Tooling Gateway enforces the policy at runtime for supported tools and experiences that use the gateway. Don't assume the policy applies across all products or connected components.",
@@ -608,29 +630,18 @@
       "fix": null
     },
     {
-      "n": 54,
+      "n": 56,
       "where": "controls[2].note; Governance controls table",
-      "type": "applicability",
-      "claim": "The Microsoft 365 controls do not establish that blocking a server disables direct management-endpoint access outside governed pathways.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-agent-365/admin/manage-plugins-skills-mcp-servers",
-      "quote": "Blocking an MCP server ... blocks usage through governed Agent 365 and Microsoft 365 admin center (MAC) pathways. It doesn't automatically disable the underlying API or service endpoint outside that governed path unless separately controlled by service and API policy.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 55,
-      "where": "controls[2].api; Governance controls table",
       "type": "absence",
-      "claim": "An API or command equivalent to the Microsoft 365 registry server-blocking control is not yet documented.",
+      "claim": "The registry controls are not documented as governing direct management-endpoint calls.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Agent 365 MCP server block tool enabled Microsoft Graph API registry; MCP server Graph block API Agent 365. Opened manage-plugins-skills-mcp-servers and develop-mcp; the CLI reference explicitly removes develop-mcp block. No registry blocking API was found.",
+      "quote": "Searched: Microsoft Graph admin MCP server block tools registry API agent365; management MCP server access. Read manage-plugins-skills-mcp-servers and mcp-management; gateway enforcement is documented, not coverage of direct management-endpoint calls.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 56,
+      "n": 57,
       "where": "controls[3].ui; Governance controls table",
       "type": "admin-path",
       "claim": "Connector data policy configuration starts at Security > Data and privacy > Data policy > New Policy in Power Platform admin center.",
@@ -641,35 +652,24 @@
       "fix": "The path reaches the correct policy wizard but stops early. Replace controls[3].ui.path and its rendered path with 'Security > Data and privacy > Data policy > New Policy > Prebuilt connectors > connector > Configure connectors > Connector actions > Allow or Deny', as documented at https://learn.microsoft.com/power-platform/admin/connector-action-control."
     },
     {
-      "n": 57,
-      "where": "controls[3].api; Governance controls table",
-      "type": "command",
-      "claim": "New-DlpPolicy -NewPolicy <policyDefinition> creates a connector data policy from a policy-definition object.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/powershell/module/microsoft.powerapps.administration.powershell/new-dlppolicy?view=pa-ps-latest",
-      "quote": "Creates a new DLP policy in the tenant by using the NewPolicy DLPPolicyDefinition object. ... New-DlpPolicy -NewPolicy <Object> [-ApiVersion <String>]",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 58,
-      "where": "controls[3].note; Governance controls table",
+      "where": "controls[3].api; controls[3].note; Governance controls table",
       "type": "command",
-      "claim": "The cited New-DlpPolicy operation belongs to Microsoft.PowerApps.Administration.PowerShell.",
+      "claim": "New-DlpPolicy -NewPolicy <policyDefinition> in Microsoft.PowerApps.Administration.PowerShell creates a tenant DLP policy from a policy definition object.",
       "status": "supported",
       "source": "https://learn.microsoft.com/powershell/module/microsoft.powerapps.administration.powershell/new-dlppolicy?view=pa-ps-latest",
-      "quote": "Module: Microsoft.PowerApps.Administration.PowerShell Module",
+      "quote": "Module: Microsoft.PowerApps.Administration.PowerShell Module\n\nCreates a new DLP policy in the tenant by using the NewPolicy DLPPolicyDefinition object.\n\nNew-DlpPolicy -NewPolicy <Object>",
       "severity": null,
       "fix": null
     },
     {
       "n": 59,
-      "where": "controls[3].governs; Governance controls table",
+      "where": "controls[3].governs; controls[3].scope; Governance controls table",
       "type": "applicability",
-      "claim": "Connector data policies can govern MCP tools consumed by Copilot Studio agents in scoped environments.",
+      "claim": "Connector data policies can restrict tools in connected MCP servers consumed by Copilot Studio agents in the policy's scope.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-copilot-studio/admin-data-loss-prevention",
-      "quote": "These data policies apply to Copilot Studio agents in the environments included in the policy's scope. ... Blocking Power Platform connectors also blocks access to tools in connected MCP servers, which rely on Power Platform connectors for connectivity.",
+      "quote": "To prevent agent makers from using Power Platform connectors as tools in Copilot Studio agents, configure a data policy with the connectors you want to block. ... Blocking Power Platform connectors also blocks access to tools in connected MCP servers",
       "severity": null,
       "fix": null
     },
@@ -677,32 +677,32 @@
       "n": 60,
       "where": "controls[3].note; Governance controls table",
       "type": "absence",
-      "claim": "The cited classic data policy documentation does not establish governance of direct management-endpoint calls.",
+      "claim": "The documentation does not establish that classic connector data policies govern direct management-endpoint calls.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: management MCP server access controls DLP roles audit disable; MCPManagement DLP policy. Opened mcp-management, admin-data-loss-prevention and advanced-connector-policies; documented reach is consuming agents and connector operations, not direct management-URL calls.",
+      "quote": "Searched: management MCP server data policies; Dataverse management MCP server DLP access controls. Read admin-data-loss-prevention, connector-action-control and mcp-management; documented connector consumption restrictions do not state direct-endpoint enforcement.",
       "severity": null,
       "fix": null
     },
     {
       "n": 61,
-      "where": "controls[4].ui; controls[4].api; Governance controls table; Open questions",
+      "where": "controls[4].ui; controls[4].api; Governance controls table; Open questions: admin toggle",
       "type": "absence",
-      "claim": "UI and automation controls specific to management-endpoint availability and server/tool access are not yet documented.",
+      "claim": "An environment switch or specific administrative UI/API for governing the management endpoint itself is not yet documented.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: management MCP server access controls DLP roles audit disable; management MCP server disable; MCPManagement DLP policy. Opened mcp-management, data-platform-mcp-disable, manage-plugins-skills-mcp-servers and develop-mcp; found no direct-management control path or setting operation.",
+      "quote": "Searched: management MCP server disable; management MCP table; MCPManagement DLP. Read mcp-management, MCPServer and MCPTool references: record access lists and blockedtools are documented, but no management-endpoint-specific switch or policy-setting route is established.",
       "severity": null,
       "fix": null
     },
     {
       "n": 62,
-      "where": "controls[4].note; Governance controls table",
+      "where": "controls[4].note; Governance controls table; Governance guidance: At rollout",
       "type": "absence",
-      "claim": "The management reference lists tools but does not describe how its roadmap DLP and server/tool governance model is configured or evaluated.",
+      "claim": "The management reference lists tools but does not explain the roadmap's DLP and server/tool access-control governance model for the management server.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: management MCP server access controls DLP roles audit disable; MCPManagement DLP policy. Read the full mcp-management reference: preview notice, endpoint, McpServers.Management.All scope and tool schemas, without DLP evaluation or server/tool access-control configuration.",
+      "quote": "Searched: McpServers.Management.All; management MCP server data policies; MCPManagement DLP. Read complete mcp-management and MCPServer reference; the former lists a scope and tool schemas, not the governance model, while record-level controls do not establish endpoint coverage.",
       "severity": null,
       "fix": null
     },
@@ -710,7 +710,7 @@
       "n": 63,
       "where": "Governance controls: Advanced connector policies",
       "type": "applicability",
-      "claim": "Advanced connector policies can block an entire listed MCP server.",
+      "claim": "Advanced connector policies can block a whole listed MCP server.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-platform/admin/advanced-connector-policies",
       "quote": "Within advanced connector policies, administrators can see MCP servers listed alongside other connector types and can choose to block an entire MCP server.",
@@ -721,7 +721,7 @@
       "n": 64,
       "where": "Governance controls: Advanced connector policies",
       "type": "behaviour",
-      "claim": "Advanced connector policies do not offer individual MCP-tool control.",
+      "claim": "Advanced connector policies do not currently provide granular blocking of individual MCP tools.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-platform/admin/advanced-connector-policies",
       "quote": "As of now, granular control over individual MCP tools (endpoints and actions) within an MCP server isn't available. Blocking the entire MCP server is supported.",
@@ -732,35 +732,68 @@
       "n": 65,
       "where": "Governance controls: Advanced connector policies",
       "type": "absence",
-      "claim": "Microsoft has not confirmed advanced connector policy coverage of direct management-endpoint calls.",
+      "claim": "Microsoft has not confirmed that advanced connector policies cover direct calls to the management endpoint.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: MCPManagement DLP policy; management MCP server access controls DLP roles audit disable. Opened advanced-connector-policies and mcp-management; ACP describes listed MCP connector endpoints and connector runtime policy, not the direct management endpoint.",
+      "quote": "Searched: management MCP server advanced connector; Dataverse management MCP server DLP access controls. Read advanced-connector-policies and mcp-management; listed MCP connector blocking is documented, but direct management-endpoint calls are not placed within that scope.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 66,
+      "where": "Open questions: roles",
+      "type": "absence",
+      "claim": "The specific roles permitted to create or publish servers through the management endpoint remain an open question.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: management MCP server audit roles permissions; McpServers.Management.All. Read mcp-management and tooling-servers-overview; a management scope is named, but no role-to-create/publish mapping is stated.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 67,
+      "where": "Open questions: DLP evaluation",
+      "type": "absence",
+      "claim": "The management server's evaluation of DLP rules for composed tools remains an open question.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: management MCP server data policies; MCPManagement DLP; Dataverse management MCP server DLP access controls. Read mcp-management, admin-data-loss-prevention and advanced-connector-policies; none explains management-server composed-tool DLP evaluation.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 68,
+      "where": "Open questions: auditing",
+      "type": "absence",
+      "claim": "The auditing of management-server changes remains an open question.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: management MCP server audit roles permissions; MCPManagement licensing permissions DLP disable audit. Read mcp-management and MCPServer/MCPTool table references; no management-server audit event or logging procedure was established.",
       "severity": null,
       "fix": null
     }
   ],
   "precheck": {
-    "at": "2026-11-26T06:54:05.515Z",
+    "at": "2026-12-04T22:05:19.399Z",
     "summary": {
       "links": 13,
-      "unreachable": 11,
+      "unreachable": 0,
       "uiPaths": 4,
-      "uiPathsWithMissingWords": 3,
+      "uiPathsWithMissingWords": 0,
       "apiCalls": 2,
-      "apiCallsNotOnPage": 2,
+      "apiCallsNotOnPage": 0,
       "roadmapDrift": 0
     },
     "linkChecks": [
       {
         "url": "https://learn.microsoft.com/microsoft-copilot-studio/mcp-management",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/power-apps/maker/data-platform/data-platform-mcp-disable",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/microsoft-agent-365/admin/manage-plugins-skills-mcp-servers",
@@ -769,48 +802,48 @@
       },
       {
         "url": "https://learn.microsoft.com/power-apps/developer/data-platform/cli/reference",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/power-platform/admin/advanced-connector-policies",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/power-platform/admin/connector-action-control",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/powershell/module/microsoft.powerapps.administration.powershell/new-dlppolicy?view=pa-ps-latest",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/microsoft-copilot-studio/admin-data-loss-prevention",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/power-apps/developer/data-platform/custom-actions",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/microsoft-copilot-studio/mcp-dataverse",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/microsoft-copilot-studio/billing-licensing",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/power-apps/developer/data-platform/api-limits",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://www.microsoft.com/microsoft-365/roadmap?id=576752",
@@ -824,7 +857,7 @@
         "side": "ui",
         "governs": "Dataverse MCP server availability (Dataverse data endpoint only)",
         "docs": "https://learn.microsoft.com/power-apps/maker/data-platform/data-platform-mcp-disable",
-        "reachable": false,
+        "reachable": true,
         "segments": [
           "Manage",
           "Environments",
@@ -834,22 +867,14 @@
           "Dataverse Model Context Protocol",
           "Allow MCP clients to interact with Dataverse MCP server"
         ],
-        "missing": [
-          "Manage",
-          "Environments",
-          "Settings",
-          "Product",
-          "Features",
-          "Dataverse Model Context Protocol",
-          "Allow MCP clients to interact with Dataverse MCP server"
-        ]
+        "missing": []
       },
       {
         "index": 1,
         "side": "ui",
         "governs": "Allowed MCP clients for the Dataverse data endpoint",
         "docs": "https://learn.microsoft.com/power-apps/maker/data-platform/data-platform-mcp-disable",
-        "reachable": false,
+        "reachable": true,
         "segments": [
           "Manage",
           "Environments",
@@ -861,26 +886,16 @@
           "client",
           "Is Enabled"
         ],
-        "missing": [
-          "Manage",
-          "Environments",
-          "Settings",
-          "Product",
-          "Features",
-          "Dataverse Model Context Protocol",
-          "Advanced Settings",
-          "client",
-          "Is Enabled"
-        ]
+        "missing": []
       },
       {
         "index": 1,
         "side": "api",
         "governs": "Allowed MCP clients for the Dataverse data endpoint",
         "docs": "https://learn.microsoft.com/power-apps/developer/data-platform/cli/reference",
-        "reachable": false,
+        "reachable": true,
         "token": "dataverse mcp",
-        "found": false
+        "found": true
       },
       {
         "index": 2,
@@ -902,28 +917,23 @@
         "side": "ui",
         "governs": "Connector data policies for MCP tools consumed by Copilot Studio agents",
         "docs": "https://learn.microsoft.com/power-platform/admin/connector-action-control",
-        "reachable": false,
+        "reachable": true,
         "segments": [
           "Security",
           "Data and privacy",
           "Data policy",
           "New Policy"
         ],
-        "missing": [
-          "Security",
-          "Data and privacy",
-          "Data policy",
-          "New Policy"
-        ]
+        "missing": []
       },
       {
         "index": 3,
         "side": "api",
         "governs": "Connector data policies for MCP tools consumed by Copilot Studio agents",
         "docs": "https://learn.microsoft.com/powershell/module/microsoft.powerapps.administration.powershell/new-dlppolicy?view=pa-ps-latest",
-        "reachable": false,
+        "reachable": true,
         "token": "New-DlpPolicy",
-        "found": false
+        "found": true
       }
     ],
     "roadmapDrift": []
@@ -949,6 +959,12 @@
     },
     {
       "date": "2026-11-21",
+      "status": "verified-with-gaps",
+      "version": 4,
+      "model": "gpt-6.1-sol"
+    },
+    {
+      "date": "2026-11-26",
       "status": "verified-with-gaps",
       "version": 4,
       "model": "gpt-6.1-sol"

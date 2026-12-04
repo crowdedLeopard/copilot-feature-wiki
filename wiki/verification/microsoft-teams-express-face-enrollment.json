@@ -3,7 +3,7 @@
   "roadmapId": 570846,
   "title": "Microsoft Teams: express face enrollment from meeting video for Teams Rooms recognition",
   "status": "verified-with-gaps",
-  "date": "2026-11-25",
+  "date": "2026-12-04",
   "version": 3,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
@@ -14,32 +14,32 @@
   "notes": [],
   "hold": null,
   "counts": {
-    "claims": 75,
-    "confirmed": 75,
+    "claims": 71,
+    "confirmed": 71,
     "unconfirmed": 0,
     "contradicted": 0,
     "blocker": 0,
     "major": 0,
     "minor": 1
   },
-  "summary": "The briefing accurately separates the planned express face enrollment feature from documented enrollment and room-recognition controls. The room-recognition portal path stops just before the Face Recognition setting and should include that final step.",
+  "summary": "The briefing distinguishes the planned express face enrollment feature from documented enrollment and room-recognition controls. The roadmap facts and actionable commands are supported; the room-recognition portal path needs only its final Face Recognition setting added.",
   "claims": [
     {
       "n": 1,
-      "where": "title; front matter: products, roadmapId",
+      "where": "title; front matter: products",
       "type": "record",
-      "claim": "Roadmap item 570846 is Microsoft Teams: Express face enrollment.",
+      "claim": "This roadmap item concerns express face enrollment in Microsoft Teams.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"id\": 570846, \"title\": \"Microsoft Teams: Express face enrollment\"",
+      "quote": "\"title\": \"Microsoft Teams: Express face enrollment\"",
       "severity": null,
       "fix": null
     },
     {
       "n": 2,
-      "where": "summary; What's changing; Data exposure; rationale: risk",
+      "where": "summary; What's changing; Risk assessment / Data exposure; rationale: risk",
       "type": "record",
-      "claim": "Microsoft plans to let users create a face profile from their camera during meetings.",
+      "claim": "The planned feature creates a face profile using the user's camera during eligible Teams meetings.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "Express face enrollment makes it easier for users to create a face profile in Teams by using their camera during eligible meetings, after they opt in.",
@@ -48,53 +48,42 @@
     },
     {
       "n": 3,
-      "where": "summary; What's changing; Scope",
+      "where": "summary; What's changing; Why it matters; Scope; At rollout; rationale: impact",
       "type": "record",
-      "claim": "The roadmap limits the planned enrollment experience to eligible meetings.",
+      "claim": "Users opt in before express face enrollment.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "by using their camera during eligible meetings",
+      "quote": "by using their camera during eligible meetings, after they opt in",
       "severity": null,
       "fix": null
     },
     {
       "n": 4,
-      "where": "summary; What's changing; Why it matters; Scope; At rollout; rationale: impact",
+      "where": "summary; What's changing",
       "type": "record",
-      "claim": "Users opt in before creating a profile through this feature.",
+      "claim": "Enrolled users can be recognised in supported Teams Rooms experiences.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "after they opt in",
+      "quote": "Once enrolled, users can be recognized in supported Teams Rooms experiences",
       "severity": null,
       "fix": null
     },
     {
       "n": 5,
-      "where": "summary; What's changing",
+      "where": "What's changing",
       "type": "record",
-      "claim": "Enrolled users can be recognized in supported Teams Rooms experiences.",
+      "claim": "The roadmap describes improved identification and downstream experiences such as Copilot and recap.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "Once enrolled, users can be recognized in supported Teams Rooms experiences, helping identify who is in the room",
+      "quote": "helping identify who is in the room and improving downstream meeting experiences such as Copilot and recap",
       "severity": null,
       "fix": null
     },
     {
       "n": 6,
-      "where": "What's changing",
+      "where": "What's changing; controls[1].note; Governance controls table",
       "type": "record",
-      "claim": "The roadmap describes improvements to downstream experiences such as Copilot and recap.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "improving downstream meeting experiences such as Copilot and recap",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 7,
-      "where": "What's changing; controls[1].note",
-      "type": "record",
-      "claim": "The roadmap says administrators can enable or disable the feature for their organization.",
+      "claim": "The roadmap says administrators can enable or disable express face enrollment for their organisation.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "Admins can enable or disable the feature for their organization.",
@@ -102,7 +91,7 @@
       "fix": null
     },
     {
-      "n": 8,
+      "n": 7,
       "where": "front matter: status; What's changing",
       "type": "record",
       "claim": "The roadmap status is In development.",
@@ -113,21 +102,21 @@
       "fix": null
     },
     {
-      "n": 9,
+      "n": 8,
       "where": "front matter: targetDate; What's changing",
       "type": "record",
-      "claim": "February CY2027 is the roadmap target, not a committed availability date.",
+      "claim": "The roadmap target is February CY2027, presented as a target rather than a commitment.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"status\": \"In development\", \"targetDate\": \"February CY2027\"",
+      "quote": "\"targetDate\": \"February CY2027\"",
       "severity": null,
       "fix": null
     },
     {
-      "n": 10,
+      "n": 9,
       "where": "front matter: releasePhase; What's changing; Scope",
       "type": "record",
-      "claim": "The listed release phases are General Availability and Targeted Release.",
+      "claim": "The roadmap lists General Availability and Targeted Release.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"releasePhase\": [\"General Availability\", \"Targeted Release\"]",
@@ -135,7 +124,7 @@
       "fix": null
     },
     {
-      "n": 11,
+      "n": 10,
       "where": "front matter: clouds; What's changing; Scope",
       "type": "record",
       "claim": "The roadmap lists Worldwide (Standard Multi-Tenant).",
@@ -146,10 +135,10 @@
       "fix": null
     },
     {
-      "n": 12,
+      "n": 11,
       "where": "front matter: platforms; What's changing; Scope",
       "type": "record",
-      "claim": "The listed platforms are Android, Desktop, iOS and Mac.",
+      "claim": "The roadmap platforms are Android, Desktop, iOS and Mac.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"platforms\": [\"Android\", \"Desktop\", \"iOS\", \"Mac\"]",
@@ -157,10 +146,10 @@
       "fix": null
     },
     {
-      "n": 13,
+      "n": 12,
       "where": "front matter: previewDate",
       "type": "record",
-      "claim": "The record gives no preview date.",
+      "claim": "The record provides no preview date.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"previewDate\": null",
@@ -168,120 +157,21 @@
       "fix": null
     },
     {
-      "n": 14,
-      "where": "front matter: roadmapModified",
-      "type": "record",
-      "claim": "The roadmap modification timestamp is 2026-11-13T19:41:44.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"modified\": \"2026-11-13T19:41:44\"",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 15,
+      "n": 13,
       "where": "What's changing",
       "type": "absence",
-      "claim": "No dedicated Learn page identifying this roadmap feature was found; the enrollment overview provides background.",
+      "claim": "No dedicated Learn page explicitly describing this roadmap item was found beyond the general enrollment overview.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: \"express face enrollment\" admin setting default EnrollFace PassiveFaceEnrollment; opened voice-and-face-recognition and Set-CsTeamsAIPolicy. The overview mentions express face enrollment generally but does not identify this roadmap item.",
+      "quote": "Searched: \"express face enrollment\"; Teams express face enrollment admin policy default PassiveFaceEnrollment EnrollFace. Opened voice-and-face-recognition and Set/Get-CsTeamsAIPolicy; results describe general enrollment, not an explicitly identified roadmap 570846 feature page.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 16,
-      "where": "front matter: defaultState; summary; Why it matters; Open questions",
-      "type": "default",
-      "claim": "The arrival default of this planned express face enrollment feature is not stated.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: \"express face enrollment\" admin setting default EnrollFace PassiveFaceEnrollment; opened voice-and-face-recognition and Set-CsTeamsAIPolicy. Their defaults concern active face and express voice enrollment; the roadmap gives no arrival default.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 17,
-      "where": "front matter: licensing.model",
-      "type": "licensing",
-      "claim": "Included is the applicable entitlement model for a new option within licensed Teams, with feature-specific licensing unpublished.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/user-access",
-      "quote": "Except for joining Teams meetings anonymously, each user in your organization must have a Teams license before they can use Teams.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 18,
-      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
-      "type": "licensing",
-      "claim": "Teams use requires a Teams license for each user in the organization.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/user-access",
-      "quote": "Except for joining Teams meetings anonymously, each user in your organization must have a Teams license before they can use Teams.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 19,
-      "where": "front matter: licensing.notes; Cost and licensing",
-      "type": "licensing",
-      "claim": "Joining Teams meetings anonymously is an exception to the Teams user-license requirement.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/user-access",
-      "quote": "Except for joining Teams meetings anonymously",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 20,
-      "where": "summary; licensing.notes; Cost and licensing; Open questions; rationale: cost",
-      "type": "absence",
-      "claim": "No licensing requirement specific to express face enrollment is published.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: \"express face enrollment\" license price metering eligible meetings. Opened Manage Teams licenses, Microsoft Teams add-on licenses, the enrollment overview and People Recognition; none names a license specific to express face enrollment.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 21,
-      "where": "licensing.notes; Cost and licensing; rationale: cost",
-      "type": "absence",
-      "claim": "Microsoft has not published a price specific to express face enrollment.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: \"express face enrollment\" license price metering eligible meetings. Opened Manage Teams licenses, Microsoft Teams add-on licenses, the enrollment overview and People Recognition; no express-face-specific price was found.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 22,
-      "where": "Cost and licensing",
-      "type": "absence",
-      "claim": "No meter is documented for express face enrollment at the time of writing.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: \"express face enrollment\" license price metering eligible meetings; Teams express face enrollment eligible meetings default license price meter PassiveFaceEnrollment. Opened the enrollment, Teams licensing and Teams add-on licensing pages; no feature meter was found.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 23,
-      "where": "licensing.notes; controls[2].note; Cost and licensing; Open questions; rationale: cost",
-      "type": "licensing",
-      "claim": "People Recognition in Teams Rooms requires a Teams Rooms Pro license on the room device.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/rooms/teams-rooms-people-recognition",
-      "quote": "This feature is exclusive to Microsoft Teams Rooms devices with a Teams Rooms Pro license.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 24,
+      "n": 14,
       "where": "What's changing",
       "type": "behaviour",
-      "claim": "The enrollment overview describes express enrollment using voice and images and videos of the user's face from Teams meetings.",
+      "claim": "The general Learn overview describes express enrollment using voice and images and videos of the face from Teams meetings.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/rooms/voice-and-face-recognition",
       "quote": "a user can create their voice and face profile by \"express enrollment\" using their voice and images and videos of their face from Teams meetings",
@@ -289,10 +179,10 @@
       "fix": null
     },
     {
-      "n": 25,
+      "n": 15,
       "where": "What's changing",
       "type": "admin-path",
-      "claim": "Active enrollment is available through Settings > Recognition in the Teams app.",
+      "claim": "Active enrollment is a manual experience reached through Settings > Recognition in the Teams app.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/rooms/voice-and-face-recognition",
       "quote": "Enrollment starts in the Teams app: users go to Settings > Recognition and, depending on how their Enterprise administrator has enabled the feature for them, opt in to either express enrollment or active enrollment.",
@@ -300,21 +190,10 @@
       "fix": null
     },
     {
-      "n": 26,
-      "where": "What's changing",
-      "type": "absence",
-      "claim": "Learn does not explicitly identify its general express enrollment description as roadmap item 570846.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: \"express face enrollment\" admin setting default EnrollFace PassiveFaceEnrollment; opened the enrollment overview and Set-CsTeamsAIPolicy. Neither identifies roadmap item 570846 or explicitly maps its planned face feature to a setting.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 27,
-      "where": "What's changing; Risk assessment: Data exposure",
+      "n": 16,
+      "where": "What's changing; Risk assessment / Data exposure",
       "type": "behaviour",
-      "claim": "Teams audio and video used for express enrollment are not retained after the Teams call ends.",
+      "claim": "Teams audio and video used for express enrollment are not retained after the call ends.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/rooms/voice-and-face-recognition",
       "quote": "If users enroll via express enrollment, Teams audio and video used to create voice and face profiles aren't retained after the end of the Teams call.",
@@ -322,10 +201,21 @@
       "fix": null
     },
     {
-      "n": 28,
+      "n": 17,
+      "where": "What's changing",
+      "type": "absence",
+      "claim": "The general overview does not explicitly identify its express enrollment description as roadmap item 570846.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"express face enrollment\". Opened the complete voice-and-face-recognition overview; its express-enrollment passages do not identify roadmap item 570846.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 18,
       "where": "Why it matters; rationale: risk",
       "type": "behaviour",
-      "claim": "The face profile is biometric data.",
+      "claim": "A face profile used for Teams recognition is biometric data.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/rooms/teams-rooms-people-recognition",
       "quote": "Voice and face recognition only works if end users have completed enrollment by creating their biometric profiles in Teams.",
@@ -333,10 +223,10 @@
       "fix": null
     },
     {
-      "n": 29,
-      "where": "Why it matters; Risk assessment: Data exposure",
+      "n": 19,
+      "where": "Why it matters; Risk assessment / Data exposure",
       "type": "behaviour",
-      "claim": "Room face recognition identifies an enrolled user when they appear on camera.",
+      "claim": "Teams Rooms face recognition identifies enrolled people appearing on camera.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/rooms/teams-rooms-people-recognition",
       "quote": "Face recognition: Uses an enrolled user's face profile to identify them when they appear on camera in a meeting room.",
@@ -344,10 +234,10 @@
       "fix": null
     },
     {
-      "n": 30,
-      "where": "Why it matters; Risk assessment: Data exposure",
+      "n": 20,
+      "where": "Why it matters; Risk assessment / Data exposure",
       "type": "behaviour",
-      "claim": "Enrolled room participants' contributions are attributed in transcriptions.",
+      "claim": "Recognition supports attribution of enrolled room users' contributions in transcriptions.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/rooms/teams-rooms-people-recognition",
       "quote": "When an enrolled user joins meetings from a Teams Room, their contributions are accurately attributed in transcriptions, meeting recaps, and Copilot experiences.",
@@ -355,10 +245,10 @@
       "fix": null
     },
     {
-      "n": 31,
-      "where": "Why it matters; Risk assessment: Data exposure",
+      "n": 21,
+      "where": "Why it matters; Risk assessment / Data exposure",
       "type": "behaviour",
-      "claim": "Enrolled room participants' contributions are attributed in meeting recaps.",
+      "claim": "Recognition supports attribution of enrolled room users' contributions in meeting recaps.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/rooms/teams-rooms-people-recognition",
       "quote": "their contributions are accurately attributed in transcriptions, meeting recaps, and Copilot experiences",
@@ -366,10 +256,10 @@
       "fix": null
     },
     {
-      "n": 32,
-      "where": "Why it matters; Risk assessment: Data exposure",
+      "n": 22,
+      "where": "Why it matters; Risk assessment / Data exposure",
       "type": "behaviour",
-      "claim": "Enrolled room participants' contributions are attributed in Copilot experiences.",
+      "claim": "Recognition supports attribution of enrolled room users' contributions in Copilot experiences.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/rooms/teams-rooms-people-recognition",
       "quote": "their contributions are accurately attributed in transcriptions, meeting recaps, and Copilot experiences",
@@ -377,10 +267,32 @@
       "fix": null
     },
     {
-      "n": 33,
+      "n": 23,
+      "where": "front matter: defaultState; summary; Why it matters; Open questions",
+      "type": "default",
+      "claim": "The arrival default for this planned express face enrollment feature is not explicitly stated.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Teams express face enrollment admin policy default PassiveFaceEnrollment EnrollFace; \"express face enrollment\". Read roadmap, enrollment overview and Set/Get-CsTeamsAIPolicy; general enrollment defaults are stated, but no express-face-specific arrival default is identified.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 24,
+      "where": "Why it matters",
+      "type": "absence",
+      "claim": "No reviewed source says this roadmap item changes existing behaviour automatically.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Teams express face enrollment admin policy default PassiveFaceEnrollment EnrollFace. Read roadmap and voice-and-face-recognition; the roadmap requires user opt-in and does not specify automatic changes to existing behavior.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 25,
       "where": "Why it matters",
       "type": "default",
-      "claim": "The existing EnrollVoice setting is enabled by default.",
+      "claim": "The existing EnrollVoice policy parameter defaults to Enabled.",
       "status": "supported",
       "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsaipolicy",
       "quote": "-EnrollVoice ... Default value: Enabled",
@@ -388,10 +300,10 @@
       "fix": null
     },
     {
-      "n": 34,
+      "n": 26,
       "where": "Why it matters",
       "type": "default",
-      "claim": "The existing EnrollFace setting is enabled by default.",
+      "claim": "The existing EnrollFace policy parameter defaults to Enabled.",
       "status": "supported",
       "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsaipolicy",
       "quote": "-EnrollFace ... Default value: Enabled",
@@ -399,10 +311,10 @@
       "fix": null
     },
     {
-      "n": 35,
+      "n": 27,
       "where": "Why it matters",
       "type": "default",
-      "claim": "PassiveVoiceEnrollment is typically enabled by default, subject to the stated migration qualification.",
+      "claim": "PassiveVoiceEnrollment is typically enabled by default, subject to the stated one-time migration qualification.",
       "status": "supported",
       "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsaipolicy",
       "quote": "This setting is typically enabled by default; however any organization that previously had EnrollVoice set to disabled will see a one-time manual state duplication",
@@ -410,10 +322,10 @@
       "fix": null
     },
     {
-      "n": 36,
+      "n": 28,
       "where": "Why it matters",
       "type": "behaviour",
-      "claim": "Organizations that previously disabled EnrollVoice receive a one-time matching PassiveVoiceEnrollment state when express voice enrollment launches.",
+      "claim": "At express voice enrollment launch, previously disabled EnrollVoice organisations receive matching PassiveVoiceEnrollment state once.",
       "status": "supported",
       "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsaipolicy",
       "quote": "any organization that previously had EnrollVoice set to disabled will see a one-time manual state duplication so that both EnrollVoice and PassiveVoiceEnrollment will have the same state when launching this new functionality",
@@ -421,10 +333,10 @@
       "fix": null
     },
     {
-      "n": 37,
-      "where": "Risk assessment: Data exposure",
+      "n": 29,
+      "where": "Risk assessment / Data exposure",
       "type": "behaviour",
-      "claim": "Microsoft retains the profile while the user is enrolled with an active Teams account, subject to its retention rules.",
+      "claim": "Microsoft retains enrolled users' face profiles under its stated retention policies while they have active Teams accounts.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/rooms/voice-and-face-recognition",
       "quote": "When a user is enrolled in the feature and has an active Teams account, Microsoft, on behalf of the user's organization, retains their voice and face profiles in accordance with the following retention policies.",
@@ -432,8 +344,8 @@
       "fix": null
     },
     {
-      "n": 38,
-      "where": "Risk assessment: Data exposure",
+      "n": 30,
+      "where": "Risk assessment / Data exposure",
       "type": "behaviour",
       "claim": "A face profile unused for one year is removed automatically.",
       "status": "supported",
@@ -443,10 +355,10 @@
       "fix": null
     },
     {
-      "n": 39,
-      "where": "Risk assessment: Data exposure",
+      "n": 31,
+      "where": "Risk assessment / Data exposure",
       "type": "behaviour",
-      "claim": "The profile is removed within 90 days after the user's Teams account is deleted.",
+      "claim": "A user's face profile is removed within 90 days of deletion of their Teams account.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/rooms/voice-and-face-recognition",
       "quote": "If the organization deletes the user's Teams account, the user's voice and face profile is removed within 90 days of the Teams account being deleted.",
@@ -454,10 +366,10 @@
       "fix": null
     },
     {
-      "n": 40,
-      "where": "controls[2].note; Risk assessment: Security & identity",
+      "n": 32,
+      "where": "controls[2].note; Risk assessment / Security & identity; Governance controls",
       "type": "default",
-      "claim": "The Face Recognition device setting is Off by default, so enrollment alone does not enable room recognition.",
+      "claim": "The room Face Recognition device setting defaults to Off, independently of enrollment.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/rooms/teams-rooms-people-recognition",
       "quote": "Face Recognition | Off | Users with enrolled face profile are identified with their face when using this device. Others are distinguished as meeting participants.",
@@ -465,10 +377,10 @@
       "fix": null
     },
     {
-      "n": 41,
-      "where": "Risk assessment: Security & identity; Scope",
+      "n": 33,
+      "where": "Risk assessment / Security & identity; Scope",
       "type": "behaviour",
-      "claim": "Face recognition requires a supported camera or Teams Rooms on Windows with Cloud IntelliFrame enabled.",
+      "claim": "Room face recognition requires a supported camera or a Teams Rooms on Windows device with Cloud IntelliFrame enabled.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/rooms/teams-rooms-people-recognition",
       "quote": "Face recognition requires a supported camera or Teams Rooms on Windows devices with Cloud IntelliFrame enabled.",
@@ -476,32 +388,32 @@
       "fix": null
     },
     {
-      "n": 42,
-      "where": "Scope",
+      "n": 34,
+      "where": "Risk assessment / Security & identity; Scope",
       "type": "availability",
       "claim": "Face recognition is supported on Teams Rooms on Windows.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/rooms/teams-rooms-people-recognition",
-      "quote": "Teams Rooms on Windows | Supported | Supported | Device settings or meeting policy",
+      "quote": "Teams Rooms on Windows | ✅ Supported | ✅ Supported | Device settings or meeting policy",
       "severity": null,
       "fix": null
     },
     {
-      "n": 43,
-      "where": "Risk assessment: Security & identity; Scope",
+      "n": 35,
+      "where": "Risk assessment / Security & identity; Scope",
       "type": "availability",
       "claim": "Face recognition is not supported on Teams Rooms on Android.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/rooms/teams-rooms-people-recognition",
-      "quote": "Teams Rooms on Android | Supported | Not supported | Device settings or meeting policy",
+      "quote": "Teams Rooms on Android | ✅ Supported | 🚫 Not supported | Device settings or meeting policy",
       "severity": null,
       "fix": null
     },
     {
-      "n": 44,
-      "where": "Risk assessment: Security & identity; Governance controls",
+      "n": 36,
+      "where": "Risk assessment / Security & identity; Governance controls",
       "type": "behaviour",
-      "claim": "Administrators cannot export end-user voice or face enrollment data from Teams admin center.",
+      "claim": "Administrators cannot export end-user voice or face enrollment data through Teams admin center.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/rooms/voice-and-face-recognition",
       "quote": "Enterprise administrators can't export end-user voice or face enrollment data from the Teams admin center.",
@@ -509,10 +421,10 @@
       "fix": null
     },
     {
-      "n": 45,
-      "where": "Risk assessment: Security & identity",
+      "n": 37,
+      "where": "Risk assessment / Security & identity",
       "type": "behaviour",
-      "claim": "Export of enrollment data remains under the end user's control.",
+      "claim": "Control of enrollment-data export remains with the end user rather than the administrator.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/rooms/voice-and-face-recognition",
       "quote": "Export of enrollment data remains under the end user's control and within the user experience.",
@@ -520,43 +432,32 @@
       "fix": null
     },
     {
-      "n": 46,
-      "where": "Risk assessment: Security & identity; Scope",
+      "n": 38,
+      "where": "Risk assessment / Security & identity; Scope",
       "type": "availability",
-      "claim": "Learn describes voice and face enrollment generally as available only up to GCC.",
+      "claim": "Learn describes general voice and face enrollment as available only up to GCC, not GCC High or DoD.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/rooms/voice-and-face-recognition",
-      "quote": "voice and face enrollments are currently available only up to GCC",
+      "quote": "voice and face enrollments are currently available only up to GCC and aren't available in GCCH or DOD environments",
       "severity": null,
       "fix": null
     },
     {
-      "n": 47,
-      "where": "Risk assessment: Security & identity; Scope",
-      "type": "availability",
-      "claim": "Learn says voice and face enrollments are unavailable in GCC High.",
+      "n": 39,
+      "where": "Risk assessment / Autonomy & actions",
+      "type": "record",
+      "claim": "The roadmap describes recognition and identification rather than autonomous actions on a user's behalf.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/rooms/voice-and-face-recognition",
-      "quote": "aren't available in GCCH or DOD environments",
+      "source": "roadmap record",
+      "quote": "users can be recognized in supported Teams Rooms experiences, helping identify who is in the room and improving downstream meeting experiences such as Copilot and recap",
       "severity": null,
       "fix": null
     },
     {
-      "n": 48,
-      "where": "Risk assessment: Security & identity; Scope",
-      "type": "availability",
-      "claim": "Learn says voice and face enrollments are unavailable in DoD.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/rooms/voice-and-face-recognition",
-      "quote": "aren't available in GCCH or DOD environments",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 49,
-      "where": "Risk assessment: Change & support; At rollout",
+      "n": 40,
+      "where": "Risk assessment / Change & support; At rollout",
       "type": "behaviour",
-      "claim": "Users can delete their profile at any time using the Teams desktop app.",
+      "claim": "Users can delete their face profile at any time using the Teams desktop app.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/rooms/voice-and-face-recognition",
       "quote": "Users can delete their voice and face profile at any time using the Teams desktop app",
@@ -564,8 +465,8 @@
       "fix": null
     },
     {
-      "n": 50,
-      "where": "Risk assessment: Change & support",
+      "n": 41,
+      "where": "Risk assessment / Change & support",
       "type": "behaviour",
       "claim": "Users retain the ability to delete their profile after an administrator disables enrollment.",
       "status": "supported",
@@ -575,118 +476,140 @@
       "fix": null
     },
     {
-      "n": 51,
-      "where": "controls[0].ui; Open questions",
+      "n": 42,
+      "where": "Risk assessment / Change & support",
       "type": "absence",
-      "claim": "No admin UI for configuring the Teams AI EnrollFace policy is documented.",
+      "claim": "Documentation does not explain how an express-face-specific policy change affects the opt-in prompt.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: \"Teams AI policy\" \"admin center\" EnrollFace. Opened the enrollment overview and Set-CsTeamsAIPolicy. The overview says this policy is accessible only through Microsoft PowerShell; its admin-center data-management section does not configure EnrollFace.",
+      "quote": "Searched: Teams express face enrollment admin policy default PassiveFaceEnrollment EnrollFace; \"express face\" \"eligible\" meetings disable profiles. Opened enrollment overview and Set/Get-CsTeamsAIPolicy; no express-face prompt behavior was specified.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 43,
+      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
+      "type": "licensing",
+      "claim": "Users in an organisation generally require a Teams licence before using Teams.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/user-access",
+      "quote": "Except for joining Teams meetings anonymously, each user in your organization must have a Teams license before they can use Teams.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 44,
+      "where": "front matter: licensing.notes; Cost and licensing",
+      "type": "licensing",
+      "claim": "Joining Teams meetings anonymously is an exception to the general Teams user-licence requirement.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/user-access",
+      "quote": "Except for joining Teams meetings anonymously",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 45,
+      "where": "front matter: licensing.model",
+      "type": "licensing",
+      "claim": "The included licensing model represents an option inside the generally licensed Teams product, not a documented separate express-face entitlement.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/user-access",
+      "quote": "Except for joining Teams meetings anonymously, each user in your organization must have a Teams license before they can use Teams.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 46,
+      "where": "summary; licensing.notes; Cost and licensing; Open questions; rationale: cost",
+      "type": "absence",
+      "claim": "No licensing requirement specific to express face enrollment was found.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Teams express face enrollment licensing price meter eligible meetings; \"express face\" \"license\" price. Read Manage Teams licenses, enrollment overview and People Recognition; only general Teams and room-recognition licensing was identified.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 47,
+      "where": "licensing.notes; Cost and licensing; rationale: cost",
+      "type": "absence",
+      "claim": "No price specific to express face enrollment was found.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Teams express face enrollment licensing price meter eligible meetings; \"express face\" \"license\" price. Opened Manage Teams licenses, enrollment overview and People Recognition; none publishes an express-face-specific price.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 48,
+      "where": "Cost and licensing",
+      "type": "absence",
+      "claim": "No express-face-specific usage meter is documented in the reviewed sources.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Teams express face enrollment licensing price meter eligible meetings. Read Manage Teams licenses, enrollment overview and People Recognition; no meter for express face enrollment was found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 49,
+      "where": "licensing.notes; controls[2].note; Cost and licensing; Open questions; rationale: cost",
+      "type": "licensing",
+      "claim": "The documented Teams Rooms People Recognition feature requires a Teams Rooms Pro licence.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/teams-rooms-people-recognition",
+      "quote": "This feature is exclusive to Microsoft Teams Rooms devices with a Teams Rooms Pro license.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 50,
+      "where": "Scope; Open questions",
+      "type": "absence",
+      "claim": "Microsoft has not specified which meetings are eligible for this planned express face enrollment feature.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Teams express face enrollment licensing price meter eligible meetings; \"express face\" \"eligible\" meetings disable profiles. Read roadmap and enrollment overview; neither defines eligible meetings for this item.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 51,
+      "where": "Scope",
+      "type": "role",
+      "claim": "The enrollment overview addresses Enterprise administrators as its administrative audience.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/voice-and-face-recognition",
+      "quote": "Enterprise administrators can manage voice and face enrollment by using the CsTeamsAIPolicy.",
       "severity": null,
       "fix": null
     },
     {
       "n": 52,
-      "where": "controls[0].api; Governance controls table",
-      "type": "command",
-      "claim": "Set-CsTeamsAIPolicy -Identity Global -EnrollFace Disabled disables the global EnrollFace policy setting.",
+      "where": "Scope",
+      "type": "behaviour",
+      "claim": "There is no language requirement for face enrollment.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsaipolicy",
-      "quote": "Set-CsTeamsAIPolicy -Identity Global -EnrollFace Disabled",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/voice-and-face-recognition",
+      "quote": "There's no language requirement for face enrollment.",
       "severity": null,
       "fix": null
     },
     {
       "n": 53,
-      "where": "controls[0].governs, note; Governance controls",
-      "type": "applicability",
-      "claim": "EnrollFace controls user access to manual face enrollment in Teams Recognition settings.",
+      "where": "Scope",
+      "type": "absence",
+      "claim": "The cited enrollment overview does not name a specific administrative role required to edit Teams AI policies.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/rooms/voice-and-face-recognition",
-      "quote": "EnrollFace | Allows users to manually create and manage their face profiles via their Recognition settings for facial identification in meetings using supported cameras.",
+      "source": null,
+      "quote": "Searched: Teams AI policy face enrollment Teams admin center settings role administrator PowerShell. Read the full enrollment overview and Set/Get-CsTeamsAIPolicy; the overview says Enterprise administrators without naming a required role.",
       "severity": null,
       "fix": null
     },
     {
       "n": 54,
-      "where": "controls[0].note; Why it matters; At rollout; Governance controls; Open questions",
-      "type": "absence",
-      "claim": "Microsoft has not explicitly confirmed that EnrollFace governs the planned express face enrollment feature.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: \"express face enrollment\" admin setting default EnrollFace PassiveFaceEnrollment; \"express face enrollment\" \"PowerShell\" \"admin\". Opened the enrollment overview and Set-CsTeamsAIPolicy; both describe EnrollFace as active/manual enrollment, without express-face mapping.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 55,
-      "where": "controls[0].scope, note; Governance controls",
-      "type": "applicability",
-      "claim": "Teams AI enrollment policies can govern specific users or groups.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/rooms/voice-and-face-recognition",
-      "quote": "Enterprise administrators can turn on or off use of voice and face recognition and voice and face enrollment for specific users or groups using the Teams AI Policy.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 56,
-      "where": "controls[1].ui, api, note; summary; Change & support; Open questions; rationale: risk",
-      "type": "absence",
-      "claim": "A dedicated organization-wide express face enrollment switch is not documented on either the admin UI or automation surface.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: \"express face enrollment\" admin setting default EnrollFace PassiveFaceEnrollment; \"express face enrollment\" \"PowerShell\" \"admin\". Opened the enrollment overview and Set-CsTeamsAIPolicy; neither documents a dedicated express-face setting or admin UI.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 57,
-      "where": "controls[2].ui; Governance controls table; Before rollout",
-      "type": "admin-path",
-      "claim": "Teams Pro Management Portal > Rooms > Settings > Recognition > Configure with device settings reaches room face-recognition configuration.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/rooms/teams-rooms-people-recognition",
-      "quote": "Select Rooms. ... Select Settings followed by the Recognition tab ... Enable Configure with device settings ... Modify to the desired configuration",
-      "severity": "minor",
-      "fix": "Extend controls[2].ui.path and the matching table path to 'Rooms > Settings > Recognition > Configure with device settings > Face Recognition'. The cited page lists Face Recognition as the setting; the current path reaches its configuration page but stops before that control."
-    },
-    {
-      "n": 58,
-      "where": "controls[2].api; Governance controls table",
-      "type": "command",
-      "claim": "Set-CsTeamsMeetingPolicy -Identity <PolicyName> -roomPeopleNameUserOverride Off turns off video-based room user identification through meeting policy.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/rooms/teams-rooms-people-recognition",
-      "quote": "Set-CsTeamsMeetingPolicy -Identity PolicyName -roomAttributeUserOverride Attribute -roomPeopleNameUserOverride On ... roomPeopleNameUserOverride ... Off - The room won't send video for identification.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 59,
-      "where": "controls[2].note; After rollout; Governance controls",
-      "type": "behaviour",
-      "claim": "Meeting-policy-based room recognition configuration will be retired in the future.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/rooms/teams-rooms-people-recognition",
-      "quote": "Meeting policy-based configuration will be retired in the future.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 60,
-      "where": "Governance controls",
-      "type": "behaviour",
-      "claim": "Microsoft recommends device-level settings for Teams Rooms recognition.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/rooms/teams-rooms-people-recognition",
-      "quote": "We recommend using device-level settings because meeting policy-based configuration will be retired in the future.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 61,
-      "where": "Governance guidance: Before rollout",
+      "where": "Before rollout",
       "type": "command",
       "claim": "Get-CsTeamsAIPolicy retrieves the tenant's Teams AI policies for inspection.",
       "status": "supported",
@@ -696,51 +619,106 @@
       "fix": null
     },
     {
-      "n": 62,
-      "where": "Scope; Open questions",
+      "n": 55,
+      "where": "controls[0].api; Governance controls table; Before rollout",
+      "type": "command",
+      "claim": "Set-CsTeamsAIPolicy -Identity Global -EnrollFace Disabled disables the Global policy's face-enrollment setting rather than merely reading it.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsaipolicy",
+      "quote": "PS C:\\> Set-CsTeamsAIPolicy -Identity Global -EnrollFace Disabled\nSet Teams AI policy \"EnrollFace\" value to \"Disabled\" for global as default.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 56,
+      "where": "controls[0].ui; Governance controls table",
       "type": "absence",
-      "claim": "Microsoft has not specified which meetings are eligible for this express face enrollment feature.",
+      "claim": "No administrator UI path for the EnrollFace Teams AI policy setting is documented.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: \"express face\" \"eligible\" meetings Teams; \"express face enrollment\" license price metering eligible meetings. Opened the enrollment overview and read the roadmap; neither defines eligible meetings for this feature.",
+      "quote": "Searched: Teams AI policy face enrollment Teams admin center settings role administrator PowerShell. Read voice-and-face-recognition, which explicitly says the policy is accessible only through Microsoft PowerShell; no policy-editing UI path was found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 57,
+      "where": "controls[0].note; Governance controls",
+      "type": "applicability",
+      "claim": "Teams AI enrollment policies can govern specific users or groups.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/voice-and-face-recognition",
+      "quote": "Enterprise administrators can turn on or off use of voice and face recognition and voice and face enrollment for specific users or groups using the Teams AI Policy.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 58,
+      "where": "controls[0].note; At rollout; Governance controls; Open questions",
+      "type": "absence",
+      "claim": "Documentation establishes EnrollFace for manual enrollment, but does not explicitly establish it as the express face enrollment control.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Teams express face enrollment admin policy default PassiveFaceEnrollment EnrollFace. Read Set-CsTeamsAIPolicy and enrollment overview: EnrollFace is described as active/manual face enrollment; express voice has a separate parameter, with no express-face mapping.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 59,
+      "where": "controls[1]; summary; Why it matters; Governance controls; Open questions",
+      "type": "absence",
+      "claim": "A dedicated express face enrollment switch has no documented admin UI path or automation call.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Teams express face enrollment admin policy default PassiveFaceEnrollment EnrollFace; Teams AI policy face enrollment Teams admin center settings role administrator PowerShell. Read enrollment overview and Set/Get-CsTeamsAIPolicy; no dedicated express-face switch was found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 60,
+      "where": "controls[2].ui; Governance controls table; Before rollout",
+      "type": "admin-path",
+      "claim": "Teams Pro Management Portal > Rooms > Settings > Recognition > Configure with device settings reaches room face-recognition configuration.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/teams-rooms-people-recognition",
+      "quote": "Select Rooms. ... Select Settings followed by the Recognition tab ... Enable Configure with device settings ... Modify to the desired configuration",
+      "severity": "minor",
+      "fix": "Set controls[2].ui.path and the matching table path to 'Rooms > Settings > Recognition > Configure with device settings > Face Recognition'. The documented Face Recognition setting is on that configuration page; the current path stops before it."
+    },
+    {
+      "n": 61,
+      "where": "controls[2].api; Governance controls table",
+      "type": "command",
+      "claim": "Set-CsTeamsMeetingPolicy -Identity <PolicyName> -roomPeopleNameUserOverride Off disables video-based identification through the meeting policy.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/teams-rooms-people-recognition",
+      "quote": "Set-CsTeamsMeetingPolicy -Identity PolicyName -roomAttributeUserOverride Attribute -roomPeopleNameUserOverride On ... roomPeopleNameUserOverride ... Off ... The room won't send video for identification.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 62,
+      "where": "controls[2].note; After rollout; Governance controls",
+      "type": "behaviour",
+      "claim": "Microsoft says meeting-policy-based room recognition configuration will be retired in the future.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/teams-rooms-people-recognition",
+      "quote": "meeting policy-based configuration will be retired in the future",
       "severity": null,
       "fix": null
     },
     {
       "n": 63,
-      "where": "Scope",
-      "type": "role",
-      "claim": "The enrollment overview addresses Enterprise administrators as the audience managing enrollment.",
+      "where": "Governance controls",
+      "type": "behaviour",
+      "claim": "Microsoft recommends device-level room recognition settings.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/rooms/voice-and-face-recognition",
-      "quote": "Enterprise administrators can manage voice and face enrollment by using the CsTeamsAIPolicy.",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/teams-rooms-people-recognition",
+      "quote": "We recommend using device-level settings because meeting policy-based configuration will be retired in the future.",
       "severity": null,
       "fix": null
     },
     {
       "n": 64,
-      "where": "Scope",
-      "type": "behaviour",
-      "claim": "Face enrollment has no language requirement.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/rooms/voice-and-face-recognition",
-      "quote": "There's no language requirement for face enrollment.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 65,
-      "where": "Scope",
-      "type": "absence",
-      "claim": "The cited enrollment overview does not name a specific administrative role required to edit Teams AI policies.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Teams express face enrollment EnrollFace PassiveVoiceEnrollment license default admin policy. Opened the full enrollment overview and Set-CsTeamsAIPolicy; the overview says Enterprise administrators, without naming a specific required administrative role.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 66,
       "where": "Governance controls",
       "type": "applicability",
       "claim": "PassiveVoiceEnrollment controls express voice enrollment.",
@@ -751,18 +729,18 @@
       "fix": null
     },
     {
-      "n": 67,
+      "n": 65,
       "where": "Governance controls",
       "type": "absence",
-      "claim": "The Set-CsTeamsAIPolicy reference documents no parameter named for express face enrollment.",
+      "claim": "The Set-CsTeamsAIPolicy reference lists no parameter named for express face enrollment.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: \"express face enrollment\" admin setting default EnrollFace PassiveFaceEnrollment. Opened the full Set-CsTeamsAIPolicy reference; its settings are EnrollFace, EnrollVoice, PassiveVoiceEnrollment and SpeakerAttributionBYOD, with no express-face parameter.",
+      "quote": "Searched: Teams express face enrollment admin policy default PassiveFaceEnrollment EnrollFace. Read the full Set-CsTeamsAIPolicy syntax and parameters: EnrollFace, EnrollVoice, PassiveVoiceEnrollment, SpeakerAttributionForBYOD, Description and Identity; no express-face parameter.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 68,
+      "n": 66,
       "where": "Governance controls",
       "type": "behaviour",
       "claim": "Administrators can view end-user voice and face enrollment status in Teams admin center.",
@@ -773,7 +751,7 @@
       "fix": null
     },
     {
-      "n": 69,
+      "n": 67,
       "where": "Governance controls",
       "type": "behaviour",
       "claim": "Administrators can delete end-user voice and face profiles and enrollment data in Teams admin center.",
@@ -784,21 +762,21 @@
       "fix": null
     },
     {
-      "n": 70,
+      "n": 68,
       "where": "Governance controls",
       "type": "absence",
-      "claim": "The enrollment overview names Teams admin center for enrollment-data management but provides no menu path.",
+      "claim": "The cited enrollment overview names Teams admin center for enrollment-data management but provides no menu path.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: \"Teams AI policy\" \"admin center\" EnrollFace. Opened the entire enrollment overview, including Manage enrollment data in Teams admin center and its FAQs; those sections identify the portal but give no menu path.",
+      "quote": "Searched: Teams AI policy face enrollment Teams admin center settings role administrator PowerShell. Read the full enrollment overview, especially Manage enrollment data in Teams admin center and its FAQ; neither gives menu navigation for viewing or deleting profiles.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 71,
+      "n": 69,
       "where": "Governance controls",
-      "type": "default",
-      "claim": "The documented admin-center enrollment-data management capability does not change default feature availability or enrollment behavior.",
+      "type": "behaviour",
+      "claim": "Teams admin center enrollment-data management does not change default feature availability or enrollment behaviour.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/rooms/voice-and-face-recognition",
       "quote": "This capability does not change default feature availability and enrollment behavior. Existing policies and end-user controls for voice and face recognition and enrollment remain the same.",
@@ -806,59 +784,37 @@
       "fix": null
     },
     {
-      "n": 72,
-      "where": "Why it matters",
-      "type": "absence",
-      "claim": "No source states that existing behavior changes when the planned feature arrives.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: \"express face enrollment\" prompt notification when users automatically default. Read the roadmap, enrollment overview and Set-CsTeamsAIPolicy; none specifies a change to existing behavior on arrival of the planned express-face feature.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 73,
-      "where": "Risk assessment: Autonomy & actions",
-      "type": "absence",
-      "claim": "No actions taken on a user's behalf are documented for express face enrollment.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: \"express face enrollment\" actions on behalf autonomous. Read the roadmap and enrollment overview; they describe enrollment, recognition and identification rather than autonomous actions on a user's behalf.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 74,
+      "n": 70,
       "where": "rationale: impact",
       "type": "absence",
-      "claim": "Microsoft has not specified who receives a prompt for the planned express face enrollment feature.",
+      "claim": "The sources do not specify who will receive express face enrollment prompts or when.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: \"express face enrollment\" prompt notification when users automatically default. Read the roadmap and enrollment overview; neither specifies the audience of a prompt for the planned express-face feature.",
+      "quote": "Searched: \"express face enrollment\"; Teams express face enrollment admin policy default PassiveFaceEnrollment EnrollFace. Read roadmap and enrollment overview; user opt-in is stated, but prompt audience and timing for this item are not.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 75,
-      "where": "rationale: impact",
+      "n": 71,
+      "where": "Open questions",
       "type": "absence",
-      "claim": "Microsoft has not specified when users receive a prompt for the planned express face enrollment feature.",
+      "claim": "No express-face-specific documentation establishes whether disabling its eventual setting removes existing profiles or only prevents new enrollment.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: \"express face enrollment\" prompt notification when users automatically default. Read the roadmap and enrollment overview; neither specifies when a prompt for the planned express-face feature appears.",
+      "quote": "Searched: \"express face\" \"eligible\" meetings disable profiles. Read enrollment overview and Set-CsTeamsAIPolicy: users retain deletion rights after enrollment is disabled, but neither documents an express-face-specific setting or its existing-profile effects.",
       "severity": null,
       "fix": null
     }
   ],
   "precheck": {
-    "at": "2026-11-25T10:15:42.223Z",
+    "at": "2026-12-04T22:05:16.904Z",
     "summary": {
       "links": 6,
-      "unreachable": 5,
+      "unreachable": 0,
       "uiPaths": 1,
-      "uiPathsWithMissingWords": 1,
+      "uiPathsWithMissingWords": 0,
       "apiCalls": 2,
-      "apiCallsNotOnPage": 2,
+      "apiCallsNotOnPage": 0,
       "roadmapDrift": 0
     },
     "linkChecks": [
@@ -869,28 +825,28 @@
       },
       {
         "url": "https://learn.microsoft.com/microsoftteams/rooms/voice-and-face-recognition",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsaipolicy",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/powershell/module/microsoftteams/get-csteamsaipolicy",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/microsoftteams/rooms/teams-rooms-people-recognition",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/microsoftteams/user-access",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       }
     ],
     "controlChecks": [
@@ -899,37 +855,32 @@
         "side": "api",
         "governs": "Whether users can create a face profile through Recognition settings (EnrollFace)",
         "docs": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsaipolicy",
-        "reachable": false,
+        "reachable": true,
         "token": "Set-CsTeamsAIPolicy",
-        "found": false
+        "found": true
       },
       {
         "index": 2,
         "side": "ui",
         "governs": "Whether Teams Rooms recognise enrolled users by face",
         "docs": "https://learn.microsoft.com/microsoftteams/rooms/teams-rooms-people-recognition",
-        "reachable": false,
+        "reachable": true,
         "segments": [
           "Rooms",
           "Settings",
           "Recognition",
           "Configure with device settings"
         ],
-        "missing": [
-          "Rooms",
-          "Settings",
-          "Recognition",
-          "Configure with device settings"
-        ]
+        "missing": []
       },
       {
         "index": 2,
         "side": "api",
         "governs": "Whether Teams Rooms recognise enrolled users by face",
         "docs": "https://learn.microsoft.com/microsoftteams/rooms/teams-rooms-people-recognition",
-        "reachable": false,
+        "reachable": true,
         "token": "Set-CsTeamsMeetingPolicy",
-        "found": false
+        "found": true
       }
     ],
     "roadmapDrift": []
@@ -950,6 +901,12 @@
     {
       "date": "2026-11-18",
       "status": "verified",
+      "version": 3,
+      "model": "gpt-6.1-sol"
+    },
+    {
+      "date": "2026-11-25",
+      "status": "verified-with-gaps",
       "version": 3,
       "model": "gpt-6.1-sol"
     }

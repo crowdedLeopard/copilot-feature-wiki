@@ -89,15 +89,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 66 statements confirmed"
   - date: "2026-11-25"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 66 statements not yet confirmed"
+  - date: "2026-12-04"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 68 statements not yet confirmed"
 version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-11-25"
+  date: "2026-12-04"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 66
-  confirmed: 66
+  claims: 68
+  confirmed: 68
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -201,8 +203,8 @@ cost: Low. The notice says a Microsoft 365 Copilot license is required and publi
 impact: Medium. Only users who already have access to Copilot Notebooks in OneNote on Windows are affected, but for them it arrives on by default, and capture can be suggested when a supported browser meeting is detected.
 -->
 
-<!-- verifier-findings (2026-11-25, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-04, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[0].api; Governance controls: first table row / command: POST /beta/admin/configurationManagement/configurationMonitors can apply a desired-state baseline once using the preview applyOnce mode. | Found: POST https://graph.microsoft.com/beta/admin/configurationManagement/configurationMonitors | mode | monitorMode | The monitor mode. The possible values are: `monitorOnly`, `applyOnce`, `unknownFutureValue`. Optional; defaults to `monitorOnly`. | | Fix: Keep the endpoint. Replace 'API is preview: applyOnce, resource microsoft.copilot.copilotpagesnotebooks, value 0 disables' in the front-matter note and rendered table with 'API is preview: set request-body mode to applyOnce and the baseline resourceType to microsoft.copilot.copilotpagesnotebooks with properties.value set to the string "0" to disable'. Keep the existing tenant-level and group-policy qualifications. | Source: https://learn.microsoft.com/graph/api/configurationmanagement-post-configurationmonitors?view=graph-rest-beta
+- [supported, minor] controls[0].api; controls[0].note; Governance controls: first table row / command: POST /beta/admin/configurationManagement/configurationMonitors can apply the desired-state baseline once in applyOnce mode. | Found: POST https://graph.microsoft.com/beta/admin/configurationManagement/configurationMonitors mode | monitorMode | The monitor mode. The possible values are: `monitorOnly`, `applyOnce`, `unknownFutureValue`. Optional; defaults to `monitorOnly`. | Fix: Keep the endpoint. Replace 'API is preview: applyOnce, resource microsoft.copilot.copilotpagesnotebooks, value 0 disables' in controls[0].note and the rendered table with 'API is preview: set request-body mode to applyOnce and the baseline resourceType to microsoft.copilot.copilotpagesnotebooks with properties.value set to the string "0" to disable'. Retain the tenant-level and group-policy qualifications. The endpoint reference documents mode; https://learn.microsoft.com/graph/utcm-copilot-resources documents resourceType and properties.value. | Source: https://learn.microsoft.com/graph/api/configurationmanagement-post-configurationmonitors?view=graph-rest-beta
 -->

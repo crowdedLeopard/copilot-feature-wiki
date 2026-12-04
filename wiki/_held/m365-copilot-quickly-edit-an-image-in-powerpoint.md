@@ -34,11 +34,11 @@ sources:
   - title: "Configure Microsoft Copilot settings in the Microsoft 365 admin center"
     url: "https://learn.microsoft.com/copilot/implement/configure-copilot-admin-center"
     kind: "learn"
-  - title: "Supported Copilot resources for Tenant Configuration Management (preview)"
-    url: "https://learn.microsoft.com/graph/utcm-copilot-resources"
-    kind: "learn"
   - title: "Data, Privacy, and Security for Microsoft Copilot"
     url: "https://learn.microsoft.com/copilot/plan/microsoft-365-copilot-privacy"
+    kind: "learn"
+  - title: "Add watermarks to content generated or altered by using AI in Microsoft 365"
+    url: "https://learn.microsoft.com/copilot/manage/watermarks"
     kind: "learn"
   - title: "Which users hold a Microsoft 365 Copilot licence (the Premium experience of Copilot in PowerPoint) (Microsoft 365 admin center)"
     url: "https://learn.microsoft.com/microsoft-365/admin/manage/assign-licenses-to-users"
@@ -74,19 +74,23 @@ changes:
     note: "New briefing for roadmap item 551187: the Copilot image editor in PowerPoint for the web, its licence levels and the absence of a specific admin switch."
   - date: "2026-12-04"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 42 statements contradicted, 1 unconfirmed; taken offline until corrected"
-version: 1
+  - date: "2026-12-04"
+    note: "Corrected: Microsoft documents that the Control access to Designer Image Generation policy reaches image generation in PowerPoint; reworded the licence-assignment note and removed the related open question."
+  - date: "2026-12-04"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 43 statements contradicted, 0 unconfirmed; taken offline until corrected"
+version: 2
 verification:
   status: "held"
   date: "2026-12-04"
-  version: 1
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 42
-  confirmed: 40
-  unconfirmed: 1
+  claims: 43
+  confirmed: 42
+  unconfirmed: 0
   contradicted: 1
-  attempts: 1
-  hash: "45c709d44b673eea017b54d54e38ab92"
+  attempts: 2
+  hash: "c408d7d71ed1cc248a78f74041e29755"
 ---
 
 ## What's changing
@@ -161,16 +165,16 @@ Microsoft's release notes describe the editor as part of PowerPoint, opened when
 
 Microsoft Learn documents no setting that switches the image editor in PowerPoint for the web on or off at the time of writing (December 2026).
 
-Two general controls exist whose documented reach does not name this feature:
-- **Copilot image generation** (Microsoft 365 admin center > Copilot > Settings > Copilot actions > Copilot image generation) is described as allowing or preventing "supported image-generation experiences". Its Microsoft Graph Tenant Configuration Management resource lists AppChat, BizChat, Copilot Visual Creator and compliant web Copilot experiences, not PowerPoint. Whether it reaches the image editor is not stated.
+General controls that touch image features:
+- Microsoft documents that the **Control access to Designer Image Generation** policy affects Microsoft Designer and image-generation capabilities in Microsoft 365 apps, including PowerPoint, that use Designer. Setting this policy to Enabled in [Cloud Policy](https://learn.microsoft.com/copilot/manage/watermarks) prevents image generation.
+- **Copilot image generation** (Microsoft 365 admin center > Copilot > Settings > Copilot actions > Copilot image generation) is described as allowing or preventing "supported image-generation experiences".
 - The connected-experiences policy that analyses content removes Copilot features from PowerPoint, according to Microsoft's Copilot privacy page, on Windows, Mac, iOS and Android; the page does not list PowerPoint for the web.
 
-Licence assignment decides who has the Microsoft 365 Copilot (Premium) experience, but not whether a user sees the editor, since its tier is not yet published.
+Licence assignment decides who has the Microsoft 365 Copilot (Premium) experience; whether that licence is required for the image editor is not yet published.
 
 ## Open questions
 
 - Does the image editor in PowerPoint for the web need the Microsoft 365 Copilot add-on licence, or is it part of Microsoft 365 Copilot (Basic)? Watch the Microsoft Copilot overview licence comparison.
-- Does the **Copilot image generation** setting in the Microsoft 365 admin center turn off generative edits in the PowerPoint editor? Watch the Configure Microsoft Copilot settings page.
 - Where are images processed during an edit, and is any copy kept after the edit is applied? Watch the Data, Privacy, and Security for Microsoft Copilot page.
 - Are generatively edited images marked as AI-altered in the file? Watch the Microsoft 365 Copilot release notes.
 
@@ -183,6 +187,8 @@ impact: Medium. People who build slides in PowerPoint for the web and have Copil
 <!-- verifier-findings (2026-12-04, held; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] Governance controls: general controls' reach; Open questions / absence: Microsoft has not stated whether its general Designer image-generation control reaches PowerPoint's Designer image-editing capability. | Found: This policy affects Microsoft Designer and image generation capabilities in Microsoft 365 apps, such as Word and PowerPoint, that make use of Designer's capabilities. | Fix: Replace the claim that the general controls' reach does not name this feature and the image-generation applicability caveat with: 'Microsoft documents that the Control access to Designer Image Generation policy affects Microsoft Designer and image-generation capabilities in Microsoft 365 apps, including PowerPoint, that use Designer. Setting this policy to Enabled in Cloud Policy prevents image generation.' Cite https://learn.microsoft.com/copilot/manage/watermarks. Remove the open question that treats the policy's PowerPoint reach as unpublished; do not infer that this policy disables every non-generative editor tool. | Source: https://learn.microsoft.com/copilot/manage/watermarks
-- [unsupported, blocker] Governance controls: final paragraph / licensing: Licence assignment does not decide whether a user sees the editor because its tier is unpublished. | Found: Searched: PowerPoint image editing license Basic Premium Copilot licensing requirements; PowerPoint Designer Editor license. Read overview comparison, release entry and Edit pictures. They do not establish that assigning or withholding the add-on cannot determine editor access. | Fix: Replace the final sentence with: 'Licence assignment decides who has the Microsoft 365 Copilot (Premium) experience; whether that licence is required for the image editor is not yet published.'
+- [contradicted, blocker] Open questions: AI-altered marking / absence: Whether generatively edited images are marked as AI-altered in the file remains undocumented. | Found: Even if your users don't turn on watermarks for images, additional information is added to the metadata of images that your users generate or alter by using AI in Microsoft 365. | Fix: Remove the final Open questions bullet and replace it in Governance controls with: 'Microsoft adds additional metadata to images generated or altered by AI in Microsoft 365 even when users do not enable visible watermarks. Users can opt into visible watermarks for generated or altered images.' Cite https://learn.microsoft.com/copilot/manage/watermarks. | Source: https://learn.microsoft.com/copilot/manage/watermarks
+These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
+- [supported, minor] What's changing; Scope / record: Roadmap item 508530 describes the same image-editing capability for Desktop. | Found: "id": 508530; "title": "Microsoft Copilot (Microsoft 365): Quickly edit an image in PowerPoint"; "platforms": [ "Desktop" ] | Fix: Add https://www.microsoft.com/microsoft-365/roadmap?id=508530 to sources as 'Microsoft 365 Roadmap 508530', kind 'roadmap', for the desktop record facts.
+- [supported, minor] Governance guidance: Before rollout, licence inventory / admin-path: Billing > Licenses is the starting location for identifying Microsoft 365 Copilot licence holders. | Found: If a license is assigned directly to a user, the user appears individually in the list of assignments for that product. | Fix: Replace the licence-inventory bullet with: 'List direct Microsoft 365 Copilot licence assignments at Microsoft 365 admin center > Billing > Licenses > product. Group-based assignments appear as groups rather than individual users.' | Source: https://learn.microsoft.com/microsoft-365/admin/manage/assign-licenses-to-users
 -->

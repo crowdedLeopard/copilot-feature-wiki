@@ -1,0 +1,674 @@
+{
+  "slug": "microsoft-edge-v-157-updated-performance-information-in-tab-hover-cards",
+  "roadmapId": 571692,
+  "title": "Microsoft Edge: clearer memory usage and savings in tab hover cards, with separate user settings",
+  "status": "held",
+  "date": "2026-12-04",
+  "version": 1,
+  "model": "gpt-6.1-sol",
+  "engine": "copilot",
+  "attempts": 1,
+  "standard": "8d9ea11d6387",
+  "writerStandard": "09a7e0bf2292",
+  "verifierVerdict": "hold",
+  "notes": [
+    "claim 48: severity blocker on a rationale: impact rating lowered to minor; ratings are judgements and cannot hold a page"
+  ],
+  "hold": {
+    "reason": "failed",
+    "since": "2026-12-04",
+    "reasons": [
+      "1 blocking finding (claim 47)"
+    ]
+  },
+  "counts": {
+    "claims": 48,
+    "confirmed": 46,
+    "unconfirmed": 1,
+    "contradicted": 1,
+    "blocker": 1,
+    "major": 0,
+    "minor": 1
+  },
+  "summary": "The policy paths, registry settings and release details are supported. However, the briefing treats visibility as on by default without a published default for the new settings, and says every user sees the card even though the documented policy can hide it.",
+  "claims": [
+    {
+      "n": 1,
+      "where": "summary; What's changing; rationale: risk",
+      "type": "behaviour",
+      "claim": "Edge 157 updates tab hover cards to show clearer tab memory usage information.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-relnote-archive-stable-channel",
+      "quote": "Microsoft Edge has updated tab hover cards to provide clearer information about tab memory usage and memory savings when inactive tabs are discarded.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 2,
+      "where": "summary; What's changing",
+      "type": "behaviour",
+      "claim": "The updated cards provide clearer information about memory savings when inactive tabs are discarded.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-relnote-archive-stable-channel",
+      "quote": "Microsoft Edge has updated tab hover cards to provide clearer information about tab memory usage and memory savings when inactive tabs are discarded.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 3,
+      "where": "summary; What's changing; Risk assessment; Governance guidance",
+      "type": "behaviour",
+      "claim": "Users have separate settings for tab-preview images and memory-usage information.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-relnote-archive-stable-channel",
+      "quote": "Users also have separate settings for tab-preview images and memory-usage information.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 4,
+      "where": "What's changing; Scope: Rollout",
+      "type": "date",
+      "claim": "The change shipped in Stable channel version 157.0.4341.42 dated November 05, 2026.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-relnote-archive-stable-channel",
+      "quote": "Version 157.0.4341.42: November 05, 2026 (Stable) - Main Release",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 5,
+      "where": "What's changing",
+      "type": "date",
+      "claim": "The change previously appeared in Beta channel version 157.0.4341.10 dated October 20, 2026.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-relnote-beta-channel",
+      "quote": "Version 157.0.4341.10: October 20, 2026\nUpdated performance information in tab hover cards.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 6,
+      "where": "What's changing",
+      "type": "absence",
+      "claim": "The Stable release note specifies no administrator action for the hover-card change.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Microsoft Edge tab hover cards memory usage separate policy ShowTabPreviewEnabled default settings. Opened Stable 157 release notes and ShowTabPreviewEnabled; the hover-card entry specifies no administrator action.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 7,
+      "where": "What's changing; Open questions",
+      "type": "absence",
+      "claim": "Microsoft does not state whether the two new user settings initially start on or off.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Microsoft Edge memory usage hover cards default on ShowTabPreviewEnabled ShowMemoryUsage policy. Opened Stable 157 and Beta 157 release notes and ShowTabPreviewEnabled; none gives initial values for the two new settings.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 8,
+      "where": "summary; What's changing; Why it matters; Governance controls",
+      "type": "applicability",
+      "claim": "ShowTabPreviewEnabled governs both the tab-content preview and memory usage on hover.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/showtabpreviewenabled",
+      "quote": "This policy controls whether Microsoft Edge displays a preview of the tab content and memory usage when the user hovers over a tab.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 9,
+      "where": "What's changing; Why it matters; Governance guidance; Governance controls; rationale: risk",
+      "type": "behaviour",
+      "claim": "Enabling the mandatory policy shows previews and memory usage and prevents users turning them off.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/showtabpreviewenabled",
+      "quote": "If you enable this policy, Microsoft Edge shows a tab preview and memory usage when the user hovers over a tab, and users can't turn them off.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 10,
+      "where": "What's changing; Why it matters; Risk assessment; Governance controls",
+      "type": "behaviour",
+      "claim": "Disabling the mandatory policy hides previews and memory usage and prevents users turning them on.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/showtabpreviewenabled",
+      "quote": "If you disable this policy, tab previews and memory usage, including high memory usage alerts, aren't shown on hover, and users can't turn them on.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 11,
+      "where": "controls[0].note; What's changing; Why it matters; Risk assessment",
+      "type": "behaviour",
+      "claim": "Disabling ShowTabPreviewEnabled also hides high memory usage alerts on hover.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/showtabpreviewenabled",
+      "quote": "If you disable this policy, tab previews and memory usage, including high memory usage alerts, aren't shown on hover, and users can't turn them on.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 12,
+      "where": "What's changing; Why it matters; Governance guidance",
+      "type": "behaviour",
+      "claim": "When the policy is not configured, users choose whether previews and memory usage are shown.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/showtabpreviewenabled",
+      "quote": "If you don't configure this policy, users can choose whether tab previews and memory usage are shown on hover.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 13,
+      "where": "controls[1].note; Governance guidance; Governance controls",
+      "type": "behaviour",
+      "claim": "A recommended policy sets the default for both settings while allowing users to change both.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/showtabpreviewenabled",
+      "quote": "You can also set this policy as a recommendation. This means that the recommended value controls the default for tab previews and memory usage, but users can change both settings.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 14,
+      "where": "controls[0].note; Why it matters; Governance controls",
+      "type": "behaviour",
+      "claim": "ShowTabPreviewEnabled is one Boolean controlling previews and memory usage together.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/showtabpreviewenabled",
+      "quote": "This policy controls whether Microsoft Edge displays a preview of the tab content and memory usage when the user hovers over a tab.\nData type\n- Boolean",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 15,
+      "where": "front matter: status; What's changing",
+      "type": "record",
+      "claim": "The roadmap status is Launched.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"status\": \"Launched\", \"statusKey\": \"launched\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 16,
+      "where": "front matter: targetDate; What's changing",
+      "type": "record",
+      "claim": "The roadmap target is November CY2026.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"targetDate\": \"November CY2026\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 17,
+      "where": "front matter: clouds; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap lists Worldwide (Standard Multi-Tenant).",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 18,
+      "where": "front matter: releasePhase; What's changing",
+      "type": "record",
+      "claim": "The roadmap release phase is General Availability.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"releasePhase\": [\"General Availability\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 19,
+      "where": "front matter: platforms; What's changing",
+      "type": "record",
+      "claim": "The roadmap platform is Web.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"platforms\": [\"Web\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 20,
+      "where": "What's changing; Risk assessment",
+      "type": "behaviour",
+      "claim": "The same Edge 157 release retired the fading tabs experience.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-relnote-archive-stable-channel",
+      "quote": "Fading tabs experience retired. The fading tabs experience is removed from Microsoft Edge.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 21,
+      "where": "Risk assessment; Governance guidance",
+      "type": "behaviour",
+      "claim": "The Fade inactive tabs setting was removed in the same release.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-relnote-archive-stable-channel",
+      "quote": "The Fade inactive tabs setting is no longer available in edge://settings/system/managePerformance, and tabs no longer fade.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 22,
+      "where": "controls[0].ui",
+      "type": "admin-path",
+      "claim": "The mandatory setting is at Administrative Templates > Microsoft Edge > Enable tab preview on hover.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/showtabpreviewenabled",
+      "quote": "GP name: Enable tab preview on hover\nGP path (Mandatory): Administrative Templates/Microsoft Edge",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 23,
+      "where": "controls[0].api",
+      "type": "command",
+      "claim": "The mandatory registry setting is ShowTabPreviewEnabled (REG_DWORD) under SOFTWARE\\Policies\\Microsoft\\Edge.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/showtabpreviewenabled",
+      "quote": "Path (Mandatory): SOFTWARE\\Policies\\Microsoft\\Edge\nValue name: ShowTabPreviewEnabled\nValue type: REG\\_DWORD",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 24,
+      "where": "controls[1].ui; Governance guidance: At rollout",
+      "type": "admin-path",
+      "claim": "The recommended setting is at Administrative Templates > Microsoft Edge - Default Settings (users can override) > Enable tab preview on hover.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/showtabpreviewenabled",
+      "quote": "GP name: Enable tab preview on hover\nGP path (Recommended): Administrative Templates/Microsoft Edge - Default Settings (users can override)",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 25,
+      "where": "controls[1].api",
+      "type": "command",
+      "claim": "The recommended registry setting is ShowTabPreviewEnabled (REG_DWORD) under SOFTWARE\\Policies\\Microsoft\\Edge\\Recommended.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/showtabpreviewenabled",
+      "quote": "Path (Recommended): SOFTWARE\\Policies\\Microsoft\\Edge\\Recommended\nValue name: ShowTabPreviewEnabled\nValue type: REG\\_DWORD",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 26,
+      "where": "controls[2]; Governance controls; Open questions",
+      "type": "absence",
+      "claim": "Microsoft documents no separate administrator UI or policy/registry setting for memory information independently of preview images.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Microsoft Edge tab hover cards memory usage separate policy ShowTabPreviewEnabled default settings; Microsoft Edge memory usage hover cards default on ShowTabPreviewEnabled ShowMemoryUsage policy. Opened and searched Edge Policies; only ShowTabPreviewEnabled covers hover-card display.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 27,
+      "where": "controls[3].ui",
+      "type": "admin-path",
+      "claim": "Auto discard is configured at Administrative Templates > Microsoft Edge > Sleeping tabs settings > Configure auto discard sleeping tabs.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/autodiscardsleepingtabsenabled",
+      "quote": "GP name: Configure auto discard sleeping tabs\nGP path (Mandatory): Administrative Templates/Microsoft Edge/Sleeping tabs settings",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 28,
+      "where": "controls[3].api",
+      "type": "command",
+      "claim": "The mandatory auto discard registry setting is AutoDiscardSleepingTabsEnabled (REG_DWORD) under SOFTWARE\\Policies\\Microsoft\\Edge.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/autodiscardsleepingtabsenabled",
+      "quote": "Path (Mandatory): SOFTWARE\\Policies\\Microsoft\\Edge\nValue name: AutoDiscardSleepingTabsEnabled\nValue type: REG\\_DWORD",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 29,
+      "where": "controls[3]; Risk assessment; Governance controls",
+      "type": "applicability",
+      "claim": "AutoDiscardSleepingTabsEnabled governs discarding inactive background tabs to reduce memory usage.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/autodiscardsleepingtabsenabled",
+      "quote": "This policy setting lets you configure whether to turn on auto discard. Auto discard reduces memory usage by discarding inactive background tabs.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 30,
+      "where": "Why it matters; Risk assessment; Governance guidance: After rollout",
+      "type": "behaviour",
+      "claim": "A discarded tab reloads when the user switches back to it.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/autodiscardsleepingtabsenabled",
+      "quote": "When the user switches back to a discarded tab, the tab is reloaded.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 31,
+      "where": "controls[3].note; Risk assessment",
+      "type": "default",
+      "claim": "Auto discard is on by default, including when its policy is not configured.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/autodiscardsleepingtabsenabled",
+      "quote": "By default, auto discard is turned on.\nIf this policy is not configured, auto discard is turned on.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 32,
+      "where": "controls[0].note; Scope: Policy platforms",
+      "type": "availability",
+      "claim": "ShowTabPreviewEnabled supports Windows Edge version 141 or later.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/showtabpreviewenabled",
+      "quote": "Supported versions\n- Windows: ≥ 141",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 33,
+      "where": "controls[0].note; Scope: Policy platforms",
+      "type": "availability",
+      "claim": "ShowTabPreviewEnabled supports macOS Edge version 141 or later.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/showtabpreviewenabled",
+      "quote": "macOS: ≥ 141",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 34,
+      "where": "Scope: Policy platforms",
+      "type": "availability",
+      "claim": "ShowTabPreviewEnabled is not supported on Android.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/showtabpreviewenabled",
+      "quote": "Android: Not supported",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 35,
+      "where": "Scope: Policy platforms",
+      "type": "availability",
+      "claim": "ShowTabPreviewEnabled is not supported on iOS.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/showtabpreviewenabled",
+      "quote": "iOS: Not supported",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 36,
+      "where": "Scope: Policy platforms",
+      "type": "command",
+      "claim": "The macOS preference key is ShowTabPreviewEnabled.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/showtabpreviewenabled",
+      "quote": "Mac information and settings\n- Preference Key name: ShowTabPreviewEnabled",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 37,
+      "where": "controls[0].note; Scope: Profiles; Governance controls",
+      "type": "applicability",
+      "claim": "ShowTabPreviewEnabled applies per profile.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/showtabpreviewenabled",
+      "quote": "Per Profile: Yes",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 38,
+      "where": "Scope: Profiles; Governance controls",
+      "type": "applicability",
+      "claim": "ShowTabPreviewEnabled does not apply to a profile signed in with a Microsoft account.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/showtabpreviewenabled",
+      "quote": "Applies to a profile that is signed in with a Microsoft account: No",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 39,
+      "where": "Governance controls",
+      "type": "behaviour",
+      "claim": "ShowTabPreviewEnabled supports dynamic policy refresh.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/showtabpreviewenabled",
+      "quote": "Dynamic Policy Refresh: Yes",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 40,
+      "where": "front matter: licensing.model; Cost and licensing",
+      "type": "licensing",
+      "claim": "No feature-specific licence entitlement is published for the hover-card update, so the licensing model is unknown.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Microsoft Edge for Business licensing cost license required browser tab hover cards; Microsoft Edge browser licensing free no additional cost license requirements FAQ. Opened Edge for Business, ShowTabPreviewEnabled and Stable 157 notes; none states a licence covering this update.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 41,
+      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
+      "type": "absence",
+      "claim": "The Edge 157 release note and ShowTabPreviewEnabled reference name no licence, meter or charge for tab hover cards.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Microsoft Edge for Business licensing cost license required browser tab hover cards. Opened the complete ShowTabPreviewEnabled reference and Stable 157 release entry; neither names a licence, meter or charge for hover cards.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 42,
+      "where": "Governance controls",
+      "type": "absence",
+      "claim": "The Edge 157 Stable release note lists no new policy for the hover-card settings.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Microsoft Edge tab hover cards memory usage separate policy ShowTabPreviewEnabled default settings. Opened Stable 157 Policy Updates: New policies lists CloudManagementEnrollmentToken and AllHttpAuthSchemesAllowedForProxies, not a hover-card policy.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 43,
+      "where": "Risk assessment: Security & identity; rationale: risk",
+      "type": "behaviour",
+      "claim": "The release note describes this change as memory information and display settings, not new sign-in, permissions or data access.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-relnote-archive-stable-channel",
+      "quote": "Microsoft Edge has updated tab hover cards to provide clearer information about tab memory usage and memory savings when inactive tabs are discarded. Users also have separate settings for tab-preview images and memory-usage information.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 44,
+      "where": "Risk assessment: Autonomy & actions",
+      "type": "behaviour",
+      "claim": "The hover-card release entry describes displayed information rather than a change to discard timing.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-relnote-archive-stable-channel",
+      "quote": "Microsoft Edge has updated tab hover cards to provide clearer information about tab memory usage and memory savings when inactive tabs are discarded.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 45,
+      "where": "controls[3].note; Governance controls",
+      "type": "behaviour",
+      "claim": "The auto discard policy reference describes discarding itself, not the hover card's display.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/autodiscardsleepingtabsenabled",
+      "quote": "This policy setting lets you configure whether to turn on auto discard. Auto discard reduces memory usage by discarding inactive background tabs. When the user switches back to a discarded tab, the tab is reloaded.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 46,
+      "where": "front matter: previewDate",
+      "type": "record",
+      "claim": "The roadmap record publishes no preview date.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"previewDate\": null",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 47,
+      "where": "front matter: defaultState; Why it matters",
+      "type": "default",
+      "claim": "The change is on by default, so users see the updated card if nobody acts.",
+      "status": "unsupported",
+      "source": null,
+      "quote": "Searched: Microsoft Edge memory usage hover cards default on ShowTabPreviewEnabled ShowMemoryUsage policy. Opened Stable and Beta 157 notes and current ShowTabPreviewEnabled reference; they describe the update and user choice but do not state the new settings' initial values.",
+      "severity": "blocker",
+      "fix": "Set defaultState to \"unknown\". Replace \"If nobody acts, users on Edge 157 see the updated card, and where the policy is not configured each user decides what the card shows.\" with \"Microsoft has not stated the initial values of the two new settings; where ShowTabPreviewEnabled is not configured, users choose whether previews and memory usage are shown.\""
+    },
+    {
+      "n": 48,
+      "where": "rationale: impact",
+      "type": "behaviour",
+      "claim": "Every user on Edge 157 who hovers over a tab sees the updated card.",
+      "status": "contradicted",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/showtabpreviewenabled",
+      "quote": "If you disable this policy, tab previews and memory usage, including high memory usage alerts, aren't shown on hover, and users can't turn them on.",
+      "severity": "minor",
+      "fix": "Replace the impact rationale with \"High. The update changes an existing desktop browser surface; whether previews and memory usage are shown depends on ShowTabPreviewEnabled and the user's settings.\""
+    }
+  ],
+  "precheck": {
+    "at": "2026-12-04T22:05:03.484Z",
+    "summary": {
+      "links": 5,
+      "unreachable": 0,
+      "uiPaths": 3,
+      "uiPathsWithMissingWords": 0,
+      "apiCalls": 3,
+      "apiCallsNotOnPage": 0,
+      "roadmapDrift": 0
+    },
+    "linkChecks": [
+      {
+        "url": "https://www.microsoft.com/microsoft-365/roadmap?id=571692",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/deployedge/microsoft-edge-relnote-archive-stable-channel",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/deployedge/microsoft-edge-relnote-beta-channel",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/showtabpreviewenabled",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/autodiscardsleepingtabsenabled",
+        "ok": true,
+        "status": 200
+      }
+    ],
+    "controlChecks": [
+      {
+        "index": 0,
+        "side": "ui",
+        "governs": "Whether tab previews and memory usage show on hover, enforced so users can't change it",
+        "docs": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/showtabpreviewenabled",
+        "reachable": true,
+        "segments": [
+          "Administrative Templates",
+          "Microsoft Edge",
+          "Enable tab preview on hover"
+        ],
+        "missing": []
+      },
+      {
+        "index": 0,
+        "side": "api",
+        "governs": "Whether tab previews and memory usage show on hover, enforced so users can't change it",
+        "docs": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/showtabpreviewenabled",
+        "reachable": true,
+        "token": "Registry value",
+        "found": true
+      },
+      {
+        "index": 1,
+        "side": "ui",
+        "governs": "Default for tab previews and memory usage on hover, which users can change",
+        "docs": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/showtabpreviewenabled",
+        "reachable": true,
+        "segments": [
+          "Administrative Templates",
+          "Microsoft Edge - Default Settings",
+          "Enable tab preview on hover"
+        ],
+        "missing": []
+      },
+      {
+        "index": 1,
+        "side": "api",
+        "governs": "Default for tab previews and memory usage on hover, which users can change",
+        "docs": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/showtabpreviewenabled",
+        "reachable": true,
+        "token": "Registry value",
+        "found": true
+      },
+      {
+        "index": 3,
+        "side": "ui",
+        "governs": "Whether Edge automatically discards inactive background tabs",
+        "docs": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/autodiscardsleepingtabsenabled",
+        "reachable": true,
+        "segments": [
+          "Administrative Templates",
+          "Microsoft Edge",
+          "Sleeping tabs settings",
+          "Configure auto discard sleeping tabs"
+        ],
+        "missing": []
+      },
+      {
+        "index": 3,
+        "side": "api",
+        "governs": "Whether Edge automatically discards inactive background tabs",
+        "docs": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/autodiscardsleepingtabsenabled",
+        "reachable": true,
+        "token": "Registry value",
+        "found": true
+      }
+    ],
+    "roadmapDrift": []
+  },
+  "history": []
+}

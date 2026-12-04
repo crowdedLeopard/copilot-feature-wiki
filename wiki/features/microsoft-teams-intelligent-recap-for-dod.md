@@ -43,11 +43,11 @@ sources:
   - title: "License options for Microsoft Copilot"
     url: "https://learn.microsoft.com/copilot/plan/copilot-license-options"
     kind: "learn"
+  - title: "Manage Teams recording policies for meetings and events"
+    url: "https://learn.microsoft.com/microsoftteams/meeting-recording"
+    kind: "learn"
   - title: "Whether users can transcribe meetings, which full recap depends on (Teams admin center)"
     url: "https://learn.microsoft.com/microsoftteams/meeting-transcription-captions"
-    kind: "learn"
-  - title: "Whether users can record meetings, which recap needs for speakers, topics and chapters (Teams admin center)"
-    url: "https://learn.microsoft.com/microsoftteams/meeting-recording"
     kind: "learn"
   - title: "Which users hold the Teams Premium or Microsoft Copilot licence that recap requires (Microsoft 365 admin center)"
     url: "https://learn.microsoft.com/microsoft-365/admin/manage/assign-licenses-to-users"
@@ -122,19 +122,23 @@ changes:
     note: "New briefing: intelligent meeting recap launched for DoD, with licensing, data storage and the meeting policy controls."
   - date: "2026-12-04"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 5 of 76 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 1
+  - date: "2026-12-04"
+    note: "Corrected who gets recap (each user needs Teams Premium or Microsoft Copilot), recording storage for channel meetings and the reach of meeting policy settings; removed two checklist items with no matching control."
+  - date: "2026-12-04"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 79 statements not yet confirmed"
+version: 2
 verification:
-  status: "held"
+  status: "verified-with-gaps"
   date: "2026-12-04"
-  version: 1
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 76
-  confirmed: 71
-  unconfirmed: 0
-  contradicted: 5
-  attempts: 1
-  hash: "c74429ec79af86b2de86b07a5cc10930"
+  claims: 79
+  confirmed: 78
+  unconfirmed: 1
+  contradicted: 0
+  attempts: 0
+  hash: "d541867b40bf017f743dfdde7286f02c"
 ---
 
 ## What's changing
@@ -147,9 +151,9 @@ The roadmap item lists the feature as **Launched**, General Availability, with a
 
 ## Why it matters
 
-For a DoD tenant, this puts AI summaries of transcribed discussions into every participant's mailbox, not only into the organiser's recording. Because the policy is on by default, any organiser who holds Teams Premium or Microsoft Copilot gets recap in meetings they create, with no admin action. If nobody acts, expect recaps to appear in licensed users' meetings now that the item is Launched.
+For a DoD tenant, this puts AI summaries of transcribed discussions into every participant's mailbox, not only into the organiser's recording. Intelligent recap access requires each user to hold Teams Premium or Microsoft Copilot; the organiser's assigned meeting policy controls recap availability, and that policy allows recap by default, with no admin action. If nobody acts, expect recaps to appear for licensed users now that the item is Launched.
 
-The decision is therefore about meeting policy and licence assignment, not about a new switch. Decide which organisers should produce recaps, whether recap should follow transcription only, and how long Copilot-generated summary documents should stay in OneDrive, before licences are widely assigned.
+The decision is therefore about meeting policy and licence assignment, not about a new switch. Decide which organisers' meetings should offer recap, whether recap should follow transcription only, and how long Copilot-generated summary documents should stay in OneDrive, before licences are widely assigned.
 
 ## Risk assessment
 
@@ -173,11 +177,11 @@ The decision is therefore about meeting policy and licence assignment, not about
 
 **Availability in DoD.** The Teams Premium licensing page lists DoD among the tenant types that can buy Teams Premium, and the Microsoft Copilot licensing page states Copilot is available as an add-on in DoD environments. Both are add-ons, so cost falls on the users you license; assign them through the licence row in the controls table.
 
-**Indirect costs.** Recordings and Copilot summary documents use the organiser's OneDrive storage, and notes sit in participants' mailboxes. Plan admin time for policy review and user communication.
+**Indirect costs.** Private-meeting recordings use the organiser's OneDrive storage; channel-meeting recordings use SharePoint. Copilot summary documents use the organiser's OneDrive storage, and notes sit in participants' mailboxes. Plan admin time for policy review and user communication.
 
 ## Scope
 
-- **Users:** organisers and participants in meetings created by users with a Teams Premium or Microsoft Copilot licence whose meeting policy allows recap. In Teams events, organisers, co-organisers and presenters only.
+- **Users:** intelligent recap access requires each user to hold Teams Premium or Microsoft Copilot; the organiser's assigned meeting policy controls recap availability. In Teams events, organisers, co-organisers and presenters only.
 - **Meetings:** meetings scheduled in Teams or Outlook, meet now, and events. Calls are covered by a separate intelligent call recap.
 - **Cloud:** DoD, as the roadmap item lists it.
 - **Platforms:** Android, Desktop, iOS and Mac, as the roadmap item lists them.
@@ -187,15 +191,13 @@ The decision is therefore about meeting policy and licence assignment, not about
 ## Governance guidance
 
 ### Before rollout
-- List which users hold Teams Premium or Microsoft Copilot licences in the Microsoft 365 admin center, since only they produce recaps.
+- List which users hold Teams Premium or Microsoft Copilot licences in the Microsoft 365 admin center, since these licences determine user access to recap.
 - Check the Intelligent recap setting in each meeting policy, and set `-AllowIntelligentRecap $false` on policies for organisers whose meetings must not be summarised.
 - Confirm that Transcription and Meeting recording in each meeting policy match the recap experience you intend.
-- Confirm with records managers that the meeting recording retention policy suits AI-generated notes held in participants' mailboxes.
 
 ### At rollout
 - Tell licensed organisers where the Recap tab is, that participants receive the notes, and how to turn recap off in a meeting.
 - Set the expiry for Intelligent Recap .docx files for non-transcribed meetings if Copilot users will create recaps without saving transcripts.
-- Brief organisers of sensitive meetings on the setting that stops participants copying or forwarding recap insights.
 
 ### After rollout
 - Re-check meeting policies after each Teams admin center change, as the meeting type options are still rolling out.
@@ -216,7 +218,7 @@ The decision is therefore about meeting policy and licence assignment, not about
 </tbody>
 </table>
 
-`-AllowIntelligentRecap $false` turns recap off for both meeting types, takes precedence over the meeting type options and does not turn off Copilot. The meeting type options can also be set separately with `-IntelligentRecapForTranscribedMeetings` and `-IntelligentRecapForEphemeralMeetings`; Microsoft notes these controls are rolling out and might not be in every tenant yet. All meeting policy settings apply to the organiser's policy and to newly created meetings.
+`-AllowIntelligentRecap $false` turns recap off for both meeting types, takes precedence over the meeting type options and does not turn off Copilot. The meeting type options can also be set separately with `-IntelligentRecapForTranscribedMeetings` and `-IntelligentRecapForEphemeralMeetings`; Microsoft notes these controls are rolling out and might not be in every tenant yet. Intelligent recap policy settings govern meetings created by organisers assigned that policy, and changes apply to newly created meetings.
 
 Microsoft sources differ on the switch: the Teams Premium overview says admins cannot turn intelligent meeting recap on or off and should contact support, while the Manage intelligent recap page documents the policy setting above. Both pages say turning off transcription removes recap for users with that policy. The expiry setting covers only documents from meetings without a saved transcript; expiry for transcribed meetings is in development.
 
@@ -230,17 +232,13 @@ Microsoft sources differ on the switch: the Teams Premium overview says admins c
 <!-- rationale
 risk: Medium. AI-generated notes and tasks drawn from meeting transcripts land in participants' mailboxes and can be shared by email, but the Teams meeting policy can switch recap off per organiser.
 cost: Medium. Each user needs a Teams Premium or Microsoft Copilot licence, both add-ons, on top of a Teams licence.
-impact: Medium. Licensed organisers and the people in their meetings see the Recap tab; unlicensed users and admins see nothing new.
+impact: Medium. Users licensed for intelligent recap see the Recap tab; unlicensed users and admins see nothing new.
 -->
 
-<!-- verifier-findings (2026-12-04, held; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-04, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] Why it matters; Scope: Users; Governance guidance: Before rollout; rationale: impact / licensing: Ordinary intelligent recap is produced only by licensed organisers, and is for the people in meetings those organisers create. | Found: Attendee-based features: Some Teams Premium features are applied at the attendee/user level. These Teams Premium features aren't shared or made accessible to other attendees during the meeting and only benefit the Teams Premium licensed users. | Fix: Replace the organiser-licensing gate in Why it matters and Scope with: 'Intelligent recap access requires each user to hold Teams Premium or Microsoft Copilot; the organiser's assigned meeting policy controls recap availability.' In Before rollout, replace 'since only they produce recaps' with 'since these licences determine user access to recap'. In the impact rationale, replace 'Licensed organisers and the people in their meetings' with 'Users licensed for intelligent recap'. Keep the separate Copilot-licensed-organiser requirement specifically for recap without saved transcripts. The cited licensing table places AI-generated notes and tasks and recap timeline features in its attendee/user column. | Source: https://learn.microsoft.com/microsoftteams/teams-add-on-licensing/licensing-enhance-teams
-- [contradicted, blocker] Cost and licensing: Indirect costs / behaviour: Meeting recordings use the organiser's OneDrive storage without a meeting-type qualification. | Found: It gets uploaded to the meeting organizer's OneDrive (private meetings) or SharePoint (channel meetings). | Fix: Replace the first Indirect costs sentence with: 'Private-meeting recordings use the organiser's OneDrive storage; channel-meeting recordings use SharePoint. Copilot summary documents use the organiser's OneDrive storage, and notes sit in participants' mailboxes.' | Source: https://learn.microsoft.com/microsoftteams/meeting-recording
-- [contradicted, blocker] Governance controls: paragraph after table / applicability: All meeting policy settings apply to the organiser's policy. | Found: Transcription is both a per-organizer and per-user policy setting. For meetings and events to include transcripts, the organizer must have this setting turned on. The user who starts the recording or transcript must also have this setting turned on. | Fix: Replace 'All meeting policy settings apply to the organiser's policy and to newly created meetings' with 'Intelligent recap policy settings govern meetings created by organisers assigned that policy, and changes apply to newly created meetings.' This narrows the statement to the setting actually documented that way at https://learn.microsoft.com/microsoftteams/manage-intelligent-recap-meetings. | Source: https://learn.microsoft.com/microsoftteams/meeting-transcription-captions
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[1].note; Governance controls: final paragraph / applicability: Turning off Transcription removes intelligent meeting recap for users with the policy. | Found: If you toggle the Transcription setting to Off in your Meeting policies, intelligent meeting recap isn't available for users with this policy. | Fix: Qualify the row note and the final paragraph: 'The Teams Premium overview says Transcription off removes recap, but the newer no-saved-transcript documentation explicitly allows recap with Transcription off when its Copilot prerequisites are met.' Cite https://learn.microsoft.com/microsoftteams/intelligent-recap-without-saving-transcripts#faq alongside the overview. | Source: https://learn.microsoft.com/microsoftteams/enhanced-teams-experience
-- [contradicted, minor] Governance guidance: At rollout; Governance controls / consistency: The governance checklist's copying and forwarding restriction has a corresponding controls-table row. | Found: Checklist: 'Brief organisers of sensitive meetings on the setting that stops participants copying or forwarding recap insights.' Table: recap availability, transcription, recording, summary expiry and licence assignment only. | Fix: Remove the At rollout bullet about the copying and forwarding setting, which has no corresponding row. Leave the sourced risk discussion in place.
-- [contradicted, minor] Governance guidance: Before rollout; Governance controls / consistency: The governance checklist's meeting recording retention policy review has a corresponding controls-table row. | Found: Checklist: 'Confirm with records managers that the meeting recording retention policy suits AI-generated notes held in participants' mailboxes.' Table: no meeting recording retention policy row. | Fix: Remove the Before rollout bullet requiring review of the meeting recording retention policy, which has no corresponding row. Leave the sourced retention statement in Risk assessment.
+- [supported, minor] Risk assessment: Data exposure; rationale: risk / admin-path: Users can email a recap to specified external attendees through Recap > Share > Share via Outlook. | Found: To share the recap via Outlook with specified external attendees, after the meeting, in the Recap tab, users can select Share > Share via Outlook. | Fix: Keep the cited Learn route, but add: 'Microsoft Support calls the email-sharing option Share to email and says organizers, co-organizers and presenters can initiate recap emails.' Cite https://support.microsoft.com/office/c2e3a0fe-504f-4b2c-bf85-504938f110ef, whose Share AI summary section gives that label and role qualification. | Source: https://learn.microsoft.com/microsoftteams/intelligent-recap-calls-meetings
+- [supported, minor] controls[1].note; Governance controls / applicability: Turning off Transcription makes intelligent meeting recap unavailable for users with the policy. | Found: If you toggle the Transcription setting to Off in your Meeting policies, intelligent meeting recap isn't available for users with this policy. | Fix: Replace controls[1].note with 'Transcription is required for the full recap experience; eligible Copilot users can also use recap without saving a transcript.' Replace 'Both pages say turning off transcription removes recap for users with that policy' with 'The Teams Premium overview says transcription off removes recap, but the newer transcript-free recap guidance allows it with Transcription Off when its prerequisites are met.' Cite https://learn.microsoft.com/microsoftteams/intelligent-recap-without-saving-transcripts#faq, which explicitly permits Transcription Off; the Manage intelligent recap page does not make the claimed blanket statement. | Source: https://learn.microsoft.com/microsoftteams/enhanced-teams-experience
+- [unsupported, minor] rationale: impact / behaviour: Unlicensed users and administrators see nothing new. | Found: Searched: Recap without Premium tab. Read intelligent-recap-calls-meetings, Teams Premium licensing and Recap in Microsoft Teams. They establish licensed intelligent features, not that every unlicensed user or administrator sees no change. | Fix: Replace the impact rationale with 'Medium. Intelligent recap access requires a Teams Premium or Microsoft Copilot licence for each user.' Do not imply that the ordinary Recap tab itself requires those add-ons.
 -->

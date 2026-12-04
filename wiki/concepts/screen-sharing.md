@@ -5,7 +5,7 @@ slug: "screen-sharing"
 summary: "Screen sharing lets a Teams meeting participant show their whole desktop or one app window. Per-user meeting policy settings decide what each user may share, who presents by default, who can be handed control, and whether Teams Premium checks shared screens for sensitive data."
 created: "2026-12-04"
 updated: "2026-12-04"
-version: 1
+version: 2
 tags: ["screen-sharing","teams","meeting-policy","teams-premium","sensitivity-labels","external-access","whiteboard","powershell","information-protection"]
 covers: []
 sources:
@@ -33,6 +33,12 @@ sources:
   - title: "Intelligent recap for Teams calls, meetings, and events"
     url: "https://learn.microsoft.com/microsoftteams/intelligent-recap-calls-meetings"
     kind: "learn"
+  - title: "Microsoft Teams Premium licensing"
+    url: "https://learn.microsoft.com/microsoftteams/teams-add-on-licensing/licensing-enhance-teams"
+    kind: "learn"
+  - title: "Teams settings and policies reference"
+    url: "https://learn.microsoft.com/microsoftteams/settings-policies-reference"
+    kind: "learn"
 related: ["meeting-policy","teams-premium","intelligent-recap","sensitivity-labels","external-access","microsoft-teams-annotations-on-teams-single-window-sharing-on-windows-os","m365-copilot-intelligent-meeting-recap-can-summarize-content-shared-on-screen"]
 controls:
   - governs: "What a user can share: entire screen, a single application, or nothing"
@@ -44,7 +50,7 @@ controls:
     api:
       kind: "powershell"
       call: "Set-CsTeamsMeetingPolicy -Identity <policy name> -ScreenSharingMode <EntireScreen | SingleApplication | Disabled>"
-      docs: "https://learn.microsoft.com/graph/utcm-teams-resources"
+      docs: "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmeetingpolicy"
     note: "Per-user. Single application acts as Not enabled for users on Teams in a web browser."
   - governs: "Default for who can present, shown to organisers in Meeting options"
     scope: "user"
@@ -55,7 +61,7 @@ controls:
     api:
       kind: "powershell"
       call: "Set-CsTeamsMeetingPolicy -Identity <policy name> -DesignatedPresenterRoleMode <OrganizerOnlyUserOverride | EveryoneInCompanyUserOverride | EveryoneUserOverride>"
-      docs: "https://learn.microsoft.com/graph/utcm-teams-resources"
+      docs: "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmeetingpolicy"
     note: "Default is Everyone. Organisers can change it unless a sensitivity label enforces a value."
   - governs: "Whether users can give, be given or request control of a shared desktop or window"
     scope: "user"
@@ -99,13 +105,13 @@ controls:
     api:
       kind: "powershell"
       call: "Set-CsTeamsMeetingPolicy -Identity <policy name> -AllowWhiteboard $false"
-      docs: "https://learn.microsoft.com/graph/utcm-teams-resources"
+      docs: "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmeetingpolicy"
     note: "External participants inherit the organiser's policy. The Whiteboard app itself is switched on or off organisation-wide."
   - governs: "Whether meetings detect sensitive content such as card and account numbers during screen sharing"
     scope: "user"
     ui:
       surface: "Teams admin center"
-      path: "Meetings > policy > Content Protection > Detect sensitive content during screen sharing"
+      path: "Meetings > Meeting policies > policy > Content Protection > Detect sensitive content during screen sharing"
       docs: "https://learn.microsoft.com/microsoftteams/detect-sensitive-content"
     api:
       kind: "powershell"
@@ -119,18 +125,22 @@ changes:
     note: "New concept page: how Teams meeting policies govern screen sharing, presenting, give control, annotations and sensitive content detection."
   - date: "2026-12-04"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 61 statements contradicted, 3 unconfirmed; taken offline until corrected"
+  - date: "2026-12-04"
+    note: "Corrected: PowerShell links now point to the Set-CsTeamsMeetingPolicy reference; meeting sensitivity labels need Teams Premium plus an E5 or F5 compliance subscription; full admin path for sensitive content detection; Screen sharing default stated."
+  - date: "2026-12-04"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 62 statements not yet confirmed"
 verification:
-  status: "held"
+  status: "verified-with-gaps"
   date: "2026-12-04"
-  version: 1
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 61
-  confirmed: 57
-  unconfirmed: 3
-  contradicted: 1
-  attempts: 1
-  hash: "09dfb3fee6a0c72376e4e872057facd1"
+  claims: 62
+  confirmed: 62
+  unconfirmed: 0
+  contradicted: 0
+  attempts: 0
+  hash: "2b976f73827f53335bbcde776df7b76f"
 ---
 
 ## What it is
@@ -160,7 +170,7 @@ The defaults lean open: **Who can present** defaults to Everyone, and **Particip
 Microsoft does not document a separate licence or meter for screen sharing itself; the core settings are part of the meeting policy.
 
 - **Detect sensitive content during screen sharing** works for organisers with a **Teams Premium** licence.
-- Meeting settings in **sensitivity labels** and **custom meeting templates** require Teams Premium. See [Teams Premium](/concepts/teams-premium/).
+- Custom meeting templates require Teams Premium. Assigning Microsoft Purview Information Protection sensitivity labels for meetings requires Teams Premium with a Microsoft 365 E5, E5 Compliance, F5 Compliance, or F5 Security + Compliance subscription. See [Teams Premium](/concepts/teams-premium/).
 
 ## Risks and limits
 
@@ -179,13 +189,13 @@ Microsoft does not document a separate licence or meter for screen sharing itsel
 <table class="controls">
 <thead><tr><th>Control</th><th>Admin UI</th><th>API and automation</th></tr></thead>
 <tbody>
-<tr><td data-label="Control"><strong>What a user can share: entire screen, a single application, or nothing</strong><br><small>User</small><br><small class="controls__note">Per-user. Single application acts as Not enabled for users on Teams in a web browser.</small></td><td data-label="Admin UI"><strong>Teams admin center</strong><br>Meetings › Meeting policies › policy › Content sharing › Screen sharing mode <a href="https://learn.microsoft.com/microsoftteams/meeting-policies-content-sharing" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-CsTeamsMeetingPolicy -Identity &lt;policy name&gt; -ScreenSharingMode &lt;EntireScreen | SingleApplication | Disabled&gt;</code> <a href="https://learn.microsoft.com/graph/utcm-teams-resources" rel="noopener" class="controls__docs">Learn</a></td></tr>
-<tr><td data-label="Control"><strong>Default for who can present, shown to organisers in Meeting options</strong><br><small>User</small><br><small class="controls__note">Default is Everyone. Organisers can change it unless a sensitivity label enforces a value.</small></td><td data-label="Admin UI"><strong>Teams admin center</strong><br>Meetings › Meeting policies › policy › Content sharing › Who can present <a href="https://learn.microsoft.com/microsoftteams/meeting-who-present-request-control" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-CsTeamsMeetingPolicy -Identity &lt;policy name&gt; -DesignatedPresenterRoleMode &lt;OrganizerOnlyUserOverride | EveryoneInCompanyUserOverride | EveryoneUserOverride&gt;</code> <a href="https://learn.microsoft.com/graph/utcm-teams-resources" rel="noopener" class="controls__docs">Learn</a></td></tr>
+<tr><td data-label="Control"><strong>What a user can share: entire screen, a single application, or nothing</strong><br><small>User</small><br><small class="controls__note">Per-user. Single application acts as Not enabled for users on Teams in a web browser.</small></td><td data-label="Admin UI"><strong>Teams admin center</strong><br>Meetings › Meeting policies › policy › Content sharing › Screen sharing mode <a href="https://learn.microsoft.com/microsoftteams/meeting-policies-content-sharing" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-CsTeamsMeetingPolicy -Identity &lt;policy name&gt; -ScreenSharingMode &lt;EntireScreen | SingleApplication | Disabled&gt;</code> <a href="https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmeetingpolicy" rel="noopener" class="controls__docs">Learn</a></td></tr>
+<tr><td data-label="Control"><strong>Default for who can present, shown to organisers in Meeting options</strong><br><small>User</small><br><small class="controls__note">Default is Everyone. Organisers can change it unless a sensitivity label enforces a value.</small></td><td data-label="Admin UI"><strong>Teams admin center</strong><br>Meetings › Meeting policies › policy › Content sharing › Who can present <a href="https://learn.microsoft.com/microsoftteams/meeting-who-present-request-control" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-CsTeamsMeetingPolicy -Identity &lt;policy name&gt; -DesignatedPresenterRoleMode &lt;OrganizerOnlyUserOverride | EveryoneInCompanyUserOverride | EveryoneUserOverride&gt;</code> <a href="https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmeetingpolicy" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Whether users can give, be given or request control of a shared desktop or window</strong><br><small>User</small><br><small class="controls__note">On by default.</small></td><td data-label="Admin UI"><strong>Teams admin center</strong><br>Meetings › Meeting policies › policy › Content sharing › Participants can give or request control <a href="https://learn.microsoft.com/microsoftteams/meeting-who-present-request-control" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-CsTeamsMeetingPolicy -Identity &lt;policy name&gt; -AllowParticipantGiveRequestControl $False</code> <a href="https://learn.microsoft.com/microsoftteams/meeting-who-present-request-control" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Whether external participants can give, be given or request control in meetings the user organises</strong><br><small>User</small><br><small class="controls__note">Off by default. For external access users, both organisations must set it On.</small></td><td data-label="Admin UI"><strong>Teams admin center</strong><br>Meetings › Meeting policies › policy › Content sharing › External participants can give or request control <a href="https://learn.microsoft.com/microsoftteams/meeting-who-present-request-control" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-CsTeamsMeetingPolicy -Identity &lt;policy name&gt; -AllowExternalParticipantGiveRequestControl $False</code> <a href="https://learn.microsoft.com/microsoftteams/meeting-who-present-request-control" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Whether users can use annotations over a shared screen</strong><br><small>User</small><br><small class="controls__note">Whiteboard must be enabled first.</small></td><td data-label="Admin UI"><strong>Teams admin center</strong><br>Meetings › Meeting policies › policy › Content sharing › Collaborative annotations <a href="https://learn.microsoft.com/microsoftteams/meeting-policies-content-sharing" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-CsTeamsMeetingPolicy -Identity &lt;policy name&gt; -AllowCollaborativeAnnotations $true</code> <a href="https://learn.microsoft.com/microsoftteams/meeting-policies-content-sharing" rel="noopener" class="controls__docs">Learn</a></td></tr>
-<tr><td data-label="Control"><strong>Whether a user can share Whiteboard in meetings, which annotations depend on</strong><br><small>User</small><br><small class="controls__note">External participants inherit the organiser's policy. The Whiteboard app itself is switched on or off organisation-wide.</small></td><td data-label="Admin UI"><strong>Teams admin center</strong><br>Meetings › Meeting policies › policy › Content sharing › Whiteboard <a href="https://learn.microsoft.com/microsoftteams/meeting-policies-content-sharing" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-CsTeamsMeetingPolicy -Identity &lt;policy name&gt; -AllowWhiteboard $false</code> <a href="https://learn.microsoft.com/graph/utcm-teams-resources" rel="noopener" class="controls__docs">Learn</a></td></tr>
-<tr><td data-label="Control"><strong>Whether meetings detect sensitive content such as card and account numbers during screen sharing</strong><br><small>User</small><br><small class="controls__note">Teams Premium for organisers. On by default in the admin centre. Labels, templates and organisers can also set it.</small></td><td data-label="Admin UI"><strong>Teams admin center</strong><br>Meetings › policy › Content Protection › Detect sensitive content during screen sharing <a href="https://learn.microsoft.com/microsoftteams/detect-sensitive-content" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-CsTeamsMeetingPolicy -Identity &lt;policy name&gt; -DetectSensitiveContentDuringScreenSharing $false</code> <a href="https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmeetingpolicy" rel="noopener" class="controls__docs">Learn</a></td></tr>
+<tr><td data-label="Control"><strong>Whether a user can share Whiteboard in meetings, which annotations depend on</strong><br><small>User</small><br><small class="controls__note">External participants inherit the organiser's policy. The Whiteboard app itself is switched on or off organisation-wide.</small></td><td data-label="Admin UI"><strong>Teams admin center</strong><br>Meetings › Meeting policies › policy › Content sharing › Whiteboard <a href="https://learn.microsoft.com/microsoftteams/meeting-policies-content-sharing" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-CsTeamsMeetingPolicy -Identity &lt;policy name&gt; -AllowWhiteboard $false</code> <a href="https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmeetingpolicy" rel="noopener" class="controls__docs">Learn</a></td></tr>
+<tr><td data-label="Control"><strong>Whether meetings detect sensitive content such as card and account numbers during screen sharing</strong><br><small>User</small><br><small class="controls__note">Teams Premium for organisers. On by default in the admin centre. Labels, templates and organisers can also set it.</small></td><td data-label="Admin UI"><strong>Teams admin center</strong><br>Meetings › Meeting policies › policy › Content Protection › Detect sensitive content during screen sharing <a href="https://learn.microsoft.com/microsoftteams/detect-sensitive-content" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-CsTeamsMeetingPolicy -Identity &lt;policy name&gt; -DetectSensitiveContentDuringScreenSharing $false</code> <a href="https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmeetingpolicy" rel="noopener" class="controls__docs">Learn</a></td></tr>
 </tbody>
 </table>
 
@@ -206,18 +216,13 @@ All rows are settings in a Teams meeting policy, assigned to users or groups as 
 
 ## Open questions
 
-- What is the default value of **Screen sharing mode** in the Global policy? Microsoft's content-sharing article does not state it.
+- Microsoft lists Entire screen as the Screen sharing default in its [Teams settings and policies reference](https://learn.microsoft.com/microsoftteams/settings-policies-reference).
 - The Set-CsTeamsMeetingPolicy reference lists an **AllowScreenContentDigitization** parameter; does it decide whether AI features such as recap read on-screen content?
 - Is there an admin setting for pausing a screen share or for the new sharing panel?
 
-<!-- verifier-findings (2026-12-04, held; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-04, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, blocker] controls[0].api / command: The linked Graph reference documents Set-CsTeamsMeetingPolicy -Identity <policy name> -ScreenSharingMode <EntireScreen | SingleApplication | Disabled>. | Found: Searched: Set-CsTeamsMeetingPolicy throughout /graph/utcm-teams-resources: absent. Read its meetingPolicy properties and /powershell/module/microsoftteams/set-csteamsmeetingpolicy: the cmdlet, parameter and three values are valid, but the linked page does not document the call. | Fix: Keep the call unchanged and replace controls[0].api.docs with https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmeetingpolicy; update the rendered table link to match.
-- [unsupported, blocker] controls[1].api / command: The linked Graph reference documents Set-CsTeamsMeetingPolicy with DesignatedPresenterRoleMode and the three printed UserOverride values. | Found: Searched: Set-CsTeamsMeetingPolicy throughout /graph/utcm-teams-resources: absent. Read DesignatedPresenterRoleMode there and in /powershell/module/microsoftteams/set-csteamsmeetingpolicy: all three printed values are allowed, but the linked page does not document the cmdlet. | Fix: Keep the call unchanged and replace controls[1].api.docs with https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmeetingpolicy; update the rendered table link to match.
-- [unsupported, blocker] controls[5].api / command: The linked Graph reference documents Set-CsTeamsMeetingPolicy -Identity <policy name> -AllowWhiteboard $false. | Found: Searched: Set-CsTeamsMeetingPolicy throughout /graph/utcm-teams-resources: absent. Read AllowWhiteboard there, the content-sharing article and /powershell/module/microsoftteams/set-csteamsmeetingpolicy: the Boolean parameter is valid, but the linked page does not document the cmdlet. | Fix: Keep the call unchanged and replace controls[5].api.docs with https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmeetingpolicy; update the rendered table link to match.
-- [contradicted, blocker] Cost and licensing, sensitivity labels / licensing: The page gives Teams Premium as the requirement for meeting settings in sensitivity labels without the qualifying subscription requirement. | Found: This feature is only available to Teams Premium users with a Microsoft 365 E5, E5 Compliance, F5 Compliance, or F5 Security + Compliance subscription. | Fix: Replace the second licensing bullet with: 'Custom meeting templates require Teams Premium. Assigning Microsoft Purview Information Protection sensitivity labels for meetings requires Teams Premium with a Microsoft 365 E5, E5 Compliance, F5 Compliance, or F5 Security + Compliance subscription.' Cite https://learn.microsoft.com/microsoftteams/teams-add-on-licensing/licensing-enhance-teams in sources. | Source: https://learn.microsoft.com/microsoftteams/teams-add-on-licensing/licensing-enhance-teams
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[6].ui / admin-path: Sensitive content detection is in Teams admin center > Meetings > policy > Content Protection > Detect sensitive content during screen sharing. | Found: Expand **Meetings** from the navigation pane. 3. Either select an existing policy or create a new one. 4. Within your chosen policy, navigate to the **Content Protection** section. | Fix: Expand the path to 'Meetings > Meeting policies > policy > Content Protection > Detect sensitive content during screen sharing'. The policy-list step is documented at the already-cited https://learn.microsoft.com/microsoftteams/meeting-policies-content-sharing. Update the rendered path too. | Source: https://learn.microsoft.com/microsoftteams/detect-sensitive-content
-- [supported, minor] Open questions, Screen sharing mode default / absence: The content-sharing article does not state the default Screen sharing mode. | Found: Searched: 'Teams meeting policy ScreenSharingMode default Global EntireScreen'. Read the content-sharing article: no default stated. Read Teams settings and policies reference: 'Screen sharing | Entire screen' under Setting, Default, Description. | Fix: Replace this open-question bullet with: 'Microsoft lists Entire screen as the Screen sharing default in its Teams settings and policies reference.' Cite and add https://learn.microsoft.com/microsoftteams/settings-policies-reference to sources; the narrower statement about the content-sharing article is true, but the general default is published elsewhere.
+- [supported, minor] What it is: meeting-policy paragraph / behaviour: The controls live in a Teams meeting policy, a named set of settings assigned to each user. | Found: Users get the global policy unless you create and assign a custom policy. | Fix: Add https://learn.microsoft.com/microsoftteams/meeting-policies-overview to sources; it supports the explanation of policy assignment and the navigation into meeting policies used alongside the sensitive-content article. | Source: https://learn.microsoft.com/microsoftteams/meeting-policies-overview
+- [supported, minor] What it is: Give or request control table row / applicability: The participant-control policy follows the assigned user and determines whether that user can give, receive or request control of a shared desktop or window. | Found: This setting is a per-user policy that controls whether users with this assigned policy can give, be given, or request control of the shared desktop or window. | Fix: Add this note: 'Microsoft's presenter-management article describes Participants can give or request control as following the assigned user; the Set-CsTeamsMeetingPolicy reference instead describes AllowParticipantGiveRequestControl in terms of meetings scheduled by that user.' The conflicting reference is https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmeetingpolicy, which says 'during meetings scheduled by this user'. | Source: https://learn.microsoft.com/microsoftteams/meeting-who-present-request-control
 -->

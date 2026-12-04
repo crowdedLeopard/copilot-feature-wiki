@@ -85,18 +85,20 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 69 statements confirmed"
   - date: "2026-11-25"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 70 statements not yet confirmed"
+  - date: "2026-12-04"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 71 statements contradicted, 0 unconfirmed; taken offline until corrected"
 version: 2
 verification:
-  status: "verified-with-gaps"
-  date: "2026-11-25"
+  status: "held"
+  date: "2026-12-04"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 70
+  claims: 71
   confirmed: 70
   unconfirmed: 0
-  contradicted: 0
-  attempts: 0
+  contradicted: 1
+  attempts: 1
   hash: "ad94704fa0f3f029de6826520d745a9a"
 ---
 
@@ -194,8 +196,10 @@ cost: Variable. Express mode adds no surcharge, but flow actions remain subject 
 impact: Low. Makers who build agent flows notice it; Microsoft documents it as a per-flow toggle, and flow response failures can affect the calling agent or app.
 -->
 
-<!-- verifier-findings (2026-11-25, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-04, held; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [contradicted, blocker] controls[0].ui; Governance controls: first row / admin-path: The Copilot Studio maker navigation path is Flows > flow > Overview > Details > Edit > Express mode. | Found: Select Flows (labeled Workflows in the Copilot Studio navigation menu), and then select the flow for which you want to turn on express mode. | Fix: Replace the path in controls[0].ui and the rendered table with 'Workflows > flow > Overview > Details > Edit > Express mode'. The cited page now explicitly says the Copilot Studio navigation label is Workflows. | Source: https://learn.microsoft.com/microsoft-copilot-studio/agent-flow-express-mode
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] summary; What's changing; Risk assessment: Autonomy & actions / behaviour: Turning on express mode helps called flows finish inside the two-minute window. | Found: This feature increases the likelihood that agent flows can complete within the two-minute window and provide a response in time. | Fix: In the summary, replace 'so flows called by an agent or app finish inside the two-minute window' with 'to increase the likelihood that flows called by an agent or app finish inside the two-minute window'. | Source: https://learn.microsoft.com/microsoft-copilot-studio/agent-flow-express-mode
+- [supported, minor] summary; title; What's changing; Risk assessment: Autonomy & actions / behaviour: Turning on express mode speeds up called flows so they finish inside the two-minute window. | Found: This feature increases the likelihood that agent flows can complete within the two-minute window and provide a response in time. | Fix: In the summary, replace 'so flows called by an agent or app finish inside the two-minute window' with 'to increase the likelihood that flows called by an agent or app finish inside the two-minute window'. | Source: https://learn.microsoft.com/microsoft-copilot-studio/agent-flow-express-mode
 -->

@@ -76,7 +76,21 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 2 of 46 statements contradicted, 0 unconfirmed; taken offline until corrected"
   - date: "2026-12-04"
     note: "Corrected: Microsoft's Copilot privacy page covers stored prompts and responses for Word and PowerPoint, with Purview retention; only audio handling stays open. Removed the after-rollout retention, eDiscovery and audit check."
+  - date: "2026-12-04"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 45 statements contradicted, 0 unconfirmed; taken offline until corrected"
 version: 2
+verification:
+  status: "held"
+  date: "2026-12-04"
+  version: 2
+  model: "gpt-6.1-sol"
+  engine: "copilot"
+  claims: 45
+  confirmed: 44
+  unconfirmed: 0
+  contradicted: 1
+  attempts: 1
+  hash: "65c67f985d1f671660f4562ac53ac198"
 ---
 
 ## What's changing
@@ -167,4 +181,12 @@ The Copilot settings page in the Microsoft 365 admin center lists no voice setti
 risk: Medium. Voice reaches the same document, work and web context as typed chat, and Microsoft Learn documents no voice-specific switch for Word or PowerPoint, so the documented way to stop it, the connected-experiences policy, also removes Copilot features in those apps.
 cost: Low. No voice-specific licence, price or meter is published; the known cost is admin and communications time. Copilot in Word and PowerPoint already depends on the user's Copilot licence tier.
 impact: Medium. Users of Copilot Chat in Word and PowerPoint on desktop notice a new way to talk to Copilot; others see no change.
+-->
+
+<!-- verifier-findings (2026-12-04, held; checked by gpt-6.1-sol)
+The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [contradicted, blocker] Risk assessment: Data exposure, third bullet; Governance guidance: At rollout; Open questions / absence: Microsoft has not stated how audio from voice in Word and PowerPoint is handled, leaving whether any audio is stored open. | Found: This article applies to: All Microsoft Copilot experiences [...] work or school accounts [...] Copilot Voice [...] User audio and Copilot audio are temporarily stored to support feedback scenarios. [...] Audio is deleted after 48 hours. | Fix: Replace the audio-handling absence with: 'Microsoft's Get started with Copilot Voice guidance applies to all Copilot experiences. For work or school accounts, user and Copilot audio are temporarily stored for feedback, accessed only if feedback is submitted, and deleted after 48 hours; background sounds may be included.' Cite https://support.microsoft.com/topic/get-started-with-voice-features-in-microsoft-365-copilot-9262968d-565e-470c-a04b-991eb8e0d1ea. Remove the open question asking whether any audio is kept. In the pilot checklist, replace the comparison with a blanket no-storage statement with 'Check the pilot against Microsoft's documented temporary audio storage for feedback and 48-hour deletion.' | Source: https://support.microsoft.com/topic/get-started-with-voice-features-in-microsoft-365-copilot-9262968d-565e-470c-a04b-991eb8e0d1ea
+These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
+- [supported, minor] Risk assessment: Data exposure, third bullet; Governance guidance: At rollout; Open questions / behaviour: The Windows Copilot guidance states that no user or Copilot audio is stored. | Found: No user or Copilot audio is stored. | Fix: Qualify this attribution wherever repeated: 'The Windows guidance says no audio is stored, but Microsoft's voice FAQ qualifies this: when feedback is enabled, conversation audio is temporarily stored and deleted after 48 hours.' Cite https://support.microsoft.com/topic/54f83fd3-ea7c-41f5-9502-07ed73fe4c64. | Source: https://learn.microsoft.com/windows/client-management/manage-windows-copilot
 -->

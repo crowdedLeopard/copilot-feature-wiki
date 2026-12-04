@@ -1,0 +1,573 @@
+{
+  "slug": "m365-copilot-use-copilot-to-get-a-detailed-and-contextual-explanation",
+  "roadmapId": 516567,
+  "title": "PowerPoint for desktop: Copilot Explain gives a contextual explanation of selected slide content",
+  "status": "verified",
+  "date": "2026-12-04",
+  "version": 1,
+  "model": "gpt-6.1-sol",
+  "engine": "copilot",
+  "attempts": 0,
+  "standard": "8d9ea11d6387",
+  "writerStandard": "09a7e0bf2292",
+  "verifierVerdict": "pass",
+  "notes": [],
+  "hold": null,
+  "counts": {
+    "claims": 39,
+    "confirmed": 39,
+    "unconfirmed": 0,
+    "contradicted": 0,
+    "blocker": 0,
+    "major": 0,
+    "minor": 0
+  },
+  "summary": "The briefing matches the launched roadmap record and Microsoft's description of Explain. The licensing, supported Windows build and existing PowerPoint controls are supported; targeted searches found no documented Explain-only switch, separate meter or distinct audit event.",
+  "claims": [
+    {
+      "n": 1,
+      "where": "front matter: status; summary; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap status is Launched.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"status\": \"Launched\", \"statusKey\": \"launched\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 2,
+      "where": "front matter: targetDate; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap target is November CY2025.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"targetDate\": \"November CY2025\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 3,
+      "where": "front matter: previewDate",
+      "type": "record",
+      "claim": "The roadmap supplies no preview date.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"previewDate\": null",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 4,
+      "where": "front matter: releasePhase; What's changing; Scope",
+      "type": "record",
+      "claim": "The release phase is General Availability.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"releasePhase\": [\"General Availability\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 5,
+      "where": "front matter: clouds; What's changing; Scope",
+      "type": "record",
+      "claim": "The record lists Worldwide (Standard Multi-Tenant).",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 6,
+      "where": "front matter: products, platforms; title; What's changing; Scope",
+      "type": "record",
+      "claim": "This item concerns PowerPoint and Microsoft Copilot (Microsoft 365) on Desktop.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"products\": [\"PowerPoint\", \"Microsoft Copilot (Microsoft 365)\"], \"platforms\": [\"Desktop\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 7,
+      "where": "What's changing: first paragraph",
+      "type": "record",
+      "claim": "The roadmap describes contextual explanations of an acronym, text box, image or complete slide.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Users will be able to click on \"Explain this' on an acronym, text box, an image, or even a complete slide, and get a detailed contextual explanation of the selected object.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 8,
+      "where": "summary; What's changing; Governance guidance; Risk assessment: Security & identity",
+      "type": "behaviour",
+      "claim": "Users open a presentation on Windows or Mac, right-click selected content and choose Explain.",
+      "status": "supported",
+      "source": "https://techcommunity.microsoft.com/blog/microsoft365insiderblog/get-clarity-on-complex-presentations-with-explainer-in-powerpoint/4479559",
+      "quote": "Open a presentation in PowerPoint on your Windows or Mac device.\n\n2\\. Right-click on any object, such as a text box, chunk of text, slide, or table, and then select Explain.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 9,
+      "where": "What's changing; Risk assessment: Autonomy & actions; Governance guidance",
+      "type": "behaviour",
+      "claim": "The explanation appears in the Copilot side pane.",
+      "status": "supported",
+      "source": "https://techcommunity.microsoft.com/blog/microsoft365insiderblog/get-clarity-on-complex-presentations-with-explainer-in-powerpoint/4479559",
+      "quote": "Explanations will appear in the Copilot side pane, keeping your canvas clutter-free.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 10,
+      "where": "What's changing; Cost and licensing",
+      "type": "date",
+      "claim": "The announcement was published in December 2025.",
+      "status": "supported",
+      "source": "https://techcommunity.microsoft.com/blog/microsoft365insiderblog/get-clarity-on-complex-presentations-with-explainer-in-powerpoint/4479559",
+      "quote": "Dec 19, 2025",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 11,
+      "where": "What's changing: second paragraph",
+      "type": "behaviour",
+      "claim": "Microsoft's announcement calls the feature Explainer.",
+      "status": "supported",
+      "source": "https://techcommunity.microsoft.com/blog/microsoft365insiderblog/get-clarity-on-complex-presentations-with-explainer-in-powerpoint/4479559",
+      "quote": "Get clarity on complex presentations with Explainer in PowerPoint",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 12,
+      "where": "Risk assessment: Change & support; Cost and licensing; Scope",
+      "type": "availability",
+      "claim": "The announcement specifies Windows Version 2510 (Build 19328.20072) or later.",
+      "status": "supported",
+      "source": "https://techcommunity.microsoft.com/blog/microsoft365insiderblog/get-clarity-on-complex-presentations-with-explainer-in-powerpoint/4479559",
+      "quote": "Windows: Version 2510 (Build 19328.20072) or later.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 13,
+      "where": "front matter: licensing.notes; Cost and licensing; Scope; controls[1].governs",
+      "type": "licensing",
+      "claim": "Microsoft's announcement makes Explain available to PowerPoint users with a Microsoft 365 Copilot licence.",
+      "status": "supported",
+      "source": "https://techcommunity.microsoft.com/blog/microsoft365insiderblog/get-clarity-on-complex-presentations-with-explainer-in-powerpoint/4479559",
+      "quote": "This feature is available to PowerPoint users with a Microsoft 365 Copilot license",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 14,
+      "where": "front matter: licensing.model",
+      "type": "licensing",
+      "claim": "Explain is included with the named Microsoft 365 Copilot licence.",
+      "status": "supported",
+      "source": "https://techcommunity.microsoft.com/blog/microsoft365insiderblog/get-clarity-on-complex-presentations-with-explainer-in-powerpoint/4479559",
+      "quote": "This feature is available to PowerPoint users with a Microsoft 365 Copilot license",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 15,
+      "where": "front matter: defaultState; Why it matters; rationale: impact",
+      "type": "default",
+      "claim": "Explain is available to licensed users on supported builds without a feature-enablement step.",
+      "status": "supported",
+      "source": "https://techcommunity.microsoft.com/blog/microsoft365insiderblog/get-clarity-on-complex-presentations-with-explainer-in-powerpoint/4479559",
+      "quote": "This feature is available to PowerPoint users with a Microsoft 365 Copilot license ... Windows: Version 2510 (Build 19328.20072) or later.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 16,
+      "where": "summary; front matter: action; Why it matters",
+      "type": "absence",
+      "claim": "No Explain-specific administrator action is required to make the announced feature available.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: PowerPoint Explain Explainer disable policy admin Explain only Graph PowerShell; \"PowerPoint\" \"Explain\" \"admin setting\". Opened the announcement, Copilot privacy page and Office privacy-policy reference; no Explain enablement step found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 17,
+      "where": "What's changing: second paragraph",
+      "type": "date",
+      "claim": "The February 24, 2026 release notes document the right-click Explain option.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/release-notes#february-24,-2026",
+      "quote": "Users can select the \"explain\" option from the contextual menu that appears by right clicking on objects or content in PowerPoint to receive a detailed and contextual explanation.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 18,
+      "where": "summary; What's changing: second paragraph",
+      "type": "behaviour",
+      "claim": "The February notes list acronyms, text boxes, tables, images and entire slides.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/release-notes#february-24,-2026",
+      "quote": "Copilot can now provide an explanation of any selected object in a presentation. This includes acronyms, individual text boxes, tables images, & entire slide.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 19,
+      "where": "What's changing; Governance guidance: After rollout",
+      "type": "date",
+      "claim": "The June 16, 2026 release notes describe an extension of Explain to shapes and images.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/release-notes#june-16,-2026",
+      "quote": "The Explain feature in PowerPoint has expanded beyond acronyms, text boxes, tables, and slides. Users can now click Explain on shapes and images to receive a contextual description of the selected object.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 20,
+      "where": "What's changing; Scope: Platform",
+      "type": "record",
+      "claim": "Roadmap item 516565 records the corresponding Mac feature.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "516565: \"title\": \"Microsoft Copilot (Microsoft 365): Use Copilot to get a detailed and contextual explanation\", \"platforms\": [\"Mac\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 21,
+      "where": "What's changing; Scope: Platform",
+      "type": "record",
+      "claim": "Roadmap item 516566 records the corresponding Web feature.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "516566: \"title\": \"Microsoft Copilot (Microsoft 365): Use Copilot to get a detailed and contextual explanation\", \"platforms\": [\"Web\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 22,
+      "where": "Why it matters; Risk assessment: Change & support",
+      "type": "behaviour",
+      "claim": "Microsoft warns that generative AI responses are not guaranteed to be fully factual.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/plan/microsoft-365-copilot-privacy",
+      "quote": "The responses that generative AI produces aren't guaranteed to be 100% factual.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 23,
+      "where": "controls[0].governs; Risk assessment; Scope: Dependency; Governance guidance; rationale: risk",
+      "type": "applicability",
+      "claim": "Turning off connected experiences that analyze content removes Copilot features, including Explain, from PowerPoint.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/plan/microsoft-365-copilot-privacy",
+      "quote": "If you turn off connected experiences that analyze your content on devices in your organization, Microsoft Copilot features won't be available to your users in the following apps:\n\n- Excel\n- OneNote\n- Outlook\n- PowerPoint\n- Word",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 24,
+      "where": "controls[0].ui; Governance controls: first row",
+      "type": "admin-path",
+      "claim": "Group Policy Management exposes the content-analysis policy under User Configuration > Policies > Administrative Templates > Microsoft Office 2016 > Privacy > Trust Center.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/privacy/manage-privacy-controls",
+      "quote": "all these policy settings are located under User Configuration\\Policies\\Administrative Templates\\Microsoft Office 2016\\Privacy\\Trust Center. ... Allow the use of connected experiences in Office that analyze content",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 25,
+      "where": "controls[0].api; Governance controls: first row",
+      "type": "command",
+      "claim": "Setting the registry value UserContentDisabled to 2 disables the content-analysis policy.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/privacy/manage-privacy-controls",
+      "quote": "| Allow the use of connected experiences in Office that analyze content | UserContentDisabled | 1=Enabled  2=Disabled |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 26,
+      "where": "controls[0].note",
+      "type": "behaviour",
+      "claim": "The privacy policies can also be implemented with Cloud Policy.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/privacy/manage-privacy-controls",
+      "quote": "These policy settings can be implemented by using either Group Policy or Cloud Policy.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 27,
+      "where": "controls[0].note; Governance controls: closing paragraph",
+      "type": "applicability",
+      "claim": "The content-analysis policy also governs other connected experiences, including PowerPoint Designer and Translator.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/privacy/manage-privacy-controls",
+      "quote": "These are experiences that use your Office content to provide you with design recommendations, editing suggestions, data insights, and similar features. For example, PowerPoint Designer or Translator.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 28,
+      "where": "controls[1].ui; Cost and licensing; Governance guidance: After rollout",
+      "type": "admin-path",
+      "claim": "Licences can be assigned in Microsoft 365 admin center through Billing > Licenses > product > Assign licenses.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/admin/manage/assign-licenses-to-users",
+      "quote": "In the admin center, go to the Billing > Licenses page.\n2. Select a product.\n3. On the product details page, select Assign licenses.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 29,
+      "where": "controls[1].api; Cost and licensing",
+      "type": "command",
+      "claim": "Set-MgUserLicense with the printed UserId, AddLicenses and RemoveLicenses arguments assigns a licence.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/enterprise/assign-licenses-to-user-accounts-with-microsoft-365-powershell",
+      "quote": "To assign a license to a user, use the following command in PowerShell.\nSet-MgUserLicense -UserId $userUPN -AddLicenses @{SkuId = \"<SkuId>\"} -RemoveLicenses @()",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 30,
+      "where": "controls[2].governs; Risk assessment; Governance guidance; rationale: risk",
+      "type": "applicability",
+      "claim": "BlockContentAnalysisServices on a sensitivity label excludes labelled presentations from Copilot in PowerPoint.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/sensitivity-labels-office-apps",
+      "quote": "The setting lets you prevent content in Word, Excel, PowerPoint, and Outlook ... from being sent to Microsoft for content analysis as a privacy control. ... content with the configured sensitivity label will be excluded from Microsoft 365 Copilot in the named Office apps",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 31,
+      "where": "controls[2].ui; controls[2].note; Governance controls: closing paragraph",
+      "type": "absence",
+      "claim": "The label's BlockContentAnalysisServices configuration is not available in the Microsoft Purview portal.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/sensitivity-labels-office-apps",
+      "quote": "This configuration isn't available in the Microsoft Purview portal. You must use the PowerShell advanced setting BlockContentAnalysisServices",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 32,
+      "where": "controls[2].api; Governance controls: closing paragraph",
+      "type": "command",
+      "claim": "Security & Compliance PowerShell supports Set-Label -Identity <label GUID> -AdvancedSettings @{BlockContentAnalysisServices=\"True\"}.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/sensitivity-labels-office-apps",
+      "quote": "Set-Label -Identity \"8faca7b8-8d20-48a3-8ea2-0f96310a848e\" -AdvancedSettings @{BlockContentAnalysisServices=\"True\"}",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 33,
+      "where": "controls[2].note; Governance controls: closing paragraph",
+      "type": "applicability",
+      "claim": "The label setting leaves labelled content available to Copilot in Teams and Microsoft 365 Copilot Chat.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/sensitivity-labels-office-apps",
+      "quote": "Although content with the configured sensitivity label will be excluded from Microsoft 365 Copilot in the named Office apps, the content remains available to Microsoft 365 Copilot for other scenarios. For example, in Teams, and in Microsoft 365 Copilot Chat.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 34,
+      "where": "controls[3]; Governance controls: closing paragraph; Open questions: first bullet",
+      "type": "absence",
+      "claim": "No separate admin UI setting or automation for disabling Explain alone is documented.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"PowerPoint\" \"Explain\" \"admin setting\"; \"Explain\" \"PowerPoint\" \"Graph\" \"policy\". Opened announcement, release notes, Office privacy policies and Copilot privacy; no Explain-only control found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 35,
+      "where": "front matter: licensing.notes; Cost and licensing: Meter; rationale: cost",
+      "type": "absence",
+      "claim": "No separate Explain price, meter or per-use charge is published.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: PowerPoint Explain Explainer pricing meter credits Microsoft 365 Copilot license. Opened the announcement and Microsoft 365 Copilot Business usage-based billing FAQ; neither publishes an Explain-specific meter or price.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 36,
+      "where": "Open questions: third bullet",
+      "type": "absence",
+      "claim": "Microsoft has not described an Explain-specific audit distinction from other Copilot in PowerPoint prompts.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: PowerPoint Explain Explainer audit log operation CopilotInteraction. Opened https://learn.microsoft.com/purview/audit-copilot; Explain and Explainer are absent. It documents general CopilotInteraction and PowerPoint hosts, not an Explain-specific distinction.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 37,
+      "where": "Risk assessment: Autonomy & actions",
+      "type": "behaviour",
+      "claim": "The announcement describes an explanation in the pane rather than a slide-editing action.",
+      "status": "supported",
+      "source": "https://techcommunity.microsoft.com/blog/microsoft365insiderblog/get-clarity-on-complex-presentations-with-explainer-in-powerpoint/4479559",
+      "quote": "Notice that Copilot provides a concise explanation of the content highlighted in the Copilot side pane.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 38,
+      "where": "front matter: cost; rationale: cost",
+      "type": "cost",
+      "claim": "The incremental cost rating is none for users already holding the required Microsoft 365 Copilot licence.",
+      "status": "supported",
+      "source": "https://techcommunity.microsoft.com/blog/microsoft365insiderblog/get-clarity-on-complex-presentations-with-explainer-in-powerpoint/4479559",
+      "quote": "This feature is available to PowerPoint users with a Microsoft 365 Copilot license",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 39,
+      "where": "Why it matters: first paragraph",
+      "type": "behaviour",
+      "claim": "Explain is a Copilot-powered capability inside PowerPoint, rather than a separate service.",
+      "status": "supported",
+      "source": "https://techcommunity.microsoft.com/blog/microsoft365insiderblog/get-clarity-on-complex-presentations-with-explainer-in-powerpoint/4479559",
+      "quote": "a new Microsoft 365 Copilot-powered feature in Microsoft PowerPoint for Windows and for Mac that breaks down complex concepts in slides",
+      "severity": null,
+      "fix": null
+    }
+  ],
+  "precheck": {
+    "at": "2026-12-04T22:05:11.912Z",
+    "summary": {
+      "links": 8,
+      "unreachable": 0,
+      "uiPaths": 2,
+      "uiPathsWithMissingWords": 0,
+      "apiCalls": 3,
+      "apiCallsNotOnPage": 1,
+      "roadmapDrift": 0
+    },
+    "linkChecks": [
+      {
+        "url": "https://www.microsoft.com/microsoft-365/roadmap?id=516567",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://techcommunity.microsoft.com/blog/microsoft365insiderblog/get-clarity-on-complex-presentations-with-explainer-in-powerpoint/4479559",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoft-365/copilot/release-notes",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/copilot/plan/microsoft-365-copilot-privacy",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoft-365-apps/privacy/manage-privacy-controls",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/purview/sensitivity-labels-office-apps",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoft-365/admin/manage/assign-licenses-to-users",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoft-365/enterprise/assign-licenses-to-user-accounts-with-microsoft-365-powershell",
+        "ok": true,
+        "status": 200
+      }
+    ],
+    "controlChecks": [
+      {
+        "index": 0,
+        "side": "ui",
+        "governs": "Whether Copilot features, Explain included, are available in PowerPoint on Windows",
+        "docs": "https://learn.microsoft.com/microsoft-365-apps/privacy/manage-privacy-controls",
+        "reachable": true,
+        "segments": [
+          "User Configuration",
+          "Policies",
+          "Administrative Templates",
+          "Microsoft Office 2016",
+          "Privacy",
+          "Trust Center",
+          "Allow the use of connected experiences in Office that analyze content"
+        ],
+        "missing": []
+      },
+      {
+        "index": 0,
+        "side": "api",
+        "governs": "Whether Copilot features, Explain included, are available in PowerPoint on Windows",
+        "docs": "https://learn.microsoft.com/microsoft-365-apps/privacy/manage-privacy-controls",
+        "reachable": true,
+        "token": "Registry value",
+        "found": false
+      },
+      {
+        "index": 1,
+        "side": "ui",
+        "governs": "Which users hold a Microsoft 365 Copilot licence, which Explain requires",
+        "docs": "https://learn.microsoft.com/microsoft-365/admin/manage/assign-licenses-to-users",
+        "reachable": true,
+        "segments": [
+          "Billing",
+          "Licenses",
+          "product",
+          "Assign licenses"
+        ],
+        "missing": []
+      },
+      {
+        "index": 1,
+        "side": "api",
+        "governs": "Which users hold a Microsoft 365 Copilot licence, which Explain requires",
+        "docs": "https://learn.microsoft.com/microsoft-365/enterprise/assign-licenses-to-user-accounts-with-microsoft-365-powershell",
+        "reachable": true,
+        "token": "Set-MgUserLicense",
+        "found": true
+      },
+      {
+        "index": 2,
+        "side": "api",
+        "governs": "Whether presentations with a chosen sensitivity label are excluded from Copilot in PowerPoint",
+        "docs": "https://learn.microsoft.com/purview/sensitivity-labels-office-apps",
+        "reachable": true,
+        "token": "Set-Label",
+        "found": true
+      }
+    ],
+    "roadmapDrift": []
+  },
+  "history": []
+}
