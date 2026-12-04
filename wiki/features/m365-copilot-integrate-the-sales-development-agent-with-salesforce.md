@@ -111,15 +111,17 @@ changes:
     note: "Corrected after the independent check: removed the $0 Agent 365 SKU and 25-instance licence claims, moved the Copilot Credit billing start to December 3, 2026, and extended the activation path to the users or groups step."
   - date: "2026-12-03"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 90 statements confirmed"
+  - date: "2026-12-04"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 95 statements confirmed"
 version: 4
 verification:
   status: "verified"
-  date: "2026-12-03"
+  date: "2026-12-04"
   version: 4
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 90
-  confirmed: 90
+  claims: 95
+  confirmed: 95
   unconfirmed: 0
   contradicted: 0
   attempts: 0

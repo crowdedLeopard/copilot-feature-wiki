@@ -17,8 +17,8 @@ impact: "low"
 defaultState: "on"
 action: "prepare"
 licensing:
-  model: "unknown"
-  notes: "The Learn page for the Active containers view lists an admin role, an installed SharePoint Embedded app and existing containers as prerequisites and names no licence. SharePoint Embedded itself is billed pay-as-you-go through Azure, and admin actions in SharePoint admin center aren't charged as application transactions."
+  model: "included"
+  notes: "The product-level customer prerequisite is an active Microsoft 365 tenant with at least one SharePoint licence; no licence specific to this view is published. SharePoint Embedded itself is billed pay-as-you-go through Azure, and admin actions in SharePoint admin center aren't charged as application transactions."
 audiences: ["m365-admin","service-owner","compliance"]
 tags: ["sharepoint-embedded","sharepoint","powershell","microsoft-graph","lifecycle"]
 sources:
@@ -45,6 +45,12 @@ sources:
     kind: "learn"
   - title: "fileStorageContainer: transferPrincipalOwnership"
     url: "https://learn.microsoft.com/graph/api/filestoragecontainer-transferprincipalownership?view=graph-rest-beta"
+    kind: "learn"
+  - title: "Overview of Loop storage"
+    url: "https://learn.microsoft.com/microsoft-365/loop/loop-storage?view=o365-worldwide"
+    kind: "learn"
+  - title: "Guide customers through tenant setup"
+    url: "https://learn.microsoft.com/sharepoint/dev/embedded/publish/customer-tenant-setup-guide"
     kind: "learn"
   - title: "Who can view and manage SharePoint Embedded containers, including ownership type and principal owner (Microsoft Graph)"
     url: "https://learn.microsoft.com/entra/identity/role-based-access-control/manage-roles-portal"
@@ -123,26 +129,30 @@ controls:
     note: "Grants access to all content but does not change the principal owner."
 confidence: "high"
 created: "2026-12-03"
-updated: "2026-12-03"
+updated: "2026-12-04"
 roadmapModified: "2024-12-31T00:00:51"
 changes:
   - date: "2026-12-03"
     note: "New briefing: ownership type and principal owner columns for SharePoint Embedded containers, with the transfer and owner controls."
   - date: "2026-12-03"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 3 of 67 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 1
+  - date: "2026-12-04"
+    note: "Corrected: a custodian added as owner must copy content before deletion; role assignment permissions separated from container management; licensing set to included with the SharePoint licence prerequisite."
+  - date: "2026-12-04"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 77 statements confirmed"
+version: 2
 verification:
-  status: "held"
-  date: "2026-12-03"
-  version: 1
+  status: "verified"
+  date: "2026-12-04"
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 67
-  confirmed: 64
+  claims: 77
+  confirmed: 77
   unconfirmed: 0
-  contradicted: 3
-  attempts: 1
-  hash: "363e5dea98a48306acd3d702acee850c"
+  contradicted: 0
+  attempts: 0
+  hash: "d22e1880aaedee743ca4e726bf3356f3"
 ---
 
 ## What's changing
@@ -159,7 +169,7 @@ The roadmap item is listed as In development with a target of January CY2025, fo
 
 If nobody checks which containers belong to a departing user, deleting that user's account schedules their containers for deletion without anyone deciding whether to keep them. For Microsoft's own apps this includes the user-owned container that Copilot Pages, Copilot Notebooks and Loop My workspace share. The **Principal owner** filter lets you find a leaver's containers before the account is deleted, and the **Ownership type** filter separates personal containers from tenant- and group-owned ones that follow different lifecycles.
 
-The columns change nothing on their own. They are useful only if your offboarding process uses them: look up the departing user's containers, then either add a custodian as owner or transfer the principal ownership to someone else before the account goes.
+The columns change nothing on their own. They are useful only if your offboarding process uses them. Look up containers belonging to the departing user, then either transfer principal ownership or add a custodian as owner and have them copy or preserve required content before deletion.
 
 ## Risk assessment
 
@@ -177,7 +187,7 @@ The columns change nothing on their own. They are useful only if your offboardin
 
 ## Cost and licensing
 
-**Licence.** The Learn page [Manage containers in SharePoint admin center](https://learn.microsoft.com/sharepoint/dev/embedded/admin/manage-containers-sharepoint-admin-center) lists the SharePoint Embedded Administrator or Global Administrator role, an installed SharePoint Embedded app and existing containers as prerequisites, and names no licence. No licence specific to this view is published.
+**Licence.** The Learn page [Manage containers in SharePoint admin center](https://learn.microsoft.com/sharepoint/dev/embedded/admin/manage-containers-sharepoint-admin-center) lists the SharePoint Embedded Administrator or Global Administrator role, an installed SharePoint Embedded app and existing containers as prerequisites, and names no licence. The product-level customer prerequisite, in Microsoft's [customer tenant setup guide](https://learn.microsoft.com/sharepoint/dev/embedded/publish/customer-tenant-setup-guide), is an active Microsoft 365 tenant with at least one SharePoint licence; no licence specific to this view is published.
 
 **Meter.** SharePoint Embedded uses pay-as-you-go billing through an Azure subscription, with Storage, Archived storage, API transactions and Egress meters. Microsoft's [billing meters](https://learn.microsoft.com/sharepoint/dev/embedded/reference/billing-meters) page states that "admin actions in SharePoint admin center or SharePoint PowerShell aren't charged as application transactions". Using the new columns and filters is therefore not billed as a transaction.
 
@@ -200,12 +210,11 @@ The columns change nothing on their own. They are useful only if your offboardin
 
 ### At rollout
 - Add a step to the leaver process: filter Active containers by **Principal owner** for the departing user before their account is deleted.
-- Decide, per application, whether a leaver's container is kept by adding a custodian as owner or by transferring the principal ownership with `Set-SPOContainer`.
+- Decide, per application, whether to transfer principal ownership with `Set-SPOContainer` or add a custodian as owner, notify them, and have them copy or preserve required content before deletion. Adding a custodian alone does not keep the container.
 - Brief the SharePoint and identity teams that deleting a principal owner's account deletes their user-owned containers.
 
 ### After rollout
 - Export the container inventory with `Get-SPOContainer` on a schedule and review user-owned containers whose principal owner has left.
-- Check the **Deleted containers** page after offboarding batches; deleted containers are purged after 93 days unless a retention policy changes the outcome.
 
 ## Governance controls
 
@@ -223,7 +232,7 @@ The columns change nothing on their own. They are useful only if your offboardin
 </tbody>
 </table>
 
-- Every control here needs the **SharePoint Embedded Administrator** or Global Administrator role. The SharePoint administrator role does not administer SharePoint Embedded containers.
+- Container-management controls require the **SharePoint Embedded Administrator** or Global Administrator role. Role assignment has separate permissions: the Microsoft 365 admin center procedure uses a Global Administrator; the cited Graph role-assignment guide requires at least a Privileged Role Administrator. The SharePoint administrator role does not administer SharePoint Embedded containers.
 - Adding an owner grants access to all content in the container but does not change the principal owner, so the container is still deleted when the principal owner's account is deleted. Transfer is the control that changes the lifecycle.
 - Principal owner transfer works only on user-owned containers; the cmdlet returns an error for others, and Microsoft asks you to wait for one transfer to finish before running the cmdlet again.
 - Microsoft Learn documents no admin centre action for principal owner transfer at the time of writing (December 2026); use PowerShell or the beta Graph action.
@@ -239,15 +248,4 @@ The columns change nothing on their own. They are useful only if your offboardin
 risk: Low. The change adds two read-only columns and filters to an admin page that only SharePoint Embedded Administrators and Global Administrators use; it moves no data and grants no new access.
 cost: Low. Microsoft's billing meters page says admin actions in SharePoint admin center or SharePoint PowerShell aren't charged as SharePoint Embedded application transactions, so the cost is admin time. No licence for the view itself is published.
 impact: Low. Only SharePoint Embedded Administrators and Global Administrators see the new columns; end users and app owners see no change.
--->
-
-<!-- verifier-findings (2026-12-03, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] Governance guidance: At rollout; Why it matters: offboarding options / behaviour: A leaver's container can be kept by adding a custodian as owner as an alternative to transferring principal ownership. | Found: In user departure scenarios, access alone doesn't preserve data. The new owner must copy or preserve content before the retention period expires. | Fix: Replace the At rollout bullet with: 'Decide, per application, whether to transfer principal ownership with Set-SPOContainer or add a custodian as owner, notify them, and have them copy or preserve required content before deletion. Adding a custodian alone does not keep the container.' Replace Why it matters' final sentence with: 'Look up containers belonging to the departing user, then either transfer principal ownership or add a custodian as owner and have them copy or preserve required content before deletion.' This follows https://learn.microsoft.com/microsoft-365/loop/grant-access. | Source: https://learn.microsoft.com/microsoft-365/loop/grant-access
-- [contradicted, blocker] Governance controls: Every control here needs the role / role: Every control in the table can be performed with the SharePoint Embedded Administrator or Global Administrator role. | Found: Prerequisites - Privileged Role Administrator Sign in to the Microsoft Entra admin center as at least a Privileged Role Administrator. | Fix: Replace 'Every control here needs the SharePoint Embedded Administrator or Global Administrator role' with 'Container-management controls require the SharePoint Embedded Administrator or Global Administrator role. Role assignment has separate permissions: the Microsoft 365 admin center procedure uses a Global Administrator; the cited Graph role-assignment guide requires at least a Privileged Role Administrator.' The procedures are at https://learn.microsoft.com/sharepoint/dev/embedded/admin/admin-overview and https://learn.microsoft.com/entra/identity/role-based-access-control/manage-roles-portal. | Source: https://learn.microsoft.com/entra/identity/role-based-access-control/manage-roles-portal
-These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Why it matters: different lifecycles / behaviour: Tenant- and group-owned containers have different lifecycle ownership from personal user-owned containers. | Found: If all owners leave the company, the workspace becomes ownerless, remains in the tenant, and isn't automatically deleted. The Microsoft 365 Group permissions and manages the lifetime of group-owned shared Loop workspaces | Fix: Add https://learn.microsoft.com/microsoft-365/loop/loop-storage?view=o365-worldwide to sources for the statement about different ownership lifecycles. | Source: https://learn.microsoft.com/microsoft-365/loop/loop-storage?view=o365-worldwide
-- [supported, minor] front matter: licensing.model; licensing.notes; Cost and licensing: Licence / licensing: Licensing is unknown because no licence specific to this admin view is published. | Found: Microsoft 365 | An active Microsoft 365 tenant with at least one SharePoint license. | Fix: Set licensing.model to 'included'. Add 'The product-level customer prerequisite is an active Microsoft 365 tenant with at least one SharePoint license; no licence specific to this view is published' to licensing.notes and the Licence paragraph, and cite https://learn.microsoft.com/sharepoint/dev/embedded/publish/customer-tenant-setup-guide. Retain the existing distinction between platform consumption billing and unmetered admin actions. | Source: https://learn.microsoft.com/sharepoint/dev/embedded/publish/customer-tenant-setup-guide
-- [contradicted, minor] Governance guidance: After rollout; Governance controls table / consistency: The checklist instructs readers to check Deleted containers, but the controls table includes no corresponding deleted-container inventory control. | Found: Check the Deleted containers page after offboarding batches; deleted containers are purged after 93 days unless a retention policy changes the outcome. Inventory of containers by ownership type: SharePoint Embedded > Active containers > Ownership type | Fix: Remove the checklist instruction 'Check the Deleted containers page after offboarding batches'; it has no corresponding controls-table row. The separately verified 93-day retention statement can remain.
 -->

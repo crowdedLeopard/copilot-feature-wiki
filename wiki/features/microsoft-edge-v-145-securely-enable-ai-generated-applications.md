@@ -57,10 +57,12 @@ changes:
     note: "New briefing: the Edge 145 Safe Hosting extension and its policy, now deprecated in Edge 158 with automatic removal of the extension."
   - date: "2026-11-29"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 49 statements confirmed"
+  - date: "2026-12-04"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 49 statements confirmed"
 version: 1
 verification:
   status: "verified"
-  date: "2026-11-29"
+  date: "2026-12-04"
   version: 1
   model: "gpt-6.1-sol"
   engine: "copilot"

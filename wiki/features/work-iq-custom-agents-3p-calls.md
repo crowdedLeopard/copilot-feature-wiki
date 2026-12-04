@@ -9,8 +9,8 @@ status: "in-development"
 releasePhase: ["General Availability","Preview"]
 clouds: ["Worldwide (Standard Multi-Tenant)"]
 platforms: ["Web"]
-targetDate: "November CY2026"
-previewDate: "October CY2026"
+targetDate: "January CY2027"
+previewDate: "December CY2026"
 risk: "medium"
 cost: "variable"
 impact: "low"
@@ -68,7 +68,7 @@ sources:
     url: "https://learn.microsoft.com/microsoft-agent-365/admin/agent-registry-overview"
     kind: "learn"
 videos: []
-related: ["work-iq-agent-policy-governance","work-iq-a2a-and-mcp-long-running-tasks","work-iq","copilot-credits"]
+related: ["work-iq","copilot-credits"]
 controls:
   - governs: "Whether Work IQ MCP tool requests are evaluated against tenant policy, including write operations"
     scope: "tenant"
@@ -104,11 +104,11 @@ controls:
       kind: "graph"
       call: "POST https://graph.microsoft.com/beta/copilot/admin/catalog/packages/{id}/block"
       docs: "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/package/copilotpackage-block"
-    note: "Blocking Agent Builder and Copilot Studio agents affects Microsoft Copilot and other Microsoft 365 host products; blocking SharePoint or Foundry agents affects only Microsoft Copilot Chat. Not confirmed to stop Work IQ invoking the agent."
+    note: "Blocking Agent Builder and Copilot Studio agents affects Microsoft Copilot and other Microsoft 365 host products; blocking SharePoint or Foundry agents affects only Microsoft Copilot Chat. Beta API; production use is not supported."
 confidence: "medium"
 created: "2026-11-17"
-updated: "2026-11-26"
-roadmapModified: "2026-09-29T23:05:21"
+updated: "2026-12-04"
+roadmapModified: "2026-12-04T00:17:04"
 changes:
   - date: "2026-11-17"
     note: "New briefing: roadmap item for Work IQ invoking custom agents and third-party-tool agents; Learn does not yet describe it, so controls shown are today's Work IQ MCP, Tools registry and agent controls."
@@ -136,19 +136,23 @@ changes:
     note: "Corrected the MCP server block and tool toggle rows to their governed Agent 365 pathway and Tooling Gateway limits, moved the agent block path to Agents > All agents, and narrowed the Agent 365 tool-control licensing statement."
   - date: "2026-11-26"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 84 statements not yet confirmed"
-version: 5
+  - date: "2026-12-04"
+    note: "Noted that Microsoft does not support production use of the beta agent block API, and aligned the target and preview dates with the roadmap record (January CY2027, December CY2026)."
+  - date: "2026-12-04"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 83 statements confirmed"
+version: 6
 verification:
-  status: "verified-with-gaps"
-  date: "2026-11-26"
-  version: 5
+  status: "verified"
+  date: "2026-12-04"
+  version: 6
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 84
-  confirmed: 84
+  claims: 83
+  confirmed: 83
   unconfirmed: 0
   contradicted: 0
   attempts: 0
-  hash: "f602d457a3a2d92d87734b6f97853084"
+  hash: "719178a02aeba64e72e04dcc86ce8941"
 ---
 
 ## What's changing
@@ -157,13 +161,13 @@ The roadmap item (ID 570853, "Work IQ: Custom agents + 3P calls") says Microsoft
 
 The background: Work IQ MCP already has an `ask` tool that sends a question to Microsoft 365 Copilot or, when an `agentId` is given, to a specific agent, and a `list_agents` tool that lists the agents `ask` can use. Work IQ's A2A (Agent-to-Agent) protocol is documented for agent collaboration and delegation. Microsoft has not said whether this roadmap item extends those tools, which agents count as "custom", or which third-party tools are "supported".
 
-The record shows status In development, a target of November CY2026 and a preview date of October CY2026, with both General Availability and Preview as release phases. Dates are Microsoft's targets, and the record does not say which part is preview and which is general availability. It lists Worldwide (Standard Multi-Tenant) and the Web platform.
+The record shows status In development, a target of January CY2027 and a preview date of December CY2026, with both General Availability and Preview as release phases. Dates are Microsoft's targets, and the record does not say which part is preview and which is general availability. It lists Worldwide (Standard Multi-Tenant) and the Web platform.
 
 ## Why it matters
 
 Work IQ is the layer agents use to reach a user's mail, files, meetings and chats. If it can also hand work to custom agents and to agents that call third-party tools, the question "what can this agent reach?" extends past Microsoft 365 data to whatever those agents and tools do. Service owners should expect to govern the agents and tool servers around Work IQ, not only Work IQ itself.
 
-Microsoft has not stated what happens on arrival, so no source says existing behaviour changes. Treat it as something to review before the November 2026 target: the controls below exist today, but Microsoft has not confirmed that they govern this capability.
+Microsoft has not stated what happens on arrival, so no source says existing behaviour changes. Treat it as something to review before the January CY2027 target: the controls below exist today, but Microsoft has not confirmed that they govern this capability.
 
 ## Risk assessment
 
@@ -227,7 +231,7 @@ The Work IQ MCP overview says the Work IQ service principal is created automatic
 <tr><td data-label="Control"><strong>Whether Work IQ MCP tool requests are evaluated against tenant policy, including write operations</strong><br><small>Tenant</small><br><small class="controls__note">Policy tab shown when available; takes up to 24 hours to apply; tenant-level only. On the Policy tab, turn policy on or off for the tenant. Not confirmed to cover custom-agent or third-party tool calls.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Agents › Tools › Work IQ MCP › Policy <a href="https://learn.microsoft.com/microsoft-365/copilot/extensibility/work-iq/mcp/policy-governance-mcp" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
 <tr><td data-label="Control"><strong>Availability of Work IQ MCP through governed Agent 365 and Microsoft 365 admin center pathways</strong><br><small>Tenant</small><br><small class="controls__note">Blocking does not automatically disable the underlying API or service endpoint outside those pathways unless separately controlled by service and API policy.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Agents › Tools › Work IQ MCP › Block <a href="https://learn.microsoft.com/power-platform/admin/business-applications-work-iq/manage-ai-experience-access" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
 <tr><td data-label="Control"><strong>Which tools on a supported registered MCP server agents can call through supported Agent 365 Tooling Gateway experiences</strong><br><small>Tenant</small><br><small class="controls__note">Rolling out; supports only specific MCP server types on Agent 365. Servers without tool discovery can only be blocked as a whole. Runtime enforcement covers supported experiences using the gateway, not all products.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Agents › Tools › Registry › server › Tools › tool toggle › Save <a href="https://learn.microsoft.com/microsoft-agent-365/admin/manage-plugins-skills-mcp-servers" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
-<tr><td data-label="Control"><strong>Availability of a registered agent in Microsoft Copilot and supported Microsoft 365 host products</strong><br><small>Agent</small><br><small class="controls__note">Blocking Agent Builder and Copilot Studio agents affects Microsoft Copilot and other Microsoft 365 host products; blocking SharePoint or Foundry agents affects only Microsoft Copilot Chat. Not confirmed to stop Work IQ invoking the agent.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Agents › All agents › agent › Block <a href="https://learn.microsoft.com/microsoft-agent-365/admin/agent-actions" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>Microsoft Graph</strong><br><code>POST https://graph.microsoft.com/beta/copilot/admin/catalog/packages/{id}/block</code> <a href="https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/package/copilotpackage-block" rel="noopener" class="controls__docs">Learn</a></td></tr>
+<tr><td data-label="Control"><strong>Availability of a registered agent in Microsoft Copilot and supported Microsoft 365 host products</strong><br><small>Agent</small><br><small class="controls__note">Blocking Agent Builder and Copilot Studio agents affects Microsoft Copilot and other Microsoft 365 host products; blocking SharePoint or Foundry agents affects only Microsoft Copilot Chat. Beta API; production use is not supported.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Agents › All agents › agent › Block <a href="https://learn.microsoft.com/microsoft-agent-365/admin/agent-actions" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>Microsoft Graph</strong><br><code>POST https://graph.microsoft.com/beta/copilot/admin/catalog/packages/{id}/block</code> <a href="https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/package/copilotpackage-block" rel="noopener" class="controls__docs">Learn</a></td></tr>
 </tbody>
 </table>
 
@@ -241,16 +245,10 @@ Work IQ MCP policy is tenant-level only in the initial release: per-user, per-ap
 - Which third-party tools are supported, and do they have to be registered in the Agent 365 Tools registry so that server and tool blocking apply? Watch Message center.
 - Which identity and which data do invoked agents and third-party tools use, and does Work IQ MCP policy cover writes they make?
 - How is this metered in Copilot Credits, and is there a cap?
-- Which part is preview and which general availability, given the October CY2026 preview date has passed and the status is still In development?
+- Which part is preview and which general availability, given the December CY2026 preview date and a status that is still In development?
 
 <!-- rationale
 risk: Medium. Work IQ would hand work to custom agents and third-party tool calls, and Microsoft has not said what identity or data they use, though Work IQ MCP policy, tool blocking and agent blocking are documented. The default on arrival is not stated.
 cost: Variable. The Work IQ API page says use is paid through Copilot Credits; Microsoft has not published the specific charging treatment for invoking custom or third-party-tool agents.
 impact: Low. Work IQ's A2A, MCP and REST protocols are aimed at developers building agents, so users notice it only through agents built on it. The roadmap lists the Web platform only.
--->
-
-<!-- verifier-findings (2026-11-26, verified-with-gaps; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[3].api; Governance controls / command: POST https://graph.microsoft.com/beta/copilot/admin/catalog/packages/{id}/block blocks a Copilot package. | Found: Block a Copilot package to prevent its usage. POST https://graph.microsoft.com/beta/copilot/admin/catalog/packages/{id}/block. APIs under the /beta version are subject to change. Use of these APIs in production applications is not supported. | Fix: Keep the call and append to controls[3].note: 'Microsoft does not support production use of this beta API.' The restriction is stated at https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/package/copilotpackage-block. | Source: https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/package/copilotpackage-block
 -->

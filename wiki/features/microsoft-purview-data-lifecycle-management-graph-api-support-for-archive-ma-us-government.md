@@ -108,15 +108,17 @@ changes:
     note: "Corrected the Worldwide item 567313's status to Launched; noted that Microsoft's preview archive guide shows HTTP 308 where the redirects page shows 409 for import-session mismatches, and that the guide is marked preview."
   - date: "2026-11-27"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 83 statements confirmed"
+  - date: "2026-12-04"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 71 statements confirmed"
 version: 3
 verification:
   status: "verified"
-  date: "2026-11-27"
+  date: "2026-12-04"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 83
-  confirmed: 83
+  claims: 71
+  confirmed: 71
   unconfirmed: 0
   contradicted: 0
   attempts: 0

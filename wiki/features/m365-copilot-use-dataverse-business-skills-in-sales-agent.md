@@ -49,6 +49,9 @@ sources:
   - title: "Manage feature settings"
     url: "https://learn.microsoft.com/power-platform/admin/settings-features"
     kind: "learn"
+  - title: "Configure the Dataverse MCP server for an environment"
+    url: "https://learn.microsoft.com/power-apps/maker/data-platform/data-platform-mcp-disable"
+    kind: "learn"
   - title: "Whether Sales agent can reach the Dataverse MCP server (Enterprise Copilot Platform client) (REST API)"
     url: "https://learn.microsoft.com/power-apps/developer/data-platform/webapi/reference/allowedmcpclient"
     kind: "learn"
@@ -98,7 +101,7 @@ controls:
     note: "The request body sets statecode. Deactivating keeps the skill's content and version history."
 confidence: "high"
 created: "2026-11-20"
-updated: "2026-11-20"
+updated: "2026-12-04"
 roadmapModified: "2026-10-02T22:01:21"
 changes:
   - date: "2026-11-20"
@@ -113,19 +116,23 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 67 statements not yet confirmed"
   - date: "2026-12-03"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 2 of 71 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 2
+  - date: "2026-12-04"
+    note: "Corrected after verification: the controls notes no longer rank the three switches from broadest to narrowest; added that the feature settings page lists Work IQ as Off by default; removed the sharing-review and author-permission checklist lines that had no control row."
+  - date: "2026-12-04"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 66 statements confirmed"
+version: 3
 verification:
-  status: "held"
-  date: "2026-12-03"
-  version: 2
+  status: "verified"
+  date: "2026-12-04"
+  version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 71
-  confirmed: 69
+  claims: 66
+  confirmed: 66
   unconfirmed: 0
-  contradicted: 2
-  attempts: 1
-  hash: "f3ba5c772850794b82a43334b02f551c"
+  contradicted: 0
+  attempts: 0
+  hash: "92cdacb7d81cec874bf65bb284c2a925"
 ---
 
 ## What's changing
@@ -140,14 +147,14 @@ The roadmap item is In development, with a preview target of September CY2026 an
 
 Business skills let an organisation put its own sales process in front of every seller who uses Sales agent, without changing the agent itself. That is also the risk: the text of a skill decides how the agent answers, and anyone who can author and share a skill can change what sellers are told.
 
-The roadmap says administrators enable the required Dataverse capabilities, and the Learn steps ask for that, so a skill must exist, be active and be accessible to the seller before Sales agent can use it. Learn also says Work IQ is on by default for new public production environments (with exceptions), so check which environments already have it on before you plan the rollout.
+The roadmap says administrators enable the required Dataverse capabilities, and the Learn steps ask for that, so a skill must exist, be active and be accessible to the seller before Sales agent can use it. Learn also says Work IQ is on by default for new public production environments (with exceptions), so check which environments already have it on before you plan the rollout. The general Manage feature settings page still lists Turn on Dataverse intelligence (Work IQ) for agents and AI experiences as Off by default; check the actual environment setting.
 
 ## Risk assessment
 
 **Data exposure**
 
 - Skills can carry attached reference files; Learn gives policy documents, standard operating procedures, templates, forms and calculations as examples. Treat each skill and its resources as content that sellers' agent sessions can retrieve.
-- A skill can be made available to everyone in the environment (general access). Check how each skill is shared on the Business skills page before activating it.
+- A skill can be made available to everyone in the environment (general access).
 
 **Security & identity**
 
@@ -185,7 +192,6 @@ Learn documents a separate page for Sales agent connected to Salesforce; this br
 ### Before rollout
 
 - Identify the Dynamics 365 environments that Sales agent is connected to, and check which of them already have **Work IQ** turned on (Power Platform administrator).
-- Decide who may author skills: the Learn page names System Administrator, System Customizer, Environment Maker and Power Platform Administrator permissions, and Environment Maker can create and share skills they own.
 - Agree a naming and review process for skills, so each skill has a clear description of what it does and when to use it.
 
 ### At rollout
@@ -213,7 +219,7 @@ Learn documents a separate page for Sales agent connected to Salesforce; this br
 </tbody>
 </table>
 
-The first three rows are the switches Learn names for turning business skills for Sales agent on or off in an environment, from the broadest effect to the narrowest. Turning off Work IQ prevents agents from using Dataverse business skills in the environment; clearing the MCP setting blocks all MCP clients; disabling the Enterprise Copilot Platform client blocks Sales agent MCP access.
+The first three rows are the switches Learn names for turning business skills for Sales agent on or off in an environment. Turning off Work IQ prevents agents from using Dataverse business skills in the environment; clearing the MCP setting blocks all MCP clients; disabling the Enterprise Copilot Platform client blocks Sales agent MCP access.
 
 Learn documents no automation for the two Features-page toggles at the time of writing (November 2026). The Enterprise Copilot Platform client is a record in the allowed MCP clients table, so the call in the table changes that record.
 
@@ -230,14 +236,4 @@ Who can see an individual skill is set with the Share command on the Business sk
 risk: Medium. A business skill steers Sales agent's answers and can be shared with everyone in an environment, so a wrong or over-shared skill reaches sellers; the Learn page is preview documentation.
 cost: Low. The Learn page lists Microsoft 365 Copilot and Dynamics 365 Sales licences as prerequisites for Sales agent users; a separate charge for business skills is not yet published, so the known cost is admin and author time.
 impact: Medium. Sellers using Sales agent notice changed answers once skills are active; admins, makers and skill authors do the set-up.
--->
-
-<!-- verifier-findings (2026-12-03, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] Governance controls: paragraph immediately after table / consistency: The first three control rows run from the broadest effect to the narrowest. | Found: "from the broadest effect to the narrowest" / Row 2: "Blocks Sales agent MCP access." / Row 3: "the way to block all MCP clients, not only Sales agent." | Fix: Remove ', from the broadest effect to the narrowest' from the sentence beginning 'The first three rows'. The next sentence already correctly explains each switch's effect; keep the rows and their documented paths unchanged.
-These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] front matter: defaultState; summary / default: Sales agent business skills are admin-opt-in because the required environment capabilities and additional MCP client must be enabled. | Found: By default, the Microsoft Copilot Studio client for Dataverse MCP is enabled for all environments. You must enable the additional clients in the Power Platform admin center before you can connect to the client. | Fix: Keep defaultState as admin-opt-in. Add https://learn.microsoft.com/power-apps/maker/data-platform/data-platform-mcp-disable to sources, titled 'Configure the Dataverse MCP server for an environment'; the cited Sales agent setup page identifies Enterprise Copilot Platform as its client. | Source: https://learn.microsoft.com/power-apps/maker/data-platform/data-platform-mcp-disable
-- [supported, minor] Why it matters / default: Work IQ is on by default for new public production environments, with exceptions. | Found: Business Applications in Work IQ is on by default for new public production environments created for new or existing tenants. The following environments are exceptions: | Fix: After this sentence add: 'The general Manage feature settings page still lists Turn on Dataverse intelligence (Work IQ) for agents and AI experiences as Off by default; check the actual environment setting.' That conflicting page is https://learn.microsoft.com/power-platform/admin/settings-features#dataverse-intelligence-preview and is already cited. | Source: https://learn.microsoft.com/power-platform/admin/business-applications-work-iq/default-settings
-- [contradicted, minor] Risk assessment: Data exposure; Governance guidance: Before rollout / consistency: The briefing's checklist asks readers to review skill sharing and decide author permissions, but these controls have no table rows. | Found: "Check how each skill is shared on the Business skills page before activating it." / "Decide who may author skills" / The table covers Work IQ, Sales agent MCP access, all-client MCP access and skill activation. | Fix: Remove 'Check how each skill is shared on the Business skills page before activating it.' and the Before rollout bullet beginning 'Decide who may author skills'. Keep the documented sharing and role facts elsewhere; do not add control rows.
 -->

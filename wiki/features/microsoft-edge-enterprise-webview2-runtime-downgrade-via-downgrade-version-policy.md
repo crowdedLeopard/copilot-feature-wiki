@@ -65,15 +65,17 @@ changes:
     note: "Corrected the roadmap's expiry description: N-1 pins stay on the same version, now N-2, at the first new release and auto-update at the following one."
   - date: "2026-11-30"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 78 statements not yet confirmed"
+  - date: "2026-12-04"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 74 statements not yet confirmed"
 version: 3
 verification:
   status: "verified-with-gaps"
-  date: "2026-11-30"
+  date: "2026-12-04"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 78
-  confirmed: 78
+  claims: 74
+  confirmed: 74
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -170,9 +172,10 @@ cost: Low. No licence or price is published for the policy; the documented costs
 impact: Low. Administrators and the users of the one app they target notice; other WebView2 apps on the device stay on the latest Runtime.
 -->
 
-<!-- verifier-findings (2026-11-30, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-04, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] What's changing; Why it matters / behaviour: Outlook, including the new Outlook for Windows, uses WebView2. | Found: As highlighted earlier, new Outlook is a native application, based on WebView2. | Fix: Add https://learn.microsoft.com/microsoft-365-apps/outlook/overview-new-outlook-windows to sources to support the reference to new Outlook in Why it matters. | Source: https://learn.microsoft.com/microsoft-365-apps/outlook/overview-new-outlook-windows
-- [supported, minor] What's changing; Risk assessment; Open questions / behaviour: The Learn downgrade page says expiry occurs once four newer major versions have shipped beyond the pinned version. | Found: Once four subsequent new major versions release beyond the downgraded version, the downgrade expires. Example: If you downgrade to version 150 while 154 is current (150 is N-4), and then version 155 is released, version 150 is now five versions behind | Fix: Replace the four-newer-major-versions sentence with: 'The Learn downgrade page says the downgrade expires when the pinned version falls outside N-1 through N-4; its example keeps version 150 valid while 154 is current and expires it when 155 releases.' Keep the roadmap expiry description and the existing open question. Source: https://learn.microsoft.com/deployedge/webview2-downgrade-runtime. | Source: https://learn.microsoft.com/deployedge/webview2-downgrade-runtime
+- [supported, minor] Why it matters / behaviour: The new Outlook for Windows uses WebView2. | Found: As highlighted earlier, new Outlook is a native application, based on WebView2. | Fix: Add https://learn.microsoft.com/microsoft-365-apps/outlook/overview-new-outlook-windows to sources for the new Outlook example. | Source: https://learn.microsoft.com/microsoft-365-apps/outlook/overview-new-outlook-windows
+- [supported, minor] What's changing; Risk assessment: Security & identity; Open questions / behaviour: The Learn downgrade page says expiry occurs once four newer major versions have shipped beyond the pinned version. | Found: Once four subsequent new major versions release beyond the downgraded version, the downgrade expires and the app automatically reverts to the latest Runtime. | Fix: Replace the four-newer-major-versions sentence with: 'The Learn downgrade page says the downgrade expires when the pinned version falls outside N-1 through N-4; its example keeps version 150 valid while 154 is current and expires it when 155 releases.' The same page's 'Option 3: Automatic expiry' supplies that example. Keep the separately attributed roadmap expiry description. | Source: https://learn.microsoft.com/deployedge/webview2-downgrade-runtime
+- [supported, minor] Governance guidance: At rollout / behaviour: Running the Edge Update scheduled task can trigger the downgrade download before the hourly update cycle. | Found: Administrators should select the machine-level update-check task, normally named MicrosoftEdgeUpdateTaskMachineUA, rather than run every matching task: | Fix: Replace the second At rollout bullet with: 'To trigger the download before the hourly cycle, run the machine-level Edge Update update-check task, normally MicrosoftEdgeUpdateTaskMachineUA, from an elevated PowerShell window using the exact task name found on that device; wait for the download and restart the targeted app. Do not run every matching task or start the Core task separately.' The updated force-update procedure is at https://learn.microsoft.com/deployedge/webview2-downgrade-runtime#triggering-a-force-update. | Source: https://learn.microsoft.com/deployedge/webview2-downgrade-runtime
 -->

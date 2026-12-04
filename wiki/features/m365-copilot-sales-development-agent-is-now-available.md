@@ -144,15 +144,17 @@ changes:
     note: "Corrected the Agent 365 Frontier enrolment steps (no SKU price), added that Public Preview blueprints use Microsoft 365 Resources for Agents, corrected the Public Preview date to December 3, 2026, completed the Anthropic path and removed the send-time checklist item."
   - date: "2026-12-03"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 113 statements not yet confirmed"
+  - date: "2026-12-04"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 111 statements not yet confirmed"
 version: 4
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-03"
+  date: "2026-12-04"
   version: 4
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 113
-  confirmed: 113
+  claims: 111
+  confirmed: 111
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -257,8 +259,8 @@ cost: Variable. Microsoft publishes Copilot Credit billing for the agent's resou
 impact: Medium. Sales managers who create instances and the prospects who receive outreach notice it; admins choose which users or groups can create instances.
 -->
 
-<!-- verifier-findings (2026-12-03, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-04, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] What's changing; Scope / availability: Learn's overview says the preview is available to customers who opt into Microsoft 365 Targeted release. | Found: The Sales Development agent is available to customers who opt into the Microsoft 365 Targeted release program. | Fix: After the Targeted release statement, add: "The Frontier guide instead distinguishes Frontier access to pre-GA features from Targeted release access early within general availability; confirm the applicable preview access requirements for your tenant." Cite https://learn.microsoft.com/microsoft-365/admin/manage/get-started-frontier, which says "Frontier is for access to pre-GA features and Targeted release is for access to features early within general availability." | Source: https://learn.microsoft.com/dynamics365/sales/sales-dev-agent/sales-development-agent-overview
+- [supported, minor] What's changing; Scope / availability: The overview says the preview is available to customers opting into Microsoft 365 Targeted release. | Found: The Sales Development agent is available to customers who opt into the Microsoft 365 Targeted release program. | Fix: After the Targeted release statement, add: "The Frontier guide instead distinguishes Frontier access to pre-GA features from Targeted release access early within general availability; confirm the applicable preview access requirements for your tenant." The cited https://learn.microsoft.com/microsoft-365/admin/manage/get-started-frontier says: "Frontier is for access to pre-GA features and Targeted release is for access to features early within general availability." | Source: https://learn.microsoft.com/dynamics365/sales/sales-dev-agent/sales-development-agent-overview
 -->

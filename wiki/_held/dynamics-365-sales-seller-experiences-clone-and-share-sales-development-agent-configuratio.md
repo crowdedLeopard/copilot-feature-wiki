@@ -92,18 +92,20 @@ changes:
     note: "Corrected after verification: the Sales Development agent's public preview availability and start of consumption billing is now December 3, 2026, as the service description gives it."
   - date: "2026-12-03"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 74 statements confirmed"
+  - date: "2026-12-04"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 0 of 74 statements contradicted, 2 unconfirmed; taken offline until corrected"
 version: 5
 verification:
-  status: "verified"
-  date: "2026-12-03"
+  status: "held"
+  date: "2026-12-04"
   version: 5
   model: "gpt-6.1-sol"
   engine: "copilot"
   claims: 74
-  confirmed: 74
-  unconfirmed: 0
+  confirmed: 72
+  unconfirmed: 2
   contradicted: 0
-  attempts: 0
+  attempts: 1
   hash: "f340f2ec3b551f824b43818d294074c9"
 ---
 
@@ -196,4 +198,13 @@ No tenant-wide switch for exporting or importing a configuration is documented, 
 risk: Medium. The export is a downloadable file of business-specific playbook and guideline content, and Microsoft Learn documents no admin control over exporting or importing it.
 cost: Variable. Microsoft publishes consumption billing via Copilot Credits for Sales Development agents from December 3, 2026; no export/import-specific rate is published.
 impact: Low. Per the Learn page, those who manage both agents carry out the copy; sellers notice only that a new agent starts with the same playbook and settings.
+-->
+
+<!-- verifier-findings (2026-12-04, held; checked by gpt-6.1-sol)
+The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [unsupported, blocker] front matter: licensing.notes; Cost and licensing, paragraphs 1 and 2 / licensing: The activation page instructs an administrator to purchase a $0 Agent 365 SKU and still describes that preview SKU. | Found: Searched: "Sales Development agent" "$0"; "Sales Development" "Agent 365" "$0" "25". Read current activate-agent and Microsoft 365 Resources for Agents; neither documents purchasing a $0 Agent 365 SKU. | Fix: Remove the $0 Agent 365 SKU purchase claim from licensing.notes and the first Cost and licensing paragraph. Delete 'The activation page still describes the $0 preview SKU; that SKU price does not establish that agent activity is unmetered.' Keep the documented subscription prerequisites and Copilot Credits billing.
+- [unsupported, blocker] front matter: licensing.notes; Cost and licensing, paragraph 1 / licensing: The Agent 365 SKU includes a licence for 25 agent instances. | Found: Searched: "Sales Development agent" "25 agent instances"; "Sales Development" "Agent 365" "$0" "25". Read activate-agent, create-instance search excerpts and Microsoft 365 Resources for Agents; no 25-instance entitlement found. | Fix: Remove 'with 25 agent instances' from licensing.notes and 'which includes a license for 25 agent instances' from Cost and licensing. Do not replace it with an instance entitlement: the current sources read do not publish one.
+These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
+- [supported, minor] Cost and licensing, paragraph 2 / cost: The service description says all agent activity, including model, context, tools and runtime usage, is billed consumptively. | Found: All agent activity is billed consumptively. Any model, context, tools, or runtime usage. | Fix: Qualify this source's broad statement by adding: 'The Sales Development agent spending-policy page says failed attempts are not charged and new activity after credits run out is not recorded for billing.' Cite https://learn.microsoft.com/dynamics365/sales/sales-dev-agent/spend-policy, which gives those exceptions. | Source: https://learn.microsoft.com/office365/servicedescriptions/office-365-platform-service-description/microsoft-365-resources-for-agents
 -->

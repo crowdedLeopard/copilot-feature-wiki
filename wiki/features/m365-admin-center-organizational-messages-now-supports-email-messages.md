@@ -18,7 +18,7 @@ defaultState: "admin-opt-in"
 action: "review"
 licensing:
   model: "unknown"
-  notes: "Learn requires Microsoft 365 E3 or E5, Office 365 E3 or E5, or Windows Enterprise E3 or E5 for advanced features (custom messages, advanced targeting). It states no licence for email, which uses pre-made templates only."
+  notes: "Learn says advanced features (custom messages, advanced targeting) require the tenant to have at least one Microsoft 365 E3, E5 or E7, Office 365 E3, E5 or E7, or Windows Enterprise E3, E5 or E7 licence. It states no licence for email, which uses pre-made templates only."
 audiences: ["m365-admin","change-adoption","service-owner"]
 tags: ["organizational-messages","m365-admin-center","adoption","onboarding","admin-controls"]
 sources:
@@ -80,7 +80,7 @@ controls:
     note: "Learn lists cancel, delete, approve and copy among the actions in Manage messages."
 confidence: "medium"
 created: "2026-11-20"
-updated: "2026-11-20"
+updated: "2026-12-04"
 roadmapModified: "2026-11-05T23:59:28"
 changes:
   - date: "2026-11-20"
@@ -95,26 +95,30 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 53 statements not yet confirmed"
   - date: "2026-12-03"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 49 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 2
+  - date: "2026-12-04"
+    note: "Corrected the licences for advanced features to include E7 in all three plan families, and noted that the June 2, 2026 release notes describe nine email templates where the guide lists eight."
+  - date: "2026-12-04"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 52 statements confirmed"
+version: 3
 verification:
-  status: "held"
-  date: "2026-12-03"
-  version: 2
+  status: "verified"
+  date: "2026-12-04"
+  version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 49
-  confirmed: 48
+  claims: 52
+  confirmed: 52
   unconfirmed: 0
-  contradicted: 1
-  attempts: 1
-  hash: "51470dfefd5865f413b40344a89d325c"
+  contradicted: 0
+  attempts: 0
+  hash: "50daadd4aa6d980f9a4da0cde6204302"
 ---
 
 ## What's changing
 
 Organizational messages in the Microsoft 365 admin centre can now be delivered by email. Microsoft Learn lists email as a delivery location alongside Windows Spotlight, the Windows Taskbar, Notification Center and Teams, chosen at the **Location** step of the **Create a message** wizard.
 
-Email is limited to eight pre-made templates, and Learn says the email templates aren't customizable. Two are welcome messages (Welcome to Copilot and Welcome to Copilot Chat). Six come from the Great Microsoft Copilot Journey and cover Copilot onboarding and adoption. Learn says pre-made messages need no approval, and email is limited to pre-made templates, so an email does not go through the Approver workflow that custom messages do. Learn also says email open tracking is being removed worldwide: new open count metrics will no longer be available, and open count data already collected stays accessible.
+Email is limited to eight pre-made templates, and Learn says the email templates aren't customizable. Two are welcome messages (Welcome to Copilot and Welcome to Copilot Chat). Six come from the Great Microsoft Copilot Journey and cover Copilot onboarding and adoption. The organizational messages guide lists eight templates; Microsoft's June 2, 2026 Copilot release notes instead describe nine initial email templates, including a third welcome template, Welcome to Copilot Trial. Learn says pre-made messages need no approval, and email is limited to pre-made templates, so an email does not go through the Approver workflow that custom messages do. Learn also says email open tracking is being removed worldwide: new open count metrics will no longer be available, and open count data already collected stays accessible.
 
 The roadmap item is Launched, with a target of May CY2026 and a preview date of November CY2025; its release phases are General Availability and Preview. The Microsoft 365 Copilot release notes list email under updates released between May 19, 2026 and June 2, 2026. The roadmap lists Worldwide (Standard Multi-Tenant) only, and the organizational messages FAQ says government environments such as GCC or GCC-H aren't supported at this time.
 
@@ -143,7 +147,7 @@ Microsoft has not stated that anything is sent without an author creating and sc
 
 ## Cost and licensing
 
-Learn names no licence or meter for email. It states that custom messages and advanced targeting (by Companies, Departments, Locations and Usage) need at least one of Microsoft 365 E3 or E5, Office 365 E3 or E5, or Windows Enterprise E3 or E5. Email is limited to pre-made templates, and the FAQ says authoring experiences are disabled if licence requirements aren't met while pre-made messages might still be available without those licences. What this means for email specifically is not yet published.
+Learn names no licence or meter for email. It states that custom messages and advanced targeting (by Companies, Departments, Locations and Usage) are advanced features, and that advanced features require the tenant to have at least one Microsoft 365 E3, E5 or E7, Office 365 E3, E5 or E7, or Windows Enterprise E3, E5 or E7 licence. Email is limited to pre-made templates, and the FAQ says authoring experiences are disabled if licence requirements aren't met while pre-made messages might still be available without those licences. What this means for email specifically is not yet published.
 
 The organizational messages page documents no price or meter for the feature at the time of writing (November 2026). The indirect cost is admin and communications time: assigning roles, choosing groups and checking the first sends.
 
@@ -197,7 +201,7 @@ Microsoft Learn documents no API or cmdlet for creating, scheduling or cancellin
 
 - Which address do organizational message emails come from, and can recipients opt out? Watch the organizational messages page on Microsoft Learn.
 - Which recipient targeting options apply to email: Microsoft Entra groups only, or also Companies, Departments, Locations and Usage?
-- Does an organization without Microsoft 365, Office 365 or Windows Enterprise E3 or E5 licences get the email option for pre-made templates?
+- Does an organization without Microsoft 365, Office 365 or Windows Enterprise E3, E5 or E7 licences get the email option for pre-made templates?
 - Will custom or customizable email messages follow, given that Learn says email is currently limited to the eight pre-made templates?
 - Will government clouds be supported? The FAQ says GCC and GCC-H aren't supported at this time.
 
@@ -205,12 +209,4 @@ Microsoft Learn documents no API or cmdlet for creating, scheduling or cancellin
 risk: Low. Email is limited to eight pre-made templates that Learn says aren't customizable, and nothing is sent until an author with the Organizational Messages Writer role schedules a message.
 cost: Low. The only cost the sources show is admin time; Learn names licences only for custom messages and advanced targeting, and no licence or meter specific to email is published.
 impact: Low. Admins and authors notice first; end users see an email only when an author sends one to them.
--->
-
-<!-- verifier-findings (2026-12-03, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] front matter: licensing.notes; Cost and licensing; Open questions / licensing: Advanced features require at least one of Microsoft 365 E3 or E5, Office 365 E3 or E5, or Windows Enterprise E3 or E5. | Found: Microsoft 365 E3, E5, or E7 license - Office 365 E3, Office 365 E5, or Office 365 E7 license - Windows Enterprise E3, E5, or E7 license | Fix: In licensing.notes and Cost and licensing, replace the eligible-plan requirement with: "Advanced features require the tenant to have at least one Microsoft 365 E3, E5 or E7, Office 365 E3, E5 or E7, or Windows Enterprise E3, E5 or E7 licence." In the email-eligibility open question, change "E3 or E5 licences" to "E3, E5 or E7 licences". The current guide at https://learn.microsoft.com/microsoft-365/admin/misc/organizational-messages-microsoft-365 explicitly includes E7 in all three families. | Source: https://learn.microsoft.com/microsoft-365/admin/misc/organizational-messages-microsoft-365
-These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] summary; What's changing; Risk assessment; Open questions; rationale: risk / behaviour: Email functionality is currently limited to eight pre-made templates. | Found: Email functionality is currently limited to the eight provided pre-made templates. | Fix: After the template breakdown in What's changing, add: "The organizational messages guide lists eight templates; Microsoft's June 2, 2026 Copilot release notes instead describe nine initial email templates, including a third welcome template, Welcome to Copilot Trial." Cite https://learn.microsoft.com/microsoft-365/copilot/release-notes#june-2,-2026. | Source: https://learn.microsoft.com/microsoft-365/admin/misc/organizational-messages-microsoft-365
 -->

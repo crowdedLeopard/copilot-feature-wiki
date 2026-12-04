@@ -77,15 +77,17 @@ changes:
     note: "New briefing: text animations and new layouts in Clipchamp's Copilot-generated video drafts, with the Copilot Credits spending-policy controls for the service."
   - date: "2026-11-30"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 63 statements not yet confirmed"
+  - date: "2026-12-04"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 55 statements not yet confirmed"
 version: 1
 verification:
   status: "verified-with-gaps"
-  date: "2026-11-30"
+  date: "2026-12-04"
   version: 1
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 63
-  confirmed: 62
+  claims: 55
+  confirmed: 54
   unconfirmed: 0
   contradicted: 1
   attempts: 0
@@ -184,8 +186,8 @@ cost: Variable. Microsoft Learn lists Clipchamp: Copilot video creation among se
 impact: Low. Only people who create videos with Copilot in Clipchamp notice, and they see differently styled drafts.
 -->
 
-<!-- verifier-findings (2026-11-30, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-04, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [contradicted, minor] Governance guidance: After rollout; Governance controls / consistency: Every checklist control has a corresponding controls-table row. | Found: After rollout: Review credit use for the Clipchamp service on the Cost Management Consumption tab, by service and by user. Table rows: Whether a spending policy's users can consume Copilot Credits; Monthly spending limit for a policy and per user. | Fix: The After rollout credit-monitoring step has no controls-table row. Remove that checklist bullet to reconcile the checklist with the existing table; do not add a new row in this correction.
+- [contradicted, minor] Governance guidance: After rollout; Governance controls / consistency: The governance checklist's credit-monitoring step has a corresponding controls-table row. | Found: Checklist: 'Review credit use for the Clipchamp service on the Cost Management Consumption tab, by service and by user.' Table rows cover whether users can consume credits and monthly spending limits, not monitoring. | Fix: Remove the After rollout bullet 'Review credit use for the Clipchamp service on the Cost Management Consumption tab, by service and by user.' It has no corresponding controls-table row; do not add a row in this correction.
 -->

@@ -148,15 +148,17 @@ changes:
     note: "Corrected the auto-apply path to include the Identity scope step, narrowed the alerts row to alert settings (recipients are managed separately), removed an unsupported sign-in statement and the Consumption checklist step, and raised the action to act-now."
   - date: "2026-11-28"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 108 statements not yet confirmed"
+  - date: "2026-12-04"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 104 statements not yet confirmed"
 version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-11-28"
+  date: "2026-12-04"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 108
-  confirmed: 108
+  claims: 104
+  confirmed: 104
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -262,10 +264,11 @@ cost: Variable. Each interpreted meeting consumes Copilot Credits, charged to th
 impact: Medium. Organisers with a Copilot licence in a spending policy can turn it on, and everyone in those meetings hears the interpreted speech.
 -->
 
-<!-- verifier-findings (2026-11-28, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-04, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Scope: Admin roles; Governance controls / role: License administrators can edit spending policies, limits and alerts. | Found: AI administrator and License administrator roles can edit spending policies, manage limits and alerts, and billing methods. ... AI Reader, Global Reader, License Administrator, and other supported reader-based roles ... provide read-only access | Fix: Qualify the License administrator edit-permission statement in Scope and Governance controls with: 'The setup page also lists License Administrator among read-only roles that cannot change spending policies; confirm effective permissions before relying on this role to edit them.' Source: https://learn.microsoft.com/copilot/implement/usage-based-billing-copilot-credits-setup#roles-and-requirements. | Source: https://learn.microsoft.com/copilot/implement/usage-based-billing-copilot-credits-setup
-- [supported, minor] controls[6]; Governance controls; Open questions / absence: A separate meeting-policy switch that disables consecutive interpretation while preserving simultaneous interpretation is not documented. | Found: Searched: Teams consecutive interpretation disable separately simultaneous AIInterpreter admin center PowerShell; "consecutive interpretation" disable simultaneous spending policy. Opened interpreter-agent-teams, Set-CsTeamsMeetingPolicy and spending-policy docs; no separate meeting-policy switch. | Fix: Change controls[6].governs, including its rendered table label, to 'Separate meeting-policy switch for consecutive interpretation'. Keep both sides null and the existing note about spending-policy coverage; that note and the prose already explain the documented alternative.
-- [supported, minor] What's changing: General Availability rollout / record: Consecutive interpretation is transitioning to General Availability in the notice's rollout window. | Found: Consecutive interpretation in Interpreter for Teams meetings, currently in public preview, is planned to begin rolling out to general availability. | Fix: Add to the rollout paragraph: 'MC1239927 describes consecutive interpretation as currently in public preview ahead of its General Availability rollout.' This preserves the notice's qualification without asserting that preview has ended.
+- [supported, minor] What's changing: rollout / record: The notice describes the transition of consecutive interpretation to General Availability. | Found: Consecutive interpretation in Interpreter for Teams meetings, currently in public preview, is planned to begin rolling out to general availability. | Fix: Add to the rollout paragraph: 'MC1239927 describes consecutive interpretation as currently in public preview ahead of its General Availability rollout.' Do not infer that preview has ended.
+- [supported, minor] front matter: licensing.notes; summary; Cost and licensing; Scope / licensing: The person activating consecutive interpretation needs a Microsoft Copilot licence. | Found: A Microsoft Copilot license. ... The experience is activated by a meeting organizer, who requires Microsoft Copilot (Premium) as a prerequisite | Fix: Add to the licence paragraph: 'Learn's prerequisite list names a Microsoft Copilot licence, but its qualifying sentence calls it Microsoft Copilot (Premium); the Copilot Credits Guide instead says Microsoft Copilot USL.' Both sources are already cited; preserve their differing wording rather than silently resolving it. | Source: https://learn.microsoft.com/microsoftteams/interpreter-agent-teams
+- [supported, minor] Scope: Admin roles; Governance controls / role: License administrators can edit spending policies, limits and alerts. | Found: AI administrator and License administrator roles can edit spending policies ... AI Reader, Global Reader, License Administrator, and other supported reader-based roles ... don't allow administrators to create or change spending policies | Fix: Qualify the License administrator statements in Scope and Governance controls with: 'The setup page also lists License Administrator among read-only roles that cannot change spending policies; confirm effective permissions before relying on this role to edit them.' | Source: https://learn.microsoft.com/copilot/implement/usage-based-billing-copilot-credits-setup
+- [supported, minor] controls[6]; Governance controls; Open questions / absence: A separate meeting-policy switch for disabling consecutive interpretation while preserving simultaneous interpretation is not documented. | Found: Searched: Teams Interpreter AIInterpreter Teams admin center disable consecutive separately simultaneous PowerShell; "consecutive interpretation" "disable" "simultaneous". Read Interpreter, meeting-policy and spending-policy references; no separate meeting-policy switch found. | Fix: Change controls[6].governs and its rendered table label to 'Separate meeting-policy switch for consecutive interpretation'. Keep both sides null and the existing note about spending-policy coverage; the broader current label obscures that documented alternative.
 -->

@@ -83,15 +83,17 @@ changes:
     note: "Corrected the Restricted Content Discovery statement: it limits Copilot discovery scenarios but not experiences on content already in use. Licensing now cites the SharePoint licence requirement."
   - date: "2026-11-28"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 63 statements not yet confirmed"
+  - date: "2026-12-04"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 62 statements not yet confirmed"
 version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-11-28"
+  date: "2026-12-04"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 63
-  confirmed: 62
+  claims: 62
+  confirmed: 61
   unconfirmed: 1
   contradicted: 0
   attempts: 0
@@ -186,10 +188,11 @@ cost: Low. The only cost the sources show is site-owner and admin time. Licensin
 impact: Medium. Site owners, intranet and knowledge managers are the people who would read citation figures; other users are not described as seeing a change.
 -->
 
-<!-- verifier-findings (2026-11-28, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-04, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, major] Risk assessment: Autonomy & actions / behaviour: The feature does not act on content. | Found: Searched: SharePoint AI citations analytics acts on content reporting actions automatic changes. Read roadmap; opened Copilot in SharePoint setup and Monitor agent usage. The roadmap describes reporting, but neither it nor these pages expressly rules out actions on content. | Fix: Replace the bullet with 'No change described: the roadmap describes reporting on citations and does not describe actions on content.'
+- [unsupported, major] Risk assessment: Autonomy & actions / behaviour: The feature does not act on content. | Found: Searched: SharePoint "citations analytics" "actions"; SharePoint citations analytics agents prompt text user identity reports acts on content. Read the roadmap, Copilot in SharePoint setup, and Monitor agent usage; reporting is described, but actions on content are not ruled out. | Fix: Replace the bullet with 'No change described: the roadmap describes reporting on citations and does not describe actions on content.'
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Cost and licensing; Governance guidance: Before rollout / behaviour: Existing policies may automatically include new services when Allow new agents and services as they become available is on. | Found: Existing cost management policies might automatically include newly available services if the Allow new agents and services as they become available option is turned on for the policy. | Fix: After this sentence, add: 'The usage-based billing overview calls this setting Auto-apply new services and says it is enabled by default for spending policies.' Cite https://learn.microsoft.com/copilot/plan/usage-based-billing-overview-copilot-credits and add it to sources. | Source: https://learn.microsoft.com/sharepoint/copilot-in-sharepoint-get-started
+- [supported, minor] Cost and licensing; Governance guidance: Before rollout / behaviour: Existing policies may automatically include new services when Allow new agents and services as they become available is turned on. | Found: Existing cost management policies might automatically include newly available services if the Allow new agents and services as they become available option is turned on for the policy. | Fix: Use 'Auto-apply new services' for the setting in both places and cite https://learn.microsoft.com/copilot/plan/usage-based-billing-overview-copilot-credits. That updated overview calls it 'Auto-apply new services' and states that it is enabled by default for spending policies; the SharePoint page still uses the older wording. | Source: https://learn.microsoft.com/sharepoint/copilot-in-sharepoint-get-started
+- [supported, minor] controls[2].ui; Governance controls; Governance guidance: Before rollout / admin-path: The cited setup route is Microsoft 365 admin center > Copilot > Cost management > Add spending policy > Access scope > Agents and services > Advanced work in SharePoint > Limits and alerts. | Found: go to Copilot > Cost management. ... Select Add spending policy ... Under Access scope ... Under Agents and services, select Advanced work in SharePoint. ... Set Limits and alerts | Fix: Add the qualification 'The billing-management guide additionally specifies the Configuration tab before Add spending policy and choosing Identity as the policy scope.' Cite https://learn.microsoft.com/copilot/implement/usage-based-billing-manage-copilot-credits, which gives those steps; the cited SharePoint setup page gives the printed shorter route. | Source: https://learn.microsoft.com/sharepoint/copilot-in-sharepoint-get-started
 -->

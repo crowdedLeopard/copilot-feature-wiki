@@ -40,8 +40,11 @@ sources:
   - title: "Create, update, and delete connections in Microsoft Graph"
     url: "https://learn.microsoft.com/graph/connecting-external-content-manage-connections"
     kind: "learn"
-  - title: "Which users and groups see the connection's results during staged rollout (Microsoft 365 admin center)"
+  - title: "Staged rollout for connectors"
     url: "https://learn.microsoft.com/microsoft-365/copilot/connectors/staged-rollout"
+    kind: "learn"
+  - title: "Delete externalConnection"
+    url: "https://learn.microsoft.com/graph/api/externalconnectors-externalconnection-delete?view=graph-rest-1.0"
     kind: "learn"
   - title: "Whether a connection's data appears in Copilot Search and Copilot Chat (Microsoft 365 admin center)"
     url: "https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-connector"
@@ -53,10 +56,13 @@ controls:
     scope: "tenant"
     ui:
       surface: "Microsoft 365 admin center"
-      path: "Copilot > Connectors > Gallery > Adobe Experience Manager Assets"
+      path: "Copilot > Connectors > Gallery > Adobe Experience Manager Assets > Roll out > Create"
       docs: "https://learn.microsoft.com/microsoft-365/copilot/connectors/adobe-experience-manager-assets-deployment"
-    api: null
-    note: "AI administrator required. Indexing of published assets starts as soon as Create is chosen."
+    api:
+      kind: "graph"
+      call: "DELETE /v1.0/external/connections/{connectionsId}"
+      docs: "https://learn.microsoft.com/graph/api/externalconnectors-externalconnection-delete?view=graph-rest-1.0"
+    note: "AI administrator required; indexing starts on Create. The Graph call deletes the connection and does not deploy the AEM connector; it needs ExternalConnection.ReadWrite.OwnedBy or ExternalConnection.ReadWrite.All."
   - governs: "Which AEM assets the connection indexes, by content path and metadata"
     scope: "tenant"
     ui:
@@ -83,26 +89,30 @@ controls:
     note: "Documented for partner data sources; crawling continues while off. The page does not say whether it covers Copilot in PowerPoint."
 confidence: "medium"
 created: "2026-12-03"
-updated: "2026-12-03"
+updated: "2026-12-04"
 roadmapModified: "2026-06-09T20:46:16"
 changes:
   - date: "2026-12-03"
     note: "New briefing for the PowerPoint for desktop roadmap item: AEM Assets connector controls, its tenant-wide visibility and connector licensing."
   - date: "2026-12-03"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 2 of 60 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 1
+  - date: "2026-12-04"
+    note: "Corrected: the connection row now gives the Microsoft Graph delete operation and the full deployment path, and staged rollout is stated to apply to all Search and Copilot experiences."
+  - date: "2026-12-04"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 69 statements not yet confirmed"
+version: 2
 verification:
-  status: "held"
-  date: "2026-12-03"
-  version: 1
+  status: "verified-with-gaps"
+  date: "2026-12-04"
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 60
-  confirmed: 58
+  claims: 69
+  confirmed: 67
   unconfirmed: 0
   contradicted: 2
-  attempts: 1
-  hash: "13c995ab96dabb0c1a3e4eaa693ba238"
+  attempts: 0
+  hash: "e7dc1b75f21e17867292de04cb8f51e3"
 ---
 
 ## What's changing
@@ -179,19 +189,19 @@ Nothing happens until an AI administrator deploys the connector. In a tenant tha
 <table class="controls">
 <thead><tr><th>Control</th><th>Admin UI</th><th>API and automation</th></tr></thead>
 <tbody>
-<tr><td data-label="Control"><strong>Whether an Adobe Experience Manager Assets connection exists for Copilot to draw images from</strong><br><small>Tenant</small><br><small class="controls__note">AI administrator required. Indexing of published assets starts as soon as Create is chosen.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Copilot › Connectors › Gallery › Adobe Experience Manager Assets <a href="https://learn.microsoft.com/microsoft-365/copilot/connectors/adobe-experience-manager-assets-deployment" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
+<tr><td data-label="Control"><strong>Whether an Adobe Experience Manager Assets connection exists for Copilot to draw images from</strong><br><small>Tenant</small><br><small class="controls__note">AI administrator required; indexing starts on Create. The Graph call deletes the connection and does not deploy the AEM connector; it needs ExternalConnection.ReadWrite.OwnedBy or ExternalConnection.ReadWrite.All.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Copilot › Connectors › Gallery › Adobe Experience Manager Assets › Roll out › Create <a href="https://learn.microsoft.com/microsoft-365/copilot/connectors/adobe-experience-manager-assets-deployment" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>Microsoft Graph</strong><br><code>DELETE /v1.0/external/connections/{connectionsId}</code> <a href="https://learn.microsoft.com/graph/api/externalconnectors-externalconnection-delete?view=graph-rest-1.0" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Which AEM assets the connection indexes, by content path and metadata</strong><br><small>Tenant</small><br><small class="controls__note">Default is all published assets. Included paths must be exact; excluded paths use Java regular expressions and take priority.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Copilot › Connectors › Gallery › Adobe Experience Manager Assets › Custom setup › Customize content settings › Content ingestion filters <a href="https://learn.microsoft.com/microsoft-365/copilot/connectors/adobe-experience-manager-assets-deployment" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
 <tr><td data-label="Control"><strong>Which users and groups see the connection's results during staged rollout</strong><br><small>Group</small><br><small class="controls__note">Up to 100 users and 15 Microsoft 365 groups. Documented as applying to Search and Copilot experiences.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Copilot › Connectors › Your Connections › connector › Staged Rollout › Edit <a href="https://learn.microsoft.com/microsoft-365/copilot/connectors/staged-rollout" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
 <tr><td data-label="Control"><strong>Whether a connection's data appears in Copilot Search and Copilot Chat</strong><br><small>Tenant</small><br><small class="controls__note">Documented for partner data sources; crawling continues while off. The page does not say whether it covers Copilot in PowerPoint.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Copilot › Connectors › Your Connections › connection › Copilot Visibility <a href="https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-connector" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
 </tbody>
 </table>
 
-All the controls are on the connection, not on PowerPoint: Microsoft Learn documents no PowerPoint-specific setting that turns AEM images on or off at the time of writing (December 2026). The AI administrator role is required to deploy connectors. Excluded content paths take priority over included paths. Staged rollout settings apply to Search and Copilot experiences; Copilot Visibility is documented as excluding the connection from Copilot Search and Copilot Chat results, and neither page says whether it also governs Copilot in PowerPoint. Microsoft Graph documents updating and deleting connections in general, but no operation for these connector settings.
+All the controls are on the connection, not on PowerPoint: Microsoft Learn documents no PowerPoint-specific setting that turns AEM images on or off at the time of writing (December 2026). The AI administrator role is required to deploy connectors. Excluded content paths take priority over included paths. Staged rollout settings apply to all Search and Copilot experiences. Copilot Visibility is documented as excluding the connection from Copilot Search and Copilot Chat results; its coverage of Copilot in PowerPoint is not stated. Microsoft Graph documents updating and deleting connections in general, but no operation was found for AEM ingestion filters, staged rollout or Copilot Visibility.
 
 ## Open questions
 
 - Which licence must a PowerPoint for desktop user hold to receive AEM images: Microsoft 365 Copilot only, or also Copilot Chat with Edit with Copilot? Watch the release notes and the Copilot in PowerPoint documentation.
-- Does the Copilot Visibility toggle or staged rollout for the AEM Assets connection also remove its images from Copilot in PowerPoint?
+- Does the Copilot Visibility toggle for the AEM Assets connection also remove its images from Copilot in PowerPoint?
 - Does Copilot in PowerPoint use only images indexed by the connector, or does it fetch them from AEM at insertion time, and what happens when an asset is unpublished?
 - Is there, or will there be, a PowerPoint-side setting to turn this off while keeping the connector for Microsoft Search?
 
@@ -201,11 +211,9 @@ cost: Low. The connectors licensing table puts Copilot grounding on synced conne
 impact: Medium. Presentation authors using Copilot in PowerPoint for desktop in organisations that keep their brand images in Adobe Experience Manager Assets notice it; other tenants see no change.
 -->
 
-<!-- verifier-findings (2026-12-03, held; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-04, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] controls[0].api; Governance controls table and closing paragraph / absence: No API operation is documented for controlling whether the connection exists. | Found: Deletes an externalConnection object. DELETE /external/connections/{connectionsId} | Fix: For the existing row's connection-existence control, replace api:null with kind 'graph', call 'DELETE /v1.0/external/connections/{connectionsId}', and docs 'https://learn.microsoft.com/graph/api/externalconnectors-externalconnection-delete?view=graph-rest-1.0'. Add to its note: 'This operation deletes the connection; it does not deploy the AEM gallery connector. It requires ExternalConnection.ReadWrite.OwnedBy for an owned connection or ExternalConnection.ReadWrite.All.' Narrow the closing automation sentence to 'Microsoft Graph documents updating and deleting connections in general, but no operation was found for AEM ingestion filters, staged rollout or Copilot Visibility.' | Source: https://learn.microsoft.com/graph/api/externalconnectors-externalconnection-delete?view=graph-rest-1.0
-- [contradicted, blocker] Governance controls closing paragraph; Open questions: staged rollout / absence: Microsoft has not said whether staged rollout governs Copilot in PowerPoint. | Found: Staged rollout settings are applicable to all Search and Copilot experiences. | Fix: Replace the closing sentence about the two controls with 'Staged rollout settings apply to all Search and Copilot experiences. Copilot Visibility is documented as excluding the connection from Copilot Search and Copilot Chat results; its coverage of Copilot in PowerPoint is not stated.' In Open questions, replace the combined question with 'Does the Copilot Visibility toggle for the AEM Assets connection also remove its images from Copilot in PowerPoint?' Keep the existing staged-rollout source. | Source: https://learn.microsoft.com/microsoft-365/copilot/connectors/staged-rollout
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[0].ui; Governance controls table / admin-path: The Microsoft 365 admin center route to deploy the connector is Copilot > Connectors > Gallery > Adobe Experience Manager Assets. | Found: choose **Copilot** > **Connectors**. 2. Choose the **Gallery** tab. 3. From the list of available connectors, choose **Adobe Experience Manager Assets**. | Fix: The path reaches the correct setup page but stops before its deployment control. Extend it to 'Copilot > Connectors > Gallery > Adobe Experience Manager Assets > Roll out > Create', following https://learn.microsoft.com/microsoft-365/copilot/connectors/adobe-experience-manager-assets-deployment; retain the note about indexing starting on Create. | Source: https://learn.microsoft.com/microsoft-365/copilot/connectors/adobe-experience-manager-assets-deployment
+- [contradicted, minor] Governance guidance: After rollout; controls / consistency: The checklist's connection-state monitoring instruction has a corresponding controls-table row. | Found: Watch the connection state on the Your Connections tab for failed or paused crawls. The four control rows cover connection existence, ingestion filters, staged rollout and Copilot Visibility, not connection-state monitoring. | Fix: Remove the checklist bullet 'Watch the connection state on the Your Connections tab for failed or paused crawls.': this monitoring step has no corresponding control row.
+- [contradicted, minor] Governance controls; controls / consistency: The explicitly absent PowerPoint-specific AEM switch is represented by a both-null control row. | Found: Microsoft Learn documents no PowerPoint-specific setting that turns AEM images on or off ... The controls table has no row for this explicitly absent control. | Fix: Remove the sentence 'All the controls are on the connection, not on PowerPoint: Microsoft Learn documents no PowerPoint-specific setting that turns AEM images on or off at the time of writing (December 2026).' The explicit absence has no corresponding both-null control row; retain the open question.
 -->

@@ -2,9 +2,9 @@
   "slug": "microsoft-teams-customize-blocked-file-extensions-for-weaponizable-file-protection",
   "roadmapId": 571298,
   "title": "Microsoft Teams: customise the file types blocked by Weaponizable File Protection",
-  "status": "verified-with-gaps",
-  "date": "2026-11-30",
-  "version": 2,
+  "status": "verified",
+  "date": "2026-12-04",
+  "version": 3,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
   "attempts": 0,
@@ -14,21 +14,21 @@
   "notes": [],
   "hold": null,
   "counts": {
-    "claims": 68,
-    "confirmed": 68,
+    "claims": 67,
+    "confirmed": 67,
     "unconfirmed": 0,
     "contradicted": 0,
     "blocker": 0,
     "major": 0,
-    "minor": 1
+    "minor": 0
   },
-  "summary": "The briefing passes: the supplied Microsoft notice supports keeping the recommended list by default and losing automatic updates when administrators customise it. The controls, licensing statement and reporting claims are supported; the PowerShell documentation has a minor inconsistency about the Identity parameter.",
+  "summary": "The briefing is supported by the roadmap, Microsoft's tenant notice and current Microsoft Learn documentation. The documented controls preserve the recommended list unless an administrator customises it, and the briefing correctly warns that custom lists stop receiving automatic updates.",
   "claims": [
     {
       "n": 1,
       "where": "title; summary; What's changing",
       "type": "record",
-      "claim": "Microsoft plans to let Teams administrators customise the blocked file types or continue using the Microsoft-recommended list.",
+      "claim": "Microsoft Teams is introducing administrator customisation of the blocked file extensions or continued use of the Microsoft-recommended list.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "Administrators will be able to customize which file types are blocked in Teams to align with their organization's security requirements or continue using the Microsoft-recommended default list.",
@@ -37,193 +37,17 @@
     },
     {
       "n": 2,
-      "where": "What's changing",
+      "where": "front matter: status; What's changing",
       "type": "record",
-      "claim": "MC1509801 says administrators can add file extensions for their organisation.",
+      "claim": "The roadmap status is Rolling out.",
       "status": "supported",
-      "source": "Message Center post MC1509801",
-      "quote": "Admins can add or remove file extensions based on their organization’s security needs.",
+      "source": "roadmap record",
+      "quote": "\"status\": \"Rolling out\"",
       "severity": null,
       "fix": null
     },
     {
       "n": 3,
-      "where": "What's changing",
-      "type": "record",
-      "claim": "MC1509801 says administrators can remove file extensions for their organisation.",
-      "status": "supported",
-      "source": "Message Center post MC1509801",
-      "quote": "Admins can add or remove file extensions based on their organization’s security needs.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 4,
-      "where": "summary; What's changing",
-      "type": "record",
-      "claim": "Before the rollout, Microsoft defines the blocked list and administrators cannot customise it.",
-      "status": "supported",
-      "source": "Message Center post MC1509801",
-      "quote": "Before this rollout, Microsoft defines the file extensions blocked by Weaponizable File Protection, and admins cannot customize the list.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 5,
-      "where": "What's changing; Risk assessment: Autonomy & actions",
-      "type": "behaviour",
-      "claim": "Teams automatically scans messages for weaponizable file extensions.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/weaponizable-file-protection-teams",
-      "quote": "Teams automatically scans the message and identifies files with weaponizable extensions.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 6,
-      "where": "What's changing",
-      "type": "behaviour",
-      "claim": "A message containing a weaponizable file has its attachment blocked.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/weaponizable-file-protection-teams",
-      "quote": "If you send a message containing a weaponizable file, both the file attachment and the complete message content are blocked.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 7,
-      "where": "What's changing; Risk assessment: Autonomy & actions",
-      "type": "behaviour",
-      "claim": "Teams blocks the whole message and prevents delivery when a blocked file type is detected.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/weaponizable-file-protection-teams",
-      "quote": "If a blocked file type is detected, Teams prevents the message from being delivered and displays appropriate notifications to both sender and recipients.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 8,
-      "where": "What's changing",
-      "type": "behaviour",
-      "claim": "The sender can edit the original message to remove the unsafe file.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/weaponizable-file-protection-teams",
-      "quote": "Have the option to edit the original message to remove the unsafe file.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 9,
-      "where": "What's changing",
-      "type": "behaviour",
-      "claim": "The sender can resend the message after removing the problematic file.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/weaponizable-file-protection-teams",
-      "quote": "Resend the message once the problematic file is removed.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 10,
-      "where": "What's changing",
-      "type": "behaviour",
-      "claim": "The Learn page publishes a blocked-extension list starting with ace and ending with z.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/weaponizable-file-protection-teams",
-      "quote": "ace, ani, apk, app, appx, arj, bat, cab, cmd, com, deb, dex, dll, docm, elf, exe, hta, img, iso, jar, jnlp, kext, lha, lib, library, lnk, lzh, macho, msc, msi, msix, msp, mst, pif, ppa, ppam, reg, rev, scf, scr, sct, sys, uif, vb, vbe, vbs, vxd, wsc, wsf, wsh, xll, xz, z",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 11,
-      "where": "What's changing",
-      "type": "behaviour",
-      "claim": "The feature's Learn page states that administrators cannot currently configure the blocked list.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/weaponizable-file-protection-teams",
-      "quote": "The list of blocked file types isn't currently configurable by administrators.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 12,
-      "where": "What's changing; Why it matters; rationale: risk",
-      "type": "record",
-      "claim": "Organisations with Weaponizable File Protection enabled continue using the recommended list by default if nobody acts.",
-      "status": "supported",
-      "source": "Message Center post MC1509801",
-      "quote": "Organizations with Weaponizable File Protection enabled will continue using the Microsoft-recommended list by default.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 13,
-      "where": "What's changing",
-      "type": "record",
-      "claim": "Organisations retaining the recommended list automatically receive future updates to it.",
-      "status": "supported",
-      "source": "Message Center post MC1509801",
-      "quote": "Organizations that continue using the Microsoft-recommended list will automatically receive future updates to that list.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 14,
-      "where": "summary; What's changing; Why it matters; Risk assessment; Governance guidance",
-      "type": "record",
-      "claim": "Customising the list stops automatic receipt of future updates to Microsoft's recommended list.",
-      "status": "supported",
-      "source": "Message Center post MC1509801",
-      "quote": "If an admin customizes the list, the organization will use the customized list and will no longer automatically receive future updates to the Microsoft-recommended list.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 15,
-      "where": "What's changing; controls[1].note; Governance guidance",
-      "type": "record",
-      "claim": "Administrators can reset to the recommended list at any time to resume automatic updates.",
-      "status": "supported",
-      "source": "Message Center post MC1509801",
-      "quote": "Admins can reset the configuration to the Microsoft-recommended default list at any time to resume receiving automatic updates.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 16,
-      "where": "What's changing; Risk assessment: Change & support; rationale: impact",
-      "type": "record",
-      "claim": "Microsoft's notice says the user experience will not change.",
-      "status": "supported",
-      "source": "Message Center post MC1509801",
-      "quote": "The user experience will not change.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 17,
-      "where": "What's changing",
-      "type": "record",
-      "claim": "Microsoft's notice says files with blocked extensions will continue to be blocked.",
-      "status": "supported",
-      "source": "Message Center post MC1509801",
-      "quote": "Files with blocked extensions will continue to be blocked in Teams as they are today.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 18,
-      "where": "front matter: status; What's changing; controls[0].note",
-      "type": "record",
-      "claim": "The roadmap status is In development.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"status\": \"In development\", \"statusKey\": \"in-development\"",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 19,
       "where": "front matter: targetDate; What's changing",
       "type": "record",
       "claim": "The roadmap target is December CY2026.",
@@ -234,10 +58,10 @@
       "fix": null
     },
     {
-      "n": 20,
+      "n": 4,
       "where": "front matter: previewDate",
       "type": "record",
-      "claim": "The roadmap provides no preview date.",
+      "claim": "The roadmap gives no preview date.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"previewDate\": null",
@@ -245,51 +69,194 @@
       "fix": null
     },
     {
-      "n": 21,
+      "n": 5,
       "where": "front matter: clouds; What's changing; Scope",
       "type": "record",
       "claim": "Worldwide (Standard Multi-Tenant) is the only cloud listed in the roadmap record.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\"]",
+      "quote": "\"clouds\": [\n    \"Worldwide (Standard Multi-Tenant)\"\n  ]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 6,
+      "where": "front matter: platforms; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap platforms are Android, Desktop, iOS, Mac and Web.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"platforms\": [\n    \"Android\",\n    \"Desktop\",\n    \"iOS\",\n    \"Mac\",\n    \"Web\"\n  ]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 7,
+      "where": "front matter: releasePhase; What's changing",
+      "type": "record",
+      "claim": "The roadmap release phases are General Availability and Targeted Release.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"releasePhase\": [\n    \"General Availability\",\n    \"Targeted Release\"\n  ]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 8,
+      "where": "front matter: roadmapModified",
+      "type": "record",
+      "claim": "The roadmap modification timestamp is 2026-12-04T00:17:04.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"modified\": \"2026-12-04T00:17:04\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 9,
+      "where": "summary",
+      "type": "record",
+      "claim": "Before this rollout, Microsoft defined the blocked extensions and administrators could not customise that list.",
+      "status": "supported",
+      "source": "Message Center post MC1509801",
+      "quote": "Before this rollout, Microsoft defines the file extensions blocked by Weaponizable File Protection, and admins cannot customize the list.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 10,
+      "where": "front matter: defaultState; summary; Why it matters; rationale: risk",
+      "type": "default",
+      "claim": "Customisation is admin-opt-in: without administrator changes, organisations with protection enabled retain the Microsoft-recommended list.",
+      "status": "supported",
+      "source": "Message Center post MC1509801",
+      "quote": "No action is required. Organizations with Weaponizable File Protection enabled will continue using the Microsoft-recommended list by default.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 11,
+      "where": "What's changing; Risk assessment: Autonomy & actions",
+      "type": "behaviour",
+      "claim": "Teams automatically scans messages for weaponizable file extensions.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/weaponizable-file-protection-teams",
+      "quote": "Teams automatically scans the message and identifies files with weaponizable extensions.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 12,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "The protection blocks an attachment containing a blocked file type.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/weaponizable-file-protection-teams",
+      "quote": "When a user sends a message that contains a weaponizable file, both the file attachment and the entire message content are blocked.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 13,
+      "where": "What's changing; Risk assessment: Autonomy & actions",
+      "type": "behaviour",
+      "claim": "When a blocked type is detected, the whole message is blocked from delivery.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/weaponizable-file-protection-teams",
+      "quote": "If a blocked file type is detected, Teams prevents the message from being delivered and displays notifications to both sender and recipients.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 14,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "The sender can edit the original message to remove the blocked file.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/weaponizable-file-protection-teams",
+      "quote": "Can edit the original message to remove the blocked file.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 15,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "The sender can resend the message after removing the blocked file.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/weaponizable-file-protection-teams",
+      "quote": "Can resend the message after the blocked file is removed.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 16,
+      "where": "What's changing; Governance guidance: Before rollout; Governance guidance: After rollout",
+      "type": "behaviour",
+      "claim": "Learn publishes the default blocked extension list, beginning with ace and ending with z.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/weaponizable-file-protection-teams",
+      "quote": "ace, ani, apk, app, appx, arj, bat, cab, cmd, com, deb, dex, dll, docm, elf, exe, hta, img, iso, jar, jnlp, kext, lha, lib, library, lnk, lzh, macho, msc, msi, msix, msp, mst, pif, ppa, ppam, reg, rev, scf, scr, sct, sys, uif, vb, vbe, vbs, vxd, wsc, wsf, wsh, xll, xz, z",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 17,
+      "where": "What's changing; Why it matters",
+      "type": "behaviour",
+      "claim": "Microsoft automatically updates the default blocked-extension list.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/weaponizable-file-protection-teams",
+      "quote": "The default list is automatically updated by Microsoft.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 18,
+      "where": "summary; What's changing; Why it matters; Risk assessment; Governance guidance",
+      "type": "behaviour",
+      "claim": "An organisation using a custom list no longer automatically receives updates to the Microsoft-recommended list.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/weaponizable-file-protection-teams",
+      "quote": "Your organization no longer receives automatic updates to the Microsoft-recommended default list.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 19,
+      "where": "What's changing; Risk assessment; controls[1].note; Governance guidance: After rollout",
+      "type": "behaviour",
+      "claim": "Administrators can reset to the recommended list at any time to resume automatic updates.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/weaponizable-file-protection-teams",
+      "quote": "You can select Reset to default to reset the configuration to the default list at any time to resume receiving automatic updates.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 20,
+      "where": "What's changing; Risk assessment: Change & support; rationale: impact",
+      "type": "record",
+      "claim": "Microsoft's notice says the user experience will not change.",
+      "status": "supported",
+      "source": "Message Center post MC1509801",
+      "quote": "The user experience will not change.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 21,
+      "where": "What's changing",
+      "type": "record",
+      "claim": "Microsoft's notice says files with blocked extensions will continue to be blocked.",
+      "status": "supported",
+      "source": "Message Center post MC1509801",
+      "quote": "Files with blocked extensions will continue to be blocked in Teams as they are today.",
       "severity": null,
       "fix": null
     },
     {
       "n": 22,
-      "where": "front matter: releasePhase; What's changing",
-      "type": "record",
-      "claim": "The roadmap lists General Availability and Targeted Release.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"releasePhase\": [\"General Availability\", \"Targeted Release\"]",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 23,
-      "where": "front matter: platforms; What's changing; Scope",
-      "type": "record",
-      "claim": "The roadmap lists Android, Desktop, iOS, Mac and Web.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"platforms\": [\"Android\", \"Desktop\", \"iOS\", \"Mac\", \"Web\"]",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 24,
-      "where": "front matter: roadmapModified",
-      "type": "record",
-      "claim": "The roadmap record was modified on 3 November 2026 at 00:14:11.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"modified\": \"2026-11-03T00:14:11\"",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 25,
       "where": "What's changing",
       "type": "record",
       "claim": "MC1509801 was updated on 2 November 2026.",
@@ -300,10 +267,10 @@
       "fix": null
     },
     {
-      "n": 26,
+      "n": 23,
       "where": "What's changing; Scope",
       "type": "record",
-      "claim": "MC1509801 targets the Worldwide General Availability rollout to begin in early December 2026.",
+      "claim": "The notice schedules General Availability in Worldwide to begin in early December 2026.",
       "status": "supported",
       "source": "Message Center post MC1509801",
       "quote": "General Availability (Worldwide): Beginning in early December 2026 (previously early November)",
@@ -311,10 +278,10 @@
       "fix": null
     },
     {
-      "n": 27,
+      "n": 24,
       "where": "What's changing; Scope",
       "type": "record",
-      "claim": "MC1509801 expects rollout completion by mid-December 2026.",
+      "claim": "The notice expects the rollout to complete by mid-December 2026.",
       "status": "supported",
       "source": "Message Center post MC1509801",
       "quote": "expected to complete by mid-December 2026 (previously mid-November)",
@@ -322,10 +289,10 @@
       "fix": null
     },
     {
-      "n": 28,
+      "n": 25,
       "where": "What's changing",
       "type": "record",
-      "claim": "The earlier rollout start target was early November 2026.",
+      "claim": "The previously announced rollout beginning was early November.",
       "status": "supported",
       "source": "Message Center post MC1509801",
       "quote": "Beginning in early December 2026 (previously early November)",
@@ -333,10 +300,10 @@
       "fix": null
     },
     {
-      "n": 29,
+      "n": 26,
       "where": "What's changing",
       "type": "record",
-      "claim": "The earlier rollout completion target was mid-November 2026.",
+      "claim": "The previously announced rollout completion was mid-November.",
       "status": "supported",
       "source": "Message Center post MC1509801",
       "quote": "expected to complete by mid-December 2026 (previously mid-November)",
@@ -344,10 +311,10 @@
       "fix": null
     },
     {
-      "n": 30,
+      "n": 27,
       "where": "What's changing",
       "type": "record",
-      "claim": "MC1509801 sets no act-by date.",
+      "claim": "The supplied notice sets no act-by date.",
       "status": "supported",
       "source": "Message Center post MC1509801",
       "quote": "Act by: none",
@@ -355,43 +322,43 @@
       "fix": null
     },
     {
-      "n": 31,
+      "n": 28,
       "where": "What's changing",
       "type": "record",
-      "claim": "MC1509801 says no action is required.",
+      "claim": "Microsoft's notice says no action is required.",
       "status": "supported",
       "source": "Message Center post MC1509801",
-      "quote": "No action is required. Organizations with Weaponizable File Protection enabled will continue using the Microsoft-recommended list by default.",
+      "quote": "No action is required.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 32,
-      "where": "What's changing; controls[0].note",
+      "n": 29,
+      "where": "What's changing; Governance controls",
+      "type": "behaviour",
+      "claim": "Learn now documents customising the list through both the Teams admin center and PowerShell.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/weaponizable-file-protection-teams",
+      "quote": "When weaponizable file protection is turned on, you can use the Teams admin center or PowerShell to customize which file extensions are blocked.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 30,
+      "where": "controls[0].ui",
+      "type": "admin-path",
+      "claim": "The custom list is in Teams admin center > Messaging > Messaging settings > Messaging safety > file extensions list.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/weaponizable-file-protection-teams",
+      "quote": "In the left navigation, go to Messaging > Messaging settings. Under Messaging safety, turn the Weaponizable file protection toggle On (if it isn't already). In the file extensions list, do the following:",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 31,
+      "where": "controls[0].api; What's changing; Governance guidance: At rollout",
       "type": "command",
-      "claim": "The cmdlet reference already documents FileTypeCustomizationSetting and FileTypeBlockList despite the roadmap's development status.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmessagingconfiguration",
-      "quote": "[-FileTypeCustomizationSetting <string>]\n    [-FileTypeBlockList <string[]>]",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 33,
-      "where": "Why it matters",
-      "type": "behaviour",
-      "claim": "A future extension added to the recommended list is not automatically added to a tenant's custom blocking list.",
-      "status": "supported",
-      "source": "Message Center post MC1509801",
-      "quote": "If an admin customizes the list, the organization will use the customized list and will no longer automatically receive future updates to the Microsoft-recommended list.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 34,
-      "where": "Risk assessment: Data exposure; rationale: risk",
-      "type": "behaviour",
-      "claim": "Removing an extension from the active custom list removes this protection's block on that type.",
+      "claim": "Set-CsTeamsMessagingConfiguration -FileTypeCustomizationSetting CustomBlockList -FileTypeBlockList <string[]> sets the custom blocked-extension list.",
       "status": "supported",
       "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmessagingconfiguration",
       "quote": "CustomBlockList: Blocks the file types you specify in the FileTypeBlockList parameter instead of the Microsoft-recommended list.",
@@ -399,161 +366,29 @@
       "fix": null
     },
     {
-      "n": 35,
-      "where": "Risk assessment: Data exposure; Governance guidance: Before rollout",
-      "type": "behaviour",
-      "claim": "In external conversations, messages containing blocked file types are blocked for everyone when any participating organisation enables protection.",
+      "n": 32,
+      "where": "controls[0].note",
+      "type": "admin-path",
+      "claim": "Administrators use Add and Delete in the file extensions list.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/weaponizable-file-protection-teams",
-      "quote": "Messages containing blocked file types will be blocked for all, when any participating organization has turned on the feature.",
+      "quote": "To add a file extension, select Add. In the Add extensions pane, search for or enter the file extensions that you want to add, and then select Add. To remove a file extension, select the check box next to the file extensions you want to remove, and then select Delete.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 36,
-      "where": "Risk assessment: Data exposure; Open questions",
-      "type": "absence",
-      "claim": "Microsoft Learn does not specify how differing custom and recommended lists are reconciled in external conversations.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Teams Weaponizable File Protection external organizations different custom block lists which organization list applies. Opened weaponizable-file-protection-teams and set-csteamsmessagingconfiguration; neither explains differing-list precedence.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 37,
-      "where": "Risk assessment: Security & identity",
-      "type": "behaviour",
-      "claim": "The published blocked extensions are commonly associated with malware and security threats.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/weaponizable-file-protection-teams",
-      "quote": "Teams file protection blocks the following file extensions that are commonly associated with malware and security threats:",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 38,
-      "where": "Risk assessment: Security & identity",
-      "type": "command",
-      "claim": "FileTypeBlockList must contain at least one string when CustomBlockList is selected.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmessagingconfiguration",
-      "quote": "When this setting is set to CustomBlockList, FileTypeBlockList must contain at least one string.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 39,
-      "where": "controls[3]; Risk assessment: Change & support",
-      "type": "absence",
-      "claim": "No UI or automation for separate per-user or per-group Weaponizable File Protection lists is documented.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Teams Weaponizable File Protection custom blocked file extensions per user per group messaging policy FileTypeBlockList. Read feature and Set-CsTeamsMessagingConfiguration pages and messaging-policy search excerpt; no scoped extension-list control was documented.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 40,
-      "where": "Risk assessment: Change & support; controls[0].scope; controls[1].scope; Scope",
+      "n": 33,
+      "where": "controls[0].note; Scope; Governance controls",
       "type": "applicability",
-      "claim": "The custom and recommended lists are tenant messaging configuration, with a single global collection rather than separate user lists.",
+      "claim": "Customisation applies only when Weaponizable File Protection is enabled.",
       "status": "supported",
       "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmessagingconfiguration",
-      "quote": "Because each tenant is limited to a single, global collection of messaging settings there is no need include this parameter when calling the cmdlet.",
+      "quote": "This setting applies only when FileTypeCheck is set to Enabled.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 41,
-      "where": "front matter: licensing.notes; Cost and licensing",
-      "type": "licensing",
-      "claim": "Each organisational user needs a Teams licence except when joining Teams meetings anonymously.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/user-access",
-      "quote": "Except for joining Teams meetings anonymously, each user in your organization must have a Teams license before they can use Teams.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 42,
-      "where": "Cost and licensing",
-      "type": "absence",
-      "claim": "The Weaponizable File Protection Learn page names no licence or prerequisites.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Teams Weaponizable File Protection license pricing meter budget cap customization. Read weaponizable-file-protection-teams in full; it contains no licence requirement or prerequisites section.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 43,
-      "where": "Cost and licensing",
-      "type": "absence",
-      "claim": "Neither the roadmap record nor MC1509801 mentions a charge.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: charge, price, licence and meter in the supplied roadmap record and full MC1509801 notice. Neither supplied text mentions a charge.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 44,
-      "where": "front matter: licensing.notes; Cost and licensing; Open questions; rationale: cost",
-      "type": "absence",
-      "claim": "No licence requirement specific to customising Weaponizable File Protection is published as of November 2026.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Teams Weaponizable File Protection license pricing meter budget cap customization. Opened feature, Set-CsTeamsMessagingConfiguration and Manage Teams licenses pages; found the general Teams requirement but no feature-specific entitlement.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 45,
-      "where": "front matter: licensing.model",
-      "type": "licensing",
-      "claim": "The included licensing model represents a new control inside licensed Teams, with the general Teams licence requirement named in the notes.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/user-access",
-      "quote": "You manage access to Teams at the user level by assigning or removing a Microsoft Teams product license. Except for joining Teams meetings anonymously, each user in your organization must have a Teams license before they can use Teams.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 46,
-      "where": "Cost and licensing; rationale: cost",
-      "type": "absence",
-      "claim": "No meter specific to this feature is documented as of November 2026.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Teams Weaponizable File Protection license pricing meter budget cap customization. Opened feature, cmdlet and Manage Teams licenses pages; search results and pages state no meter for extension-list customisation.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 47,
-      "where": "Cost and licensing",
-      "type": "absence",
-      "claim": "No spending cap for this feature is documented as of November 2026.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Teams Weaponizable File Protection license pricing meter budget cap customization. Read feature, cmdlet and licensing pages; no feature spending cap was documented.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 48,
-      "where": "Cost and licensing",
-      "type": "absence",
-      "claim": "No budget control for this feature is documented as of November 2026.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Teams Weaponizable File Protection license pricing meter budget cap customization. Read feature, cmdlet and licensing pages; no feature budget control was documented.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 49,
+      "n": 34,
       "where": "controls[0].note; Scope; Governance controls",
       "type": "availability",
       "claim": "The reference marks FileTypeBlockList and FileTypeCustomizationSetting as unavailable in GCC, GCCH and DOD.",
@@ -564,172 +399,40 @@
       "fix": null
     },
     {
-      "n": 50,
-      "where": "controls[2].scope; Scope",
-      "type": "applicability",
-      "claim": "Once protection is enabled, it applies to all users in the tenant.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/weaponizable-file-protection-teams",
-      "quote": "Enhanced security protection in Microsoft Teams automatically blocks messages containing potentially weaponizable file types in chats and channels.\nOnce enabled, all users in the tenant will have file protection applied to their Teams messages.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 51,
-      "where": "Scope; Governance controls",
-      "type": "applicability",
-      "claim": "Custom blocking requires FileTypeCheck Enabled.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmessagingconfiguration",
-      "quote": "This setting applies only when FileTypeCheck is set to Enabled. This setting applies only when FileTypeCustomizationSetting is set to CustomBlockList.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 52,
-      "where": "Scope",
-      "type": "default",
-      "claim": "FileTypeCheck has a documented default of Enabled.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmessagingconfiguration",
-      "quote": "-FileTypeCheck\nDefault value: Enabled",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 53,
-      "where": "Scope; Governance controls",
-      "type": "role",
-      "claim": "Teams Administrator can manage messaging using the Teams admin center and associated PowerShell controls.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/using-admin-roles",
-      "quote": "Everything in the Microsoft Teams admin center and associated PowerShell controls, including:\n- Manage messaging, including messaging policies.\n- Manage all org-wide settings, including federation, teams upgrade, and teams client settings.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 54,
-      "where": "controls[0].ui; controls[1].ui; Governance controls",
-      "type": "absence",
-      "claim": "No Teams admin center path for customising or resetting the extension list is documented as of November 2026.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Teams Weaponizable File Protection customize blocked extensions Teams admin center custom list reset MicrosoftRecommendedBlockList. Opened feature and cmdlet pages; the former documents only the protection switch and the latter documents list operations in PowerShell.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 55,
-      "where": "controls[0].api",
-      "type": "command",
-      "claim": "Set-CsTeamsMessagingConfiguration -FileTypeCustomizationSetting CustomBlockList -FileTypeBlockList <string[]> configures the tenant's custom list.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmessagingconfiguration",
-      "quote": "CustomBlockList: Blocks the file types you specify in the FileTypeBlockList parameter instead of the Microsoft-recommended list.\n-FileTypeBlockList\nPossible Values:\n- Array of String",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 56,
-      "where": "controls[1].api; controls[1].note; Governance controls",
-      "type": "command",
-      "claim": "Set-CsTeamsMessagingConfiguration -FileTypeCustomizationSetting MicrosoftRecommendedBlockList returns to the recommended list.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmessagingconfiguration",
-      "quote": "MicrosoftRecommendedBlockList: Blocks the file types on the Microsoft-recommended list. This keeps the existing behavior.\nDefault value: MicrosoftRecommendedBlockList\nThis setting will clear when FileTypeCustomizationSetting is set to MicrosoftRecommendedBlockList.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 57,
-      "where": "controls[2].ui",
+      "n": 35,
+      "where": "controls[1].ui",
       "type": "admin-path",
-      "claim": "Teams admin center > Messaging settings > Messaging safety > Scan messages for file types that are not allowed switches the existing protection.",
+      "claim": "Reset to default for the blocked list is under Teams admin center > Messaging > Messaging settings > Messaging safety.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/weaponizable-file-protection-teams",
-      "quote": "In the left navigation, select Messaging settings.\nScroll down to Messaging safety settings.\nTurn on the setting: Scan messages for file types that are not allowed.",
+      "quote": "You can select Reset to default to reset the configuration to the default list at any time to resume receiving automatic updates.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 58,
-      "where": "controls[2].api",
+      "n": 36,
+      "where": "controls[1].api; Governance guidance: After rollout",
       "type": "command",
-      "claim": "Set-CsTeamsMessagingConfiguration -FileTypeCheck Enabled|Disabled -Identity Global switches tenant protection using the Teams module.",
+      "claim": "Set-CsTeamsMessagingConfiguration -FileTypeCustomizationSetting MicrosoftRecommendedBlockList selects the recommended list.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/weaponizable-file-protection-teams",
-      "quote": "You can also configure file protection using PowerShell with the Teams module:\nSet-CsTeamsMessagingConfiguration -FileTypeCheck \"Enabled\" -Identity Global",
-      "severity": "minor",
-      "fix": "Add to controls[2].note: 'The feature page demonstrates -Identity Global; the cmdlet reference's Identity description instead says using Identity also requires Tenant, although Tenant is not listed in its syntax.' The reference at https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmessagingconfiguration allows Enabled and Disabled."
-    },
-    {
-      "n": 59,
-      "where": "front matter: defaultState; summary; Why it matters; rationale: risk",
-      "type": "default",
-      "claim": "The new custom-list control is admin-opt-in: without an administrator customising it, existing recommended-list behaviour continues.",
-      "status": "supported",
-      "source": "Message Center post MC1509801",
-      "quote": "No action is required. Organizations with Weaponizable File Protection enabled will continue using the Microsoft-recommended list by default.",
+      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmessagingconfiguration",
+      "quote": "MicrosoftRecommendedBlockList: Blocks the file types on the Microsoft-recommended list. This keeps the existing behavior.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 60,
-      "where": "Open questions",
-      "type": "behaviour",
-      "claim": "TeamsAdminAction records Teams administrators updating, adding or deleting Teams settings or configurations through PowerShell, Admin Center or API.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/audit-log-activities#teams-activities",
-      "quote": "Teams Admin Action | TeamsAdminAction | Logged when a Teams admin performs actions like updating, adding, or deleting Teams related settings or configurations using admin tools like PowerShell, Admin Center, API, etc.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 61,
-      "where": "Open questions",
-      "type": "behaviour",
-      "claim": "The Security detections report in the Teams admin center includes weaponizable file detections.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/teams-analytics-and-reports/security-detections-report",
-      "quote": "The report includes detections generated by Teams security protections, such as impersonation, malicious URL, and weaponizable file detections.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 62,
-      "where": "Open questions",
-      "type": "behaviour",
-      "claim": "The Security detections report supports CSV export.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/teams-analytics-and-reports/security-detections-report",
-      "quote": "This report provides a centralized view of security detections across Teams, enabling you to review potentially malicious conversations, investigate detection details, and export the results to a CSV file for further analysis.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 63,
-      "where": "Governance controls",
-      "type": "record",
-      "claim": "Microsoft's notice mentions screenshots of a customise view.",
-      "status": "supported",
-      "source": "Message Center post MC1509801",
-      "quote": "Screenshot 1 Customize file type view:\nScreenshot 2 Customize file type add view:",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 64,
+      "n": 37,
       "where": "controls[1].note",
       "type": "default",
-      "claim": "MicrosoftRecommendedBlockList is the documented default value of FileTypeCustomizationSetting.",
+      "claim": "MicrosoftRecommendedBlockList is the default value of FileTypeCustomizationSetting.",
       "status": "supported",
       "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmessagingconfiguration",
-      "quote": "-FileTypeCustomizationSetting\nDefault value: MicrosoftRecommendedBlockList",
+      "quote": "Default value: | MicrosoftRecommendedBlockList",
       "severity": null,
       "fix": null
     },
     {
-      "n": 65,
+      "n": 38,
       "where": "controls[1].note; Governance guidance: After rollout; Governance controls",
       "type": "behaviour",
       "claim": "Setting MicrosoftRecommendedBlockList clears FileTypeBlockList.",
@@ -740,21 +443,120 @@
       "fix": null
     },
     {
-      "n": 66,
-      "where": "Risk assessment: Data exposure; Scope",
-      "type": "applicability",
-      "claim": "Weaponizable File Protection covers Teams chats and channels.",
+      "n": 39,
+      "where": "controls[2].ui",
+      "type": "admin-path",
+      "claim": "The protection toggle is at Teams admin center > Messaging > Messaging settings > Messaging safety > Weaponizable file protection.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/weaponizable-file-protection-teams",
-      "quote": "Enhanced security protection in Microsoft Teams automatically blocks messages containing potentially weaponizable file types in chats and channels.",
+      "quote": "In the left navigation, go to Messaging > Messaging settings. Under Messaging safety, turn the Weaponizable file protection toggle Off or On.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 67,
+      "n": 40,
+      "where": "controls[2].api",
+      "type": "command",
+      "claim": "Set-CsTeamsMessagingConfiguration with FileTypeCheck Enabled or Disabled and Identity Global turns the protection on or off.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/weaponizable-file-protection-teams",
+      "quote": "Set-CsTeamsMessagingConfiguration -FileTypeCheck \"Disabled\" -Identity Global\nSet-CsTeamsMessagingConfiguration -FileTypeCheck \"Enabled\" -Identity Global",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 41,
+      "where": "controls[2].note",
+      "type": "behaviour",
+      "claim": "FileTypeCheck is the existing on/off switch rather than the selector of blocked extensions.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmessagingconfiguration",
+      "quote": "This setting enables weaponizable file detection in Teams messages in the tenant.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 42,
+      "where": "controls[2].note",
+      "type": "behaviour",
+      "claim": "The reference says Identity also requires Tenant, unlike the feature page's Identity Global examples.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmessagingconfiguration",
+      "quote": "If you do choose to use the Identity parameter you must also include the Tenant parameter.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 43,
+      "where": "controls[2].note",
+      "type": "absence",
+      "claim": "The cmdlet reference's syntax does not list a Tenant parameter.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Tenant in the complete Set-CsTeamsMessagingConfiguration reference and syntax at learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmessagingconfiguration; Tenant occurs in the Identity prose but not the syntax or parameter list.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 44,
+      "where": "controls[3]; Risk assessment: Change & support",
+      "type": "absence",
+      "claim": "No per-user or per-group blocked-extension list is documented on the admin UI or automation surface.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: weaponizable FileTypeBlockList user policy; site:learn.microsoft.com/powershell/module/microsoftteams FileTypeBlockList per user group policy. Read weaponizable-file-protection-teams, Set-CsTeamsMessagingConfiguration and Set-CsTeamsFilesPolicy; no scoped extension list.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 45,
+      "where": "controls[].scope; controls[3].note; Scope; Governance controls",
+      "type": "applicability",
+      "claim": "The extension-list setting belongs to the single tenant-wide global messaging configuration.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmessagingconfiguration",
+      "quote": "Because each tenant is limited to a single, global collection of messaging settings there is no need include this parameter when calling the cmdlet.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 46,
+      "where": "Scope",
+      "type": "applicability",
+      "claim": "When enabled, file protection applies to all users in the tenant.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/weaponizable-file-protection-teams",
+      "quote": "Weaponizable file protection is turned on by default, and all users in the organization have file protection applied to their Teams messages.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 47,
+      "where": "Scope; Risk assessment: Data exposure",
+      "type": "applicability",
+      "claim": "Weaponizable File Protection affects Teams chats and channels.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/weaponizable-file-protection-teams",
+      "quote": "Enhanced security protection in Microsoft Teams automatically blocks messages that contain potentially weaponizable file types in chats and channels.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 48,
+      "where": "Scope",
+      "type": "default",
+      "claim": "FileTypeCheck defaults to Enabled.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/weaponizable-file-protection-teams",
+      "quote": "Weaponizable file protection is turned on by default",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 49,
       "where": "Governance controls",
       "type": "applicability",
-      "claim": "FileTypeBlockList applies only when FileTypeCustomizationSetting is CustomBlockList.",
+      "claim": "FileTypeBlockList takes effect only when FileTypeCustomizationSetting is CustomBlockList.",
       "status": "supported",
       "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmessagingconfiguration",
       "quote": "This setting applies only when FileTypeCustomizationSetting is set to CustomBlockList.",
@@ -762,26 +564,213 @@
       "fix": null
     },
     {
-      "n": 68,
+      "n": 50,
+      "where": "Risk assessment: Security & identity",
+      "type": "behaviour",
+      "claim": "FileTypeBlockList must contain at least one string when CustomBlockList is used.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmessagingconfiguration",
+      "quote": "When this setting is set to CustomBlockList, FileTypeBlockList must contain at least one string.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 51,
       "where": "Scope; Governance controls",
       "type": "role",
-      "claim": "Teams Administrator can manage all org-wide settings using the Teams admin center and associated PowerShell controls.",
+      "claim": "Teams Administrator can manage messaging and all org-wide settings using the Teams admin center and associated PowerShell controls.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/using-admin-roles",
-      "quote": "Everything in the Microsoft Teams admin center and associated PowerShell controls, including:\n- Manage all org-wide settings, including federation, teams upgrade, and teams client settings.",
+      "quote": "Everything in the Microsoft Teams admin center and associated PowerShell controls, including:\n- Manage messaging, including messaging policies.\n- Manage all org-wide settings, including federation, teams upgrade, and teams client settings.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 52,
+      "where": "front matter: licensing.model",
+      "type": "licensing",
+      "claim": "The licensing model is included in the Teams licence the product already requires, with no feature-specific entitlement asserted.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/user-access",
+      "quote": "Except for joining Teams meetings anonymously, each user in your organization must have a Teams license before they can use Teams.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 53,
+      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
+      "type": "licensing",
+      "claim": "Teams users need a Teams licence except when joining meetings anonymously.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/user-access",
+      "quote": "Except for joining Teams meetings anonymously, each user in your organization must have a Teams license before they can use Teams.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 54,
+      "where": "Cost and licensing",
+      "type": "absence",
+      "claim": "The Weaponizable File Protection Learn page names no licence.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: licence and license in the complete weaponizable-file-protection-teams page; read its feature, configuration and customisation sections. No licence requirement is named.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 55,
+      "where": "Cost and licensing",
+      "type": "absence",
+      "claim": "The feature page lists no separate prerequisites.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: prerequisites in the complete weaponizable-file-protection-teams page. No prerequisites section or separate prerequisites list appears; the requirement to turn protection on before customising is separately reported in the briefing.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 56,
+      "where": "Cost and licensing",
+      "type": "record",
+      "claim": "Neither the roadmap record nor MC1509801 mentions a charge.",
+      "status": "supported",
+      "source": "Message Center post MC1509801",
+      "quote": "Searched: charge, cost, pricing and licensing in the full supplied roadmap record and MC1509801 notice. Neither contains a price, charge or licensing statement.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 57,
+      "where": "front matter: licensing.notes; Cost and licensing; Open questions; rationale: cost",
+      "type": "absence",
+      "claim": "No licensing requirement specific to customising Weaponizable File Protection is published.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Teams weaponizable file protection license requirements; weaponizable file protection license pricing. Read weaponizable-file-protection-teams, user-access and teams-add-on-licensing/microsoft-teams-add-on-licensing; no customisation-specific licence is named.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 58,
+      "where": "Cost and licensing; rationale: cost",
+      "type": "absence",
+      "claim": "No feature-specific meter is documented.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: weaponizable file protection meter budget cap; weaponizable file protection license pricing. Read weaponizable-file-protection-teams, user-access and the Teams add-on licensing page; no meter for this feature was documented.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 59,
+      "where": "Cost and licensing",
+      "type": "absence",
+      "claim": "No spending cap is documented for this feature.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: weaponizable file protection meter budget cap. Read weaponizable-file-protection-teams, Set-CsTeamsMessagingConfiguration and the Teams add-on licensing page; no spending cap for this feature was documented.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 60,
+      "where": "Cost and licensing",
+      "type": "absence",
+      "claim": "No budget control is documented for this feature.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: weaponizable file protection meter budget cap. Read weaponizable-file-protection-teams, Set-CsTeamsMessagingConfiguration and the Teams add-on licensing page; no feature-specific budget control was documented.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 61,
+      "where": "Risk assessment: Data exposure; Governance guidance: Before rollout",
+      "type": "applicability",
+      "claim": "When any participating organisation has protection enabled, messages with blocked file extensions are blocked for all participants.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/weaponizable-file-protection-teams",
+      "quote": "If any organization in the conversation has weaponizable file protection enabled, the protection applies to everyone. Messages that contain blocked file extensions are blocked for all when any participating organization has the feature enabled.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 62,
+      "where": "Risk assessment: Data exposure; Open questions",
+      "type": "absence",
+      "claim": "Learn does not specify which organisation's list decides blocking when external participants use different lists.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: weaponizable external custom list; Teams Weaponizable File Protection custom block list external organization list. Read the feature page's External collaboration and customisation sections; neither defines precedence between different organisations' lists.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 63,
+      "where": "Why it matters; Risk assessment: Data exposure",
+      "type": "behaviour",
+      "claim": "A custom list replaces the recommended list for this protection, so removed or subsequently recommended extensions require administrator additions or a reset to be blocked by it.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmessagingconfiguration",
+      "quote": "CustomBlockList: Blocks the file types you specify in the FileTypeBlockList parameter instead of the Microsoft-recommended list.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 64,
+      "where": "Open questions",
+      "type": "behaviour",
+      "claim": "TeamsAdminAction records administrator additions, updates or deletions of Teams settings through PowerShell, Admin Center or API.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/audit-log-activities#teams-activities",
+      "quote": "Teams Admin Action | TeamsAdminAction | Logged when a Teams admin performs actions like updating, adding, or deleting Teams related settings or configurations using admin tools like PowerShell, Admin Center, API, etc.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 65,
+      "where": "Open questions",
+      "type": "behaviour",
+      "claim": "The Security detections report is available in the Teams admin center.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/teams-analytics-and-reports/security-detections-report",
+      "quote": "The Security detections report in the Microsoft Teams admin center helps you investigate security detections generated for Teams communications in your organization.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 66,
+      "where": "Open questions",
+      "type": "behaviour",
+      "claim": "The Security detections report includes weaponizable file detections.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/teams-analytics-and-reports/security-detections-report",
+      "quote": "The report includes detections generated by Teams security protections, such as impersonation, malicious URL, and weaponizable file detections.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 67,
+      "where": "Open questions",
+      "type": "behaviour",
+      "claim": "The Security detections report supports CSV export.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/teams-analytics-and-reports/security-detections-report",
+      "quote": "This report provides a centralized view of security detections across Teams, enabling you to review potentially malicious conversations, investigate detection details, and export the results to a CSV file for further analysis.",
       "severity": null,
       "fix": null
     }
   ],
   "precheck": {
-    "at": "2026-11-30T10:32:05.005Z",
+    "at": "2026-12-04T02:13:19.764Z",
     "summary": {
       "links": 8,
-      "unreachable": 5,
-      "uiPaths": 1,
-      "uiPathsWithMissingWords": 1,
+      "unreachable": 0,
+      "uiPaths": 3,
+      "uiPathsWithMissingWords": 0,
       "apiCalls": 3,
-      "apiCallsNotOnPage": 3,
+      "apiCallsNotOnPage": 0,
       "roadmapDrift": 0
     },
     "linkChecks": [
@@ -792,13 +781,13 @@
       },
       {
         "url": "https://learn.microsoft.com/microsoftteams/weaponizable-file-protection-teams",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmessagingconfiguration",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/microsoftteams/using-admin-roles",
@@ -807,18 +796,18 @@
       },
       {
         "url": "https://learn.microsoft.com/microsoftteams/teams-analytics-and-reports/security-detections-report",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/purview/audit-log-activities#teams-activities",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/microsoftteams/user-access",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://www.microsoft.com/microsoft-365/roadmap?id=571298",
@@ -829,47 +818,72 @@
     "controlChecks": [
       {
         "index": 0,
+        "side": "ui",
+        "governs": "Which file extensions are blocked (custom list)",
+        "docs": "https://learn.microsoft.com/microsoftteams/weaponizable-file-protection-teams",
+        "reachable": true,
+        "segments": [
+          "Messaging",
+          "Messaging settings",
+          "Messaging safety",
+          "file extensions list"
+        ],
+        "missing": []
+      },
+      {
+        "index": 0,
         "side": "api",
         "governs": "Which file extensions are blocked (custom list)",
         "docs": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmessagingconfiguration",
-        "reachable": false,
+        "reachable": true,
         "token": "Set-CsTeamsMessagingConfiguration",
-        "found": false
+        "found": true
+      },
+      {
+        "index": 1,
+        "side": "ui",
+        "governs": "Return to the Microsoft-recommended list and its updates",
+        "docs": "https://learn.microsoft.com/microsoftteams/weaponizable-file-protection-teams",
+        "reachable": true,
+        "segments": [
+          "Messaging",
+          "Messaging settings",
+          "Messaging safety",
+          "Reset to default"
+        ],
+        "missing": []
       },
       {
         "index": 1,
         "side": "api",
         "governs": "Return to the Microsoft-recommended list and its updates",
         "docs": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmessagingconfiguration",
-        "reachable": false,
+        "reachable": true,
         "token": "Set-CsTeamsMessagingConfiguration",
-        "found": false
+        "found": true
       },
       {
         "index": 2,
         "side": "ui",
         "governs": "Whether Weaponizable File Protection is on",
         "docs": "https://learn.microsoft.com/microsoftteams/weaponizable-file-protection-teams",
-        "reachable": false,
+        "reachable": true,
         "segments": [
+          "Messaging",
           "Messaging settings",
           "Messaging safety",
-          "Scan messages for file types that are not allowed"
+          "Weaponizable file protection"
         ],
-        "missing": [
-          "Messaging settings",
-          "Messaging safety",
-          "Scan messages for file types that are not allowed"
-        ]
+        "missing": []
       },
       {
         "index": 2,
         "side": "api",
         "governs": "Whether Weaponizable File Protection is on",
         "docs": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmessagingconfiguration",
-        "reachable": false,
+        "reachable": true,
         "token": "Set-CsTeamsMessagingConfiguration",
-        "found": false
+        "found": true
       }
     ],
     "roadmapDrift": []
@@ -903,6 +917,12 @@
       "date": "2026-11-30",
       "status": "held",
       "version": 1,
+      "model": "gpt-6.1-sol"
+    },
+    {
+      "date": "2026-11-30",
+      "status": "verified-with-gaps",
+      "version": 2,
       "model": "gpt-6.1-sol"
     }
   ]

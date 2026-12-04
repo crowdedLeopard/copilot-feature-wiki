@@ -145,15 +145,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 85 statements not yet confirmed"
   - date: "2026-12-02"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 78 statements not yet confirmed"
+  - date: "2026-12-04"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 79 statements not yet confirmed"
 version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-02"
+  date: "2026-12-04"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 78
-  confirmed: 78
+  claims: 79
+  confirmed: 79
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -253,8 +255,8 @@ cost: Low. Microsoft's service description ties Edit with Copilot to the Microso
 impact: Medium. PowerPoint desktop users who hold a Microsoft 365 Copilot licence notice it when they open Copilot; brand managers and SharePoint administrators have set-up work.
 -->
 
-<!-- verifier-findings (2026-12-02, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-04, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] front matter: defaultState; Why it matters / default: Editing with Copilot in PowerPoint is on by default. | Found: It can be accessed by opening Copilot Chat using the Copilot icon at the bottom-right corner of the screen. It is on by default in the prompt box. | Fix: Keep defaultState as on. Add https://support.microsoft.com/topic/008f17aa-8e5f-4cda-ba6c-0588000bdad7, titled 'Edit with Copilot in PowerPoint', to sources and cite it for the default in Why it matters. | Source: https://support.microsoft.com/topic/008f17aa-8e5f-4cda-ba6c-0588000bdad7
+- [supported, minor] front matter: defaultState; Why it matters / default: Editing with Copilot in PowerPoint is on by default. | Found: It can be accessed by opening Copilot Chat using the Copilot icon at the bottom-right corner of the screen. It is on by default in the prompt box. | Fix: Keep defaultState as on. Add https://support.microsoft.com/en-us/topic/edit-with-copilot-in-powerpoint-008f17aa-8e5f-4cda-ba6c-0588000bdad7, titled 'Edit with Copilot in PowerPoint', to sources and cite it for the default in Why it matters. | Source: https://support.microsoft.com/en-us/topic/edit-with-copilot-in-powerpoint-008f17aa-8e5f-4cda-ba6c-0588000bdad7
 -->

@@ -126,10 +126,12 @@ changes:
     note: "Corrected reconciliation advice: Cost Management shows operational credit usage, not an invoice, and financial totals are reconciled against the monthly billing record, not usage dashboards."
   - date: "2026-12-03"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 80 statements confirmed"
+  - date: "2026-12-04"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 80 statements not yet confirmed"
 version: 3
 verification:
-  status: "verified"
-  date: "2026-12-03"
+  status: "verified-with-gaps"
+  date: "2026-12-04"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
@@ -237,4 +239,10 @@ The figures are not the bill. Microsoft says the dashboard's credit information 
 risk: Medium. It is on by default for managers whose team meets the minimum team size, Insights Analysts with global partition access and Global Administrators, and shows team-level Copilot Credit spend; Manager settings and the exclusion list govern who sees what.
 cost: Low. Microsoft has not published a separate licence specific to the dashboard. Cowork and Work IQ API usage is billed in Copilot Credits. The cost the sources show for the dashboard is admin time deciding who sees the data.
 impact: Medium. Managers, Insights analysts and Global Administrators get a new dashboard; Microsoft's page says consumption insights are currently available only to those roles.
+-->
+
+<!-- verifier-findings (2026-12-04, verified-with-gaps; checked by gpt-6.1-sol)
+The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
+- [supported, minor] controls[2].note; Governance controls / role: The settings page names AI Administrator as the role for controlling Viva Insights web-app access. | Found: Enable or disable the Viva Insights web app ... Applies to: AI Administrator | Fix: Keep the AI Administrator role, but add: 'The settings page names AI Administrator; the VFAM feature table lists Global admin for Viva Insights web app (https://learn.microsoft.com/viva/feature-access-management#viva-features-management).' | Source: https://learn.microsoft.com/viva/insights/advanced/admin/manage-settings-copilot-dashboard
 -->

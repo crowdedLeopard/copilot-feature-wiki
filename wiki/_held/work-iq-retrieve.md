@@ -9,7 +9,7 @@ status: "in-development"
 releasePhase: ["General Availability","Preview"]
 clouds: ["Worldwide (Standard Multi-Tenant)"]
 platforms: ["Developer"]
-targetDate: "November CY2026"
+targetDate: "January CY2027"
 previewDate: "October CY2026"
 risk: "medium"
 cost: "variable"
@@ -55,11 +55,14 @@ sources:
   - title: "Update spendingPolicy"
     url: "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/cost-management/spendingpolicy-update"
     kind: "learn"
+  - title: "spendingPolicyServiceSetting resource type"
+    url: "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/cost-management/resources/spendingpolicyservicesetting"
+    kind: "learn"
   - title: "Understand costs for Business Applications in Work IQ"
     url: "https://learn.microsoft.com/power-platform/admin/business-applications-work-iq/understand-costs"
     kind: "learn"
 videos: []
-related: ["work-iq","mcp","copilot-credits","work-iq-agent-policy-governance","work-iq-granular-mcp-policies"]
+related: ["work-iq","mcp","copilot-credits","spending-policies","knowledge-grounding"]
 controls:
   - governs: "Whether Work IQ MCP tools, including retrieve, are allowed in the tenant"
     scope: "tenant"
@@ -73,17 +76,17 @@ controls:
     scope: "tenant"
     ui:
       surface: "Microsoft 365 admin center"
-      path: "Copilot > Cost Management > Configuration > + Add spending policy"
+      path: "Copilot > Cost Management > Configuration > + Add spending policy > Policy scope > Identity > Select agents and services > Set limits and alerts"
       docs: "https://learn.microsoft.com/copilot/implement/usage-based-billing-manage-copilot-credits"
     api:
       kind: "graph"
-      call: "PATCH https://graph.microsoft.com/beta/copilot/costManagement/spendingPolicies/{id} with periodLimit, perUserLimit or billingMethods in the body and an If-Match ETag header"
+      call: "PATCH https://graph.microsoft.com/beta/copilot/costManagement/spendingPolicies/{id}"
       docs: "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/cost-management/spendingpolicy-update"
-    note: "Beta API; the permission is CopilotCostManagement-Policy.ReadWrite.All. Work IQ API is the service to include in the policy per the retrieve page."
+    note: "Beta API; permission CopilotCostManagement-Policy.ReadWrite.All. Work IQ API is the service to include, per the retrieve page. The request body sets periodLimit or perUserLimit; If-Match supplies the policy ETag."
 confidence: "medium"
 created: "2026-11-18"
-updated: "2026-11-18"
-roadmapModified: "2026-10-13T23:01:05"
+updated: "2026-12-04"
+roadmapModified: "2026-12-04T00:17:04"
 changes:
   - date: "2026-11-18"
     note: "First briefing for this item, based on Microsoft Learn's documentation of the Work IQ MCP retrieve tool (public preview) and the usage-based billing pages."
@@ -95,19 +98,23 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 66 statements not yet confirmed"
   - date: "2026-11-28"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 76 statements not yet confirmed"
-version: 1
+  - date: "2026-12-04"
+    note: "Target date updated to January CY2027 from the record; corrected the spending-policy admin path, Graph call and workIQ service-category note; removed two checklist items that had no control row."
+  - date: "2026-12-04"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 71 statements contradicted, 0 unconfirmed; taken offline until corrected"
+version: 2
 verification:
-  status: "verified-with-gaps"
-  date: "2026-11-28"
-  version: 1
+  status: "held"
+  date: "2026-12-04"
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 76
-  confirmed: 74
+  claims: 71
+  confirmed: 70
   unconfirmed: 0
-  contradicted: 2
-  attempts: 0
-  hash: "e88f1629ded0817321ceba8b81f6f885"
+  contradicted: 1
+  attempts: 1
+  hash: "407bdc716b6922fc3375092bbec458fc"
 ---
 
 ## What's changing
@@ -116,7 +123,7 @@ The roadmap item "Work IQ: Retrieve" says it will "enable agents to retrieve rel
 
 According to Microsoft Learn, `retrieve` searches Microsoft 365 data and connected enterprise sources that the signed-in user can access, and returns grounding Markdown with inline citations plus metadata for each cited source. It does not produce a final answer: that is the job of the separate `ask` tool. The default `grounding` strategy searches Microsoft 365 indexed content (SharePoint, OneDrive, Teams, Outlook); the `copilot` strategy also reaches connected enterprise sources available to Copilot. A request can limit its sources with a `capabilities` allow list (People, Meetings, OneDriveAndSharePoint, Email, TeamsMessages, GraphConnectors). Dataverse and Power BI are described as roadmap sources, not supported ones.
 
-The tool is called by an MCP client connected to `https://workiq.svc.cloud.microsoft/mcp`. Microsoft Learn marks `retrieve` as public preview. The roadmap record lists the phases General Availability and Preview, status In development, a preview date of October CY2026 and a target date of November CY2026 (targets, not commitments), for the Worldwide (Standard Multi-Tenant) cloud and the Developer platform.
+The tool is called by an MCP client connected to `https://workiq.svc.cloud.microsoft/mcp`. Microsoft Learn marks `retrieve` as public preview. The roadmap record lists the phases General Availability and Preview, status In development, a preview date of October CY2026 and a target date of January CY2027 (targets, not commitments), for the Worldwide (Standard Multi-Tenant) cloud and the Developer platform.
 
 ## Why it matters
 
@@ -168,7 +175,6 @@ Microsoft's billing page says Work IQ consumption through a custom integration a
 - Check which spending policies already include Work IQ API, and whether **Auto-apply new services** is on for them, so that developers' calls are not covered by a policy you did not intend.
 - Set a monthly policy limit and, if wanted, a per-user limit on the policy that covers the people building agents. Learn says users who reach their limit lose access to agents and services until credits reset.
 - Review oversharing in the SharePoint sites and mailboxes that the pilot users can reach, because retrieval returns whatever the user can access.
-- Decide who may grant the delegated `WorkIQAgent.Ask` permission for client apps.
 
 ### At rollout
 
@@ -178,7 +184,6 @@ Microsoft's billing page says Work IQ consumption through a custom integration a
 
 ### After rollout
 
-- Review consumption in the Cost management dashboard in the Microsoft 365 admin center, where Work IQ API usage is listed among the supported services.
 - Re-read the Learn pages for the retrieve tool when the roadmap status changes from In development, since the preview documentation may change.
 
 ## Governance controls
@@ -189,13 +194,13 @@ Microsoft's billing page says Work IQ consumption through a custom integration a
 <thead><tr><th>Control</th><th>Admin UI</th><th>API and automation</th></tr></thead>
 <tbody>
 <tr><td data-label="Control"><strong>Whether Work IQ MCP tools, including retrieve, are allowed in the tenant</strong><br><small>Tenant</small><br><small class="controls__note">The Policy tab shows 'when it's available'. Tenant-level only; changes can take up to 24 hours to apply.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Agents › Tools › Work IQ MCP › Policy <a href="https://learn.microsoft.com/microsoft-365/copilot/extensibility/work-iq/mcp/policy-governance-mcp" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
-<tr><td data-label="Control"><strong>Who can consume Copilot Credits for Work IQ API, and the monthly limits</strong><br><small>Tenant</small><br><small class="controls__note">Beta API; the permission is CopilotCostManagement-Policy.ReadWrite.All. Work IQ API is the service to include in the policy per the retrieve page.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Copilot › Cost Management › Configuration › + Add spending policy <a href="https://learn.microsoft.com/copilot/implement/usage-based-billing-manage-copilot-credits" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>Microsoft Graph</strong><br><code>PATCH https://graph.microsoft.com/beta/copilot/costManagement/spendingPolicies/{id} with periodLimit, perUserLimit or billingMethods in the body and an If-Match ETag header</code> <a href="https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/cost-management/spendingpolicy-update" rel="noopener" class="controls__docs">Learn</a></td></tr>
+<tr><td data-label="Control"><strong>Who can consume Copilot Credits for Work IQ API, and the monthly limits</strong><br><small>Tenant</small><br><small class="controls__note">Beta API; permission CopilotCostManagement-Policy.ReadWrite.All. Work IQ API is the service to include, per the retrieve page. The request body sets periodLimit or perUserLimit; If-Match supplies the policy ETag.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Copilot › Cost Management › Configuration › + Add spending policy › Policy scope › Identity › Select agents and services › Set limits and alerts <a href="https://learn.microsoft.com/copilot/implement/usage-based-billing-manage-copilot-credits" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>Microsoft Graph</strong><br><code>PATCH https://graph.microsoft.com/beta/copilot/costManagement/spendingPolicies/{id}</code> <a href="https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/cost-management/spendingpolicy-update" rel="noopener" class="controls__docs">Learn</a></td></tr>
 </tbody>
 </table>
 
 The Work IQ MCP policy is described as tenant-level in the initial release; per-user, per-app, per-agent or scenario-specific templates are not part of that control surface. Microsoft Learn documents no API for reading or changing this policy at the time of writing (November 2026), so it is a UI-only control as far as Microsoft's pages show.
 
-Spending policies decide who can consume credits for Work IQ API and within what limits. The retrieve page says calling users must be assigned to a spending policy that includes Work IQ API. The Graph API row is the Copilot Cost Management API, which is in beta; Microsoft's page says it is not supported for production applications. This briefing found no page saying that API's service settings expose Work IQ API specifically.
+Spending policies decide who can consume credits for Work IQ API and within what limits. The retrieve page says calling users must be assigned to a spending policy that includes Work IQ API. The Graph API row is the Copilot Cost Management API, which is in beta; Microsoft's page says it is not supported for production applications. The API documents a governed-service category named workIQ; multiple billable services can share a category ([spendingPolicyServiceSetting resource type](https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/cost-management/resources/spendingpolicyservicesetting)).
 
 Source scoping with `capabilities` and the choice of `grounding` or `copilot` strategy are set by the calling application in each request. They are not admin settings, so do not treat them as enforcement.
 
@@ -212,12 +217,8 @@ cost: Variable. Work IQ API usage consumes Copilot Credits through usage-based b
 impact: Low. The tool is called by developers' agents and apps through the Work IQ MCP endpoint; admins and the people building agents notice first, and end users only through agents that use it.
 -->
 
-<!-- verifier-findings (2026-11-28, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-04, held; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[1].ui; Governance controls / admin-path: Copilot > Cost Management > Configuration > + Add spending policy reaches the Work IQ API spending-policy configuration workflow. | Found: go to **Copilot > Cost Management**. ... Select the **Configuration** tab and then select **+ Add spending policy**. ... choose **Identity** as the scope ... Select agents and services ... Set limits and alerts | Fix: Replace controls[1].ui.path and the rendered route with 'Copilot > Cost Management > Configuration > + Add spending policy > Policy scope > Identity > Select agents and services > Set limits and alerts'. Keep the note that the policy must include Work IQ API. The current route stops early in the correct workflow. | Source: https://learn.microsoft.com/copilot/implement/usage-based-billing-manage-copilot-credits
-- [supported, minor] controls[1].api; Governance controls / command: PATCH https://graph.microsoft.com/beta/copilot/costManagement/spendingPolicies/{id} updates periodLimit, perUserLimit or billingMethods with an If-Match ETag header. | Found: PATCH /copilot/costManagement/spendingPolicies/{id} ... `If-Match` | The ETag of the spending policy. Required. ... The following properties can be updated: `displayName`, `periodLimit`, `perUserLimit`, and `billingMethods`. | Fix: Set controls[1].api.call and the rendered call to 'PATCH https://graph.microsoft.com/beta/copilot/costManagement/spendingPolicies/{id}'. Add to the row note: 'The request body sets periodLimit or perUserLimit to change spending limits; If-Match supplies the policy ETag.' Leave billingMethods and complete billingInstrument requirements to the linked reference. | Source: https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/cost-management/spendingpolicy-update
-- [supported, minor] Governance controls: second prose paragraph / absence: No checked page explicitly maps the API's service settings to the individual Work IQ API billable service. | Found: Searched: spendingPolicyServiceSetting workIQ Work IQ API serviceSettings governed service category. Read spendingpolicyservicesetting: serviceId is a category such as workIQ; multiple billable services can share it. No individual Work IQ API mapping is stated. | Fix: Replace 'This briefing found no page saying that API's service settings expose Work IQ API specifically.' with 'The API documents a governed-service category named workIQ; multiple billable services can share a category.' Cite https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/cost-management/resources/spendingpolicyservicesetting. Do not equate the category with an individual billable service.
-- [contradicted, minor] Governance guidance: Before rollout, consent bullet / consistency: The checklist's consent-governance control appears in the controls table. | Found: Decide who may grant the delegated `WorkIQAgent.Ask` permission for client apps. ... Table controls: Whether Work IQ MCP tools ... are allowed in the tenant; Who can consume Copilot Credits ... and the monthly limits. | Fix: Remove the Before rollout bullet 'Decide who may grant the delegated `WorkIQAgent.Ask` permission for client apps.' It has no corresponding controls-table row. Keep the documented permission prerequisite and Security & identity discussion unchanged.
-- [contradicted, minor] Governance guidance: After rollout, consumption bullet / consistency: The checklist's consumption-monitoring control appears in the controls table. | Found: Review consumption in the Cost management dashboard in the Microsoft 365 admin center ... Table controls: Work IQ MCP policy; spending-policy creation and update. Neither row gives the consumption dashboard. | Fix: Remove the After rollout bullet 'Review consumption in the Cost management dashboard in the Microsoft 365 admin center, where Work IQ API usage is listed among the supported services.' The monitoring control has no corresponding table row; do not add a row as part of this correction.
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [contradicted, blocker] controls[1].api; controls[1].governs; Governance controls table / command: PATCH https://graph.microsoft.com/beta/copilot/costManagement/spendingPolicies/{id} configures both who can consume credits for Work IQ API and the monthly limits, as the row describes. | Found: In the request body, supply only the values for the properties to update. The following properties can be updated: `displayName`, `periodLimit`, `perUserLimit`, and `billingMethods`. | Fix: Keep the PATCH call, but narrow controls[1].governs and the matching rendered table label to 'Monthly Copilot Credit limits for a spending policy covering Work IQ API'. Add to that row's note: 'This operation updates limits on an existing policy; it does not change policy membership or enable Work IQ API.' The update reference documents periodLimit and perUserLimit, not membership or service access: https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/cost-management/spendingpolicy-update. | Source: https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/cost-management/spendingpolicy-update
 -->

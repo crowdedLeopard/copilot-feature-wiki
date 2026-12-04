@@ -144,10 +144,12 @@ changes:
     note: "Corrected the shared-mailbox licensing sentence: licences are required when increasing the archive mailbox size, not for archiving as such, and might be required for advanced features."
   - date: "2026-11-30"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 76 statements not yet confirmed"
+  - date: "2026-12-04"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 76 statements not yet confirmed"
 version: 4
 verification:
   status: "verified-with-gaps"
-  date: "2026-11-30"
+  date: "2026-12-04"
   version: 4
   model: "gpt-6.1-sol"
   engine: "copilot"
@@ -262,10 +264,10 @@ cost: Low. S/MIME is listed for every plan in the Exchange Online service descri
 impact: Medium. Noticed by people who work from shared or delegated mailboxes in organisations that use S/MIME, such as help desks and executive assistants.
 -->
 
-<!-- verifier-findings (2026-11-30, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-04, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] What's changing; title; summary; Risk assessment; Governance guidance / record: Microsoft plans to let users encrypt S/MIME messages from shared and delegated mailboxes. | Found: Users will be able to sign, encrypt, decrypt, and reply to S/MIME-protected messages while working from shared and delegated mailboxes. | Fix: After the roadmap description, add: 'The general About shared mailboxes page still says email sent from a shared mailbox cannot be encrypted; this briefing reports the roadmap's planned extension, not current availability.' Cite https://learn.microsoft.com/microsoft-365/admin/email/about-shared-mailboxes.
-- [supported, minor] What's changing / date: The Outlook release notes record S/MIME signing and encryption support on 28 February 2025. | Found: February 28, 2025 ... S/MIME (Secure/Multipurpose Internet Mail extensions) signing and encryption is now supported. | Fix: Add to the release-note sentence: 'The Security and compliance in new Outlook page still labels S/MIME encryption "Coming soon", unlike these release notes.' Cite https://learn.microsoft.com/microsoft-365-apps/outlook/security/security-compliance#encrypt-messages. | Source: https://learn.microsoft.com/officeupdates/release-notes-outlook-new
+- [supported, minor] What's changing; title; summary; Governance guidance / record: Microsoft plans S/MIME encryption from shared and delegated mailboxes in new Outlook for Windows. | Found: Users will be able to sign, encrypt, decrypt, and reply to S/MIME-protected messages while working from shared and delegated mailboxes. | Fix: After the roadmap description, add: 'The general About shared mailboxes page still says email sent from a shared mailbox cannot be encrypted; this briefing reports the roadmap's planned extension, not current availability.' Cite https://learn.microsoft.com/microsoft-365/admin/email/about-shared-mailboxes.
+- [supported, minor] What's changing / date: The new Outlook release notes record S/MIME signing and encryption support on 28 February 2025. | Found: February 28, 2025 ... S/MIME (Secure/Multipurpose Internet Mail extensions) signing and encryption is now supported. | Fix: Add to the release-note sentence: 'The Security and compliance in new Outlook page still labels S/MIME encryption "Coming soon", unlike these release notes.' Cite https://learn.microsoft.com/microsoft-365-apps/outlook/security/security-compliance#encrypt-messages. | Source: https://learn.microsoft.com/officeupdates/release-notes-outlook-new
 - [supported, minor] Governance controls / applicability: Set-OwaMailboxPolicy's SMimeEnabled parameter is functional only in Exchange Server 2010 and is not an Exchange Online control. | Found: This parameter is functional only in Exchange Server 2010. | Fix: Append: 'The Map classic Outlook policies to new Outlook page recommends SMimeEnabled, but the cmdlet reference says it is functional only in Exchange Server 2010.' Retain the reference-based warning and cite https://learn.microsoft.com/microsoft-365-apps/outlook/manage/map-classic-outlook-policies-to-new-outlook. | Source: https://learn.microsoft.com/powershell/module/exchangepowershell/set-owamailboxpolicy?view=exchange-ps
 -->

@@ -10,7 +10,7 @@ releasePhase: ["General Availability","Preview"]
 clouds: ["Worldwide (Standard Multi-Tenant)"]
 platforms: ["Web"]
 targetDate: "January CY2027"
-previewDate: "November CY2026"
+previewDate: "December CY2026"
 risk: "medium"
 cost: "variable"
 impact: "low"
@@ -18,7 +18,7 @@ defaultState: "unknown"
 action: "review"
 licensing:
   model: "consumption"
-  notes: "Microsoft says Work IQ API access is independent of Microsoft 365 Copilot licensing and available through usage-based billing in Copilot Credits. The Listen page says it uses existing Work IQ credit consumption rates and gives no credit figure."
+  notes: "Microsoft says Work IQ API access is independent of Microsoft 365 Copilot licensing and available through usage-based billing in Copilot Credits. The Listen page says it uses existing Work IQ credit consumption rates; Microsoft publishes the Work IQ Tool API rate as 0.1 Copilot Credits per API call."
 audiences: ["m365-admin","security","finops","service-owner"]
 tags: ["work-iq","mcp","agents","triggers","copilot-credits","usage-based-billing"]
 sources:
@@ -55,11 +55,14 @@ sources:
   - title: "June 2026 announcements"
     url: "https://learn.microsoft.com/partner-center/announcements/2026-june"
     kind: "learn"
+  - title: "Microsoft Work IQ general availability: release details and features (June 16, 2026)"
+    url: "https://www.microsoft.com/en-us/licensing/news/work-iq-general-availability"
+    kind: "docs"
   - title: "Microsoft 365 Roadmap: Work IQ: Listen"
     url: "https://www.microsoft.com/microsoft-365/roadmap?id=570867"
     kind: "roadmap"
 videos: []
-related: ["work-iq","work-iq-agent-policy-governance","autonomous-agents","copilot-credits","work-iq-retrieve"]
+related: ["work-iq","work-iq-retrieve","autonomous-agents","copilot-credits"]
 controls:
   - governs: "Whether the Work IQ MCP server, which Listen runs through, is available"
     scope: "tenant"
@@ -95,8 +98,8 @@ controls:
     note: "The Listen page says Listen must be turned on for the tenant during the preview and to contact the Listen team."
 confidence: "medium"
 created: "2026-11-21"
-updated: "2026-11-21"
-roadmapModified: "2026-11-20T23:20:27"
+updated: "2026-12-04"
+roadmapModified: "2026-12-04T00:17:04"
 changes:
   - date: "2026-11-21"
     note: "New briefing: roadmap item for Work IQ Listen, with the public-preview guide's event catalogue, Copilot Credit billing and the Work IQ MCP controls."
@@ -108,24 +111,28 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 116 statements not yet confirmed"
   - date: "2026-11-28"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 125 statements not yet confirmed"
-version: 2
+  - date: "2026-12-04"
+    note: "Added Microsoft's published Work IQ Tool API rate (0.1 Copilot Credits per call), narrowed the pricing open question, simplified a billing checklist step, and set the preview date to December CY2026 as the roadmap now gives it."
+  - date: "2026-12-04"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 114 statements confirmed"
+version: 3
 verification:
-  status: "verified-with-gaps"
-  date: "2026-11-28"
-  version: 2
+  status: "verified"
+  date: "2026-12-04"
+  version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 125
-  confirmed: 124
+  claims: 114
+  confirmed: 114
   unconfirmed: 0
-  contradicted: 1
+  contradicted: 0
   attempts: 0
-  hash: "e65bd59f10431443c77f5a248ee2b664"
+  hash: "6e7635ae56e9ee76e001c0150faf1b0b"
 ---
 
 ## What's changing
 
-Work IQ Listen is planned to let agents listen for supported Work IQ events and respond as relevant changes occur. The roadmap item gives the status as In development, a preview date of November CY2026 and a target of January CY2027, for Worldwide (Standard Multi-Tenant) on Web, with General Availability and Preview as release phases. These dates are Microsoft's targets.
+Work IQ Listen is planned to let agents listen for supported Work IQ events and respond as relevant changes occur. The roadmap item gives the status as In development, a preview date of December CY2026 and a target of January CY2027, for Worldwide (Standard Multi-Tenant) on Web, with General Availability and Preview as release phases. These dates are Microsoft's targets.
 
 Microsoft Learn already documents Listen as a public preview: third-party agents and apps subscribe to workplace events instead of polling a mailbox or calendar. Listen uses a 'doorbell' model. When an event matches, it calls the developer's registered HTTPS endpoint with identifiers and an opaque event reference, and the agent then fetches the event through the Work IQ MCP server with the user's delegated token. The roadmap status (In development) and the Learn page (public preview, must be enabled for the tenant) are reported as each gives them. The Learn page describes the preview; schemas, tool names and payload fields can change before general availability.
 
@@ -166,13 +173,13 @@ Microsoft has not stated what happens on arrival at general availability; the Le
 
 **Licence.** The Work IQ overview states that Work IQ API access is independent of Microsoft 365 Copilot licensing and available through usage-based billing. Microsoft's June 2026 partner announcement adds that there is no separate Work IQ API subscription, SKU or per-user licence. The Listen page lists no licence among its requirements.
 
-**Meter.** Copilot Credits. The Listen page says Listen uses existing Work IQ credit consumption rates: creating a subscription is subject to the Work IQ Tool API rate, notifications that wake the agent are not charged during the preview, and fetching events and related content is charged as standard Work IQ tool calls. Preview pricing can change before general availability. Work IQ API usage consumes Copilot Credits shared with other eligible services.
+**Meter.** Copilot Credits. The Listen page says Listen uses existing Work IQ credit consumption rates: creating a subscription is subject to the Work IQ Tool API rate, notifications that wake the agent are not charged during the preview, and fetching events and related content is charged as standard Work IQ tool calls. Microsoft publishes the Work IQ Tool API rate as 0.1 Copilot Credits per API call. Preview pricing can change before general availability. Work IQ API usage consumes Copilot Credits shared with other eligible services.
 
 **Where it is managed.** The Copilot Credits overview names Work IQ API among the services whose consumption and spending admins manage under Copilot > Cost management in the Microsoft admin center; the controls table gives the path and the Graph call for spending policies. Enabling Work IQ needs a usage-based billing plan with an Azure subscription and resource group.
 
 **Indirect costs.** The developer builds a callback receiver, a worker, an approval experience, a state store and, as recommended, a durable queue; that is engineering and hosting cost for whoever builds the agent.
 
-**Not yet published.** The Listen and Work IQ overview pages give no credit figure for the Work IQ Tool API rate; the overview points to the Work IQ licensing page for details. Whether notifications stay uncharged after the preview is Not yet published.
+**Not yet published.** Whether notifications stay uncharged after the preview is Not yet published.
 
 ## Scope
 
@@ -192,7 +199,7 @@ Microsoft has not stated what happens on arrival at general availability; the Le
 
 - Ask developers and vendors which of the seven event scenarios they want, which users they would subscribe and where their HTTPS callback is hosted.
 - Review whether the Work IQ MCP server is available and whether the Work IQ MCP tenant policy is on, using the first two rows of the controls table, because Listen is reached only through that server.
-- Confirm the usage-based billing plan and Azure subscription that Work IQ needs, and agree who watches Copilot Credit consumption in Cost management.
+- Agree who watches Copilot Credit consumption in Cost management.
 - Require each developer to state the delegated Work IQ permissions their app registration needs, since the guide calls for admin and user consent.
 
 ### At rollout
@@ -230,7 +237,7 @@ The spending policy call is a Microsoft Graph /beta/ call and supports delegated
 ## Open questions
 
 - Will Listen be on or off by default for tenants at general availability, and will administrators get a tenant setting for it? Watch the Listen page and Message center.
-- What credit rate applies to the Work IQ Tool API calls Listen uses, and will notifications stay uncharged after the preview? Watch the Work IQ licensing page.
+- Will notifications stay uncharged after the preview? Watch the Listen page.
 - How are subscriptions cancelled, and can an administrator see or remove the subscriptions in a tenant? Watch the Listen page.
 - What are the challenge response format and callback authentication contract? The guide says to confirm them with the Listen team.
 
@@ -238,11 +245,4 @@ The spending policy call is a Microsoft Graph /beta/ call and supports delegated
 risk: Medium. Listen wakes a developer's HTTPS endpoint on mail, chat, file and meeting conditions, and the agent then reads that user's context through Work IQ. The guide lists the approval step before visible actions among components the developer builds.
 cost: Variable. The meter is Copilot Credits: Listen uses existing Work IQ rates, and fetching events and related content is charged as standard Work IQ tool calls. Notifications are not charged during the preview.
 impact: Low. In the documented preview, the people who notice are developers and admins setting it up; each subscription covers one user's own events.
--->
-
-<!-- verifier-findings (2026-11-28, verified-with-gaps; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] front matter: licensing.notes; Cost and licensing: Not yet published; Open questions / absence: The Listen and Work IQ overview pages give no numerical Work IQ Tool API credit rate. | Found: Searched: Work IQ Tool API Copilot Credits licensing credit consumption rate Listen. Read Listen and Work IQ overview: no figure there. Read Microsoft Work IQ GA licensing announcement: Work IQ Tool API is 0.1 Copilot Credits per API call. | Fix: The narrow omission claim is true, but the 'Not yet published' heading and open question obscure a published rate. Remove the first sentence of the Not yet published paragraph, including its overview-link clause, while preserving the sentence about notification pricing after preview. After the subscription-rate sentence in Meter, add 'Microsoft publishes the Work IQ Tool API rate as 0.1 Copilot Credits per API call.' Cite https://www.microsoft.com/en-us/licensing/news/work-iq-general-availability in sources. Replace the second Open questions bullet with 'Will notifications stay uncharged after the preview? Watch the Listen page.' Keep the preview-pricing caveat.
-- [contradicted, minor] Governance guidance: Before rollout, third bullet / consistency: The checklist asks administrators to confirm the prerequisite billing plan and Azure subscription, but no controls row represents that prerequisite plan's control. | Found: Confirm the usage-based billing plan and Azure subscription that Work IQ needs ... Controls rows cover MCP availability, MCP tenant policy, Copilot Credit spending and consumption, and the absent Listen tenant switch. | Fix: Replace the third Before rollout bullet with 'Agree who watches Copilot Credit consumption in Cost management.' Keep the billing-plan prerequisite in Cost and licensing; do not add a controls row.
 -->

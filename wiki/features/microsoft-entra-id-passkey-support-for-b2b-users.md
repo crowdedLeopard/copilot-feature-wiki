@@ -67,13 +67,13 @@ controls:
     scope: "tenant"
     ui:
       surface: "Microsoft Entra admin center"
-      path: "Entra ID > Authentication methods > Registration campaign > Edit > State > Enabled > Authentication method > Passkey"
+      path: "Entra ID > Authentication methods > Registration campaign > Edit > State > Enabled > Authentication method > Passkey > users or groups to include or exclude"
       docs: "https://learn.microsoft.com/entra/identity/authentication/how-to-mfa-registration-campaign"
     api:
       kind: "graph"
       call: "PATCH /v1.0/policies/authenticationmethodspolicy"
       docs: "https://learn.microsoft.com/entra/identity/authentication/how-to-mfa-registration-campaign"
-    note: "The request body carries only the updated registrationEnforcement section. Select included or excluded users and groups on this page. Learn currently says guests are not nudged in a passkey campaign."
+    note: "The request body carries only the updated registrationEnforcement section. Learn says eligible internal guest users can be nudged to register passkeys; external users are not nudged in the resource tenant."
   - governs: "Which authentication methods a custom authentication strength permits"
     scope: "tenant"
     ui:
@@ -87,7 +87,7 @@ controls:
     note: "The request body sets allowedCombinations to [\"fido2\"]. Creates a custom strength only; a Conditional Access policy must apply it. Applies to external users who authenticate with Microsoft Entra ID."
 confidence: "medium"
 created: "2026-11-21"
-updated: "2026-11-21"
+updated: "2026-12-04"
 roadmapModified: "2026-10-01T23:00:07"
 changes:
   - date: "2026-11-21"
@@ -102,19 +102,23 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 66 statements not yet confirmed"
   - date: "2026-12-03"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 3 of 66 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 2
+  - date: "2026-12-04"
+    note: "Correction: Learn now documents passkey registration and campaign nudges for internal guest users but not external users; campaign path extended to targeting; two checklist items without table rows removed."
+  - date: "2026-12-04"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 67 statements not yet confirmed"
+version: 3
 verification:
-  status: "held"
-  date: "2026-12-03"
-  version: 2
+  status: "verified-with-gaps"
+  date: "2026-12-04"
+  version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 66
-  confirmed: 63
+  claims: 67
+  confirmed: 67
   unconfirmed: 0
-  contradicted: 3
-  attempts: 1
-  hash: "c1df8cd90c632788820a798a4d485ab3"
+  contradicted: 0
+  attempts: 0
+  hash: "d5c1bed3c3da6405a72d4a86a795c734"
 ---
 
 ## What's changing
@@ -125,7 +129,7 @@ The roadmap item states the change is on by default: B2B users already in scope 
 
 The roadmap record lists the item as In development, with a General Availability target of October CY2026, for Worldwide (Standard Multi-Tenant) and GCC. That target month has passed at the time of writing (21 November 2026) and the status has not changed, so treat the timing as unconfirmed.
 
-Learn does not yet describe this feature as available. The passkey (FIDO2) page still lists, under known issues, that registration of passkey credentials "isn't supported for internal or external guest users, including B2B collaboration users in the resource tenant". The registration campaign page says guests are not nudged in a passkey campaign because passkey support for guest users isn't currently available. Both describe today's behaviour, which this change would alter.
+Learn now documents passkey (FIDO2) registration as supported for internal guest users, but not for external users in the resource tenant. The roadmap still lists the broader change covering both populations as In development. The registration campaign page says internal guest users can be nudged if included in the campaign, enabled for Passkey (FIDO2) in the Authentication methods policy, and otherwise eligible. External users are not nudged to register a passkey in the resource tenant because that support is not currently available.
 
 ## Why it matters
 
@@ -144,7 +148,7 @@ The controls the roadmap points to already exist for members: the Authentication
 - A Conditional Access authentication strength can require passkeys. Learn says authentication strength policies currently apply only to external users who authenticate with Microsoft Entra ID; for other guest types, use the MFA grant control.
 
 **Autonomy & actions**
-- No autonomous behaviour is described. A registration campaign nudges users when they perform an interactive sign-in with MFA, so a passkey campaign that targets guests would start prompting them once guest support ships.
+- No autonomous behaviour is described. A registration campaign nudges users when they perform an interactive sign-in with MFA. Learn says eligible internal guest users can be nudged to register passkeys; external users are not nudged in the resource tenant.
 
 **Change & support**
 - Expect guest questions about registering in your tenant rather than their home tenant, and about which device or passkey provider to use.
@@ -173,10 +177,10 @@ The indirect costs are admin time to review targeting and policies, partner comm
 ## Governance guidance
 
 ### Before rollout
-- Review who the Passkey (FIDO2) policy targets, including any "All users" target, since the roadmap says guests already in scope are enabled automatically (Entra ID > Security > Authentication methods > Policies).
+- Review who the Passkey (FIDO2) policy targets, including any "All users" target, since the roadmap says guests already in scope are enabled automatically (Entra ID > Security > Authentication methods > Policies > Passkey (FIDO2) > Enable and Target).
 - Check each passkey profile's attestation, passkey type and key restriction settings for the groups that contain guests, and decide whether guests should be allowed synced passkeys.
 - Check whether a passkey registration campaign targets guests, and exclude guest groups if you do not want them prompted.
-- Review which authentication strengths apply to guests and external users, and note that authentication strength currently applies only to external users who authenticate with Microsoft Entra ID.
+- Note that authentication strength currently applies only to external users who authenticate with Microsoft Entra ID.
 
 ### At rollout
 - Watch the Microsoft 365 Roadmap item and Message center for a rollout notice and any admin action Microsoft sets.
@@ -184,7 +188,6 @@ The indirect costs are admin time to review targeting and policies, partner comm
 - Pilot with a small guest group by targeting a passkey profile at it before widening.
 
 ### After rollout
-- Review guest sign-ins and registered authentication methods to see how many guests registered passkeys.
 - Adjust the Authentication methods policy, registration campaign or authentication strength where guest registration is higher or lower than intended.
 - Brief the helpdesk on how guests register and remove a passkey.
 
@@ -196,7 +199,7 @@ The indirect costs are admin time to review targeting and policies, partner comm
 <thead><tr><th>Control</th><th>Admin UI</th><th>API and automation</th></tr></thead>
 <tbody>
 <tr><td data-label="Control"><strong>Which users and groups can register and use passkeys (FIDO2), and under which passkey profile</strong><br><small>Tenant</small><br><small class="controls__note">Authentication Policy Administrator is the least privileged role for the Graph call.</small></td><td data-label="Admin UI"><strong>Microsoft Entra admin center</strong><br>Entra ID › Security › Authentication methods › Policies › Passkey (FIDO2) › Enable and Target › Add target › target › passkey profiles <a href="https://learn.microsoft.com/entra/identity/authentication/how-to-authentication-passkeys-fido2" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>Microsoft Graph</strong><br><code>PATCH /v1.0/policies/authenticationMethodsPolicy/authenticationMethodConfigurations/fido2</code> <a href="https://learn.microsoft.com/graph/api/fido2authenticationmethodconfiguration-update?view=graph-rest-1.0" rel="noopener" class="controls__docs">Learn</a></td></tr>
-<tr><td data-label="Control"><strong>Whether a registration campaign nudges users to register a passkey, and who is included or excluded</strong><br><small>Tenant</small><br><small class="controls__note">The request body carries only the updated registrationEnforcement section. Select included or excluded users and groups on this page. Learn currently says guests are not nudged in a passkey campaign.</small></td><td data-label="Admin UI"><strong>Microsoft Entra admin center</strong><br>Entra ID › Authentication methods › Registration campaign › Edit › State › Enabled › Authentication method › Passkey <a href="https://learn.microsoft.com/entra/identity/authentication/how-to-mfa-registration-campaign" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>Microsoft Graph</strong><br><code>PATCH /v1.0/policies/authenticationmethodspolicy</code> <a href="https://learn.microsoft.com/entra/identity/authentication/how-to-mfa-registration-campaign" rel="noopener" class="controls__docs">Learn</a></td></tr>
+<tr><td data-label="Control"><strong>Whether a registration campaign nudges users to register a passkey, and who is included or excluded</strong><br><small>Tenant</small><br><small class="controls__note">The request body carries only the updated registrationEnforcement section. Learn says eligible internal guest users can be nudged to register passkeys; external users are not nudged in the resource tenant.</small></td><td data-label="Admin UI"><strong>Microsoft Entra admin center</strong><br>Entra ID › Authentication methods › Registration campaign › Edit › State › Enabled › Authentication method › Passkey › users or groups to include or exclude <a href="https://learn.microsoft.com/entra/identity/authentication/how-to-mfa-registration-campaign" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>Microsoft Graph</strong><br><code>PATCH /v1.0/policies/authenticationmethodspolicy</code> <a href="https://learn.microsoft.com/entra/identity/authentication/how-to-mfa-registration-campaign" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Which authentication methods a custom authentication strength permits</strong><br><small>Tenant</small><br><small class="controls__note">The request body sets allowedCombinations to [&quot;fido2&quot;]. Creates a custom strength only; a Conditional Access policy must apply it. Applies to external users who authenticate with Microsoft Entra ID.</small></td><td data-label="Admin UI"><strong>Microsoft Entra admin center</strong><br>Entra ID › Authentication methods › Authentication strengths › New authentication strength › Passkeys (FIDO2) <a href="https://learn.microsoft.com/entra/identity/authentication/how-to-authentication-passkeys-fido2" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>Microsoft Graph</strong><br><code>POST /v1.0/policies/authenticationStrengthPolicies</code> <a href="https://learn.microsoft.com/graph/api/authenticationstrengthroot-post-policies?view=graph-rest-1.0" rel="noopener" class="controls__docs">Learn</a></td></tr>
 </tbody>
 </table>
@@ -210,7 +213,7 @@ A user in an excluded group of the Passkeys (FIDO2) policy is blocked from FIDO2
 ## Open questions
 
 - When will Microsoft roll this out, given the October CY2026 target has passed and the status is still In development? Watch the roadmap item and Message center.
-- Will guest registration appear on the passkey (FIDO2) and registration campaign Learn pages, replacing the current statements that guests are unsupported?
+- When will Learn document resource-tenant passkey registration for external users?
 - Will Microsoft issue a Message center notice for this on-by-default change, and what will it ask administrators to do?
 - Which passkey profile settings, such as attestation and synced passkeys, will apply to B2B users in the resource tenant?
 - How will a resource tenant passkey interact with cross-tenant MFA trust settings for external users from other Microsoft Entra tenants?
@@ -221,15 +224,8 @@ cost: Low. Learn says passkeys (FIDO2) need no extra licences in any Entra ID ed
 impact: Medium. Guest and external users in the resource tenant see new passkey prompts at My Security Info, during proof-up or in a registration campaign; members are not the target.
 -->
 
-<!-- verifier-findings (2026-12-03, held; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-04, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] What's changing: Learn availability paragraph; Open questions: guest registration / availability: Learn still says passkey registration is unsupported for internal guest users and does not yet describe guest support as available. | Found: Registration of passkey (FIDO2) credentials is supported for internal guest users. Registration isn't supported for external users in the resource tenant. | Fix: Replace the first two sentences of the Learn availability paragraph with: 'Learn now documents passkey (FIDO2) registration as supported for internal guest users, but not for external users in the resource tenant. The roadmap still lists the broader change covering both populations as In development.' Replace the Open questions bullet about replacing statements that guests are unsupported with: 'When will Learn document resource-tenant passkey registration for external users?' | Source: https://learn.microsoft.com/entra/identity/authentication/how-to-authentication-passkeys-fido2
-- [contradicted, blocker] controls[1].note; What's changing: campaign availability; Governance controls table / availability: Learn currently says guest users are not nudged by passkey campaigns because guest passkey support is unavailable. | Found: Internal guest users whose credentials are managed in the tenant can also be nudged to register a passkey (FIDO2). | Fix: Replace the guest-support sentence in controls[1].note and the rendered table with: 'Learn says eligible internal guest users can be nudged to register passkeys; external users are not nudged in the resource tenant.' Replace the final two sentences of the Learn availability paragraph with: 'The registration campaign page says internal guest users can be nudged if included in the campaign, enabled for Passkey (FIDO2) in the Authentication methods policy, and otherwise eligible. External users are not nudged to register a passkey in the resource tenant because that support is not currently available.' | Source: https://learn.microsoft.com/entra/identity/authentication/how-to-mfa-registration-campaign
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[0].api; Governance controls table / command: PATCH /v1.0/policies/authenticationMethodsPolicy/authenticationMethodConfigurations/fido2 updates passkey targeting and profiles. | Found: PATCH https://graph.microsoft.com/v1.0/policies/authenticationMethodsPolicy/authenticationMethodConfigurations/fido2 | Fix: Keep the call. Add to controls[0].note and the table note: 'The request body uses includeTargets and excludeTargets for targeting, includeTargets[].allowedPasskeyProfiles for profile assignment, and passkeyProfiles for profile configuration.' These properties are documented in the cited v1.0 reference and already appear in the prose. | Source: https://learn.microsoft.com/graph/api/fido2authenticationmethodconfiguration-update?view=graph-rest-1.0
-- [supported, minor] controls[1].ui; Governance controls table / admin-path: Entra ID > Authentication methods > Registration campaign > Edit > State > Enabled > Authentication method > Passkey reaches the passkey campaign controls. | Found: Browse to Entra ID > Authentication methods > Registration campaign, and select Edit. | Fix: Extend the path in front matter and the table to 'Entra ID > Authentication methods > Registration campaign > Edit > State > Enabled > Authentication method > Passkey > users or groups to include or exclude'. The cited page continues to targeting, which is part of this row's stated control. | Source: https://learn.microsoft.com/entra/identity/authentication/how-to-mfa-registration-campaign
-- [supported, minor] controls[1].api; controls[1].note; Governance controls table / command: PATCH /v1.0/policies/authenticationmethodspolicy configures the campaign using only the updated registrationEnforcement section. | Found: To update the policy, perform a PATCH on the authentication methods policy with only the updated registrationEnforcement section: PATCH https://graph.microsoft.com/v1.0/policies/authenticationmethodspolicy | Fix: Keep the call and registrationEnforcement note. Add: 'Within registrationEnforcement.authenticationMethodsRegistrationCampaign, state enables or disables the campaign, includeTargets[].targetedAuthenticationMethod is fido2 for passkeys, and includeTargets and excludeTargets set targeting.' These deciding properties are documented on the cited page. | Source: https://learn.microsoft.com/entra/identity/authentication/how-to-mfa-registration-campaign
-- [supported, minor] Governance guidance: Before rollout, first bullet / admin-path: Entra ID > Security > Authentication methods > Policies is the starting page for reviewing Passkey (FIDO2) targeting. | Found: Browse to Entra ID > Security > Authentication methods > Policies. | Fix: Replace the parenthetical path with 'Entra ID > Security > Authentication methods > Policies > Passkey (FIDO2) > Enable and Target' so it continues from the policy list to the targeting control. | Source: https://learn.microsoft.com/entra/identity/authentication/how-to-authentication-passkeys-fido2
-- [contradicted, minor] Governance guidance: Before rollout, fourth bullet; After rollout, first bullet / consistency: The checklist's requests to review applied authentication strengths, guest sign-ins and registered methods are represented in the controls table. | Found: Review which authentication strengths apply to guests and external users. Review guest sign-ins and registered authentication methods. The third row creates an authentication strength, not a Conditional Access policy. | Fix: Remove 'Review which authentication strengths apply to guests and external users, and' from the Before rollout bullet, retaining the documented applicability note. Remove the After rollout bullet 'Review guest sign-ins and registered authentication methods to see how many guests registered passkeys.' These checklist controls have no corresponding table rows; do not add rows as part of this correction.
+- [supported, minor] controls[0].api / command: PATCH /v1.0/policies/authenticationMethodsPolicy/authenticationMethodConfigurations/fido2 updates passkey targeting and profiles. | Found: PATCH https://graph.microsoft.com/v1.0/policies/authenticationMethodsPolicy/authenticationMethodConfigurations/fido2 | Fix: Append to controls[0].note and the corresponding rendered row: 'The request body uses includeTargets and excludeTargets for targeting, includeTargets[].allowedPasskeyProfiles for profile assignment, and passkeyProfiles for profile configuration.' These properties are already correctly described in the Governance controls prose. | Source: https://learn.microsoft.com/graph/api/fido2authenticationmethodconfiguration-update?view=graph-rest-1.0
 -->

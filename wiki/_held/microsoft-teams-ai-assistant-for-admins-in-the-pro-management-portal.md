@@ -55,7 +55,7 @@ controls:
     note: "Microsoft Learn documents no such setting at the time of writing (December 2026)."
 confidence: "high"
 created: "2026-12-03"
-updated: "2026-12-03"
+updated: "2026-12-04"
 roadmapModified: "2025-06-23T23:15:26"
 changes:
   - date: "2026-12-03"
@@ -66,19 +66,23 @@ changes:
     note: "Corrected who can create versus assign Pro portal roles, added that Administrative Unit-scoped Teams admin roles do not open the portal, extended the role assignment path to the Scope page and dropped the Entra role checklist step."
   - date: "2026-12-03"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 0 of 62 statements contradicted, 1 unconfirmed; taken offline until corrected"
-version: 2
+  - date: "2026-12-04"
+    note: "Corrected the licensing paragraph: removed the claim that tenants on Teams Rooms Basic alone can open the portal; Basic alone does not meet the assistant's prerequisite."
+  - date: "2026-12-04"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 61 statements contradicted, 0 unconfirmed; taken offline until corrected"
+version: 3
 verification:
   status: "held"
-  date: "2026-12-03"
-  version: 2
+  date: "2026-12-04"
+  version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 62
-  confirmed: 61
-  unconfirmed: 1
-  contradicted: 0
-  attempts: 2
-  hash: "1c54baf00a6724e70f25f914dcddf0dc"
+  claims: 61
+  confirmed: 60
+  unconfirmed: 0
+  contradicted: 1
+  attempts: 3
+  hash: "a7173493727fe54fdcb15067ba1c4bae"
 ---
 
 ## What's changing
@@ -114,7 +118,7 @@ The points to weigh are accuracy and feedback data. Microsoft warns that AI-gene
 
 ## Cost and licensing
 
-**Licence.** The roadmap item states the assistant "is available with Teams Rooms Pro and does not require a Microsoft 365 Copilot license". The [AI assistant page](https://learn.microsoft.com/microsoftteams/rooms/rooms-pro-aiassistant) lists "a valid Teams Pro license" as its prerequisite. The [Teams Rooms licences page](https://learn.microsoft.com/microsoftteams/rooms/rooms-licensing) shows Teams Rooms Basic also includes Pro Management Portal enrollment and inventory, so tenants on Basic alone see the portal but do not meet the assistant's prerequisite.
+**Licence.** The roadmap item states the assistant "is available with Teams Rooms Pro and does not require a Microsoft 365 Copilot license". The [AI assistant page](https://learn.microsoft.com/microsoftteams/rooms/rooms-pro-aiassistant) lists "a valid Teams Pro license" as its prerequisite. The [Teams Rooms licences page](https://learn.microsoft.com/microsoftteams/rooms/rooms-licensing) shows Teams Rooms Basic also includes Pro Management Portal enrollment and inventory, but Basic alone does not meet the assistant's prerequisite.
 
 **Meter.** Neither the roadmap item nor the Learn page describes a meter or usage charge for the assistant.
 
@@ -171,8 +175,8 @@ cost: None. The roadmap item states the assistant is available with Teams Rooms 
 impact: Low. Only administrators and technicians who use the Teams Rooms Pro Management portal see it; meeting room users notice nothing.
 -->
 
-<!-- verifier-findings (2026-12-03, held; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-04, held; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, blocker] Cost and licensing: Licence / licensing: Tenants with only Teams Rooms Basic licences can access the Pro Management portal. | Found: Searched: "Teams Rooms Basic" "portal" "access" "only". Opened rooms-licensing, enrolling-mtrp-managed-service and rooms-deploy. Basic device enrollment/inventory is listed, but no passage establishes Basic-only tenant access; deployment describes enabling the portal with a Pro licence. | Fix: Replace 'so tenants on Basic alone see the portal but do not meet the assistant's prerequisite' with 'but Basic alone does not meet the assistant's prerequisite'. The cited licensing table establishes Basic device enrollment and inventory, not Basic-only tenant access.
+- [contradicted, blocker] Governance controls: final sentence; Open questions: first bullet / absence: Microsoft Learn documents no setting for the feedback that assistant ratings send. | Found: | Teams Rooms | Yes | Yes | Yes | No | Allow users to submit feedback to Microsoft | Controls feedback entry points across applications. To configure these policy settings, you can use Cloud Policy service for Microsoft 365. | Fix: Remove 'and no setting for the feedback that ratings send' from Governance controls. Replace the first Open questions bullet with 'Will Microsoft add a tenant setting to turn the AI assistant off? Watch the AI assistant Learn page and Message center.' Add this sentence and its source: 'Microsoft lists Teams Rooms in-product feedback as covered by the Allow users to submit feedback to Microsoft policy, configurable through Cloud Policy service for Microsoft 365 (https://learn.microsoft.com/privacy/microsoft-365/feedback/feedback-manage).' | Source: https://learn.microsoft.com/privacy/microsoft-365/feedback/feedback-manage
 -->

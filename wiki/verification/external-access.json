@@ -1,0 +1,1137 @@
+{
+  "slug": "external-access",
+  "kind": "concept",
+  "roadmapId": null,
+  "title": "Teams external access: which outside organisations can your users chat, call and meet with?",
+  "status": "held",
+  "date": "2026-12-04",
+  "version": 1,
+  "model": "gpt-6.1-sol",
+  "engine": "copilot",
+  "attempts": 1,
+  "standard": "8d9ea11d6387",
+  "writerStandard": "09a7e0bf2292",
+  "verifierVerdict": "hold",
+  "notes": [],
+  "hold": {
+    "reason": "failed",
+    "since": "2026-12-04",
+    "reasons": [
+      "3 blocking findings (claims 60, 74, 76)"
+    ]
+  },
+  "counts": {
+    "claims": 78,
+    "confirmed": 74,
+    "unconfirmed": 0,
+    "contradicted": 4,
+    "blocker": 3,
+    "major": 0,
+    "minor": 6
+  },
+  "summary": "Hold: the policy-inspection command does not show group assignments, and the Defender blocking procedure omits a required setting. Most controls are supported, but the group-chat discussion also treats documented policy interactions as an unanswered question.",
+  "claims": [
+    {
+      "n": 1,
+      "where": "controls[0].ui; Governance controls table",
+      "type": "admin-path",
+      "claim": "Tenant federation settings are under Teams admin center > Users > External access > Teams and Skype for Business users in external organizations.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/trusted-organizations-external-meetings-chat",
+      "quote": "In the Teams admin center, go to Users > External access. Next to Teams and Skype for Business users in external organizations, choose Allow only specific external domains.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 2,
+      "where": "controls[0].api; Governance controls table",
+      "type": "command",
+      "claim": "Set-CsTenantFederationConfiguration -AllowFederatedUsers $false disables tenant federation.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-cstenantfederationconfiguration",
+      "quote": "If this property is set to False then users cannot communicate with users from other domains, regardless of the values assigned to the AllowedDomains and BlockedDomains properties or any ExternalAccessPolicy instances.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 3,
+      "where": "controls[1].ui; Governance controls table",
+      "type": "admin-path",
+      "claim": "The tenant allow-list path ends in Teams and Skype for Business users in external organizations > Allow only specific external domains > Add external domains.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/trusted-organizations-external-meetings-chat",
+      "quote": "Next to Teams and Skype for Business users in external organizations, choose Allow only specific external domains.\n3. Select Add external domains.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 4,
+      "where": "controls[1].api; Governance controls table",
+      "type": "command",
+      "claim": "Set-CsTenantFederationConfiguration -AllowedDomainsAsAList <List> sets the allowed domains.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-cstenantfederationconfiguration",
+      "quote": "Set-CsTenantFederationConfiguration -AllowedDomainsAsAList $list\n\nExample 7 shows how you can replace domains in the Allowed Domains using a List collection object.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 5,
+      "where": "controls[2].ui; Governance controls table",
+      "type": "admin-path",
+      "claim": "The tenant block-list path ends in Teams and Skype for Business users in external organizations > Block only specific external domains > Block external domains.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/trusted-organizations-external-meetings-chat",
+      "quote": "Next to Teams and Skype for Business users in external organizations, choose Block only specific external domains.\n3. Select Block external domains.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 6,
+      "where": "controls[2].api; Governance controls table",
+      "type": "command",
+      "claim": "Set-CsTenantFederationConfiguration -BlockedDomains <List> sets blocked domains.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-cstenantfederationconfiguration",
+      "quote": "Set-CsTenantFederationConfiguration -BlockedDomains $list",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 7,
+      "where": "controls[3].ui; Governance controls table",
+      "type": "absence",
+      "claim": "Microsoft does not document an admin UI for BlockAllSubdomains.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Teams BlockAllSubdomains admin center setting subdomains; \"BlockAllSubdomains\" \"Teams\". Read trusted-organizations-external-meetings-chat and Set-CsTenantFederationConfiguration; both direct this setting to PowerShell, not a UI.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 8,
+      "where": "controls[3].api; controls[3].note; Governance controls table",
+      "type": "command",
+      "claim": "Set-CsTenantFederationConfiguration -BlockAllSubdomains $True blocks subdomains, and Microsoft's admin guidance directs administrators to PowerShell.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-cstenantfederationconfiguration",
+      "quote": "Set-CsTenantFederationConfiguration -BlockAllSubdomains $True\n\nExample 11 shows how you can block all subdomains of domains in BlockedDomains list.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 9,
+      "where": "controls[4].ui; Governance controls table",
+      "type": "admin-path",
+      "claim": "Unmanaged-account communication is controlled under Users > External access > People in my organization can communicate with unmanaged Teams accounts.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/trusted-organizations-external-meetings-chat",
+      "quote": "In the Teams admin center, go to Users > External access.\n2. Turn on the People in my organization can communicate with unmanaged Teams accounts setting.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 10,
+      "where": "controls[4].api; Governance controls table",
+      "type": "command",
+      "claim": "Set-CsTenantFederationConfiguration -AllowTeamsConsumer $false prevents unmanaged Teams account communication.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-cstenantfederationconfiguration",
+      "quote": "-AllowTeamsConsumer\nAllows federation with people using Teams with an account that's not managed by an organization.\nType: Boolean",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 11,
+      "where": "controls[5].ui; Governance controls table",
+      "type": "admin-path",
+      "claim": "Users > External access > Policies > Add reaches the UI for configuring an external access policy.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/trusted-organizations-external-meetings-chat",
+      "quote": "Select the Policies tab.\n3. Select + Add.\n4. Enter in a name and description for your policy.\n5. Adjust the settings as you need.",
+      "severity": "minor",
+      "fix": "The path stops on the policy-creation page. Extend controls[5].ui.path and its rendered counterpart to 'Users > External access > Policies > Add > Manage external domains for this policy', the federation control named in the cited page's granular federation instructions."
+    },
+    {
+      "n": 12,
+      "where": "controls[5].api; Governance controls table",
+      "type": "command",
+      "claim": "Grant-CsExternalAccessPolicy -Identity <user> -PolicyName <policy name> assigns a policy to a user.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/grant-csexternalaccesspolicy",
+      "quote": "Grant-CsExternalAccessPolicy -Identity \"Ken Myer\" -PolicyName RedmondAccessPolicy\n\nExample 1 assigns the external access policy RedmondAccessPolicy to the user with the Active Directory display name Ken Myer.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 13,
+      "where": "controls[6].ui; Governance controls table",
+      "type": "admin-path",
+      "claim": "A policy's domain configuration is under Users > External access > Policies > policy > Manage external domains for this policy > Allow or block external domains.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/trusted-organizations-external-meetings-chat",
+      "quote": "Click to add a policy or modify an existing one.\n5. Turn on Manage external domains for this policy to allow federation in the policy.\n6. Select Allow or block external domains to configure how domains are managed in the policy.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 14,
+      "where": "controls[6].api; Governance controls table",
+      "type": "command",
+      "claim": "Set-CsExternalAccessPolicy -Identity <policy name> -CommunicationWithExternalOrgs <choice> selects policy domain-management behavior.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/trusted-organizations-external-meetings-chat",
+      "quote": "Set-CsExternalAccessPolicy -Identity ExampleWithAllowedSpecificDomains -CommunicationWithExternalOrgs \"AllowSpecificExternalDomains\" -AllowedExternalDomains @(\"contoso.com\", \"fabrikam.com\")",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 15,
+      "where": "controls[7].ui; Governance controls table",
+      "type": "admin-path",
+      "claim": "External users can be blocked at Users > External access > Block specific users from communicating with people in my organization > Block a user.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/trusted-organizations-external-meetings-chat",
+      "quote": "Turn Block specific users from communicating with people in my organization setting on.\n3. Add users to the blocklist by selecting the Block a user button.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 16,
+      "where": "controls[7].api; Governance controls table",
+      "type": "command",
+      "claim": "Set-CsTeamsExternalAccessConfiguration -Identity Global -BlockedUsers <List> sets the external-user block list.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsexternalaccessconfiguration",
+      "quote": "Set-CsTeamsExternalAccessConfiguration -Identity Global -BlockedUsers @(\"user1@malicious.com\", \"user2@malicious.com\")",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 17,
+      "where": "title; summary; Why it matters",
+      "type": "behaviour",
+      "claim": "External access lets users find, chat, call and arrange meetings with outside people.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/communicate-with-users-from-other-organizations",
+      "quote": "Set up external access if you need to find, call, chat, and set up meetings with people outside your organization who use Teams, Skype for Business Server, or Skype.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 18,
+      "where": "summary; What it is",
+      "type": "behaviour",
+      "claim": "External access covers people using Microsoft identities, including other Microsoft 365 organizations.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/trusted-organizations-external-meetings-chat",
+      "quote": "With the external access feature in Teams, you can allow users in your organization to chat and meet with people outside the organization who are using Microsoft as an identity provider.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 19,
+      "where": "What it is; controls[4].governs",
+      "type": "behaviour",
+      "claim": "External access includes chats and meetings with unmanaged Teams users such as Microsoft Teams (free).",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/trusted-organizations-external-meetings-chat",
+      "quote": "You can choose to enable or disable chats and meetings with external unmanaged Teams users (users not managed by an organization, such as Microsoft Teams (free)).",
+      "severity": "minor",
+      "fix": "After this description, add: 'Microsoft's overview on the same admin page lists unmanaged accounts as chat-only, while its dedicated unmanaged-account section describes chats and meetings.' This acknowledges the conflicting introductory list without discarding the cited detailed guidance."
+    },
+    {
+      "n": 20,
+      "where": "summary; What it is",
+      "type": "behaviour",
+      "claim": "External access is also called federation, as reflected in its PowerShell configuration.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-cstenantfederationconfiguration",
+      "quote": "In effect, the AllowFederatedUsers property serves as a master switch that globally enables or disables federation across the Tenant, overriding all other policy settings.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 21,
+      "where": "What it is",
+      "type": "behaviour",
+      "claim": "External access does not give outside people access to teams, sites or other Microsoft 365 resources.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/trusted-organizations-external-meetings-chat",
+      "quote": "People from outside your organization don't have access to your teams, sites, or other Microsoft 365 resources.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 22,
+      "where": "What it is",
+      "type": "behaviour",
+      "claim": "Guest access is a way to give outside people team and resource access.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/communicate-with-users-from-other-organizations",
+      "quote": "Use guest access to add a person from outside your organization to a team, where they can chat, call, meet, and collaborate on files.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 23,
+      "where": "What it is: Two layers that must both allow it",
+      "type": "applicability",
+      "claim": "Each external access option has an organization setting that applies tenant-wide.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/trusted-organizations-external-meetings-chat",
+      "quote": "Each external access option has both an organization setting and user policies. The organization settings apply to your entire organization.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 24,
+      "where": "What it is: Two layers that must both allow it; summary",
+      "type": "applicability",
+      "claim": "External access user policies determine which users can use the configured options.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/trusted-organizations-external-meetings-chat",
+      "quote": "User policies determine the users who can use the options you configured at the organization level.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 25,
+      "where": "What it is: Two layers that must both allow it; Why it matters",
+      "type": "default",
+      "claim": "Microsoft's Teams admin page says organization settings and user policies are on by default.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/trusted-organizations-external-meetings-chat",
+      "quote": "Both the organization settings and user policies are turned on by default.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 26,
+      "where": "What it is: Two layers that must both allow it",
+      "type": "behaviour",
+      "claim": "Both an organization setting and a user policy must allow external access for the user.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/trusted-organizations-external-meetings-chat",
+      "quote": "For a user to use external access, both the organization setting and a user policy must allow it.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 27,
+      "where": "What it is: Two layers that must both allow it; Governance controls",
+      "type": "behaviour",
+      "claim": "Organization external access settings can override user policies.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/trusted-organizations-external-meetings-chat",
+      "quote": "Your organization's external access settings can override external access policies.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 28,
+      "where": "controls[0].note; What it is: Two layers that must both allow it; Governance controls",
+      "type": "behaviour",
+      "claim": "AllowFederatedUsers False overrides domain lists and all external access policies.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-cstenantfederationconfiguration",
+      "quote": "If this property is set to False then users cannot communicate with users from other domains, regardless of the values assigned to the AllowedDomains and BlockedDomains properties or any ExternalAccessPolicy instances.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 29,
+      "where": "What it is: Choosing domains; What to check",
+      "type": "behaviour",
+      "claim": "Tenant domain settings offer allow all, allow only listed, block only listed and block all choices.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/trusted-organizations-external-meetings-chat",
+      "quote": "There are four scenarios for configuring trusted organizations:",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 30,
+      "where": "What it is: Choosing domains; Why it matters",
+      "type": "default",
+      "claim": "All external domains are allowed by default, subject to the other organization's allowing external access.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/trusted-organizations-external-meetings-chat",
+      "quote": "By default, all external domains are allowed.\nIn this scenario, your users can communicate with all external domains that are running Teams or Skype for Business so long as the other organization also enabled external access.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 31,
+      "where": "controls[1].note; What it is: Choosing domains",
+      "type": "behaviour",
+      "claim": "An allow list blocks domains not on that list.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/trusted-organizations-external-meetings-chat",
+      "quote": "If you specify allowed domains, all other domains are blocked.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 32,
+      "where": "What it is: Choosing domains",
+      "type": "behaviour",
+      "claim": "A block list allows domains not on that list.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/trusted-organizations-external-meetings-chat",
+      "quote": "If you specify blocked domains, all other domains are allowed",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 33,
+      "where": "What it is: Choosing domains; controls[6].governs",
+      "type": "applicability",
+      "claim": "Custom policies can inherit organization domain lists or use different lists for assigned users and groups.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/trusted-organizations-external-meetings-chat",
+      "quote": "Unlike organization settings that apply to everyone, these policies can either inherit the organization's domain list or define completely different domain lists for specific users and groups.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 34,
+      "where": "What it is: Choosing domains",
+      "type": "behaviour",
+      "claim": "The Global policy's domain-management choice always uses organization settings.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/trusted-organizations-external-meetings-chat",
+      "quote": "For the Global (Org-wide default) policy, CommunicationWithExternalOrgs can only be set to OrganizationDefault.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 35,
+      "where": "What it is: Trust is mutual",
+      "type": "behaviour",
+      "claim": "External organizations must also trust your organization and enable their users for external access.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/trusted-organizations-external-meetings-chat",
+      "quote": "The organizations that you trust must also trust your organization, and their users must be enabled for external access.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 36,
+      "where": "What it is: Trust is mutual",
+      "type": "behaviour",
+      "claim": "Without mutual trust and enabled external access, outside users cannot chat with your users.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/trusted-organizations-external-meetings-chat",
+      "quote": "If not, they can't chat with users in your organization and are considered anonymous when joining meetings hosted by your organization.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 37,
+      "where": "What it is: Trust is mutual; Why it matters",
+      "type": "applicability",
+      "claim": "Outside users without the required trust are anonymous meeting participants, whose admission is governed by anonymous access and lobby settings.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/trusted-organizations-external-meetings-chat",
+      "quote": "There are other settings in Teams—including guest access and anonymous access—that affect meetings with people outside your organization.\nThe meeting lobby can control how people outside your organization join meetings.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 38,
+      "where": "What it is: Trust is mutual; Cost and licensing",
+      "type": "default",
+      "claim": "External access with Teams trial-only tenants is blocked by default.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/trusted-organizations-external-meetings-chat",
+      "quote": "The default value for this setting is Blocked, but you can override it to Allowed",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 39,
+      "where": "Cost and licensing",
+      "type": "behaviour",
+      "claim": "Trial-only tenants have no purchased licenses.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/trusted-organizations-external-meetings-chat",
+      "quote": "Teams trial-only tenants (that don't have any purchased licenses)",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 40,
+      "where": "Cost and licensing",
+      "type": "command",
+      "claim": "ExternalAccessWithTrialTenants controls external access to trial-only tenants.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/trusted-organizations-external-meetings-chat",
+      "quote": "Set-CsTenantFederationConfiguration -ExternalAccessWithTrialTenants \"Blocked\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 41,
+      "where": "Cost and licensing",
+      "type": "licensing",
+      "claim": "Teams is licensed within qualifying Microsoft 365 offerings or as a standalone SKU.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/office365/servicedescriptions/teams-service-description",
+      "quote": "Microsoft Teams can be licensed as part of qualifying Microsoft 365 offerings or as a standalone SKU.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 42,
+      "where": "Cost and licensing",
+      "type": "absence",
+      "claim": "The Teams service description publishes no separate external access license, price or meter.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Teams external access licensing separate license cost meter; \"Teams external access\" \"licensing\" \"external access\". Read the full Teams service description and external-access admin page; no separate federation license, price or meter appears.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 43,
+      "where": "Cost and licensing",
+      "type": "licensing",
+      "claim": "Delegating Teams domain blocking to the Defender security portal requires Defender for Office 365 Plan 1 or Plan 2.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/trusted-organizations-external-meetings-chat",
+      "quote": "Prerequisites:\n- Microsoft Defender for Office 265 Plan 1 or Plan 2.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 44,
+      "where": "Cost and licensing; Governance controls",
+      "type": "availability",
+      "claim": "Microsoft's Teams admin page marks security-team management of blocked domains as public preview.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/trusted-organizations-external-meetings-chat",
+      "quote": "This feature is currently in Public Preview and corresponds to Message center post MC1133508.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 45,
+      "where": "Risks and limits: Blocking a domain; What to check",
+      "type": "behaviour",
+      "claim": "People from blocked domains can still join meetings anonymously if anonymous access is allowed.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/trusted-organizations-external-meetings-chat",
+      "quote": "People from blocked domains can still join meetings anonymously if anonymous access is allowed.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 46,
+      "where": "controls[2].note; Risks and limits: Subdomains",
+      "type": "default",
+      "claim": "Blocking a parent domain does not block subdomains by default.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/trusted-organizations-external-meetings-chat",
+      "quote": "By default, when you block domains, subdomains aren't blocked. For example, if you block contoso.com, marketing.contoso.com isn't blocked.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 47,
+      "where": "Risks and limits: Group chats",
+      "type": "default",
+      "claim": "EnableMutualFederationForChatParticipants defaults to False.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-cstenantfederationconfiguration",
+      "quote": "When set to False (the default value), only the initiator of the group chat and the user joining or being added are required to have a mutual federation relationship.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 48,
+      "where": "Risks and limits: Group chats",
+      "type": "behaviour",
+      "claim": "With mutual-federation enforcement False, the initiator and joining user need mutual federation, but other participants may be outside the joining user's permitted relationships.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-cstenantfederationconfiguration",
+      "quote": "Users in the tenant can join or be added to group chats that may include other external participants who are not permitted by the user’s own external access configuration, based on the initiating user’s settings.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 49,
+      "where": "Risks and limits: Group chats",
+      "type": "behaviour",
+      "claim": "When mutual-federation enforcement is True, participants losing required relationships are removed from active group chats.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-cstenantfederationconfiguration",
+      "quote": "Participants are automatically removed from existing active group chats when required relationships are no longer valid.\nThe user who initiated the chat is never removed from the group chat as a result of this setting.",
+      "severity": "minor",
+      "fix": "Replace the final sentence of this bullet with: 'When True, participants who lose a required mutual relationship are removed from active group chats, except that this setting never removes the chat initiator.' The exception is stated in the cited parameter reference."
+    },
+    {
+      "n": 50,
+      "where": "controls[6].note; Risks and limits: Policy domain lists",
+      "type": "applicability",
+      "claim": "Granular policy domain controls require AllowFederatedUsers True and do not work when it is False.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/trusted-organizations-external-meetings-chat",
+      "quote": "Before proceeding, verify that AllowFederatedUsers in TenantFederationConfiguration tenant settings is set to $True. When this setting is disabled ($False), the granular domain controls defined in your policies don't work.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 51,
+      "where": "controls[2].note; Risks and limits: Documented limits",
+      "type": "behaviour",
+      "claim": "The tenant block list supports up to 4,000 domains.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-cstenantfederationconfiguration",
+      "quote": "The BlockedDomains parameter can support up to 4,000 domains.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 52,
+      "where": "controls[6].note; Risks and limits: Documented limits",
+      "type": "behaviour",
+      "claim": "A policy allow or block list is limited to 100 domains.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/trusted-organizations-external-meetings-chat",
+      "quote": "When using AllowSpecificExternalDomains or BlockSpecificExternalDomains each policy is limited to a maximum of 100 domains per list (either allowed or blocked).",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 53,
+      "where": "controls[7].note; Risks and limits: Documented limits",
+      "type": "behaviour",
+      "claim": "The blocked external users list accepts up to 200 users.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/trusted-organizations-external-meetings-chat",
+      "quote": "A maximum of 200 users can be entered in this list.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 54,
+      "where": "Risks and limits: Two Microsoft pages disagree; Open questions: Global policy",
+      "type": "default",
+      "claim": "The Teams admin page describes user policies as on by default, while the Set-CsExternalAccessPolicy description says the Global policy does not allow federated communication by default.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csexternalaccesspolicy",
+      "quote": "For example, by default the global policy does not allow users to communicate with people who have accounts with a federated organization.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 55,
+      "where": "controls[4].note; Risks and limits: Cloud and Skype limits",
+      "type": "availability",
+      "claim": "Unmanaged Teams chats and meetings are unavailable in GCC, GCC High, DoD and private cloud environments.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/trusted-organizations-external-meetings-chat",
+      "quote": "Chats and meetings with external unmanaged Teams users isn't available in Microsoft 365 Government Community Cloud (GCC), GCC High, or DOD deployments, or in private cloud environments.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 56,
+      "where": "Risks and limits: Cloud and Skype limits",
+      "type": "date",
+      "claim": "Skype consumer interoperability with Teams stopped being supported on 5 May 2025.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/communicate-with-users-from-other-organizations",
+      "quote": "Starting May 5, 2025, Skype Consumer Interoperability with Teams is no longer supported and the associated policies have been deprecated.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 57,
+      "where": "Governance controls: role",
+      "type": "role",
+      "claim": "The Teams Administrator role can manage organization-wide Teams settings, including federation.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/admin/add-users/about-admin-roles",
+      "quote": "Assign the Teams Administrator role to users who need to access and manage the Teams admin center. A Teams Administrator can also:\n- Manage all org-wide settings, including federation, teams upgrade, and teams client settings",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 58,
+      "where": "Governance controls: interaction of settings",
+      "type": "behaviour",
+      "claim": "A custom policy's own domain-management setting takes precedence over organization domain settings for its users.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/trusted-organizations-external-meetings-chat",
+      "quote": "Custom policy assigned to user: The value for Allow or block external domains setting in the custom policy takes precedence over organization settings.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 59,
+      "where": "Governance controls: Defender delegation",
+      "type": "admin-path",
+      "claim": "Teams Administrators can enable Allow my security team to manage blocked domains under Users > External access.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/trusted-organizations-external-meetings-chat",
+      "quote": "In the left navigation, select Users > External Access.\n3. Turn on Allow my security team to manage blocked domains.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 60,
+      "where": "Governance controls: Defender delegation",
+      "type": "applicability",
+      "claim": "After delegation is enabled, Security Administrators can add Defender Teams blocks with only the stated external-domain mode prerequisite.",
+      "status": "contradicted",
+      "source": "https://learn.microsoft.com/defender-office-365/tenant-allow-block-list-teams-domains-configure",
+      "quote": "The following settings are required to create and manage block entries for domains and senders in Teams using the Tenant Allow/Block List:\n- Block specific users from communicating with people in my organization On.",
+      "severity": "blocker",
+      "fix": "Add to the existing Defender prerequisites sentence: 'The Organization settings tab must also have Block specific users from communicating with people in my organization turned on.' The cited Defender page lists this as required and warns that unmet prerequisites cause errors."
+    },
+    {
+      "n": 61,
+      "where": "Governance controls: Defender portal path",
+      "type": "admin-path",
+      "claim": "The Defender blocking path is Email & collaboration > Policies & rules > Threat policies > Rules > Tenant Allow/Block Lists > Teams senders > Block.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/defender-office-365/tenant-allow-block-list-teams-domains-configure",
+      "quote": "Go to Email & collaboration > Policies & rules > Threat policies > Rules section > Tenant Allow/Block Lists.\nOn the Tenant Allow/Block Lists page, select the Teams senders tab.\nOn the Teams senders tab, select Block.",
+      "severity": "minor",
+      "fix": "Keep the cited Defender path, but add: 'The Teams admin article calls this tab Teams domains; the dedicated Defender instructions call it Teams senders.' Both articles are already in sources."
+    },
+    {
+      "n": 62,
+      "where": "Governance controls: Defender delegation",
+      "type": "behaviour",
+      "claim": "The blocked domain list is the same in Teams admin center and Defender.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/trusted-organizations-external-meetings-chat",
+      "quote": "The blocked domain lists in both the Teams admin center and Microsoft Defender security portal are the same.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 63,
+      "where": "Governance controls: Defender prerequisites",
+      "type": "applicability",
+      "claim": "Defender Teams blocking requires the tenant domain mode to be Allow all external domains or Block only specific external domains.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/defender-office-365/tenant-allow-block-list-teams-domains-configure",
+      "quote": "Teams and Skype for Business users in external organizations must be Allow all external domains or Block only specific external domains.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 64,
+      "where": "Governance controls: Defender block entries",
+      "type": "behaviour",
+      "claim": "Teams block entries in the Tenant Allow/Block List never expire.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/defender-office-365/tenant-allow-block-list-teams-domains-configure",
+      "quote": "Block entries for domains and senders in Teams never expire.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 65,
+      "where": "Governance controls: Defender block entries",
+      "type": "behaviour",
+      "claim": "A Teams block entry should become active within 24 hours.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/defender-office-365/tenant-allow-block-list-teams-domains-configure",
+      "quote": "A blocked domain or sender entry in Teams should be active within 24 hours.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 66,
+      "where": "Governance controls: auditing",
+      "type": "behaviour",
+      "claim": "Teams admin configuration changes through admin center or PowerShell are logged as TeamsAdminAction.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/audit-log-activities#teams-activities",
+      "quote": "Teams Admin Action | TeamsAdminAction | Logged when a Teams admin performs actions like updating, adding, or deleting Teams related settings or configurations using admin tools like PowerShell, Admin Center, API, etc.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 67,
+      "where": "Governance controls: user choices",
+      "type": "behaviour",
+      "claim": "Users can accept or block incoming chats from people outside their organization.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/trusted-organizations-external-meetings-chat",
+      "quote": "Users in your organization can accept or block incoming chats from people outside the organization.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 68,
+      "where": "controls[7].note; Governance controls table",
+      "type": "default",
+      "claim": "Blocking specific external users is off by default.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/trusted-organizations-external-meetings-chat",
+      "quote": "This feature is turned off by default.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 69,
+      "where": "controls[7].note; Governance controls table",
+      "type": "behaviour",
+      "claim": "Blocked external users are removed from existing chats.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/trusted-organizations-external-meetings-chat",
+      "quote": "If chats already exist before a user is added to the blocklist, the blocked user is removed from the chat.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 70,
+      "where": "controls[5].note; Governance controls table",
+      "type": "command",
+      "claim": "To restrict federation to selected users, disable it in the Global policy and assign a custom policy with EnableFederationAccess enabled to the selected users or groups.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/trusted-organizations-external-meetings-chat",
+      "quote": "To limit external meetings and chat to specific users, you must:\n- Turn off the control for the default org-wide policy.\n- Create a new policy with the control turned on, and assign the appropriate users to it.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 71,
+      "where": "controls[6].note; Governance controls table",
+      "type": "command",
+      "claim": "AllowedExternalDomains and BlockedExternalDomains set a policy's domain lists.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/trusted-organizations-external-meetings-chat",
+      "quote": "List of blocked external domains | -BlockedExternalDomains\nList of allowed external domains | -AllowedExternalDomains",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 72,
+      "where": "controls[4].note; Governance controls table; What to check",
+      "type": "command",
+      "claim": "AllowTeamsConsumerInbound controls whether unmanaged Teams accounts can initiate conversations.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/trusted-organizations-external-meetings-chat",
+      "quote": "Allow or prevent Teams users not managed by an organization starting conversations | -AllowTeamsConsumerInbound",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 73,
+      "where": "What to check: Get-CsExternalAccessPolicy",
+      "type": "command",
+      "claim": "Get-CsExternalAccessPolicy returns Global and custom external access policies and their EnableFederationAccess values.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/get-csexternalaccesspolicy",
+      "quote": "Calling the Get-CsExternalAccessPolicy cmdlet without any additional parameters always returns the complete collection of external access policies.\nGet-CsExternalAccessPolicy | Where-Object {$_.EnableFederationAccess -eq $True}",
+      "severity": "minor",
+      "fix": "Add https://learn.microsoft.com/powershell/module/microsoftteams/get-csexternalaccesspolicy to sources. This is the additional Microsoft reference relied on for the policy-inspection command and its limits."
+    },
+    {
+      "n": 74,
+      "where": "What to check: Get-CsExternalAccessPolicy",
+      "type": "command",
+      "claim": "Get-CsExternalAccessPolicy also shows which groups policies are assigned to.",
+      "status": "contradicted",
+      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/get-csexternalaccesspolicy",
+      "quote": "Returns information about the external access policies that have been configured for use in your organization.\nOutputs: Microsoft.Rtc.Management.WritableConfig.Policy.ExternalAccess.ExternalAccessPolicy",
+      "severity": "blocker",
+      "fix": "Delete ', and which groups they are assigned to' from the Get-CsExternalAccessPolicy checklist bullet. The command returns policy definitions, not group assignments; Microsoft's Get-CsGroupPolicyAssignment reference separately documents the assignment operation."
+    },
+    {
+      "n": 75,
+      "where": "What to check: unmanaged inbound, meeting policies, Defender delegation",
+      "type": "consistency",
+      "claim": "Every control the checklist asks readers to review has a corresponding controls-table row.",
+      "status": "contradicted",
+      "source": "page",
+      "quote": "What to check names whether unmanaged accounts may start conversations, anonymous join and lobby settings, and security-team management from Defender. The table has no dedicated row for these controls; inbound is mentioned only in a note.",
+      "severity": "minor",
+      "fix": "Narrow the unmanaged-account checklist bullet to 'Decide whether users may communicate with unmanaged Teams accounts.' Remove the anonymous-join/lobby checklist bullet and the final Defender-maintenance checklist bullet. These are the checklist controls without rows; leave the explanatory prose intact."
+    },
+    {
+      "n": 76,
+      "where": "Open questions: different custom policy domain lists",
+      "type": "absence",
+      "claim": "How EnableMutualFederationForChatParticipants handles participants with different custom policy domain lists is undocumented.",
+      "status": "contradicted",
+      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-cstenantfederationconfiguration",
+      "quote": "Mutual federation relationships are determined by each user’s effective external access configuration (AllowedDomains, BlockedDomains, and ExternalAccessPolicy).\nAll participants in the group chat must have mutual federation relationships with every other participant in the chat.",
+      "severity": "blocker",
+      "fix": "Remove the open question 'How does EnableMutualFederationForChatParticipants treat users with different custom policy domain lists in the same group chat?' The cited parameter reference explicitly includes each user's ExternalAccessPolicy in the effective configuration and describes both False and True behavior."
+    },
+    {
+      "n": 77,
+      "where": "Open questions: Defender preview exit",
+      "type": "absence",
+      "claim": "The consulted Microsoft documentation does not give a preview-exit date or future licensing change for Defender management of Teams blocked domains.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Teams\" \"security team\" \"blocked domains\" \"General Availability\". Read the Teams external-access admin article and Defender Tenant Allow/Block List Teams instructions; neither states a preview-exit date or a future licensing change.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 78,
+      "where": "Open questions: External collaboration navigation",
+      "type": "absence",
+      "claim": "Microsoft's consulted pages do not explicitly settle whether External Collaboration replaces the Users > External access navigation route.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Teams\" \"External collaboration\" \"Users\" \"External access\" navigation. Read unified external collab settings management and the external-access admin article: one locates the existing page in External Collaboration; the other still gives Users > External access.",
+      "severity": null,
+      "fix": null
+    }
+  ],
+  "precheck": {
+    "at": "2026-12-04T02:13:17.528Z",
+    "summary": {
+      "links": 11,
+      "unreachable": 0,
+      "uiPaths": 7,
+      "uiPathsWithMissingWords": 0,
+      "apiCalls": 8,
+      "apiCallsNotOnPage": 0,
+      "roadmapDrift": 0
+    },
+    "linkChecks": [
+      {
+        "url": "https://learn.microsoft.com/microsoftteams/trusted-organizations-external-meetings-chat",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/powershell/module/microsoftteams/set-cstenantfederationconfiguration",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/powershell/module/microsoftteams/grant-csexternalaccesspolicy",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csexternalaccesspolicy",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsexternalaccessconfiguration",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/defender-office-365/tenant-allow-block-list-teams-domains-configure",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoft-365/admin/add-users/about-admin-roles",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/purview/audit-log-activities",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/office365/servicedescriptions/teams-service-description",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoftteams/communicate-with-users-from-other-organizations",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoftteams/unified-external-collab-settings-management-experience",
+        "ok": true,
+        "status": 200
+      }
+    ],
+    "controlChecks": [
+      {
+        "index": 0,
+        "side": "ui",
+        "governs": "Whether and with which external domains users may communicate, tenant-wide (master switch)",
+        "docs": "https://learn.microsoft.com/microsoftteams/trusted-organizations-external-meetings-chat",
+        "reachable": true,
+        "segments": [
+          "Users",
+          "External access",
+          "Teams and Skype for Business users in external organizations"
+        ],
+        "missing": []
+      },
+      {
+        "index": 0,
+        "side": "api",
+        "governs": "Whether and with which external domains users may communicate, tenant-wide (master switch)",
+        "docs": "https://learn.microsoft.com/powershell/module/microsoftteams/set-cstenantfederationconfiguration",
+        "reachable": true,
+        "token": "Set-CsTenantFederationConfiguration",
+        "found": true
+      },
+      {
+        "index": 1,
+        "side": "ui",
+        "governs": "Which external domains the whole tenant may communicate with (allow list)",
+        "docs": "https://learn.microsoft.com/microsoftteams/trusted-organizations-external-meetings-chat",
+        "reachable": true,
+        "segments": [
+          "Users",
+          "External access",
+          "Teams and Skype for Business users in external organizations",
+          "Allow only specific external domains",
+          "Add external domains"
+        ],
+        "missing": []
+      },
+      {
+        "index": 1,
+        "side": "api",
+        "governs": "Which external domains the whole tenant may communicate with (allow list)",
+        "docs": "https://learn.microsoft.com/powershell/module/microsoftteams/set-cstenantfederationconfiguration",
+        "reachable": true,
+        "token": "Set-CsTenantFederationConfiguration",
+        "found": true
+      },
+      {
+        "index": 2,
+        "side": "ui",
+        "governs": "Which external domains the whole tenant blocks (block list)",
+        "docs": "https://learn.microsoft.com/microsoftteams/trusted-organizations-external-meetings-chat",
+        "reachable": true,
+        "segments": [
+          "Users",
+          "External access",
+          "Teams and Skype for Business users in external organizations",
+          "Block only specific external domains",
+          "Block external domains"
+        ],
+        "missing": []
+      },
+      {
+        "index": 2,
+        "side": "api",
+        "governs": "Which external domains the whole tenant blocks (block list)",
+        "docs": "https://learn.microsoft.com/powershell/module/microsoftteams/set-cstenantfederationconfiguration",
+        "reachable": true,
+        "token": "Set-CsTenantFederationConfiguration",
+        "found": true
+      },
+      {
+        "index": 3,
+        "side": "api",
+        "governs": "Whether subdomains of blocked domains are blocked too",
+        "docs": "https://learn.microsoft.com/powershell/module/microsoftteams/set-cstenantfederationconfiguration",
+        "reachable": true,
+        "token": "Set-CsTenantFederationConfiguration",
+        "found": true
+      },
+      {
+        "index": 4,
+        "side": "ui",
+        "governs": "Whether users can communicate with Teams accounts not managed by an organisation",
+        "docs": "https://learn.microsoft.com/microsoftteams/trusted-organizations-external-meetings-chat",
+        "reachable": true,
+        "segments": [
+          "Users",
+          "External access",
+          "People in my organization can communicate with unmanaged Teams accounts"
+        ],
+        "missing": []
+      },
+      {
+        "index": 4,
+        "side": "api",
+        "governs": "Whether users can communicate with Teams accounts not managed by an organisation",
+        "docs": "https://learn.microsoft.com/powershell/module/microsoftteams/set-cstenantfederationconfiguration",
+        "reachable": true,
+        "token": "Set-CsTenantFederationConfiguration",
+        "found": true
+      },
+      {
+        "index": 5,
+        "side": "ui",
+        "governs": "Which users may chat and meet with other organisations (external access policy)",
+        "docs": "https://learn.microsoft.com/microsoftteams/trusted-organizations-external-meetings-chat",
+        "reachable": true,
+        "segments": [
+          "Users",
+          "External access",
+          "Policies",
+          "Add"
+        ],
+        "missing": []
+      },
+      {
+        "index": 5,
+        "side": "api",
+        "governs": "Which users may chat and meet with other organisations (external access policy)",
+        "docs": "https://learn.microsoft.com/powershell/module/microsoftteams/grant-csexternalaccesspolicy",
+        "reachable": true,
+        "token": "Grant-CsExternalAccessPolicy",
+        "found": true
+      },
+      {
+        "index": 6,
+        "side": "ui",
+        "governs": "Which external domains the users under a custom policy may communicate with",
+        "docs": "https://learn.microsoft.com/microsoftteams/trusted-organizations-external-meetings-chat",
+        "reachable": true,
+        "segments": [
+          "Users",
+          "External access",
+          "Policies",
+          "Manage external domains for this policy",
+          "Allow or block external domains"
+        ],
+        "missing": []
+      },
+      {
+        "index": 6,
+        "side": "api",
+        "governs": "Which external domains the users under a custom policy may communicate with",
+        "docs": "https://learn.microsoft.com/microsoftteams/trusted-organizations-external-meetings-chat",
+        "reachable": true,
+        "token": "Set-CsExternalAccessPolicy",
+        "found": true
+      },
+      {
+        "index": 7,
+        "side": "ui",
+        "governs": "Which individual external users are blocked from chatting with your organisation",
+        "docs": "https://learn.microsoft.com/microsoftteams/trusted-organizations-external-meetings-chat",
+        "reachable": true,
+        "segments": [
+          "Users",
+          "External access",
+          "Block specific users from communicating with people in my organization",
+          "Block a user"
+        ],
+        "missing": []
+      },
+      {
+        "index": 7,
+        "side": "api",
+        "governs": "Which individual external users are blocked from chatting with your organisation",
+        "docs": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsexternalaccessconfiguration",
+        "reachable": true,
+        "token": "Set-CsTeamsExternalAccessConfiguration",
+        "found": true
+      }
+    ],
+    "roadmapDrift": []
+  },
+  "history": []
+}

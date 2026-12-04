@@ -59,7 +59,7 @@ controls:
       kind: "graph"
       call: "PATCH /v1.0/admin/reportSettings"
       docs: "https://learn.microsoft.com/graph/api/adminreportsettings-update"
-    note: "Global administrator required for the UI setting. The request body sets displayConcealedNames. Learn lists three Teams reports it de-identifies; effect on the events usage report not documented."
+    note: "Global administrator required for the UI setting. The request body sets displayConcealedNames. Applies to usage reports in Microsoft 365 admin center and Teams admin center."
   - governs: "Whether organisers can create events optimised for a large audience (town halls)"
     scope: "user"
     ui:
@@ -73,7 +73,7 @@ controls:
     note: "Existing control over who runs town halls, the events this report describes. It does not change the report's content."
 confidence: "medium"
 created: "2026-12-03"
-updated: "2026-12-03"
+updated: "2026-12-04"
 roadmapModified: "2025-06-03T23:15:26"
 changes:
   - date: "2026-12-03"
@@ -84,19 +84,23 @@ changes:
     note: "Corrected: report access by role, the report switch and export statements, the read-only claim and the Attendee Capacity Pack exception; licensing now cites the Teams service description."
   - date: "2026-12-03"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 67 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 2
+  - date: "2026-12-04"
+    note: "Corrected: the concealed-names setting is now described as applying to Teams admin center usage reports; added the Report step to the report path and the live events support date."
+  - date: "2026-12-04"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 66 statements not yet confirmed"
+version: 3
 verification:
-  status: "held"
-  date: "2026-12-03"
-  version: 2
+  status: "verified-with-gaps"
+  date: "2026-12-04"
+  version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 67
+  claims: 66
   confirmed: 66
   unconfirmed: 0
-  contradicted: 1
-  attempts: 2
-  hash: "72d3ecfdad786da27c12b4c03558c76b"
+  contradicted: 0
+  attempts: 0
+  hash: "4ba137b11876b099fd8c53d3e05d4787"
 ---
 
 ## What's changing
@@ -111,14 +115,14 @@ The roadmap record lists the item as **Rolling out**, General Availability, on t
 
 ## Why it matters
 
-This is the admin-side record of who runs town halls in the tenant, how many people attend and whether events are recorded. Teams live events retired on June 30, 2026, so tenants that have moved their large broadcasts to town halls will look to this report for the event-level figures the live event usage report gave for live events. Expect communications and event teams to ask administrators for these numbers, since organisers' own attendance reports cover the events they create, while this report covers events across the organisation.
+This is the admin-side record of who runs town halls in the tenant, how many people attend and whether events are recorded. Teams live events retired on June 30, 2026. Events scheduled before June 30, 2026 are supported through February 28, 2027. Tenants that have moved their large broadcasts to town halls will look to this report for the event-level figures the live event usage report gave for live events. Expect communications and event teams to ask administrators for these numbers, since organisers' own attendance reports cover the events they create, while this report covers events across the organisation.
 
 If nobody acts, the additional data appears in the report for administrators who already have access to it. The exposure to watch is names: the report lists organisers, co-organisers and presenters by name, so review access held by Teams administrators; Global readers are restricted to tenant-level aggregate data, with no per-user or team data.
 
 ## Risk assessment
 
 **Data exposure**
-- The report lists the names of organisers, co-organisers and presenters for each event, and per-event attendee totals and recording views. The tenant-wide setting to conceal user names in reports is described as applying to usage reports in both admin centres, but its note lists only the Teams user activity, device usage and Teams usage reports; whether it conceals names in the events usage report is not documented.
+- The report lists the names of organisers, co-organisers and presenters for each event, and per-event attendee totals and recording views. The tenant-wide setting to conceal user names in reports is the control for this: Microsoft states that the setting applies to usage reports in both admin centres.
 
 **Security & identity**
 - Access is by admin role: the reporting page names Teams or Skype for Business administrator, and Global reader with tenant-level aggregate data only and no per-user or team data. Review who holds the Teams administrator role, because that role sees the per-event names.
@@ -140,7 +144,7 @@ If nobody acts, the additional data appears in the report for administrators who
 ## Scope
 
 - **Who sees it:** administrators who can open Teams admin center reports. The [reporting page](https://learn.microsoft.com/microsoftteams/teams-analytics-and-reports/teams-reporting-reference) names Teams or Skype for Business administrator, and Global reader for tenant-level aggregate data only.
-- **Where:** Teams admin center > Analytics & reports > Usage reports > View reports > Teams events usage reports. Date ranges of 7 or 28 days, or a custom range up to 90 days before and after the current date; the report can be filtered by participant and role.
+- **Where:** Teams admin center > Analytics & reports > Usage reports > View reports > Report > Teams events usage reports. Date ranges of 7 or 28 days, or a custom range up to 90 days before and after the current date; the report can be filtered by participant and role.
 - **Clouds:** the roadmap record lists Worldwide (Standard Multi-Tenant). The Learn reporting reference lists the Teams events usage report as available in Public and not in GCC, GCC High or DoD.
 - **Platform:** Web, per the roadmap record.
 - **Events covered:** the Learn page says the report covers events created in the organisation; what counts as a town hall row versus a webinar row is not described.
@@ -148,7 +152,7 @@ If nobody acts, the additional data appears in the report for administrators who
 ## Governance guidance
 
 ### Before rollout
-- Check the **Display concealed user, group, and site names in all reports** setting in the Microsoft 365 admin center, and confirm with a test run whether it affects names in the events usage report.
+- Check the **Display concealed user, group, and site names in all reports** setting in the Microsoft 365 admin center; Microsoft states that it applies to usage reports in both admin centres.
 
 ### At rollout
 - Run the Teams events usage report for the last 28 days and note which columns are present, to see what this change added in your tenant.
@@ -165,7 +169,7 @@ If nobody acts, the additional data appears in the report for administrators who
 <table class="controls">
 <thead><tr><th>Control</th><th>Admin UI</th><th>API and automation</th></tr></thead>
 <tbody>
-<tr><td data-label="Control"><strong>Whether user names are concealed in usage reports across the tenant</strong><br><small>Tenant</small><br><small class="controls__note">Global administrator required for the UI setting. The request body sets displayConcealedNames. Learn lists three Teams reports it de-identifies; effect on the events usage report not documented.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Settings › Org Settings › Services › Reports › Display concealed user, group, and site names in all reports <a href="https://learn.microsoft.com/microsoftteams/teams-analytics-and-reports/teams-reporting-reference" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>Microsoft Graph</strong><br><code>PATCH /v1.0/admin/reportSettings</code> <a href="https://learn.microsoft.com/graph/api/adminreportsettings-update" rel="noopener" class="controls__docs">Learn</a></td></tr>
+<tr><td data-label="Control"><strong>Whether user names are concealed in usage reports across the tenant</strong><br><small>Tenant</small><br><small class="controls__note">Global administrator required for the UI setting. The request body sets displayConcealedNames. Applies to usage reports in Microsoft 365 admin center and Teams admin center.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Settings › Org Settings › Services › Reports › Display concealed user, group, and site names in all reports <a href="https://learn.microsoft.com/microsoftteams/teams-analytics-and-reports/teams-reporting-reference" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>Microsoft Graph</strong><br><code>PATCH /v1.0/admin/reportSettings</code> <a href="https://learn.microsoft.com/graph/api/adminreportsettings-update" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Whether organisers can create events optimised for a large audience (town halls)</strong><br><small>User</small><br><small class="controls__note">Existing control over who runs town halls, the events this report describes. It does not change the report's content.</small></td><td data-label="Admin UI"><strong>Teams admin center</strong><br>Meetings › Events policies › policy › Events optimized for a large audience <a href="https://learn.microsoft.com/microsoftteams/set-up-events" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-CsTeamsEventsPolicy -Identity &lt;policy name&gt; -AllowTownhalls Disabled</code> <a href="https://learn.microsoft.com/microsoftteams/set-up-events" rel="noopener" class="controls__docs">Learn</a></td></tr>
 </tbody>
 </table>
@@ -175,7 +179,6 @@ Microsoft Learn documents no report-specific enable or disable switch at the tim
 ## Open questions
 
 - Which columns did this roadmap item add to the report, and are they the ones now listed on the Teams events usage report page? Watch the Learn page and Message center.
-- Does the **Display concealed user, group, and site names in all reports** setting hide organiser, co-organiser and presenter names in the events usage report? The Learn note lists three other Teams reports.
 - How does the report distinguish town halls from webinars and other events, given the Learn page describes it as covering events in general?
 - Will the report or its town hall data be available through Microsoft Graph for scripted export, and will it reach GCC, GCC High or DoD?
 
@@ -185,12 +188,8 @@ cost: Low. The only cost the sources show is administrator time to learn the rep
 impact: Low. Only Teams administrators who run usage reports notice; organisers, presenters and attendees see no change.
 -->
 
-<!-- verifier-findings (2026-12-03, held; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-04, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] Risk assessment: Data exposure; Open questions: concealed names / absence: Whether the concealed-names setting conceals names in the events usage report is not documented. | Found: This setting gets applied both to the usage reports in Microsoft 365 admin center as well as Teams admin center. | Fix: In Risk assessment, replace the clause 'whether it conceals names in the events usage report is not documented' with 'Microsoft states that the setting applies to usage reports in both admin centres'. Remove the corresponding concealed-names question from Open questions. The cited reporting reference states a scope that includes this Teams admin center usage report; its note does not say the three named reports are the only reports covered. | Source: https://learn.microsoft.com/microsoftteams/teams-analytics-and-reports/teams-reporting-reference
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Scope: Where; What's changing / admin-path: The report is reached through Teams admin center > Analytics & reports > Usage reports > View reports > Teams events usage reports. | Found: In the left navigation of the Teams admin center, go to Analytics & reports > Usage reports. On the View reports tab, under Report, select Teams events usage reports. | Fix: Include the omitted Report heading: Teams admin center > Analytics & reports > Usage reports > View reports > Report > Teams events usage reports. | Source: https://learn.microsoft.com/microsoftteams/teams-analytics-and-reports/teams-events-usage-report
-- [supported, minor] Why it matters: live events retirement / date: Teams live events retired on June 30, 2026. | Found: Teams live events retired on June 30, 2026. Events scheduled before June 30, 2026 are supported through February 28, 2027. | Fix: After the retirement sentence, add: 'Events scheduled before June 30, 2026 are supported through February 28, 2027.' The cited report page states this qualification. | Source: https://learn.microsoft.com/microsoftteams/teams-analytics-and-reports/teams-live-event-usage-report
-- [supported, minor] controls[0].note; Governance controls table / applicability: The row gives the general concealment control but qualifies its effect on the events usage report as undocumented. | Found: This setting gets applied both to the usage reports in Microsoft 365 admin center as well as Teams admin center. | Fix: Replace 'Learn lists three Teams reports it de-identifies; effect on the events usage report not documented.' in the row note and rendered table with 'Applies to usage reports in Microsoft 365 admin center and Teams admin center.' The cited page states this reach. | Source: https://learn.microsoft.com/microsoftteams/teams-analytics-and-reports/teams-reporting-reference
+- [supported, minor] controls[1].api; Governance controls table / command: Set-CsTeamsEventsPolicy -Identity <policy name> -AllowTownhalls Disabled prevents the policy's organizers from creating large-audience events. | Found: To prevent organizers with this policy from creating events optimized for large audiences, run the following command: ```powershell Set-CsTeamsEventsPolicy -Identity <policy name> -AllowTownhalls Disabled ``` | Fix: Add to this row's note: 'The Set-CsTeamsEventsPolicy reference still labels the policy as preview.' Cite https://learn.microsoft.com/powershell/module/teams/set-csteamseventspolicy, which says 'Note that this policy is currently still in preview.' This qualification concerns the policy, not the usage report. | Source: https://learn.microsoft.com/microsoftteams/set-up-events
 -->

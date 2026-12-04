@@ -5,7 +5,7 @@ roadmapId: 561208
 topic: "governance"
 products: ["Microsoft Purview"]
 summary: "Retention policies in Purview Data Lifecycle Management gain an opt-in archive action that moves inactive SharePoint files to Microsoft 365 Archive. Learn requires a Microsoft 365 E5 licence; archive storage is billed pay-as-you-go."
-status: "in-development"
+status: "rolling-out"
 releasePhase: ["General Availability","Preview"]
 clouds: ["Worldwide (Standard Multi-Tenant)"]
 platforms: ["Web"]
@@ -62,10 +62,10 @@ controls:
     scope: "tenant"
     ui:
       surface: "Microsoft Purview portal"
-      path: "Solutions > Data Lifecycle Management > Policies > Retention policies > New retention policy > Assign admin units > Full directory > Static > Choose locations > Decide if you want to retain content, delete it, or both"
+      path: "Solutions > Data Lifecycle Management > Policies > Retention policies > New retention policy > Assign admin units > Full directory > Choose the type of retention policy to create > Static > Choose locations"
       docs: "https://learn.microsoft.com/purview/create-retention-policies"
     api: null
-    note: "Turn on the SharePoint sites location, then on the retain/delete page select 'Archive retained items in secure and compliant Microsoft 365 Archive to reduce cost'. Not enabled by default."
+    note: "Turn on the SharePoint sites location, then on the Decide if you want to retain content, delete it, or both page select 'Archive retained items in secure and compliant Microsoft 365 Archive to reduce cost'. Not enabled by default."
   - governs: "Connection of Microsoft 365 Archive to a pay-as-you-go billing policy"
     scope: "tenant"
     ui:
@@ -95,8 +95,8 @@ controls:
     note: "Needs the Audit Logs or View-Only Audit Logs role. Run the cmdlet in Exchange Online PowerShell."
 confidence: "high"
 created: "2026-11-19"
-updated: "2026-11-24"
-roadmapModified: "2026-11-24T00:13:11"
+updated: "2026-12-04"
+roadmapModified: "2026-12-04T00:17:04"
 changes:
   - date: "2026-11-19"
     note: "First briefing: retention-policy archive action for SharePoint files, with its E5 and pay-as-you-go billing requirements, opt-in default and controls."
@@ -110,19 +110,23 @@ changes:
     note: "Corrected the retention-policy admin path to include the Assign admin units step, and updated the General Availability target and MC1325441 rollout dates to match the current record and notice."
   - date: "2026-11-24"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 89 statements not yet confirmed"
-version: 3
+  - date: "2026-12-04"
+    note: "Corrected the retention-policy admin path to include the Choose the type of retention policy to create step and end at the archive option, and updated the roadmap status to Rolling out."
+  - date: "2026-12-04"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 83 statements not yet confirmed"
+version: 4
 verification:
   status: "verified-with-gaps"
-  date: "2026-11-24"
-  version: 3
+  date: "2026-12-04"
+  version: 4
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 89
-  confirmed: 89
+  claims: 83
+  confirmed: 83
   unconfirmed: 0
   contradicted: 0
   attempts: 0
-  hash: "8d704380f22553319eb9936295279f4e"
+  hash: "e97f64bcf2f3b2535f80a47adcf1015d"
 ---
 
 ## What's changing
@@ -133,7 +137,7 @@ The archive action is not enabled by default, and existing retention policies an
 
 A user with read access can reactivate an archived file. After reactivation the file cannot be archived manually or by policy for 120 days, and retention and hold requirements continue to apply.
 
-The roadmap record shows status In development, with a preview target of September CY2026 and a General Availability target of December CY2026, for Worldwide (Standard Multi-Tenant) on the web. Microsoft's notice MC1325441 (updated 23 November 2026) gives a planned Public Preview rollout from early September 2026 to early October 2026, and says General Availability (Worldwide) rollout will begin in early December 2026 and is expected to complete by early January 2027. The notice sets no act-by date and says no immediate action is required.
+The roadmap record shows status Rolling out, with a preview target of September CY2026 and a General Availability target of December CY2026, for Worldwide (Standard Multi-Tenant) on the web. Microsoft's notice MC1325441 (updated 23 November 2026) gives a planned Public Preview rollout from early September 2026 to early October 2026, and says General Availability (Worldwide) rollout will begin in early December 2026 and is expected to complete by early January 2027. The notice sets no act-by date and says no immediate action is required.
 
 ## Why it matters
 
@@ -205,7 +209,7 @@ If nobody acts, the notice says the feature is not enabled by default and existi
 <table class="controls">
 <thead><tr><th>Control</th><th>Admin UI</th><th>API and automation</th></tr></thead>
 <tbody>
-<tr><td data-label="Control"><strong>Whether a retention policy archives inactive SharePoint files</strong><br><small>Tenant</small><br><small class="controls__note">Turn on the SharePoint sites location, then on the retain/delete page select 'Archive retained items in secure and compliant Microsoft 365 Archive to reduce cost'. Not enabled by default.</small></td><td data-label="Admin UI"><strong>Microsoft Purview portal</strong><br>Solutions › Data Lifecycle Management › Policies › Retention policies › New retention policy › Assign admin units › Full directory › Static › Choose locations › Decide if you want to retain content, delete it, or both <a href="https://learn.microsoft.com/purview/create-retention-policies" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
+<tr><td data-label="Control"><strong>Whether a retention policy archives inactive SharePoint files</strong><br><small>Tenant</small><br><small class="controls__note">Turn on the SharePoint sites location, then on the Decide if you want to retain content, delete it, or both page select 'Archive retained items in secure and compliant Microsoft 365 Archive to reduce cost'. Not enabled by default.</small></td><td data-label="Admin UI"><strong>Microsoft Purview portal</strong><br>Solutions › Data Lifecycle Management › Policies › Retention policies › New retention policy › Assign admin units › Full directory › Choose the type of retention policy to create › Static › Choose locations <a href="https://learn.microsoft.com/purview/create-retention-policies" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
 <tr><td data-label="Control"><strong>Connection of Microsoft 365 Archive to a pay-as-you-go billing policy</strong><br><small>Tenant</small><br><small class="controls__note">Flow for new configurations after October 2026; the page gives an earlier flow under Settings &gt; Org settings. SharePoint Administrator or Global Administrator.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Billing › Pay-as-you-go › Services › Microsoft 365 Archive › Connect a policy › Connection status <a href="https://learn.microsoft.com/microsoft-365/archive/archive-setup" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
 <tr><td data-label="Control"><strong>Whether users can archive files manually, separate from policy archiving</strong><br><small>Tenant</small><br><small class="controls__note">Hides the Archive action from users; admin-defined policies can still archive eligible files. SharePoint Administrator or Global Administrator.</small></td><td data-label="Admin UI"><em class="controls__gap">Not yet documented</em></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-SPOTenant -AllowFileArchive $false</code> <a href="https://learn.microsoft.com/microsoft-365/archive/archive-manage" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Audit records of files archived by users or policies</strong><br><small>Tenant</small><br><small class="controls__note">Needs the Audit Logs or View-Only Audit Logs role. Run the cmdlet in Exchange Online PowerShell.</small></td><td data-label="Admin UI"><strong>Microsoft Purview portal</strong><br>Audit › Search <a href="https://learn.microsoft.com/purview/audit-search" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Search-UnifiedAuditLog -Operations FileArchived</code> <a href="https://learn.microsoft.com/powershell/module/exchangepowershell/search-unifiedauditlog" rel="noopener" class="controls__docs">Learn</a></td></tr>
@@ -223,7 +227,7 @@ Audit search needs the Audit Logs or View-Only Audit Logs role in the Microsoft 
 - Does a retention policy with the archive action run when Microsoft 365 Archive is not yet connected to billing? The retention settings page says no additional setup is required, while the pricing page says new archive actions are blocked until Archive is turned on and billing is healthy. Watch the Learn pages and MC1325441.
 - Which users or sites must hold the Microsoft 365 E5 licence for file-level archive? The retention settings page states the requirement without saying.
 - Which items do not support the archive action? The retention settings page says they remain active and does not list them.
-- Do the preview and General Availability releases behave differently? The roadmap lists both phases and still shows In development, while Learn already describes the action. Watch the roadmap item and Message center.
+- Do the preview and General Availability releases behave differently? The roadmap lists both phases with status Rolling out, and Learn already describes the action. Watch the roadmap item and Message center.
 
 <!-- rationale
 risk: Low. Microsoft's notice MC1325441 says the feature is not enabled by default and existing retention policies stay unchanged, so no file moves until an admin adds the archive action to a policy.
@@ -231,10 +235,8 @@ cost: Variable. Learn says file-level archive requires a Microsoft 365 E5 licenc
 impact: Low. Compliance and SharePoint admins see a new option; users notice once a policy archives their files, which then need reactivating before they can be read.
 -->
 
-<!-- verifier-findings (2026-11-24, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-04, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] What's changing; Why it matters; rationale: risk / behaviour: Existing retention policies and labels must be updated to include the archive action before they archive files. | Found: Existing retention policies and labels don't archive files unless an administrator updates them to include the archive action. | Fix: Add: 'The feature-specific retention settings guidance says existing policies can be updated to add archiving; the general create-retention-policies article still says retention settings other than the retention period cannot be changed after creation.' Both https://learn.microsoft.com/purview/retention-settings and https://learn.microsoft.com/purview/create-retention-policies are already cited. | Source: https://learn.microsoft.com/purview/retention-settings
-- [supported, minor] Risk assessment: Security & identity; controls[3]; Governance guidance: After rollout / behaviour: File archive actions, including policy-driven actions, are recorded as Archived file (FileArchived). | Found: File archive actions are recorded in the Microsoft 365 audit log. The Archived file (FileArchived) record identifies the user or system account that archived the file. | Fix: Add: 'The archive-specific guidance documents FileArchived events for automatic archiving, although the general retention overview still says retention actions are audited for retention labels only, not retention policies.' Cite https://learn.microsoft.com/purview/retention#auditing-retention-configuration-and-actions alongside the existing archive sources. | Source: https://learn.microsoft.com/purview/retention-settings
-- [supported, minor] controls[0].ui; Governance controls table / admin-path: The printed Purview policy route reaches the retain/delete settings page through Full directory and Static. | Found: For the Assign admin units page, keep the default of Full directory. ... For the Choose the type of retention policy to create page, select Adaptive or Static ... If you chose Static: On the Choose locations page | Fix: Replace controls[0].ui.path and its rendered route with 'Solutions > Data Lifecycle Management > Policies > Retention policies > New retention policy > Assign admin units > Full directory > Choose the type of retention policy to create > Static > Choose locations > Decide if you want to retain content, delete it, or both > Archive retained items in secure and compliant Microsoft 365 Archive to reduce cost'. The existing cited pages https://learn.microsoft.com/purview/create-retention-policies and https://learn.microsoft.com/purview/retention-settings document the route and final option. | Source: https://learn.microsoft.com/purview/create-retention-policies
+- [supported, minor] controls[0].ui; Governance controls table / admin-path: The printed retention-policy route leads through Full directory, Static and Choose locations, with the note supplying the archive-setting continuation. | Found: If you chose Static: On the Choose locations page, toggle on or off any of the locations except the locations for Teams and Viva Engage. ... For Decide if you want to retain content, delete it, or both page, specify the configuration options | Fix: In front matter and the rendered table, extend controls[0].ui.path to 'Solutions > Data Lifecycle Management > Policies > Retention policies > New retention policy > Assign admin units > Full directory > Choose the type of retention policy to create > Static > Choose locations > SharePoint sites > Decide if you want to retain content, delete it, or both > Archive retained items in secure and compliant Microsoft 365 Archive to reduce cost'. The note already gives these final actions; the setting label is supported by the already-cited https://learn.microsoft.com/purview/retention-settings. | Source: https://learn.microsoft.com/purview/create-retention-policies
 -->

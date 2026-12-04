@@ -14,11 +14,11 @@ previewDate: null
 risk: "medium"
 cost: "low"
 impact: "medium"
-defaultState: "unknown"
+defaultState: "user-opt-in"
 action: "act-now"
 licensing:
-  model: "included"
-  notes: "Viva Engage Core comes with Microsoft 365; when Engage licensing is enforced, users need a Microsoft 365 license and a Viva Engage Core Service Plan. Feature-specific licensing for the new broadcast, meeting-based and custom event capabilities is not yet published."
+  model: "mixed"
+  notes: "Viva Engage Core comes with Microsoft 365; when licensing is enforced, each user needs a Microsoft 365 license and a Viva Engage Core Service Plan. Engage broadcast capacity follows Teams events capacity licensing, including Attendee Capacity Pack add-ons for larger events. A separate base licence specifically for Engage events is not yet published."
 audiences: ["m365-admin","service-owner","change-adoption","compliance"]
 tags: ["viva-engage","teams-events","ediscovery"]
 sources:
@@ -52,8 +52,23 @@ sources:
   - title: "Set-CsTeamsEventsPolicy"
     url: "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamseventspolicy?view=teams-ps"
     kind: "learn"
+  - title: "Broadcasts in Engage events"
+    url: "https://support.microsoft.com/viva/engage/broadcasts-in-engage-events"
+    kind: "docs"
+  - title: "Meetings in Engage events"
+    url: "https://support.microsoft.com/viva/engage/meetings-in-engage-events"
+    kind: "docs"
+  - title: "Organize an Engage event"
+    url: "https://support.microsoft.com/viva/engage/organize-an-engage-event"
+    kind: "docs"
+  - title: "Engage events overview"
+    url: "https://support.microsoft.com/viva/engage/engage-events-overview"
+    kind: "docs"
+  - title: "Attendee Capacity Pack for Teams events"
+    url: "https://learn.microsoft.com/microsoftteams/teams-add-on-licensing/attendee-capacity-pack"
+    kind: "learn"
 videos: []
-related: ["microsoft-teams-invite-attendees-to-register","microsoft-teams-external-presenters-can-access-production-controls-for-teams-events","meeting-policy"]
+related: ["meeting-policy","microsoft-viva-anonymous-comments-in-engage-events"]
 controls:
   - governs: "Who can create Teams events optimised for a large audience, such as town halls"
     scope: "user"
@@ -65,7 +80,7 @@ controls:
       kind: "powershell"
       call: "Set-CsTeamsEventsPolicy -Identity <policy name> -AllowTownhalls Disabled"
       docs: "https://learn.microsoft.com/microsoftteams/set-up-events"
-    note: "Documented for Teams events. Learn does not state whether it governs events created in Viva Engage. Changing to Off after scheduling stops the organiser running the event. The PowerShell reference still labels this policy as preview."
+    note: "Teams town hall policies determine who can create Engage broadcast events, according to Microsoft Support. Changing to Off after scheduling stops the organiser running the event. The PowerShell reference still labels this policy as preview."
   - governs: "Whether organisers can use Q&A, including moderated questions, in meetings and events"
     scope: "user"
     ui:
@@ -76,10 +91,10 @@ controls:
       kind: "powershell"
       call: "Set-CsTeamsMeetingPolicy -Identity Global -QnAEngagementMode Disabled"
       docs: "https://learn.microsoft.com/microsoftteams/manage-qna-for-teams"
-    note: "Documented for Q&A in Teams meetings and events. Learn does not state whether it governs the moderated feed in Engage events."
+    note: "Controls Q&A in Teams meetings and events. Engage meetings follow Teams meeting and webinar policies; the Engage feed is synchronised with Teams. Engage event moderation and anonymous engagement are organiser and co-organiser options."
 confidence: "medium"
 created: "2026-11-21"
-updated: "2026-12-03"
+updated: "2026-12-04"
 roadmapModified: "2026-05-18T22:30:51"
 changes:
   - date: "2026-11-21"
@@ -96,19 +111,23 @@ changes:
     note: "Correction: the large-audience events control now notes that the Set-CsTeamsEventsPolicy reference still labels the policy as preview, and cites that reference."
   - date: "2026-12-03"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 7 of 74 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 3
+  - date: "2026-12-04"
+    note: "Correction: default state now user-opt-in and licensing mixed, citing Microsoft Support's Engage events pages and the Teams Attendee Capacity Pack; Teams town hall and webinar policies now stated to govern Engage broadcasts and meetings; anonymous-post compliance wording corrected."
+  - date: "2026-12-04"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 3 of 88 statements contradicted, 0 unconfirmed; taken offline until corrected"
+version: 4
 verification:
   status: "held"
-  date: "2026-12-03"
-  version: 3
+  date: "2026-12-04"
+  version: 4
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 74
-  confirmed: 67
+  claims: 88
+  confirmed: 85
   unconfirmed: 0
-  contradicted: 7
-  attempts: 1
-  hash: "85ff93dac8b3a29cc06022f76d4f4dbb"
+  contradicted: 3
+  attempts: 2
+  hash: "0e39506279165a9b74308ade6d6ac6ed"
 ---
 
 ## What's changing
@@ -119,11 +138,11 @@ Microsoft Learn has no page that describes these capabilities at the time of wri
 
 Microsoft's notice MC1552394 (published 13 November 2026, updated 23 November 2026) sets a date. From December 7, 2026, users can no longer create new events with the legacy live event option in Viva Engage, which appears as the link "Want to schedule an event with the legacy live event feature? Click here." Previously scheduled legacy events run as planned. The notice says Engage events stay available from communities and storylines with no change to how they work: Broadcast events (powered by Teams town hall), Meeting events (powered by Teams webinar) and Async events. The notice gives an act-by date of 2026-12-07.
 
-Microsoft documents moderation and anonymous posting for Q&A in Teams meetings and events: organisers and co-organisers can turn on moderation to review and approve questions before they appear in the Q&A feed. Microsoft Learn does not say how that maps onto the moderated feed in Engage events.
+Microsoft documents moderation and anonymous posting for Q&A in Teams meetings and events: organisers and co-organisers can turn on moderation to review and approve questions before they appear in the Q&A feed. Microsoft Support says the Engage broadcast event feed appears as Q&A in Teams, with posts, comments and reactions synchronised between Engage and Teams ([Broadcasts in Engage events](https://support.microsoft.com/viva/engage/broadcasts-in-engage-events)).
 
 ## Why it matters
 
-The date in MC1552394 is the one change that lands without anyone choosing it: an organiser who still creates events with the legacy live event option in Viva Engage loses that option on 7 December 2026 and needs Engage events instead. Microsoft has not stated what else happens on arrival for the broadcast, meeting-based and custom event types, so plan on the basis that no source says existing behaviour changes, and expect the retirement to produce most of the support questions.
+The date in MC1552394 is the one change that lands without anyone choosing it: an organiser who still creates events with the legacy live event option in Viva Engage loses that option on 7 December 2026 and needs Engage events instead. Organisers choose to create an Engage event: any user can create one on their own storyline, and community admins can create one for their community. Async is the default event type; broadcast or meeting is selected by turning on the **Enable broadcast or meeting** toggle, subject to Teams policies ([Organize an Engage event](https://support.microsoft.com/viva/engage/organize-an-engage-event), [Meetings in Engage events](https://support.microsoft.com/viva/engage/meetings-in-engage-events)). Expect the retirement to produce most of the support questions.
 
 Anonymous posting and large audiences also change what an organiser can be asked and who can ask it. Microsoft documents that for Teams Q&A, questions posted anonymously are ingested into the organiser's mailbox for eDiscovery. Compliance and communications owners should confirm what applies to Engage events before the first large event, not after it.
 
@@ -131,12 +150,12 @@ Anonymous posting and large audiences also change what an organiser can be asked
 
 **Data exposure**
 
-- Anonymous questions: for Q&A in Teams meetings and events, Microsoft documents that when the organiser enables anonymous posting, the questions attendees post are ingested into the organiser's mailbox for eDiscovery. Whether the same applies to Engage events is not stated.
+- Anonymous questions: for Q&A in Teams meetings and events, Microsoft documents that when the organiser enables anonymous posting, the questions attendees post are ingested into the organiser's mailbox for eDiscovery. Microsoft Support says anonymous Engage event posts and comments are not associated with the user all through compliance ([Organize an Engage event](https://support.microsoft.com/viva/engage/organize-an-engage-event)), and its Engage events overview says data storage, export, eDiscovery and retention policies adhere to the Engage service description ([Engage events overview](https://support.microsoft.com/viva/engage/engage-events-overview)). Whether Engage event questions are ingested into the organiser's mailbox, as Teams Q&A questions are, is not stated.
 - Calendar invitations: Engage can send invitations to subscribed internal and external community members, subject to their preferences and organisational policies. The **Send calendar invitations** option is off by default and is set per event by the organiser.
 
 **Security & identity**
 
-- Attendee access: for Teams events, both attendee settings in the Teams events policy default to Everyone, so any user can attend unless the policy is changed. Learn does not say whether that policy governs events created in Engage.
+- Attendee access: for Teams events, both attendee settings in the Teams events policy default to Everyone, so any user can attend unless the policy is changed. Microsoft Support says Teams town hall policies and settings apply to Engage broadcasts, and Teams webinar policies govern Engage meetings; the Engage event page also follows its community or storyline access rules ([Organize an Engage event](https://support.microsoft.com/viva/engage/organize-an-engage-event)).
 
 **Autonomy & actions**
 
@@ -149,9 +168,11 @@ Anonymous posting and large audiences also change what an organiser can be asked
 
 ## Cost and licensing
 
-Viva Engage Core comes with Microsoft 365; when Engage licensing is enforced, users need a Microsoft 365 license and a Viva Engage Core Service Plan, according to the [Viva Engage setup requirements](https://learn.microsoft.com/viva/engage/setup). Feature-specific licensing for the new broadcast, meeting-based and custom event capabilities is not yet published. The Viva Engage service description points to the Microsoft 365 plan comparisons for the subscriptions that enable users, and to the Product Terms site for licensing terms, and does not name a licence for these event types. The Teams events licensing overview states that "Event capabilities and attendee capacity vary based on the organizer's license" for Teams events; it does not say that this applies to events created in Viva Engage.
+Viva Engage Core comes with Microsoft 365; when Engage licensing is enforced, users need a Microsoft 365 license and a Viva Engage Core Service Plan, according to the [Viva Engage setup requirements](https://learn.microsoft.com/viva/engage/setup). A separate base licence specifically for Engage events is not yet published. The Viva Engage service description points to the Microsoft 365 plan comparisons for the subscriptions that enable users, and to the Product Terms site for licensing terms, and does not name a licence for these event types. The Teams events licensing overview states that "Event capabilities and attendee capacity vary based on the organizer's license" for Teams events; it does not itself mention events created in Viva Engage. Microsoft Support nevertheless aligns Engage broadcast capacity with Teams events and links to the Attendee Capacity Pack requirements ([Broadcasts in Engage events](https://support.microsoft.com/viva/engage/broadcasts-in-engage-events)).
 
-No meter or charge is published for the new event types at the time of writing (November 2026). The known cost is indirect: admin time to check event policies, organiser time to move event creation before 7 December 2026, and communications time to update guidance.
+According to [Attendee Capacity Pack for Teams events](https://learn.microsoft.com/microsoftteams/teams-add-on-licensing/attendee-capacity-pack), Teams Attendee Capacity Packs are add-on licenses for Teams Enterprise that let event organisers host events for up to 100,000 attendees. With Teams Enterprise, organisers can host events with audience engagement for up to 3,000 attendees, and events for up to 10,000 attendees in view-only mode (with Q&A). After April 1, 2026, when a Teams Premium term expires, events with audience engagement for more than 3,000 attendees require an attendee pack sized to the desired attendee capacity.
+
+No consumption meter for the new event types is published at the time of writing (December 2026). Indirect costs include admin policy checks, organiser migration before 7 December 2026 and guidance updates; larger broadcasts can also require Teams Attendee Capacity Pack add-on licences.
 
 ## Scope
 
@@ -177,7 +198,7 @@ For Q&A in Teams meetings and events, Microsoft's page says sign-ins for the Off
 
 ### After rollout
 
-- Confirm with compliance owners how questions from Engage events appear in eDiscovery and retention, using the Teams Q&A documentation as the starting point.
+- Confirm with compliance owners how questions from Engage events, including anonymous ones, appear in eDiscovery and retention.
 - Review support tickets from organisers after 7 December 2026 and correct guidance that still points to the retired route.
 
 ## Governance controls
@@ -187,42 +208,31 @@ For Q&A in Teams meetings and events, Microsoft's page says sign-ins for the Off
 <table class="controls">
 <thead><tr><th>Control</th><th>Admin UI</th><th>API and automation</th></tr></thead>
 <tbody>
-<tr><td data-label="Control"><strong>Who can create Teams events optimised for a large audience, such as town halls</strong><br><small>User</small><br><small class="controls__note">Documented for Teams events. Learn does not state whether it governs events created in Viva Engage. Changing to Off after scheduling stops the organiser running the event. The PowerShell reference still labels this policy as preview.</small></td><td data-label="Admin UI"><strong>Teams admin center</strong><br>Meetings › Events policies › policy › Events optimized for a large audience <a href="https://learn.microsoft.com/microsoftteams/set-up-events" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-CsTeamsEventsPolicy -Identity &lt;policy name&gt; -AllowTownhalls Disabled</code> <a href="https://learn.microsoft.com/microsoftteams/set-up-events" rel="noopener" class="controls__docs">Learn</a></td></tr>
-<tr><td data-label="Control"><strong>Whether organisers can use Q&amp;A, including moderated questions, in meetings and events</strong><br><small>User</small><br><small class="controls__note">Documented for Q&amp;A in Teams meetings and events. Learn does not state whether it governs the moderated feed in Engage events.</small></td><td data-label="Admin UI"><strong>Teams admin center</strong><br>Meetings › Meeting policies › policy › Meeting Engagement › Q&amp;A <a href="https://learn.microsoft.com/microsoftteams/manage-qna-for-teams" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-CsTeamsMeetingPolicy -Identity Global -QnAEngagementMode Disabled</code> <a href="https://learn.microsoft.com/microsoftteams/manage-qna-for-teams" rel="noopener" class="controls__docs">Learn</a></td></tr>
+<tr><td data-label="Control"><strong>Who can create Teams events optimised for a large audience, such as town halls</strong><br><small>User</small><br><small class="controls__note">Teams town hall policies determine who can create Engage broadcast events, according to Microsoft Support. Changing to Off after scheduling stops the organiser running the event. The PowerShell reference still labels this policy as preview.</small></td><td data-label="Admin UI"><strong>Teams admin center</strong><br>Meetings › Events policies › policy › Events optimized for a large audience <a href="https://learn.microsoft.com/microsoftteams/set-up-events" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-CsTeamsEventsPolicy -Identity &lt;policy name&gt; -AllowTownhalls Disabled</code> <a href="https://learn.microsoft.com/microsoftteams/set-up-events" rel="noopener" class="controls__docs">Learn</a></td></tr>
+<tr><td data-label="Control"><strong>Whether organisers can use Q&amp;A, including moderated questions, in meetings and events</strong><br><small>User</small><br><small class="controls__note">Controls Q&amp;A in Teams meetings and events. Engage meetings follow Teams meeting and webinar policies; the Engage feed is synchronised with Teams. Engage event moderation and anonymous engagement are organiser and co-organiser options.</small></td><td data-label="Admin UI"><strong>Teams admin center</strong><br>Meetings › Meeting policies › policy › Meeting Engagement › Q&amp;A <a href="https://learn.microsoft.com/microsoftteams/manage-qna-for-teams" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-CsTeamsMeetingPolicy -Identity Global -QnAEngagementMode Disabled</code> <a href="https://learn.microsoft.com/microsoftteams/manage-qna-for-teams" rel="noopener" class="controls__docs">Learn</a></td></tr>
 </tbody>
 </table>
 
-Both rows are Teams admin center controls that Microsoft documents for Teams events and Teams meetings. Microsoft Learn does not state whether they apply to events created in Viva Engage, so treat them as today's alternatives for Teams-based events, not as confirmed controls over Engage events.
+Microsoft Support says Teams town hall policies and settings apply to Engage broadcasts, and Teams meeting and webinar policies govern Engage meetings. Engage adds the event page and conversation layer ([Broadcasts in Engage events](https://support.microsoft.com/viva/engage/broadcasts-in-engage-events), [Meetings in Engage events](https://support.microsoft.com/viva/engage/meetings-in-engage-events)).
 
 The events policy setting decides who can create Teams events optimised for a large audience; the meeting policy Q&A setting decides whether organisers can use Q&A. Microsoft documents moderation and anonymous posting as organiser choices within Q&A, and does not document a separate admin setting for either in the pages read. Calendar invitations are set by the organiser on each event.
 
 ## Open questions
 
-- Beyond the Microsoft 365 license and Viva Engage Core Service Plan, does any licence apply to Engage broadcast, meeting-based and custom events, and does the Teams events licensing overview apply? Watch the Viva Engage service description and the Teams events licensing page.
-- Does an admin setting in the Viva Engage admin center or the Teams admin center switch Engage events on or off, or limit who can create them? Watch Microsoft Learn and Message center.
-- Do the Teams events policy and the Teams meeting policy Q&A setting apply to events created in Engage?
-- Who can see the identity behind an anonymous question in an Engage event, and are those questions covered by eDiscovery and retention as Teams Q&A is documented to be?
+- Is a separate base licence required specifically for Engage events, beyond the Microsoft 365 license and Viva Engage Core Service Plan? Watch the Viva Engage service description and the Teams events licensing page.
+- Does an admin setting in the Viva Engage admin center switch Engage events on or off, or limit who can create async events? Watch Microsoft Learn and Message center.
+- How are anonymous Engage event questions represented in eDiscovery exports and storage? Watch the Engage events overview and the Viva Engage service description.
 
 <!-- rationale
-risk: Medium. Attendees can post questions anonymously and events can reach large audiences, and Microsoft has not said which admin controls cover Engage events; the legacy live event creation option in Engage also ends on 7 December 2026.
-cost: Low. The only cost the sources show is admin and organiser time to move event creation. Viva Engage Core comes with Microsoft 365; licensing specific to the new event types is not yet published, and the Teams events licensing page covers Teams events.
+risk: Medium. Attendees can post questions anonymously and events can reach large audiences, and Teams policies govern the live event layer while organisers manage feed engagement; the legacy live event creation option in Engage also ends on 7 December 2026.
+cost: Low. Migration and events within existing licensed capacity cost admin and organiser time. Larger broadcasts may require a Teams Attendee Capacity Pack add-on.
 impact: Medium. Event organisers and communications teams notice first, because the legacy live event option in Engage is removed on 7 December 2026; attendees notice moderation and anonymous posting.
 -->
 
-<!-- verifier-findings (2026-12-03, held; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-04, held; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] Open questions: anonymous identity and compliance; Risk assessment; Governance guidance: After rollout / absence: Whether anonymous Engage event questions have documented identity protection and eDiscovery and retention coverage remains unknown. | Found: Anonymous posts and comments are truly anonymous, which means they aren't associated with the user all through compliance and won't appear in the posting user's My posts tab. | Fix: Replace the final Open questions bullet with 'How are anonymous Engage event questions represented in eDiscovery exports and storage?' State in the anonymous-questions discussion: 'Microsoft Support says anonymous Engage event posts and comments are not associated with the user through compliance. Its Engage events overview says data storage, export, eDiscovery and retention policies follow Engage standards. The specific organiser-mailbox ingestion behaviour is not stated.' Cite https://support.microsoft.com/viva/engage/organize-an-engage-event and https://support.microsoft.com/viva/engage/engage-events-overview. Keep compliance validation as advice, not as an absence of documented coverage. | Source: https://support.microsoft.com/viva/engage/organize-an-engage-event
-- [contradicted, blocker] front matter: licensing.notes; Cost and licensing; Open questions; rationale: cost / absence: No feature-specific licensing for the new broadcast, meeting-based and custom event capabilities is published. | Found: We’re aligning Engage event capacities with the latest limits introduced for Teams events. ... Learn more about the new attendee pack capacity changes here: Attendee Capacity Pack for Teams events. | Fix: Replace the blanket licensing absence in the notes, body, Open questions and cost rationale with 'Microsoft Support aligns Engage broadcast capacity with Teams events and links the Attendee Capacity Pack requirements. Capacity packs are add-on licenses for Teams Enterprise. A separate base licence specifically for Engage events is not stated in the pages read.' Cite https://support.microsoft.com/viva/engage/broadcasts-in-engage-events and https://learn.microsoft.com/microsoftteams/teams-add-on-licensing/attendee-capacity-pack. | Source: https://support.microsoft.com/viva/engage/broadcasts-in-engage-events
-- [contradicted, blocker] Cost and licensing: charge absence / absence: No charge is published for the new event types. | Found: Teams Attendee Capacity Packs are add-on licenses for Teams Enterprise that let event organizers host events for up to 100,000 attendees. | Fix: Narrow 'No meter or charge is published for the new event types' to 'No consumption meter is stated in the pages read. Microsoft Support links Engage broadcast capacity to Teams Attendee Capacity Packs, which are paid add-on licences for larger events.' Cite https://support.microsoft.com/viva/engage/broadcasts-in-engage-events and https://learn.microsoft.com/microsoftteams/teams-add-on-licensing/attendee-capacity-pack. Do not add a monetary price. | Source: https://learn.microsoft.com/microsoftteams/teams-add-on-licensing/attendee-capacity-pack
-- [contradicted, blocker] Cost and licensing: indirect cost; rationale: cost / cost: The only costs shown by the sources are indirect admin, organiser and communications time. | Found: After April 1, 2026, when your Teams Premium term expires, events with capabilities to engage with audiences that have more than 3,000 attendees require an attendee pack sized to the desired attendee capacity. | Fix: Change 'The known cost is indirect' to 'Indirect costs include admin policy checks, organiser migration and guidance updates; larger broadcasts can also require Teams Attendee Capacity Pack add-on licences.' Replace the cost rationale with 'Low for migration and events within existing licensed capacity: admin and organiser time. Larger broadcasts may require a Teams Attendee Capacity Pack add-on.' Cite https://support.microsoft.com/viva/engage/broadcasts-in-engage-events and https://learn.microsoft.com/microsoftteams/teams-add-on-licensing/attendee-capacity-pack. | Source: https://learn.microsoft.com/microsoftteams/teams-add-on-licensing/attendee-capacity-pack
-- [contradicted, blocker] front matter: defaultState; Why it matters: arrival behaviour / default: The availability and activation behaviour of the Engage event capability is unknown. | Found: Any user can create Engage events on their storyline, and community admins can create Engage events for their community. ... Choose from the three event types: Async, Meeting, or Broadcast. Async is the default. | Fix: Set defaultState to 'user-opt-in'. Replace 'Microsoft has not stated what else happens on arrival for the broadcast, meeting-based and custom event types' with 'Organisers choose to create an Engage event: any user can create one on their own storyline, and community admins can create one for their community. Async is the default event type; broadcast or meeting is selected by enabling the corresponding toggle, subject to Teams policies.' Cite https://support.microsoft.com/viva/engage/organize-an-engage-event and https://support.microsoft.com/viva/engage/meetings-in-engage-events. Retain the separate mandatory legacy-retirement warning and act-now action. | Source: https://support.microsoft.com/viva/engage/organize-an-engage-event
-- [contradicted, blocker] front matter: licensing.model / licensing: The licensing model for all described event capabilities is included. | Found: Teams Attendee Capacity Packs are add-on licenses for Teams Enterprise ... With Teams Enterprise, event organizers can ... Host events for up to 10,000 attendees in view-only mode (with Q&A). | Fix: Set licensing.model to 'mixed' and retain the documented Viva Engage Core requirement while qualifying the capacity-dependent add-on: 'Viva Engage Core comes with Microsoft 365; when licensing is enforced, each user needs a Microsoft 365 license and Viva Engage Core Service Plan. Engage broadcast capacity follows Teams events capacity licensing, including Attendee Capacity Pack add-ons for larger events.' Cite https://learn.microsoft.com/viva/engage/setup, https://support.microsoft.com/viva/engage/broadcasts-in-engage-events and https://learn.microsoft.com/microsoftteams/teams-add-on-licensing/attendee-capacity-pack. | Source: https://learn.microsoft.com/microsoftteams/teams-add-on-licensing/attendee-capacity-pack
-- [contradicted, blocker] Governance controls: applicability prose; rationale: risk; Open questions: admin controls / absence: Microsoft has not said which admin controls govern Engage events, so the listed Teams controls are only alternatives. | Found: Teams powers the live experience, including roles, controls, recording behavior, and compliance. Microsoft Teams town hall policies and settings apply. | Fix: Replace the paragraph beginning 'Both rows are Teams admin center controls' with 'Microsoft Support says Teams town hall policies and settings apply to Engage broadcasts, and Teams meeting and webinar policies govern Engage meetings. Engage adds the event page and conversation layer.' Cite https://support.microsoft.com/viva/engage/broadcasts-in-engage-events and https://support.microsoft.com/viva/engage/meetings-in-engage-events. In the risk rationale replace 'Microsoft has not said which admin controls cover Engage events' with 'Teams policies govern the live event layer while organisers manage feed engagement'. Remove the Open questions bullet asking whether those Teams policies apply. | Source: https://support.microsoft.com/viva/engage/broadcasts-in-engage-events
-These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] What's changing: mapping Teams Q&A onto Engage feed / absence: Microsoft Learn does not explain how Teams Q&A maps onto the Engage event feed. | Found: Searched: Viva Engage Engage events licensing pricing meter broadcast town hall webinar; Viva Engage events moderation anonymous posting separate admin QnAEngagementMode AllowTownhalls policy. Read manage-qna-for-teams and Microsoft Support broadcasts-in-engage-events; the mapping is on Support. | Fix: Replace the final sentence of What's changing with 'Microsoft Support says the Engage broadcast event feed appears as Q&A in Teams, with posts, comments and reactions synchronized between Engage and Teams.' Cite https://support.microsoft.com/viva/engage/broadcasts-in-engage-events.
-- [supported, minor] Risk assessment: Attendee access applicability caveat / absence: Learn does not explicitly identify whether the Teams attendee policy governs events created in Engage. | Found: Searched: Viva Engage events broadcast meeting custom moderated anonymous licensing Teams policy enable disable default; "Engage events" "default" "admin". Read set-up-events, organize-live-event and Support broadcasts-in-engage-events and meetings-in-engage-events. | Fix: Replace 'Learn does not say whether that policy governs events created in Engage' with 'Microsoft Support says Teams town hall policies and settings apply to Engage broadcasts, and Teams webinar policies govern Engage meetings; the Engage event page also follows its community or storyline access rules.' Cite https://support.microsoft.com/viva/engage/broadcasts-in-engage-events, https://support.microsoft.com/viva/engage/meetings-in-engage-events and https://support.microsoft.com/viva/engage/organize-an-engage-event. Do not equate the Teams default with public access to an Engage event page.
-- [supported, minor] Cost and licensing: Teams licensing overview scope; rationale: cost / absence: The Teams events licensing overview does not itself mention events created in Viva Engage. | Found: Searched: "Engage events" "license"; Viva Engage Engage events licensing pricing meter broadcast town hall webinar. Read the full Teams events licensing overview; it does not name Viva Engage. Support broadcasts-in-engage-events links Engage capacity to Teams attendee packs. | Fix: After the overview-scope sentence add 'Microsoft Support nevertheless explicitly aligns Engage broadcast capacity with Teams events and links to the Attendee Capacity Pack requirements.' Cite https://support.microsoft.com/viva/engage/broadcasts-in-engage-events. Do not use the omission from the overview to imply that Teams capacity licensing is irrelevant to Engage broadcasts.
-- [supported, minor] controls[0].note: unconfirmed Engage applicability / applicability: The correctly documented Teams large-audience control is presented as unconfirmed for Engage events. | Found: Because Engage broadcasts leverage Teams town halls, Microsoft Teams town hall policies determine who in your organization can create broadcast events | Fix: Replace the first two sentences of controls[0].note and the rendered note with 'Teams town hall policies determine who can create Engage broadcast events, according to Microsoft Support.' Add https://support.microsoft.com/viva/engage/broadcasts-in-engage-events to sources. Retain the supported scheduling consequence and preview qualification. | Source: https://support.microsoft.com/viva/engage/broadcasts-in-engage-events
-- [supported, minor] controls[1].note: unconfirmed Engage applicability / applicability: The correctly documented Teams Q&A control is presented as unconfirmed for the Engage moderated feed. | Found: Teams meeting and webinar policies determine all meeting controls ... Viva Engage doesn't override Teams webinar policies. It layers engagement and discovery over the Teams policy. | Fix: Replace controls[1].note and its rendered counterpart with 'Controls Q&A in Teams meetings and events. Engage meetings follow Teams meeting and webinar policies; the Engage feed is synchronized with Teams. Engage event moderation and anonymous engagement are organiser and co-organiser options.' Cite https://support.microsoft.com/viva/engage/meetings-in-engage-events and https://support.microsoft.com/viva/engage/organize-an-engage-event. Do not describe the Teams switch as an independent Engage feed moderation or anonymity setting. | Source: https://support.microsoft.com/viva/engage/meetings-in-engage-events
+- [contradicted, blocker] Risk assessment: Data exposure / absence: Whether Engage event questions are ingested into the organiser's mailbox is not stated. | Found: If the meeting organizer enables anonymous posting, the questions attendees post are ingested into the organizer's mailbox for eDiscovery. | Fix: Replace the final sentence with: 'For the event feed presented as Q&A within Teams, the documented Teams Q&A mailbox-ingestion rule applies; Microsoft does not separately describe mailbox ingestion for questions posted directly in Engage.' The class membership is stated at https://support.microsoft.com/viva/engage/broadcasts-in-engage-events and the rule at https://learn.microsoft.com/microsoftteams/manage-qna-for-teams. This does not identify the anonymous posting user. | Source: https://learn.microsoft.com/microsoftteams/manage-qna-for-teams
+- [contradicted, blocker] Scope / absence: Whether Engage events share the enabled-sign-ins prerequisite is not stated. | Found: Before rolling out Viva Engage experiences to Teams ... Enable sign-ins for the Office 365 Viva Engage service in Microsoft Entra ID | Fix: Replace 'Whether Engage events share that prerequisite is not stated' with 'This prerequisite also applies to Engage event participation through Teams: Microsoft requires enabled Office 365 Viva Engage sign-ins for Viva Engage experiences in Teams.' Cite https://learn.microsoft.com/microsoftteams/teams-viva-experiences, whose Rich Engagement Features include joining and engaging with community events. The Teams Q&A prerequisite also covers the broadcast feed displayed as Q&A in Teams. | Source: https://learn.microsoft.com/microsoftteams/teams-viva-experiences
+- [contradicted, blocker] front matter: cost; rationale: cost / consistency: The low cost rating is consistent with the documented licensing. | Found: cost: "low"; Low. Migration and events within existing licensed capacity cost admin and organiser time. Larger broadcasts may require a Teams Attendee Capacity Pack add-on. | Fix: Set cost to 'medium' and replace the cost rationale with 'Medium. Larger broadcasts can require Teams Attendee Capacity Pack add-on licences for organisers; migration and guidance updates also take admin and organiser time.' The standard defines low as indirect cost only and medium as add-on licences for a subset of users; the add-ons are confirmed at https://learn.microsoft.com/microsoftteams/teams-add-on-licensing/attendee-capacity-pack.
 -->

@@ -9,8 +9,8 @@ status: "in-development"
 releasePhase: ["General Availability","Preview"]
 clouds: ["Worldwide (Standard Multi-Tenant)"]
 platforms: ["Developer"]
-targetDate: "November CY2026"
-previewDate: "October CY2026"
+targetDate: "January CY2027"
+previewDate: "December CY2026"
 risk: "medium"
 cost: "variable"
 impact: "low"
@@ -79,7 +79,7 @@ controls:
       kind: "graph"
       call: "POST https://graph.microsoft.com/beta/copilot/costManagement/spendingPolicies"
       docs: "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/cost-management/spendingpolicy-create"
-    note: "Beta API; CopilotCostManagement-Policy.ReadWrite.All; Billing or Global Admin. Created disabled; link a group via Add assigned group. Nonempty assignedGroups at creation also needs CopilotCostManagement-Assignment.ReadWrite.All."
+    note: "Beta API. The request body sets periodLimit, perUserLimit and serviceSettings; use @odata.type #microsoft.graph.selectedGroupsSpendingPolicy for group scope. Created disabled; link a group via Add assigned group."
   - governs: "Review of Work IQ API credit consumption against spending limits"
     scope: "tenant"
     ui:
@@ -106,8 +106,8 @@ controls:
     note: "No setting specific to A2A or to long-running tasks is documented at the time of writing (November 2026)."
 confidence: "medium"
 created: "2026-11-16"
-updated: "2026-11-28"
-roadmapModified: "2026-10-13T23:01:05"
+updated: "2026-12-04"
+roadmapModified: "2026-12-04T00:17:04"
 changes:
   - date: "2026-11-16"
     note: "First briefing for this roadmap item; Learn documents A2A task methods and Work IQ billing and policy controls, but not the long-running feature itself."
@@ -129,11 +129,15 @@ changes:
     note: "Corrected after verification: removed the claim that Learn does not confirm the user-permission limit for later-finishing tasks, narrowed the risk rationale, reworded the MCP policy note and extended the spending-policy path."
   - date: "2026-11-28"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 108 statements not yet confirmed"
-version: 4
+  - date: "2026-12-04"
+    note: "Corrected after verification: the spending-policy row note now names the request-body properties and the group-scope @odata.type, with permissions moved to the notes; record dates updated to preview December CY2026 and target January CY2027."
+  - date: "2026-12-04"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 108 statements confirmed"
+version: 5
 verification:
-  status: "verified-with-gaps"
-  date: "2026-11-28"
-  version: 4
+  status: "verified"
+  date: "2026-12-04"
+  version: 5
   model: "gpt-6.1-sol"
   engine: "copilot"
   claims: 108
@@ -141,14 +145,14 @@ verification:
   unconfirmed: 0
   contradicted: 0
   attempts: 0
-  hash: "10a1a2434fc1855bab4149e70879fa0c"
+  hash: "94076867977bac99e09203db87c8a7f1"
 ---
 
 ## What's changing
 
 Microsoft plans to let agents run durable, long-running tasks against Work IQ over both the Agent-to-Agent (A2A) protocol and the Model Context Protocol (MCP). The roadmap item describes progress tracking, later retrieval of results and cancellation. It is listed for the Developer platform, in the Worldwide (Standard Multi-Tenant) cloud only.
 
-The roadmap item is In development, with a preview date of October CY2026 and a target date of November CY2026, and its release phases are Preview and General Availability. These are Microsoft's targets, not commitments. Microsoft Learn does not describe this roadmap feature as such at the time of writing (November 2026), so what follows about its behaviour is the roadmap's description.
+The roadmap item is In development, with a preview date of December CY2026 and a target date of January CY2027, and its release phases are Preview and General Availability. These are Microsoft's targets, not commitments. Microsoft Learn does not describe this roadmap feature as such at the time of writing (November 2026), so what follows about its behaviour is the roadmap's description.
 
 Learn already documents related building blocks for A2A. The Work IQ A2A overview says Work IQ supports the GetTask, CancelTask and SubscribeToTask methods for managing tasks, and its sample agent card lists `"pushNotifications": false`. Learn does not yet describe progress reporting, how long a task or its result is kept, or any task mechanism for the Work IQ MCP server.
 
@@ -219,7 +223,7 @@ Work IQ requests run as a signed-in user, so the feature reaches only what that 
 <thead><tr><th>Control</th><th>Admin UI</th><th>API and automation</th></tr></thead>
 <tbody>
 <tr><td data-label="Control"><strong>Whether Work IQ MCP tool requests, including write operations, are allowed</strong><br><small>Tenant</small><br><small class="controls__note">Tenant-level on/off only. Changes can take up to 24 hours. Applies to each Work IQ MCP tool request; A2A coverage and policy re-evaluation on task resume are not documented.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Agents › Tools › Work IQ MCP › Policy <a href="https://learn.microsoft.com/microsoft-365/copilot/extensibility/work-iq/mcp/policy-governance-mcp" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
-<tr><td data-label="Control"><strong>Credit limits and which services, including Work IQ API, a group can spend on</strong><br><small>Group</small><br><small class="controls__note">Beta API; CopilotCostManagement-Policy.ReadWrite.All; Billing or Global Admin. Created disabled; link a group via Add assigned group. Nonempty assignedGroups at creation also needs CopilotCostManagement-Assignment.ReadWrite.All.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Copilot › Cost Management › Configuration › + Add spending policy › Policy scope › Identity › Specific groups › Select agents and services › Set limits and alerts <a href="https://learn.microsoft.com/microsoft-365/copilot/usage-based-billing-manage-copilot-credits" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>Microsoft Graph</strong><br><code>POST https://graph.microsoft.com/beta/copilot/costManagement/spendingPolicies</code> <a href="https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/cost-management/spendingpolicy-create" rel="noopener" class="controls__docs">Learn</a></td></tr>
+<tr><td data-label="Control"><strong>Credit limits and which services, including Work IQ API, a group can spend on</strong><br><small>Group</small><br><small class="controls__note">Beta API. The request body sets periodLimit, perUserLimit and serviceSettings; use @odata.type #microsoft.graph.selectedGroupsSpendingPolicy for group scope. Created disabled; link a group via Add assigned group.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Copilot › Cost Management › Configuration › + Add spending policy › Policy scope › Identity › Specific groups › Select agents and services › Set limits and alerts <a href="https://learn.microsoft.com/microsoft-365/copilot/usage-based-billing-manage-copilot-credits" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>Microsoft Graph</strong><br><code>POST https://graph.microsoft.com/beta/copilot/costManagement/spendingPolicies</code> <a href="https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/cost-management/spendingpolicy-create" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Review of Work IQ API credit consumption against spending limits</strong><br><small>Tenant</small><br><small class="controls__note">UI has Policies and Agents and services views. API is beta and reports one completed UTC day per call; it is not specific to long-running tasks.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Copilot › Cost Management › Consumption <a href="https://learn.microsoft.com/microsoft-365/copilot/usage-based-billing-copilot-credits-monitor-spending" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>Microsoft Graph</strong><br><code>GET https://graph.microsoft.com/beta/copilot/costManagement/usageReports/serviceUsageRecords?startDate={startDate}&amp;endDate={endDate}</code> <a href="https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/cost-management/costmanagementserviceusagerecord-list" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Whether the Work IQ service principal exists in the tenant</strong><br><small>Tenant</small><br><small class="controls__note">Manual setup lists Global Administrator. MCP overview: created automatically on first use; manual provisioning is for when it does not yet exist. Not a per-feature switch.</small></td><td data-label="Admin UI"><em class="controls__gap">Not yet documented</em></td><td data-label="API and automation"><strong>Azure CLI</strong><br><code>az ad sp create --id fdcc1f02-fc51-4226-8753-f668596af7f7</code> <a href="https://learn.microsoft.com/microsoft-365/copilot/extensibility/work-iq/enable-work-iq" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Tenant switch for Work IQ A2A and MCP long-running tasks</strong><br><small>Tenant</small><br><small class="controls__note">No setting specific to A2A or to long-running tasks is documented at the time of writing (November 2026).</small></td><td data-label="Admin UI"><em class="controls__gap">Not yet documented</em></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
@@ -228,7 +232,7 @@ Work IQ requests run as a signed-in user, so the feature reaches only what that 
 
 No control specific to long-running tasks is documented at the time of writing (November 2026). The rows above are existing Work IQ and billing controls. The MCP policy is tenant-wide only; Learn says per-user, per-app and per-agent policy is not part of the initial control surface. Learn does not confirm that either the MCP policy or a spending policy is applied when a task is resumed.
 
-The Cost Management Graph APIs are in beta, and Microsoft says APIs under /beta are subject to change and not supported in production applications. Creating a spending policy also requires the Billing Administrator or Global Administrator role. The create call's required body properties are @odata.type, displayName, periodLimit, perUserLimit and serviceSettings. Spending policies limit credits but do not reserve them.
+The Cost Management Graph APIs are in beta, and Microsoft says APIs under /beta are subject to change and not supported in production applications. Creating a spending policy also requires the Billing Administrator or Global Administrator role. The create call needs the CopilotCostManagement-Policy.ReadWrite.All permission; supplying a nonempty assignedGroups at creation also needs CopilotCostManagement-Assignment.ReadWrite.All. The create call's required body properties are @odata.type, displayName, periodLimit, perUserLimit and serviceSettings. Spending policies limit credits but do not reserve them.
 
 ## Open questions
 
@@ -242,10 +246,4 @@ The Cost Management Graph APIs are in beta, and Microsoft says APIs under /beta 
 risk: Medium. Tasks that run beyond a single request extend how long an agent acts on Microsoft 365 data; token lifetime, task-result storage and task-specific audit events are not documented.
 cost: Variable. Work IQ API use consumes Copilot Credits shared with other services; Microsoft has not published whether long-running tasks are priced differently.
 impact: Low. The roadmap lists the Developer platform; Microsoft has not stated what happens on arrival.
--->
-
-<!-- verifier-findings (2026-11-28, verified-with-gaps; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[1].api; Governance controls table; Governance controls prose / command: POST https://graph.microsoft.com/beta/copilot/costManagement/spendingPolicies creates a group spending policy with service selection and credit limits, initially disabled and awaiting audience linkage. | Found: POST https://graph.microsoft.com/beta/copilot/costManagement/spendingPolicies Required properties are displayName, periodLimit, perUserLimit, and serviceSettings. A new policy is created disabled. | Fix: Append to controls[1].note and the matching table note: 'The request body sets periodLimit, perUserLimit and serviceSettings; use @odata.type #microsoft.graph.selectedGroupsSpendingPolicy for group scope.' The existing endpoint and safe-create qualification can stay. | Source: https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/cost-management/spendingpolicy-create
 -->
