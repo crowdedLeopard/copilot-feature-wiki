@@ -84,15 +84,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 58 statements confirmed"
   - date: "2026-11-27"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 54 statements confirmed"
+  - date: "2026-12-04"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 53 statements not yet confirmed"
 version: 3
 verification:
-  status: "verified"
-  date: "2026-11-27"
+  status: "verified-with-gaps"
+  date: "2026-12-04"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 54
-  confirmed: 54
+  claims: 53
+  confirmed: 53
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -186,4 +188,10 @@ The SharePoint setting is tenant-wide, and Learn says Multi-Geo tenants must run
 risk: Medium. Until a policy applies the meeting label to artifacts, recordings, transcripts and Loop notes are not labelled from the meeting, and Microsoft has not stated the default for this setting.
 cost: Low. The only cost the sources show is admin time and licences organisations may already hold: the service description ties sensitivity labelling to Microsoft 365 E5 or IPG, and some meeting label options to Teams Premium. A licence specific to this setting is not yet published.
 impact: Medium. Meeting organisers and participants who record or transcribe meetings notice it: a labelled recording that is encrypted cannot be downloaded, and an unencrypted download loses its label.
+-->
+
+<!-- verifier-findings (2026-12-04, verified-with-gaps; checked by gpt-6.1-sol)
+The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
+- [supported, minor] controls[0].ui; Governance controls: first table row / admin-path: The Purview route is Solutions > Information Protection > Publishing policies > Publish label > Apply meeting label to artifacts. | Found: Solutions > Information Protection > Publishing policies. ... select Publish label ... On the Choose sensitivity labels to publish page, select the Choose sensitivity labels to publish link. | Fix: Include the omitted label-selection step: 'Solutions > Information Protection > Publishing policies > Publish label > Choose sensitivity labels to publish > Apply meeting label to artifacts'. The navigation is documented at https://learn.microsoft.com/purview/create-sensitivity-labels#publish-sensitivity-labels-by-creating-a-label-policy; the existing meetings-page docs link correctly documents the final control. | Source: https://learn.microsoft.com/purview/create-sensitivity-labels
 -->

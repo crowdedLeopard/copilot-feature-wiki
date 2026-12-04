@@ -41,7 +41,7 @@ sources:
     url: "https://learn.microsoft.com/office365/servicedescriptions/teams-service-description"
     kind: "learn"
 videos: []
-related: ["microsoft-teams-customize-blocked-file-extensions-for-weaponizable-file-protection","microsoft-teams-phishing-detection-in-teams-messaging","microsoft-teams-near-real-time-detection-of-malicious-qr-codes-in-messages","ediscovery"]
+related: ["microsoft-teams-phishing-detection-in-teams-messaging","microsoft-teams-near-real-time-detection-of-malicious-qr-codes-in-messages","ediscovery"]
 controls:
   - governs: "Viewing and exporting security detections in Teams"
     scope: "tenant"
@@ -55,16 +55,16 @@ controls:
     scope: "tenant"
     ui:
       surface: "Teams admin center"
-      path: "Messaging settings > Messaging safety > Scan messages for file types that are not allowed"
+      path: "Messaging > Messaging settings > Messaging safety > Weaponizable file protection"
       docs: "https://learn.microsoft.com/microsoftteams/weaponizable-file-protection-teams"
     api:
       kind: "powershell"
       call: "Set-CsTeamsMessagingConfiguration -FileTypeCheck \"Enabled\" -Identity Global"
       docs: "https://learn.microsoft.com/microsoftteams/weaponizable-file-protection-teams"
-    note: "Controls the protection, not the report. The feature page says the blocked file-type list is not configurable, but the PowerShell reference documents CustomBlockList with FileTypeBlockList when FileTypeCheck is Enabled."
+    note: "Controls the protection, not the report. When protection is on, Microsoft documents customizing blocked file extensions in the Teams admin center or PowerShell (CustomBlockList with FileTypeBlockList when FileTypeCheck is Enabled)."
 confidence: "medium"
 created: "2026-11-23"
-updated: "2026-11-23"
+updated: "2026-12-04"
 roadmapModified: "2026-09-01T23:00:02"
 changes:
   - date: "2026-11-23"
@@ -79,19 +79,23 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 66 statements confirmed"
   - date: "2026-12-04"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 2 of 70 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 2
+  - date: "2026-12-04"
+    note: "Corrected the Weaponizable File Protection admin path to Messaging > Messaging settings > Messaging safety > Weaponizable file protection, and its note to say blocked file extensions can be customised when protection is on."
+  - date: "2026-12-04"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 69 statements confirmed"
+version: 3
 verification:
-  status: "held"
+  status: "verified"
   date: "2026-12-04"
-  version: 2
+  version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 70
-  confirmed: 68
+  claims: 69
+  confirmed: 69
   unconfirmed: 0
-  contradicted: 2
-  attempts: 1
-  hash: "71a4308f7c9b1b8dbf8b2cc1a337aa81"
+  contradicted: 0
+  attempts: 0
+  hash: "8aa81bc35bd130f95aac1c7cce5e6371"
 ---
 
 ## What's changing
@@ -159,7 +163,7 @@ To open Teams admin center reports, the reporting reference says you must be ass
 <thead><tr><th>Control</th><th>Admin UI</th><th>API and automation</th></tr></thead>
 <tbody>
 <tr><td data-label="Control"><strong>Viewing and exporting security detections in Teams</strong><br><small>Tenant</small><br><small class="controls__note">Teams or Skype for Business administrator, or Global reader (tenant-level aggregate only), per the Teams reporting reference.</small></td><td data-label="Admin UI"><strong>Teams admin center</strong><br>Analytics &amp; reports › Protection reports › View reports › Report › Security detections <a href="https://learn.microsoft.com/microsoftteams/teams-analytics-and-reports/security-detections-report" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
-<tr><td data-label="Control"><strong>Weaponizable File Protection, which blocks messages with listed file types in chats and channels</strong><br><small>Tenant</small><br><small class="controls__note">Controls the protection, not the report. The feature page says the blocked file-type list is not configurable, but the PowerShell reference documents CustomBlockList with FileTypeBlockList when FileTypeCheck is Enabled.</small></td><td data-label="Admin UI"><strong>Teams admin center</strong><br>Messaging settings › Messaging safety › Scan messages for file types that are not allowed <a href="https://learn.microsoft.com/microsoftteams/weaponizable-file-protection-teams" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-CsTeamsMessagingConfiguration -FileTypeCheck &quot;Enabled&quot; -Identity Global</code> <a href="https://learn.microsoft.com/microsoftteams/weaponizable-file-protection-teams" rel="noopener" class="controls__docs">Learn</a></td></tr>
+<tr><td data-label="Control"><strong>Weaponizable File Protection, which blocks messages with listed file types in chats and channels</strong><br><small>Tenant</small><br><small class="controls__note">Controls the protection, not the report. When protection is on, Microsoft documents customizing blocked file extensions in the Teams admin center or PowerShell (CustomBlockList with FileTypeBlockList when FileTypeCheck is Enabled).</small></td><td data-label="Admin UI"><strong>Teams admin center</strong><br>Messaging › Messaging settings › Messaging safety › Weaponizable file protection <a href="https://learn.microsoft.com/microsoftteams/weaponizable-file-protection-teams" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-CsTeamsMessagingConfiguration -FileTypeCheck &quot;Enabled&quot; -Identity Global</code> <a href="https://learn.microsoft.com/microsoftteams/weaponizable-file-protection-teams" rel="noopener" class="controls__docs">Learn</a></td></tr>
 </tbody>
 </table>
 
@@ -178,11 +182,4 @@ The Sender MRI column is meant for blocking the sender on the External Access pa
 risk: Low. The report only shows detections that Teams security protections have already raised, and the exported CSV adds sender and recipient identifiers that need handling as personal data.
 cost: Low. The only cost the sources show is admin time to review and export detections; no licence requirement or meter specific to this report is published.
 impact: Low. Teams and security administrators notice it; the report displays sender and recipient information for administrators.
--->
-
-<!-- verifier-findings (2026-12-04, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] controls[1].ui; Governance controls table / admin-path: Weaponizable File Protection is at Messaging settings > Messaging safety > Scan messages for file types that are not allowed in Teams admin center. | Found: In the left navigation, go to Messaging > Messaging settings. ... Under Messaging safety, turn the Weaponizable file protection toggle Off or On. | Fix: Replace controls[1].ui.path and the corresponding rendered table path with 'Messaging > Messaging settings > Messaging safety > Weaponizable file protection', as documented at https://learn.microsoft.com/microsoftteams/weaponizable-file-protection-teams. | Source: https://learn.microsoft.com/microsoftteams/weaponizable-file-protection-teams
-- [contradicted, blocker] controls[1].note; Governance controls table / behaviour: The Weaponizable File Protection feature page says the blocked file-type list is not configurable. | Found: When weaponizable file protection is turned on, you can use the Teams admin center or PowerShell to customize which file extensions are blocked. | Fix: Replace controls[1].note and the corresponding rendered note with: 'Controls the protection, not the report. When protection is on, Microsoft documents customizing blocked file extensions in the Teams admin center or PowerShell; the PowerShell reference documents CustomBlockList with FileTypeBlockList when FileTypeCheck is Enabled.' | Source: https://learn.microsoft.com/microsoftteams/weaponizable-file-protection-teams
 -->

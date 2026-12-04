@@ -116,18 +116,20 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 73 statements confirmed"
   - date: "2026-11-27"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 71 statements confirmed"
+  - date: "2026-12-04"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 0 of 71 statements contradicted, 1 unconfirmed; taken offline until corrected"
 version: 3
 verification:
-  status: "verified"
-  date: "2026-11-27"
+  status: "held"
+  date: "2026-12-04"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
   claims: 71
-  confirmed: 71
-  unconfirmed: 0
+  confirmed: 70
+  unconfirmed: 1
   contradicted: 0
-  attempts: 0
+  attempts: 1
   hash: "b5850794611c3c3acf764597ad6a0519"
 ---
 
@@ -225,4 +227,10 @@ The Enforce setting of a content scan job decides whether the scanner enforces c
 risk: Low. Custom Reporting is off until an administrator enables it; once on, reporting data sits in the scanner cluster SQL database, where SQL Server database permissions govern who can read it.
 cost: Low. Microsoft has published no licence or meter specific to the export; the known costs are admin time and SQL Server capacity, and the scanner already needs an information protection licence for its service account.
 impact: Low. Administrators and reporting teams that run the information protection scanner would notice it; the roadmap item names no effect on end users.
+-->
+
+<!-- verifier-findings (2026-12-04, held; checked by gpt-6.1-sol)
+The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [unsupported, blocker] Cost and licensing: Indirect costs / availability: SQL Server 2016 is the minimum version for the listed scanner database editions. | Found: Searched: "information protection scanner" "SQL Server 2016" minimum. Read deploy-scanner-prereqs SQL server requirements and matching Learn search excerpts; they specify lifecycle support or active ESUs, not a fixed SQL Server 2016 minimum. | Fix: Replace 'SQL Server 2016 is the minimum version for the editions listed' with 'the SQL Server version must be in mainstream or extended support, or have active Extended Security Updates (ESUs) coverage', as stated at https://learn.microsoft.com/purview/deploy-scanner-prereqs#sql-server-requirements.
 -->

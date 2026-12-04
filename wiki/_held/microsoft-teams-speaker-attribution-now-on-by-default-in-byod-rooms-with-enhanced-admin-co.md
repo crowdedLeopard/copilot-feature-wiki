@@ -96,18 +96,20 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 67 statements confirmed"
   - date: "2026-11-27"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 65 statements not yet confirmed"
+  - date: "2026-12-04"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 3 of 63 statements contradicted, 0 unconfirmed; taken offline until corrected"
 version: 2
 verification:
-  status: "verified-with-gaps"
-  date: "2026-11-27"
+  status: "held"
+  date: "2026-12-04"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 65
-  confirmed: 64
+  claims: 63
+  confirmed: 60
   unconfirmed: 0
-  contradicted: 1
-  attempts: 0
+  contradicted: 3
+  attempts: 1
   hash: "2e12daec2eba9cb42c77becbf0b09cba"
 ---
 
@@ -225,8 +227,12 @@ cost: Medium. BYOD speaker recognition requires a room host with Teams Premium o
 impact: Medium. People who join BYOD-room meetings with an enrolled voice profile are the ones who notice, as speaker labels and Copilot insights in those meetings; most other users never see it.
 -->
 
-<!-- verifier-findings (2026-11-27, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-04, held; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [contradicted, blocker] controls[0].api; summary; What's changing; Risk assessment; Governance guidance; Governance controls / command: Set-CsTeamsAIPolicy -Identity Global -SpeakerAttributionBYOD Disabled turns off BYOD speaker attribution. | Found: Set-CsTeamsAIPolicy -Identity Global -SpeakerAttributionForBYOD Disabled | Fix: Replace controls[0].api.call and its rendered command with 'Set-CsTeamsAIPolicy -Identity Global -SpeakerAttributionForBYOD Disabled'. Use SpeakerAttributionForBYOD in the summary and every operational instruction or explanation of the current cmdlet. Preserve SpeakerAttributionBYOD only in explicitly attributed quotations or descriptions of the roadmap record. The current reference at https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsaipolicy?view=teams-ps documents SpeakerAttributionForBYOD. | Source: https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsaipolicy?view=teams-ps
+- [contradicted, blocker] What's changing: final paragraph; Risk assessment: Change & support; Open questions: parameter name / command: The voice recognition page uses SpeakerAttributionForBYOD while the cmdlet reference uses SpeakerAttributionBYOD. | Found: ### -SpeakerAttributionForBYOD Policy value of the Teams AI SpeakerAttributionForBYOD policy. | Fix: Replace the parameter-disagreement explanation with: 'The roadmap calls the setting SpeakerAttributionBYOD, but the current Set-CsTeamsAIPolicy reference and voice recognition example both use SpeakerAttributionForBYOD; use the documented parameter name.' Remove the obsolete parameter-name question and the statement that these two Learn pages use different names. Sources: https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsaipolicy?view=teams-ps and https://learn.microsoft.com/microsoftteams/rooms/voice-recognition. | Source: https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsaipolicy?view=teams-ps
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [contradicted, minor] front matter: impact; rationale: impact / consistency: The medium impact rating does not fit the standard's high-impact classification for a change to default behaviour. | Found: impact: "medium" defaultState: "on" Speaker attribution for BYOD (bring your own device) meeting rooms is now on by default | Fix: Set impact to high and replace its rationale with: "High. Speaker attribution in BYOD rooms is enabled by default, changing how enrolled speakers are labelled in qualifying meetings." The standard classifies a change to default behaviour as high impact.
+- [supported, minor] Governance controls: New-CsTeamsAIPolicy; Governance guidance: At rollout / command: New-CsTeamsAIPolicy creates a custom Teams AI policy. | Found: This cmdlet creates a Teams AI policy. | Fix: Add https://learn.microsoft.com/powershell/module/microsoftteams/new-csteamsaipolicy?view=teams-ps to sources for the statement that New-CsTeamsAIPolicy creates a policy. | Source: https://learn.microsoft.com/powershell/module/microsoftteams/new-csteamsaipolicy?view=teams-ps
+- [contradicted, minor] front matter: impact; rationale: impact / consistency: A medium impact rating fits the standard despite this being a change to default behaviour. | Found: impact: "medium"; defaultState: "on"; Speaker attribution for BYOD (bring your own device) meeting rooms is now on by default | Fix: Set impact to high and its rationale to: 'High. Speaker attribution in BYOD rooms is enabled by default, changing how enrolled speakers are labelled in qualifying meetings.' The standard defines a change to default behaviour as high impact.
 -->

@@ -1,0 +1,627 @@
+{
+  "slug": "m365-copilot-infinite-scroll-chat-history",
+  "roadmapId": 557348,
+  "title": "Microsoft 365 Copilot Chat: chat history loads older conversations as users scroll",
+  "status": "held",
+  "date": "2026-12-04",
+  "version": 1,
+  "model": "gpt-6.1-sol",
+  "engine": "copilot",
+  "attempts": 1,
+  "standard": "8d9ea11d6387",
+  "writerStandard": "09a7e0bf2292",
+  "verifierVerdict": "hold",
+  "notes": [
+    "claim 27: severity major on a rationale: risk rating lowered to minor; ratings are judgements and cannot hold a page"
+  ],
+  "hold": {
+    "reason": "failed",
+    "since": "2026-12-04",
+    "reasons": [
+      "1 blocking finding (claim 37)"
+    ]
+  },
+  "counts": {
+    "claims": 46,
+    "confirmed": 42,
+    "unconfirmed": 2,
+    "contradicted": 2,
+    "blocker": 1,
+    "major": 1,
+    "minor": 5
+  },
+  "summary": "The page overstates what prevents permanent deletion: another retention policy must cover the same location, not merely apply to the mailbox. The launch and history-loading details are supported, but Microsoft's conflicting retention-command requirements also need to be disclosed.",
+  "claims": [
+    {
+      "n": 1,
+      "where": "front matter: status; summary; What's changing; Scope; Governance guidance",
+      "type": "record",
+      "claim": "Roadmap item 557348 is Launched.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"status\": \"Launched\", \"statusKey\": \"launched\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 2,
+      "where": "front matter: releasePhase; What's changing; Scope",
+      "type": "record",
+      "claim": "The release phase is General Availability.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"releasePhase\": [\"General Availability\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 3,
+      "where": "front matter: platforms; What's changing; Scope; Open questions",
+      "type": "record",
+      "claim": "Web is the only platform listed in the roadmap record.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"platforms\": [\"Web\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 4,
+      "where": "front matter: clouds; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap lists Worldwide (Standard Multi-Tenant).",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 5,
+      "where": "front matter: targetDate; What's changing",
+      "type": "record",
+      "claim": "The roadmap target is April CY2026.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"targetDate\": \"April CY2026\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 6,
+      "where": "front matter: previewDate",
+      "type": "record",
+      "claim": "The record provides no preview date.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"previewDate\": null",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 7,
+      "where": "front matter: products",
+      "type": "record",
+      "claim": "The roadmap product is Microsoft Copilot (Microsoft 365).",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"products\": [\"Microsoft Copilot (Microsoft 365)\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 8,
+      "where": "front matter: roadmapModified",
+      "type": "record",
+      "claim": "The roadmap modification timestamp is 2026-04-23T23:15:05.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"modified\": \"2026-04-23T23:15:05\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 9,
+      "where": "title; summary; What's changing; Governance guidance; rationale: impact",
+      "type": "behaviour",
+      "claim": "The web chat-history list loads older conversations automatically as users scroll.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/release-notes",
+      "quote": "**Infinite scroll chat history** [Web]\n\nInfinite scroll makes it easier to browse older Copilot chat sessions by loading conversations automatically as users scroll.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 10,
+      "where": "summary; What's changing; Risk assessment: Change & support; rationale: impact",
+      "type": "behaviour",
+      "claim": "Users previously clicked to load older chats and no longer need to do so.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/release-notes",
+      "quote": "What changed: Users no longer need to click to load older chats; conversations appear continuously as they scroll.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 11,
+      "where": "front matter: licensing.notes; What's changing; Cost and licensing",
+      "type": "availability",
+      "claim": "The release notes list infinite scroll under Microsoft 365 Copilot Chat for Web.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/release-notes",
+      "quote": "### Microsoft 365 Copilot Chat\n\n- **Infinite scroll chat history** [Web]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 12,
+      "where": "What's changing; front matter: changes",
+      "type": "date",
+      "claim": "Infinite scroll is listed in the June 16, 2026 release-notes update.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/release-notes",
+      "quote": "## June 16, 2026\n\nUpdates released between June 2, 2026, June 16, 2026\n\n### Microsoft 365 Copilot Chat",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 13,
+      "where": "What's changing",
+      "type": "date",
+      "claim": "That release-notes update covers releases between June 2 and June 16, 2026.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/release-notes",
+      "quote": "Updates released between June 2, 2026, June 16, 2026",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 14,
+      "where": "What's changing; Scope: Rollout",
+      "type": "behaviour",
+      "claim": "Microsoft introduces Copilot features gradually to a subset of tenant users before expanding across the organisation.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/release-notes",
+      "quote": "Copilot features are introduced using a safe deployment model, gradually rolling out to a subset of users within a tenant before expanding across the organization.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 15,
+      "where": "front matter: defaultState; summary; Why it matters; rationale: impact",
+      "type": "default",
+      "claim": "The change replaces existing history-loading behaviour automatically rather than requiring administrator enablement.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/release-notes",
+      "quote": "Users no longer need to click to load older chats; conversations appear continuously as they scroll.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 16,
+      "where": "front matter: licensing.model and notes; Cost and licensing; rationale: cost",
+      "type": "licensing",
+      "claim": "The included licensing model uses Copilot Chat (Basic), which is included with eligible Microsoft 365 licences.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/plan/copilot-overview",
+      "quote": "Copilot Chat (Basic) is the standalone baseline experience included with eligible Microsoft 365 licenses.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 17,
+      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
+      "type": "absence",
+      "claim": "Microsoft has published no licence requirement specific to infinite scroll.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: '\"infinite scroll\" \"Copilot\" \"license\"' and 'Microsoft 365 Copilot infinite scroll chat history license pricing meter prerequisites roles'; read the feature release note, Copilot overview and returned licensing excerpts. No feature-specific licence was stated.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 18,
+      "where": "Cost and licensing; Open questions",
+      "type": "absence",
+      "claim": "Microsoft has not specified whether infinite scroll differs between users with and without a Microsoft 365 Copilot licence.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: '\"infinite scroll\" \"Copilot\" \"license\"'; read the returned release-note entry and licensing excerpts, plus the Copilot overview. None distinguished infinite-scroll availability by licence tier.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 19,
+      "where": "Cost and licensing: Meter; rationale: cost",
+      "type": "absence",
+      "claim": "Microsoft documents no meter or charge specific to this change.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: '\"Copilot\" \"infinite scroll\" \"meter\"'; read the feature release note, Copilot overview and pay-as-you-go meters search excerpt. The documented meter concerns agents, not loading chat history.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 20,
+      "where": "Scope: Prerequisites and roles",
+      "type": "absence",
+      "claim": "No prerequisites specific to infinite scroll are named.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Microsoft 365 Copilot infinite scroll chat history license pricing meter prerequisites roles'; read the feature release note and returned Copilot requirements excerpts. General product requirements are documented, but no additional infinite-scroll prerequisite was stated.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 21,
+      "where": "Scope: Prerequisites and roles",
+      "type": "absence",
+      "claim": "No role specific to enabling or configuring infinite scroll is named.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Microsoft 365 Copilot infinite scroll chat history license pricing meter prerequisites roles'; read the feature release note, admin settings page and returned requirements excerpts. No infinite-scroll role was named.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 22,
+      "where": "controls[0]; summary; Why it matters; Risk assessment; Governance guidance; Governance controls",
+      "type": "absence",
+      "claim": "No tenant-wide or per-user switch for infinite scroll or restoring click-to-load is documented on the UI or API surfaces.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: '\"infinite scroll\" \"Copilot\" \"settings\"' and 'Microsoft Graph copilotPolicySetting infinite scroll chat history PowerShell policy'; read configure-copilot-admin-center, manage-copilot-chat and copilotPolicySetting. No scrolling switch was documented.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 23,
+      "where": "Why it matters",
+      "type": "absence",
+      "claim": "Microsoft's description of this change names no new data source.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: '\"infinite scroll\" \"Copilot\" permissions data actions' and '\"infinite scroll\" \"Copilot\" \"access\"'; read the feature release note and privacy excerpts. The feature description names older chat sessions, not a new data source.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 24,
+      "where": "Why it matters; Risk assessment: Security & identity",
+      "type": "absence",
+      "claim": "Microsoft describes no new permission, sign-in or identity behaviour for this change.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: '\"infinite scroll\" \"Copilot\" permissions data actions' and '\"infinite scroll\" \"Copilot\" \"access\"'; read the feature release note, privacy page and management guidance. No feature-specific permission or identity change was described.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 25,
+      "where": "Risk assessment: Data exposure; rationale: risk",
+      "type": "behaviour",
+      "claim": "Copilot Chat provides users with their own stored Copilot activity history.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/plan/microsoft-365-copilot-privacy",
+      "quote": "the record of those interactions is the user's Copilot activity history. For example, this stored data provides users with Copilot activity history in Microsoft Copilot Chat",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 26,
+      "where": "Risk assessment: Data exposure",
+      "type": "behaviour",
+      "claim": "Microsoft stores Copilot interaction history with the organisation's Microsoft 365 content.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/plan/architecture-data-protection-auditing",
+      "quote": "Microsoft 365 services store Copilot interaction data. You can audit, discover, and retain this data by using Microsoft Purview.",
+      "severity": "minor",
+      "fix": "Replace 'which Microsoft stores with the organisation's other Microsoft 365 content' with 'which Microsoft 365 services store', and cite https://learn.microsoft.com/copilot/plan/architecture-data-protection-auditing. The cited privacy page describes alignment of contractual commitments, not physical co-location."
+    },
+    {
+      "n": 27,
+      "where": "rationale: risk",
+      "type": "behaviour",
+      "claim": "Infinite scroll reads no new data.",
+      "status": "unsupported",
+      "source": null,
+      "quote": "Searched: '\"infinite scroll\" \"Copilot\" permissions data actions' and '\"infinite scroll\" \"Copilot\" \"access\"'; read the release-note entry and privacy page. They describe browsing existing sessions but do not state a guarantee about additional data reads.",
+      "severity": "minor",
+      "fix": "Replace 'it reads no new data and grants no new access' with 'Microsoft describes the change as automatically loading older conversations while users scroll'."
+    },
+    {
+      "n": 28,
+      "where": "Risk assessment: Data exposure; rationale: risk",
+      "type": "behaviour",
+      "claim": "The history-browsing change does not give users access beyond content they are permitted to view.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/plan/microsoft-365-copilot-privacy",
+      "quote": "Microsoft Copilot only surfaces organizational data to which individual users have at least view permissions.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 29,
+      "where": "Risk assessment: Autonomy & actions",
+      "type": "behaviour",
+      "claim": "The feature takes no action on the user's behalf.",
+      "status": "unsupported",
+      "source": null,
+      "quote": "Searched: '\"infinite scroll\" \"Copilot\" permissions data actions'; read the feature release note and privacy page. The entry documents history loading, but does not state the broader guarantee that no action is taken on the user's behalf.",
+      "severity": "major",
+      "fix": "Replace 'No change: the feature loads list entries; it takes no action on the user's behalf' with 'Microsoft describes this feature as loading older chat conversations automatically as users scroll'."
+    },
+    {
+      "n": 30,
+      "where": "Why it matters; Governance guidance: At rollout",
+      "type": "behaviour",
+      "claim": "Users can delete their own Copilot activity history through the My Account portal.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/plan/microsoft-365-copilot-privacy",
+      "quote": "Your users can delete their Copilot activity history, which includes their prompts and the responses Copilot returns, by going to the My Account portal.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 31,
+      "where": "controls[1].governs; Why it matters; Governance guidance; Governance controls",
+      "type": "applicability",
+      "claim": "The Microsoft Copilot experiences retention location covers Microsoft 365 Copilot prompts and responses.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/create-retention-policies",
+      "quote": "Microsoft Copilot experiences: For built-in and custom Copilot experiences, all user prompts responses. Includes Microsoft 365 Copilot, Security Copilot, Copilot in Fabric, Copilot Studio.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 32,
+      "where": "Why it matters; Governance guidance: Before rollout; Governance controls",
+      "type": "behaviour",
+      "claim": "A retention policy can delete Copilot prompts and responses after their configured retention period.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/create-retention-policies",
+      "quote": "You can create a retention policy that just retains content without deleting, retains and then deletes after a specified period of time, or just deletes content after a specified period of time.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 33,
+      "where": "Why it matters; Governance controls",
+      "type": "behaviour",
+      "claim": "Retention expiry can trigger a delete operation relayed to the Copilot user app.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/retention-policies-copilot",
+      "quote": "When the retention period expires and copies a message to the SubstrateHolds folder, a delete operation is communicated to the backend service for Copilot, that then relays the same operation to the user app with Copilot.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 34,
+      "where": "Governance controls",
+      "type": "behaviour",
+      "claim": "Communication delays or caching can temporarily leave deleted messages visible in Copilot.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/retention-policies-copilot",
+      "quote": "Delays in this communication or caching can explain why, for a short period of time, users continue to see these messages in Copilot.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 35,
+      "where": "Risk assessment: Change & support; Governance guidance: After rollout",
+      "type": "behaviour",
+      "claim": "Messages visible in Copilot do not accurately reflect compliance retention or permanent deletion.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/retention-policies-copilot",
+      "quote": "Messages visible in your AI apps are not an accurate reflection of whether they are retained or permanently deleted for compliance requirements.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 36,
+      "where": "Risk assessment: Change & support; Governance guidance: After rollout",
+      "type": "behaviour",
+      "claim": "Microsoft directs administrators to verify compliance requirements with eDiscovery rather than app-visible messages.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/retention-policies-copilot",
+      "quote": "Use this section to understand how your compliance requirements are met by backend storage and processes, and should be verified by eDiscovery tools rather than by messages that are currently visible in your AI apps, such as Copilot.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 37,
+      "where": "Governance controls",
+      "type": "behaviour",
+      "claim": "Permanent deletion is suspended whenever another retention policy, Litigation Hold, delay hold or eDiscovery hold applies to the mailbox.",
+      "status": "contradicted",
+      "source": "https://learn.microsoft.com/purview/retention-policies-copilot",
+      "quote": "permanent deletion from the SubstrateHolds folder is always suspended if the mailbox is affected by another retention policy for the same location, Litigation Hold, delay hold, or if an eDiscovery hold is applied to the mailbox for legal or investigative reasons.",
+      "severity": "blocker",
+      "fix": "In the Governance controls paragraph, replace 'another retention policy, Litigation Hold, delay hold or an eDiscovery hold' with 'another retention policy for the same location, Litigation Hold, delay hold or an eDiscovery hold'. A retention policy for a different location is not the suspension condition Microsoft documents."
+    },
+    {
+      "n": 38,
+      "where": "controls[1].ui; Governance controls table",
+      "type": "admin-path",
+      "claim": "The printed Purview route reaches the static Microsoft Copilot experiences retention configuration.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/create-retention-policies",
+      "quote": "For the Assign admin units page, keep the default of Full directory. Currently, admin units aren't supported for this policy.",
+      "severity": "minor",
+      "fix": "The printed steps occur in order, but omit pass-through wizard pages. Use 'Solutions > Data Lifecycle Management > Policies > Retention policies > New retention policy > Assign admin units > Full directory > Choose the type of retention policy to create > Static > Choose locations to apply the policy > Microsoft Copilot experiences > Decide if you want to retain content, delete it, or both'."
+    },
+    {
+      "n": 39,
+      "where": "controls[1].api; Governance controls table",
+      "type": "command",
+      "claim": "The configuration guide documents Set-AppRetentionCompliancePolicy -Identity \"<policy name>\" -Applications \"User:M365Copilot\".",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/create-retention-policies",
+      "quote": "To add Microsoft 365 Copilot interactions to an existing retention policy for newer locations, such as Teams private channel messages and Viva Engage:\nSet-AppRetentionCompliancePolicy -Identity “<policy name>” -Applications \"User:M365Copilot\"",
+      "severity": "minor",
+      "fix": "Add to the row note: 'The configuration guide shows User:M365Copilot alone, but the cmdlet reference marks Microsoft Copilot experiences as preview and requires the combined value User:M365Copilot,CopilotForSecurity,CopilotinFabricPowerBI,CopilotStudio,CopilotinBusinessApplicationplatformsSales,SQLCopilot. These Microsoft pages disagree.' Cite https://learn.microsoft.com/powershell/module/exchangepowershell/set-appretentioncompliancepolicy in sources. Do not silently substitute one page's requirements for the other."
+    },
+    {
+      "n": 40,
+      "where": "controls[1].note; Governance controls table",
+      "type": "default",
+      "claim": "The static policy location selects all users by default and offers Choose and Exclude options.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/create-retention-policies",
+      "quote": "By default, all teams and all users are selected, but you can refine this by selecting the Choose and Exclude options.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 41,
+      "where": "controls[1].note; Governance controls table",
+      "type": "behaviour",
+      "claim": "The printed cmdlet adds Copilot interactions to an existing policy for newer locations.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/create-retention-policies",
+      "quote": "To add Microsoft 365 Copilot interactions to an existing retention policy for newer locations, such as Teams private channel messages and Viva Engage",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 42,
+      "where": "controls[1].note; Governance controls table",
+      "type": "behaviour",
+      "claim": "The added Copilot interactions use the existing policy's retention configuration rather than a duration supplied in this command.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/create-retention-policies",
+      "quote": "A retention policy lets you do this very efficiently by assigning the same retention settings at the container level to be automatically inherited by content in that container.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 43,
+      "where": "Governance controls",
+      "type": "behaviour",
+      "claim": "The Purview configuration page links to data lifecycle management permissions for creating and editing policies.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/create-retention-policies",
+      "quote": "To make sure you have permissions to create and edit retention policies, see the permissions information for data lifecycle management.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 44,
+      "where": "Governance guidance: After rollout",
+      "type": "date",
+      "claim": "Beginning 15 January 2027, legacy Teams chats and Copilot interactions policies no longer cover Microsoft 365 Copilot interactions.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/create-retention-policies",
+      "quote": "Beginning 15th January, 2027; Teams chats and Copilot interactions policies will continue to govern only Teams content, and will no longer cover Microsoft 365 Copilot interactions.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 45,
+      "where": "Governance controls",
+      "type": "applicability",
+      "claim": "The retention row governs stored prompts and responses rather than how the history list loads.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/retention-policies-copilot",
+      "quote": "Retention policies for AI apps include user prompts and responses for Microsoft 365 Copilot and Copilot Studio",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 46,
+      "where": "Governance guidance: At rollout; controls",
+      "type": "consistency",
+      "claim": "Every control named in the governance checklist is represented in the controls table.",
+      "status": "contradicted",
+      "source": "page",
+      "quote": "At rollout: 'Point users who want older chats removed to the My Account portal'. The controls table lists only the infinite-scroll switch and tenant retention policy.",
+      "severity": "minor",
+      "fix": "The At rollout step names user deletion of Copilot activity history in My Account, which has no control row. This is a checklist/table coverage gap; do not add a new row as part of this correction."
+    }
+  ],
+  "precheck": {
+    "at": "2026-12-04T09:44:54.623Z",
+    "summary": {
+      "links": 8,
+      "unreachable": 0,
+      "uiPaths": 1,
+      "uiPathsWithMissingWords": 0,
+      "apiCalls": 1,
+      "apiCallsNotOnPage": 0,
+      "roadmapDrift": 0
+    },
+    "linkChecks": [
+      {
+        "url": "https://www.microsoft.com/microsoft-365/roadmap?id=557348",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoft-365/copilot/release-notes",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/copilot/plan/copilot-overview",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/copilot/plan/microsoft-365-copilot-privacy",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/purview/retention-policies-copilot",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/purview/create-retention-policies",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/copilot/implement/configure-copilot-admin-center",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/resources/copilotpolicysetting",
+        "ok": true,
+        "status": 200
+      }
+    ],
+    "controlChecks": [
+      {
+        "index": 1,
+        "side": "ui",
+        "governs": "How long Microsoft 365 Copilot prompts and responses are kept before deletion",
+        "docs": "https://learn.microsoft.com/purview/create-retention-policies",
+        "reachable": true,
+        "segments": [
+          "Solutions",
+          "Data Lifecycle Management",
+          "Policies",
+          "Retention policies",
+          "New retention policy",
+          "Static",
+          "Microsoft Copilot experiences",
+          "Decide if you want to retain content, delete it, or both"
+        ],
+        "missing": []
+      },
+      {
+        "index": 1,
+        "side": "api",
+        "governs": "How long Microsoft 365 Copilot prompts and responses are kept before deletion",
+        "docs": "https://learn.microsoft.com/purview/create-retention-policies",
+        "reachable": true,
+        "token": "Set-AppRetentionCompliancePolicy",
+        "found": true
+      }
+    ],
+    "roadmapDrift": []
+  },
+  "history": []
+}

@@ -109,15 +109,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 58 statements not yet confirmed"
   - date: "2026-12-03"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 58 statements not yet confirmed"
+  - date: "2026-12-04"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 59 statements not yet confirmed"
 version: 3
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-03"
+  date: "2026-12-04"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 58
-  confirmed: 57
+  claims: 59
+  confirmed: 58
   unconfirmed: 0
   contradicted: 1
   attempts: 0
@@ -208,8 +210,8 @@ cost: Medium. Microsoft Learn lists Microsoft Copilot as available with Microsof
 impact: Medium. Users who open Copilot in OneDrive on the web would notice it; the roadmap lists Web as the only platform and does not say who gets it first.
 -->
 
-<!-- verifier-findings (2026-12-03, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-04, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [contradicted, minor] front matter: action; Why it matters / consistency: The prepare action rating fits a new capability with an unstated default and no sourced change to existing behaviour. | Found: action: "prepare"; defaultState: "unknown"; "No source says existing behaviour changes either." The standard assigns review to a new capability whose default is not stated when no source says existing behaviour will change. | Fix: Change action from "prepare" to "review". The sources describe a planned capability, not an automatic replacement or change to existing behaviour.
+- [contradicted, minor] front matter: action; Why it matters / consistency: The prepare action rating fits a new capability with an unstated default and no sourced change to existing behaviour. | Found: action: "prepare"; defaultState: "unknown"; "No source says existing behaviour changes either." The standard assigns review to a new capability with an unstated default when no source says existing behaviour changes. | Fix: Change action from "prepare" to "review". The record describes a planned capability, not an automatic replacement or a documented change to existing behaviour.
 -->

@@ -1,0 +1,538 @@
+{
+  "slug": "outlook-play-a-sound-rule",
+  "roadmapId": 497836,
+  "title": "Outlook: inbox rules that play a sound or show a desktop alert in new Outlook for Windows",
+  "status": "verified-with-gaps",
+  "date": "2026-12-04",
+  "version": 1,
+  "model": "gpt-6.1-sol",
+  "engine": "copilot",
+  "attempts": 0,
+  "standard": "8d9ea11d6387",
+  "writerStandard": "09a7e0bf2292",
+  "verifierVerdict": "pass",
+  "notes": [],
+  "hold": null,
+  "counts": {
+    "claims": 39,
+    "confirmed": 39,
+    "unconfirmed": 0,
+    "contradicted": 0,
+    "blocker": 0,
+    "major": 0,
+    "minor": 1
+  },
+  "summary": "The briefing passes: its rollout facts match the roadmap, and Microsoft's documentation supports the licensing and mailbox-policy control. The admin path should continue from Information management to Inbox Rules; the documented command is correct.",
+  "claims": [
+    {
+      "n": 1,
+      "where": "front matter: status; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap status is Launched.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"status\": \"Launched\", \"statusKey\": \"launched\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 2,
+      "where": "front matter: targetDate; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap target is January CY2026.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"targetDate\": \"January CY2026\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 3,
+      "where": "front matter: releasePhase; What's changing; Scope",
+      "type": "record",
+      "claim": "The release phase is General Availability.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"releasePhase\": [\"General Availability\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 4,
+      "where": "front matter: clouds; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap lists Worldwide (Standard Multi-Tenant), GCC, GCC High and DoD.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\", \"GCC\", \"GCC High\", \"DoD\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 5,
+      "where": "front matter: platforms; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap platform is Desktop.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"platforms\": [\"Desktop\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 6,
+      "where": "title; summary; What's changing; Scope",
+      "type": "record",
+      "claim": "The feature belongs to Outlook and is tagged for new Outlook for Windows.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"products\": [\"Outlook\"]; \"#newoutlookforwindows\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 7,
+      "where": "front matter: previewDate",
+      "type": "record",
+      "claim": "The record supplies no preview date.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"previewDate\": null",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 8,
+      "where": "front matter: roadmapModified",
+      "type": "record",
+      "claim": "The roadmap modification timestamp is 2026-11-25T00:10:31.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"modified\": \"2026-11-25T00:10:31\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 9,
+      "where": "title; summary; What's changing; Governance guidance",
+      "type": "record",
+      "claim": "Users can configure a rule to play a sound when matching mail arrives.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Users can set up Outlook rules to play a sound or show a desktop alert whenever an email that matches your chosen conditions arrives",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 10,
+      "where": "title; summary; What's changing; Governance guidance",
+      "type": "record",
+      "claim": "Users can configure a rule to show a desktop alert when matching mail arrives.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Users can set up Outlook rules to play a sound or show a desktop alert whenever an email that matches your chosen conditions arrives",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 11,
+      "where": "What's changing",
+      "type": "record",
+      "claim": "A specific sender is an example of a condition for these actions.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "whether it’s from a specific person",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 12,
+      "where": "What's changing",
+      "type": "record",
+      "claim": "Certain words in the message are an example of a condition for these actions.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "includes certain words",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 13,
+      "where": "What's changing",
+      "type": "record",
+      "claim": "The roadmap describes these actions as usable with any other rule criteria the user defines.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "or meets any other rule criteria you define",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 14,
+      "where": "What's changing",
+      "type": "record",
+      "claim": "The roadmap describes user-created rules, not a change to existing rules or default notifications.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Users can set up Outlook rules to play a sound or show a desktop alert whenever an email that matches your chosen conditions arrives",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 15,
+      "where": "Risk assessment: Data exposure; rationale: risk",
+      "type": "record",
+      "claim": "The roadmap describes alerts about arriving mail and no new destination or access to data.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Users can set up Outlook rules to play a sound or show a desktop alert whenever an email that matches your chosen conditions arrives",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 16,
+      "where": "Risk assessment: Security & identity",
+      "type": "record",
+      "claim": "The roadmap names no new permission, sign-in or account requirement.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Users can set up Outlook rules to play a sound or show a desktop alert whenever an email that matches your chosen conditions arrives",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 17,
+      "where": "Risk assessment: Autonomy & actions",
+      "type": "record",
+      "claim": "The roadmap describes alert actions, not moving, forwarding or deleting messages.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Users can set up Outlook rules to play a sound or show a desktop alert",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 18,
+      "where": "front matter: defaultState; summary; Why it matters; rationale: impact",
+      "type": "default",
+      "claim": "The actions are user-opt-in: users choose to configure the rules rather than having alerts switched on for them.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Users can set up Outlook rules to play a sound or show a desktop alert whenever an email that matches your chosen conditions arrives",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 19,
+      "where": "Why it matters; Risk assessment: Change & support",
+      "type": "behaviour",
+      "claim": "Classic Outlook supports Play a sound as a rule action that can make a rule client-only.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/troubleshoot/outlook/email-management/create-modify-client-only-rule-with-error",
+      "quote": "This issue occurs if the rule's action causes the rule to become a client-only rule. For example, any of the following rules can make this change: ... Play a sound",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 20,
+      "where": "Why it matters; Risk assessment: Change & support",
+      "type": "behaviour",
+      "claim": "Classic Outlook supports Display a Desktop Alert as a rule action that can make a rule client-only.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/troubleshoot/outlook/email-management/create-modify-client-only-rule-with-error",
+      "quote": "This issue occurs if the rule's action causes the rule to become a client-only rule. For example, any of the following rules can make this change: ... Display a Desktop Alert",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 21,
+      "where": "What's changing; Governance guidance: After rollout",
+      "type": "absence",
+      "claim": "Microsoft Learn has not yet described the sound and desktop-alert rule actions in new Outlook in feature documentation.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'new Outlook Windows play a sound desktop alert rules admin policy migration licensing meter RulesEnabled PlaySound'; read new Outlook release notes in full and policy-management. Results described classic VBA or community answers, not feature documentation.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 22,
+      "where": "controls[0].governs; Risk assessment; Scope: Prerequisite; Governance controls",
+      "type": "applicability",
+      "claim": "Inbox Rules in the mailbox policy governs creation and editing of custom rules in both Outlook on the web and new Outlook, rather than just the new alert actions.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-on-the-web/create-outlook-web-app-mailbox-policy",
+      "quote": "Inbox Rules: If set to Enabled, a user can create and edit custom rules in Outlook on the web and the new Outlook for Windows.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 23,
+      "where": "controls[0].ui; Governance controls table; Governance guidance: Before rollout",
+      "type": "admin-path",
+      "claim": "The Exchange admin center route is Roles > Outlook web app policies > policy > Manage features > Information management.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-on-the-web/configure-outlook-web-app-mailbox-policy-properties",
+      "quote": "go to Roles > Outlook web app policies ... select the policy ... Features: Select Manage features. In the Edit features flyout ... Information management",
+      "severity": "minor",
+      "fix": "Complete controls[0].ui.path and the corresponding rendered path as 'Roles > Outlook web app policies > policy > Manage features > Information management > Inbox Rules'. Use the same full route in Governance guidance. The cited modification page gives the route, and the already-cited creation page places Inbox Rules under Information management: https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-on-the-web/create-outlook-web-app-mailbox-policy."
+    },
+    {
+      "n": 24,
+      "where": "controls[0].api; Governance controls table and prose",
+      "type": "command",
+      "claim": "Set-OwaMailboxPolicy -Identity <policy name> -RulesEnabled $false disables rule management, with the reference describing server-side rules in Outlook on the web.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/set-owamailboxpolicy?view=exchange-ps",
+      "quote": "The Identity parameter specifies the Outlook on the web mailbox policy that you want to modify. ... $false: Users can't view, create, or modify server-side rules in Outlook on the web.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 25,
+      "where": "controls[0].scope and note; Governance guidance: Before rollout",
+      "type": "applicability",
+      "claim": "Mailbox policies apply these settings to the users and mailbox accounts covered by the policy.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-on-the-web/create-outlook-web-app-mailbox-policy",
+      "quote": "You can create mailbox policies to apply settings to users in Outlook on the web ... and the new Outlook for Windows. ... for specific groups of users.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 26,
+      "where": "Risk assessment: Change & support; Governance controls",
+      "type": "applicability",
+      "claim": "Most mailbox policies apply to both Outlook on the web and new Outlook, so those policies cannot be enabled on one client but not the other.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/outlook/manage/policy-management",
+      "quote": "Most of the mailbox policies apply to both Outlook on the web and new Outlook for Windows, so you can't enable them on one client but not the other.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 27,
+      "where": "Governance controls",
+      "type": "behaviour",
+      "claim": "Changes to Outlook on the web mailbox policies might take up to 60 minutes to take effect.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/set-owamailboxpolicy?view=exchange-ps",
+      "quote": "Changes to Outlook on the web mailbox policies might take up to 60 minutes to take effect.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 28,
+      "where": "front matter: licensing.model",
+      "type": "licensing",
+      "claim": "The licensing model is included under the existing new Outlook desktop-app entitlement, with no published rule-action-specific entitlement.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/outlook/get-started/licensing-options",
+      "quote": "To use the Outlook for Windows desktop app (either the classic or new version) with a Microsoft 365 organizational email address, you need to purchase a plan that includes the desktop versions of the Microsoft 365 apps.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 29,
+      "where": "front matter: licensing.notes; Cost and licensing; Scope; rationale: cost",
+      "type": "licensing",
+      "claim": "Using new Outlook with a Microsoft 365 organisational email address requires a plan with the desktop Microsoft 365 apps.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/outlook/get-started/licensing-options",
+      "quote": "To use the Outlook for Windows desktop app (either the classic or new version) with a Microsoft 365 organizational email address, you need to purchase a plan that includes the desktop versions of the Microsoft 365 apps.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 30,
+      "where": "Cost and licensing: Licence",
+      "type": "licensing",
+      "claim": "Microsoft 365 E3 and E5 and Office 365 E3 and E5 are listed as subscriptions that include the desktop apps.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/outlook/get-started/licensing-options",
+      "quote": "These Microsoft 365 and Office 365 subscriptions include the desktop apps. ... Enterprise | Office 365 E3Office 365 E5Microsoft 365 E3Microsoft 365 E5Microsoft 365 Apps for enterprise",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 31,
+      "where": "Cost and licensing: Licence",
+      "type": "licensing",
+      "claim": "The licensing page says Microsoft 365 accounts with a Frontline licence cannot be added to new Outlook.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/outlook/get-started/licensing-options",
+      "quote": "Can Microsoft 365 accounts with a Frontline license be added to new Outlook? No.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 32,
+      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
+      "type": "absence",
+      "claim": "Microsoft has not published a licence requirement specific to these rule actions.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: '\"new Outlook\" \"play a sound\" \"licensing\"' and 'new Outlook play sound desktop alert rule actions license pricing meter admin disable policy'; read licensing-options in full and new Outlook release notes. No action-specific licence requirement found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 33,
+      "where": "Cost and licensing: Meter; rationale: cost",
+      "type": "absence",
+      "claim": "Microsoft publishes no meter or charge specific to these rule actions at the time of writing.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'new Outlook play sound desktop alert rule actions license pricing meter admin disable policy'; opened licensing-options and new Outlook release notes. No rule-action-specific price, charge or meter found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 34,
+      "where": "Risk assessment: Change & support; Open questions",
+      "type": "absence",
+      "claim": "Microsoft has not documented whether classic sound and desktop-alert rules carry over to new Outlook.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: '\"new Outlook\" \"sound\" \"rules\" \"migrate\"' and '\"new Outlook\" \"client-side rules\" migration'; read new Outlook release notes and classic client-only-rule troubleshooting. No documentation settling carryover of these alert actions found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 35,
+      "where": "Governance controls",
+      "type": "command",
+      "claim": "New-InboxRule lists a PlaySound parameter.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/new-inboxrule?view=exchange-ps",
+      "quote": "[-PlaySound <String>]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 36,
+      "where": "Governance controls",
+      "type": "availability",
+      "claim": "New-InboxRule's PlaySound parameter is available only in the cloud-based service.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/new-inboxrule?view=exchange-ps",
+      "quote": "### -PlaySound ... Applicable: Exchange Online ... This parameter is available only in the cloud-based service.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 37,
+      "where": "Governance controls",
+      "type": "behaviour",
+      "claim": "The New-InboxRule reference gives no description of PlaySound beyond a placeholder.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/new-inboxrule?view=exchange-ps",
+      "quote": "### -PlaySound ... This parameter is available only in the cloud-based service. ... {{ Fill PlaySound Description }}",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 38,
+      "where": "controls[1].ui and api; Governance controls",
+      "type": "absence",
+      "claim": "No documented admin UI or automation independently enables or disables these rule actions.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: '\"new Outlook\" \"desktop alert\" \"admin\" \"policy\"' and '\"Set-InboxRule\" \"PlaySound\"'; read policy-management, Set-OwaMailboxPolicy syntax, New-InboxRule PlaySound/DisplayAlert and Set-InboxRule search excerpts. No action-only policy or documented mapping found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 39,
+      "where": "Governance controls; Open questions",
+      "type": "absence",
+      "claim": "Microsoft has not documented whether the PlaySound parameter corresponds to the new Outlook rule action.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'site:learn.microsoft.com/powershell/module/exchangepowershell/new-inboxrule PlaySound' and '\"Set-InboxRule\" \"PlaySound\"'; opened New-InboxRule and read Set-InboxRule search excerpts. PlaySound is listed without an explanation tying it to new Outlook.",
+      "severity": null,
+      "fix": null
+    }
+  ],
+  "precheck": {
+    "at": "2026-12-04T09:44:56.575Z",
+    "summary": {
+      "links": 8,
+      "unreachable": 0,
+      "uiPaths": 1,
+      "uiPathsWithMissingWords": 0,
+      "apiCalls": 1,
+      "apiCallsNotOnPage": 0,
+      "roadmapDrift": 0
+    },
+    "linkChecks": [
+      {
+        "url": "https://www.microsoft.com/microsoft-365/roadmap?id=497836",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-on-the-web/create-outlook-web-app-mailbox-policy",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-on-the-web/configure-outlook-web-app-mailbox-policy-properties",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/powershell/module/exchangepowershell/set-owamailboxpolicy?view=exchange-ps",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoft-365-apps/outlook/manage/policy-management",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoft-365-apps/outlook/get-started/licensing-options",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/troubleshoot/outlook/email-management/create-modify-client-only-rule-with-error",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/powershell/module/exchangepowershell/new-inboxrule?view=exchange-ps",
+        "ok": true,
+        "status": 200
+      }
+    ],
+    "controlChecks": [
+      {
+        "index": 0,
+        "side": "ui",
+        "governs": "Whether users can create and edit inbox rules in Outlook on the web and new Outlook for Windows",
+        "docs": "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-on-the-web/configure-outlook-web-app-mailbox-policy-properties",
+        "reachable": true,
+        "segments": [
+          "Roles",
+          "Outlook web app policies",
+          "Manage features",
+          "Information management"
+        ],
+        "missing": []
+      },
+      {
+        "index": 0,
+        "side": "api",
+        "governs": "Whether users can create and edit inbox rules in Outlook on the web and new Outlook for Windows",
+        "docs": "https://learn.microsoft.com/powershell/module/exchangepowershell/set-owamailboxpolicy?view=exchange-ps",
+        "reachable": true,
+        "token": "Set-OwaMailboxPolicy",
+        "found": true
+      }
+    ],
+    "roadmapDrift": []
+  },
+  "history": []
+}

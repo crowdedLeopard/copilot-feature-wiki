@@ -88,18 +88,20 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 82 statements not yet confirmed"
   - date: "2026-11-27"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 82 statements not yet confirmed"
+  - date: "2026-12-04"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 3 of 76 statements contradicted, 0 unconfirmed; taken offline until corrected"
 version: 2
 verification:
-  status: "verified-with-gaps"
-  date: "2026-11-27"
+  status: "held"
+  date: "2026-12-04"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 82
-  confirmed: 80
+  claims: 76
+  confirmed: 73
   unconfirmed: 0
-  contradicted: 2
-  attempts: 0
+  contradicted: 3
+  attempts: 1
   hash: "2eb9c98903c7bbe215f3259224d8b995"
 ---
 
@@ -201,9 +203,11 @@ cost: Low. The cost shown is admin and communication time; the Learn pages read 
 impact: Medium. Users who opt in notice it, and their profile feeds voice isolation, transcript speaker attribution, meeting-room identification and Microsoft 365 Copilot meeting recaps.
 -->
 
-<!-- verifier-findings (2026-11-27, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-04, held; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [contradicted, blocker] summary; What's changing; Why it matters; Scope: Users; controls[0].note; rationale: risk / default: Enrollment policies are enabled by default, so an unchanged tenant can offer express enrollment, without an Education-tenant exception. | Found: Voice and face enrollment is disabled for all tenants with Education licenses. If your institution has questions about this or needs these features, contact Microsoft Support from the Microsoft 365 admin center. | Fix: Qualify the default-enabled statements with 'except tenants with Education licenses'. Add to What's changing and Scope: 'Voice and face enrollment is disabled for all tenants with Education licenses; institutions needing these features should contact Microsoft Support from the Microsoft 365 admin center.' Keep user-opt-in for individual enrollment where available. | Source: https://learn.microsoft.com/microsoftteams/rooms/voice-and-face-recognition
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [contradicted, minor] Governance guidance: At rollout and After rollout; Governance controls / consistency: The checklist instructs readers to allow a network endpoint, review enrollment status, delete profiles and check voice isolation, but these controls have no table rows. | Found: Allow *.speech.microsoft.com on the network; Review enrolment status for your users in the Teams admin center, and delete profiles where required; Check that voice isolation and room recognition settings still match your intent. Rows cover only enrollment and room recognition. | Fix: Remove the At rollout bullet beginning 'Allow *.speech.microsoft.com' and the After rollout bullets beginning 'Review enrolment status' and 'Check that voice isolation'. Their factual descriptions may remain in Risk assessment and Governance controls; these checklist controls lack table rows.
-- [contradicted, minor] front matter: action / consistency: The prepare action rating understates the decision for a launched, medium-risk feature offered without administrator action. | Found: action: "prepare"; status: "launched"; risk: "medium"; Microsoft Learn documents the policy as enabled by default, so decide whether to leave it on or turn it off with PowerShell. | Fix: Set action to 'act-now': the change is launched, risk is medium, and administrators must decide whether to leave default enrollment availability enabled. Individual profile creation remains user-opt-in.
+- [contradicted, minor] front matter: action / consistency / consistency: The prepare rating fits the briefing's launched, medium-risk feature available without administrator action in eligible tenants. | Found: action: "prepare"; status: "launched"; risk: "medium"; users in a tenant that has changed nothing can already be offered express enrolment | Fix: Set action to 'act-now': in eligible tenants the feature is launched, risk is medium and administrators have a decision to take about default enrollment availability. Individual profile creation remains user-opt-in.
+- [contradicted, minor] Governance guidance: At rollout and After rollout / consistency / consistency: Every control the governance checklist tells readers to configure or review has a controls-table row. | Found: Allow *.speech.microsoft.com on the network; Review enrolment status for your users in the Teams admin center, and delete profiles where required; Check that voice isolation and room recognition settings still match your intent. | Fix: Remove the At rollout bullet beginning 'Allow *.speech.microsoft.com' and the After rollout bullets beginning 'Review enrolment status' and 'Check that voice isolation'. Network allow-listing, enrollment-data management and voice isolation have no table rows; their factual descriptions may remain elsewhere.
 -->

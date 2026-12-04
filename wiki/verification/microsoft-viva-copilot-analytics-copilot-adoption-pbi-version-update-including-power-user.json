@@ -1,0 +1,980 @@
+{
+  "slug": "microsoft-viva-copilot-analytics-copilot-adoption-pbi-version-update-including-power-user",
+  "roadmapId": 557674,
+  "title": "Viva Insights: Copilot adoption Power BI report redesigned with a Power users page",
+  "status": "verified-with-gaps",
+  "date": "2026-12-04",
+  "version": 1,
+  "model": "gpt-6.1-sol",
+  "engine": "copilot",
+  "attempts": 0,
+  "standard": "8d9ea11d6387",
+  "writerStandard": "09a7e0bf2292",
+  "verifierVerdict": "hold",
+  "notes": [
+    "claim 72: severity blocker on a rationale: risk rating lowered to minor; ratings are judgements and cannot hold a page",
+    "the verifier wrote \"hold\" but listed no blocker and fewer than three majors; the claims decide, so the page is not held"
+  ],
+  "hold": null,
+  "counts": {
+    "claims": 73,
+    "confirmed": 70,
+    "unconfirmed": 1,
+    "contradicted": 2,
+    "blocker": 0,
+    "major": 1,
+    "minor": 3
+  },
+  "summary": "The roadmap facts, licensing and listed governance controls are supported. The risk rationale incorrectly says only Insights Analysts can open the report: Microsoft documents that sharing the Power BI Desktop file gives recipients access to its underlying dataset. Narrow that assurance to the role required to create the report.",
+  "claims": [
+    {
+      "n": 1,
+      "where": "front matter: status; What's changing",
+      "type": "record",
+      "claim": "The roadmap item is Launched.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"status\": \"Launched\", \"statusKey\": \"launched\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 2,
+      "where": "front matter: targetDate; What's changing",
+      "type": "record",
+      "claim": "The roadmap target is March CY2026.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"targetDate\": \"March CY2026\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 3,
+      "where": "front matter: previewDate",
+      "type": "record",
+      "claim": "The roadmap supplies no preview date.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"previewDate\": null",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 4,
+      "where": "front matter: releasePhase; What's changing",
+      "type": "record",
+      "claim": "The roadmap release phase is General Availability.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"releasePhase\": [\"General Availability\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 5,
+      "where": "front matter: clouds; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap lists Worldwide (Standard Multi-Tenant) and GCC.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\", \"GCC\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 6,
+      "where": "front matter: platforms; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap platform is Web.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"platforms\": [\"Web\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 7,
+      "where": "front matter: products",
+      "type": "record",
+      "claim": "The roadmap products are Microsoft Viva and Microsoft Copilot (Microsoft 365).",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"products\": [\"Microsoft Viva\", \"Microsoft Copilot (Microsoft 365)\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 8,
+      "where": "front matter: roadmapModified",
+      "type": "record",
+      "claim": "The roadmap modification timestamp is 2026-04-13T23:15:13.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"modified\": \"2026-04-13T23:15:13\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 9,
+      "where": "title; summary; What's changing; Change & support; rationale: impact",
+      "type": "record",
+      "claim": "This update redesigns the Copilot adoption Power BI report and adds Power user insights.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "The updated Copilot adoption Power BI report will come with a streamlined UX and new Power user insights.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 10,
+      "where": "What's changing; Open questions",
+      "type": "date",
+      "claim": "The report's Learn page says it was updated on March 18, 2026.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/insights/advanced/analyst/templates/microsoft-365-copilot-adoption",
+      "quote": "This report was updated on March 18, 2026.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 11,
+      "where": "summary; What's changing; Risk assessment; Scope",
+      "type": "role",
+      "claim": "An Insights Analyst runs the Copilot adoption Power BI template from Viva Insights advanced analysis.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/insights/copilot-analytics-introduction",
+      "quote": "Only users with the Insights Analyst role can set up and run customized queries.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 12,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "The report's three content pages are Adoption overview, Power users and Glossary.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/insights/advanced/analyst/templates/microsoft-365-copilot-adoption",
+      "quote": "The report is organized into the following sections (pages):\n- Adoption overview\n- Power users\n- Glossary",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 13,
+      "where": "What's changing; Risk assessment; Governance guidance",
+      "type": "behaviour",
+      "claim": "The Power users page classifies employees into four usage levels based on frequency and consistency.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/insights/advanced/analyst/templates/microsoft-365-copilot-adoption",
+      "quote": "Users are segmented based on how frequently and consistently they use Copilot. Users are classified into four groups:",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 14,
+      "where": "What's changing; Open questions",
+      "type": "behaviour",
+      "claim": "A power user averages at least 15 Copilot actions per week.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/insights/advanced/analyst/templates/microsoft-365-copilot-adoption",
+      "quote": "Power user - Someone who, on average, performs 15 or more Copilot actions per week and has used Copilot in at least 9 of the past 12 weeks",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 15,
+      "where": "What's changing; Open questions",
+      "type": "behaviour",
+      "claim": "A power user has used Copilot in at least nine of the past 12 weeks.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/insights/advanced/analyst/templates/microsoft-365-copilot-adoption",
+      "quote": "Power user - Someone who, on average, performs 15 or more Copilot actions per week and has used Copilot in at least 9 of the past 12 weeks",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 16,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "A habitual user averages one to 14 Copilot actions per week.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/insights/advanced/analyst/templates/microsoft-365-copilot-adoption",
+      "quote": "Habitual user - Someone who averages between 1 to 14 Copilot actions per week and has also used Copilot in at least 9 of the past 12 weeks",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 17,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "A habitual user also meets the nine-of-12-weeks consistency test.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/insights/advanced/analyst/templates/microsoft-365-copilot-adoption",
+      "quote": "Habitual user - Someone who averages between 1 to 14 Copilot actions per week and has also used Copilot in at least 9 of the past 12 weeks",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 18,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "A novice user has taken at least one Copilot action in the past 12 weeks.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/insights/advanced/analyst/templates/microsoft-365-copilot-adoption",
+      "quote": "Novice user - Someone who has taken one or more Copilot actions in the past 12 weeks but hasn't met the threshold of using Copilot in at least 9 of those weeks",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 19,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "A novice user has not met the nine-of-12-weeks consistency test.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/insights/advanced/analyst/templates/microsoft-365-copilot-adoption",
+      "quote": "Novice user - Someone who has taken one or more Copilot actions in the past 12 weeks but hasn't met the threshold of using Copilot in at least 9 of those weeks",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 20,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "A non-user meets none of the other usage-level criteria.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/insights/advanced/analyst/templates/microsoft-365-copilot-adoption",
+      "quote": "Non-user - Someone who meets none of the above criteria",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 21,
+      "where": "What's changing; Why it matters; Governance guidance",
+      "type": "behaviour",
+      "claim": "The report also categorizes groups as novice, habitual and power groups.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/insights/advanced/analyst/templates/microsoft-365-copilot-adoption",
+      "quote": "Groups positioned in the top right quadrant meet the criteria for power group status and offer valuable insights about AI scenarios. Habitual groups demonstrate consistent usage of Copilot",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 22,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "The Power users page shows adoption by app and feature for usage levels.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/insights/advanced/analyst/templates/microsoft-365-copilot-adoption",
+      "quote": "Understand how Copilot usage varies by Microsoft 365 app, feature, and usage level.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 23,
+      "where": "What's changing; Change & support; Governance guidance; Open questions",
+      "type": "behaviour",
+      "claim": "Report Settings offers 12-week or four-week rolling windows for usage levels.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/insights/advanced/analyst/templates/microsoft-365-copilot-adoption",
+      "quote": "Customize usage levels - Compute power, habitual, and novice users based on a 12-week rolling window (default) or a 4-week rolling window.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 24,
+      "where": "What's changing; Change & support; Governance guidance",
+      "type": "default",
+      "claim": "The default usage-level rolling window is 12 weeks.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/insights/advanced/analyst/templates/microsoft-365-copilot-adoption",
+      "quote": "Compute power, habitual, and novice users based on a 12-week rolling window (default) or a 4-week rolling window.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 25,
+      "where": "What's changing; Change & support",
+      "type": "behaviour",
+      "claim": "The analyst can customize the active Copilot user definition in report Settings.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/insights/advanced/analyst/templates/microsoft-365-copilot-adoption",
+      "quote": "Customize active Copilot user definition - Customize the usage frequency for active Copilot users.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 26,
+      "where": "What's changing: report production",
+      "type": "admin-path",
+      "claim": "Report production starts with Create analysis in the Viva Insights analyst experience and running the Microsoft Copilot adoption query.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/insights/advanced/analyst/templates/microsoft-365-copilot-adoption",
+      "quote": "In the Viva Insights analyst experience, select Create analysis.\nUnder Templates, navigate to Microsoft Copilot adoption and select Set up analysis.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 27,
+      "where": "What's changing; Cost and licensing; Scope",
+      "type": "behaviour",
+      "claim": "The downloaded template is opened in Power BI Desktop.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/insights/advanced/analyst/templates/microsoft-365-copilot-adoption",
+      "quote": "Have Power BI Desktop installed. Use a current version of Power BI Desktop.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 28,
+      "where": "What's changing; Risk assessment; Governance guidance",
+      "type": "behaviour",
+      "claim": "When loading the template, the analyst sets Minimum group size for that report's visuals.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/insights/advanced/analyst/templates/microsoft-365-copilot-adoption",
+      "quote": "Set the Minimum group size for data aggregation within this report's visualizations in accordance with your company's policy for viewing Viva Insights data.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 29,
+      "where": "Why it matters; Open questions",
+      "type": "absence",
+      "claim": "Microsoft has not stated whether copies downloaded before the update acquire the new report layout automatically.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Copilot adoption' 'downloaded' 'update'; Viva Insights Copilot adoption Power BI updated March 18 2026 existing downloaded reports automatically update default power users. Read report, Power BI FAQ and April 7 release-note excerpt; none states how old copies acquire the layout.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 30,
+      "where": "Why it matters",
+      "type": "absence",
+      "claim": "No source states that this report update changes role assignments.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Copilot adoption' 'Power users' 'role' 'privacy' update. Read adoption report, assign-user-roles and April 7 release-note excerpt; no update-induced role reassignment is stated.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 31,
+      "where": "Why it matters",
+      "type": "absence",
+      "claim": "No source states that this report update changes privacy settings.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Copilot adoption' 'Power users' 'role' 'privacy' update. Read adoption report, privacy-settings and April 7 release-note excerpt; no update-induced privacy-settings change is stated.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 32,
+      "where": "Why it matters",
+      "type": "absence",
+      "claim": "No source states that this report update changes the advanced analysis policy.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Copilot adoption' 'Power users' 'role' 'privacy' update. Read adoption report, control-analysis-powershell and April 7 release-note excerpt; no update-induced advanced analysis policy change is stated.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 33,
+      "where": "Why it matters; Governance controls; rationale: impact",
+      "type": "behaviour",
+      "claim": "Leaders can receive reports published by analysts.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/insights/advanced/setup-maint/control-analysis-powershell",
+      "quote": "If you disable advanced analysis, Insights analysts can't access the Advanced analysis tab in the Viva Insights web app, and business leaders can't access reports published by analysts.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 34,
+      "where": "Risk assessment; Governance guidance; controls[2].governs; rationale: risk",
+      "type": "applicability",
+      "claim": "The Viva Insights tenant Minimum group size applies to advanced analysis Power BI template visuals, including this report.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/insights/advanced/setup-maint/privacy-settings",
+      "quote": "The minimum group size applies to data visualizations in advanced analysis Power BI templates as well as group comparisons in organization insights for leaders and managers in Outlook and Teams.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 35,
+      "where": "Risk assessment; controls[2].note; rationale: risk",
+      "type": "behaviour",
+      "claim": "The minimum aggregation threshold must be at least five people.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/insights/advanced/setup-maint/privacy-settings",
+      "quote": "You'll need to set this number to at least five.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 36,
+      "where": "Risk assessment: Data exposure",
+      "type": "applicability",
+      "claim": "The End-user opt-out does not apply to Copilot usage data.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/insights/advanced/setup-maint/privacy-settings",
+      "quote": "Opt-out also does not apply to Copilot usage data, which will still be available at the row level.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 37,
+      "where": "Risk assessment: Data exposure",
+      "type": "behaviour",
+      "claim": "Copilot usage data remains available at row level despite End-user opt-out.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/insights/advanced/setup-maint/privacy-settings",
+      "quote": "Opt-out also does not apply to Copilot usage data, which will still be available at the row level.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 38,
+      "where": "Risk assessment; Scope",
+      "type": "behaviour",
+      "claim": "Copilot-licensed employees are automatically assigned a Viva Insights service plan and included in the advanced reporting measured population.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/insights/copilot-analytics-introduction",
+      "quote": "All employees with Microsoft Copilot licenses are automatically assigned a Viva Insights service plan, which makes them part of the measured population for the dashboards described above as well as Advanced Reporting.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 39,
+      "where": "Risk assessment: Security & identity",
+      "type": "role",
+      "claim": "Insights Analyst is a Microsoft Entra built-in role.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/entra/identity/role-based-access-control/permissions-reference",
+      "quote": "Insights Analyst | Access the analytical capabilities in Microsoft Viva Insights and run custom queries. | 25df335f-86eb-4119-b717-0ff02de207e9",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 40,
+      "where": "controls[1].note",
+      "type": "role",
+      "claim": "The Insights Analyst role template ID is 25df335f-86eb-4119-b717-0ff02de207e9.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/entra/identity/role-based-access-control/permissions-reference",
+      "quote": "Insights Analyst | Access the analytical capabilities in Microsoft Viva Insights and run custom queries. | 25df335f-86eb-4119-b717-0ff02de207e9",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 41,
+      "where": "Risk assessment: Security & identity",
+      "type": "behaviour",
+      "claim": "Viva Insights logs every analyst-authored query so it can be audited against organizational policies and DPIAs.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/insights/advanced/privacy/privacy",
+      "quote": "Additionally, Viva Insights logs all queries that analysts author, which allows you to audit them for consistency with your organizational policies and any data protection impact assessments (DPIA) that you completed.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 42,
+      "where": "Risk assessment: Autonomy & actions; rationale: risk",
+      "type": "behaviour",
+      "claim": "The report analyzes Copilot usage metrics.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/insights/advanced/analyst/templates/microsoft-365-copilot-adoption",
+      "quote": "The Microsoft Copilot adoption report provides a broad analysis of how Microsoft Copilot is being adopted throughout your organization",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 43,
+      "where": "Risk assessment: Autonomy & actions",
+      "type": "behaviour",
+      "claim": "The report takes no action.",
+      "status": "unsupported",
+      "source": null,
+      "quote": "Searched: 'Microsoft Copilot adoption' 'report' 'actions' 'automatically'. Read adoption report and Power BI FAQ; they describe queries and visualizations, but do not state a categorical no-action guarantee.",
+      "severity": "major",
+      "fix": "Replace 'No change: the report reads usage metrics and takes no action.' with 'The report analyzes Copilot usage metrics.'"
+    },
+    {
+      "n": 44,
+      "where": "front matter: licensing.model and notes; Cost and licensing; rationale: cost",
+      "type": "licensing",
+      "claim": "Included is the licensing model because Microsoft Copilot plans include manager, leader and advanced analysis for Copilot-licensed employees.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/insights/advanced/setup-maint/environment-requirements",
+      "quote": "Microsoft Copilot plans also include manager, leader, and advanced analysis for all employees who have an assigned Copilot license.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 45,
+      "where": "front matter: licensing.notes; Cost and licensing; Scope; rationale: cost",
+      "type": "licensing",
+      "claim": "At least 50 assigned Viva Insights licenses are required for advanced analysis.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/insights/advanced/setup-maint/environment-requirements",
+      "quote": "At least 50 assigned Viva Insights licenses are required to access advanced analysis and the Microsoft Copilot Dashboard. This minimum threshold can be achieved through a combination of licenses.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 46,
+      "where": "front matter: licensing.notes; Cost and licensing; Scope",
+      "type": "licensing",
+      "claim": "Assigned Copilot licenses include the Viva Insights service plan and count toward the 50-license threshold.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/insights/advanced/setup-maint/environment-requirements",
+      "quote": "For example, 30 assigned Microsoft Copilot licenses (which include the Viva Insights service plan) + 20 assigned Viva Insights licenses = 50 assigned Viva Insights licenses.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 47,
+      "where": "Cost and licensing",
+      "type": "licensing",
+      "claim": "The environment requirements page also describes advanced analysis as an add-on to the applicable Viva Insights licensing agreement.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/insights/advanced/setup-maint/environment-requirements",
+      "quote": "With the applicable Viva Insights licensing, your company can get manager and leader insights in the Viva Insights web app, and advanced analysis features as an add-on to the licensing agreement.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 48,
+      "where": "Cost and licensing: Report prerequisites; Scope",
+      "type": "licensing",
+      "claim": "The report prerequisites name Insights Analyst, Power BI Desktop and Copilot or Viva Insights licenses for measured employees, but no other license.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/insights/advanced/analyst/templates/microsoft-365-copilot-adoption",
+      "quote": "Be assigned the role of Insights Analyst in Viva Insights.\nHave Power BI Desktop installed.\nHave licenses assigned to the employees you would like to include as part of your measured population: Microsoft Copilot licenses or Microsoft Viva Insights licenses.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 49,
+      "where": "Scope: Clouds",
+      "type": "availability",
+      "claim": "The supported environments table marks the Copilot adoption report available in Worldwide, GCC Moderate and GCC High.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/insights/advanced/setup-maint/supported-environments",
+      "quote": "| Feature | WW | GCC-M | GCC-H |\n| Copilot adoption report | Yes | Yes | Yes |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 50,
+      "where": "Open questions: GCC",
+      "type": "availability",
+      "claim": "The supported environments table marks Copilot Dashboard power users metrics unsupported in GCC Moderate.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/insights/advanced/setup-maint/supported-environments",
+      "quote": "| Feature | WW | GCC-M | GCC-H |\n| Power users metrics | Yes | No | Partial |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 51,
+      "where": "controls[0].ui; Governance controls",
+      "type": "admin-path",
+      "claim": "Advanced analysis access can be configured through Settings > Viva > Settings > Manage feature access > Create a policy > app and feature > Access setting.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/control-access-admin-center",
+      "quote": "Select the Settings tab and select Manage feature access.\nSelect Create a policy.\nName the policy and select the app and feature for which you'd like to set the policy.\nSelect the Access setting option and choose On or Off",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 52,
+      "where": "controls[0].api; Governance controls",
+      "type": "command",
+      "claim": "Add-VivaModuleFeaturePolicy -ModuleId VivaInsights -FeatureId AdvancedInsights -Name DisableFeatureForAll -IsFeatureEnabled $false -Everyone disables tenant advanced analysis.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/insights/advanced/setup-maint/control-analysis-powershell",
+      "quote": "Example: Turn off advanced analysis for your tenant\nModuleId : VivaInsights\nFeatureId : AdvancedInsights\nName : DisableFeatureForAll\nIsFeatureEnabled : false\nEveryone",
+      "severity": "minor",
+      "fix": "Add https://learn.microsoft.com/powershell/module/exchange/add-vivamodulefeaturepolicy to sources: its syntax and parameter descriptions independently confirm the printed parameters, the Everyone switch and the $false value."
+    },
+    {
+      "n": 53,
+      "where": "controls[0].note",
+      "type": "default",
+      "claim": "Existing Viva Insights advanced analysis is on by default.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/insights/advanced/setup-maint/control-analysis-powershell",
+      "quote": "Advanced analysis is on by default, but users can't access advanced analysis until the Microsoft 365 global admin assigns the roles of Insights admin and Insights analyst.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 54,
+      "where": "controls[0].note; Governance controls",
+      "type": "behaviour",
+      "claim": "Disabling advanced analysis removes analysts' access to the Advanced analysis tab, not just this report.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/insights/advanced/setup-maint/control-analysis-powershell",
+      "quote": "If you disable advanced analysis, Insights analysts can't access the Advanced analysis tab in the Viva Insights web app",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 55,
+      "where": "Governance controls",
+      "type": "behaviour",
+      "claim": "Disabling advanced analysis prevents business leaders from accessing analyst-published reports.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/insights/advanced/setup-maint/control-analysis-powershell",
+      "quote": "business leaders can't access reports published by analysts.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 56,
+      "where": "Governance controls",
+      "type": "behaviour",
+      "claim": "Insights Administrators retain privacy settings, manager settings and partitions when advanced analysis is disabled.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/insights/advanced/setup-maint/control-analysis-powershell",
+      "quote": "Insights admins, however, can still access certain features such as privacy settings, manager settings, and partitions, and no other feature access is impacted.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 57,
+      "where": "controls[0].scope and note; Governance controls",
+      "type": "applicability",
+      "claim": "The advanced analysis access control supports tenant-level policies only.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/insights/advanced/setup-maint/control-analysis-powershell",
+      "quote": "This control supports tenant-level policies only, not user or group-level policies.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 58,
+      "where": "controls[0].note",
+      "type": "role",
+      "claim": "AI admins can manage the advanced analysis access control.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/insights/advanced/setup-maint/control-analysis-powershell",
+      "quote": "Applies to: AI admin",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 59,
+      "where": "controls[1].ui; Governance guidance: Before rollout",
+      "type": "admin-path",
+      "claim": "The admin-center route to assign Insights Analyst is Settings > Viva > Viva Insights > Add-on Plan > Insights Analyst > Add users.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/insights/advanced/setup-maint/assign-user-roles",
+      "quote": "Go to the Settings tab and select Viva, then Viva Insights.\nUnder Add-on Plan, select the role you want to assign: Insights Admin or Insights Analyst.\nSelect Add users or Add groups.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 60,
+      "where": "controls[1].api",
+      "type": "command",
+      "claim": "POST /v1.0/roleManagement/directory/roleAssignments assigns a Microsoft Entra directory role.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/entra/identity/role-based-access-control/manage-roles-portal",
+      "quote": "Use the Create unifiedRoleAssignment API to assign the role.\nPOST https://graph.microsoft.com/v1.0/roleManagement/directory/roleAssignments",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 61,
+      "where": "controls[1].note",
+      "type": "command",
+      "claim": "The role-assignment request body sets principalId and roleDefinitionId.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/entra/identity/role-based-access-control/manage-roles-portal",
+      "quote": "\"principalId\": \"<Object ID of user or group>\",\n\"roleDefinitionId\": \"<ID of role definition>\",\n\"directoryScopeId\": \"/\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 62,
+      "where": "controls[1].note; Scope; Governance controls",
+      "type": "role",
+      "claim": "The Microsoft 365 Global Administrator performs the documented admin-center role-assignment steps.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/insights/advanced/setup-maint/assign-user-roles",
+      "quote": "These steps must be performed by the Microsoft 365 Global Administrator.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 63,
+      "where": "Governance controls",
+      "type": "role",
+      "claim": "Organizations using PIM can assign Insights Analyst through Microsoft Entra Privileged Identity Management.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/insights/advanced/setup-maint/assign-user-roles",
+      "quote": "If your organization uses PIM, you might choose to assign roles in Microsoft Entra PIM rather than the Microsoft 365 admin center.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 64,
+      "where": "controls[2].ui; Governance guidance",
+      "type": "admin-path",
+      "claim": "Minimum group size is configured on the Viva Insights web app's Privacy settings page.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/insights/advanced/setup-maint/privacy-settings",
+      "quote": "optional controls in the Privacy settings page.\nMinimum group size\nSet the minimum group size, which is the minimum aggregation threshold for insights.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 65,
+      "where": "controls[2].api",
+      "type": "absence",
+      "claim": "No automation operation is documented for setting the advanced analysis tenant minimum group size.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Viva Insights advanced analysis minimum group size privacy settings PowerShell Microsoft Graph API; 'Viva Insights' 'Minimum group size' 'API' 'PowerShell'. Read privacy-settings and returned manager-settings/dashboard-settings excerpts; no operation sets this threshold.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 66,
+      "where": "controls[2].note; Scope",
+      "type": "role",
+      "claim": "The Insights Administrator manages privacy settings.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/insights/advanced/setup-maint/privacy-settings",
+      "quote": "Applies to: Insights Administrator",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 67,
+      "where": "controls[2].note",
+      "type": "applicability",
+      "claim": "Minimum group size also applies to organization-insight group comparisons for leaders and managers.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/insights/advanced/setup-maint/privacy-settings",
+      "quote": "as well as group comparisons in organization insights for leaders and managers in Outlook and Teams.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 68,
+      "where": "Governance controls",
+      "type": "applicability",
+      "claim": "Partitions are enabled through Privacy settings and limit analysts to particular employee data and attributes.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/insights/advanced/setup-maint/privacy-settings",
+      "quote": "Partitions are analyst workspaces that include only certain employee data and attributes.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 69,
+      "where": "Governance controls",
+      "type": "behaviour",
+      "claim": "Analysts already assigned when partitions are enabled retain full tenant data through the global partition.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/insights/advanced/setup-maint/privacy-settings",
+      "quote": "Existing analysts, however, will continue to have access to full tenant data through the global partition.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 70,
+      "where": "Governance controls; Open questions",
+      "type": "behaviour",
+      "claim": "The tenant privacy setting and the minimum group size entered while loading the report are separately configured settings.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/insights/advanced/analyst/templates/microsoft-365-copilot-adoption",
+      "quote": "When you're prompted by Power BI:\nPaste in the partition and query identifiers.\nSet the Minimum group size for data aggregation within this report's visualizations in accordance with your company's policy for viewing Viva Insights data.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 71,
+      "where": "front matter: defaultState; Why it matters",
+      "type": "absence",
+      "claim": "The default arrival behavior of this report-version update is not stated.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: '557674' 'default' 'automatically'; Copilot adoption Power BI existing downloaded reports automatically update. Read roadmap, report, Power BI FAQ and April 7 release-note excerpt; none states the version update's default arrival behavior.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 72,
+      "where": "rationale: risk",
+      "type": "role",
+      "claim": "The report is open only to Insights Analysts.",
+      "status": "contradicted",
+      "source": "https://learn.microsoft.com/viva/insights/advanced/analyst/templates/power-bi-faq-troubleshoot",
+      "quote": "Anyone you share the Power BI Desktop file with can access the underlying dataset at the same level of granularity as the analyst role.",
+      "severity": "minor",
+      "fix": "In the risk rationale, replace 'is open only to Insights Analysts' with 'requires the Insights Analyst role to create'. This also resolves the conflict with the body's references to reports shared with leaders."
+    },
+    {
+      "n": 73,
+      "where": "Governance guidance: At rollout; Governance controls",
+      "type": "consistency",
+      "claim": "The governance checklist names report-level minimum group size and usage-level window settings without corresponding control rows.",
+      "status": "contradicted",
+      "source": "page",
+      "quote": "At rollout: 'the minimum group size they enter when loading the template'; 'Agree one usage-level window'. The controls table lists tenant advanced analysis access, Insights Analyst assignment and tenant minimum group size only.",
+      "severity": "minor",
+      "fix": "The first and second At rollout bullets name the report-level minimum group size and usage-level rolling window, neither of which has a corresponding controls-table row; the existing minimum-group-size row describes the separate tenant setting."
+    }
+  ],
+  "precheck": {
+    "at": "2026-12-04T09:44:59.015Z",
+    "summary": {
+      "links": 13,
+      "unreachable": 0,
+      "uiPaths": 3,
+      "uiPathsWithMissingWords": 0,
+      "apiCalls": 2,
+      "apiCallsNotOnPage": 0,
+      "roadmapDrift": 0
+    },
+    "linkChecks": [
+      {
+        "url": "https://www.microsoft.com/microsoft-365/roadmap?id=557674",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/viva/insights/advanced/analyst/templates/microsoft-365-copilot-adoption",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/viva/insights/advanced/setup-maint/environment-requirements",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/viva/insights/copilot-analytics-introduction",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/viva/insights/advanced/setup-maint/supported-environments",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/viva/insights/advanced/setup-maint/privacy-settings",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/viva/insights/advanced/setup-maint/user-roles",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/viva/insights/advanced/privacy/privacy",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/entra/identity/role-based-access-control/permissions-reference",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/viva/control-access-admin-center",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/viva/insights/advanced/setup-maint/control-analysis-powershell",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/viva/insights/advanced/setup-maint/assign-user-roles",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/entra/identity/role-based-access-control/manage-roles-portal",
+        "ok": true,
+        "status": 200
+      }
+    ],
+    "controlChecks": [
+      {
+        "index": 0,
+        "side": "ui",
+        "governs": "Whether Viva Insights advanced analysis, including its Power BI templates, is available in the tenant",
+        "docs": "https://learn.microsoft.com/viva/control-access-admin-center",
+        "reachable": true,
+        "segments": [
+          "Settings",
+          "Viva",
+          "Settings",
+          "Manage feature access",
+          "Create a policy",
+          "app and feature",
+          "Access setting"
+        ],
+        "missing": []
+      },
+      {
+        "index": 0,
+        "side": "api",
+        "governs": "Whether Viva Insights advanced analysis, including its Power BI templates, is available in the tenant",
+        "docs": "https://learn.microsoft.com/viva/insights/advanced/setup-maint/control-analysis-powershell",
+        "reachable": true,
+        "token": "Add-VivaModuleFeaturePolicy",
+        "found": true
+      },
+      {
+        "index": 1,
+        "side": "ui",
+        "governs": "Who can run the Copilot adoption report (Insights Analyst role)",
+        "docs": "https://learn.microsoft.com/viva/insights/advanced/setup-maint/assign-user-roles",
+        "reachable": true,
+        "segments": [
+          "Settings",
+          "Viva",
+          "Viva Insights",
+          "Add-on Plan",
+          "Insights Analyst",
+          "Add users"
+        ],
+        "missing": []
+      },
+      {
+        "index": 1,
+        "side": "api",
+        "governs": "Who can run the Copilot adoption report (Insights Analyst role)",
+        "docs": "https://learn.microsoft.com/entra/identity/role-based-access-control/manage-roles-portal",
+        "reachable": true,
+        "token": "/v1.0/roleManagement/directory",
+        "found": true
+      },
+      {
+        "index": 2,
+        "side": "ui",
+        "governs": "Minimum group size for visuals in advanced analysis Power BI templates",
+        "docs": "https://learn.microsoft.com/viva/insights/advanced/setup-maint/privacy-settings",
+        "reachable": true,
+        "segments": [
+          "Privacy settings",
+          "Minimum group size"
+        ],
+        "missing": []
+      }
+    ],
+    "roadmapDrift": []
+  },
+  "history": []
+}

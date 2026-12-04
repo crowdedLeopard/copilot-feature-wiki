@@ -1,0 +1,883 @@
+{
+  "slug": "microsoft-edge-v-158-import-google-account-data-anytime-from-settings",
+  "roadmapId": 568365,
+  "title": "Microsoft Edge: import Google account data from Settings at any time",
+  "status": "verified-with-gaps",
+  "date": "2026-12-04",
+  "version": 1,
+  "model": "gpt-6.1-sol",
+  "engine": "copilot",
+  "attempts": 0,
+  "standard": "8d9ea11d6387",
+  "writerStandard": "09a7e0bf2292",
+  "verifierVerdict": "pass",
+  "notes": [],
+  "hold": null,
+  "counts": {
+    "claims": 60,
+    "confirmed": 59,
+    "unconfirmed": 1,
+    "contradicted": 0,
+    "blocker": 0,
+    "major": 1,
+    "minor": 0
+  },
+  "summary": "The release details and existing policy settings are supported, and the briefing appropriately recommends testing rather than assuming those policies block Google account imports. One descriptive statement goes beyond the documentation: Microsoft does not specify that imported Google passwords join the password manager of an existing work profile.",
+  "claims": [
+    {
+      "n": 1,
+      "where": "summary; What's changing; Risk assessment; rationale: risk",
+      "type": "behaviour",
+      "claim": "Edge Settings supports importing Google account passwords, bookmarks, history and autofill data.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-relnote-stable-channel",
+      "quote": "Microsoft Edge now lets users import their Google account data, including passwords, bookmarks, history, and autofill data, directly from Edge Settings at any time after setup.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 2,
+      "where": "title; summary; What's changing; Why it matters; Change & support",
+      "type": "behaviour",
+      "claim": "Users can start this import at any time after setup, including after skipping first-run import.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-relnote-stable-channel",
+      "quote": "directly from Edge Settings at any time after setup. Previously, users could only import this data from a Google account during the first-run experience.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 3,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "Previously Google account import was available only during the first-run experience.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-relnote-stable-channel",
+      "quote": "Previously, users could only import this data from a Google account during the first-run experience.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 4,
+      "where": "summary; What's changing",
+      "type": "behaviour",
+      "claim": "The update combines Google Chrome and Google account imports in one Settings entry point.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-relnote-stable-channel",
+      "quote": "This update unifies Google Chrome and Google account imports into a single entry point in Settings.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 5,
+      "where": "front matter: defaultState; What's changing; Why it matters; Autonomy & actions",
+      "type": "default",
+      "claim": "The Settings capability is user-opt-in: reached users choose whether to start importing without an administrator enabling it.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-relnote-stable-channel",
+      "quote": "Microsoft Edge now lets users import their Google account data, including passwords, bookmarks, history, and autofill data, directly from Edge Settings at any time after setup.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 6,
+      "where": "controls[0].ui; controls[0].api; What's changing; Open questions",
+      "type": "absence",
+      "claim": "A separate policy or registry setting specifically controlling Google account import from Settings is not documented.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'site:learn.microsoft.com Edge import Google account data policy disable Settings'; read Stable 158 notes, four import references, AutoImportAtFirstRun, AllowedDomainsForApps and ImportPasswordsDisabled. Found no Settings-specific Google account switch; first-run controls are documented.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 7,
+      "where": "front matter: status; What's changing",
+      "type": "record",
+      "claim": "The roadmap status is Launched.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"status\": \"Launched\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 8,
+      "where": "front matter: targetDate; What's changing",
+      "type": "record",
+      "claim": "The roadmap target is November CY2026.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"targetDate\": \"November CY2026\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 9,
+      "where": "front matter: releasePhase; What's changing",
+      "type": "record",
+      "claim": "The release phase is General Availability.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"releasePhase\": [\"General Availability\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 10,
+      "where": "front matter: clouds; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap lists Worldwide (Standard Multi-Tenant).",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 11,
+      "where": "front matter: platforms; What's changing; Scope; Open questions",
+      "type": "record",
+      "claim": "The roadmap lists Web as its platform.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"platforms\": [\"Web\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 12,
+      "where": "summary; What's changing; Scope; rationale: impact",
+      "type": "availability",
+      "claim": "The Stable release notes place the feature in Edge version 158.0.4370.33.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-relnote-stable-channel",
+      "quote": "Version 158.0.4370.33: November 19, 2026 (Stable) - Main Release",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 13,
+      "where": "What's changing; Scope",
+      "type": "date",
+      "claim": "Stable version 158.0.4370.33 was released on November 19, 2026.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-relnote-stable-channel",
+      "quote": "Version 158.0.4370.33: November 19, 2026 (Stable) - Main Release",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 14,
+      "where": "summary; What's changing; Scope; Open questions; rationale: impact",
+      "type": "availability",
+      "claim": "The feature's release note specifies Windows devices.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-relnote-stable-channel",
+      "quote": "Available for Windows devices.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 15,
+      "where": "summary; What's changing; Scope; rationale: impact",
+      "type": "availability",
+      "claim": "The feature is undergoing a controlled rollout and may not appear on every device yet.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-relnote-stable-channel",
+      "quote": "Note: This is a controlled feature rollout. If you don't see this change, check back as we continue the rollout.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 16,
+      "where": "front matter: licensing.model and notes; Cost and licensing; rationale: cost",
+      "type": "licensing",
+      "claim": "Licensing for Google account data import is not published in the roadmap or feature release note, and no applicable licensing statement was found.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Microsoft Edge for Business licensing requirements free Google account import price meter'; read record, Stable notes and Learn Business, enterprise sync and licence-tier excerpts. No applicable import entitlement statement found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 17,
+      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
+      "type": "absence",
+      "claim": "No meter or charge is documented specifically for this import capability.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Microsoft Edge for Business licensing requirements free Google account import price meter' and 'Microsoft Edge Google account import Settings policy licensing pricing storage sync passwords'; read Stable 158 entry and licensing search results. No import meter or charge found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 18,
+      "where": "Risk assessment: Data exposure; Why it matters",
+      "type": "behaviour",
+      "claim": "The Google account import route obtains account data by having the user sign in to their Google account.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-relnote-archive-stable-channel",
+      "quote": "This feature lets a user bring in their Chrome data by logging in to their Google account during Microsoft Edge's First Run Experience.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 19,
+      "where": "Risk assessment: Security & identity; Why it matters",
+      "type": "behaviour",
+      "claim": "Passwords imported from a Google account join the password manager of the existing destination profile, including a work profile.",
+      "status": "unsupported",
+      "source": null,
+      "quote": "Searched: '\"Edge\" \"Google account\" \"password manager\" import', '\"Edge\" \"Google account\" \"import\" \"work profile\"'; read Stable 158, archived 104 and privacy excerpts. None specifies the destination profile or password manager for Google account imports.",
+      "severity": "major",
+      "fix": "Replace the first Security & identity sentence with 'The release notes say users can import saved passwords from a Google account; confirm the destination profile during testing.' In Why it matters, replace 'into an Edge profile on a work device' with 'into Edge on a work device', and phrase arrival in managed work profiles as something to test rather than established behaviour."
+    },
+    {
+      "n": 20,
+      "where": "Risk assessment: Data exposure; Open questions",
+      "type": "absence",
+      "claim": "Microsoft has not specified where data imported through the Google account route is stored.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Microsoft Edge import Google account passwords stored locally sync Microsoft account' and '\"import\" \"Google account\" \"stored\" \"Edge\"'; read Stable 158 and privacy Import browser data excerpts. Privacy describes local browser-source imports, not the Google account route.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 21,
+      "where": "Risk assessment: Data exposure; Open questions",
+      "type": "absence",
+      "claim": "Microsoft has not specified whether Google account imported data subsequently syncs with the Edge profile account.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Microsoft Edge import Google account passwords stored locally sync Microsoft account'; read privacy Import browser data and Sync, enterprise sync excerpts and Stable 158. General sync is documented, but Google account imported data is not identified as entering that flow.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 22,
+      "where": "controls[1].ui; Governance controls table",
+      "type": "admin-path",
+      "claim": "Allow importing of saved passwords is under Group Policy Administrative Templates > Microsoft Edge.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/importsavedpasswords",
+      "quote": "GP name: Allow importing of saved passwords\nGP path (Mandatory): Administrative Templates/Microsoft Edge\nGP ADMX file name: MSEdge.admx",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 23,
+      "where": "controls[1].api; Governance controls table",
+      "type": "command",
+      "claim": "The mandatory registry setting is ImportSavedPasswords, REG_DWORD, under SOFTWARE\\Policies\\Microsoft\\Edge.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/importsavedpasswords",
+      "quote": "Path (Mandatory): SOFTWARE\\Policies\\Microsoft\\Edge\nValue name: ImportSavedPasswords\nValue type: REG\\_DWORD",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 24,
+      "where": "controls[2].ui; Governance controls table",
+      "type": "admin-path",
+      "claim": "Allow importing of favorites is under Group Policy Administrative Templates > Microsoft Edge.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/importfavorites",
+      "quote": "GP name: Allow importing of favorites\nGP path (Mandatory): Administrative Templates/Microsoft Edge\nGP ADMX file name: MSEdge.admx",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 25,
+      "where": "controls[2].api; Governance controls table",
+      "type": "command",
+      "claim": "The mandatory registry setting is ImportFavorites, REG_DWORD, under SOFTWARE\\Policies\\Microsoft\\Edge.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/importfavorites",
+      "quote": "Path (Mandatory): SOFTWARE\\Policies\\Microsoft\\Edge\nValue name: ImportFavorites\nValue type: REG\\_DWORD",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 26,
+      "where": "controls[3].ui; Governance controls table",
+      "type": "admin-path",
+      "claim": "Allow importing of browsing history is under Group Policy Administrative Templates > Microsoft Edge.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/importhistory",
+      "quote": "GP name: Allow importing of browsing history\nGP path (Mandatory): Administrative Templates/Microsoft Edge\nGP ADMX file name: MSEdge.admx",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 27,
+      "where": "controls[3].api; Governance controls table",
+      "type": "command",
+      "claim": "The mandatory registry setting is ImportHistory, REG_DWORD, under SOFTWARE\\Policies\\Microsoft\\Edge.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/importhistory",
+      "quote": "Path (Mandatory): SOFTWARE\\Policies\\Microsoft\\Edge\nValue name: ImportHistory\nValue type: REG\\_DWORD",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 28,
+      "where": "controls[4].ui; Governance controls table",
+      "type": "admin-path",
+      "claim": "Allow importing of autofill form data is under Group Policy Administrative Templates > Microsoft Edge.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/importautofillformdata",
+      "quote": "GP name: Allow importing of autofill form data\nGP path (Mandatory): Administrative Templates/Microsoft Edge\nGP ADMX file name: MSEdge.admx",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 29,
+      "where": "controls[4].api; Governance controls table",
+      "type": "command",
+      "claim": "The mandatory registry setting is ImportAutofillFormData, REG_DWORD, under SOFTWARE\\Policies\\Microsoft\\Edge.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/importautofillformdata",
+      "quote": "Path (Mandatory): SOFTWARE\\Policies\\Microsoft\\Edge\nValue name: ImportAutofillFormData\nValue type: REG\\_DWORD",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 30,
+      "where": "controls[5].ui; Governance controls table",
+      "type": "admin-path",
+      "claim": "Automatically import another browser's data and settings at first run is under Administrative Templates > Microsoft Edge.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/autoimportatfirstrun",
+      "quote": "GP name: Automatically import another browser's data and settings at first run\nGP path (Mandatory): Administrative Templates/Microsoft Edge\nGP ADMX file name: MSEdge.admx",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 31,
+      "where": "controls[5].api; Governance controls table; Governance controls prose",
+      "type": "command",
+      "claim": "AutoImportAtFirstRun is a REG_DWORD at SOFTWARE\\Policies\\Microsoft\\Edge, with DisabledAutoImport mapped to 4.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/autoimportatfirstrun",
+      "quote": "DisabledAutoImport (4) = Disables automatic import, and the import section of the first-run experience is skipped\nPath (Mandatory): SOFTWARE\\Policies\\Microsoft\\Edge\nValue name: AutoImportAtFirstRun\nValue type: REG\\_DWORD",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 32,
+      "where": "controls[6].ui; Governance controls table",
+      "type": "admin-path",
+      "claim": "Define domains allowed to access Google Workspace is under Administrative Templates > Microsoft Edge.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/alloweddomainsforapps",
+      "quote": "GP name: Define domains allowed to access Google Workspace\nGP path (Mandatory): Administrative Templates/Microsoft Edge\nGP ADMX file name: MSEdge.admx",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 33,
+      "where": "controls[6].api; Governance controls table",
+      "type": "command",
+      "claim": "The mandatory registry setting is AllowedDomainsForApps, REG_SZ, under SOFTWARE\\Policies\\Microsoft\\Edge.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/alloweddomainsforapps",
+      "quote": "Path (Mandatory): SOFTWARE\\Policies\\Microsoft\\Edge\nValue name: AllowedDomainsForApps\nValue type: REG\\_SZ",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 34,
+      "where": "Governance controls prose; controls[1].governs",
+      "type": "behaviour",
+      "claim": "Disabling ImportSavedPasswords prevents first-run and manual password import within its documented browser scope.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/importsavedpasswords",
+      "quote": "If you disable this policy, saved passwords aren't imported on first run, and users can't import them manually.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 35,
+      "where": "Governance controls prose; controls[2].governs",
+      "type": "behaviour",
+      "claim": "Disabling ImportFavorites prevents first-run and manual favorite import within its documented browser scope.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/importfavorites",
+      "quote": "If you disable this policy, favorites aren't imported at first run, and users can't import them manually.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 36,
+      "where": "Governance controls prose; controls[3].governs",
+      "type": "behaviour",
+      "claim": "Disabling ImportHistory prevents first-run and manual browsing-history import within its documented browser scope.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/importhistory",
+      "quote": "If you disable this policy, browsing history data isn't imported at first run, and users can't import this data manually.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 37,
+      "where": "Governance controls prose; controls[4].governs",
+      "type": "behaviour",
+      "claim": "Disabling ImportAutofillFormData prevents first-run and manual autofill import within its documented browser scope.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/importautofillformdata",
+      "quote": "If you disable this policy, autofill form data isn't imported at first run, and users can't import it manually.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 38,
+      "where": "controls[1].note; Governance controls prose; rationale: risk",
+      "type": "applicability",
+      "claim": "ImportSavedPasswords lists Internet Explorer, Google Chrome and Mozilla Firefox as sources, not a Google account.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/importsavedpasswords",
+      "quote": "Note: This policy currently manages import from Internet Explorer (on Windows 7, 8, and 10), Google Chrome (on Windows 7, 8, and 10 and on macOS), and Mozilla Firefox (on Windows 7, 8, and 10 and on macOS) browsers.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 39,
+      "where": "controls[2].note; Governance controls prose",
+      "type": "applicability",
+      "claim": "ImportFavorites lists Internet Explorer, Chrome, Firefox and Safari as sources, not a Google account.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/importfavorites",
+      "quote": "Note: This policy currently manages import from Internet Explorer (on Windows 7, 8, and 10), Google Chrome (on Windows 7, 8, and 10 and on macOS), Mozilla Firefox (on Windows 7, 8, and 10 and on macOS), and Apple Safari (on macOS) browsers.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 40,
+      "where": "controls[3].note; Governance controls prose",
+      "type": "applicability",
+      "claim": "ImportHistory lists Internet Explorer, Chrome, Firefox and Safari as sources, not a Google account.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/importhistory",
+      "quote": "Note: This policy currently manages import from Internet Explorer (on Windows 7, 8, and 10), Google Chrome (on Windows 7, 8, and 10 and on macOS), Mozilla Firefox (on Windows 7, 8, and 10 and on macOS), and Apple Safari (macOS) browsers.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 41,
+      "where": "controls[4].note; Governance controls prose",
+      "type": "applicability",
+      "claim": "ImportAutofillFormData lists Chrome and Firefox as sources, not a Google account.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/importautofillformdata",
+      "quote": "Note: This policy currently manages import from Google Chrome (on Windows 7, 8, and 10 and on macOS) and Mozilla Firefox (on Windows 7, 8, and 10 and on macOS) browsers.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 42,
+      "where": "Governance controls prose",
+      "type": "behaviour",
+      "claim": "ImportSavedPasswords supports mandatory and recommended policy configurations.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/importsavedpasswords",
+      "quote": "Can be mandatory: Yes\nCan be recommended: Yes",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 43,
+      "where": "Governance controls prose",
+      "type": "behaviour",
+      "claim": "ImportFavorites supports mandatory and recommended policy configurations.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/importfavorites",
+      "quote": "Can be mandatory: Yes\nCan be recommended: Yes",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 44,
+      "where": "Governance controls prose",
+      "type": "behaviour",
+      "claim": "ImportHistory supports mandatory and recommended policy configurations.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/importhistory",
+      "quote": "Can be mandatory: Yes\nCan be recommended: Yes",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 45,
+      "where": "Governance controls prose",
+      "type": "behaviour",
+      "claim": "ImportAutofillFormData supports mandatory and recommended policy configurations.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/importautofillformdata",
+      "quote": "Can be mandatory: Yes\nCan be recommended: Yes",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 46,
+      "where": "controls[1].note; Scope",
+      "type": "applicability",
+      "claim": "ImportSavedPasswords does not apply to a profile signed in with a Microsoft account.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/importsavedpasswords",
+      "quote": "Applies to a profile that is signed in with a Microsoft account: No",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 47,
+      "where": "Scope",
+      "type": "applicability",
+      "claim": "ImportFavorites does not apply to a profile signed in with a Microsoft account.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/importfavorites",
+      "quote": "Applies to a profile that is signed in with a Microsoft account: No",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 48,
+      "where": "Scope",
+      "type": "applicability",
+      "claim": "ImportHistory does not apply to a profile signed in with a Microsoft account.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/importhistory",
+      "quote": "Applies to a profile that is signed in with a Microsoft account: No",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 49,
+      "where": "Scope",
+      "type": "applicability",
+      "claim": "ImportAutofillFormData does not apply to a profile signed in with a Microsoft account.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/importautofillformdata",
+      "quote": "Applies to a profile that is signed in with a Microsoft account: No",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 50,
+      "where": "controls[5].note; Governance controls prose",
+      "type": "applicability",
+      "claim": "AutoImportAtFirstRun controls first-run import rather than later imports from Settings.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/autoimportatfirstrun",
+      "quote": "If you enable this policy, all supported datatypes and settings from the specified browser are silently and automatically imported at first run.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 51,
+      "where": "controls[5].note",
+      "type": "behaviour",
+      "claim": "Changing AutoImportAtFirstRun requires a browser restart.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/autoimportatfirstrun",
+      "quote": "Dynamic Policy Refresh: No - Requires browser restart",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 52,
+      "where": "Scope",
+      "type": "applicability",
+      "claim": "AutoImportAtFirstRun applies to profiles signed in with a Microsoft account.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/autoimportatfirstrun",
+      "quote": "Applies to a profile that is signed in with a Microsoft account: Yes",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 53,
+      "where": "Governance controls prose",
+      "type": "behaviour",
+      "claim": "DisabledAutoImport skips the import section of the first-run experience.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/autoimportatfirstrun",
+      "quote": "If you set this policy to 'DisabledAutoImport', the import section of the first-run experience is skipped entirely, and Microsoft Edge doesn't import browser data and settings automatically.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 54,
+      "where": "Governance controls prose",
+      "type": "behaviour",
+      "claim": "Edge 104 release notes documented DisabledAutoImport as a way to turn off Google account import during first run.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-relnote-archive-stable-channel",
+      "quote": "This feature can be turned off by disabling First Run Experience with the HideFirstRunExperience policy, or by setting AutoImportAtFirstRun to 'DisabledAutoImport'.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 55,
+      "where": "controls[6].governs; Risk assessment; Governance controls prose",
+      "type": "applicability",
+      "claim": "AllowedDomainsForApps restricts Google tools access to accounts from specified domains.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/alloweddomainsforapps",
+      "quote": "Setting the policy on Microsoft Edge turns on the restricted sign-in feature in Google Workspace and prevents users from changing this setting. Users can only access Google tools using accounts from the specified domains.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 56,
+      "where": "controls[6].note; Governance controls table",
+      "type": "behaviour",
+      "claim": "Adding consumer_accounts to AllowedDomainsForApps permits gmail or googlemail accounts.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/alloweddomainsforapps",
+      "quote": "To allow gmail or googlemail accounts, add consumer\\_accounts to the list of domains.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 57,
+      "where": "Governance controls prose",
+      "type": "behaviour",
+      "claim": "AllowedDomainsForApps appends a restriction header to all HTTP and HTTPS requests to google.com domains.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/alloweddomainsforapps",
+      "quote": "This policy causes the X-GoogApps-Allowed-Domains header to be appended to all HTTP and HTTPS requests to all google.com domains",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 58,
+      "where": "controls[6].note; Risk assessment; Governance guidance; Open questions",
+      "type": "absence",
+      "claim": "Whether AllowedDomainsForApps governs the Google sign-in used by this import flow is not documented.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: '\"AllowedDomainsForApps\" \"import\" \"Google\"'; read its reference and Block access to consumer accounts excerpt. They cover Google services and google.com requests, but neither establishes how the import flow authenticates or whether it uses requests governed by that header.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 59,
+      "where": "Scope",
+      "type": "applicability",
+      "claim": "AllowedDomainsForApps does not apply to a profile signed in with a Microsoft account.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/alloweddomainsforapps",
+      "quote": "Applies to a profile that is signed in with a Microsoft account: No",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 60,
+      "where": "Risk assessment: Autonomy & actions",
+      "type": "absence",
+      "claim": "The feature's release note does not describe automatic import from a Google account.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'site:learn.microsoft.com Edge import Google account data policy disable Settings'; read the complete Stable 158 entry and AutoImportAtFirstRun reference. The Settings entry describes users importing data, not automatic Google account import.",
+      "severity": null,
+      "fix": null
+    }
+  ],
+  "precheck": {
+    "at": "2026-12-04T09:44:52.624Z",
+    "summary": {
+      "links": 9,
+      "unreachable": 0,
+      "uiPaths": 6,
+      "uiPathsWithMissingWords": 0,
+      "apiCalls": 6,
+      "apiCallsNotOnPage": 0,
+      "roadmapDrift": 0
+    },
+    "linkChecks": [
+      {
+        "url": "https://learn.microsoft.com/deployedge/microsoft-edge-relnote-stable-channel",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/deployedge/microsoft-edge-relnote-archive-stable-channel",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://www.microsoft.com/microsoft-365/roadmap?id=568365",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/importsavedpasswords",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/importfavorites",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/importhistory",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/importautofillformdata",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/autoimportatfirstrun",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/alloweddomainsforapps",
+        "ok": true,
+        "status": 200
+      }
+    ],
+    "controlChecks": [
+      {
+        "index": 1,
+        "side": "ui",
+        "governs": "Whether users can import saved passwords from another browser",
+        "docs": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/importsavedpasswords",
+        "reachable": true,
+        "segments": [
+          "Administrative Templates",
+          "Microsoft Edge",
+          "Allow importing of saved passwords"
+        ],
+        "missing": []
+      },
+      {
+        "index": 1,
+        "side": "api",
+        "governs": "Whether users can import saved passwords from another browser",
+        "docs": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/importsavedpasswords",
+        "reachable": true,
+        "token": "Registry value",
+        "found": true
+      },
+      {
+        "index": 2,
+        "side": "ui",
+        "governs": "Whether users can import favorites from another browser",
+        "docs": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/importfavorites",
+        "reachable": true,
+        "segments": [
+          "Administrative Templates",
+          "Microsoft Edge",
+          "Allow importing of favorites"
+        ],
+        "missing": []
+      },
+      {
+        "index": 2,
+        "side": "api",
+        "governs": "Whether users can import favorites from another browser",
+        "docs": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/importfavorites",
+        "reachable": true,
+        "token": "Registry value",
+        "found": true
+      },
+      {
+        "index": 3,
+        "side": "ui",
+        "governs": "Whether users can import browsing history from another browser",
+        "docs": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/importhistory",
+        "reachable": true,
+        "segments": [
+          "Administrative Templates",
+          "Microsoft Edge",
+          "Allow importing of browsing history"
+        ],
+        "missing": []
+      },
+      {
+        "index": 3,
+        "side": "api",
+        "governs": "Whether users can import browsing history from another browser",
+        "docs": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/importhistory",
+        "reachable": true,
+        "token": "Registry value",
+        "found": true
+      },
+      {
+        "index": 4,
+        "side": "ui",
+        "governs": "Whether users can import autofill form data from another browser",
+        "docs": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/importautofillformdata",
+        "reachable": true,
+        "segments": [
+          "Administrative Templates",
+          "Microsoft Edge",
+          "Allow importing of autofill form data"
+        ],
+        "missing": []
+      },
+      {
+        "index": 4,
+        "side": "api",
+        "governs": "Whether users can import autofill form data from another browser",
+        "docs": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/importautofillformdata",
+        "reachable": true,
+        "token": "Registry value",
+        "found": true
+      },
+      {
+        "index": 5,
+        "side": "ui",
+        "governs": "Whether the first-run experience offers or performs an import",
+        "docs": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/autoimportatfirstrun",
+        "reachable": true,
+        "segments": [
+          "Administrative Templates",
+          "Microsoft Edge",
+          "Automatically import another browser's data and settings at first run"
+        ],
+        "missing": []
+      },
+      {
+        "index": 5,
+        "side": "api",
+        "governs": "Whether the first-run experience offers or performs an import",
+        "docs": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/autoimportatfirstrun",
+        "reachable": true,
+        "token": "Registry value",
+        "found": true
+      },
+      {
+        "index": 6,
+        "side": "ui",
+        "governs": "Which accounts can access Google tools from Edge",
+        "docs": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/alloweddomainsforapps",
+        "reachable": true,
+        "segments": [
+          "Administrative Templates",
+          "Microsoft Edge",
+          "Define domains allowed to access Google Workspace"
+        ],
+        "missing": []
+      },
+      {
+        "index": 6,
+        "side": "api",
+        "governs": "Which accounts can access Google tools from Edge",
+        "docs": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/alloweddomainsforapps",
+        "reachable": true,
+        "token": "Registry value",
+        "found": true
+      }
+    ],
+    "roadmapDrift": []
+  },
+  "history": []
+}

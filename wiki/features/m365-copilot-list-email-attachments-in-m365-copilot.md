@@ -14,11 +14,11 @@ previewDate: null
 risk: "low"
 cost: "low"
 impact: "medium"
-defaultState: "on"
+defaultState: "user-opt-in"
 action: "prepare"
 licensing:
-  model: "unknown"
-  notes: "Not yet published for this capability. Microsoft's requirements page says Microsoft Copilot needs a Microsoft Copilot licence plus a qualifying prerequisite licence, and Copilot Chat is available with an eligible Microsoft 365 subscription; the release note does not say which applies."
+  model: "included"
+  notes: "Microsoft Copilot requires a Microsoft Copilot licence and a qualifying prerequisite licence. No licence requirement specific to attachment listing is published. Separately, Microsoft's requirements page says Copilot Chat is available to users with an eligible Microsoft 365 subscription."
 audiences: ["m365-admin","compliance","change-adoption"]
 tags: ["m365-copilot","copilot-chat","outlook","dlp","sensitivity-labels","oversharing"]
 sources:
@@ -49,7 +49,7 @@ controls:
     scope: "tenant"
     ui:
       surface: "Microsoft Purview portal"
-      path: "Data Loss Prevention > Policies > + Create policy > Custom > Custom policy > Locations > Microsoft Copilot, Copilot Chat, and Copilot Cowork"
+      path: "Data Loss Prevention > Policies > + Create policy > Custom > Custom policy > Locations > Microsoft Copilot, Copilot Chat, and Copilot Cowork > Content contains > Sensitivity labels > Prevent Copilot and Cowork from processing content"
       docs: "https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about"
     api:
       kind: "powershell"
@@ -65,19 +65,23 @@ changes:
     note: "New briefing: launched attachment listing in Microsoft 365 Copilot, with Copilot DLP label controls and the licensing gap."
   - date: "2026-12-04"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 0 of 49 statements contradicted, 1 unconfirmed; taken offline until corrected"
-version: 1
+  - date: "2026-12-04"
+    note: "Corrected the default state to user-opt-in (users ask Copilot for the list), set licensing to the Microsoft Copilot licence requirement, and extended the Purview path to the label condition and action."
+  - date: "2026-12-04"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 61 statements confirmed"
+version: 2
 verification:
-  status: "held"
+  status: "verified"
   date: "2026-12-04"
-  version: 1
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 49
-  confirmed: 48
-  unconfirmed: 1
+  claims: 61
+  confirmed: 61
+  unconfirmed: 0
   contradicted: 0
-  attempts: 1
-  hash: "91874f9713d816a3ba00be57fbee3940"
+  attempts: 0
+  hash: "e9890f437c1dbb895516fb9f1fec5c25"
 ---
 
 ## What's changing
@@ -92,7 +96,7 @@ The roadmap record marks the item Launched, General Availability, with a target 
 
 The capability does not widen what a user can reach, but it makes gathering that material easier. A user who asks for every attachment from one supplier, or from one month, gets a single list instead of searching mail by hand. That is useful, and it also makes it easier to collect files that arrived from outside the organisation or were sent in error.
 
-The release note describes the feature as available now and names no admin step, so users who already use Microsoft 365 Copilot chat have it whether or not anyone acts. Microsoft Learn documents no switch for this capability alone, so the decision that remains is which labelled email Copilot may process, through Microsoft Purview DLP. Expect questions about why a file is or is not in the list where such a policy applies.
+Users can ask Microsoft 365 Copilot chat to list email attachments from a specific sender or date, then review the generated list. Microsoft Learn documents no switch for this capability alone, so the decision that remains is which labelled email Copilot may process, through Microsoft Purview DLP. Expect questions about why a file is or is not in the list where such a policy applies.
 
 ## Risk assessment
 
@@ -111,7 +115,7 @@ The release note describes the feature as available now and names no admin step,
 
 ## Cost and licensing
 
-**Licence.** Not yet published for this capability. The [Microsoft Copilot requirements](https://learn.microsoft.com/copilot/plan/microsoft-copilot-requirements) page gives two routes: Microsoft Copilot (formerly Microsoft 365 Copilot) needs a Microsoft Copilot licence and a qualifying prerequisite licence, and Microsoft Copilot Chat is available to users with an eligible Microsoft 365 subscription. The release note calls the feature part of Microsoft 365 Copilot but files it under Microsoft 365 Copilot Chat, so which route covers it is not stated. The same page says an Exchange Online mailbox is required for experiences that use email, calendar, meeting, or other mailbox data.
+**Licence.** The [Microsoft Copilot requirements](https://learn.microsoft.com/copilot/plan/microsoft-copilot-requirements) page says Microsoft Copilot (formerly Microsoft 365 Copilot) requires a Microsoft Copilot licence and a qualifying prerequisite licence. No licence requirement specific to attachment listing is published. The same page says Microsoft Copilot Chat is available to users with an eligible Microsoft 365 subscription; the release note files the feature under Microsoft 365 Copilot Chat but does not say that Chat users without a Microsoft Copilot licence get it. The same page says an Exchange Online mailbox is required for experiences that use email, calendar, meeting, or other mailbox data.
 
 **Meter.** No meter or charge specific to this capability is published.
 
@@ -119,7 +123,7 @@ The release note describes the feature as available now and names no admin step,
 
 ## Scope
 
-- **Users:** people using Microsoft 365 Copilot chat; the licence route is not yet published (see Cost and licensing). An Exchange Online mailbox is required for mailbox experiences, and the requirements page says Microsoft Copilot isn't available in group mailboxes.
+- **Users:** people using Microsoft 365 Copilot chat. Microsoft Copilot requires a Microsoft Copilot licence and a qualifying prerequisite licence; no licence requirement specific to attachment listing is published (see Cost and licensing). An Exchange Online mailbox is required for mailbox experiences, and the requirements page says Microsoft Copilot isn't available in group mailboxes.
 - **Clouds:** Worldwide (Standard Multi-Tenant), as the roadmap record lists.
 - **Platforms:** the roadmap record lists Android, Desktop, Developer, iOS, Linux, Mac, Teams and Surface Devices, and Web; the release note lists Android, Windows, iOS, Mac and Web.
 - **Roles:** creating or editing a DLP policy for the Copilot location needs one of the roles Microsoft lists, including Microsoft Entra AI Admin, Purview Data Security AI Admin, Purview Compliance Administrator and Purview Security Administrator.
@@ -147,7 +151,7 @@ The release note describes the feature as available now and names no admin step,
 <thead><tr><th>Control</th><th>Admin UI</th><th>API and automation</th></tr></thead>
 <tbody>
 <tr><td data-label="Control"><strong>Tenant-wide switch for listing email attachments in Copilot</strong><br><small>Tenant</small><br><small class="controls__note">Microsoft Learn documents no setting or API for this capability alone at the time of writing (December 2026).</small></td><td data-label="Admin UI"><em class="controls__gap">Not yet documented</em></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
-<tr><td data-label="Control"><strong>Whether Copilot processes email carrying chosen sensitivity labels</strong><br><small>Tenant</small><br><small class="controls__note">Rule condition Content contains &gt; Sensitivity labels. Covers email sent on or after January 1, 2025; excluded items can still appear in citations. Security &amp; Compliance PowerShell.</small></td><td data-label="Admin UI"><strong>Microsoft Purview portal</strong><br>Data Loss Prevention › Policies › + Create policy › Custom › Custom policy › Locations › Microsoft Copilot, Copilot Chat, and Copilot Cowork <a href="https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>New-DLPComplianceRule -Name &quot;Copilot Rule&quot; -Policy &quot;Copilot Policy&quot; -AdvancedRule $advrule -RestrictAccess @(@{setting=&quot;ExcludeContentProcessing&quot;;value=&quot;Block&quot;})</code> <a href="https://learn.microsoft.com/powershell/module/exchangepowershell/new-dlpcompliancepolicy?view=exchange-ps" rel="noopener" class="controls__docs">Learn</a></td></tr>
+<tr><td data-label="Control"><strong>Whether Copilot processes email carrying chosen sensitivity labels</strong><br><small>Tenant</small><br><small class="controls__note">Rule condition Content contains &gt; Sensitivity labels. Covers email sent on or after January 1, 2025; excluded items can still appear in citations. Security &amp; Compliance PowerShell.</small></td><td data-label="Admin UI"><strong>Microsoft Purview portal</strong><br>Data Loss Prevention › Policies › + Create policy › Custom › Custom policy › Locations › Microsoft Copilot, Copilot Chat, and Copilot Cowork › Content contains › Sensitivity labels › Prevent Copilot and Cowork from processing content <a href="https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>New-DLPComplianceRule -Name &quot;Copilot Rule&quot; -Policy &quot;Copilot Policy&quot; -AdvancedRule $advrule -RestrictAccess @(@{setting=&quot;ExcludeContentProcessing&quot;;value=&quot;Block&quot;})</code> <a href="https://learn.microsoft.com/powershell/module/exchangepowershell/new-dlpcompliancepolicy?view=exchange-ps" rel="noopener" class="controls__docs">Learn</a></td></tr>
 </tbody>
 </table>
 
@@ -155,7 +159,7 @@ Microsoft Learn documents no setting that switches attachment listing off on its
 
 ## Open questions
 
-- Which licence does attachment listing need: a Microsoft Copilot licence, or is it part of Copilot Chat for users with an eligible Microsoft 365 subscription? Watch the release notes and the Microsoft Copilot requirements page.
+- Do Copilot Chat users without a Microsoft Copilot licence get attachment listing? Microsoft Copilot requires a Microsoft Copilot licence and a qualifying prerequisite licence, and no licence requirement specific to attachment listing is published. Watch the release notes and the Microsoft Copilot requirements page.
 - Does the list include attachments on email that a DLP policy excludes by sensitivity label, given that excluded items can still appear in citations?
 - Does the list draw on shared, delegate and archive mailboxes the user can access, or only the primary mailbox?
 - Does the preview DLP condition for external email remove external attachments from the list?
@@ -163,15 +167,6 @@ Microsoft Learn documents no setting that switches attachment listing off on its
 
 <!-- rationale
 risk: Low. Copilot lists attachments from mail the user sent or received, and Microsoft states that Copilot prompts run in the security context of the user who initiates the prompt, so nothing new becomes reachable.
-cost: Low. Microsoft has published no licence or meter specific to this capability; the known cost is admin time to check Copilot DLP coverage and brief users and the help desk.
+cost: Low. Microsoft Copilot requires a Microsoft Copilot licence and a qualifying prerequisite licence. No licence requirement specific to attachment listing is published, and no meter for it; the known cost is admin time to check Copilot DLP coverage and brief users and the help desk.
 impact: Medium. Copilot users who ask for attachments by sender or date get a new kind of answer; administrators get no new setting to manage.
--->
-
-<!-- verifier-findings (2026-12-04, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, blocker] front matter: defaultState; Why it matters: users already using chat have it whether anyone acts / default: Attachment listing is on by default and existing Copilot chat users have it without anyone acting. | Found: Searched: '"497909" "default"', '"list email attachments" "automatically" "Copilot"' and feature-specific setting/API queries; read release notes and admin configuration guidance. No automatic/default-on statement found; the entry tells users to ask for a list. | Fix: Set defaultState to "user-opt-in": the release note describes a capability users choose to invoke, and no feature-specific admin switch was found. Replace the sentence asserting existing chat users have it whether anyone acts with: 'Users can ask Microsoft 365 Copilot chat to list email attachments from a specific sender or date, then review the generated list.' Source: https://learn.microsoft.com/microsoft-365/copilot/release-notes.
-These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] front matter: licensing.model and notes; Cost and licensing; Scope: Users; Open questions; rationale: cost / licensing: The licensing model is unknown because no attachment-listing-specific licence statement is published. | Found: Users need a Microsoft Copilot license and a qualifying prerequisite license. | Fix: Set licensing.model to "included" under the standard's product-level licensing rule. Replace the licensing-gap wording in the notes, Licence paragraph, Scope, first Open question and cost rationale with: 'Microsoft Copilot requires a Microsoft Copilot licence and a qualifying prerequisite licence. No licence requirement specific to attachment listing is published.' Retain the separately stated general Copilot Chat eligibility; do not treat the release-note category as proof that mailbox-wide listing is included for all Chat users. Cite https://learn.microsoft.com/copilot/plan/microsoft-copilot-requirements. | Source: https://learn.microsoft.com/copilot/plan/microsoft-copilot-requirements
-- [supported, minor] controls[1].ui; Governance controls: table / admin-path: The Purview route through Data Loss Prevention > Policies > + Create policy > Custom > Custom policy > Locations > Microsoft Copilot, Copilot Chat, and Copilot Cowork reaches the label-processing control. | Found: Go to **Data Loss Prevention** > **Policies** and select **+ Create policy**. 3. Select the **Custom** template, then **Custom policy**. 4. On the **Locations** page, set the **Microsoft Copilot, Copilot Chat, and Copilot Cowork** location to on. | Fix: The printed steps are correct but stop at selecting the location, before the label rule. Extend the path to 'Data Loss Prevention > Policies > + Create policy > Custom > Custom policy > Locations > Microsoft Copilot, Copilot Chat, and Copilot Cowork > Content contains > Sensitivity labels > Prevent Copilot and Cowork from processing content'. Retain the same docs URL; its sensitivity-label section and supported-conditions table document the condition and action. | Source: https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about
 -->

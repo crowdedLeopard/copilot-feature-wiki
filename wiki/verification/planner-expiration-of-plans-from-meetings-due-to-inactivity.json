@@ -1,0 +1,585 @@
+{
+  "slug": "planner-expiration-of-plans-from-meetings-due-to-inactivity",
+  "roadmapId": 571392,
+  "title": "Planner: plans created from Teams meetings expire after 180 days without task activity",
+  "status": "verified",
+  "date": "2026-12-04",
+  "version": 1,
+  "model": "gpt-6.1-sol",
+  "engine": "copilot",
+  "attempts": 0,
+  "standard": "8d9ea11d6387",
+  "writerStandard": "09a7e0bf2292",
+  "verifierVerdict": "pass",
+  "notes": [],
+  "hold": null,
+  "counts": {
+    "claims": 43,
+    "confirmed": 43,
+    "unconfirmed": 0,
+    "contradicted": 0,
+    "blocker": 0,
+    "major": 0,
+    "minor": 0
+  },
+  "summary": "The briefing passes: its deletion behaviour and availability match the roadmap, and Microsoft documentation supports the recovery guidance and audit-search controls. Independent searches found no documented expiry setting or feature-specific charging, warning, activity-definition or audit-event details that contradict its stated gaps.",
+  "claims": [
+    {
+      "n": 1,
+      "where": "title; summary; What's changing; Scope; Governance guidance; rationale: risk and impact",
+      "type": "record",
+      "claim": "The change affects Planner plans created from Teams meetings through Meeting Notes or Loop.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Planner plans created from Teams meetings (via Meeting Notes or Loop) often remain unused long after the meeting ends.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 2,
+      "where": "title; summary; What's changing; Why it matters; Risk assessment; Scope; rationales",
+      "type": "record",
+      "claim": "Meeting-created plans automatically expire and are deleted after 180 days without task activity.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "This feature automatically expires and deletes meeting-created plans that have had no task activity for 180 days.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 3,
+      "where": "summary; What's changing; Why it matters; Risk assessment; Scope; Governance guidance; rationales",
+      "type": "record",
+      "claim": "Only the Planner plan is removed; tasks in Loop and meeting notes remain intact.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Only the Planner plan is removed whereas the tasks in Loop and meeting notes stay intact.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 4,
+      "where": "front matter: status; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap status is Launched.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"status\": \"Launched\", \"statusKey\": \"launched\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 5,
+      "where": "front matter: releasePhase; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap release phase is General Availability.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"releasePhase\": [\"General Availability\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 6,
+      "where": "front matter: targetDate; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap target is October CY2026.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"targetDate\": \"October CY2026\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 7,
+      "where": "front matter: clouds; What's changing; Scope",
+      "type": "record",
+      "claim": "Worldwide (Standard Multi-Tenant) is the only listed cloud; GCC, GCC High and DoD are not listed.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 8,
+      "where": "front matter: platforms; What's changing; Scope",
+      "type": "record",
+      "claim": "Desktop is a listed platform.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"platforms\": [\"Desktop\", \"Web\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 9,
+      "where": "front matter: platforms; What's changing; Scope",
+      "type": "record",
+      "claim": "Web is a listed platform.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"platforms\": [\"Desktop\", \"Web\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 10,
+      "where": "front matter: previewDate",
+      "type": "record",
+      "claim": "The roadmap supplies no preview date.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"previewDate\": null",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 11,
+      "where": "front matter: defaultState; What's changing; Why it matters",
+      "type": "default",
+      "claim": "The default state is on: expiry happens automatically without an administrator enabling it.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "This feature automatically expires and deletes meeting-created plans that have had no task activity for 180 days.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 12,
+      "where": "What's changing",
+      "type": "absence",
+      "claim": "Microsoft Learn does not yet describe this meeting-plan expiry, so its behaviour is reported from the roadmap.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Planner meeting plans expiry 180 days inactivity admin setting task activity warnings license PlanDeleted; \"Planner\" \"meeting\" \"180\" \"activity\". Opened restore-deleted-plan, Planner security and Loop articles; results described restoration or usage reporting, not expiry.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 13,
+      "where": "controls[0]; summary; Risk assessment; Governance controls; rationale: risk",
+      "type": "absence",
+      "claim": "No admin UI setting or Planner PowerShell or Graph control is documented to disable meeting-plan expiry or change its 180-day period.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Planner meeting plan expiration disable change 180 days Set-PlannerConfiguration Microsoft Graph plannerPlan container inactivity notification. Read disable-roster-containers, Planner set-up, Graph beta plannerPlan and plannerPlanConfiguration; no expiry control documented.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 14,
+      "where": "What's changing; Open questions",
+      "type": "absence",
+      "claim": "Microsoft has not defined which task activity resets this expiry clock.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Planner meeting plan expiration warning notification inactivity task activity definition 571392; \"Planner\" \"meeting\" \"180\" \"activity\". Read usage-report excerpts and restore-deleted-plan; usage-report active-user definitions do not define the expiry clock.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 15,
+      "where": "What's changing; Governance guidance; Open questions",
+      "type": "absence",
+      "claim": "Microsoft has not stated whether members receive a warning before a meeting plan expires.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Planner meeting plan expiration warning notification inactivity task activity definition 571392. Opened restore-deleted-plan and read returned Planner notification and usage-report excerpts; no warning for this expiry was described.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 16,
+      "where": "Scope; Open questions",
+      "type": "absence",
+      "claim": "Whether plans connected to a meeting after creation are included is not stated.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Planner meeting plan expiration inactivity 180 days separate license price meter notifications task activity connected existing plans. Read roadmap, restore-deleted-plan and returned service-description excerpts; no expiry rule for subsequently connected plans was stated.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 17,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "A meeting can be a Planner plan container.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/planner/planner-security-privacy-compliance",
+      "quote": "Plans can be inside other types of containers, like a Meeting or a Channel, and will use the membership defined by those containers.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 18,
+      "where": "What's changing; Risk assessment: Security & identity",
+      "type": "behaviour",
+      "claim": "Plans in a meeting container use the membership defined by that container.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/planner/planner-security-privacy-compliance",
+      "quote": "Plans can be inside other types of containers, like a Meeting or a Channel, and will use the membership defined by those containers.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 19,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "Teams collaborative meeting notes are built on Loop.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/planner/understand-how-disabling-loop-affects-planner",
+      "quote": "Teams collaborative meeting notes are built on Loop.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 20,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "Assigned tasks in collaborative meeting notes automatically sync to Planner.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/officeupdates/teams-admin",
+      "quote": "Also, the assigned tasks in Collaborative notes automatically sync with ToDo & Planner.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 21,
+      "where": "Why it matters; Risk assessment; Governance guidance; Governance controls; rationale: risk",
+      "type": "behaviour",
+      "claim": "The documented plan recovery route is a Microsoft Support request rather than self-service restoration.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/planner/restore-deleted-plan",
+      "quote": "If a plan is deleted, a Microsoft 365 admin can contact Microsoft Support to request restoration. Support and the Planner engineering team review the request and determine whether the plan is eligible for restoration.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 22,
+      "where": "Risk assessment: Autonomy & actions",
+      "type": "applicability",
+      "claim": "Meeting plans are among the plan types eligible for restoration.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/planner/restore-deleted-plan",
+      "quote": "The following plan types are eligible for restoration:\n- Basic plans associated with a Microsoft 365 group.\n- Meeting plans.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 23,
+      "where": "Why it matters; Risk assessment; Governance guidance; Governance controls; rationale: risk",
+      "type": "date",
+      "claim": "A plan cannot be restored more than 30 days after deletion, so the support request must be made within that window.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/planner/restore-deleted-plan",
+      "quote": "Submit the support request as soon as possible. A plan can't be restored more than 30 days after it was deleted.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 24,
+      "where": "Risk assessment: Autonomy & actions; Governance controls",
+      "type": "behaviour",
+      "claim": "A request within 30 days does not guarantee restoration; Microsoft Support confirms eligibility.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/planner/restore-deleted-plan",
+      "quote": "Submitting a request within 30 days doesn't guarantee that the plan can be restored. Microsoft Support confirms eligibility after reviewing the request.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 25,
+      "where": "Why it matters; Scope: Roles; Governance guidance; Governance controls",
+      "type": "role",
+      "claim": "A Microsoft 365 admin must open the restoration support request.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/planner/restore-deleted-plan",
+      "quote": "You must be a Microsoft 365 admin to open a support request.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 26,
+      "where": "Governance guidance: At rollout; Governance controls",
+      "type": "admin-path",
+      "claim": "The restore request starts at Microsoft 365 admin center > Help & support.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/planner/restore-deleted-plan",
+      "quote": "1. Sign in to the Microsoft 365 admin center.\n2. Select Help & support.\n3. Explain that a Planner plan was deleted and that you want to request restoration.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 27,
+      "where": "Cost and licensing: Indirect costs; Governance guidance; Governance controls",
+      "type": "behaviour",
+      "claim": "The restoration support request includes the plan ID.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/planner/restore-deleted-plan",
+      "quote": "Provide the plan ID, tenant ID, and any other requested details.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 28,
+      "where": "Cost and licensing: Indirect costs; Governance guidance; Governance controls",
+      "type": "behaviour",
+      "claim": "The restoration support request includes the tenant ID.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/planner/restore-deleted-plan",
+      "quote": "Provide the plan ID, tenant ID, and any other requested details.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 29,
+      "where": "Cost and licensing: Indirect costs",
+      "type": "behaviour",
+      "claim": "Information gathered for a restore request includes the approximate deletion date.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/planner/restore-deleted-plan",
+      "quote": "The approximate date and time when the plan was deleted.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 30,
+      "where": "Governance controls",
+      "type": "behaviour",
+      "claim": "Successful plan restoration also restores the buckets and tasks deleted as part of the plan deletion.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/planner/restore-deleted-plan",
+      "quote": "A successful plan restoration also restores the buckets and tasks that were deleted as part of the plan deletion.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 31,
+      "where": "Why it matters; Risk assessment: Change & support; Governance guidance",
+      "type": "applicability",
+      "claim": "Planner's security and compliance page says retention policy is not currently supported.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/planner/planner-security-privacy-compliance",
+      "quote": "Retention policy isn't currently supported.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 32,
+      "where": "Why it matters; Governance guidance: Before rollout",
+      "type": "applicability",
+      "claim": "Purview eDiscovery supports basic Planner plans contained by groups.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/planner/planner-security-privacy-compliance",
+      "quote": "Purview eDiscovery and history are supported for basic plans contained by groups.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 33,
+      "where": "Risk assessment: Change & support; Governance guidance: Before rollout",
+      "type": "applicability",
+      "claim": "Purview eDiscovery does not currently support non-group plans, so it is not documented as a preservation route for meeting plans.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/planner/planner-security-privacy-compliance",
+      "quote": "Purview eDiscovery and history are supported for basic plans contained by groups. Premium plans and non-group plans aren't currently supported.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 34,
+      "where": "Risk assessment: Change & support",
+      "type": "applicability",
+      "claim": "Purview integrated audit logs are supported across Planner plan types and containers.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/planner/planner-security-privacy-compliance",
+      "quote": "Purview's integrated audit logs are supported across plan types and containers.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 35,
+      "where": "Cost and licensing: Compliance tooling",
+      "type": "licensing",
+      "claim": "Planner's security page says Purview integration depends on an appropriate Purview license, such as E5.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/planner/planner-security-privacy-compliance",
+      "quote": "Purview integration depends on an appropriate license for Purview (like the E5 license).",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 36,
+      "where": "Scope: Roles",
+      "type": "role",
+      "claim": "Planner's security page says there are no special administrative roles for Planner.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/planner/planner-security-privacy-compliance",
+      "quote": "There are no special administrative roles for Planner.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 37,
+      "where": "controls[1].note; Risk assessment: Change & support; Governance guidance",
+      "type": "behaviour",
+      "claim": "PlanDeleted is the audit operation for a plan deleted by a user or an app.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/audit-log-activities",
+      "quote": "| Deleted a plan | PlanDeleted | A plan was deleted by a user or an app. |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 38,
+      "where": "controls[1].note; Risk assessment: Change & support; Governance guidance; Open questions",
+      "type": "absence",
+      "claim": "Microsoft has not stated whether automatic meeting-plan expiries are recorded as PlanDeleted.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Planner\" \"PlanDeleted\" \"expiry\"; Planner plan automatic expiry PlanDeleted audit logging meeting plans. Read Planner activities in audit-log-activities and Planner security page; neither identifies automatic expiry events or their actor.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 39,
+      "where": "controls[1].ui; Governance guidance: After rollout; Governance controls table",
+      "type": "admin-path",
+      "claim": "Microsoft Purview portal > Audit > Search reaches audit search for investigating Planner plan deletions.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/audit-search",
+      "quote": "Sign in to the Microsoft Purview portal. ... Select the Audit solution card. ... On the Search page, configure the following search criteria as applicable:",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 40,
+      "where": "controls[1].api; Governance controls table",
+      "type": "command",
+      "claim": "Search-UnifiedAuditLog -StartDate <ExDateTime> -EndDate <ExDateTime> -Operations PlanDeleted searches the audit log for Planner plan deletions.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/search-unifiedauditlog",
+      "quote": "Search-UnifiedAuditLog\n    -EndDate <ExDateTime>\n    -StartDate <ExDateTime>\n... [-Operations <String[]>]\nThe Operations parameter filters the log entries by operation.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 41,
+      "where": "front matter: licensing.notes; Cost and licensing: Licence; rationale: cost",
+      "type": "licensing",
+      "claim": "Microsoft's Planner set-up page says people with a Microsoft 365 license can use the Planner app.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/planner/get-planner-set-up-for-your-organization",
+      "quote": "Planner: People with a Microsoft 365 license can use the Planner app.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 42,
+      "where": "front matter: licensing.model; rationale: cost",
+      "type": "licensing",
+      "claim": "The licensing model is included under Planner's existing Microsoft 365 entitlement rather than a separately documented expiry entitlement.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/planner/get-planner-set-up-for-your-organization",
+      "quote": "Planner: People with a Microsoft 365 license can use the Planner app.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 43,
+      "where": "front matter: licensing.notes; Cost and licensing: Licence; rationale: cost",
+      "type": "absence",
+      "claim": "The roadmap and Planner pages publish no separate license, meter or charge for this expiry.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Planner meeting plan expiration inactivity 180 days separate license price meter notifications task activity connected existing plans. Read roadmap, Planner set-up and service-description licensing excerpts; none names a separate expiry license, meter or charge.",
+      "severity": null,
+      "fix": null
+    }
+  ],
+  "precheck": {
+    "at": "2026-12-04T09:45:00.469Z",
+    "summary": {
+      "links": 9,
+      "unreachable": 0,
+      "uiPaths": 1,
+      "uiPathsWithMissingWords": 0,
+      "apiCalls": 1,
+      "apiCallsNotOnPage": 0,
+      "roadmapDrift": 0
+    },
+    "linkChecks": [
+      {
+        "url": "https://www.microsoft.com/microsoft-365/roadmap?id=571392",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/planner/restore-deleted-plan",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/planner/planner-security-privacy-compliance",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/planner/understand-how-disabling-loop-affects-planner",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/officeupdates/teams-admin",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/purview/audit-log-activities",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/planner/get-planner-set-up-for-your-organization",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/purview/audit-search",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/powershell/module/exchangepowershell/search-unifiedauditlog",
+        "ok": true,
+        "status": 200
+      }
+    ],
+    "controlChecks": [
+      {
+        "index": 1,
+        "side": "ui",
+        "governs": "Searching the audit log for Planner plan deletions",
+        "docs": "https://learn.microsoft.com/purview/audit-search",
+        "reachable": true,
+        "segments": [
+          "Audit",
+          "Search"
+        ],
+        "missing": []
+      },
+      {
+        "index": 1,
+        "side": "api",
+        "governs": "Searching the audit log for Planner plan deletions",
+        "docs": "https://learn.microsoft.com/powershell/module/exchangepowershell/search-unifiedauditlog",
+        "reachable": true,
+        "token": "Search-UnifiedAuditLog",
+        "found": true
+      }
+    ],
+    "roadmapDrift": []
+  },
+  "history": []
+}

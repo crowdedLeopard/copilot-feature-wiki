@@ -15,7 +15,7 @@ risk: "medium"
 cost: "low"
 impact: "medium"
 defaultState: "on"
-action: "prepare"
+action: "act-now"
 licensing:
   model: "included"
   notes: "The roadmap item says the feature is available with Teams Rooms on Windows licensed for Teams Rooms Pro, and Learn lists a Teams Rooms Pro licence as a prerequisite. No separate price or meter for the labels is documented at the time of writing (November 2026)."
@@ -72,7 +72,7 @@ controls:
     note: "Learn says CsTeamsAIPolicy is accessible only through PowerShell and replaces EnrollUserOverride. Disables active enrolment for the Global policy; express voice enrolment is controlled separately by PassiveVoiceEnrollment."
 confidence: "medium"
 created: "2026-11-17"
-updated: "2026-11-24"
+updated: "2026-12-04"
 roadmapModified: "2026-10-15T22:47:30"
 changes:
   - date: "2026-11-17"
@@ -93,19 +93,23 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 81 statements not yet confirmed"
   - date: "2026-12-04"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 2 of 80 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 3
+  - date: "2026-12-04"
+    note: "Corrected after verification: added that voice and face enrolment is disabled for tenants with Education licences, and changed the action to act-now as automatic rollout begins in late January 2027."
+  - date: "2026-12-04"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 90 statements confirmed"
+version: 4
 verification:
-  status: "held"
+  status: "verified"
   date: "2026-12-04"
-  version: 3
+  version: 4
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 80
-  confirmed: 78
+  claims: 90
+  confirmed: 90
   unconfirmed: 0
-  contradicted: 2
-  attempts: 1
-  hash: "fd2dd2ce36ec4fba4e025dde440962a7"
+  contradicted: 0
+  attempts: 0
+  hash: "0912c5860229635a960b99c56c680a07"
 ---
 
 ## What's changing
@@ -120,7 +124,7 @@ Microsoft Learn already describes name labels for multi-stream cameras: the Team
 
 This puts employees' names on screen for remote attendees based on biometric profiles, so it is a privacy and communications matter as well as a room-technology one. Microsoft's notice says the labels are enabled automatically when prerequisites are met, with no action required to enable the feature. Learn separately lists the existing device recognition settings as Off by default.
 
-Learn says voice and face enrolment is enabled for all users by default, but users must still opt in to enrol before they can be recognised. Your leverage is therefore the enrolment policy, the room recognition settings and how you brief users, not the camera hardware.
+Learn says voice and face enrolment is enabled for all users by default, but users must still opt in to enrol before they can be recognised. Voice and face enrolment is disabled for all tenants with Education licences; Microsoft directs institutions that need these features to Microsoft Support from the Microsoft 365 admin center. Your leverage is therefore the enrolment policy, the room recognition settings and how you brief users, not the camera hardware.
 
 ## Risk assessment
 
@@ -203,12 +207,4 @@ Microsoft Learn documents no API for the Pro Management Portal recognition setti
 risk: Medium. The labels rest on biometric voice and face profiles and Microsoft's notice says the feature is enabled automatically when prerequisites are met, but enrolment and recognition settings give administrators controls.
 cost: Low. The only licence the sources name is Teams Rooms Pro, which the rooms need; no separate meter is documented, so the known cost is admin time and communications.
 impact: Medium. People who enrol and use Teams Rooms Pro rooms with supported cameras are named to remote attendees; other users and rooms are unaffected.
--->
-
-<!-- verifier-findings (2026-12-04, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] Why it matters / default: Voice and face enrollment is enabled for all users by default, without an Education-tenant qualification. | Found: Voice and face enrollment is disabled for all tenants with Education licenses. If your institution has questions about this or needs these features, contact Microsoft Support from the Microsoft 365 admin center. | Fix: After the sentence about enrollment being enabled by default, add: 'Voice and face enrolment is disabled for all tenants with Education licences; Microsoft directs institutions that need these features to Microsoft Support from the Microsoft 365 admin center.' The exception is stated at https://learn.microsoft.com/microsoftteams/rooms/voice-and-face-recognition. | Source: https://learn.microsoft.com/microsoftteams/rooms/voice-and-face-recognition
-These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [contradicted, minor] front matter: action / consistency: The prepare action rating fits the briefing's verified facts on 4 December 2026. | Found: action: "prepare"; risk: "medium"; defaultState: "on". The notice gives rollout as beginning late January 2027, and the briefing says the feature is enabled automatically when prerequisites are met. | Fix: Change action from prepare to act-now: on 4 December 2026 the automatic rollout begins within about 60 days, risk is medium, and recognition and enrollment controls require a decision before rollout.
 -->

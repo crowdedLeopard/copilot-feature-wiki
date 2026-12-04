@@ -1,0 +1,526 @@
+{
+  "slug": "m365-copilot-copilot-search-matches-on-people-s-department",
+  "roadmapId": 508527,
+  "title": "Copilot Search: find people by department, and list everyone in a department",
+  "status": "verified-with-gaps",
+  "date": "2026-12-04",
+  "version": 1,
+  "model": "gpt-6.1-sol",
+  "engine": "copilot",
+  "attempts": 0,
+  "standard": "8d9ea11d6387",
+  "writerStandard": "09a7e0bf2292",
+  "verifierVerdict": "pass",
+  "notes": [],
+  "hold": null,
+  "counts": {
+    "claims": 34,
+    "confirmed": 34,
+    "unconfirmed": 0,
+    "contradicted": 0,
+    "blocker": 0,
+    "major": 0,
+    "minor": 1
+  },
+  "summary": "The department-search behaviour, licensing, automatic availability and administrative controls are supported by the roadmap and Microsoft documentation. The department-editing path reaches the right category but could name the Department field explicitly.",
+  "claims": [
+    {
+      "n": 1,
+      "where": "title; summary; What's changing; Why it matters; Governance controls",
+      "type": "record",
+      "claim": "Copilot Search now matches people queries on a person's department.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Copilot Search can now match on a person's department",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 2,
+      "where": "title; summary; What's changing; Why it matters; Risk assessment; Governance guidance",
+      "type": "record",
+      "claim": "Searching the people source directly can list all people in a given department.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "you can find/lookup all people in a given department when searching the people source directly.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 3,
+      "where": "What's changing; Scope",
+      "type": "behaviour",
+      "claim": "Copilot Search is a dedicated Search module in the Microsoft Copilot app.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/manage/copilot-search-overview",
+      "quote": "Copilot Search is integrated into the Microsoft Copilot app as a dedicated Search module.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 4,
+      "where": "What's changing",
+      "type": "date",
+      "claim": "The release notes list the department-matching change under July 01, 2026.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/release-notes#july-01,-2026",
+      "quote": "July 01, 2026\nUpdates released between June 17, 2026, and July 01, 2026.\nCopilot Search Matches on People's Department [Web]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 5,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "Microsoft's release notes say department information is included in people-query matching.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/release-notes",
+      "quote": "Copilot Search includes department information in its matching criteria for people queries. Users can directly search the people source to list all contacts within a specific department.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 6,
+      "where": "What's changing; Governance guidance: At rollout",
+      "type": "behaviour",
+      "claim": "The documented steps are to open Copilot Search, select the people source and enter a department name.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/release-notes",
+      "quote": "Open Copilot Search and select the people source.\nEnter a department name to find all people in that department.\nReview the filtered list of contacts associated with the department.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 7,
+      "where": "front matter: status; What's changing",
+      "type": "record",
+      "claim": "The roadmap status is Launched.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"status\": \"Launched\", \"statusKey\": \"launched\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 8,
+      "where": "front matter: releasePhase; What's changing",
+      "type": "record",
+      "claim": "The roadmap release phase is General Availability.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"releasePhase\": [\"General Availability\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 9,
+      "where": "front matter: targetDate; What's changing",
+      "type": "record",
+      "claim": "The roadmap target is February CY2026.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"targetDate\": \"February CY2026\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 10,
+      "where": "front matter: previewDate",
+      "type": "record",
+      "claim": "The roadmap supplies no preview date.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"previewDate\": null",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 11,
+      "where": "front matter: platforms; What's changing; Scope; Open questions",
+      "type": "record",
+      "claim": "Web is the only platform listed in the roadmap record.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"platforms\": [\"Web\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 12,
+      "where": "front matter: clouds; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap lists Worldwide (Standard Multi-Tenant).",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 13,
+      "where": "front matter: products, roadmapModified",
+      "type": "record",
+      "claim": "The record for Microsoft Copilot (Microsoft 365) was modified at 2026-05-15T22:00:42.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"products\": [\"Microsoft Copilot (Microsoft 365)\"], \"modified\": \"2026-05-15T22:00:42\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 14,
+      "where": "front matter: defaultState; summary; What's changing; Why it matters",
+      "type": "default",
+      "claim": "Copilot Search reaches eligible licensed users without administrator or user setup.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/manage/copilot-search-overview",
+      "quote": "Admins and users don't need to take any action to set up Copilot Search. If a user has an eligible Microsoft Copilot license, Copilot Search appears as a tab in the Microsoft Copilot app.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 15,
+      "where": "front matter: licensing.model, licensing.notes; Cost and licensing; Scope; Governance controls",
+      "type": "licensing",
+      "claim": "Copilot Search is included in an eligible Microsoft Copilot licence.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/manage/copilot-search-faq",
+      "quote": "Users with an eligible Microsoft Copilot license see the Copilot Search experience in the Microsoft Copilot app on desktop, web, and mobile.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 16,
+      "where": "front matter: cost, licensing.notes; Cost and licensing; rationale: cost",
+      "type": "cost",
+      "claim": "Copilot Search itself has no additional cost beyond the Microsoft Copilot licence.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/manage/copilot-search-faq",
+      "quote": "No, there's no additional cost for Microsoft Copilot Search itself. It's included as part of the Microsoft Copilot license.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 17,
+      "where": "front matter: licensing.notes; Cost and licensing",
+      "type": "licensing",
+      "claim": "Copilot Search is not included with Microsoft Copilot Chat.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/manage/copilot-search-faq",
+      "quote": "No, Microsoft Copilot Search is not included with Microsoft Copilot Chat.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 18,
+      "where": "controls[1].note; Cost and licensing; rationale: impact",
+      "type": "availability",
+      "claim": "Users without an assigned eligible Microsoft Copilot licence continue to see Microsoft Search.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/manage/copilot-search-faq",
+      "quote": "Users who don't have an assigned and eligible Microsoft Copilot license will continue to see the classic search experience in Microsoft 365 (also known as Microsoft Search).",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 19,
+      "where": "controls[0]; Governance controls",
+      "type": "absence",
+      "claim": "Microsoft documents no tenant UI switch or API specifically to enable or disable department matching in Copilot Search.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Microsoft Graph Copilot Search department matching disable tenant peopleAdminSettings switch API'; opened Copilot Search overview, FAQ, admin experience and Graph peopleAdminSettings. No department-matching switch or API was documented.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 20,
+      "where": "controls[1].ui; Governance controls table",
+      "type": "admin-path",
+      "claim": "Licence assignment is at Microsoft 365 admin center > Billing > Licenses > product > Assign licenses.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/admin/manage/assign-licenses-to-users",
+      "quote": "In the admin center, go to the Billing > Licenses page.\nSelect a product.\nOn the product details page, select Assign licenses.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 21,
+      "where": "controls[1].api; Governance controls table",
+      "type": "command",
+      "claim": "Set-MgUserLicense with UserId, AddLicenses containing SkuId, and an empty RemoveLicenses assigns a licence.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/enterprise/assign-licenses-to-user-accounts-with-microsoft-365-powershell",
+      "quote": "To assign a license to a user, use the following command in PowerShell.\nSet-MgUserLicense -UserId $userUPN -AddLicenses @{SkuId = \"<SkuId>\"} -RemoveLicenses @()",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 22,
+      "where": "controls[1].note; Scope: Roles; Governance controls table",
+      "type": "role",
+      "claim": "Assigning licences requires at least License or User Administrator.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/admin/manage/assign-licenses-to-users",
+      "quote": "You must be at least a License or User Administrator to assign licenses.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 23,
+      "where": "controls[2].ui; Governance controls table",
+      "type": "admin-path",
+      "claim": "The department value is edited through Microsoft Entra admin center > Entra ID > Users > user > Edit properties > Job information.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/entra/fundamentals/how-to-manage-user-profile-info",
+      "quote": "Browse to Entra ID > Users.\nSelect a user.\nEither select Edit properties from the top of the page or select Properties.\nJob information: Add any job-related information, such as the user's job title, department, or manager.",
+      "severity": "minor",
+      "fix": "Extend controls[2].ui.path and the corresponding rendered path to 'Entra ID > Users > user > Edit properties > Job information > Department'. The existing path reaches the correct category but stops before the field."
+    },
+    {
+      "n": 24,
+      "where": "controls[2].api; controls[2].note; Governance controls table",
+      "type": "command",
+      "claim": "PATCH /v1.0/users/{id} updates the user's department through the department request-body property.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/api/user-update",
+      "quote": "PATCH https://graph.microsoft.com/v1.0/users/{id}\ndepartment | String | The name for the department in which the user works.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 25,
+      "where": "controls[2].note; Risk assessment: Security & identity; Scope: Roles",
+      "type": "role",
+      "claim": "Editing profile job information in the Microsoft Entra admin center requires at least User Administrator.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/entra/fundamentals/how-to-manage-user-profile-info",
+      "quote": "Sign in to the Microsoft Entra admin center as at least a User Administrator.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 26,
+      "where": "controls[2].note; Risk assessment; Governance guidance; Governance controls",
+      "type": "behaviour",
+      "claim": "For users whose source of authority is Windows Server Active Directory, job information must be updated there and synchronised.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/entra/fundamentals/how-to-manage-user-profile-info",
+      "quote": "For users whose source of authority is Windows Server Active Directory, you must use Windows Server Active Directory to update their identity, contact info, or job info. After making updates, you must wait for the next synchronization cycle to complete before the changes take effect.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 27,
+      "where": "Risk assessment: Data exposure; rationale: risk",
+      "type": "behaviour",
+      "claim": "Copilot returns only information the user already has access to.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/manage/copilot-search-faq",
+      "quote": "Copilot only returns information that the user already has access to-respecting existing permissions and security boundaries.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 28,
+      "where": "Risk assessment: Security & identity",
+      "type": "behaviour",
+      "claim": "Copilot Search uses existing security configurations rather than changing the sign-in or permission model for this search enhancement.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/manage/copilot-search-overview",
+      "quote": "Microsoft Copilot Search follows the same data protection, privacy standards, and security configurations as Microsoft Copilot.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 29,
+      "where": "Risk assessment: Autonomy & actions",
+      "type": "behaviour",
+      "claim": "This department-matching feature returns search results rather than performing autonomous actions.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/release-notes",
+      "quote": "Users can directly search the people source to list all contacts within a specific department.\nReview the filtered list of contacts associated with the department.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 30,
+      "where": "Why it matters; Governance controls",
+      "type": "behaviour",
+      "claim": "The Microsoft 365 user profile combines organisational sources, inferred data and user edits.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/people-data-sources",
+      "quote": "The Microsoft 365 user profile is built based on multiple data sources that include organizational sources, inferred data, and user edits.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 31,
+      "where": "Governance controls",
+      "type": "behaviour",
+      "claim": "Administrators can configure source precedence when multiple sources provide the same profile property.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/peopleconnectors",
+      "quote": "When more than one source provides the same profile property, admins can configure source precedence to control which source wins.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 32,
+      "where": "Governance controls",
+      "type": "behaviour",
+      "claim": "The Copilot Search admin experience documentation covers bookmarks, acronyms, results, filters, usage metrics and connectors.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/manage/copilot-search-admin-experience",
+      "quote": "Configure frequently searched content within your organization like bookmarks and acronyms.\nCustomize search results and filters.\nMonitor usage, adoption, and performance metrics.\nManage all your data sources with over 100 connectors within the Microsoft Catalog",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 33,
+      "where": "Cost and licensing: Meter; front matter: licensing.notes",
+      "type": "absence",
+      "claim": "Microsoft publishes no licence, meter or charge specific to department matching beyond Copilot Search's documented entitlement.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Copilot Search department matching prerequisites license pricing meter profile source department precedence'; opened release notes, Search FAQ and overview. They describe the enhancement and Search entitlement, but no separate department-matching licence or meter.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 34,
+      "where": "Scope: Prerequisites",
+      "type": "absence",
+      "claim": "No additional department-matching setup prerequisite is documented beyond the eligible Copilot licence and profile data used for matching.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Copilot Search department matching prerequisites license pricing meter profile source department precedence'; opened Search overview, FAQ, admin experience and release notes. No department-specific setup prerequisite was stated.",
+      "severity": null,
+      "fix": null
+    }
+  ],
+  "precheck": {
+    "at": "2026-12-04T09:44:47.634Z",
+    "summary": {
+      "links": 12,
+      "unreachable": 0,
+      "uiPaths": 2,
+      "uiPathsWithMissingWords": 0,
+      "apiCalls": 2,
+      "apiCallsNotOnPage": 0,
+      "roadmapDrift": 0
+    },
+    "linkChecks": [
+      {
+        "url": "https://www.microsoft.com/microsoft-365/roadmap?id=508527",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoft-365/copilot/release-notes",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/copilot/manage/copilot-search-overview",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/copilot/manage/copilot-search-faq",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/copilot/manage/copilot-search-admin-experience",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/graph/people-data-sources",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/graph/peopleconnectors",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/graph/api/resources/peopleadminsettings",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoft-365/admin/manage/assign-licenses-to-users",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoft-365/enterprise/assign-licenses-to-user-accounts-with-microsoft-365-powershell",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/entra/fundamentals/how-to-manage-user-profile-info",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/graph/api/user-update",
+        "ok": true,
+        "status": 200
+      }
+    ],
+    "controlChecks": [
+      {
+        "index": 1,
+        "side": "ui",
+        "governs": "Which users get Copilot Search, through Microsoft Copilot licence assignment",
+        "docs": "https://learn.microsoft.com/microsoft-365/admin/manage/assign-licenses-to-users",
+        "reachable": true,
+        "segments": [
+          "Billing",
+          "Licenses",
+          "product",
+          "Assign licenses"
+        ],
+        "missing": []
+      },
+      {
+        "index": 1,
+        "side": "api",
+        "governs": "Which users get Copilot Search, through Microsoft Copilot licence assignment",
+        "docs": "https://learn.microsoft.com/microsoft-365/enterprise/assign-licenses-to-user-accounts-with-microsoft-365-powershell",
+        "reachable": true,
+        "token": "Set-MgUserLicense",
+        "found": true
+      },
+      {
+        "index": 2,
+        "side": "ui",
+        "governs": "The department value on a user's profile in Microsoft Entra ID",
+        "docs": "https://learn.microsoft.com/entra/fundamentals/how-to-manage-user-profile-info",
+        "reachable": true,
+        "segments": [
+          "Entra ID",
+          "Users",
+          "Edit properties",
+          "Job information"
+        ],
+        "missing": []
+      },
+      {
+        "index": 2,
+        "side": "api",
+        "governs": "The department value on a user's profile in Microsoft Entra ID",
+        "docs": "https://learn.microsoft.com/graph/api/user-update",
+        "reachable": true,
+        "token": "/v1.0/users",
+        "found": true
+      }
+    ],
+    "roadmapDrift": []
+  },
+  "history": []
+}

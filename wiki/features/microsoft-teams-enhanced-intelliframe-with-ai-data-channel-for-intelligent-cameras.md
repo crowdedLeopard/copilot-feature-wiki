@@ -43,8 +43,14 @@ sources:
   - title: "Set-CsTeamsMeetingPolicy"
     url: "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmeetingpolicy"
     kind: "learn"
+  - title: "Set-CsTeamsAIPolicy"
+    url: "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsaipolicy"
+    kind: "learn"
+  - title: "Grant-CsTeamsAIPolicy"
+    url: "https://learn.microsoft.com/powershell/module/microsoftteams/grant-csteamsaipolicy"
+    kind: "learn"
 videos: []
-related: ["microsoft-teams-intelliframe-people-labels-in-teams-rooms-on-windows","microsoft-teams-express-face-enrollment","meeting-policy"]
+related: ["voice-and-face-recognition","meeting-policy"]
 controls:
   - governs: "Whether a room identifies in-room people by face (people recognition)"
     scope: "other"
@@ -63,8 +69,8 @@ controls:
     api:
       kind: "powershell"
       call: "Set-CsTeamsAIPolicy -Identity Global -EnrollFace Disabled"
-      docs: "https://learn.microsoft.com/microsoftteams/rooms/voice-and-face-recognition"
-    note: "Enrolment is enabled by default; users still opt in. A custom policy can be assigned to specific users with New-CsTeamsAIPolicy and Grant-CsTeamsAIPolicy."
+      docs: "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsaipolicy"
+    note: "Enrolment is enabled by default except in tenants with Education licences, where voice and face enrolment is disabled; users still opt in. A custom policy can be assigned to specific users with New-CsTeamsAIPolicy and Grant-CsTeamsAIPolicy."
   - governs: "Tenant-wide or per-room switch for the enhanced IntelliFrame AI data channel"
     scope: "other"
     ui: null
@@ -72,7 +78,7 @@ controls:
     note: "No dedicated control is documented at the time of writing (November 2026)."
 confidence: "medium"
 created: "2026-11-23"
-updated: "2026-11-23"
+updated: "2026-12-04"
 roadmapModified: "2026-09-25T22:37:50"
 changes:
   - date: "2026-11-23"
@@ -89,19 +95,23 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 73 statements not yet confirmed"
   - date: "2026-12-04"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 69 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 2
+  - date: "2026-12-04"
+    note: "Corrected the enrolment default to note that voice and face enrolment is disabled in tenants with Education licences; the Teams AI policy command now links to its cmdlet reference."
+  - date: "2026-12-04"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 70 statements confirmed"
+version: 3
 verification:
-  status: "held"
+  status: "verified"
   date: "2026-12-04"
-  version: 2
+  version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 69
-  confirmed: 68
+  claims: 70
+  confirmed: 70
   unconfirmed: 0
-  contradicted: 1
-  attempts: 1
-  hash: "f1b4027cd8d407fae92b72b13d651666"
+  contradicted: 0
+  attempts: 0
+  hash: "69581e4b3533dd9b68bc515976dd166b"
 ---
 
 ## What's changing
@@ -186,7 +196,7 @@ Neither the roadmap item nor MC1442614 names a separate charge or meter for the 
 <thead><tr><th>Control</th><th>Admin UI</th><th>API and automation</th></tr></thead>
 <tbody>
 <tr><td data-label="Control"><strong>Whether a room identifies in-room people by face (people recognition)</strong><br><small class="controls__note">Portal path is the device setting; the PowerShell call is the meeting-policy alternative, which Learn says will be retired. Documented for IntelliFrame people recognition, not confirmed for the AI data channel.</small></td><td data-label="Admin UI"><strong>Teams Rooms Pro Management Portal</strong><br>Rooms › Settings › Recognition › Configure with device settings › Face Recognition <a href="https://learn.microsoft.com/microsoftteams/rooms/teams-rooms-people-recognition" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-CsTeamsMeetingPolicy -Identity &lt;policy name&gt; -RoomPeopleNameUserOverride On</code> <a href="https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmeetingpolicy" rel="noopener" class="controls__docs">Learn</a></td></tr>
-<tr><td data-label="Control"><strong>Which users can enrol their face and voice profiles</strong><br><small>User</small><br><small class="controls__note">Enrolment is enabled by default; users still opt in. A custom policy can be assigned to specific users with New-CsTeamsAIPolicy and Grant-CsTeamsAIPolicy.</small></td><td data-label="Admin UI"><em class="controls__gap">Not yet documented</em></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-CsTeamsAIPolicy -Identity Global -EnrollFace Disabled</code> <a href="https://learn.microsoft.com/microsoftteams/rooms/voice-and-face-recognition" rel="noopener" class="controls__docs">Learn</a></td></tr>
+<tr><td data-label="Control"><strong>Which users can enrol their face and voice profiles</strong><br><small>User</small><br><small class="controls__note">Enrolment is enabled by default except in tenants with Education licences, where voice and face enrolment is disabled; users still opt in. A custom policy can be assigned to specific users with New-CsTeamsAIPolicy and Grant-CsTeamsAIPolicy.</small></td><td data-label="Admin UI"><em class="controls__gap">Not yet documented</em></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-CsTeamsAIPolicy -Identity Global -EnrollFace Disabled</code> <a href="https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsaipolicy" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Tenant-wide or per-room switch for the enhanced IntelliFrame AI data channel</strong><br><small class="controls__note">No dedicated control is documented at the time of writing (November 2026).</small></td><td data-label="Admin UI"><em class="controls__gap">Not yet documented</em></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
 </tbody>
 </table>
@@ -206,14 +216,4 @@ The recognition page documents two ways to set recognition and recommends device
 risk: Medium. The people labels depend on face recognition, and Microsoft says the feature is enabled by default; Learn documents recognition and enrolment settings but does not yet describe the AI data channel itself.
 cost: Low. The roadmap item says the capabilities are available with Teams Rooms Pro and neither it nor MC1442614 names a separate charge; the indirect cost is Pro licences and certified cameras for rooms that lack them.
 impact: Medium. Only rooms with Teams Rooms Pro and certified AI-capable cameras change, but in-room and remote participants in those rooms all see the new framing and labels.
--->
-
-<!-- verifier-findings (2026-12-04, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] controls[1].note; Governance controls table / default: Enrollment is enabled by default. | Found: Voice and face enrollment is disabled for all tenants with Education licenses. | Fix: Replace 'Enrolment is enabled by default; users still opt in.' in controls[1].note and the rendered table with 'Enrolment is enabled by default except in tenants with Education licences, where voice and face enrolment is disabled; users still opt in.' | Source: https://learn.microsoft.com/microsoftteams/rooms/voice-and-face-recognition
-These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[0].api; Governance controls table / command: Set-CsTeamsMeetingPolicy -Identity <policy name> -RoomPeopleNameUserOverride On controls video-based room people identification. | Found: Control the video-based user identification in meeting rooms. | Fix: Keep the face-only call, but append to controls[0].note and its rendered note: 'The people-recognition guide describes RoomPeopleNameUserOverride as the video-identification control; the Set-CsTeamsMeetingPolicy reference describes enabling combined voice and face recognition with RoomPeopleNameUserOverride On and RoomAttributeUserOverride Attribute.' Both pages are already cited. | Source: https://learn.microsoft.com/microsoftteams/rooms/teams-rooms-people-recognition
-- [supported, minor] controls[1].api; Governance controls table / command: Set-CsTeamsAIPolicy -Identity Global -EnrollFace Disabled disables face enrollment in the global Teams AI policy. | Found: Set-CsTeamsAIPolicy -Identity Global -EnrollFace Disabled | Fix: Add https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsaipolicy to sources and use it for controls[1].api.docs and the corresponding rendered command link; it gives the exact printed call. | Source: https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsaipolicy
-- [supported, minor] controls[1].note; Governance controls table / command: Grant-CsTeamsAIPolicy can assign a custom Teams AI policy to specific users. | Found: Grant-CsTeamsAIPolicy -PolicyName Test -Identity testuser@test.onmicrosoft.com | Fix: Add https://learn.microsoft.com/powershell/module/microsoftteams/grant-csteamsaipolicy to sources as the direct reference for custom-policy assignment. Keep the existing prose; the enrollment guide's sample repeats -Identity incorrectly. | Source: https://learn.microsoft.com/powershell/module/microsoftteams/grant-csteamsaipolicy
 -->

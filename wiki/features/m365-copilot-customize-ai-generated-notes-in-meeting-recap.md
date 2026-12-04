@@ -12,7 +12,7 @@ platforms: ["Desktop","Mac"]
 targetDate: "December CY2025"
 previewDate: null
 risk: "low"
-cost: "low"
+cost: "medium"
 impact: "medium"
 defaultState: "user-opt-in"
 action: "review"
@@ -45,6 +45,9 @@ sources:
     kind: "learn"
   - title: "Set-CsTeamsMeetingPolicy"
     url: "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmeetingpolicy"
+    kind: "learn"
+  - title: "Microsoft Copilot"
+    url: "https://learn.microsoft.com/office365/servicedescriptions/office-365-platform-service-description/microsoft-365-copilot"
     kind: "learn"
   - title: "Whether users can transcribe meetings, which the full recap experience depends on (Teams admin center)"
     url: "https://learn.microsoft.com/microsoftteams/meeting-transcription-captions"
@@ -109,19 +112,23 @@ changes:
     note: "Corrected: customized recap summaries need a Microsoft Copilot licence and a transcribed meeting, per Microsoft's support pages; built-in template now named Executive report; Q&A licence citation replaced."
   - date: "2026-12-04"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 47 statements contradicted, 1 unconfirmed; taken offline until corrected"
-version: 2
+  - date: "2026-12-04"
+    note: "Corrected: cost rated medium because customized recap summaries need a Microsoft Copilot licence; open question on template retention and eDiscovery reworded; service description added as a licensing source."
+  - date: "2026-12-04"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 52 statements confirmed"
+version: 3
 verification:
-  status: "held"
+  status: "verified"
   date: "2026-12-04"
-  version: 2
+  version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 47
-  confirmed: 45
-  unconfirmed: 1
-  contradicted: 1
-  attempts: 2
-  hash: "3d2c1b1418cd43b4dcef74633ad19e9b"
+  claims: 52
+  confirmed: 52
+  unconfirmed: 0
+  contradicted: 0
+  attempts: 0
+  hash: "023e7f0a2838c29809a603f7a18adb0d"
 ---
 
 ## What's changing
@@ -200,21 +207,12 @@ No setting specific to recap templates appears in the Teams admin center pages o
 
 ## Open questions
 
-- Where are saved custom templates stored, and are they covered by retention and eDiscovery like the AI notes in participants' mailboxes?
+- Where are saved custom templates stored, and what retention and eDiscovery support is available for them?
 - Will Microsoft add an admin setting to turn templates off, or to publish organisation-wide templates? Watch Message center and the Manage intelligent recap page.
 - Is the feature still in Public Preview, as the December 2025 blog said, or generally available, as the roadmap item now states?
 
 <!-- rationale
 risk: Low. Templates reshape notes that intelligent recap already generates from the meeting transcript; no new data source is described, and the intelligent recap policy governs recap availability, while custom recap summaries require a transcribed meeting.
-cost: Low. Microsoft's January 2026 Teams release notes state that customized recap summaries are available with a Microsoft Copilot license; no separate meter for templates is published, so the known cost beyond that licence is user communication and support time.
+cost: Medium. Customized recap summaries require a Microsoft Copilot licence; tenants that do not already license the intended users must budget for that entitlement, as well as communication and support time. No template-specific meter is published.
 impact: Medium. Users with Microsoft Copilot can choose customized recap summaries for transcribed meetings, subject to the applicable recap policy, on Teams desktop or Mac; nothing changes for people who do not use them, and admins have no template-specific setting to manage.
--->
-
-<!-- verifier-findings (2026-12-04, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] front matter: cost; rationale: cost / consistency: The low cost rating treats the known cost as indirect work only despite the required Copilot add-on entitlement. | Found: cost: "low"; licensing.model: "add-on"; "customized recap summaries are available with a Microsoft Copilot license". The assessment scale defines low as indirect cost only and medium as add-on licences for a subset of users. | Fix: Set cost to "medium" and replace the cost rationale with: "Medium. Customized recap summaries require a Microsoft Copilot licence; tenants that do not already license the intended users must budget for that entitlement, as well as communication and support time." Keep the statement that no template-specific meter is published.
-- [unsupported, blocker] Open questions: saved custom templates / applicability: The comparison with AI notes implies that AI notes in participants' mailboxes have documented eDiscovery coverage. | Found: Searched: AI-generated notes eDiscovery recap; Purview recap notes eDiscovery; intelligent recap notes eDiscovery Exchange. Read recap privacy and search excerpts: explicit support found for non-transcribed meeting Word summaries and Facilitator, not these mailbox-stored notes. | Fix: Replace the first Open questions bullet with: "Where are saved custom templates stored, and what retention and eDiscovery support is available for them?" This removes the unsupported comparison with mailbox-stored AI notes.
-These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] front matter: licensing.model / licensing: The feature's licensing model is add-on. | Found: Microsoft 365 Copilot is an add-on plan with specific licensing prerequisites. | Fix: Add https://learn.microsoft.com/office365/servicedescriptions/office-365-platform-service-description/microsoft-365-copilot to sources to support the add-on classification. | Source: https://learn.microsoft.com/office365/servicedescriptions/office-365-platform-service-description/microsoft-365-copilot
 -->

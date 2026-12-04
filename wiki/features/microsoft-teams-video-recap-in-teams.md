@@ -68,7 +68,7 @@ controls:
       kind: "powershell"
       call: "Set-CsTeamsMeetingPolicy -Identity <policy name> -AllowIntelligentRecap $false"
       docs: "https://learn.microsoft.com/microsoftteams/manage-intelligent-recap-meetings"
-    note: "Applies to newly created meetings. The admin center options are meeting type controls that are still rolling out. Learn does not say this setting removes video recap specifically."
+    note: "Applies to newly created meetings. The admin center options are meeting type controls that are still rolling out. Controls intelligent recap for meetings created by organisers assigned the policy."
   - governs: "Whether users can record meetings, without which no video recap is made"
     scope: "user"
     ui:
@@ -79,7 +79,7 @@ controls:
       kind: "powershell"
       call: "Set-CsTeamsMeetingPolicy -Identity \"Your Policy Name\" -AllowCloudRecording $true"
       docs: "https://learn.microsoft.com/microsoftteams/meeting-recording"
-    note: "Learn: video recap isn't available for meetings that are transcribed but not recorded. Turning recording off stops all meeting recording for the policy's users."
+    note: "Learn: video recap isn't available for meetings that are transcribed but not recorded. Turning Meeting recording off restricts convenience recording; it does not prevent an external participant's organisation from recording for compliance."
   - governs: "Whether users can transcribe meetings, which video recap depends on"
     scope: "user"
     ui:
@@ -116,19 +116,23 @@ changes:
     note: "New briefing: video recap in Teams intelligent meeting recap, its Microsoft Copilot licence requirement and the meeting policies that gate it."
   - date: "2026-12-04"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 50 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 1
+  - date: "2026-12-04"
+    note: "Corrected the recording policy note: turning Meeting recording off restricts convenience recording but does not stop an external organisation's compliance recording; clarified what the intelligent recap policy controls."
+  - date: "2026-12-04"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 61 statements not yet confirmed"
+version: 2
 verification:
-  status: "held"
+  status: "verified-with-gaps"
   date: "2026-12-04"
-  version: 1
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 50
-  confirmed: 49
+  claims: 61
+  confirmed: 61
   unconfirmed: 0
-  contradicted: 1
-  attempts: 1
-  hash: "e1ed486bf114cddce4c9e00b5fc1a750"
+  contradicted: 0
+  attempts: 0
+  hash: "73d23d3df74f20c54c3f8204efb6dc76"
 ---
 
 ## What's changing
@@ -201,15 +205,15 @@ Microsoft has not stated what happens on arrival for users who already have inte
 <table class="controls">
 <thead><tr><th>Control</th><th>Admin UI</th><th>API and automation</th></tr></thead>
 <tbody>
-<tr><td data-label="Control"><strong>Whether intelligent recap, which includes video recap, is available for an organiser's new meetings</strong><br><small>User</small><br><small class="controls__note">Applies to newly created meetings. The admin center options are meeting type controls that are still rolling out. Learn does not say this setting removes video recap specifically.</small></td><td data-label="Admin UI"><strong>Teams admin center</strong><br>Meetings › Meeting policies › policy › Copilot and other AI › Intelligent recap <a href="https://learn.microsoft.com/microsoftteams/manage-intelligent-recap-meetings" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-CsTeamsMeetingPolicy -Identity &lt;policy name&gt; -AllowIntelligentRecap $false</code> <a href="https://learn.microsoft.com/microsoftteams/manage-intelligent-recap-meetings" rel="noopener" class="controls__docs">Learn</a></td></tr>
-<tr><td data-label="Control"><strong>Whether users can record meetings, without which no video recap is made</strong><br><small>User</small><br><small class="controls__note">Learn: video recap isn't available for meetings that are transcribed but not recorded. Turning recording off stops all meeting recording for the policy's users.</small></td><td data-label="Admin UI"><strong>Teams admin center</strong><br>Meetings › Meeting policies › policy › Meeting recording <a href="https://learn.microsoft.com/microsoftteams/meeting-recording" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-CsTeamsMeetingPolicy -Identity &quot;Your Policy Name&quot; -AllowCloudRecording $true</code> <a href="https://learn.microsoft.com/microsoftteams/meeting-recording" rel="noopener" class="controls__docs">Learn</a></td></tr>
+<tr><td data-label="Control"><strong>Whether intelligent recap, which includes video recap, is available for an organiser's new meetings</strong><br><small>User</small><br><small class="controls__note">Applies to newly created meetings. The admin center options are meeting type controls that are still rolling out. Controls intelligent recap for meetings created by organisers assigned the policy.</small></td><td data-label="Admin UI"><strong>Teams admin center</strong><br>Meetings › Meeting policies › policy › Copilot and other AI › Intelligent recap <a href="https://learn.microsoft.com/microsoftteams/manage-intelligent-recap-meetings" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-CsTeamsMeetingPolicy -Identity &lt;policy name&gt; -AllowIntelligentRecap $false</code> <a href="https://learn.microsoft.com/microsoftteams/manage-intelligent-recap-meetings" rel="noopener" class="controls__docs">Learn</a></td></tr>
+<tr><td data-label="Control"><strong>Whether users can record meetings, without which no video recap is made</strong><br><small>User</small><br><small class="controls__note">Learn: video recap isn't available for meetings that are transcribed but not recorded. Turning Meeting recording off restricts convenience recording; it does not prevent an external participant's organisation from recording for compliance.</small></td><td data-label="Admin UI"><strong>Teams admin center</strong><br>Meetings › Meeting policies › policy › Meeting recording <a href="https://learn.microsoft.com/microsoftteams/meeting-recording" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-CsTeamsMeetingPolicy -Identity &quot;Your Policy Name&quot; -AllowCloudRecording $true</code> <a href="https://learn.microsoft.com/microsoftteams/meeting-recording" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Whether users can transcribe meetings, which video recap depends on</strong><br><small>User</small><br><small class="controls__note">On by default for new policies. Video recap is made from recorded and transcribed meetings.</small></td><td data-label="Admin UI"><strong>Teams admin center</strong><br>Meetings › Meeting policies › policy › Transcription <a href="https://learn.microsoft.com/microsoftteams/meeting-transcription-captions" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-CsTeamsMeetingPolicy -Identity &lt;policy name&gt; -AllowTranscription $true</code> <a href="https://learn.microsoft.com/microsoftteams/meeting-transcription-captions" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Which users hold the Microsoft Copilot licence that video recap requires</strong><br><small>User</small><br><small class="controls__note">The Meeting Recaps app page states video recap requires a Microsoft Copilot license.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Billing › Licenses › product › Assign licenses <a href="https://learn.microsoft.com/microsoft-365/admin/manage/assign-licenses-to-users" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-MgUserLicense -UserId $userUPN -AddLicenses @{SkuId = &quot;&lt;SkuId&gt;&quot;} -RemoveLicenses @()</code> <a href="https://learn.microsoft.com/microsoft-365/enterprise/assign-licenses-to-user-accounts-with-microsoft-365-powershell" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Setting that turns off video recap alone, leaving the rest of intelligent recap on</strong><br><small>User</small><br><small class="controls__note">Microsoft Learn documents no such setting at the time of writing (December 2026).</small></td><td data-label="Admin UI"><em class="controls__gap">Not yet documented</em></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
 </tbody>
 </table>
 
-No documented setting turns video recap off on its own. The intelligent recap policy is the closest control, and Learn lists video recap among intelligent meeting recap features without saying in the policy documentation that the setting removes video recap specifically. Recording and transcription policies are broader: they decide whether meetings can be recorded or transcribed at all, which video recap needs, so turning either off also removes that capability for every other use. Both the organiser and the person who starts the recording need recording permission. Intelligent recap policy changes apply to newly created meetings, and `-AllowIntelligentRecap $false` takes precedence over the meeting type controls. Teams meeting policies are managed in the Teams admin center or with the MicrosoftTeams PowerShell module.
+No documented setting turns video recap off on its own. The intelligent recap policy is the closest control: it controls intelligent recap for meetings created by organisers assigned the policy, and Learn lists video recap among intelligent meeting recap features. Recording and transcription policies are broader: they decide whether users can start convenience recording or transcription, which video recap needs, so turning either off also removes that capability for every other use. Both the organiser and the person who starts the recording need recording permission. Intelligent recap policy changes apply to newly created meetings, and `-AllowIntelligentRecap $false` takes precedence over the meeting type controls. Teams meeting policies are managed in the Teams admin center or with the MicrosoftTeams PowerShell module.
 
 ## Open questions
 
@@ -225,11 +229,8 @@ cost: Low. Microsoft states video recap requires a Microsoft Copilot license and
 impact: Medium. Copilot-licensed users who record and transcribe meetings of at least 10 minutes notice a new kind of recap; other users see no change.
 -->
 
-<!-- verifier-findings (2026-12-04, held; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-04, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] controls[1].note; Governance controls / applicability: Turning Meeting recording off stops all meeting recording for the policy's users. | Found: If an external Teams user who's enabled for compliance recording joins a meeting or call hosted by your organization, the other organization records that meeting or call for compliance purposes, regardless of the Meeting recording setting in your organization. | Fix: Replace 'Turning recording off stops all meeting recording for the policy's users' with 'Turning Meeting recording off restricts convenience recording; it does not prevent an external participant's organisation from recording for compliance.' Narrow the matching Governance controls assurance by replacing 'whether meetings can be recorded or transcribed at all' with 'whether users can start convenience recording or transcription'. Source: https://learn.microsoft.com/microsoftteams/meeting-recording. | Source: https://learn.microsoft.com/microsoftteams/meeting-recording
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[0].api; Governance controls / command: Set-CsTeamsMeetingPolicy -Identity <policy name> -AllowIntelligentRecap $false disables intelligent recap. | Found: To turn off intelligent recap for both meeting types, use the Set-CsTeamsMeetingPolicy cmdlet and set -AllowIntelligentRecap to $false. | Fix: Add to controls[0].note: 'The management guide documents this command as disabling recap, but the cmdlet reference still warns that AllowIntelligentRecap has not been fully released and the setting will have no effect.' Cite https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmeetingpolicy#-allowintelligentrecap. | Source: https://learn.microsoft.com/microsoftteams/manage-intelligent-recap-meetings
-- [supported, minor] controls[0].note; Governance controls / applicability: The intelligent recap management guide does not explicitly name video recap as a feature removed by the policy. | Found: As an admin, you use Teams meeting policies to control intelligent recap for meetings created by organizers who are assigned the policy. | Fix: Replace 'Learn does not say this setting removes video recap specifically' and the matching prose caveat with: 'Controls intelligent recap for meetings created by organisers assigned the policy.' The feature overview lists video recap within intelligent meeting recap: https://learn.microsoft.com/microsoftteams/intelligent-recap-calls-meetings. | Source: https://learn.microsoft.com/microsoftteams/manage-intelligent-recap-meetings
+- [supported, minor] controls[0].api; Governance controls table / command: Set-CsTeamsMeetingPolicy -Identity <policy name> -AllowIntelligentRecap $false turns off intelligent recap. | Found: To turn off intelligent recap for both meeting types, use the Set-CsTeamsMeetingPolicy cmdlet and set -AllowIntelligentRecap to $false. | Fix: Append to controls[0].note and the matching table note: 'The administration guide documents this command, but the Set-CsTeamsMeetingPolicy reference still warns that AllowIntelligentRecap has not been fully released and the setting will have no effect (https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmeetingpolicy#-allowintelligentrecap).' Keep the command: it is supported by the cited administration guide. | Source: https://learn.microsoft.com/microsoftteams/manage-intelligent-recap-meetings
 -->
