@@ -124,15 +124,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 66 statements not yet confirmed"
   - date: "2026-12-01"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 67 statements not yet confirmed"
+  - date: "2026-12-04"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 63 statements not yet confirmed"
 version: 3
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-01"
+  date: "2026-12-04"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 67
-  confirmed: 67
+  claims: 63
+  confirmed: 63
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -227,8 +229,8 @@ cost: None. Microsoft's Planner admin page says users with a Microsoft 365 licen
 impact: Medium. Owners and members of shared and private channels notice it; standard channels already take a Planner tab.
 -->
 
-<!-- verifier-findings (2026-12-01, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-04, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] front matter: clouds; summary; What's changing; Scope / record: The roadmap targets GCC, GCC High and DoD. | Found: "clouds": ["GCC", "GCC High", "DoD"] | Fix: Add to What's changing: 'The Teams service description still lists shared channels as unavailable in GCC High and DoD, whereas the Teams developer article states that tab apps in shared channels are available in GCC, GCC High and DoD; this roadmap item targets Planner tab support in those clouds.' Cite https://learn.microsoft.com/office365/servicedescriptions/teams-service-description and https://learn.microsoft.com/microsoftteams/platform/build-apps-for-shared-private-channels.
+- [supported, minor] front matter: clouds; title; summary; What's changing; Scope / record: This roadmap item targets GCC, GCC High and DoD. | Found: "clouds": ["GCC", "GCC High", "DoD"] | Fix: Add to What's changing: 'The Teams service description still lists shared channels as unavailable in GCC High and DoD, while the Teams developer article states that tab apps in shared channels are available in GCC, GCC High and DoD; this roadmap item targets Planner tab support in those clouds.' Cite https://learn.microsoft.com/office365/servicedescriptions/teams-service-description (the Channels - Shared row says No for GCC - High and DOD) and https://learn.microsoft.com/microsoftteams/platform/build-apps-for-shared-private-channels (the opening note states tab-app availability in those clouds).
 -->

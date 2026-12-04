@@ -53,7 +53,7 @@ sources:
     url: "https://learn.microsoft.com/microsoftteams/rooms/xml-config-file"
     kind: "learn"
 videos: []
-related: ["voice-and-face-recognition","microsoft-teams-intelliframe-people-labels-in-teams-rooms-on-windows","meeting-policy","microsoft-teams-live-transcription-in-teams-rooms-on-android"]
+related: ["microsoft-teams-intelliframe-people-labels-in-teams-rooms-on-windows","meeting-policy","microsoft-teams-live-transcription-in-teams-rooms-on-android"]
 controls:
   - governs: "Whether a Teams Room uses enrolled face profiles to identify people on camera"
     scope: "other"
@@ -73,7 +73,7 @@ controls:
       kind: "powershell"
       call: "Set-CsTeamsAIPolicy -Identity <policy name> -EnrollFace Disabled"
       docs: "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsaipolicy"
-    note: "EnrollFace is enabled by default for all users. Assign a custom policy to users with Grant-CsTeamsAIPolicy."
+    note: "EnrollFace is enabled by default for all users; voice and face enrollment is disabled for all tenants with Education licenses. Assign a custom policy to users with Grant-CsTeamsAIPolicy."
   - governs: "Whether Cloud IntelliFrame runs in a room"
     scope: "other"
     ui:
@@ -84,7 +84,7 @@ controls:
     note: "Learn does not say this portal path applies to Android; Android release notes say console settings. The EnableCloudIntelliFrame XML element is documented for a file on a Windows path."
 confidence: "medium"
 created: "2026-12-01"
-updated: "2026-12-01"
+updated: "2026-12-04"
 roadmapModified: "2026-11-30T23:56:15"
 changes:
   - date: "2026-12-01"
@@ -103,19 +103,23 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 61 statements confirmed"
   - date: "2026-12-04"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 65 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 3
+  - date: "2026-12-04"
+    note: "Corrected: the default that face enrolment is enabled for all users now carries Microsoft's exception that voice and face enrollment is disabled for all tenants with Education licenses."
+  - date: "2026-12-04"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 68 statements confirmed"
+version: 4
 verification:
-  status: "held"
+  status: "verified"
   date: "2026-12-04"
-  version: 3
+  version: 4
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 65
-  confirmed: 64
+  claims: 68
+  confirmed: 68
   unconfirmed: 0
-  contradicted: 1
-  attempts: 1
-  hash: "e492e957b4271305bda668d25c123aaf"
+  contradicted: 0
+  attempts: 0
+  hash: "45210a984effe0e1c791e79e2420ea26"
 ---
 
 ## What's changing
@@ -130,7 +134,7 @@ The sources disagree on the platform today. The People Recognition page lists fa
 
 This puts biometric identification into Android meeting rooms. For the documented Windows experience, recognised individuals appear by name in the roster for all meeting participants; for Android, the roadmap says recognised people are added to the meeting roster. Microsoft's Cloud IntelliFrame page makes the organisation responsible for local law on notice, consent and data retention, suggests signage outside rooms where it is enabled, and says Cloud IntelliFrame isn't intended for use in Illinois. Legal and works-council review is the real lead time here, not configuration.
 
-If nobody acts, rooms do not start recognising faces: the roadmap says the organisation must turn facial recognition on, and the room's Face Recognition device setting is documented as Off by default. Face enrolment is a different matter. The Teams AI policy that allows users to create face profiles is enabled for all users by default, so staff may already hold face profiles and the roadmap invites them to enrol. Decide whether that default is acceptable before this feature gives profiles a new use.
+If nobody acts, rooms do not start recognising faces: the roadmap says the organisation must turn facial recognition on, and the room's Face Recognition device setting is documented as Off by default. Face enrolment is a different matter. The Teams AI policy that allows users to create face profiles is enabled for all users by default (Microsoft notes that voice and face enrollment is disabled for all tenants with Education licenses), so staff may already hold face profiles and the roadmap invites them to enrol. Decide whether that default is acceptable before this feature gives profiles a new use.
 
 ## Risk assessment
 
@@ -140,7 +144,7 @@ If nobody acts, rooms do not start recognising faces: the roadmap says the organ
 
 **Security & identity**
 - Face profiles are personal biometric data tied to each user's Teams account. Admins can delete profiles from the Teams admin center, but cannot export them; only the user can.
-- Enrolment of face profiles is on by default for all users through the Teams AI policy (`EnrollFace`); set it per user or group with `Set-CsTeamsAIPolicy` and `Grant-CsTeamsAIPolicy` (row 2).
+- Enrolment of face profiles is on by default for all users through the Teams AI policy (`EnrollFace`), except that voice and face enrollment is disabled for all tenants with Education licenses; set it per user or group with `Set-CsTeamsAIPolicy` and `Grant-CsTeamsAIPolicy` (row 2).
 
 **Autonomy & actions**
 - The roadmap describes identifying in-room people, adding them to the roster and adjusting camera views.
@@ -189,7 +193,7 @@ If nobody acts, rooms do not start recognising faces: the roadmap says the organ
 <thead><tr><th>Control</th><th>Admin UI</th><th>API and automation</th></tr></thead>
 <tbody>
 <tr><td data-label="Control"><strong>Whether a Teams Room uses enrolled face profiles to identify people on camera</strong><br><small class="controls__note">Device setting is per room and Off by default; the meeting-policy method will be retired. The page lists face recognition on Android as not supported at the time of writing (December 2026).</small></td><td data-label="Admin UI"><strong>Teams Rooms Pro Management portal</strong><br>Rooms › Settings › Recognition › Configure with device settings › Face Recognition <a href="https://learn.microsoft.com/microsoftteams/rooms/teams-rooms-people-recognition" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-CsTeamsMeetingPolicy -Identity &lt;policy name&gt; -roomPeopleNameUserOverride Off</code> <a href="https://learn.microsoft.com/microsoftteams/rooms/teams-rooms-people-recognition" rel="noopener" class="controls__docs">Learn</a></td></tr>
-<tr><td data-label="Control"><strong>Whether users may create a face profile for recognition</strong><br><small>User</small><br><small class="controls__note">EnrollFace is enabled by default for all users. Assign a custom policy to users with Grant-CsTeamsAIPolicy.</small></td><td data-label="Admin UI"><em class="controls__gap">Not yet documented</em></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-CsTeamsAIPolicy -Identity &lt;policy name&gt; -EnrollFace Disabled</code> <a href="https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsaipolicy" rel="noopener" class="controls__docs">Learn</a></td></tr>
+<tr><td data-label="Control"><strong>Whether users may create a face profile for recognition</strong><br><small>User</small><br><small class="controls__note">EnrollFace is enabled by default for all users; voice and face enrollment is disabled for all tenants with Education licenses. Assign a custom policy to users with Grant-CsTeamsAIPolicy.</small></td><td data-label="Admin UI"><em class="controls__gap">Not yet documented</em></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-CsTeamsAIPolicy -Identity &lt;policy name&gt; -EnrollFace Disabled</code> <a href="https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsaipolicy" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Whether Cloud IntelliFrame runs in a room</strong><br><small class="controls__note">Learn does not say this portal path applies to Android; Android release notes say console settings. The EnableCloudIntelliFrame XML element is documented for a file on a Windows path.</small></td><td data-label="Admin UI"><strong>Teams Rooms Pro Management portal</strong><br>Rooms › Settings › Peripherals › Enable Cloud IntelliFrame <a href="https://learn.microsoft.com/microsoftteams/devices/cloud-intelliframe" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
 </tbody>
 </table>
@@ -207,12 +211,4 @@ For the documented Windows experience, the room-level setting and the user enrol
 risk: Low. Recognition processes face profiles, but the roadmap says the organisation must turn facial recognition on, and Learn documents the room's Face Recognition setting as Off by default.
 cost: Medium. The roadmap and Learn tie recognition to a Teams Rooms Pro licence on each room device, so rooms on Teams Rooms Basic would need Pro first.
 impact: Low. Only meetings in Android rooms where an admin turns recognition on are affected, and only people who have enrolled a face profile are named.
--->
-
-<!-- verifier-findings (2026-12-04, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] controls[1].note; Why it matters; Risk assessment: Security & identity; Governance controls table / default: Face enrollment through EnrollFace is enabled by default for all users without a tenant-license exception. | Found: Voice and face enrollment is disabled for all tenants with Education licenses. | Fix: Qualify each statement that enrollment is enabled by default for all users, including controls[1].note and its rendered table note, with: 'Voice and face enrollment is disabled for all tenants with Education licenses.' Keep the general default statement but carry this explicit exception from https://learn.microsoft.com/microsoftteams/rooms/voice-and-face-recognition#step-2-manage-enrollment-settings. | Source: https://learn.microsoft.com/microsoftteams/rooms/voice-and-face-recognition
-These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Governance guidance: At rollout / admin-path: Users can unenroll their face profile in Teams Settings > Recognition. | Found: In Teams, select **Settings and more** > **Settings** > **Recognition**. Under **Voice recognition** or **Face recognition**, select **Update** to re-enroll your profile or select **Opt out** to delete your profile. | Fix: Add https://support.microsoft.com/teams/calls-devices/create-your-microsoft-teams-recognition-profile to sources and cite its 'Update or remove your voice or face profile' section for the unenrollment advice. | Source: https://support.microsoft.com/teams/calls-devices/create-your-microsoft-teams-recognition-profile
 -->

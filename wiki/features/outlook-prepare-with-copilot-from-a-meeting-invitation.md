@@ -32,7 +32,7 @@ sources:
     url: "https://learn.microsoft.com/copilot/plan/microsoft-365-copilot-privacy"
     kind: "learn"
   - title: "Data protection and auditing for Microsoft Copilot"
-    url: "https://learn.microsoft.com/copilot/plan/copilot-architecture-data-protection-auditing"
+    url: "https://learn.microsoft.com/copilot/plan/architecture-data-protection-auditing"
     kind: "learn"
   - title: "Use preferences to manage privacy controls for Office on iOS devices"
     url: "https://learn.microsoft.com/microsoft-365-apps/privacy/ios-privacy-preferences"
@@ -49,14 +49,14 @@ sources:
   - title: "Deploying Outlook for iOS and Android app configuration settings in Exchange Online"
     url: "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-for-ios-and-android/outlook-for-ios-and-android-configuration-with-microsoft-intune"
     kind: "learn"
+  - title: "Overview of Cloud Policy service for Microsoft 365"
+    url: "https://learn.microsoft.com/microsoft-365-apps/admin-center/overview-cloud-policy"
+    kind: "learn"
   - title: "Which users hold the Microsoft 365 Copilot licence that Copilot meeting preparation in Outlook requires (Microsoft 365 admin center)"
     url: "https://learn.microsoft.com/microsoft-365/admin/manage/assign-licenses-to-users"
     kind: "learn"
   - title: "Which users hold the Microsoft 365 Copilot licence that Copilot meeting preparation in Outlook requires (PowerShell)"
     url: "https://learn.microsoft.com/microsoft-365/enterprise/assign-licenses-to-user-accounts-with-microsoft-365-powershell"
-    kind: "learn"
-  - title: "Whether Copilot features are available in Outlook on iOS, Android and Mac (connected experiences that analyze content) (Microsoft 365 Apps admin center)"
-    url: "https://learn.microsoft.com/microsoft-365-apps/admin-center/overview-cloud-policy"
     kind: "learn"
 videos: []
 related: ["m365-copilot-meeting-prepare-from-up-next","oversharing","cloud-policy","licensing","outlook-copilot-chat-sheet-ux-update-for-mobile"]
@@ -76,8 +76,8 @@ controls:
     scope: "user"
     ui:
       surface: "Microsoft 365 Apps admin center"
-      path: "Customization > Policy Management > Create > Choose the scope > Configure Settings > Allow the use of connected experiences in Office that analyze content"
-      docs: "https://learn.microsoft.com/microsoft-365-apps/admin-center/overview-cloud-policy"
+      path: "Customization > Policy Management > Create > Start with the basics > Choose the scope > Configure Settings > Allow the use of connected experiences in Office that analyze content"
+      docs: "https://learn.microsoft.com/microsoft-365-apps/privacy/ios-privacy-preferences"
     api: null
     note: "Also turns off Copilot in Excel, OneNote, PowerPoint and Word. Office Apps Administrator recommended. No API for Cloud Policy configurations documented (December 2026)."
   - governs: "Tenant or user switch for the Copilot card on meeting invitation emails alone"
@@ -94,19 +94,23 @@ changes:
     note: "New briefing: Copilot meeting brief card on meeting invitation emails in Outlook for iOS, Android and Mac, with the licence and Cloud Policy setting that govern Copilot meeting preparation."
   - date: "2026-12-04"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 43 statements contradicted, 1 unconfirmed; taken offline until corrected"
-version: 1
+  - date: "2026-12-04"
+    note: "Corrected the Cloud Policy admin path and its reference page, narrowed the pre-reads checklist item to the roadmap's wording, fixed a data protection source link and added the other supported Cloud Policy roles."
+  - date: "2026-12-04"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 48 statements not yet confirmed"
+version: 2
 verification:
-  status: "held"
+  status: "verified-with-gaps"
   date: "2026-12-04"
-  version: 1
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 43
-  confirmed: 41
-  unconfirmed: 1
+  claims: 48
+  confirmed: 47
+  unconfirmed: 0
   contradicted: 1
-  attempts: 1
-  hash: "ef1b1854d7deff0e3e5af182a205c9da"
+  attempts: 0
+  hash: "6233b89eace4c6bf47e16c5e3dd34e21"
 ---
 
 ## What's changing
@@ -159,7 +163,7 @@ Microsoft has not stated what happens on arrival, and no source says behaviour c
 ### Before rollout
 - Check which users hold a Microsoft 365 Copilot licence (Microsoft 365 admin center > Users > Active users), since Microsoft ties Copilot meeting preparation in Outlook to that licence.
 - Decide whether any group must not have Copilot in Outlook on phones or Mac; if so, scope a Cloud Policy configuration that sets **Allow the use of connected experiences in Office that analyze content** to that group, knowing it also turns off Copilot in Word, Excel, PowerPoint and OneNote. See [/concepts/cloud-policy/](/concepts/cloud-policy/).
-- Ask SharePoint owners of sites that hold meeting pre-reads to review who has access, because the brief can draw on any document the attendee can open.
+- Ask SharePoint owners of sites that hold meeting pre-reads to review who has access, because the roadmap says the brief can draw on related documents the attendee can access.
 
 ### At rollout
 - Tell licensed users on Outlook for iOS, Android and Mac what the card is, that it summarises emails, documents and chats they can access, and that they should check its points.
@@ -177,7 +181,7 @@ Microsoft has not stated what happens on arrival, and no source says behaviour c
 <thead><tr><th>Control</th><th>Admin UI</th><th>API and automation</th></tr></thead>
 <tbody>
 <tr><td data-label="Control"><strong>Which users hold the Microsoft 365 Copilot licence that Copilot meeting preparation in Outlook requires</strong><br><small>User</small><br><small class="controls__note">Governs Copilot meeting preparation in Outlook as a whole, per the Copilot release notes; not a switch for the invitation card alone.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Users › Active users › user › Licenses and Apps › Licenses <a href="https://learn.microsoft.com/microsoft-365/admin/manage/assign-licenses-to-users" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-MgUserLicense -UserId $userUPN -AddLicenses @{SkuId = &quot;&lt;SkuId&gt;&quot;} -RemoveLicenses @()</code> <a href="https://learn.microsoft.com/microsoft-365/enterprise/assign-licenses-to-user-accounts-with-microsoft-365-powershell" rel="noopener" class="controls__docs">Learn</a></td></tr>
-<tr><td data-label="Control"><strong>Whether Copilot features are available in Outlook on iOS, Android and Mac (connected experiences that analyze content)</strong><br><small>User</small><br><small class="controls__note">Also turns off Copilot in Excel, OneNote, PowerPoint and Word. Office Apps Administrator recommended. No API for Cloud Policy configurations documented (December 2026).</small></td><td data-label="Admin UI"><strong>Microsoft 365 Apps admin center</strong><br>Customization › Policy Management › Create › Choose the scope › Configure Settings › Allow the use of connected experiences in Office that analyze content <a href="https://learn.microsoft.com/microsoft-365-apps/admin-center/overview-cloud-policy" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
+<tr><td data-label="Control"><strong>Whether Copilot features are available in Outlook on iOS, Android and Mac (connected experiences that analyze content)</strong><br><small>User</small><br><small class="controls__note">Also turns off Copilot in Excel, OneNote, PowerPoint and Word. Office Apps Administrator recommended. No API for Cloud Policy configurations documented (December 2026).</small></td><td data-label="Admin UI"><strong>Microsoft 365 Apps admin center</strong><br>Customization › Policy Management › Create › Start with the basics › Choose the scope › Configure Settings › Allow the use of connected experiences in Office that analyze content <a href="https://learn.microsoft.com/microsoft-365-apps/privacy/ios-privacy-preferences" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
 <tr><td data-label="Control"><strong>Tenant or user switch for the Copilot card on meeting invitation emails alone</strong><br><small>Tenant</small><br><small class="controls__note">Neither the Copilot settings page nor the Outlook for iOS and Android app configuration keys document such a switch at the time of writing (December 2026).</small></td><td data-label="Admin UI"><em class="controls__gap">Not yet documented</em></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
 </tbody>
 </table>
@@ -185,7 +189,7 @@ Microsoft has not stated what happens on arrival, and no source says behaviour c
 - No control documented for the invitation card alone. The licence row and the Cloud Policy row govern Copilot meeting preparation and Copilot features in Outlook as a whole.
 - The Cloud Policy setting applies to Outlook on iOS, Android and Mac. Microsoft states that privacy settings for Outlook for iOS can only be configured by using Cloud Policy. On Mac, the same choice can also be enforced as the preference OfficeExperiencesAnalyzingContentPreference (domain com.microsoft.office) set to FALSE, through a Configuration Profile or an MDM server.
 - Cloud Policy policies apply only to user objects, so scope them to groups of users.
-- Creating Cloud Policy settings requires the Office Apps admin role; Office Apps Administrator is the recommended role.
+- Office Apps Administrator is the recommended role for Cloud Policy; the Cloud Policy overview also lists Security Administrator and Global Administrator as supported roles.
 
 ## Open questions
 
@@ -200,13 +204,8 @@ cost: Low. Microsoft's release notes say Copilot meeting preparation in Outlook 
 impact: Medium. Users of Outlook for iOS, Android and Mac who open meeting invitations are the ones who notice; Microsoft has not stated whether the card appears without admin action.
 -->
 
-<!-- verifier-findings (2026-12-04, held; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-04, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, blocker] controls[1].ui; Governance controls table / admin-path: The linked Cloud Policy overview documents the route through Configure Settings to Allow the use of connected experiences in Office that analyze content. | Found: Searched: full overview-cloud-policy page and ios-privacy-preferences, android-privacy-controls, mac-privacy-preferences. The route and setting are supported across these pages, but the cited overview never names the setting or documents its own part of the path. | Fix: Set controls[1].ui.docs to https://learn.microsoft.com/microsoft-365-apps/privacy/ios-privacy-preferences, which names this Cloud Policy setting; retain the overview in sources for the navigation. Set the path to 'Customization > Policy Management > Create > Start with the basics > Choose the scope > Configure Settings > Allow the use of connected experiences in Office that analyze content'.
-- [contradicted, blocker] Governance guidance: Before rollout, SharePoint pre-reads bullet / applicability: The brief can draw on any document the attendee can open. | Found: **VIEW without EXTRACT limits what Copilot returns.** If the user has VIEW but not EXTRACT, Copilot doesn't summarize the content, but it can return a link so the user can open it outside Copilot. | Fix: Replace 'because the brief can draw on any document the attendee can open' with 'because the roadmap says the brief can draw on related documents the attendee can access'. | Source: https://learn.microsoft.com/copilot/plan/architecture-data-protection-auditing
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Risk assessment: Data exposure / behaviour: Copilot respects SharePoint and OneDrive permissions and can surface already-overshared content to people with access. | Found: Copilot respects existing SharePoint and OneDrive permissions. If content is already overshared, Copilot can surface it to anyone who has access. | Fix: Replace the unfetchable source URL https://learn.microsoft.com/copilot/plan/copilot-architecture-data-protection-auditing with https://learn.microsoft.com/copilot/plan/architecture-data-protection-auditing, which supports both the oversharing and DLP statements. | Source: https://learn.microsoft.com/copilot/plan/architecture-data-protection-auditing
-- [supported, minor] Why it matters; Risk assessment; Governance guidance; controls[1].note; Governance controls / applicability: Turning off connected experiences that analyze content disables Copilot features in Outlook, Excel, OneNote, PowerPoint and Word on the listed device platforms. | Found: If you turn off connected experiences that analyze your content on devices in your organization, Microsoft Copilot features won't be available to your users in the following apps: - Excel - OneNote - Outlook - PowerPoint - Word | Fix: Add to the first explanation of this control's reach: "Microsoft specifies that this applies when users run the most current versions of these apps on Windows, Mac, iOS or Android." | Source: https://learn.microsoft.com/copilot/plan/microsoft-365-copilot-privacy
-- [supported, minor] Governance controls: final bullet / role: Creating Cloud Policy settings requires the Office Apps admin role. | Found: For example, creating Cloud Policy settings for Microsoft 365 apps requires the **Office Apps admin** role. | Fix: Replace the final bullet with: "Office Apps Administrator is the recommended role for Cloud Policy; the Cloud Policy overview also lists Security Administrator and Global Administrator as supported roles." The alternative roles are documented at https://learn.microsoft.com/microsoft-365-apps/admin-center/overview-cloud-policy. | Source: https://learn.microsoft.com/copilot/implement/configure-copilot-admin-center
+- [contradicted, minor] Governance guidance: Before rollout, SharePoint access review / consistency: Every control the governance checklist asks readers to review is represented in the controls table. | Found: Ask SharePoint owners of sites that hold meeting pre-reads to review who has access ... [The controls table contains licence assignment, Cloud Policy and the card-only switch gap, but no SharePoint access control.] | Fix: The Before rollout step asking SharePoint owners to review access has no corresponding controls-table row. Remove that checklist bullet; retain the existing oversharing discussion and concept link in Risk assessment.
 -->

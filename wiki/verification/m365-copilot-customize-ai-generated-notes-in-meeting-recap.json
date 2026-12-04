@@ -4,75 +4,73 @@
   "title": "Microsoft Teams: choose or create templates for AI-generated notes in meeting recap",
   "status": "held",
   "date": "2026-12-04",
-  "version": 1,
+  "version": 2,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
-  "attempts": 1,
+  "attempts": 2,
   "standard": "8d9ea11d6387",
   "writerStandard": "09a7e0bf2292",
   "verifierVerdict": "hold",
-  "notes": [
-    "claim 47: severity blocker on a rationale: risk rating lowered to minor; ratings are judgements and cannot hold a page"
-  ],
+  "notes": [],
   "hold": {
     "reason": "failed",
     "since": "2026-12-04",
     "reasons": [
-      "2 blocking findings (claims 45, 46)"
+      "2 blocking findings (claims 45, 47)"
     ]
   },
   "counts": {
-    "claims": 48,
+    "claims": 47,
     "confirmed": 45,
-    "unconfirmed": 0,
-    "contradicted": 3,
+    "unconfirmed": 1,
+    "contradicted": 1,
     "blocker": 2,
     "major": 0,
-    "minor": 3
+    "minor": 1
   },
-  "summary": "The roadmap facts and the documented admin paths and commands check out. However, Microsoft's template instructions require a transcribed meeting, rather than leaving support for untranscribed summaries open, and its Teams release notes identify Microsoft Copilot licensing. The briefing also incorrectly suggests transcription policy determines whether any AI notes can exist.",
+  "summary": "The feature description, licensing prerequisites and control paths are supported, but the comparison implying eDiscovery coverage for mailbox-stored AI notes is not established by the sources. The low cost rating also conflicts with the assessment scale because the page documents a required Copilot add-on licence.",
   "claims": [
     {
       "n": 1,
-      "where": "summary; What's changing; title",
-      "type": "record",
-      "claim": "Users can customize the format of AI-generated notes in meeting recap.",
+      "where": "summary; What's changing; rationale: risk",
+      "type": "behaviour",
+      "claim": "Users can reformat the AI-generated notes in a Teams meeting recap.",
       "status": "supported",
-      "source": "roadmap record",
-      "quote": "Users can now customize the AI-generated notes in meeting recap, instantly transforming meeting notes into the format that works best for each person.",
+      "source": "https://support.microsoft.com/en-us/office/customize-recap-summaries-in-microsoft-teams-04c45d0b-a729-4013-8351-beaa0dc2031c",
+      "quote": "Create and save custom summary templates to easily reformat recap summaries to suit your preferences.",
       "severity": null,
       "fix": null
     },
     {
       "n": 2,
-      "where": "What's changing; summary; Governance guidance",
+      "where": "What's changing; Governance guidance: At rollout",
       "type": "behaviour",
-      "claim": "The Speaker Summary template organizes insights by participant.",
+      "claim": "The built-in Speaker Summary template organises insights by participant.",
       "status": "supported",
       "source": "https://techcommunity.microsoft.com/blog/microsoft-copilot-blog/what%E2%80%99s-new-in-microsoft-365-copilot--november--december-2025/4469738",
-      "quote": "Users can choose from two ready-made templates including a Speaker Summary that organizes insights by participant",
+      "quote": "Users can choose from two ready-made templates including a Speaker Summary that organizes insights by participant, or an Executive Summary that highlights key takeaways at a glance.",
       "severity": null,
       "fix": null
     },
     {
       "n": 3,
-      "where": "What's changing; summary; Governance guidance",
+      "where": "What's changing",
       "type": "behaviour",
-      "claim": "Microsoft's December 2025 blog names an Executive Summary template that highlights key takeaways.",
+      "claim": "Microsoft's November and December 2025 blog describes an Executive Summary template that highlights key takeaways.",
       "status": "supported",
       "source": "https://techcommunity.microsoft.com/blog/microsoft-copilot-blog/what%E2%80%99s-new-in-microsoft-365-copilot--november--december-2025/4469738",
-      "quote": "or an Executive Summary that highlights key takeaways at a glance.",
-      "severity": "minor",
-      "fix": "Keep Executive Summary as the historical blog wording, but add: 'Microsoft's current user instructions call this built-in template Executive report.' Cite https://support.microsoft.com/en-us/office/customize-recap-summaries-in-microsoft-teams-04c45d0b-a729-4013-8351-beaa0dc2031c and use Executive report in the current-user guidance."
+      "quote": "Users can choose from two ready-made templates including a Speaker Summary that organizes insights by participant, or an Executive Summary that highlights key takeaways at a glance.",
+      "severity": null,
+      "fix": null
     },
     {
       "n": 4,
-      "where": "What's changing; Why it matters; Risk assessment",
+      "where": "What's changing",
       "type": "behaviour",
       "claim": "Users can design custom templates using a free-text prompt describing the desired structure.",
       "status": "supported",
       "source": "https://techcommunity.microsoft.com/blog/microsoft-copilot-blog/what%E2%80%99s-new-in-microsoft-365-copilot--november--december-2025/4469738",
-      "quote": "users can design custom templates using a simple free-text prompt of describing the desired structure—even pasting in a format used before—and AI notes will instantly adapt.",
+      "quote": "users can design custom templates using a simple free-text prompt of describing the desired structure",
       "severity": null,
       "fix": null
     },
@@ -80,51 +78,29 @@
       "n": 5,
       "where": "summary; What's changing",
       "type": "behaviour",
-      "claim": "Custom templates can be saved for reuse.",
+      "claim": "Users can save custom templates for reuse.",
       "status": "supported",
-      "source": "https://techcommunity.microsoft.com/blog/microsoft-copilot-blog/what%E2%80%99s-new-in-microsoft-365-copilot--november--december-2025/4469738",
-      "quote": "Custom templates can be saved for future reuse",
+      "source": "https://support.microsoft.com/en-us/office/customize-recap-summaries-in-microsoft-teams-04c45d0b-a729-4013-8351-beaa0dc2031c",
+      "quote": "To keep your format and save it to use later, select Save and Apply.",
       "severity": null,
       "fix": null
     },
     {
       "n": 6,
-      "where": "Why it matters; Risk assessment; Governance guidance; rationale: impact",
-      "type": "record",
-      "claim": "Each person can choose a preferred format, so different users can organize the same meeting's notes differently.",
+      "where": "summary; What's changing; Governance guidance: At rollout",
+      "type": "behaviour",
+      "claim": "Microsoft's current user instructions call the executive-style built-in template Executive report.",
       "status": "supported",
-      "source": "roadmap record",
-      "quote": "Users can even create and save their own custom templates with a simple prompt, so meeting notes always match the way each user prefers to work.",
+      "source": "https://support.microsoft.com/en-us/office/customize-recap-summaries-in-microsoft-teams-04c45d0b-a729-4013-8351-beaa0dc2031c",
+      "quote": "Executive report: Get high-level takeaways that capture the key discussions.",
       "severity": null,
       "fix": null
     },
     {
       "n": 7,
-      "where": "What's changing",
-      "type": "behaviour",
-      "claim": "AI meeting notes are an intelligent recap feature available on the Recap tab after a meeting.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/intelligent-recap-calls-meetings",
-      "quote": "After the meeting or event ends, your users can access the following AI powered features for their meetings through the Recap tab in the Teams calendar and chat:\n\n- AI meeting notes",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 8,
-      "where": "What's changing",
-      "type": "absence",
-      "claim": "The cited Microsoft Learn intelligent recap admin pages do not describe recap templates.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Teams intelligent recap manage intelligent recap meeting policy AllowIntelligentRecap templates. Opened intelligent-recap-calls-meetings and manage-intelligent-recap-meetings; neither describes summary templates.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 9,
-      "where": "front matter: status; What's changing; Scope; Open questions",
+      "where": "front matter: status; What's changing; Scope: Release; Open questions",
       "type": "record",
-      "claim": "The roadmap status is Launched.",
+      "claim": "The roadmap item is marked Launched.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"status\": \"Launched\", \"statusKey\": \"launched\"",
@@ -132,7 +108,7 @@
       "fix": null
     },
     {
-      "n": 10,
+      "n": 8,
       "where": "front matter: targetDate; What's changing",
       "type": "record",
       "claim": "The roadmap target is December CY2025.",
@@ -143,10 +119,10 @@
       "fix": null
     },
     {
-      "n": 11,
-      "where": "front matter: releasePhase; What's changing; Scope",
+      "n": 9,
+      "where": "front matter: releasePhase; What's changing; Scope: Release",
       "type": "record",
-      "claim": "The listed release phases are General Availability and Targeted Release.",
+      "claim": "The roadmap lists General Availability and Targeted Release.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"releasePhase\": [\"General Availability\", \"Targeted Release\"]",
@@ -154,10 +130,10 @@
       "fix": null
     },
     {
-      "n": 12,
-      "where": "front matter: platforms; What's changing; Scope; rationale: impact",
+      "n": 10,
+      "where": "front matter: platforms; What's changing; Scope: Platforms; rationale: impact",
       "type": "record",
-      "claim": "The roadmap lists Desktop and Mac.",
+      "claim": "The roadmap lists Desktop and Mac platforms.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"platforms\": [\"Desktop\", \"Mac\"]",
@@ -165,10 +141,10 @@
       "fix": null
     },
     {
-      "n": 13,
-      "where": "front matter: clouds; What's changing; Scope",
+      "n": 11,
+      "where": "front matter: clouds; What's changing; Scope: Clouds",
       "type": "record",
-      "claim": "The roadmap lists Worldwide (Standard Multi-Tenant), with no US Government clouds listed.",
+      "claim": "Worldwide (Standard Multi-Tenant) is the only cloud listed in the roadmap record; no US Government cloud is listed.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\"]",
@@ -176,10 +152,10 @@
       "fix": null
     },
     {
-      "n": 14,
+      "n": 12,
       "where": "front matter: previewDate",
       "type": "record",
-      "claim": "The roadmap has no preview date.",
+      "claim": "The roadmap record supplies no preview date.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"previewDate\": null",
@@ -187,21 +163,10 @@
       "fix": null
     },
     {
-      "n": 15,
-      "where": "front matter: roadmapModified",
-      "type": "record",
-      "claim": "The roadmap record was modified on 2026-05-29T22:30:02.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"modified\": \"2026-05-29T22:30:02\"",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 16,
+      "n": 13,
       "where": "What's changing",
       "type": "date",
-      "claim": "The cited November and December 2025 Copilot update was published on 17 December 2025.",
+      "claim": "The cited Microsoft Copilot blog was published on 17 December 2025.",
       "status": "supported",
       "source": "https://techcommunity.microsoft.com/blog/microsoft-copilot-blog/what%E2%80%99s-new-in-microsoft-365-copilot--november--december-2025/4469738",
       "quote": "Dec 17, 2025",
@@ -209,164 +174,54 @@
       "fix": null
     },
     {
-      "n": 17,
-      "where": "What's changing; Scope; Open questions",
+      "n": 14,
+      "where": "What's changing; Scope: Release; Open questions",
       "type": "availability",
-      "claim": "The December 2025 blog described recap templates as rolling out to Public Preview in December.",
+      "claim": "The December 2025 Microsoft blog described recap templates as rolling out to Public Preview in December.",
       "status": "supported",
       "source": "https://techcommunity.microsoft.com/blog/microsoft-copilot-blog/what%E2%80%99s-new-in-microsoft-365-copilot--november--december-2025/4469738",
-      "quote": "This feature is rolling out to Public Preview in December.",
+      "quote": "Custom templates can be saved for future reuse, giving every meeting the same level of clarity, consistency, and efficiency. This feature is rolling out to Public Preview in December.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 15,
+      "where": "What's changing",
+      "type": "absence",
+      "claim": "Microsoft Learn's intelligent recap admin pages do not yet describe recap summary templates.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Teams recap custom templates policy; read intelligent-recap-calls-meetings and manage-intelligent-recap-meetings in full. Neither describes summary templates; the Support page does.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 16,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "AI meeting notes are an intelligent recap feature available on the Recap tab after a meeting.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/intelligent-recap-calls-meetings",
+      "quote": "After the meeting or event ends, your users can access the following AI powered features for their meetings through the Recap tab in the Teams calendar and chat: - AI meeting notes",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 17,
+      "where": "controls[0].ui; Governance guidance: Before rollout; Governance controls table",
+      "type": "admin-path",
+      "claim": "The intelligent recap setting is at Teams admin center > Meetings > Meeting policies > policy > Copilot and other AI > Intelligent recap.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/manage-intelligent-recap-meetings",
+      "quote": "go to Meetings > Meeting policies. 2. Select the policy you want to change. 3. Under Copilot and other AI, choose one of the Intelligent recap options",
       "severity": null,
       "fix": null
     },
     {
       "n": 18,
-      "where": "front matter: defaultState; Why it matters; rationale: impact",
-      "type": "default",
-      "claim": "Templates are user-opt-in: each user chooses whether to apply a template.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "Choose from built-in options like Speaker Summary or Executive Summary to quickly surface the details that matter most. Users can even create and save their own custom templates with a simple prompt",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 19,
-      "where": "front matter: licensing.notes; Cost and licensing",
-      "type": "licensing",
-      "claim": "Intelligent recap requires a Microsoft 365 subscription including Teams, or a no-Teams subscription plus a separate Teams license.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/intelligent-recap-calls-meetings",
-      "quote": "You must assign your users a Microsoft 365 subscription that includes Teams or a Microsoft 365 (no Teams) subscription with a separate Teams license.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 20,
-      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
-      "type": "licensing",
-      "claim": "Intelligent recap requires a Teams Premium or Microsoft Copilot license assigned to users.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/intelligent-recap-calls-meetings",
-      "quote": "You must assign a Teams Premium license or Microsoft Copilot license to your users. For audio recap, you must assign a Microsoft Copilot license.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 21,
-      "where": "front matter: licensing.model",
-      "type": "licensing",
-      "claim": "Add-on licensing is a documented entitlement route for intelligent recap.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/privacy/intelligent-recap",
-      "quote": "Intelligent recap is available as part of Teams Premium, which is an add-on license that provides additional features to make Teams meetings more intelligent, engaging, and protected.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 22,
-      "where": "Cost and licensing; licensing.notes; controls[2].note; Open questions; rationale: cost",
-      "type": "absence",
-      "claim": "The cited Learn product documentation does not specify the recap-template license, leaving the page to rely on a Q&A answer.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: \"Customize recap summaries\" \"license\". Opened intelligent-recap-calls-meetings, Q&A 12658977, Customize recap summaries, and What's new in Microsoft Teams. Learn's recap article omits template licensing, but Microsoft's Support release notes state it.",
-      "severity": "minor",
-      "fix": "Replace the documentation-gap wording and the licensing open question with: 'Microsoft's January 2026 Teams release notes state that customized recap summaries are available with a Microsoft Copilot license.' Cite https://support.microsoft.com/en-us/office/what-s-new-in-microsoft-teams-d7092a6d-c896-424c-b362-a472d5f105de#january-2026. Keep the Teams Premium-or-Copilot requirement explicitly limited to general intelligent recap."
-    },
-    {
-      "n": 23,
-      "where": "licensing.notes; Cost and licensing",
-      "type": "licensing",
-      "claim": "The cited Microsoft Q&A moderator answer says custom summary templates require Microsoft 365 Copilot and do not appear with Teams Premium alone.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/answers/a/12658977",
-      "quote": "If you only has Teams Premium, you will still get Intelligent recap but will not see the Create template option for custom summaries.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 24,
-      "where": "Cost and licensing: Meter; rationale: cost",
-      "type": "absence",
-      "claim": "No template-specific meter or per-use charge is documented.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: \"recap\" \"templates\" \"price\" \"meter\"; \"Teams\" \"recap templates\" \"license\" \"billing\". Opened intelligent-recap-calls-meetings, License options for Microsoft Copilot, and Customize recap summaries; no template meter found.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 25,
-      "where": "Risk assessment: Data exposure; Open questions",
-      "type": "absence",
-      "claim": "The storage location of saved custom templates is not documented.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: \"recap\" \"templates\" \"stored\"; \"Teams\" \"custom summary templates\" \"storage\" \"retention\". Opened Data, privacy, and security for intelligent recap and Customize recap summaries; neither specifies saved-template storage.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 26,
-      "where": "Why it matters; Risk assessment: Data exposure; rationale: risk",
-      "type": "absence",
-      "claim": "The sources describe reformatting existing meeting notes, not a new data source for recap.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Teams recap custom templates Speaker Summary Executive Summary license Teams Premium Microsoft 365 Copilot storage templates admin disable PowerShell. Opened roadmap, December 2025 blog and Customize recap summaries; no new grounding source described.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 27,
-      "where": "Risk assessment: Security & identity",
-      "type": "absence",
-      "claim": "The cited sources describe no new connection, permission or identity introduced by templates.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Teams recap custom templates Speaker Summary Executive Summary license Teams Premium Microsoft 365 Copilot storage templates admin disable PowerShell. Opened roadmap, December 2025 blog, privacy article and Customize recap summaries; no new connection or identity described.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 28,
-      "where": "Risk assessment: Data exposure; rationale: risk",
-      "type": "behaviour",
-      "claim": "The intelligent recap privacy page identifies the meeting transcript as the source for AI-generated notes.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/privacy/intelligent-recap",
-      "quote": "| AI-generated notes | Understand key points from the discussion | Meeting transcript |",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 29,
-      "where": "Risk assessment: Data exposure; Open questions",
-      "type": "behaviour",
-      "claim": "The intelligent recap privacy page places AI-generated notes in an Exchange folder in meeting participants' mailboxes.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/privacy/intelligent-recap",
-      "quote": "AI-generated notes are stored in an Exchange folder in the mailboxes of the meeting participants.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 30,
-      "where": "controls[0].ui; Governance guidance: Before rollout; Governance controls table",
-      "type": "admin-path",
-      "claim": "Intelligent recap options are under Teams admin center > Meetings > Meeting policies > policy > Copilot and other AI > Intelligent recap.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/manage-intelligent-recap-meetings",
-      "quote": "go to Meetings > Meeting policies.\n2. Select the policy you want to change.\n3. Under Copilot and other AI, choose one of the Intelligent recap options: For all meetings, Only for transcribed meetings, or Off.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 31,
-      "where": "controls[0].api; Risk assessment: Autonomy & actions; Governance controls",
+      "where": "controls[0].api; Risk assessment: Autonomy & actions; Governance controls table",
       "type": "command",
-      "claim": "The Manage page documents Set-CsTeamsMeetingPolicy -Identity <policy name> -AllowIntelligentRecap $false to disable intelligent recap, with a conflicting reference caveat reported.",
+      "claim": "Set-CsTeamsMeetingPolicy -Identity <policy name> -AllowIntelligentRecap $false turns off intelligent recap under that meeting policy.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/manage-intelligent-recap-meetings",
       "quote": "To turn off intelligent recap for both meeting types, use the Set-CsTeamsMeetingPolicy cmdlet and set -AllowIntelligentRecap to $false.",
@@ -374,10 +229,10 @@
       "fix": null
     },
     {
-      "n": 32,
-      "where": "controls[0].governs; Scope; Governance controls",
+      "n": 19,
+      "where": "controls[0].governs; summary; Why it matters; Scope; Governance controls",
       "type": "applicability",
-      "claim": "The organizer's assigned meeting policy governs intelligent recap for meetings they create.",
+      "claim": "The organiser's assigned meeting policy governs intelligent recap availability for meetings they create.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/manage-intelligent-recap-meetings",
       "quote": "As an admin, you use Teams meeting policies to control intelligent recap for meetings created by organizers who are assigned the policy.",
@@ -385,10 +240,10 @@
       "fix": null
     },
     {
-      "n": 33,
+      "n": 20,
       "where": "controls[0].note; Governance controls table",
       "type": "default",
-      "claim": "Intelligent recap is enabled by default in meeting policies.",
+      "claim": "Intelligent recap is on by default in meeting policies.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/manage-intelligent-recap-meetings",
       "quote": "Intelligent recap is enabled by default in Teams meeting policies.",
@@ -396,10 +251,10 @@
       "fix": null
     },
     {
-      "n": 34,
+      "n": 21,
       "where": "controls[0].note; Governance controls",
       "type": "availability",
-      "claim": "The intelligent recap meeting-type controls are still rolling out and might not appear in a tenant.",
+      "claim": "The intelligent recap meeting-type controls in the admin centre are still rolling out.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/manage-intelligent-recap-meetings",
       "quote": "The meeting type controls are currently rolling out and might not be available in your tenant yet.",
@@ -407,10 +262,10 @@
       "fix": null
     },
     {
-      "n": 35,
+      "n": 22,
       "where": "controls[0].note; Governance controls",
       "type": "behaviour",
-      "claim": "The Set-CsTeamsMeetingPolicy reference warns that AllowIntelligentRecap will have no effect because the feature is not fully released.",
+      "claim": "The cmdlet reference says AllowIntelligentRecap will have no effect because the feature is not fully released, unlike the Manage page's instructions.",
       "status": "supported",
       "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmeetingpolicy",
       "quote": "This feature has not been fully released yet, so the setting will have no effect. Controls whether Intelligent Recap is allowed for the user's meetings.",
@@ -418,32 +273,21 @@
       "fix": null
     },
     {
-      "n": 36,
-      "where": "Governance controls",
-      "type": "applicability",
-      "claim": "Intelligent recap policy changes apply to newly created meetings.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/manage-intelligent-recap-meetings",
-      "quote": "Changes to the intelligent recap policy apply to newly created meetings.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 37,
+      "n": 23,
       "where": "controls[1].ui; Governance guidance: Before rollout; Governance controls table",
       "type": "admin-path",
-      "claim": "Meeting transcription is controlled under Teams admin center > Meetings > Meeting policies > policy > Transcription.",
+      "claim": "The transcription setting is at Teams admin center > Meetings > Meeting policies > policy > Transcription.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/meeting-transcription-captions",
-      "quote": "go to Meetings > Meeting policies.\n2. Select the policy that you want to edit or create a new one.",
+      "quote": "go to Meetings > Meeting policies. 2. Select the policy that you want to edit or create a new one. ... 3. Toggle Transcription On or Off.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 38,
-      "where": "controls[1].api; Governance controls table; Scope: Admin roles",
+      "n": 24,
+      "where": "controls[1].api; Governance controls table",
       "type": "command",
-      "claim": "Set-CsTeamsMeetingPolicy -Identity <policy name> -AllowTranscription $true enables transcription in that policy.",
+      "claim": "Set-CsTeamsMeetingPolicy -Identity <policy name> -AllowTranscription $true allows meeting transcription under that policy.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/meeting-transcription-captions",
       "quote": "Set-CsTeamsMeetingPolicy -Identity \"Your Policy Name\" -AllowTranscription $true",
@@ -451,10 +295,10 @@
       "fix": null
     },
     {
-      "n": 39,
+      "n": 25,
       "where": "controls[1].note; Governance controls table",
       "type": "default",
-      "claim": "Transcription is on by default for new policies.",
+      "claim": "Transcription is on by default for new meeting policies.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/meeting-transcription-captions",
       "quote": "Toggle Transcription On or Off. This setting is On by default for new policies.",
@@ -462,9 +306,9 @@
       "fix": null
     },
     {
-      "n": 40,
-      "where": "controls[1].governs; Scope: Prerequisites; Governance guidance",
-      "type": "applicability",
+      "n": 26,
+      "where": "controls[1].governs; Scope: Prerequisites; Governance guidance: Before rollout",
+      "type": "behaviour",
       "claim": "The full intelligent recap experience in meetings requires a saved transcript.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/intelligent-recap-calls-meetings",
@@ -473,10 +317,10 @@
       "fix": null
     },
     {
-      "n": 41,
+      "n": 27,
       "where": "controls[1].note; Scope: Prerequisites",
       "type": "behaviour",
-      "claim": "Copilot-licensed organizers of scheduled meetings can generate AI summaries without saving a transcript.",
+      "claim": "For intelligent recap generally, organisers with a Microsoft Copilot licence can generate AI summaries of scheduled meetings without saving a transcript.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/intelligent-recap-calls-meetings",
       "quote": "For scheduled meetings, organizers with a Microsoft Copilot license can generate AI summaries without saving a transcript.",
@@ -484,92 +328,235 @@
       "fix": null
     },
     {
-      "n": 42,
+      "n": 28,
       "where": "controls[2].ui; Governance guidance: Before rollout; Governance controls table",
       "type": "admin-path",
-      "claim": "Licenses are assigned through Microsoft 365 admin center > Billing > Licenses > product > Assign licenses.",
+      "claim": "Product licences can be assigned at Microsoft 365 admin center > Billing > Licenses > product > Assign licenses.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/admin/manage/assign-licenses-to-users",
-      "quote": "In the admin center, go to the Billing > Licenses page.\n2. Select a product.\n3. On the product details page, select Assign licenses.",
+      "quote": "go to the Billing > Licenses page. 2. Select a product. 3. On the product details page, select Assign licenses.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 29,
+      "where": "controls[2].api; Governance controls table",
+      "type": "command",
+      "claim": "Set-MgUserLicense -UserId $userUPN -AddLicenses @{SkuId = \"<SkuId>\"} -RemoveLicenses @() assigns a product licence to a user.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/enterprise/assign-licenses-to-user-accounts-with-microsoft-365-powershell",
+      "quote": "To assign a license to a user, use the following command in PowerShell. Set-MgUserLicense -UserId $userUPN -AddLicenses @{SkuId = \"<SkuId>\"} -RemoveLicenses @()",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 30,
+      "where": "front matter: licensing.notes; Cost and licensing: Licence",
+      "type": "licensing",
+      "claim": "Intelligent recap generally requires Teams Premium or Microsoft Copilot plus a Microsoft 365 subscription with Teams entitlement.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/intelligent-recap-calls-meetings",
+      "quote": "You must assign your users a Microsoft 365 subscription that includes Teams or a Microsoft 365 (no Teams) subscription with a separate Teams license. You must assign a Teams Premium license or Microsoft Copilot license to your users.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 31,
+      "where": "front matter: licensing.notes; controls[2].note; Cost and licensing; Scope; rationales",
+      "type": "licensing",
+      "claim": "Microsoft's January 2026 Teams release notes say customized recap summaries are available with a Microsoft Copilot licence.",
+      "status": "supported",
+      "source": "https://support.microsoft.com/en-us/office/what-s-new-in-microsoft-teams-d7092a6d-c896-424c-b362-a472d5f105de#january-2026",
+      "quote": "View meeting recaps in your desired format with customized recap summaries, available with a Microsoft Copilot license. Choose a ready-made summary template or create your own.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 32,
+      "where": "front matter: licensing.model",
+      "type": "licensing",
+      "claim": "The feature's licensing model is add-on.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/office365/servicedescriptions/office-365-platform-service-description/microsoft-365-copilot",
+      "quote": "Microsoft 365 Copilot is an add-on plan with specific licensing prerequisites.",
+      "severity": "minor",
+      "fix": "Add https://learn.microsoft.com/office365/servicedescriptions/office-365-platform-service-description/microsoft-365-copilot to sources to support the add-on classification."
+    },
+    {
+      "n": 33,
+      "where": "controls[3]; summary; Why it matters; Governance controls; rationale: impact",
+      "type": "absence",
+      "claim": "No separate tenant admin UI or API control for built-in or custom recap summary templates is documented as of December 2026.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Teams recap custom templates policy; recap template Set-CsTeamsMeetingPolicy Graph. Opened Manage intelligent recap, the full Set-CsTeamsMeetingPolicy reference and Customize recap summaries; no template-specific admin switch or call found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 34,
+      "where": "front matter: defaultState; rationale: impact",
+      "type": "default",
+      "claim": "Recap summary customization is user-opt-in, so users choose whether to apply a template.",
+      "status": "supported",
+      "source": "https://support.microsoft.com/en-us/office/customize-recap-summaries-in-microsoft-teams-04c45d0b-a729-4013-8351-beaa0dc2031c",
+      "quote": "Open a meeting chat in Teams. 2. Select Recap. 3. Select Custom summary. 4. Choose from existing templates or create a new one.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 35,
+      "where": "Risk assessment: Data exposure; Open questions",
+      "type": "absence",
+      "claim": "Microsoft has not documented where saved custom recap templates are stored.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Teams custom recap stored templates. Read Customize recap summaries, Data privacy and security for intelligent recap, and Manage intelligent recap; they describe saving templates or storing notes/documents, not template storage.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 36,
+      "where": "Risk assessment: Data exposure; Why it matters; rationale: risk",
+      "type": "absence",
+      "claim": "The sources describe no new data source for recap summary customization.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Teams custom recap templates new permissions data sources security storage. Read the roadmap, Copilot blog, Customize recap summaries and intelligent recap privacy page; none describes an additional data source for templates.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 37,
+      "where": "Risk assessment: Security & identity",
+      "type": "absence",
+      "claim": "The sources describe no new connection, permission or identity introduced by recap templates.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Teams custom recap templates new permissions data sources security storage. Read the roadmap, Copilot blog, Customize recap summaries and intelligent recap privacy page; no new connection, permission or identity is described for templates.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 38,
+      "where": "Risk assessment: Data exposure; rationale: risk",
+      "type": "behaviour",
+      "claim": "The AI-generated notes described by Learn are created from the meeting transcript.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/privacy/intelligent-recap",
+      "quote": "| AI-generated notes | Understand key points from the discussion | Meeting transcript |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 39,
+      "where": "Risk assessment: Data exposure; Open questions",
+      "type": "behaviour",
+      "claim": "Learn says AI-generated notes are stored in an Exchange folder in meeting participants' mailboxes.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/privacy/intelligent-recap",
+      "quote": "AI-generated notes are stored in an Exchange folder in the mailboxes of the meeting participants.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 40,
+      "where": "Why it matters; Risk assessment: Autonomy & actions",
+      "type": "behaviour",
+      "claim": "A user's custom prompt can shape what the recap summary includes and emphasises.",
+      "status": "supported",
+      "source": "https://support.microsoft.com/en-us/office/customize-recap-summaries-in-microsoft-teams-04c45d0b-a729-4013-8351-beaa0dc2031c",
+      "quote": "Customize recap summaries to decide exactly what your summaries include. Choose a ready-made template or create your own by giving AI clear instructions or sharing an example that worked well before.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 41,
+      "where": "Why it matters; Risk assessment: Change & support; Governance guidance: At rollout",
+      "type": "record",
+      "claim": "Users can each choose a different format for the same meeting's notes.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Users can now customize the AI-generated notes in meeting recap, instantly transforming meeting notes into the format that works best for each person.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 42,
+      "where": "Cost and licensing: Meter; rationale: cost",
+      "type": "absence",
+      "claim": "No template-specific meter or per-use charge is documented.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Teams customized recap pricing meter license; Teams recap custom summary templates additional charge pay per use meter. Read Teams release notes, Customize recap summaries, recap prerequisites and Copilot licence documentation; no template meter found.",
       "severity": null,
       "fix": null
     },
     {
       "n": 43,
-      "where": "controls[2].api; Governance controls table",
-      "type": "command",
-      "claim": "Set-MgUserLicense -UserId $userUPN -AddLicenses @{SkuId = \"<SkuId>\"} -RemoveLicenses @() assigns a product license to a user.",
+      "where": "Governance controls",
+      "type": "behaviour",
+      "claim": "Intelligent recap policy changes apply to newly created meetings.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/enterprise/assign-licenses-to-user-accounts-with-microsoft-365-powershell",
-      "quote": "To assign a license to a user, use the following command in PowerShell.\n\nSet-MgUserLicense -UserId $userUPN -AddLicenses @{SkuId = \"<SkuId>\"} -RemoveLicenses @()",
+      "source": "https://learn.microsoft.com/microsoftteams/manage-intelligent-recap-meetings",
+      "quote": "Changes to the intelligent recap policy apply to newly created meetings. ... Existing recaps from meetings with saved transcripts aren't affected by policy changes.",
       "severity": null,
       "fix": null
     },
     {
       "n": 44,
-      "where": "controls[3]; summary; Why it matters; Governance guidance; Governance controls; rationale: impact",
-      "type": "absence",
-      "claim": "No separate admin UI setting or PowerShell control for recap templates is documented as of December 2026.",
+      "where": "Scope: Prerequisites; Why it matters; rationales: risk and impact",
+      "type": "behaviour",
+      "claim": "Custom recap summaries require a transcribed meeting, distinct from the general intelligent recap exception.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: \"recap\" \"templates\" \"admin\" \"disable\"; \"Teams\" \"custom summary\" \"Set-CsTeamsMeetingPolicy\". Opened Manage intelligent recap; searched the cmdlet reference for template, summary and IntelligentRecap. No template-specific control found.",
+      "source": "https://support.microsoft.com/en-us/office/customize-recap-summaries-in-microsoft-teams-04c45d0b-a729-4013-8351-beaa0dc2031c",
+      "quote": "AI summaries are only available for meetings that were transcribed.",
       "severity": null,
       "fix": null
     },
     {
       "n": 45,
-      "where": "Scope: Prerequisites; Open questions",
-      "type": "absence",
-      "claim": "Whether recap templates apply to AI summaries generated without a saved transcript is undocumented.",
+      "where": "front matter: cost; rationale: cost",
+      "type": "consistency",
+      "claim": "The low cost rating treats the known cost as indirect work only despite the required Copilot add-on entitlement.",
       "status": "contradicted",
-      "source": "https://support.microsoft.com/en-us/office/customize-recap-summaries-in-microsoft-teams-04c45d0b-a729-4013-8351-beaa0dc2031c",
-      "quote": "AI summaries are only available for meetings that were transcribed.",
+      "source": "page",
+      "quote": "cost: \"low\"; licensing.model: \"add-on\"; \"customized recap summaries are available with a Microsoft Copilot license\". The assessment scale defines low as indirect cost only and medium as add-on licences for a subset of users.",
       "severity": "blocker",
-      "fix": "Replace 'whether templates apply to those summaries is not documented' with 'Microsoft's custom recap summary instructions require a transcribed meeting.' Remove the corresponding open question. Add https://support.microsoft.com/en-us/office/customize-recap-summaries-in-microsoft-teams-04c45d0b-a729-4013-8351-beaa0dc2031c to sources. Keep the separate general-intelligent-recap exception, clearly distinguished from templates."
+      "fix": "Set cost to \"medium\" and replace the cost rationale with: \"Medium. Customized recap summaries require a Microsoft Copilot licence; tenants that do not already license the intended users must budget for that entitlement, as well as communication and support time.\" Keep the statement that no template-specific meter is published."
     },
     {
       "n": 46,
-      "where": "Why it matters; Scope: Users; rationale: impact",
-      "type": "licensing",
-      "claim": "Users licensed for intelligent recap can choose templates wherever recap is available.",
-      "status": "contradicted",
-      "source": "https://support.microsoft.com/en-us/office/what-s-new-in-microsoft-teams-d7092a6d-c896-424c-b362-a472d5f105de",
-      "quote": "View meeting recaps in your desired format with customized recap summaries, available with a Microsoft Copilot license. Choose a ready-made summary template or create your own.",
-      "severity": "blocker",
-      "fix": "Replace the blanket availability sentence with: 'Users with Microsoft Copilot can choose customized recap summaries for transcribed meetings, subject to the applicable recap policy.' Use the same qualification in Scope: Users and the impact rationale. Cite the January 2026 entry at https://support.microsoft.com/en-us/office/what-s-new-in-microsoft-teams-d7092a6d-c896-424c-b362-a472d5f105de and the custom recap instructions at https://support.microsoft.com/en-us/office/customize-recap-summaries-in-microsoft-teams-04c45d0b-a729-4013-8351-beaa0dc2031c."
+      "where": "Open questions: saved custom templates",
+      "type": "applicability",
+      "claim": "The comparison with AI notes implies that AI notes in participants' mailboxes are covered by retention policies.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/privacy/intelligent-recap",
+      "quote": "All the features listed in the table follow the meeting recording retention policy.",
+      "severity": null,
+      "fix": null
     },
     {
       "n": 47,
-      "where": "rationale: risk",
-      "type": "consistency",
-      "claim": "The existing intelligent recap and transcription policies decide whether notes exist at all.",
-      "status": "contradicted",
-      "source": "https://learn.microsoft.com/microsoftteams/intelligent-recap-without-saving-transcripts#faq",
-      "quote": "Can I allow intelligent recap while keeping recording and transcription turned off?\nYes. First check the prerequisites, then configure the organizer's policy to prevent saved recordings and transcripts.",
-      "severity": "minor",
-      "fix": "Replace the risk rationale's final clause with: 'the intelligent recap policy governs recap availability, while custom recap summaries require a transcribed meeting.' This also agrees with the briefing's own exception for scheduled meetings without saved transcripts. Cite https://learn.microsoft.com/microsoftteams/manage-intelligent-recap-meetings and https://support.microsoft.com/en-us/office/customize-recap-summaries-in-microsoft-teams-04c45d0b-a729-4013-8351-beaa0dc2031c."
-    },
-    {
-      "n": 48,
-      "where": "front matter: products",
-      "type": "record",
-      "claim": "The roadmap associates this feature with Microsoft Teams and Microsoft Copilot (Microsoft 365).",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"products\": [\"Microsoft Teams\", \"Microsoft Copilot (Microsoft 365)\"]",
-      "severity": null,
-      "fix": null
+      "where": "Open questions: saved custom templates",
+      "type": "applicability",
+      "claim": "The comparison with AI notes implies that AI notes in participants' mailboxes have documented eDiscovery coverage.",
+      "status": "unsupported",
+      "source": null,
+      "quote": "Searched: AI-generated notes eDiscovery recap; Purview recap notes eDiscovery; intelligent recap notes eDiscovery Exchange. Read recap privacy and search excerpts: explicit support found for non-transcribed meeting Word summaries and Facilitator, not these mailbox-stored notes.",
+      "severity": "blocker",
+      "fix": "Replace the first Open questions bullet with: \"Where are saved custom templates stored, and what retention and eDiscovery support is available for them?\" This removes the unsupported comparison with mailbox-stored AI notes."
     }
   ],
   "precheck": {
-    "at": "2026-12-04T06:08:48.651Z",
+    "at": "2026-12-04T07:56:55.797Z",
     "summary": {
-      "links": 10,
-      "unreachable": 6,
+      "links": 11,
+      "unreachable": 0,
       "uiPaths": 3,
-      "uiPathsWithMissingWords": 2,
+      "uiPathsWithMissingWords": 0,
       "apiCalls": 3,
-      "apiCallsNotOnPage": 2,
+      "apiCallsNotOnPage": 0,
       "roadmapDrift": 0
     },
     "linkChecks": [
@@ -584,34 +571,39 @@
         "status": 200
       },
       {
+        "url": "https://support.microsoft.com/en-us/office/customize-recap-summaries-in-microsoft-teams-04c45d0b-a729-4013-8351-beaa0dc2031c",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://support.microsoft.com/en-us/office/what-s-new-in-microsoft-teams-d7092a6d-c896-424c-b362-a472d5f105de#january-2026",
+        "ok": true,
+        "status": 200
+      },
+      {
         "url": "https://learn.microsoft.com/microsoftteams/intelligent-recap-calls-meetings",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/microsoftteams/manage-intelligent-recap-meetings",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/microsoftteams/privacy/intelligent-recap",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmeetingpolicy",
-        "ok": false,
-        "status": 429
-      },
-      {
-        "url": "https://learn.microsoft.com/answers/a/12658977",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/microsoftteams/meeting-transcription-captions",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/microsoft-365/admin/manage/assign-licenses-to-users",
@@ -630,54 +622,45 @@
         "side": "ui",
         "governs": "Whether intelligent recap, including AI meeting notes, is available for meetings an organiser creates",
         "docs": "https://learn.microsoft.com/microsoftteams/manage-intelligent-recap-meetings",
-        "reachable": false,
+        "reachable": true,
         "segments": [
           "Meetings",
           "Meeting policies",
           "Copilot and other AI",
           "Intelligent recap"
         ],
-        "missing": [
-          "Meetings",
-          "Meeting policies",
-          "Copilot and other AI",
-          "Intelligent recap"
-        ]
+        "missing": []
       },
       {
         "index": 0,
         "side": "api",
         "governs": "Whether intelligent recap, including AI meeting notes, is available for meetings an organiser creates",
         "docs": "https://learn.microsoft.com/microsoftteams/manage-intelligent-recap-meetings",
-        "reachable": false,
+        "reachable": true,
         "token": "Set-CsTeamsMeetingPolicy",
-        "found": false
+        "found": true
       },
       {
         "index": 1,
         "side": "ui",
         "governs": "Whether users can transcribe meetings, which the full recap experience depends on",
         "docs": "https://learn.microsoft.com/microsoftteams/meeting-transcription-captions",
-        "reachable": false,
+        "reachable": true,
         "segments": [
           "Meetings",
           "Meeting policies",
           "Transcription"
         ],
-        "missing": [
-          "Meetings",
-          "Meeting policies",
-          "Transcription"
-        ]
+        "missing": []
       },
       {
         "index": 1,
         "side": "api",
         "governs": "Whether users can transcribe meetings, which the full recap experience depends on",
         "docs": "https://learn.microsoft.com/microsoftteams/meeting-transcription-captions",
-        "reachable": false,
+        "reachable": true,
         "token": "Set-CsTeamsMeetingPolicy",
-        "found": false
+        "found": true
       },
       {
         "index": 2,
@@ -705,5 +688,12 @@
     ],
     "roadmapDrift": []
   },
-  "history": []
+  "history": [
+    {
+      "date": "2026-12-04",
+      "status": "held",
+      "version": 1,
+      "model": "gpt-6.1-sol"
+    }
+  ]
 }

@@ -91,18 +91,20 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 81 statements confirmed"
   - date: "2026-12-03"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 81 statements not yet confirmed"
+  - date: "2026-12-04"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 2 of 80 statements contradicted, 0 unconfirmed; taken offline until corrected"
 version: 3
 verification:
-  status: "verified-with-gaps"
-  date: "2026-12-03"
+  status: "held"
+  date: "2026-12-04"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 81
-  confirmed: 80
+  claims: 80
+  confirmed: 78
   unconfirmed: 0
-  contradicted: 1
-  attempts: 0
+  contradicted: 2
+  attempts: 1
   hash: "fd2dd2ce36ec4fba4e025dde440962a7"
 ---
 
@@ -203,8 +205,10 @@ cost: Low. The only licence the sources name is Teams Rooms Pro, which the rooms
 impact: Medium. People who enrol and use Teams Rooms Pro rooms with supported cameras are named to remote attendees; other users and rooms are unaffected.
 -->
 
-<!-- verifier-findings (2026-12-03, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-04, held; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [contradicted, blocker] Why it matters / default: Voice and face enrollment is enabled for all users by default, without an Education-tenant qualification. | Found: Voice and face enrollment is disabled for all tenants with Education licenses. If your institution has questions about this or needs these features, contact Microsoft Support from the Microsoft 365 admin center. | Fix: After the sentence about enrollment being enabled by default, add: 'Voice and face enrolment is disabled for all tenants with Education licences; Microsoft directs institutions that need these features to Microsoft Support from the Microsoft 365 admin center.' The exception is stated at https://learn.microsoft.com/microsoftteams/rooms/voice-and-face-recognition. | Source: https://learn.microsoft.com/microsoftteams/rooms/voice-and-face-recognition
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [contradicted, minor] front matter: action / consistency: The action rating prepare remains appropriate on 3 December 2026. | Found: action: "prepare"; risk: "medium"; defaultState: "on". The notice gives rollout beginning late January 2027, and the briefing says the feature is enabled automatically when prerequisites are met. | Fix: Change action from prepare to act-now: as of 3 December 2026 the automatic rollout begins within about 60 days, risk is medium, and the briefing identifies recognition and enrolment controls to decide before rollout.
+- [contradicted, minor] front matter: action / consistency: The prepare action rating fits the briefing's verified facts on 4 December 2026. | Found: action: "prepare"; risk: "medium"; defaultState: "on". The notice gives rollout as beginning late January 2027, and the briefing says the feature is enabled automatically when prerequisites are met. | Fix: Change action from prepare to act-now: on 4 December 2026 the automatic rollout begins within about 60 days, risk is medium, and recognition and enrollment controls require a decision before rollout.
 -->

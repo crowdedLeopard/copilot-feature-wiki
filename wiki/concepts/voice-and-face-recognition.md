@@ -4,8 +4,8 @@ title: "Voice and face recognition: who can enrol a biometric profile, and which
 slug: "voice-and-face-recognition"
 summary: "Teams users can enrol voice and face profiles for identification in Teams Rooms, and voice profiles for speaker attribution in BYOD rooms. Administrators control enrolment routes and room recognition."
 created: "2026-11-30"
-updated: "2026-12-02"
-version: 3
+updated: "2026-12-04"
+version: 4
 tags: ["voice-and-face-recognition","teams","teams-rooms","byod-rooms","speaker-attribution","privacy","powershell","pro-management-portal","meeting-policy"]
 covers: []
 sources:
@@ -27,7 +27,7 @@ sources:
   - title: "Managing settings for Teams devices"
     url: "https://learn.microsoft.com/microsoftteams/rooms/pro-portal-settings"
     kind: "learn"
-related: ["microsoft-teams-express-voice-enrollment-in-microsoft-teams","microsoft-teams-express-face-enrollment","microsoft-teams-speaker-attribution-now-on-by-default-in-byod-rooms-with-enhanced-admin-co","microsoft-teams-simplified-device-settings-for-voice-and-face-recognition-on-teams-rooms-o","microsoft-teams-intelliframe-people-labels-in-teams-rooms-on-windows","meeting-policy","teams-premium","intelligent-recap"]
+related: ["microsoft-teams-express-voice-enrollment-in-microsoft-teams","microsoft-teams-express-face-enrollment","microsoft-teams-speaker-attribution-now-on-by-default-in-byod-rooms-with-enhanced-admin-co","microsoft-teams-intelliframe-people-labels-in-teams-rooms-on-windows","meeting-policy","teams-premium","intelligent-recap"]
 controls:
   - governs: "Whether users can actively enrol a voice profile in Recognition settings"
     scope: "user"
@@ -125,18 +125,22 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 96 statements confirmed"
   - date: "2026-12-04"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 94 statements contradicted, 0 unconfirmed; taken offline until corrected"
+  - date: "2026-12-04"
+    note: "Noted that voice and face enrolment is disabled for tenants with Education licences, and limited the enrolment-default statements to tenants without them."
+  - date: "2026-12-04"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 88 statements confirmed"
 verification:
-  status: "held"
+  status: "verified"
   date: "2026-12-04"
-  version: 3
+  version: 4
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 94
-  confirmed: 93
+  claims: 88
+  confirmed: 88
   unconfirmed: 0
-  contradicted: 1
-  attempts: 1
-  hash: "a45656dee378ecda6c8ee2893485c005"
+  contradicted: 0
+  attempts: 0
+  hash: "e946670c15dde7b7db4327edc61f4f1a"
 ---
 
 ## What it is
@@ -160,7 +164,7 @@ A separate configuration decides whether Teams Rooms use the profiles. Teams Roo
 
 ## Why it matters
 
-The mechanism collects biometric data, and its two halves start from opposite defaults. Microsoft documents `EnrollVoice`, `EnrollFace` and `PassiveVoiceEnrollment` as enabled by default, so every user may build a profile unless the Teams AI policy says otherwise; `SpeakerAttributionForBYOD` is also enabled by default. `PassiveVoiceEnrollment` is normally Enabled by default; at launch Microsoft copied a previously Disabled `EnrollVoice` state to `PassiveVoiceEnrollment`. On Teams Rooms devices, **Voice Recognition** and **Face Recognition** are off by default. An organisation that has made no decision has therefore already allowed collection, and room recognition follows once a device setting is turned on. Where a privacy notice, works council or biometric-data rule needs a decision before collection, the Teams AI policy is where it is enforced.
+The mechanism collects biometric data, and its two halves start from opposite defaults. Microsoft documents `EnrollVoice`, `EnrollFace` and `PassiveVoiceEnrollment` as enabled by default, so users in tenants without Education licences may build a profile unless the Teams AI policy says otherwise; `SpeakerAttributionForBYOD` is also enabled by default. `PassiveVoiceEnrollment` is normally Enabled by default; at launch Microsoft copied a previously Disabled `EnrollVoice` state to `PassiveVoiceEnrollment`. Voice and face enrolment is disabled for all tenants with Education licences; institutions needing these features should contact Microsoft Support from the Microsoft 365 admin center. On Teams Rooms devices, **Voice Recognition** and **Face Recognition** are off by default. An organisation without Education licences that has made no decision has therefore already allowed collection, and room recognition follows once a device setting is turned on. Where a privacy notice, works council or biometric-data rule needs a decision before collection, the Teams AI policy is where it is enforced.
 
 The benefit is attribution. Without speaker recognition, Microsoft notes that audio and video from people in the room are attributed to the room itself, which weakens transcripts, [intelligent recap](/concepts/intelligent-recap/) and Copilot answers about who said what. Turning enrolment off is a trade between that attribution and biometric collection.
 
@@ -226,9 +230,3 @@ The Teams admin center shows each user's voice and face enrolment status and let
 - What is the Teams admin center path for enrolment status and profile deletion, and is there a PowerShell or Graph equivalent?
 - Which audit events, if any, record enrolment, unenrolment or an administrator deleting a profile?
 - When will meeting policy-based room recognition be retired?
-
-<!-- verifier-findings (2026-12-04, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] Why it matters: enrolment defaults and the organisation that has made no decision / default: Every user may build a profile unless the Teams AI policy prevents it, so any organisation that has made no decision has already allowed collection. | Found: Voice and face enrollment is disabled for all tenants with Education licenses. If your institution has questions about this or needs these features, contact Microsoft Support from the Microsoft 365 admin center. | Fix: After the enrolment-default discussion, add: "Voice and face enrolment is disabled for all tenants with Education licenses; institutions needing these features should contact Microsoft Support from the Microsoft 365 admin center." Replace "so every user may build a profile unless the Teams AI policy says otherwise" with "so users in tenants without Education licenses may build a profile unless the Teams AI policy says otherwise". Change "An organisation that has made no decision" to "An organisation without Education licenses that has made no decision". Source: https://learn.microsoft.com/microsoftteams/rooms/voice-and-face-recognition#step-2-manage-enrollment-settings. | Source: https://learn.microsoft.com/microsoftteams/rooms/voice-and-face-recognition
--->

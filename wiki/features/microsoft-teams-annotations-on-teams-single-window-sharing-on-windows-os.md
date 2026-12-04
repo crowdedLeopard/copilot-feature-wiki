@@ -86,7 +86,7 @@ controls:
     note: "The general annotation settings above apply; no separate control for this case is documented at the time of writing (December 2026)."
 confidence: "medium"
 created: "2026-12-01"
-updated: "2026-12-01"
+updated: "2026-12-04"
 roadmapModified: "2026-04-21T23:00:01"
 changes:
   - date: "2026-12-01"
@@ -95,19 +95,23 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 38 statements not yet confirmed"
   - date: "2026-12-04"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 38 statements contradicted, 1 unconfirmed; taken offline until corrected"
-version: 1
+  - date: "2026-12-04"
+    note: "Corrected the Scope users bullet to tie access to the Collaborative annotations and Whiteboard settings, and removed an unsupported statement about sign-in and identity."
+  - date: "2026-12-04"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 38 statements confirmed"
+version: 2
 verification:
-  status: "held"
+  status: "verified"
   date: "2026-12-04"
-  version: 1
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
   claims: 38
-  confirmed: 36
-  unconfirmed: 1
-  contradicted: 1
-  attempts: 1
-  hash: "b08f72f8790f02510388da79b3e06067"
+  confirmed: 38
+  unconfirmed: 0
+  contradicted: 0
+  attempts: 0
+  hash: "a35a45a8d9395362218c8bb084cd0063"
 ---
 
 ## What's changing
@@ -130,7 +134,7 @@ No admin action is needed for the capability to appear where meeting policy alre
 - Sharing one window rather than the desktop narrows what participants see; annotations are drawn over content the presenter already shows. Where annotation output is kept is not described on the content-sharing page (see Open questions).
 
 **Security & identity**
-- No change to sign-in or identity. Who can annotate is decided per user by the **Collaborative annotations** meeting policy setting, which needs **Whiteboard** on as well.
+- Who can annotate is decided per user by the **Collaborative annotations** meeting policy setting, which needs **Whiteboard** on as well.
 
 **Autonomy & actions**
 - No change: the feature takes no action on its own; a presenter starts it in a meeting.
@@ -146,7 +150,7 @@ No admin action is needed for the capability to appear where meeting policy alre
 
 ## Scope
 
-- **Users:** presenters using Teams on Windows desktop who share a single application window, and the participants in their meetings, subject to the meeting policy assigned to each user.
+- **Users:** presenters using Teams on Windows desktop who share a single application window, and the participants in their meetings, subject to the Collaborative annotations and Whiteboard meeting policy settings.
 - **Platforms:** Desktop, as the roadmap record lists; the roadmap title names Windows OS.
 - **Clouds:** Worldwide (Standard Multi-Tenant), as the roadmap record lists.
 - **Rollout:** General Availability and Targeted Release, status Launched, target March CY2026.
@@ -193,11 +197,4 @@ All three settings are per-user meeting policy settings, edited in the Teams adm
 risk: Low. Annotation is drawn over a window the presenter already chose to show, and the per-user Collaborative annotations and Whiteboard meeting policy settings decide who can use it.
 cost: Low. Screen sharing is part of the Teams Business and Enterprise plans in the Teams service description and no separate charge is published; the cost is admin time and presenter communication.
 impact: Low. Only Windows desktop presenters who share a single window and choose to turn on annotation, and the participants in those meetings, notice the change.
--->
-
-<!-- verifier-findings (2026-12-04, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, major] Risk assessment: Security & identity / behaviour: There is no change to sign-in or identity. | Found: Searched: "Teams" "annotations" "sign-in". Read roadmap, content-sharing policies, Teams service description and sign-in search excerpts; none states that this change leaves sign-in and identity unchanged. | Fix: Remove 'No change to sign-in or identity.' Retain the following sentence about Collaborative annotations and Whiteboard.
-- [contradicted, blocker] Scope: Users / applicability: Presenters and participants are subject to the meeting policy assigned to each user. | Found: The **Whiteboard** setting for Teams meetings is a per-user setting. This setting controls whether a user can share the Whiteboard in a meeting. External participants, including anonymous, guest, and external access users, inherit the meeting organizer's policy. | Fix: Replace the Users bullet with: 'Presenters using Teams on Windows desktop who share a single application window, and the participants in their meetings, subject to the Collaborative annotations and Whiteboard meeting policy settings.' This removes the incorrect universal assignment claim without asserting undocumented annotation-specific inheritance. | Source: https://learn.microsoft.com/microsoftteams/meeting-policies-content-sharing
 -->

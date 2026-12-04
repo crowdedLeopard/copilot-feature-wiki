@@ -83,7 +83,7 @@ controls:
       kind: "powershell"
       call: "Set-CsTeamsAIPolicy -Identity Global -EnrollVoice Enabled"
       docs: "https://learn.microsoft.com/microsoftteams/rooms/voice-and-face-recognition"
-    note: "Teams AI policy; enabled by default for all users. PassiveVoiceEnrollment governs express enrolment from meetings. Managed only through PowerShell."
+    note: "Teams AI policy; enabled by default, except enrolment is disabled for all tenants with Education licences. PassiveVoiceEnrollment governs express enrolment from meetings. Managed only through PowerShell."
   - governs: "Whether meetings can be transcribed, which voice identification depends on"
     scope: "user"
     ui:
@@ -97,7 +97,7 @@ controls:
     note: "Existing control. If transcription isn't enabled in the meeting policy, voice identification does not occur."
 confidence: "high"
 created: "2026-11-27"
-updated: "2026-11-28"
+updated: "2026-12-04"
 roadmapModified: "2026-10-19T23:15:15"
 changes:
   - date: "2026-11-27"
@@ -116,19 +116,23 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 66 statements not yet confirmed"
   - date: "2026-12-04"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 66 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 3
+  - date: "2026-12-04"
+    note: "Corrected: the voice and face enrolment default now notes that enrolment is disabled for all tenants with Education licences."
+  - date: "2026-12-04"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 73 statements confirmed"
+version: 4
 verification:
-  status: "held"
+  status: "verified"
   date: "2026-12-04"
-  version: 3
+  version: 4
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 66
-  confirmed: 65
+  claims: 73
+  confirmed: 73
   unconfirmed: 0
-  contradicted: 1
-  attempts: 1
-  hash: "bbab695aeafb7b902001351e5790b4cb"
+  contradicted: 0
+  attempts: 0
+  hash: "f324691dc76cad868ccbdb93a7c1d1eb"
 ---
 
 ## What's changing
@@ -145,7 +149,7 @@ The roadmap item is **Launched** (General Availability), with a target of Octobe
 
 Voice recognition uses biometric profiles, so whether a given room uses them is a privacy decision. The release notes say the new settings replace PowerShell-based configuration with clearer visibility of recognition status across rooms. Moving it to a per-device setting that the Pro Management portal shows for every room makes it easier to see and to keep consistent.
 
-If nobody acts, rooms configured through device settings keep Voice Recognition off. How a room already set up through the meeting policy behaves once **Configure with device settings** is turned on is not described, so treat the switch-over as a change to test on a few rooms first. Note that user enrolment is a separate control: the Teams AI policy enables voice and face enrolment for all users by default.
+If nobody acts, rooms configured through device settings keep Voice Recognition off. How a room already set up through the meeting policy behaves once **Configure with device settings** is turned on is not described, so treat the switch-over as a change to test on a few rooms first. Note that user enrolment is a separate control: voice and face enrolment is enabled by default, except that enrolment is disabled for all tenants with Education licences. Institutions needing these features should contact Microsoft Support from the Microsoft 365 admin center ([Overview and configuration of voice and face enrollment](https://learn.microsoft.com/microsoftteams/rooms/voice-and-face-recognition)).
 
 ## Risk assessment
 
@@ -203,7 +207,7 @@ If nobody acts, rooms configured through device settings keep Voice Recognition 
 <tr><td data-label="Control"><strong>Whether a Teams Rooms on Android device identifies enrolled people by voice</strong><br><small class="controls__note">Then set Voice Recognition (Off by default). Per device; needs Room Management modify permission and a Teams Rooms Pro licence. Face recognition is not supported on Android.</small></td><td data-label="Admin UI"><strong>Teams Rooms Pro Management portal</strong><br>Rooms › room › Settings › Recognition › Configure with device settings › Voice Recognition <a href="https://learn.microsoft.com/microsoftteams/rooms/teams-rooms-people-recognition" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
 <tr><td data-label="Control"><strong>Voice recognition set locally on the room console</strong><br><small class="controls__note">Changes made on the device sync back to the Pro Management portal.</small></td><td data-label="Admin UI"><strong>Teams Rooms console</strong><br>Settings › Recognition › Configure with device settings (Recommended) › Voice recognition <a href="https://learn.microsoft.com/microsoftteams/rooms/teams-rooms-people-recognition" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
 <tr><td data-label="Control"><strong>Voice-based identification in rooms through the meeting policy (route to be retired)</strong><br><small>User</small><br><small class="controls__note">Values Off, Attribute or Distinguish. Microsoft recommends device settings because this route will be retired in the future.</small></td><td data-label="Admin UI"><em class="controls__gap">Not yet documented</em></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-CsTeamsMeetingPolicy -Identity &lt;policy name&gt; -roomAttributeUserOverride Attribute</code> <a href="https://learn.microsoft.com/microsoftteams/rooms/teams-rooms-people-recognition" rel="noopener" class="controls__docs">Learn</a></td></tr>
-<tr><td data-label="Control"><strong>Whether users may enrol a voice profile that rooms can recognise</strong><br><small>User</small><br><small class="controls__note">Teams AI policy; enabled by default for all users. PassiveVoiceEnrollment governs express enrolment from meetings. Managed only through PowerShell.</small></td><td data-label="Admin UI"><em class="controls__gap">Not yet documented</em></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-CsTeamsAIPolicy -Identity Global -EnrollVoice Enabled</code> <a href="https://learn.microsoft.com/microsoftteams/rooms/voice-and-face-recognition" rel="noopener" class="controls__docs">Learn</a></td></tr>
+<tr><td data-label="Control"><strong>Whether users may enrol a voice profile that rooms can recognise</strong><br><small>User</small><br><small class="controls__note">Teams AI policy; enabled by default, except enrolment is disabled for all tenants with Education licences. PassiveVoiceEnrollment governs express enrolment from meetings. Managed only through PowerShell.</small></td><td data-label="Admin UI"><em class="controls__gap">Not yet documented</em></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-CsTeamsAIPolicy -Identity Global -EnrollVoice Enabled</code> <a href="https://learn.microsoft.com/microsoftteams/rooms/voice-and-face-recognition" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Whether meetings can be transcribed, which voice identification depends on</strong><br><small>User</small><br><small class="controls__note">Existing control. If transcription isn't enabled in the meeting policy, voice identification does not occur.</small></td><td data-label="Admin UI"><strong>Teams admin center</strong><br>Meetings › Meeting policies › policy › Transcription <a href="https://learn.microsoft.com/microsoftteams/meeting-transcription-captions" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-CsTeamsMeetingPolicy -Identity &lt;policy name&gt; -AllowTranscription $true</code> <a href="https://learn.microsoft.com/microsoftteams/meeting-transcription-captions" rel="noopener" class="controls__docs">Learn</a></td></tr>
 </tbody>
 </table>
@@ -225,12 +229,4 @@ Microsoft Learn documents no PowerShell or API for the Pro Management portal's R
 risk: Low. The new Voice Recognition device setting is Off by default; Microsoft still documents the existing meeting policy configuration route.
 cost: Low. Recognition is exclusive to rooms with a Teams Rooms Pro licence; beyond that licence, the cost of this change is admin time to move rooms from the meeting policy to device settings.
 impact: Low. Room administrators see the new settings; enrolled meeting participants can notice speaker attribution in rooms configured for recognition.
--->
-
-<!-- verifier-findings (2026-12-04, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] controls[3].note; Why it matters: final sentence; Governance controls table / default: Voice and face enrollment is enabled by default for all users without a tenant-license qualification. | Found: Voice and face enrollment is disabled for all tenants with Education licenses. If your institution has questions about this or needs these features, contact Microsoft Support from the Microsoft 365 admin center. | Fix: Qualify the default in controls[3].note, its rendered table row, and Why it matters: 'Voice and face enrollment is enabled by default, except that enrollment is disabled for all tenants with Education licenses. Institutions needing these features should contact Microsoft Support from the Microsoft 365 admin center.' Retain the existing enrollment-overview citation. | Source: https://learn.microsoft.com/microsoftteams/rooms/voice-and-face-recognition
-These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[3].note; Governance guidance: Before rollout; Governance controls table / behaviour: PassiveVoiceEnrollment governs express voice enrollment from meeting audio. | Found: This setting is typically enabled by default; however any organization that previously had EnrollVoice set to disabled will see a one-time manual state duplication so that both EnrollVoice and PassiveVoiceEnrollment will have the same state when launching this new functionality. | Fix: After the enrollment-default statement in Why it matters, add: 'The Set-CsTeamsAIPolicy reference also qualifies the express-enrollment default: organizations that previously disabled EnrollVoice received the same initial state for PassiveVoiceEnrollment.' Cite https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsaipolicy and add it to sources. | Source: https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsaipolicy
 -->

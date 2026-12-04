@@ -14,7 +14,7 @@ previewDate: null
 risk: "low"
 cost: "low"
 impact: "low"
-defaultState: "unknown"
+defaultState: "on"
 action: "none"
 licensing:
   model: "included"
@@ -25,6 +25,9 @@ sources:
   - title: "Microsoft 365 Roadmap 486838"
     url: "https://www.microsoft.com/microsoft-365/roadmap?id=486838"
     kind: "roadmap"
+  - title: "Release notes for Outlook for Windows (new)"
+    url: "https://learn.microsoft.com/officeupdates/release-notes-outlook-new"
+    kind: "learn"
   - title: "Keyboard shortcuts for Outlook"
     url: "https://support.microsoft.com/office/keyboard-shortcuts-for-outlook-3cdeb221-7ae5-4c1d-8c1d-9e63216c1efd"
     kind: "docs"
@@ -44,8 +47,8 @@ controls:
     scope: "tenant"
     ui: null
     api: null
-    note: "No admin setting is documented at the time of writing (December 2026). The CalendarEnabled mailbox policy parameter enables or disables the whole calendar, not this behaviour."
-confidence: "low"
+    note: "Not documented at the time of writing (December 2026). The CalendarEnabled parameter is functional only in on-premises Exchange and enables or disables the whole Outlook Web App calendar; it is not a switch for this keyboard behaviour."
+confidence: "medium"
 created: "2026-12-04"
 updated: "2026-12-04"
 roadmapModified: "2026-12-02T23:58:27"
@@ -54,26 +57,30 @@ changes:
     note: "New briefing: arrow-key navigation in the calendar Month view, launched according to the roadmap, with no admin control documented."
   - date: "2026-12-04"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 2 of 31 statements contradicted, 1 unconfirmed; taken offline until corrected"
-version: 1
+  - date: "2026-12-04"
+    note: "Corrected: Microsoft's January 9, 2026 release notes document Month view arrow-key navigation and automatic rollout, so the default is now on; narrowed the help desk and CalendarEnabled statements."
+  - date: "2026-12-04"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 35 statements not yet confirmed"
+version: 2
 verification:
-  status: "held"
+  status: "verified-with-gaps"
   date: "2026-12-04"
-  version: 1
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 31
-  confirmed: 28
-  unconfirmed: 1
-  contradicted: 2
-  attempts: 1
-  hash: "273b93b38726362f3f28d1a2f0590e61"
+  claims: 35
+  confirmed: 35
+  unconfirmed: 0
+  contradicted: 0
+  attempts: 0
+  hash: "9b8d4c8826a73896c681355b6f945a02"
 ---
 
 ## What's changing
 
 Outlook's calendar gets arrow-key movement in Month view. The roadmap item states: "When focused on the calendar grid, you will be able to navigate the time slots on the calendar via left/right/up/down arrow keys in month view."
 
-Microsoft's documentation does not describe this feature yet, so the roadmap is the only description of how it behaves. Microsoft's "Keyboard shortcuts for Outlook" page does not yet list arrow-key movement inside the Month view grid for new Outlook or Outlook on the web (December 2026). For moving around the calendar it lists Tab to move to the next event or area in the current view, and Alt+PageUp and Alt+PageDown to change month in Month view. Microsoft has not stated whether arrow-key movement is available to everyone on arrival or whether anyone has to turn it on.
+Microsoft's January 9, 2026 release notes for new Outlook for Windows document arrow-key navigation around the calendar Month view surface. Microsoft's "Keyboard shortcuts for Outlook" page does not yet list arrow-key movement inside the Month view grid for new Outlook or Outlook on the web (December 2026). For moving around the calendar it lists Tab to move to the next event or area in the current view, and Alt+PageUp and Alt+PageDown to change month in Month view. Microsoft's January 9, 2026 release notes for new Outlook for Windows list Month view arrow-key navigation and state that features in these notes roll out to all versions automatically.
 
 The roadmap item is marked Launched, General Availability, with a target of September CY2025, for Worldwide (Standard Multi-Tenant). The title names new Outlook for Windows and Outlook on the web, but the record's platform list shows only Web. No Message center post was supplied for this item.
 
@@ -81,7 +88,7 @@ The roadmap item is marked Launched, General Availability, with a target of Sept
 
 This matters most to people who use the keyboard instead of a mouse, including many users of assistive technology. Moving between time slots with the arrow keys, as the roadmap describes, makes Month view easier to use without a pointer. The roadmap describes no change to data, identity or spend.
 
-Microsoft has not stated what happens on arrival. The record shows the feature as launched, so confirm with a pilot account whether it is already available before announcing it. The practical work falls to whoever owns accessibility guidance and help desk scripts: the published shortcut list does not yet mention the arrow keys in Month view, so internal guidance copied from it will be incomplete.
+Microsoft's January 9, 2026 release notes for new Outlook for Windows list Month view arrow-key navigation and state that features in these notes roll out to all versions automatically. The record shows the feature as launched, so confirm with a pilot account whether it is already available before announcing it. The practical work falls to whoever owns accessibility guidance and help desk scripts: the published shortcut list does not yet mention the arrow keys in Month view, so internal guidance copied from it will be incomplete.
 
 ## Risk assessment
 
@@ -95,7 +102,7 @@ Microsoft has not stated what happens on arrival. The record shows the feature a
 - No change: the roadmap describes navigation between time slots, and nothing that the feature creates, sends or changes on its own.
 
 **Change & support**
-- Microsoft documents no admin setting to switch the behaviour off (see the controls table), so the help desk can explain it but not change it for a user.
+- Microsoft documents no admin setting to switch the behaviour off (see the controls table).
 - The record lists only Web as the platform, but its title names new Outlook for Windows too. Check both clients before telling Windows users that the arrow keys work.
 
 ## Cost and licensing
@@ -119,7 +126,7 @@ Microsoft has not stated what happens on arrival. The record shows the feature a
 
 ### Before rollout
 - Tell accessibility champions and keyboard users that, according to the roadmap, they can move around the Month view grid with the arrow keys once focus is on the calendar.
-- Add the arrow-key behaviour to any internal shortcut list copied from Microsoft's "Keyboard shortcuts for Outlook" page, labelled as the roadmap's description until that page lists it.
+- Add the arrow-key behaviour to any internal shortcut list copied from Microsoft's "Keyboard shortcuts for Outlook" page, citing Microsoft's release notes.
 
 ### At rollout
 - Test arrow-key movement in Month view with a pilot account in Outlook on the web and in new Outlook for Windows, because the record lists only Web as a platform.
@@ -136,15 +143,14 @@ Microsoft has not stated what happens on arrival. The record shows the feature a
 <table class="controls">
 <thead><tr><th>Control</th><th>Admin UI</th><th>API and automation</th></tr></thead>
 <tbody>
-<tr><td data-label="Control"><strong>Admin switch to turn arrow-key navigation in the calendar Month view on or off</strong><br><small>Tenant</small><br><small class="controls__note">No admin setting is documented at the time of writing (December 2026). The CalendarEnabled mailbox policy parameter enables or disables the whole calendar, not this behaviour.</small></td><td data-label="Admin UI"><em class="controls__gap">Not yet documented</em></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
+<tr><td data-label="Control"><strong>Admin switch to turn arrow-key navigation in the calendar Month view on or off</strong><br><small>Tenant</small><br><small class="controls__note">Not documented at the time of writing (December 2026). The CalendarEnabled parameter is functional only in on-premises Exchange and enables or disables the whole Outlook Web App calendar; it is not a switch for this keyboard behaviour.</small></td><td data-label="Admin UI"><em class="controls__gap">Not yet documented</em></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
 </tbody>
 </table>
 
-Microsoft documents no tenant, mailbox policy or Cloud Policy setting for this keyboard behaviour at the time of writing (December 2026). The Outlook on the web mailbox policy (Set-OwaMailboxPolicy) has a CalendarEnabled parameter that enables or disables the calendar as a whole; it is not a control over this feature. Users of Outlook.com and the new Outlook on the web can choose a keyboard shortcut set, or turn shortcuts off, in their own settings. Microsoft has not said whether that choice affects arrow-key movement in Month view.
+Microsoft documents no tenant, mailbox policy or Cloud Policy setting for this keyboard behaviour at the time of writing (December 2026). The CalendarEnabled parameter of Set-OwaMailboxPolicy is functional only in on-premises Exchange and enables or disables the whole Outlook Web App calendar; it is not a switch for this keyboard behaviour. Users of Outlook.com and the new Outlook on the web can choose a keyboard shortcut set, or turn shortcuts off, in their own settings. Microsoft has not said whether that choice affects arrow-key movement in Month view.
 
 ## Open questions
 
-- Does arrow-key movement in Month view also apply in new Outlook for Windows, when the record's platform list shows only Web? Watch the roadmap item and the "Keyboard shortcuts for Outlook" page.
 - Does turning off keyboard shortcuts under Settings > General > Accessibility in Outlook on the web also turn off arrow-key movement in the Month view grid? Watch the "Keyboard shortcuts for Outlook" page.
 - Will the same arrow-key movement come to Day, Week and Work week views, or to classic Outlook? Watch the Microsoft 365 Roadmap.
 - Will Microsoft add the Month view arrow keys, and any modifier keys used with them, to the "Keyboard shortcuts for Outlook" page?
@@ -155,12 +161,8 @@ cost: Low. Microsoft publishes no separate licence or meter for this feature. It
 impact: Low. Only people who move around the calendar with the keyboard in Month view will notice, chiefly users who rely on the keyboard for accessibility.
 -->
 
-<!-- verifier-findings (2026-12-04, held; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-04, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] What's changing; Governance guidance: Before rollout; Open questions / absence: Microsoft has not documented this feature, leaving the roadmap as the only description and Windows applicability unresolved. | Found: Use arrow keys to navigate around the calendar month view surface. Use Shift + Arrow to select multiple days and create multi-day events. | Fix: Replace the documentation-gap sentence with 'Microsoft's January 9, 2026 release notes for new Outlook for Windows document arrow-key navigation around the calendar Month view surface.' Cite https://learn.microsoft.com/officeupdates/release-notes-outlook-new. Remove the first Open questions bullet questioning Windows applicability and replace 'labelled as the roadmap's description until that page lists it' with 'citing Microsoft's release notes' in Before rollout. Retain the record's Web-only platform list as a separately attributed record fact. | Source: https://learn.microsoft.com/officeupdates/release-notes-outlook-new
-- [contradicted, blocker] front matter: defaultState; What's changing; Why it matters / default: The default state is unknown because Microsoft has not stated how the feature arrives. | Found: Features in these notes roll out to all versions automatically. | Fix: Set defaultState to 'on'. Replace the two statements that Microsoft has not stated what happens on arrival with 'Microsoft's January 9, 2026 release notes for new Outlook for Windows list Month view arrow-key navigation and state that features in these notes roll out to all versions automatically.' Cite https://learn.microsoft.com/officeupdates/release-notes-outlook-new. | Source: https://learn.microsoft.com/officeupdates/release-notes-outlook-new
-- [unsupported, blocker] Risk assessment: Change & support / applicability: The help desk cannot change this behaviour for a user. | Found: Searched: Outlook keyboard navigation policy calendar; new Outlook month view keyboard shortcuts turn off. Policy Management and Exchange references show no feature switch; the shortcuts page documents a user setting but does not establish its effect here. | Fix: Remove ', so the help desk can explain it but not change it for a user'. Retain only 'Microsoft documents no admin setting to switch the behaviour off (see the controls table).' An undocumented control does not establish impossibility.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[0].note; Governance controls / command: Set-OwaMailboxPolicy's CalendarEnabled parameter enables or disables the whole calendar, not just this keyboard behaviour. | Found: This parameter is functional only in on-premises Exchange. The CalendarEnabled parameter specifies whether to enable or disable the calendar in Outlook Web App. | Fix: In the control note and Governance controls, replace the CalendarEnabled explanation with 'The CalendarEnabled parameter is functional only in on-premises Exchange and enables or disables the whole Outlook Web App calendar; it is not a switch for this keyboard behaviour.' The omission does not change the stated conclusion that it is not this feature's control. | Source: https://learn.microsoft.com/powershell/module/exchangepowershell/set-owamailboxpolicy
+- [supported, minor] Open questions: first bullet / admin-path: The user's keyboard-shortcut setting is under Outlook on the web Settings > General > Accessibility. | Found: In Outlook.com and the new Outlook on the web, select Settings > General > Accessibility. Under Keyboard shortcuts, select the option you want, and then select Save. | Fix: In the first Open questions bullet, replace 'Settings > General > Accessibility' with 'Settings > General > Accessibility > Keyboard shortcuts'. The printed path reaches the correct page but omits the setting's heading. | Source: https://support.microsoft.com/office/keyboard-shortcuts-for-outlook-3cdeb221-7ae5-4c1d-8c1d-9e63216c1efd
 -->

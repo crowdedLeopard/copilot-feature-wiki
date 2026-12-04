@@ -1,0 +1,747 @@
+{
+  "slug": "microsoft-teams-video-recap-in-teams",
+  "roadmapId": 558540,
+  "title": "Microsoft Teams: video recap of recorded meetings in intelligent meeting recap",
+  "status": "held",
+  "date": "2026-12-04",
+  "version": 1,
+  "model": "gpt-6.1-sol",
+  "engine": "copilot",
+  "attempts": 1,
+  "standard": "8d9ea11d6387",
+  "writerStandard": "09a7e0bf2292",
+  "verifierVerdict": "hold",
+  "notes": [],
+  "hold": {
+    "reason": "failed",
+    "since": "2026-12-04",
+    "reasons": [
+      "1 blocking finding (claim 42)"
+    ]
+  },
+  "counts": {
+    "claims": 50,
+    "confirmed": 49,
+    "unconfirmed": 0,
+    "contradicted": 1,
+    "blocker": 1,
+    "major": 0,
+    "minor": 2
+  },
+  "summary": "The recording-policy description incorrectly promises that disabling recording stops all recording for the policy's users. Microsoft explicitly documents an exception for external participants subject to compliance recording; the briefing must narrow that assurance. The intelligent recap command is documented, but its reference also carries a conflicting rollout warning that should be disclosed.",
+  "claims": [
+    {
+      "n": 1,
+      "where": "front matter: status; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap item is Launched.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"status\": \"Launched\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 2,
+      "where": "front matter: targetDate; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap target is April CY2026.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"targetDate\": \"April CY2026\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 3,
+      "where": "front matter: releasePhase; What's changing; Scope",
+      "type": "record",
+      "claim": "The release phases are General Availability and Targeted Release.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"releasePhase\": [\"General Availability\", \"Targeted Release\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 4,
+      "where": "front matter: clouds; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap lists Worldwide (Standard Multi-Tenant).",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 5,
+      "where": "front matter: platforms; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap platforms are Desktop, Mac and Web.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"platforms\": [\"Desktop\", \"Mac\", \"Web\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 6,
+      "where": "front matter: products",
+      "type": "record",
+      "claim": "The item covers Microsoft Teams and Microsoft Copilot (Microsoft 365).",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"products\": [\"Microsoft Teams\", \"Microsoft Copilot (Microsoft 365)\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 7,
+      "where": "summary; What's changing; Risk assessment; rationale: risk",
+      "type": "behaviour",
+      "claim": "Video recap combines AI-generated narrated summaries with short recording clips highlighting key moments, takeaways, decisions and discussion points.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/intelligent-recap-calls-meetings",
+      "quote": "Video recap creates narrated highlights from recorded and transcribed meetings. This feature combines AI-generated summaries with short video clips from the recording, highlighting important moments while preserving the meeting's overall tone and flow.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 8,
+      "where": "summary; What's changing; Risk assessment; Scope; controls[2].note; rationale: impact",
+      "type": "behaviour",
+      "claim": "Video recap requires a meeting that was recorded and transcribed.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/intelligent-recap-calls-meetings",
+      "quote": "Video recap creates narrated highlights from recorded and transcribed meetings.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 9,
+      "where": "What's changing",
+      "type": "admin-path",
+      "claim": "Users access intelligent meeting recap features through the Recap tab in Teams calendar and chat.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/intelligent-recap-calls-meetings",
+      "quote": "After the meeting or event ends, your users can access the following AI powered features for their meetings through the Recap tab in the Teams calendar and chat:",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 10,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "Video recap sits alongside AI notes, recommended tasks, speaker and chapter markers, and audio recap.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/intelligent-recap-calls-meetings",
+      "quote": "AI meeting notes; AI recommended tasks; Speaker timeline markers show who spoke during the meeting; Meeting chapters divide the meeting into chapters; Audio recap provides a podcast-like summary of the selected meeting's content",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 11,
+      "where": "What's changing; Risk assessment; Scope; Governance guidance; rationale: impact",
+      "type": "behaviour",
+      "claim": "A meeting must be at least 10 minutes long for video recap.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/intelligent-recap-calls-meetings",
+      "quote": "The meeting must be at least 10 minutes long.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 12,
+      "where": "What's changing; Risk assessment; Scope; controls[1].note",
+      "type": "behaviour",
+      "claim": "Transcribed but unrecorded meetings can generate recap insights but not video highlights.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/intelligent-recap-calls-meetings",
+      "quote": "Video recap isn't available for meetings that are transcribed but not recorded. Meetings with only transcription can generate recap insights but don't support video highlights.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 13,
+      "where": "What's changing; Why it matters; Risk assessment; Governance guidance; rationales",
+      "type": "behaviour",
+      "claim": "Video recap data is stored as part of the original recording file in OneDrive or SharePoint.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/intelligent-recap-calls-meetings",
+      "quote": "Video recap data is stored as part of the original Teams meeting recording file in OneDrive or SharePoint.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 14,
+      "where": "What's changing; Cost and licensing; rationale: cost",
+      "type": "cost",
+      "claim": "Each highlight adds a small amount of data consisting of a short clip and its transcript.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/intelligent-recap-calls-meetings",
+      "quote": "Each highlight adds a small amount of data (short clip and associated transcript), with up to 100 highlights allowed per recording.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 15,
+      "where": "What's changing; Cost and licensing",
+      "type": "behaviour",
+      "claim": "Up to 100 highlights are allowed per recording.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/intelligent-recap-calls-meetings",
+      "quote": "with up to 100 highlights allowed per recording.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 16,
+      "where": "What's changing; Scope",
+      "type": "availability",
+      "claim": "Learn says users can view video recaps on Teams desktop and mobile clients.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/intelligent-recap-calls-meetings",
+      "quote": "Users can view video recaps for recorded and transcribed meetings on Teams desktop and mobile clients.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 17,
+      "where": "What's changing",
+      "type": "availability",
+      "claim": "The Meeting Recaps app is available on Teams desktop for Windows and Mac and on Teams web.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/manage-meeting-recaps-app",
+      "quote": "The app is available in Teams desktop for Windows and Mac and Teams web clients.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 18,
+      "where": "What's changing",
+      "type": "availability",
+      "claim": "The Meeting Recaps app page says mobile support is coming soon.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/manage-meeting-recaps-app",
+      "quote": "Mobile support is coming soon.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 19,
+      "where": "summary; licensing.notes; Cost and licensing; Scope; controls[3].note; rationales",
+      "type": "licensing",
+      "claim": "The Meeting Recaps app page requires Microsoft Copilot licensing for audio and video recap.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/manage-meeting-recaps-app",
+      "quote": "AI-generated recap experiences, including audio recap and video recap, require a Microsoft Copilot license.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 20,
+      "where": "Cost and licensing",
+      "type": "licensing",
+      "claim": "Intelligent text recap requires Teams Premium or Microsoft Copilot licensing.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/manage-meeting-recaps-app",
+      "quote": "Intelligent text recap requires a Teams Premium or Microsoft Copilot license.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 21,
+      "where": "Cost and licensing",
+      "type": "licensing",
+      "claim": "Intelligent recap prerequisites include a Microsoft 365 subscription with Teams or a no-Teams subscription plus a separate Teams licence.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/intelligent-recap-calls-meetings",
+      "quote": "You must assign your users a Microsoft 365 subscription that includes Teams or a Microsoft 365 (no Teams) subscription with a separate Teams license.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 22,
+      "where": "Cost and licensing; Open questions",
+      "type": "licensing",
+      "claim": "The intelligent recap licensing list requires Teams Premium or Microsoft Copilot, names Copilot for audio recap, and does not mention video recap.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/intelligent-recap-calls-meetings",
+      "quote": "You must assign a Teams Premium license or Microsoft Copilot license to your users. For audio recap, you must assign a Microsoft Copilot license.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 23,
+      "where": "front matter: licensing.model",
+      "type": "licensing",
+      "claim": "Video recap is included under the Microsoft Copilot licence entitlement.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/manage-meeting-recaps-app",
+      "quote": "AI-generated recap experiences, including audio recap and video recap, require a Microsoft Copilot license.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 24,
+      "where": "licensing.notes; Cost and licensing; rationale: cost",
+      "type": "absence",
+      "claim": "Microsoft publishes no separate video recap price or meter as of December 2026.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"video recap\" \"price\" \"meter\" licensing; Teams video recap default automatically generated permissions who view disable video recap price meter. Opened intelligent-recap-calls-meetings and manage-meeting-recaps-app; licensing is stated, but no separate price or meter.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 25,
+      "where": "front matter: defaultState; Why it matters",
+      "type": "default",
+      "claim": "Microsoft has not stated video recap's specific arrival or generation default.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Teams video recap automatically generated user request default. Opened intelligent-recap-calls-meetings, manage-meeting-recaps-app and manage-intelligent-recap-meetings: general recap is enabled by default, but video recap generation on arrival is not specified.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 26,
+      "where": "What's changing; Open questions",
+      "type": "absence",
+      "claim": "Microsoft does not specify whether video recaps are generated automatically for every eligible meeting or only on request.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Teams video recap automatically generated user request default; \"video recap\" \"automatically\" \"permissions\". Opened intelligent-recap-calls-meetings and privacy/intelligent-recap; neither specifies video recap generation triggers.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 27,
+      "where": "Why it matters",
+      "type": "default",
+      "claim": "Intelligent recap is enabled by default in Teams meeting policies.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/manage-intelligent-recap-meetings",
+      "quote": "Intelligent recap is enabled by default in Teams meeting policies.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 28,
+      "where": "Why it matters",
+      "type": "default",
+      "claim": "Meeting recording is on by default.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/settings-policies-reference",
+      "quote": "| Meeting recording | On | When On, users can record their Teams meetings and group calls to capture audio, video, and screen sharing activity.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 29,
+      "where": "Why it matters; controls[2].note",
+      "type": "default",
+      "claim": "Transcription is on by default for new policies.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/meeting-transcription-captions",
+      "quote": "Toggle Transcription On or Off. This setting is On by default for new policies.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 30,
+      "where": "Risk assessment; Governance guidance; controls[0].note; Governance controls",
+      "type": "behaviour",
+      "claim": "Intelligent recap policy changes apply to newly created meetings.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/manage-intelligent-recap-meetings",
+      "quote": "Changes to the intelligent recap policy apply to newly created meetings.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 31,
+      "where": "Risk assessment",
+      "type": "behaviour",
+      "claim": "Policy changes do not affect existing recaps from meetings with saved transcripts.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/manage-intelligent-recap-meetings",
+      "quote": "Existing recaps from meetings with saved transcripts aren't affected by policy changes.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 32,
+      "where": "controls[0].ui; Governance guidance",
+      "type": "admin-path",
+      "claim": "Intelligent recap is at Teams admin center > Meetings > Meeting policies > policy > Copilot and other AI > Intelligent recap.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/manage-intelligent-recap-meetings",
+      "quote": "go to Meetings > Meeting policies.\n2. Select the policy you want to change.\n3. Under Copilot and other AI, choose one of the Intelligent recap options: For all meetings, Only for transcribed meetings, or Off.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 33,
+      "where": "controls[0].api; Governance controls",
+      "type": "command",
+      "claim": "Set-CsTeamsMeetingPolicy -Identity <policy name> -AllowIntelligentRecap $false disables intelligent recap.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/manage-intelligent-recap-meetings",
+      "quote": "To turn off intelligent recap for both meeting types, use the Set-CsTeamsMeetingPolicy cmdlet and set -AllowIntelligentRecap to $false.",
+      "severity": "minor",
+      "fix": "Add to controls[0].note: 'The management guide documents this command as disabling recap, but the cmdlet reference still warns that AllowIntelligentRecap has not been fully released and the setting will have no effect.' Cite https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmeetingpolicy#-allowintelligentrecap."
+    },
+    {
+      "n": 34,
+      "where": "controls[1].ui",
+      "type": "admin-path",
+      "claim": "Meeting recording is at Teams admin center > Meetings > Meeting policies > policy > Meeting recording.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/meeting-recording",
+      "quote": "go to Meetings > Meeting policies. ... Select an existing policy or create a new one. ... Turn the Meeting recording toggle On or Off.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 35,
+      "where": "controls[1].api",
+      "type": "command",
+      "claim": "Set-CsTeamsMeetingPolicy -Identity \"Your Policy Name\" -AllowCloudRecording $true allows meeting recording.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/meeting-recording",
+      "quote": "Set-CsTeamsMeetingPolicy -Identity \"Your Policy Name\" -AllowCloudRecording $true",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 36,
+      "where": "controls[2].ui",
+      "type": "admin-path",
+      "claim": "Transcription is at Teams admin center > Meetings > Meeting policies > policy > Transcription.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/meeting-transcription-captions",
+      "quote": "go to Meetings > Meeting policies. ... Select the policy that you want to edit or create a new one. ... Toggle Transcription On or Off.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 37,
+      "where": "controls[2].api",
+      "type": "command",
+      "claim": "Set-CsTeamsMeetingPolicy -Identity <policy name> -AllowTranscription $true allows transcription.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/meeting-transcription-captions",
+      "quote": "Set-CsTeamsMeetingPolicy -Identity \"Your Policy Name\" -AllowTranscription $true",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 38,
+      "where": "controls[3].ui",
+      "type": "admin-path",
+      "claim": "Assign licenses is at Microsoft 365 admin center > Billing > Licenses > product > Assign licenses.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/admin/manage/assign-licenses-to-users",
+      "quote": "In the admin center, go to the Billing > Licenses page.\n2. Select a product.\n3. On the product details page, select Assign licenses.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 39,
+      "where": "controls[3].api; Cost and licensing",
+      "type": "command",
+      "claim": "Set-MgUserLicense -UserId $userUPN -AddLicenses @{SkuId = \"<SkuId>\"} -RemoveLicenses @() assigns a licence to a user.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/enterprise/assign-licenses-to-user-accounts-with-microsoft-365-powershell",
+      "quote": "Set-MgUserLicense -UserId $userUPN -AddLicenses @{SkuId = \"<SkuId>\"} -RemoveLicenses @()",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 40,
+      "where": "controls[4]; Governance controls; Governance guidance; Open questions; rationale: risk",
+      "type": "absence",
+      "claim": "Microsoft documents no UI or automation setting that disables video recap alone while leaving other intelligent recap features enabled.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Teams video recap turn off video recap only admin setting; \"Set-CsTeamsMeetingPolicy\" \"video\" \"recap\" disable. Opened manage-intelligent-recap-meetings and searched the full Set-CsTeamsMeetingPolicy reference for video recap: no separate control.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 41,
+      "where": "controls[0].note; Governance controls",
+      "type": "applicability",
+      "claim": "The intelligent recap management guide does not explicitly name video recap as a feature removed by the policy.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/manage-intelligent-recap-meetings",
+      "quote": "As an admin, you use Teams meeting policies to control intelligent recap for meetings created by organizers who are assigned the policy.",
+      "severity": "minor",
+      "fix": "Replace 'Learn does not say this setting removes video recap specifically' and the matching prose caveat with: 'Controls intelligent recap for meetings created by organisers assigned the policy.' The feature overview lists video recap within intelligent meeting recap: https://learn.microsoft.com/microsoftteams/intelligent-recap-calls-meetings."
+    },
+    {
+      "n": 42,
+      "where": "controls[1].note; Governance controls",
+      "type": "applicability",
+      "claim": "Turning Meeting recording off stops all meeting recording for the policy's users.",
+      "status": "contradicted",
+      "source": "https://learn.microsoft.com/microsoftteams/meeting-recording",
+      "quote": "If an external Teams user who's enabled for compliance recording joins a meeting or call hosted by your organization, the other organization records that meeting or call for compliance purposes, regardless of the Meeting recording setting in your organization.",
+      "severity": "blocker",
+      "fix": "Replace 'Turning recording off stops all meeting recording for the policy's users' with 'Turning Meeting recording off restricts convenience recording; it does not prevent an external participant's organisation from recording for compliance.' Narrow the matching Governance controls assurance by replacing 'whether meetings can be recorded or transcribed at all' with 'whether users can start convenience recording or transcription'. Source: https://learn.microsoft.com/microsoftteams/meeting-recording."
+    },
+    {
+      "n": 43,
+      "where": "Governance controls",
+      "type": "applicability",
+      "claim": "The organiser and the person who starts recording both need recording permission.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/meeting-recording",
+      "quote": "Both the organizer and recording initiator need to have recording permissions to record the meeting or event.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 44,
+      "where": "Cost and licensing",
+      "type": "behaviour",
+      "claim": "AllowCloudRecording does not configure or validate recording storage.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/meeting-recording",
+      "quote": "-AllowCloudRecording controls whether users can record meetings; it doesn't configure or validate recording storage.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 45,
+      "where": "Governance controls",
+      "type": "behaviour",
+      "claim": "Teams meeting policies can be managed in Teams admin center or through the MicrosoftTeams PowerShell module.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmeetingpolicy",
+      "quote": "Module: MicrosoftTeams PowerShell module ... The Set-CsTeamsMeetingPolicy cmdlet allows administrators to update existing meeting policies that can be assigned to particular users to control Teams features related to meetings.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 46,
+      "where": "controls[0].governs; Scope; Why it matters; rationale: risk",
+      "type": "applicability",
+      "claim": "Intelligent recap meeting policy governs the new meetings of organisers assigned that policy.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/manage-intelligent-recap-meetings",
+      "quote": "As an admin, you use Teams meeting policies to control intelligent recap for meetings created by organizers who are assigned the policy.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 47,
+      "where": "controls[1].governs; controls[2].governs; Scope; Risk assessment; Governance guidance",
+      "type": "applicability",
+      "claim": "Recording and transcription policies gate the recording and transcription that video recap requires.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/intelligent-recap-calls-meetings",
+      "quote": "A saved transcript is required for intelligent recap in calls and events, and for the full intelligent recap experience in meetings. ... For the full recap experience for meetings and events, you must assign a policy that allows recording for your users.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 48,
+      "where": "Risk assessment; Open questions",
+      "type": "absence",
+      "claim": "Microsoft does not specify video recap viewing permissions in Teams, including guest and external access, separately from recording permissions.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Teams video recap permissions access who can view. Opened intelligent-recap-calls-meetings, privacy/intelligent-recap and tmr-meeting-recording-change: recording permissions are documented, but video recap's Teams viewing entitlement is not explicitly specified.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 49,
+      "where": "Governance controls",
+      "type": "behaviour",
+      "claim": "AllowIntelligentRecap $false takes precedence over meeting type controls.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/manage-intelligent-recap-meetings",
+      "quote": "This setting takes precedence over the meeting type controls.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 50,
+      "where": "controls[0].note; Governance guidance",
+      "type": "availability",
+      "claim": "The intelligent recap meeting type controls are still rolling out and might not yet be available in a tenant.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/manage-intelligent-recap-meetings",
+      "quote": "The meeting type controls are currently rolling out and might not be available in your tenant yet. These controls apply to newly created meetings when AllowIntelligentRecap is $true.",
+      "severity": null,
+      "fix": null
+    }
+  ],
+  "precheck": {
+    "at": "2026-12-04T07:57:02.577Z",
+    "summary": {
+      "links": 11,
+      "unreachable": 0,
+      "uiPaths": 4,
+      "uiPathsWithMissingWords": 0,
+      "apiCalls": 4,
+      "apiCallsNotOnPage": 0,
+      "roadmapDrift": 0
+    },
+    "linkChecks": [
+      {
+        "url": "https://www.microsoft.com/microsoft-365/roadmap?id=558540",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoftteams/intelligent-recap-calls-meetings",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoftteams/manage-meeting-recaps-app",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoftteams/manage-intelligent-recap-meetings",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoftteams/meeting-recording",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoftteams/meeting-transcription-captions",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoftteams/settings-policies-reference",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoftteams/rooms/copilot-admin-mtr",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmeetingpolicy",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoft-365/admin/manage/assign-licenses-to-users",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoft-365/enterprise/assign-licenses-to-user-accounts-with-microsoft-365-powershell",
+        "ok": true,
+        "status": 200
+      }
+    ],
+    "controlChecks": [
+      {
+        "index": 0,
+        "side": "ui",
+        "governs": "Whether intelligent recap, which includes video recap, is available for an organiser's new meetings",
+        "docs": "https://learn.microsoft.com/microsoftteams/manage-intelligent-recap-meetings",
+        "reachable": true,
+        "segments": [
+          "Meetings",
+          "Meeting policies",
+          "Copilot and other AI",
+          "Intelligent recap"
+        ],
+        "missing": []
+      },
+      {
+        "index": 0,
+        "side": "api",
+        "governs": "Whether intelligent recap, which includes video recap, is available for an organiser's new meetings",
+        "docs": "https://learn.microsoft.com/microsoftteams/manage-intelligent-recap-meetings",
+        "reachable": true,
+        "token": "Set-CsTeamsMeetingPolicy",
+        "found": true
+      },
+      {
+        "index": 1,
+        "side": "ui",
+        "governs": "Whether users can record meetings, without which no video recap is made",
+        "docs": "https://learn.microsoft.com/microsoftteams/meeting-recording",
+        "reachable": true,
+        "segments": [
+          "Meetings",
+          "Meeting policies",
+          "Meeting recording"
+        ],
+        "missing": []
+      },
+      {
+        "index": 1,
+        "side": "api",
+        "governs": "Whether users can record meetings, without which no video recap is made",
+        "docs": "https://learn.microsoft.com/microsoftteams/meeting-recording",
+        "reachable": true,
+        "token": "Set-CsTeamsMeetingPolicy",
+        "found": true
+      },
+      {
+        "index": 2,
+        "side": "ui",
+        "governs": "Whether users can transcribe meetings, which video recap depends on",
+        "docs": "https://learn.microsoft.com/microsoftteams/meeting-transcription-captions",
+        "reachable": true,
+        "segments": [
+          "Meetings",
+          "Meeting policies",
+          "Transcription"
+        ],
+        "missing": []
+      },
+      {
+        "index": 2,
+        "side": "api",
+        "governs": "Whether users can transcribe meetings, which video recap depends on",
+        "docs": "https://learn.microsoft.com/microsoftteams/meeting-transcription-captions",
+        "reachable": true,
+        "token": "Set-CsTeamsMeetingPolicy",
+        "found": true
+      },
+      {
+        "index": 3,
+        "side": "ui",
+        "governs": "Which users hold the Microsoft Copilot licence that video recap requires",
+        "docs": "https://learn.microsoft.com/microsoft-365/admin/manage/assign-licenses-to-users",
+        "reachable": true,
+        "segments": [
+          "Billing",
+          "Licenses",
+          "product",
+          "Assign licenses"
+        ],
+        "missing": []
+      },
+      {
+        "index": 3,
+        "side": "api",
+        "governs": "Which users hold the Microsoft Copilot licence that video recap requires",
+        "docs": "https://learn.microsoft.com/microsoft-365/enterprise/assign-licenses-to-user-accounts-with-microsoft-365-powershell",
+        "reachable": true,
+        "token": "Set-MgUserLicense",
+        "found": true
+      }
+    ],
+    "roadmapDrift": []
+  },
+  "history": []
+}

@@ -18,7 +18,7 @@ defaultState: "on"
 action: "act-now"
 licensing:
   model: "included"
-  notes: "Microsoft Copilot Chat is available to users with an eligible Microsoft 365 subscription; a Microsoft Copilot licence is required only for licensed Copilot capabilities. Microsoft has not published whether Copilot Chat in a shared or delegate mailbox needs that licence."
+  notes: "Microsoft's shared and delegate mailbox guide requires a Microsoft Copilot licence to read or take action on shared or delegate mailbox items. The roadmap adds direct access in classic Outlook and states no different licensing rule."
 audiences: ["m365-admin","service-owner","security","end-user"]
 tags: ["outlook","copilot-chat","shared-mailboxes","delegation","exchange","app-management","auditing","gcc","gcc-high","dod"]
 sources:
@@ -27,6 +27,12 @@ sources:
     kind: "roadmap"
   - title: "Microsoft Copilot requirements"
     url: "https://learn.microsoft.com/copilot/plan/microsoft-copilot-requirements"
+    kind: "learn"
+  - title: "Use Copilot in shared mailboxes and delegate mailboxes"
+    url: "https://support.microsoft.com/topic/use-copilot-in-shared-mailboxes-and-delegate-mailboxes-3e7e5130-eabe-4c19-94ea-117b2a4c14d6"
+    kind: "docs"
+  - title: "Learn about using Microsoft Purview Data Loss Prevention to protect interactions with Microsoft 365 Copilot, Copilot Chat, and Cowork"
+    url: "https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about"
     kind: "learn"
   - title: "Manage Copilot Chat"
     url: "https://learn.microsoft.com/copilot/manage/manage-copilot-chat"
@@ -107,19 +113,23 @@ changes:
     note: "New briefing: Copilot Chat in shared and delegate mailboxes in classic Outlook desktop, with delegation, Copilot app and audit controls."
   - date: "2026-12-04"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 3 of 62 statements contradicted, 1 unconfirmed; taken offline until corrected"
-version: 1
+  - date: "2026-12-04"
+    note: "Corrected: a Microsoft Copilot licence is required for shared and delegate mailbox items; folder-only delegate permission is not enough; DLP email coverage stated; removed the 'no new identity' claim."
+  - date: "2026-12-04"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 65 statements not yet confirmed"
+version: 2
 verification:
-  status: "held"
+  status: "verified-with-gaps"
   date: "2026-12-04"
-  version: 1
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 62
-  confirmed: 58
-  unconfirmed: 1
-  contradicted: 3
-  attempts: 1
-  hash: "fb22c942340656d69909f57181c20dd1"
+  claims: 65
+  confirmed: 65
+  unconfirmed: 0
+  contradicted: 0
+  attempts: 0
+  hash: "8d552f80e3ee16336e7a5ecd4bfc1cbd"
 ---
 
 ## What's changing
@@ -132,18 +142,18 @@ The roadmap item describes no admin step: it states that users with these permis
 
 ## Why it matters
 
-In many tenants, shared mailboxes hold years of customer, HR and finance mail, and Full Access grants on them build up over time. With Copilot Chat beside the mailbox, a delegate can ask for summaries or lists across it, so whoever already holds Full Access gets a faster way to use it. Nothing new is opened up, but stale or over-broad delegation becomes more consequential.
+In many tenants, shared mailboxes hold years of customer, HR and finance mail, and Full Access grants on them build up over time. With Copilot Chat beside the mailbox, a delegate can ask for summaries or lists across it ([Use Copilot in shared mailboxes and delegate mailboxes](https://support.microsoft.com/topic/use-copilot-in-shared-mailboxes-and-delegate-mailboxes-3e7e5130-eabe-4c19-94ea-117b2a4c14d6)), so whoever already holds Full Access gets a faster way to use it. Nothing new is opened up, but stale or over-broad delegation becomes more consequential.
 
 The change reaches users with the right permissions without an administrator doing anything, and it is rolling out now. The decision to take is whether the current list of Full Access and folder delegates on sensitive shared mailboxes is one you are content to have Copilot work for. Expect questions from shared mailbox users about why Copilot appears in one mailbox and not another, since group mailboxes are not supported.
 
 ## Risk assessment
 
 **Data exposure**
-- Copilot can use content a user is permitted to access in shared and delegate mailboxes, so every Full Access or folder delegate can now summarise that mailbox's contents through Copilot Chat. Review delegation in the Exchange admin center (controls table) before relying on the existing grants.
-- Microsoft documents DLP that can prevent items with specific sensitivity labels from being used in Copilot and Copilot Chat responses ([Manage Copilot Chat](https://learn.microsoft.com/copilot/manage/manage-copilot-chat)); how it applies to mail in shared mailboxes is not stated.
+- The roadmap plans direct Copilot Chat access for users with Full Access and/or folder-level permission. Microsoft's current [shared and delegate mailbox guide](https://support.microsoft.com/topic/use-copilot-in-shared-mailboxes-and-delegate-mailboxes-3e7e5130-eabe-4c19-94ea-117b2a4c14d6) says folder-only permission in a delegate mailbox is insufficient for Copilot to read or act on it; it requires full delegate access. Review delegation in the Exchange admin center (controls table) before relying on the existing grants.
+- Microsoft documents DLP that can prevent items with specific sensitivity labels from being used in Copilot and Copilot Chat responses ([Manage Copilot Chat](https://learn.microsoft.com/copilot/manage/manage-copilot-chat)); the Copilot DLP location covers labelled emails sent on or after January 1, 2025, and calendar invites are not supported ([Learn about DLP for Microsoft 365 Copilot](https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about)).
 
 **Security & identity**
-- Copilot works within the mailbox permissions the user holds; no new identity or permission is introduced. Full Access granted to a mail-enabled security group extends to every member of the group.
+- Copilot works within the mailbox permissions the user holds. Full Access granted to a mail-enabled security group extends to every member of the group.
 
 **Autonomy & actions**
 - The roadmap item describes access to Copilot Chat from the mailbox and no actions taken on the mailbox's behalf. Full Access does not include sending as the mailbox; Send as and Send on behalf are separate permissions.
@@ -153,10 +163,9 @@ The change reaches users with the right permissions without an administrator doi
 
 ## Cost and licensing
 
-- **Licence.** The [Microsoft Copilot requirements](https://learn.microsoft.com/copilot/plan/microsoft-copilot-requirements) page states that Microsoft Copilot Chat is available to users with an eligible Microsoft 365 subscription, and that a Microsoft Copilot licence is not required for eligible users of Copilot Chat; it is required for licensed Microsoft Copilot capabilities.
+- **Licence.** The [Microsoft Copilot requirements](https://learn.microsoft.com/copilot/plan/microsoft-copilot-requirements) page states that Microsoft Copilot Chat is available to users with an eligible Microsoft 365 subscription, and that a Microsoft Copilot licence is not required for eligible users of Copilot Chat; it is required for licensed Microsoft Copilot capabilities. Microsoft's [shared and delegate mailbox guide](https://support.microsoft.com/topic/use-copilot-in-shared-mailboxes-and-delegate-mailboxes-3e7e5130-eabe-4c19-94ea-117b2a4c14d6) requires a Microsoft Copilot licence to read or take action on shared or delegate mailbox items. The roadmap adds direct access in classic Outlook and states no different licensing rule.
 - **Meter.** The roadmap item and the requirements page describe no meter for this feature.
 - **Indirect costs.** Admin time to review Full Access and folder delegates on sensitive shared mailboxes, and communication to shared mailbox teams.
-- **Not yet published:** whether using Copilot Chat in a shared or delegate mailbox needs the user to hold a Microsoft Copilot licence, rather than only an eligible Microsoft 365 subscription.
 
 ## Scope
 
@@ -173,7 +182,7 @@ The change reaches users with the right permissions without an administrator doi
 - List Full Access delegates on shared mailboxes that hold HR, legal or finance mail, using the Exchange admin center or Get-MailboxPermission, and remove grants nobody needs.
 - Check which Full Access grants go to mail-enabled security groups, because every member of the group inherits the access Copilot works within.
 - Decide whether the Copilot app should stay available to all users in Integrated Apps, or be limited to specific users or groups.
-- Brief shared mailbox teams that Copilot Chat can now summarise the shared mailbox, and that group mailboxes are not supported.
+- Brief shared mailbox teams that the roadmap plans Copilot Chat access from the shared mailbox in classic Outlook, and that group mailboxes are not supported.
 
 ### At rollout
 - Confirm with a pilot delegate in classic Outlook that Copilot Chat appears when the shared mailbox is added to their profile, and note whether auto-mapped mailboxes behave the same way.
@@ -206,24 +215,18 @@ The change reaches users with the right permissions without an administrator doi
 
 ## Open questions
 
-- Does Copilot Chat in a shared or delegate mailbox in classic Outlook require the user to hold a Microsoft Copilot licence, or does an eligible Microsoft 365 subscription suffice? Watch the Microsoft Copilot requirements page.
 - Does a mailbox opened through auto-mapping count as "added as a resource" for this feature, or must users add it themselves? Watch Message center for this roadmap item.
 - Do CopilotInteraction audit records identify the shared or delegate mailbox whose mail Copilot read? Watch the Purview audit logs for Copilot page.
 - Will Microsoft add a control to turn Copilot off for individual shared mailboxes? Watch Message center for this roadmap item.
 
 <!-- rationale
 risk: Medium. Copilot uses content a user is already permitted to access in shared and delegate mailboxes, so broad or stale Full Access grants become easier to mine; no new access is granted.
-cost: Low. Microsoft Copilot Chat is available to users with an eligible Microsoft 365 subscription; the cost is admin time to review mailbox delegation and brief shared mailbox users.
+cost: Low. This change adds a mailbox entry point; review delegation and brief users. Microsoft requires a Microsoft Copilot licence for reading shared or delegate mailbox items.
 impact: Medium. Shared mailbox members and delegates who use classic Outlook notice it: typically service desks, assistants and team inboxes.
 -->
 
-<!-- verifier-findings (2026-12-04, held; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-04, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] Risk assessment: Data exposure; Governance guidance: Before rollout / behaviour: Every Full Access or folder delegate can now summarise that mailbox's contents through Copilot Chat. | Found: Currently Copilot can’t help you read or take action on a mailbox if you only have shared folder permissions in a delegate mailbox. You need full delegate access to be able to read or take action on a delegate mailbox. | Fix: Replace the universal summarisation claim with: 'The roadmap plans direct Chat access for users with Full Access and/or folder-level permission. Microsoft's current shared/delegate-mailbox guide says folder-only permission in a delegate mailbox is insufficient for Copilot to read or act on it; it requires full delegate access.' Cite https://support.microsoft.com/topic/use-copilot-in-shared-mailboxes-and-delegate-mailboxes-3e7e5130-eabe-4c19-94ea-117b2a4c14d6. Retain the roadmap's access wording rather than treating opening Chat as proof of unrestricted mailbox summarisation. | Source: https://support.microsoft.com/topic/use-copilot-in-shared-mailboxes-and-delegate-mailboxes-3e7e5130-eabe-4c19-94ea-117b2a4c14d6
-- [unsupported, major] Risk assessment: Security & identity / behaviour: No new identity is introduced by this feature. | Found: Searched: Copilot shared mailbox identity permissions. Read the roadmap, Copilot requirements and shared/delegate-mailbox support guide. These establish user permission boundaries, not whether the new classic Outlook implementation introduces an identity. | Fix: Remove 'no new identity or permission is introduced' and retain 'Copilot works within the mailbox permissions the user holds.'
-- [contradicted, blocker] front matter: licensing.model and notes; Cost and licensing; Open questions; rationale: cost / licensing: Microsoft has not published whether reading shared or delegate mailbox content through Copilot Chat needs a Microsoft Copilot licence, leaving inclusion in an eligible base subscription unresolved. | Found: You must have a Microsoft Copilot license to read or take action in shared mailbox or delegate mailbox items. | Fix: Replace the unpublished-licensing statements, including the open question, with: 'Microsoft's shared/delegate-mailbox guide requires a Microsoft Copilot licence to read or take action on shared or delegate mailbox items. The roadmap adds direct access in classic Outlook and states no different licensing rule.' Cite https://support.microsoft.com/topic/use-copilot-in-shared-mailboxes-and-delegate-mailboxes-3e7e5130-eabe-4c19-94ea-117b2a4c14d6. Retain licensing.model 'included' as inclusion in the named Microsoft Copilot licence, not the base Microsoft 365 subscription, and replace licensing.notes with that statement. Replace the cost rationale with 'Low. This change adds a mailbox entry point; review delegation and brief users. Microsoft requires a Microsoft Copilot licence for reading shared or delegate mailbox items.' | Source: https://support.microsoft.com/topic/use-copilot-in-shared-mailboxes-and-delegate-mailboxes-3e7e5130-eabe-4c19-94ea-117b2a4c14d6
-- [contradicted, blocker] Risk assessment: Data exposure, DLP qualification / absence: How the sensitivity-label DLP control applies to mail in shared mailboxes is not stated. | Found: A rule configured to protect items with sensitivity labels applies to Microsoft 365 Copilot, Copilot Chat, and Cowork and supports the following content: - Emails sent on or after January 1, 2025. - Calendar invites aren't supported. | Fix: Replace 'how it applies to mail in shared mailboxes is not stated' with 'The Copilot DLP location covers labelled emails sent on or after January 1, 2025; calendar invites are not supported.' Cite https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about. Its email coverage is not restricted to primary mailboxes. | Source: https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Why it matters: summaries or lists across the mailbox / behaviour: Copilot can summarise and list emails in shared mailboxes. | Found: Summarize recent emails in <mailbox@domain.com> mailbox List all the emails around <topic> from < mailbox@domain.com > mailbox | Fix: Cite https://support.microsoft.com/topic/use-copilot-in-shared-mailboxes-and-delegate-mailboxes-3e7e5130-eabe-4c19-94ea-117b2a4c14d6 for the general shared-mailbox summarisation and listing capability; keep the classic Outlook entry point attributed to the roadmap. | Source: https://support.microsoft.com/topic/use-copilot-in-shared-mailboxes-and-delegate-mailboxes-3e7e5130-eabe-4c19-94ea-117b2a4c14d6
+- [supported, minor] What's changing; Scope / record: Roadmap item 554936 covers the corresponding shared/delegate mailbox capability on the Web platform. | Found: 554936: "title": "Outlook: Copilot Chat available in shared and delegate mailboxes"; "platforms": [ "Web" ] | Fix: Add https://www.microsoft.com/microsoft-365/roadmap?id=554936 to sources, titled 'Outlook: Copilot Chat available in shared and delegate mailboxes', with kind 'roadmap'.
 -->

@@ -17,7 +17,7 @@ impact: "medium"
 defaultState: "user-opt-in"
 action: "act-now"
 licensing:
-  model: "unknown"
+  model: "included"
   notes: "Copilot in Word is used by Microsoft 365 Copilot (Basic) users without the add-on and by holders of the Microsoft 365 Copilot add-on. Microsoft has not published which of these tiers gets the Anthropic model choice in Word."
 audiences: ["m365-admin","compliance","change-adoption"]
 tags: ["word","anthropic","m365-copilot","model-selector","eu-data-boundary","m365-admin-center"]
@@ -99,26 +99,30 @@ changes:
     note: "New briefing: Claude model choice in Word editing, the Anthropic access setting, and the 9 December 2026 change for EU, EFTA and UK tenants."
   - date: "2026-12-04"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 2 of 58 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 1
+  - date: "2026-12-04"
+    note: "Corrected Why it matters: EU, EFTA and UK tenants can limit Claude to Excel, PowerPoint and Word until 9 December 2026; noted the default for tenants created after March 25, 2026; licensing model set to included; removed a checklist step with no control row."
+  - date: "2026-12-04"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 60 statements confirmed"
+version: 2
 verification:
-  status: "held"
+  status: "verified"
   date: "2026-12-04"
-  version: 1
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 58
-  confirmed: 56
+  claims: 60
+  confirmed: 60
   unconfirmed: 0
-  contradicted: 2
-  attempts: 1
-  hash: "948b5f81ddd50897fe8bfb6501b3a889"
+  contradicted: 0
+  attempts: 0
+  hash: "4ee4f8e12f5bca28e6b579245a176209"
 ---
 
 ## What's changing
 
 When someone edits a Word document with Copilot, they can now choose an Anthropic (Claude) model instead of an OpenAI model. Microsoft's Anthropic page says that in capabilities such as Edit with Copilot in Microsoft 365 apps, users can select **Claude**, and the Microsoft 365 Copilot release notes describe choosing Anthropic models from the model selection menu after launching Copilot in a Word document.
 
-Whether Claude appears depends on the tenant's **AI providers operating as Microsoft subprocessors** setting. Microsoft enables Claude models by default for most customers in commercial cloud, excluding the EU, EFTA and the UK, where the setting defaults to **No users**. Each user then decides whether to pick Claude for an edit.
+Whether Claude appears depends on the tenant's **AI providers operating as Microsoft subprocessors** setting. Microsoft enables Claude models by default for most customers in commercial cloud, excluding the EU, EFTA and the UK, where the setting defaults to **No users**. However, the apps-specific Learn page says its setting is enabled by default for EU, EFTA and UK tenants created after March 25, 2026; check the actual tenant setting. Each user then decides whether to pick Claude for an edit.
 
 The roadmap item is **Launched** and **General Availability**, with a target of May CY2026, for Worldwide (Standard Multi-Tenant) on Desktop, Mac and Web. The release notes for August 11, 2026 list the Word change for **[Web]** only, so desktop and Mac availability is worth checking in your own tenant.
 
@@ -128,7 +132,7 @@ For EU, EFTA and UK tenants, Microsoft is changing the Anthropic setting on **De
 
 This puts a second AI provider behind a routine task: rewriting and editing documents, which often contain the organisation's most sensitive drafts. Anthropic processes that content as a Microsoft subprocessor under the Microsoft Product Terms and Data Protection Addendum, but for EU, EFTA and UK customers that processing currently sits outside the EU Data Boundary. Organisations that rely on the EU Data Boundary, or that have told staff which AI providers they use, need to decide whether Claude is in scope.
 
-If nobody acts, users in most commercial regions already have Claude available and can choose it in Word. In the EU, EFTA and UK, tenants that never made a selection will have Claude enabled for all users from 9 December 2026, five days from now. The control is a provider-wide setting, so the decision for Word is also the decision for Copilot Chat, Researcher and the other Copilot experiences that use Anthropic.
+If nobody acts, users in most commercial regions already have Claude available and can choose it in Word. In the EU, EFTA and UK, tenants that never made a selection will have Claude enabled for all users from 9 December 2026, five days from now. Until 9 December 2026, EU, EFTA and UK tenants can select All users for Microsoft 365 apps only to allow Claude in Excel, PowerPoint and Word without extending that access to other Copilot experiences.
 
 ## Risk assessment
 
@@ -158,7 +162,7 @@ If nobody acts, users in most commercial regions already have Claude available a
 - **Users:** people who use Copilot to edit Word documents, where the tenant's Anthropic setting gives them access.
 - **Roles:** AI Administrator or Global Administrator manage the Anthropic setting.
 - **Clouds:** the roadmap item lists Worldwide (Standard Multi-Tenant). Microsoft's Anthropic page states Claude models aren't available for federal customers in GCC or for any customers in GCC High and DoD; non-federal GCC customers have a separate setting from July 22, 2026.
-- **Regions:** on by default in most commercial regions; **No users** by default in the EU, EFTA and UK, with the 9 December 2026 change described above.
+- **Regions:** on by default in most commercial regions; **No users** by default in the EU, EFTA and UK, with the 9 December 2026 change described above. However, the apps-specific Learn page says its setting is enabled by default for EU, EFTA and UK tenants created after March 25, 2026; check the actual tenant setting.
 - **Platforms:** the roadmap lists Desktop, Mac and Web; the August 11, 2026 release notes list Web.
 
 ## Governance guidance
@@ -172,7 +176,6 @@ If nobody acts, users in most commercial regions already have Claude available a
 ### At rollout
 - Assign Anthropic to **Specific users and groups**, **All users** or **No users** to match the decision.
 - Tell Word users that the model menu may offer Claude and what the organisation's position on it is.
-- Leave the separate opt-in for Anthropic models with Data Retention off unless it has been approved.
 
 ### After rollout
 - Review the Anthropic assignments when group membership or policy changes, within the 999-assignment limit.
@@ -206,14 +209,4 @@ The Anthropic setting is a provider-level control: it decides access to Claude a
 risk: Medium. Document content sent to Claude is processed by Anthropic as a Microsoft subprocessor, and for EU, EFTA and UK tenants that processing is currently outside the EU Data Boundary; the provider-level access setting covers it.
 cost: Low. Microsoft documents no meter for this choice; the cost shown by the sources is admin time and user communication. Which Copilot licence tier gets Claude in Word is not yet published.
 impact: Medium. People who edit Word documents with Copilot see Anthropic models as an option in the model menu; others notice nothing.
--->
-
-<!-- verifier-findings (2026-12-04, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] Why it matters: final sentence / applicability: The decision for Word is also the decision for Copilot Chat, Researcher and other Copilot experiences using Anthropic. | Found: When this setting is enabled and the **All users for Microsoft 365 apps only** option is selected, Claude models from Anthropic are available only in Copilot experiences in the following Microsoft 365 apps: - Excel - PowerPoint - Word | Fix: Replace the final sentence of Why it matters with: 'Until 9 December 2026, EU, EFTA and UK tenants can select All users for Microsoft 365 apps only to allow Claude in Excel, PowerPoint and Word without extending that access to other Copilot experiences.' Source: https://learn.microsoft.com/copilot/implement/copilot-anthropic-apps. | Source: https://learn.microsoft.com/copilot/implement/copilot-anthropic-apps
-These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] What's changing; Scope: Regions / default: The EU, EFTA and UK setting defaults to No users. | Found: the default is set to **No users**. These regions include the European Union (EU), the European Free Trade Association (EFTA), and the United Kingdom (UK). | Fix: After the No users statement, add: 'However, the apps-specific Learn page says its setting is enabled by default for EU, EFTA and UK tenants created after March 25, 2026; check the actual tenant setting.' Apply the same qualification in Scope. Source: https://learn.microsoft.com/copilot/implement/copilot-anthropic-apps#claude-model-availability-in-microsoft-365-apps. | Source: https://learn.microsoft.com/copilot/implement/connect-to-ai-subprocessor
-- [supported, minor] front matter: licensing.model / licensing: The licensing model is unknown despite published product-level Copilot in Word entitlements. | Found: **Microsoft 365 Copilot (Basic)** refers to users without the Copilot add-on license, but who have access to Copilot capabilities inside apps (for example, Word or Excel). | Fix: Set licensing.model to 'included', retaining the existing notes naming Microsoft 365 Copilot (Basic) and the Microsoft 365 Copilot add-on and the narrower uncertainty about which tier gets Claude in Word. The standard uses the product-level entitlement for a new option inside a licensed product; https://learn.microsoft.com/copilot/plan/copilot-overview documents those entitlements. | Source: https://learn.microsoft.com/copilot/plan/copilot-overview
-- [contradicted, minor] Governance guidance: At rollout; Governance controls / consistency: The checklist tells administrators to leave the separate Data Retention opt-in off, but the controls table has no row for it. | Found: Leave the separate opt-in for Anthropic models with Data Retention off unless it has been approved. ... Controls cover provider access, tenant subprocessor disabling, regional access and the absence of a Word-only setting. | Fix: Remove the At rollout checklist bullet 'Leave the separate opt-in for Anthropic models with Data Retention off unless it has been approved.' The separate opt-in has no controls-table row; retain the verified explanation in Risk assessment.
 -->

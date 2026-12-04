@@ -79,19 +79,23 @@ changes:
     note: "New briefing: launched screenshot capture in Copilot Chat on Windows, its licensing and the Copilot app controls that apply."
   - date: "2026-12-04"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 42 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 1
+  - date: "2026-12-04"
+    note: "Corrected the Purview DLP statements: Microsoft states the check reads only text typed into the prompt and cannot scan files uploaded into prompts; removed the open question on this."
+  - date: "2026-12-04"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 42 statements confirmed"
+version: 2
 verification:
-  status: "held"
+  status: "verified"
   date: "2026-12-04"
-  version: 1
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
   claims: 42
-  confirmed: 41
+  confirmed: 42
   unconfirmed: 0
-  contradicted: 1
-  attempts: 1
-  hash: "40f6eb1039eb1cd26d57444de149a10d"
+  contradicted: 0
+  attempts: 0
+  hash: "4481e1f48c169db6b1c2c33d60c7eac0"
 ---
 
 ## What's changing
@@ -112,7 +116,7 @@ If nobody acts, the button is available to Copilot Chat users on Windows and eac
 
 **Data exposure**
 - A screenshot can hold anything visible on screen, including content from other applications and other people's messages. Users can already attach images manually, so the exposure is not new, but the capture is now one click away.
-- Purview DLP can stop Copilot responding to prompts that contain sensitive information types (in preview); Microsoft has not stated whether that check reads text inside an attached screenshot.
+- Purview DLP can stop Copilot responding to prompts that contain sensitive information types (in preview). Microsoft states that this DLP control checks only text typed into the prompt and cannot scan files uploaded directly into prompts; do not rely on it to inspect attached screenshots.
 
 **Security & identity**
 - No change: users signed in with a Microsoft Entra work or school account are covered by enterprise data protection in Copilot Chat. Users signed in with a personal Microsoft account are in a separate experience; Tenant Restrictions v2 governs whether personal accounts can sign in.
@@ -168,11 +172,10 @@ Microsoft documents no admin setting for the screenshot button itself at the tim
 
 - The Integrated Apps controls require a Global Administrator. Microsoft states that blocking the Copilot app there blocks it tenant-wide across the Microsoft Copilot app, Outlook and the web, including for users assigned a Microsoft 365 Copilot licence, and that the Copilot app settings apply to both Microsoft Copilot and Copilot Chat.
 - The **Screen and camera sharing** setting under Copilot > Settings > Copilot actions is described as managing Vision in Microsoft Copilot; Microsoft does not say it governs screenshot capture.
-- Purview DLP for the Microsoft Copilot, Copilot Chat, and Copilot Cowork location can block prompts that contain sensitive information types (preview). Whether it evaluates images attached by this tool is not stated.
+- Purview DLP for the Microsoft Copilot, Copilot Chat, and Copilot Cowork location can block prompts that contain sensitive information types (preview). Microsoft states that this DLP control checks only text typed into the prompt and cannot scan files uploaded directly into prompts; do not rely on it to inspect attached screenshots.
 
 ## Open questions
 
-- Does the Purview DLP check on prompts read text inside a captured screenshot, or only typed text? Watch the Purview DLP for Copilot page.
 - Which Windows client carries the button: the Microsoft Copilot app, Copilot Chat in other apps, or both? Watch the Microsoft 365 Copilot release notes.
 - Will Microsoft add a setting to turn off screenshot capture separately from Copilot Chat? Watch Message center and the Copilot settings page in the Microsoft 365 admin center.
 - Are captured images kept with the conversation history, and for how long? Watch the Copilot Chat privacy documentation.
@@ -181,10 +184,4 @@ Microsoft documents no admin setting for the screenshot button itself at the tim
 risk: Low. Users could already attach screenshots by hand; the button makes it quicker, and the prompts stay inside Copilot Chat under enterprise data protection for work accounts.
 cost: None. Microsoft lists the feature under Copilot Chat, which Microsoft states is available at no additional cost to users with an eligible Microsoft 365 subscription.
 impact: Medium. Copilot Chat users on Windows see a new capture button; nothing changes for users who do not select it.
--->
-
-<!-- verifier-findings (2026-12-04, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] Data exposure; Governance controls; Open questions / absence: Microsoft has not stated whether the DLP sensitive-prompt check reads text inside an attached screenshot. | Found: DLP can't scan the contents of files that you upload directly into prompts, so evaluation of the uploaded file for sensitive data doesn't occur. DLP only checks the text you type into the prompt itself. | Fix: Replace both statements that image inspection is unstated with: 'Microsoft states that this DLP control checks only text typed into the prompt and cannot scan files uploaded directly into prompts; do not rely on it to inspect attached screenshots.' Remove the corresponding Open questions bullet. Cite https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about#files-uploaded-in-prompts. | Source: https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about#files-uploaded-in-prompts
 -->

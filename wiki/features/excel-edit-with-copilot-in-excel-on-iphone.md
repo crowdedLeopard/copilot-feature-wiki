@@ -15,7 +15,7 @@ risk: "medium"
 cost: "medium"
 impact: "medium"
 defaultState: "unknown"
-action: "prepare"
+action: "review"
 licensing:
   model: "add-on"
   notes: "Microsoft's Copilot service description lists Edit with Copilot in Word, Excel, PowerPoint, and OneNote as a Microsoft 365 Copilot (Premium) feature that needs a Microsoft 365 Copilot licence, an add-on plan with licensing prerequisites. Nothing specific to iPhone is published."
@@ -49,6 +49,9 @@ sources:
   - title: "Audit logs for Copilot and AI applications"
     url: "https://learn.microsoft.com/purview/audit-copilot"
     kind: "learn"
+  - title: "Microsoft Copilot overview"
+    url: "https://learn.microsoft.com/copilot/plan/copilot-overview"
+    kind: "learn"
   - title: "Which users hold the Microsoft 365 Copilot licence the service description ties Edit with Copilot to (Microsoft 365 admin center)"
     url: "https://learn.microsoft.com/microsoft-365/admin/manage/assign-licenses-to-users"
     kind: "learn"
@@ -77,12 +80,12 @@ controls:
     ui:
       surface: "Microsoft 365 Apps admin center"
       path: "Customization > Policy Management > Policy configurations > Create > Configure Settings > Allow the use of connected experiences in Office that analyze content"
-      docs: "https://learn.microsoft.com/microsoft-365-apps/admin-center/overview-cloud-policy"
+      docs: "https://learn.microsoft.com/microsoft-365-apps/privacy/ios-privacy-preferences"
     api:
       kind: "other"
       call: "MDM app configuration key OfficeExperiencesAnalyzingContentPreference set to FALSE"
       docs: "https://learn.microsoft.com/microsoft-365-apps/privacy/ios-privacy-preferences"
-    note: "Existing control. Turning it off removes Copilot features from Excel, OneNote, Outlook, PowerPoint and Word on iOS. Cloud Policy can target all users or specific groups."
+    note: "Existing control. Turning it off removes Copilot features from Excel, OneNote, Outlook, PowerPoint and Word on iOS. For Outlook on iOS, configure privacy settings through Cloud Policy only; the MDM preference is not an alternative."
   - governs: "Searching audit records of Copilot interactions"
     scope: "tenant"
     ui:
@@ -108,19 +111,23 @@ changes:
     note: "New briefing: Edit with Copilot launched for Excel on iPhone; covers the Microsoft 365 Copilot licence, the iOS connected-experiences policy and Copilot audit search."
   - date: "2026-12-04"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 3 of 46 statements contradicted, 2 unconfirmed; taken offline until corrected"
-version: 1
+  - date: "2026-12-04"
+    note: "Corrected: Cloud Policy path now cites the iOS privacy preferences page; noted Outlook on iOS is configured through Cloud Policy only; reworded licence removal to Premium entitlement; removed 'multi-step'; action set to review."
+  - date: "2026-12-04"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 47 statements not yet confirmed"
+version: 2
 verification:
-  status: "held"
+  status: "verified-with-gaps"
   date: "2026-12-04"
-  version: 1
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 46
-  confirmed: 41
-  unconfirmed: 2
-  contradicted: 3
-  attempts: 1
-  hash: "1333bddd4ea098ed8ca558bf432065db"
+  claims: 47
+  confirmed: 46
+  unconfirmed: 0
+  contradicted: 1
+  attempts: 0
+  hash: "0ed03db3d545012fe442de95b611e6fc"
 ---
 
 ## What's changing
@@ -133,7 +140,7 @@ The roadmap record lists the item as Launched, General Availability, targeted fo
 
 ## Why it matters
 
-This puts multi-step, Copilot-made workbook changes on phones, where users review results on a small screen and, per the roadmap, may not be watching while Copilot works. Expect Copilot-authored edits in shared workbooks from people who would not have rebuilt a sheet on a phone before, and plan for owners of finance and reporting workbooks to check them.
+This puts Copilot-made workbook changes on phones, where users review results on a small screen and, per the roadmap, may not be watching while Copilot works. Expect Copilot-authored edits in shared workbooks from people who would not have rebuilt a sheet on a phone before, and plan for owners of finance and reporting workbooks to check them.
 
 Microsoft has not stated whether Edit with Copilot is on for licensed iPhone users on arrival. No source says existing Excel behaviour changes for users without the licence. The decisions that matter are who holds the Microsoft 365 Copilot licence and whether Copilot features in Office apps on iOS should be available at all, which is set by the connected-experiences policy for iOS.
 
@@ -188,13 +195,13 @@ Microsoft has not stated whether Edit with Copilot is on for licensed iPhone use
 <thead><tr><th>Control</th><th>Admin UI</th><th>API and automation</th></tr></thead>
 <tbody>
 <tr><td data-label="Control"><strong>Which users hold the Microsoft 365 Copilot licence the service description ties Edit with Copilot to</strong><br><small>User</small><br><small class="controls__note">Removing the licence removes all Microsoft 365 Copilot (Premium) features, not Edit with Copilot alone.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Users › Active users › user › Licenses and Apps › Licenses <a href="https://learn.microsoft.com/microsoft-365/admin/manage/assign-licenses-to-users" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-MgUserLicense -UserId $userUPN -AddLicenses @{SkuId = &quot;&lt;SkuId&gt;&quot;} -RemoveLicenses @()</code> <a href="https://learn.microsoft.com/microsoft-365/enterprise/assign-licenses-to-user-accounts-with-microsoft-365-powershell" rel="noopener" class="controls__docs">Learn</a></td></tr>
-<tr><td data-label="Control"><strong>Whether Copilot features are available in Office apps on iOS, Excel included (connected experiences)</strong><br><small>User</small><br><small class="controls__note">Existing control. Turning it off removes Copilot features from Excel, OneNote, Outlook, PowerPoint and Word on iOS. Cloud Policy can target all users or specific groups.</small></td><td data-label="Admin UI"><strong>Microsoft 365 Apps admin center</strong><br>Customization › Policy Management › Policy configurations › Create › Configure Settings › Allow the use of connected experiences in Office that analyze content <a href="https://learn.microsoft.com/microsoft-365-apps/admin-center/overview-cloud-policy" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>API</strong><br><code>MDM app configuration key OfficeExperiencesAnalyzingContentPreference set to FALSE</code> <a href="https://learn.microsoft.com/microsoft-365-apps/privacy/ios-privacy-preferences" rel="noopener" class="controls__docs">Learn</a></td></tr>
+<tr><td data-label="Control"><strong>Whether Copilot features are available in Office apps on iOS, Excel included (connected experiences)</strong><br><small>User</small><br><small class="controls__note">Existing control. Turning it off removes Copilot features from Excel, OneNote, Outlook, PowerPoint and Word on iOS. For Outlook on iOS, configure privacy settings through Cloud Policy only; the MDM preference is not an alternative.</small></td><td data-label="Admin UI"><strong>Microsoft 365 Apps admin center</strong><br>Customization › Policy Management › Policy configurations › Create › Configure Settings › Allow the use of connected experiences in Office that analyze content <a href="https://learn.microsoft.com/microsoft-365-apps/privacy/ios-privacy-preferences" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>API</strong><br><code>MDM app configuration key OfficeExperiencesAnalyzingContentPreference set to FALSE</code> <a href="https://learn.microsoft.com/microsoft-365-apps/privacy/ios-privacy-preferences" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Searching audit records of Copilot interactions</strong><br><small>Tenant</small><br><small class="controls__note">Audit Reader is one role that can search audit logs. CopilotInteraction is the operation for user interactions with Copilot.</small></td><td data-label="Admin UI"><strong>Microsoft Purview portal</strong><br>Solutions › Audit › Search › Workloads › Copilot <a href="https://learn.microsoft.com/copilot/manage/copilot-admin-reports" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Search-UnifiedAuditLog -StartDate &lt;date&gt; -EndDate &lt;date&gt; -Operations CopilotInteraction</code> <a href="https://learn.microsoft.com/powershell/module/exchangepowershell/search-unifiedauditlog" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Setting that turns Edit with Copilot in Excel on iPhone on or off on its own</strong><br><small>Tenant</small><br><small class="controls__note">No setting specific to this feature is documented at the time of writing (December 2026).</small></td><td data-label="Admin UI"><em class="controls__gap">Not yet documented</em></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
 </tbody>
 </table>
 
-No setting specific to Edit with Copilot on iPhone is documented, so the available levers are broad. The connected-experiences policy removes all Copilot features from Excel, Word, PowerPoint, Outlook and OneNote on iOS, not Edit with Copilot alone; Microsoft says that if the preference is not set, connected experiences that analyse content are available, and work or school users cannot turn them off themselves. The iOS preference can be sent by an MDM server when the Office app is installed, or set through Cloud Policy, which can target all users or specific groups. Licence removal takes away Edit with Copilot along with every other Microsoft 365 Copilot feature.
+No setting specific to Edit with Copilot on iPhone is documented, so the available levers are broad. The connected-experiences policy removes all Copilot features from Excel, Word, PowerPoint, Outlook and OneNote on iOS, not Edit with Copilot alone; Microsoft says that if the preference is not set, connected experiences that analyse content are available, and work or school users cannot turn them off themselves. The iOS preference can be sent by an MDM server when the Office app is installed, or set through Cloud Policy, which can target all users or specific groups. For Outlook on iOS, configure privacy settings through Cloud Policy only; the MDM preference is not an alternative for Outlook. Licence removal takes away entitlement to Edit with Copilot along with the other Microsoft 365 Copilot (Premium) features.
 
 ## Open questions
 
@@ -210,13 +217,12 @@ cost: Medium. Microsoft's Copilot service description lists Edit with Copilot in
 impact: Medium. Excel users on iPhone who hold a Microsoft 365 Copilot licence notice it, along with the owners of workbooks they edit with Copilot.
 -->
 
-<!-- verifier-findings (2026-12-04, held; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-04, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, major] Why it matters: first sentence / behaviour: The iPhone feature supports multi-step workbook changes. | Found: Searched: '"Edit with Copilot" "iPhone"'; 'Excel iPhone Edit Copilot background processing save workbook permissions sign in'. Read roadmap and release notes; multi-step updates are described for Windows, Web and Mac, not specifically iPhone. | Fix: Replace 'This puts multi-step, Copilot-made workbook changes on phones' with 'This puts Copilot-made workbook changes on phones'.
-- [unsupported, blocker] controls[1].ui; Governance controls table / admin-path: The linked Cloud Policy overview documents the path through Configure Settings to Allow the use of connected experiences in Office that analyze content. | Found: Searched: read Cloud Policy overview and iOS privacy preferences. The overview documents Customization > Policy Management > Policy configurations > Create > Configure Settings, but never names this setting; iOS privacy preferences names it. | Fix: Set controls[1].ui.docs and its rendered Learn link to https://learn.microsoft.com/microsoft-365-apps/privacy/ios-privacy-preferences, which names the setting and links to the already-cited Cloud Policy overview for navigation. Keep both sources.
-- [contradicted, blocker] Governance controls: paragraph after table; controls[1].note / applicability: The iOS privacy preference described as covering all five listed apps can be deployed either by MDM app configuration or Cloud Policy without an Outlook exception. | Found: Privacy settings for Outlook for iOS and OneDrive for iOS can only be configured by using Cloud Policy. | Fix: Add to controls[1].note and the paragraph after the table: 'For Outlook on iOS, configure privacy settings through Cloud Policy only; the MDM preference is not an alternative for Outlook.' | Source: https://learn.microsoft.com/microsoft-365-apps/privacy/ios-privacy-preferences
-- [contradicted, blocker] Governance controls: final sentence / licensing: Licence removal takes away Edit with Copilot along with every other Microsoft 365 Copilot feature. | Found: Microsoft 365 Copilot (Basic) refers to users without the Copilot add-on license, but who have access to Copilot capabilities inside apps (for example, Word or Excel). | Fix: Replace the final sentence of Governance controls with 'Licence removal takes away entitlement to Edit with Copilot along with the other Microsoft 365 Copilot (Premium) features.' | Source: https://learn.microsoft.com/copilot/plan/copilot-overview#copilot-features-in-microsoft-365-apps
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [contradicted, minor] front matter: action / consistency: The prepare action fits a capability whose default is unknown and for which no source says existing behaviour changes. | Found: action: "prepare"; defaultState: "unknown"; 'No source says existing Excel behaviour changes for users without the licence.' | Fix: Set action to 'review': the assessment scale explicitly assigns review to a new capability with an unstated default when no source says existing behaviour changes.
+- [supported, minor] front matter: licensing.model; Cost and licensing; rationale: cost / licensing: Microsoft 365 Copilot is an add-on plan with licensing prerequisites. | Found: Microsoft 365 Copilot is an add-on plan with specific licensing prerequisites. | Fix: Retain the attributed service-description statement, but add: 'The licensing options page also says Microsoft Copilot is available with Microsoft 365 E7 or as an add-on for eligible plans.' Cite https://learn.microsoft.com/copilot/plan/copilot-license-options, which explicitly lists both routes. | Source: https://learn.microsoft.com/office365/servicedescriptions/office-365-platform-service-description/microsoft-365-copilot
+- [supported, minor] controls[1].governs; controls[1].note; Risk assessment; Governance controls; rationale: risk / applicability: Disabling connected experiences that analyse content makes Copilot unavailable in Excel, OneNote, Outlook, PowerPoint and Word on iOS. | Found: If you turn off connected experiences that analyze your content ... Microsoft Copilot features won't be available ... Excel ... OneNote ... Outlook ... PowerPoint ... Word. This applies to ... the most current version ... on Windows, Mac, iOS, or Android devices. | Fix: Qualify the policy's reach with the source's version condition: 'In the most current versions of Excel, OneNote, Outlook, PowerPoint and Word on iOS, turning off connected experiences that analyse content makes Copilot features unavailable.' | Source: https://learn.microsoft.com/copilot/plan/microsoft-365-copilot-privacy
+- [supported, minor] controls[1].ui; Governance controls table / admin-path: The connected-experiences setting is reached through Customization > Policy Management > Policy configurations > Create > Configure Settings. | Found: Under Customization, select Policy Management. ... On the Policy configurations page, select Create. ... On the Choose the scope page ... On the Configure Settings page, select the policies | Fix: Use 'Customization > Policy Management > Policy configurations > Create > Start with the basics > Choose the scope > Configure Settings > Allow the use of connected experiences in Office that analyze content'. The omitted pages concern fields and targeting, not a wrong route. Keep the existing iOS docs link, which supplies the setting's final label. | Source: https://learn.microsoft.com/microsoft-365-apps/admin-center/overview-cloud-policy
+- [supported, minor] Governance guidance: At rollout / behaviour: Workbook owners can use version history to review changes to shared Excel files. | Found: During a review of the version history within a Microsoft Office document, such as a Word or Excel file, versions can be compared to determine what the differences are. | Fix: Cite https://learn.microsoft.com/sharepoint/version-overview beside the version-history recommendation; it documents version history for files in SharePoint and OneDrive. | Source: https://learn.microsoft.com/sharepoint/version-overview
+- [contradicted, minor] Governance guidance: At rollout; Governance controls table / consistency: Every control the governance checklist tells readers to check is represented in the controls table. | Found: Ask owners of shared finance and reporting workbooks to check version history after Copilot edits made on phones. The controls table lists licensing, connected experiences, audit search and the missing feature-only switch, but not version history. | Fix: The 'At rollout' version-history check has no corresponding controls-table row. Remove that checklist bullet if retaining the existing table.
 -->

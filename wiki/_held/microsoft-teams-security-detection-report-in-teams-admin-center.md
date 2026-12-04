@@ -77,18 +77,20 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 65 statements confirmed"
   - date: "2026-11-30"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 66 statements confirmed"
+  - date: "2026-12-04"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 2 of 70 statements contradicted, 0 unconfirmed; taken offline until corrected"
 version: 2
 verification:
-  status: "verified"
-  date: "2026-11-30"
+  status: "held"
+  date: "2026-12-04"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 66
-  confirmed: 66
+  claims: 70
+  confirmed: 68
   unconfirmed: 0
-  contradicted: 0
-  attempts: 0
+  contradicted: 2
+  attempts: 1
   hash: "71a4308f7c9b1b8dbf8b2cc1a337aa81"
 ---
 
@@ -176,4 +178,11 @@ The Sender MRI column is meant for blocking the sender on the External Access pa
 risk: Low. The report only shows detections that Teams security protections have already raised, and the exported CSV adds sender and recipient identifiers that need handling as personal data.
 cost: Low. The only cost the sources show is admin time to review and export detections; no licence requirement or meter specific to this report is published.
 impact: Low. Teams and security administrators notice it; the report displays sender and recipient information for administrators.
+-->
+
+<!-- verifier-findings (2026-12-04, held; checked by gpt-6.1-sol)
+The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [contradicted, blocker] controls[1].ui; Governance controls table / admin-path: Weaponizable File Protection is at Messaging settings > Messaging safety > Scan messages for file types that are not allowed in Teams admin center. | Found: In the left navigation, go to Messaging > Messaging settings. ... Under Messaging safety, turn the Weaponizable file protection toggle Off or On. | Fix: Replace controls[1].ui.path and the corresponding rendered table path with 'Messaging > Messaging settings > Messaging safety > Weaponizable file protection', as documented at https://learn.microsoft.com/microsoftteams/weaponizable-file-protection-teams. | Source: https://learn.microsoft.com/microsoftteams/weaponizable-file-protection-teams
+- [contradicted, blocker] controls[1].note; Governance controls table / behaviour: The Weaponizable File Protection feature page says the blocked file-type list is not configurable. | Found: When weaponizable file protection is turned on, you can use the Teams admin center or PowerShell to customize which file extensions are blocked. | Fix: Replace controls[1].note and the corresponding rendered note with: 'Controls the protection, not the report. When protection is on, Microsoft documents customizing blocked file extensions in the Teams admin center or PowerShell; the PowerShell reference documents CustomBlockList with FileTypeBlockList when FileTypeCheck is Enabled.' | Source: https://learn.microsoft.com/microsoftteams/weaponizable-file-protection-teams
 -->

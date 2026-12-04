@@ -47,10 +47,10 @@ videos: []
 related: ["microsoft-edge-improved-website-compatibility-with-site-troubleshooting-controls","group-policy","microsoft-edge-choose-a-profile-at-startup","microsoft-edge-v-154-sign-in-to-edge-with-a-google-account"]
 controls:
   - governs: "Availability of \"Fix an issue\" (the PreventDataCollectionForResolvingBrowsingIssues policy the roadmap names)"
-    scope: "user"
+    scope: "other"
     ui: null
     api: null
-    note: "Named in the roadmap item; the Microsoft Edge policy reference does not list it at the time of writing (December 2026)."
+    note: "Named in the roadmap item; the Microsoft Edge policy reference does not list it at the time of writing (December 2026). Policy scope is not yet documented."
   - governs: "Which accounts can sign in to Microsoft Edge, including personal Microsoft accounts"
     scope: "other"
     ui:
@@ -75,19 +75,23 @@ changes:
     note: "Corrected three statements the check could not support: the summary now calls it a troubleshooting experience in Settings, and Why it matters keeps to the roadmap's description of the data used. Added the Edge for Business configuration page as a source."
   - date: "2026-12-04"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 0 of 37 statements contradicted, 1 unconfirmed; taken offline until corrected"
-version: 2
+  - date: "2026-12-04"
+    note: "Corrected the scope of the PreventDataCollectionForResolvingBrowsingIssues control row: the policy's scope is not yet documented, so the row no longer calls it user-scoped."
+  - date: "2026-12-04"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 38 statements confirmed"
+version: 3
 verification:
-  status: "held"
+  status: "verified"
   date: "2026-12-04"
-  version: 2
+  version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 37
-  confirmed: 36
-  unconfirmed: 1
+  claims: 38
+  confirmed: 38
+  unconfirmed: 0
   contradicted: 0
-  attempts: 2
-  hash: "367f52babd2ea8d6e3569c387c3475b7"
+  attempts: 0
+  hash: "f68a3cb3b2b45c4101f3c99da784defd"
 ---
 
 ## What's changing
@@ -157,7 +161,7 @@ Microsoft has not stated what happens on arrival if nobody acts. The roadmap mak
 <table class="controls">
 <thead><tr><th>Control</th><th>Admin UI</th><th>API and automation</th></tr></thead>
 <tbody>
-<tr><td data-label="Control"><strong>Availability of &quot;Fix an issue&quot; (the PreventDataCollectionForResolvingBrowsingIssues policy the roadmap names)</strong><br><small>User</small><br><small class="controls__note">Named in the roadmap item; the Microsoft Edge policy reference does not list it at the time of writing (December 2026).</small></td><td data-label="Admin UI"><em class="controls__gap">Not yet documented</em></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
+<tr><td data-label="Control"><strong>Availability of &quot;Fix an issue&quot; (the PreventDataCollectionForResolvingBrowsingIssues policy the roadmap names)</strong><br><small class="controls__note">Named in the roadmap item; the Microsoft Edge policy reference does not list it at the time of writing (December 2026). Policy scope is not yet documented.</small></td><td data-label="Admin UI"><em class="controls__gap">Not yet documented</em></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
 <tr><td data-label="Control"><strong>Which accounts can sign in to Microsoft Edge, including personal Microsoft accounts</strong><br><small class="controls__note">Existing policy, not specific to this feature: it blocks sign-in with non-matching accounts and signs out non-matching profiles. Mandatory only.</small></td><td data-label="Admin UI"><strong>Group Policy (Administrative Templates)</strong><br>Administrative Templates › Microsoft Edge › Restrict which accounts can be used to sign in to Microsoft Edge <a href="https://learn.microsoft.com/deployedge/microsoft-edge-policies/restrictsignintopattern" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>API</strong><br><code>Registry value RestrictSigninToPattern (REG_SZ) under SOFTWARE\Policies\Microsoft\Edge</code> <a href="https://learn.microsoft.com/deployedge/microsoft-edge-policies/restrictsignintopattern" rel="noopener" class="controls__docs">Learn</a></td></tr>
 </tbody>
 </table>
@@ -178,10 +182,4 @@ The roadmap names `PreventDataCollectionForResolvingBrowsingIssues` as the contr
 risk: Medium. With the user's consent, Edge uses browser diagnostic and settings information from profiles on organisation devices, and the policy the roadmap names to control it is not yet in the Edge policy reference.
 cost: Low. The only cost the sources show is admin time to decide on the policy and brief the helpdesk; licensing for this feature is not yet published.
 impact: Low. The roadmap scopes it to enterprise users signed in to Edge with a personal Microsoft account, and each one chooses whether to describe an issue and consent.
--->
-
-<!-- verifier-findings (2026-12-04, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, blocker] controls[0].scope; Governance controls table: User / applicability: PreventDataCollectionForResolvingBrowsingIssues is a user-scoped policy. | Found: Searched: PreventDataCollectionForResolvingBrowsingIssues registry Group Policy default; exact policy-name search in fetched Edge Policies and Learn results. No policy reference or supported targeting scope found; the roadmap names availability control, not its scope. | Fix: Set controls[0].scope to "other" and append "Policy scope is not yet documented." to its note. The roadmap's audience does not establish the policy's configuration scope.
 -->

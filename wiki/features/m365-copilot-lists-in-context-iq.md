@@ -91,19 +91,23 @@ changes:
     note: "New briefing: SharePoint lists in the Context IQ menu of Copilot Chat, with licence gating, list limits and Restricted Content Discovery as the site-level control."
   - date: "2026-12-04"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 46 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 1
+  - date: "2026-12-04"
+    note: "Corrected the note on product names: the roadmap item already uses the new name Microsoft Copilot; only the release notes use the older names."
+  - date: "2026-12-04"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 44 statements not yet confirmed"
+version: 2
 verification:
-  status: "held"
+  status: "verified-with-gaps"
   date: "2026-12-04"
-  version: 1
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 46
-  confirmed: 45
+  claims: 44
+  confirmed: 43
   unconfirmed: 0
   contradicted: 1
-  attempts: 1
-  hash: "beaa2776c30756f0844e9a9298147aa6"
+  attempts: 0
+  hash: "a61bc756df4d6d0973a12531cbcdabd0"
 ---
 
 ## What's changing
@@ -112,7 +116,7 @@ Users can now search for and select a SharePoint list from the Context IQ menu i
 
 Microsoft's support article calls this the references menu, opened by typing **/** in the compose box. Copilot displays the SharePoint sites, pages and lists that the user has recently interacted with or that were shared with them. Copilot supports referencing up to 20,000 list items at a time, and attachment columns and lookup columns aren't supported. The same article says only files are available to reference for users without a Microsoft Copilot licence, and only files when a licensed user turns off the **Work IQ** button in chat.
 
-The roadmap item lists the change as Launched, at general availability, for the Web platform in the Worldwide (Standard Multi-Tenant) cloud, with a target date of March CY2026. Microsoft has since renamed Microsoft 365 Copilot to Microsoft Copilot and Microsoft 365 Copilot Chat to Microsoft Copilot Chat; the roadmap item and release notes use the older names.
+The roadmap item lists the change as Launched, at general availability, for the Web platform in the Worldwide (Standard Multi-Tenant) cloud, with a target date of March CY2026. Microsoft has since renamed Microsoft 365 Copilot to Microsoft Copilot and Microsoft 365 Copilot Chat to Microsoft Copilot Chat; the release notes use the older names.
 
 ## Why it matters
 
@@ -197,10 +201,9 @@ cost: Low. List references come with the Microsoft Copilot licence and Microsoft
 impact: Medium. Users with a Microsoft Copilot licence on the web notice a new list option in the references menu; users without the licence can reference only files.
 -->
 
-<!-- verifier-findings (2026-12-04, held; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-04, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] What's changing, third paragraph / record: The roadmap item uses the older product names. | Found: "title": "Microsoft Copilot (Microsoft 365): Lists in Context IQ" | Fix: Replace 'the roadmap item and release notes use the older names' with 'the release notes use the older names'. The supplied roadmap record already titles the product 'Microsoft Copilot (Microsoft 365)'.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[1].ui; Governance controls table; Governance guidance, At rollout / admin-path: The site discovery path is SharePoint admin center > Sites > Active sites > site > Settings > Restrict content from Microsoft Copilot. | Found: expand Sites and select Active sites. ... Select the site you want to configure. ... Open the Settings tab, and then turn Restrict content from Microsoft Copilot on. | Fix: Keep the cited path. Add to the row note: 'Microsoft's readiness guide labels the same setting Restrict content discovery > On.' Cite https://learn.microsoft.com/microsoft-365/copilot/get-ready-copilot-sharepoint-advanced-management#step-3-prevent-accidental-oversharing, which gives Sites > Active sites > site > Settings > Restrict content discovery > On. | Source: https://learn.microsoft.com/sharepoint/restricted-content-discovery
+- [supported, minor] controls[1].ui; Governance guidance: At rollout / admin-path: Restricted Content Discovery is configured at SharePoint admin center > Sites > Active sites > site > Settings > Restrict content from Microsoft Copilot. | Found: expand Sites and select Active sites. ... Select the site you want to configure. ... Open the Settings tab, and then turn Restrict content from Microsoft Copilot on. | Fix: Keep the path supported by the control's own page. Add: 'Microsoft's readiness guidance at https://learn.microsoft.com/sharepoint/get-ready-copilot-sharepoint-advanced-management#step-3-prevent-accidental-oversharing instead labels the setting Restrict content discovery > On.' | Source: https://learn.microsoft.com/sharepoint/restricted-content-discovery
+- [contradicted, minor] front matter: action / consistency: The act-now rating fits the briefing's description of an optional list-reference capability. | Found: action: "act-now"; defaultState: "user-opt-in". The standard defines review as 'an optional capability ... that changes nothing until an admin or maker chooses it. Check fit.' | Fix: Set action to "review": this is a user-selected new capability, and no supplied notice sets an administrator deadline.
 -->

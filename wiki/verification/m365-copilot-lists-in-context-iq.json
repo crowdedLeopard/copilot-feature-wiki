@@ -2,39 +2,33 @@
   "slug": "m365-copilot-lists-in-context-iq",
   "roadmapId": 422308,
   "title": "Microsoft Copilot Chat: select SharePoint lists in the Context IQ menu to ground prompts",
-  "status": "held",
+  "status": "verified-with-gaps",
   "date": "2026-12-04",
-  "version": 1,
+  "version": 2,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
-  "attempts": 1,
+  "attempts": 0,
   "standard": "8d9ea11d6387",
   "writerStandard": "09a7e0bf2292",
-  "verifierVerdict": "hold",
+  "verifierVerdict": "pass",
   "notes": [],
-  "hold": {
-    "reason": "failed",
-    "since": "2026-12-04",
-    "reasons": [
-      "1 blocking finding (claim 20)"
-    ]
-  },
+  "hold": null,
   "counts": {
-    "claims": 46,
-    "confirmed": 45,
+    "claims": 44,
+    "confirmed": 43,
     "unconfirmed": 0,
     "contradicted": 1,
-    "blocker": 1,
+    "blocker": 0,
     "major": 0,
-    "minor": 1
+    "minor": 2
   },
-  "summary": "The licensing, list limits, administrator paths and PowerShell calls are supported. One attribution needs correction: the supplied roadmap record already uses Microsoft Copilot, contrary to the statement that it uses the older product names. Microsoft's readiness guide also gives a different label for the site discovery setting.",
+  "summary": "The briefing's licensing, list limits and administrative controls are supported by Microsoft's documentation, and its rollout facts match the roadmap. Minor corrections concern the action rating and a differing setting label on another Microsoft guidance page.",
   "claims": [
     {
       "n": 1,
-      "where": "summary; What's changing; Why it matters; rationale: impact",
+      "where": "title; summary; What's changing; Why it matters; rationale: impact",
       "type": "record",
-      "claim": "Users can search for and select SharePoint lists through Context IQ to ground Copilot Chat prompts.",
+      "claim": "Users can search for and select SharePoint lists through Context IQ to ground prompts in Copilot Chat.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "Users will be able to search for and select SharePoint Lists through the Context IQ menu to help ground their prompts when using Copilot Chat.",
@@ -65,9 +59,9 @@
     },
     {
       "n": 4,
-      "where": "front matter: platforms; summary; What's changing; Scope; Open questions; rationale: impact",
+      "where": "front matter: platforms; summary; What's changing; Scope; Open questions",
       "type": "record",
-      "claim": "Web is the only platform listed in the roadmap record.",
+      "claim": "Web is the platform listed for this feature.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"platforms\": [\"Web\"]",
@@ -100,7 +94,7 @@
       "n": 7,
       "where": "front matter: previewDate",
       "type": "record",
-      "claim": "The roadmap record supplies no preview date.",
+      "claim": "The roadmap supplies no preview date.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"previewDate\": null",
@@ -109,51 +103,62 @@
     },
     {
       "n": 8,
-      "where": "What's changing, first paragraph",
-      "type": "date",
-      "claim": "The release notes describe Lists in Context IQ under July 29, 2026.",
+      "where": "front matter: roadmapModified",
+      "type": "record",
+      "claim": "The roadmap modification timestamp is 2026-06-02T23:00:40.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/release-notes#july-29,-2026",
-      "quote": "## July 29, 2026\n### Microsoft 365 Copilot Chat\n1. **Lists in Context IQ** [Web]",
+      "source": "roadmap record",
+      "quote": "\"modified\": \"2026-06-02T23:00:40\"",
       "severity": null,
       "fix": null
     },
     {
       "n": 9,
-      "where": "What's changing, first paragraph",
-      "type": "behaviour",
-      "claim": "Previously users could not directly access SharePoint lists within Context IQ.",
+      "where": "What's changing",
+      "type": "date",
+      "claim": "Microsoft documents Lists in Context IQ in its July 29, 2026 release notes.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/release-notes#july-29,-2026",
-      "quote": "Previously, users could not directly access SharePoint Lists within Context IQ when composing prompts in Copilot Chat.",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/release-notes",
+      "quote": "July 29, 2026 ... Microsoft 365 Copilot Chat ... Lists in Context IQ [Web]",
       "severity": null,
       "fix": null
     },
     {
       "n": 10,
-      "where": "What's changing, first paragraph",
-      "type": "behaviour",
-      "claim": "The documented procedure is to open Copilot Chat and Context IQ, search for a list by name, and select it to scope the prompt.",
+      "where": "What's changing",
+      "type": "admin-path",
+      "claim": "The release notes instruct users to open Copilot Chat, click Context IQ, search for a list by name and select it to scope the prompt.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/release-notes#july-29,-2026",
-      "quote": "Open Copilot Chat and click the Context IQ menu.\nSearch for a SharePoint List by name.\nSelect the desired list to scope your prompt before entering your query.",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/release-notes",
+      "quote": "Open Copilot Chat and click the Context IQ menu. ... Search for a SharePoint List by name. ... Select the desired list to scope your prompt before entering your query.",
       "severity": null,
       "fix": null
     },
     {
       "n": 11,
-      "where": "What's changing, second paragraph",
+      "where": "What's changing",
       "type": "behaviour",
-      "claim": "The support article calls this the references menu and documents opening it by typing /.",
+      "claim": "Previously, users could not directly access SharePoint lists within Context IQ.",
       "status": "supported",
-      "source": "https://support.microsoft.com/en-us/topic/using-context-iq-to-refer-to-specific-files-people-and-more-in-microsoft-365-copilot-272ac2c1-c5f7-49c9-8a42-2a8a87846fa0",
-      "quote": "When you initiate the references menu, relevant content is suggested ... To reference a specific piece of information, type / and begin typing the people, file, meeting, or email you wish to link.",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/release-notes",
+      "quote": "Previously, users could not directly access SharePoint Lists within Context IQ when composing prompts in Copilot Chat.",
       "severity": null,
       "fix": null
     },
     {
       "n": 12,
-      "where": "What's changing, second paragraph; Why it matters",
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "Microsoft calls it the references menu, opened by typing / in chat.",
+      "status": "supported",
+      "source": "https://support.microsoft.com/en-us/topic/using-context-iq-to-refer-to-specific-files-people-and-more-in-microsoft-365-copilot-272ac2c1-c5f7-49c9-8a42-2a8a87846fa0",
+      "quote": "When you initiate the references menu, relevant content is suggested ... To reference a specific piece of information, type / and begin typing",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 13,
+      "where": "What's changing; Why it matters",
       "type": "behaviour",
       "claim": "Copilot displays SharePoint sites, pages and lists recently interacted with or shared with the user.",
       "status": "supported",
@@ -163,8 +168,8 @@
       "fix": null
     },
     {
-      "n": 13,
-      "where": "What's changing; Why it matters; Risk assessment; Scope; Governance guidance; rationale: risk",
+      "n": 14,
+      "where": "What's changing; Why it matters; Risk assessment; Scope; governance; rationale: risk",
       "type": "behaviour",
       "claim": "Copilot supports referencing up to 20,000 list items at a time.",
       "status": "supported",
@@ -174,21 +179,10 @@
       "fix": null
     },
     {
-      "n": 14,
-      "where": "What's changing; Risk assessment; Scope; Governance guidance",
-      "type": "behaviour",
-      "claim": "Referencing attachment columns in SharePoint lists is not supported.",
-      "status": "supported",
-      "source": "https://support.microsoft.com/en-us/topic/using-context-iq-to-refer-to-specific-files-people-and-more-in-microsoft-365-copilot-272ac2c1-c5f7-49c9-8a42-2a8a87846fa0",
-      "quote": "Currently, referencing attachment columns or lookup columns in SharePoint lists isn't supported.",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 15,
       "where": "What's changing; Risk assessment; Scope; Governance guidance",
       "type": "behaviour",
-      "claim": "Referencing lookup columns in SharePoint lists is not supported.",
+      "claim": "Referencing SharePoint list attachment columns is not supported.",
       "status": "supported",
       "source": "https://support.microsoft.com/en-us/topic/using-context-iq-to-refer-to-specific-files-people-and-more-in-microsoft-365-copilot-272ac2c1-c5f7-49c9-8a42-2a8a87846fa0",
       "quote": "Currently, referencing attachment columns or lookup columns in SharePoint lists isn't supported.",
@@ -197,7 +191,18 @@
     },
     {
       "n": 16,
-      "where": "front matter: licensing.notes; What's changing; Risk assessment; Cost and licensing; Scope; rationale: impact",
+      "where": "What's changing; Risk assessment; Scope; Governance guidance",
+      "type": "behaviour",
+      "claim": "Referencing SharePoint list lookup columns is not supported.",
+      "status": "supported",
+      "source": "https://support.microsoft.com/en-us/topic/using-context-iq-to-refer-to-specific-files-people-and-more-in-microsoft-365-copilot-272ac2c1-c5f7-49c9-8a42-2a8a87846fa0",
+      "quote": "Currently, referencing attachment columns or lookup columns in SharePoint lists isn't supported.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 17,
+      "where": "What's changing; licensing notes; Risk assessment; Cost and licensing; Scope; rationale: impact",
       "type": "licensing",
       "claim": "Users without a Microsoft Copilot licence can reference only files.",
       "status": "supported",
@@ -207,19 +212,19 @@
       "fix": null
     },
     {
-      "n": 17,
+      "n": 18,
       "where": "What's changing; Risk assessment; Scope; Governance controls",
       "type": "behaviour",
-      "claim": "Licensed users can turn Work IQ off in chat, in which case only files are available to reference.",
+      "claim": "Licensed users who turn off Work IQ in chat can reference only files.",
       "status": "supported",
       "source": "https://support.microsoft.com/en-us/topic/using-context-iq-to-refer-to-specific-files-people-and-more-in-microsoft-365-copilot-272ac2c1-c5f7-49c9-8a42-2a8a87846fa0",
-      "quote": "Only files are available to reference when you've turned off Work IQ in chat. ... At the top right of the chat page, turn off the Work IQ button.",
+      "quote": "Only files are available to reference when you've turned off Work IQ in chat.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 18,
-      "where": "What's changing, third paragraph; Cost and licensing",
+      "n": 19,
+      "where": "What's changing; Cost and licensing",
       "type": "behaviour",
       "claim": "Microsoft 365 Copilot has been renamed Microsoft Copilot.",
       "status": "supported",
@@ -229,8 +234,8 @@
       "fix": null
     },
     {
-      "n": 19,
-      "where": "What's changing, third paragraph",
+      "n": 20,
+      "where": "What's changing",
       "type": "behaviour",
       "claim": "Microsoft 365 Copilot Chat has been renamed Microsoft Copilot Chat.",
       "status": "supported",
@@ -240,24 +245,13 @@
       "fix": null
     },
     {
-      "n": 20,
-      "where": "What's changing, third paragraph",
-      "type": "record",
-      "claim": "The roadmap item uses the older product names.",
-      "status": "contradicted",
-      "source": "roadmap record",
-      "quote": "\"title\": \"Microsoft Copilot (Microsoft 365): Lists in Context IQ\"",
-      "severity": "blocker",
-      "fix": "Replace 'the roadmap item and release notes use the older names' with 'the release notes use the older names'. The supplied roadmap record already titles the product 'Microsoft Copilot (Microsoft 365)'."
-    },
-    {
       "n": 21,
-      "where": "What's changing, third paragraph",
+      "where": "What's changing",
       "type": "behaviour",
-      "claim": "The release notes use the older Microsoft 365 Copilot Chat name.",
+      "claim": "The release notes use the older Microsoft 365 Copilot and Microsoft 365 Copilot Chat names.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/release-notes#july-29,-2026",
-      "quote": "### Microsoft 365 Copilot Chat\n1. **Lists in Context IQ** [Web]",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/release-notes",
+      "quote": "Microsoft 365 Copilot ... Microsoft 365 Copilot Chat ... Lists in Context IQ",
       "severity": null,
       "fix": null
     },
@@ -265,51 +259,40 @@
       "n": 22,
       "where": "Why it matters; Risk assessment; Governance controls; rationale: risk",
       "type": "applicability",
-      "claim": "Copilot access to the list content remains scoped by the user's permissions.",
+      "claim": "Copilot's access to organisational content is scoped by user permissions.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/plan/copilot-overview",
-      "quote": "However, all experiences are powered by: ... Access scoped by user permissions (security and compliance enforced)",
+      "quote": "Access scoped by user permissions (security and compliance enforced)",
       "severity": null,
       "fix": null
     },
     {
       "n": 23,
-      "where": "Risk assessment, Security & identity",
-      "type": "applicability",
-      "claim": "Copilot's security and compliance protections are enforced for this experience.",
+      "where": "Risk assessment: Security & identity",
+      "type": "behaviour",
+      "claim": "Microsoft's overview states that security and compliance are enforced.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/release-notes#july-29,-2026",
-      "quote": "This integration supports Microsoft 365 security and compliance policies for data access.",
+      "source": "https://learn.microsoft.com/copilot/plan/copilot-overview",
+      "quote": "Access scoped by user permissions (security and compliance enforced)",
       "severity": null,
       "fix": null
     },
     {
       "n": 24,
-      "where": "Risk assessment, Security & identity",
+      "where": "Risk assessment: Autonomy & actions",
       "type": "absence",
-      "claim": "No new identity is described for list references.",
+      "claim": "The feature's release notes and support article describe grounding prompts, not changes to list items.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: 'Copilot Chat SharePoint lists Context IQ identity permissions update edit items'; read the Lists in Context IQ release-note passage, the references support article and the overview's user-permission statement; no new identity described.",
+      "quote": "Searched: Copilot Chat SharePoint list references disable tenant policy Graph Context IQ. Read the Lists in Context IQ release-note entry and the complete Refer to specific files and more support article; neither describes list-item writes.",
       "severity": null,
       "fix": null
     },
     {
       "n": 25,
-      "where": "Risk assessment, Autonomy & actions",
-      "type": "absence",
-      "claim": "The release notes and support article describe grounding prompts, not changes to list items.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: 'Copilot Chat SharePoint lists Context IQ identity permissions update edit items'; read the Lists in Context IQ release-note passage and full references support article; neither describes this feature editing list items.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 26,
-      "where": "front matter: licensing.model; summary; Cost and licensing; Scope; rationale: cost",
+      "where": "front matter: licensing.model; summary; controls[0].note; Cost and licensing; rationale: cost",
       "type": "licensing",
-      "claim": "List references are included with the Microsoft Copilot licence.",
+      "claim": "List references are an included capability of the Microsoft Copilot licence, rather than a separately licensed list feature.",
       "status": "supported",
       "source": "https://support.microsoft.com/en-us/topic/using-context-iq-to-refer-to-specific-files-people-and-more-in-microsoft-365-copilot-272ac2c1-c5f7-49c9-8a42-2a8a87846fa0",
       "quote": "Users with a Microsoft Copilot license (Microsoft Copilot users) ... Only files are available to reference for users without a Microsoft Copilot license. ... Known limitations to referencing SharePoint lists",
@@ -317,10 +300,10 @@
       "fix": null
     },
     {
-      "n": 27,
+      "n": 26,
       "where": "front matter: licensing.notes; Cost and licensing",
       "type": "licensing",
-      "claim": "Microsoft Copilot requires a Microsoft Copilot licence and a qualifying prerequisite licence.",
+      "claim": "Microsoft Copilot users need a Microsoft Copilot licence and a qualifying prerequisite licence.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/plan/microsoft-copilot-requirements",
       "quote": "Users need a Microsoft Copilot license and a qualifying prerequisite license.",
@@ -328,19 +311,30 @@
       "fix": null
     },
     {
-      "n": 28,
-      "where": "front matter: licensing.notes; Cost and licensing, Meter; rationale: cost",
+      "n": 27,
+      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
       "type": "absence",
-      "claim": "No separate charge or meter for referencing lists is published.",
+      "claim": "Microsoft publishes no separate charge or meter for referencing lists as of December 2026.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: 'Copilot Chat SharePoint list references pricing meter charge Context IQ'; read Copilot requirements, the references support article, Lists in Context IQ release notes and Copilot pay-as-you-go meters; none names a separate list-reference charge.",
+      "quote": "Searched: Copilot SharePoint lists references separate charge meter licensing pricing. Read requirements, overview, the references support article and the pay-as-you-go meters search excerpt; no list-reference-specific charge or meter was stated.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 28,
+      "where": "controls[1].note; Cost and licensing",
+      "type": "licensing",
+      "claim": "Restricted Content Discovery requires Copilot licensing and SharePoint Advanced Management availability.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/restricted-content-discovery",
+      "quote": "You can configure Restricted Content Discovery if your organization is licensed for Copilot and has SharePoint Advanced Management available.",
       "severity": null,
       "fix": null
     },
     {
       "n": 29,
-      "where": "Cost and licensing, Indirect costs",
+      "where": "Cost and licensing",
       "type": "licensing",
       "claim": "SharePoint Advanced Management is available as part of Microsoft 365 Copilot or as an add-on.",
       "status": "supported",
@@ -351,20 +345,9 @@
     },
     {
       "n": 30,
-      "where": "controls[1].note; Cost and licensing",
-      "type": "licensing",
-      "claim": "Restricted Content Discovery can be configured when the organisation is licensed for Copilot and has SharePoint Advanced Management available.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/sharepoint/restricted-content-discovery",
-      "quote": "You can configure Restricted Content Discovery if your organization is licensed for Copilot and has SharePoint Advanced Management available.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 31,
-      "where": "controls[0].ui; Governance controls table; Governance guidance, Before rollout",
+      "where": "controls[0].ui; Governance guidance: Before rollout",
       "type": "admin-path",
-      "claim": "The licence assignment path is Microsoft 365 admin center > Users > Active users > user > Licenses and Apps > Licenses.",
+      "claim": "User licences are managed at Microsoft 365 admin center > Users > Active users > user > Licenses and Apps > Licenses.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/admin/manage/assign-licenses-to-users",
       "quote": "go to the Users > Active users page. ... Select the row of the user ... select Licenses and Apps. ... Expand the Licenses section, select the boxes for the licenses that you want to assign",
@@ -372,21 +355,21 @@
       "fix": null
     },
     {
-      "n": 32,
-      "where": "controls[0].api; Governance controls table",
+      "n": 31,
+      "where": "controls[0].api",
       "type": "command",
-      "claim": "Set-MgUserLicense -UserId $userUPN -AddLicenses @{SkuId = \"<SkuId>\"} -RemoveLicenses @() assigns a licence.",
+      "claim": "Set-MgUserLicense -UserId $userUPN -AddLicenses @{SkuId = \"<SkuId>\"} -RemoveLicenses @() assigns a user licence through Microsoft Graph PowerShell.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/enterprise/assign-licenses-to-user-accounts-with-microsoft-365-powershell",
-      "quote": "To assign a license to a user, use the following command in PowerShell.\nSet-MgUserLicense -UserId $userUPN -AddLicenses @{SkuId = \"<SkuId>\"} -RemoveLicenses @()",
+      "quote": "To assign a license to a user, use the following command in PowerShell. ... Set-MgUserLicense -UserId $userUPN -AddLicenses @{SkuId = \"<SkuId>\"} -RemoveLicenses @()",
       "severity": null,
       "fix": null
     },
     {
-      "n": 33,
-      "where": "controls[0].note; Scope, Roles; Governance controls table",
+      "n": 32,
+      "where": "controls[0].note; Scope",
       "type": "role",
-      "claim": "At least License Administrator or User Administrator is required to assign licences.",
+      "claim": "Assigning licences requires at least License Administrator or User Administrator.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/admin/manage/assign-licenses-to-users",
       "quote": "You must be at least a License or User Administrator to assign licenses.",
@@ -394,87 +377,54 @@
       "fix": null
     },
     {
-      "n": 34,
-      "where": "controls[0].note; Governance controls",
-      "type": "applicability",
-      "claim": "The licence row controls assignment of the whole licence, not list references independently.",
+      "n": 33,
+      "where": "controls[1].ui; Governance guidance: At rollout",
+      "type": "admin-path",
+      "claim": "Restricted Content Discovery is configured at SharePoint admin center > Sites > Active sites > site > Settings > Restrict content from Microsoft Copilot.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/admin/manage/assign-licenses-to-users",
-      "quote": "When you use the Active users page to assign or unassign licenses, you assign or unassign users licenses to products.",
+      "source": "https://learn.microsoft.com/sharepoint/restricted-content-discovery",
+      "quote": "expand Sites and select Active sites. ... Select the site you want to configure. ... Open the Settings tab, and then turn Restrict content from Microsoft Copilot on.",
+      "severity": "minor",
+      "fix": "Keep the path supported by the control's own page. Add: 'Microsoft's readiness guidance at https://learn.microsoft.com/sharepoint/get-ready-copilot-sharepoint-advanced-management#step-3-prevent-accidental-oversharing instead labels the setting Restrict content discovery > On.'"
+    },
+    {
+      "n": 34,
+      "where": "controls[1].api",
+      "type": "command",
+      "claim": "Set-SPOSite -Identity <site-url> -RestrictContentOrgWideSearch $true enables Restricted Content Discovery for a site.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/restricted-content-discovery",
+      "quote": "Enable Restricted Content Discovery for a site ... Set-SPOSite -Identity <site-url> -RestrictContentOrgWideSearch $true",
       "severity": null,
       "fix": null
     },
     {
       "n": 35,
-      "where": "controls[1].ui; Governance controls table; Governance guidance, At rollout",
-      "type": "admin-path",
-      "claim": "The site discovery path is SharePoint admin center > Sites > Active sites > site > Settings > Restrict content from Microsoft Copilot.",
+      "where": "controls[1].governs; controls[1].note; Risk assessment; rationale: risk",
+      "type": "applicability",
+      "claim": "Restricted Content Discovery is a site-level control over organisation-wide discovery and Copilot discovery scenarios.",
       "status": "supported",
       "source": "https://learn.microsoft.com/sharepoint/restricted-content-discovery",
-      "quote": "expand Sites and select Active sites. ... Select the site you want to configure. ... Open the Settings tab, and then turn Restrict content from Microsoft Copilot on.",
-      "severity": "minor",
-      "fix": "Keep the cited path. Add to the row note: 'Microsoft's readiness guide labels the same setting Restrict content discovery > On.' Cite https://learn.microsoft.com/microsoft-365/copilot/get-ready-copilot-sharepoint-advanced-management#step-3-prevent-accidental-oversharing, which gives Sites > Active sites > site > Settings > Restrict content discovery > On."
+      "quote": "Restricted Content Discovery affects organization-wide search experiences (SharePoint home, Office.com, Bing) and Microsoft Copilot discovery scenarios, including experiences that rely on tenant-wide content discovery.",
+      "severity": null,
+      "fix": null
     },
     {
       "n": 36,
-      "where": "controls[1].api; Governance controls table",
-      "type": "command",
-      "claim": "Set-SPOSite -Identity <site-url> -RestrictContentOrgWideSearch $true enables Restricted Content Discovery for a site.",
+      "where": "controls[1].note; Risk assessment; Governance guidance; Open questions",
+      "type": "absence",
+      "claim": "Microsoft's Restricted Content Discovery page does not specify whether it affects lists explicitly picked through the references menu.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/sharepoint/restricted-content-discovery",
-      "quote": "## Enable Restricted Content Discovery for a site\n### Use PowerShell\nSet-SPOSite -Identity <site-url> -RestrictContentOrgWideSearch $true",
+      "source": null,
+      "quote": "Searched: \"Restricted Content Discovery\" \"lists\" \"references\". Read the complete RCD page and readiness guidance excerpts. They distinguish tenant-wide discovery from content already in use, but do not classify explicit list references.",
       "severity": null,
       "fix": null
     },
     {
       "n": 37,
-      "where": "controls[1].governs; controls[1].note; Risk assessment; rationale: risk",
-      "type": "applicability",
-      "claim": "Restricted Content Discovery is a site-level control affecting Copilot discovery scenarios.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/sharepoint/restricted-content-discovery",
-      "quote": "Restricted Content Discovery is a site-level setting. ... Restricted Content Discovery affects organization-wide search experiences (SharePoint home, Office.com, Bing) and Microsoft Copilot discovery scenarios, including experiences that rely on tenant-wide content discovery.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 38,
-      "where": "controls[1].note; Risk assessment; Governance guidance; Open questions",
-      "type": "absence",
-      "claim": "The Restricted Content Discovery documentation does not resolve whether lists explicitly picked from the references menu are affected.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: 'Restricted Content Discovery Context IQ references menu SharePoint lists'; read Restricted Content Discovery and the readiness guide. They describe discovery and exclude content already in use, but do not resolve explicit list selection from the references menu.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 39,
-      "where": "controls[2].ui; controls[2].api; summary; Why it matters; Governance controls; Open questions",
-      "type": "absence",
-      "claim": "No tenant-wide UI setting, policy or Microsoft Graph Copilot admin property specifically disabling list references is documented.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: 'Copilot Chat SharePoint lists Context IQ disable admin policy references menu'; read configure-copilot-admin-center and copilotAdminSetting. Neither lists a list-reference switch; copilotAdminSetting has no properties and only limitedMode for Teams sentiment prompts.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 40,
-      "where": "front matter: defaultState; What's changing; Why it matters",
-      "type": "default",
-      "claim": "The feature is user-opt-in: licensed users choose to select a list, without a documented feature-specific admin enablement switch.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/release-notes#july-29,-2026",
-      "quote": "Now, users can search for and select specific SharePoint Lists to ground their prompts ... Select the desired list to scope your prompt before entering your query.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 41,
-      "where": "Scope, Roles; Governance controls",
+      "where": "Scope; Governance controls",
       "type": "role",
-      "claim": "By default only SharePoint administrators can manage Restricted Content Discovery.",
+      "claim": "By default, only SharePoint administrators can manage Restricted Content Discovery.",
       "status": "supported",
       "source": "https://learn.microsoft.com/sharepoint/restricted-content-discovery",
       "quote": "By default, only SharePoint administrators can manage Restricted Content Discovery.",
@@ -482,21 +432,21 @@
       "fix": null
     },
     {
-      "n": 42,
-      "where": "Governance controls, delegation command",
+      "n": 38,
+      "where": "Governance controls",
       "type": "command",
-      "claim": "Set-SPOTenant -DelegateRestrictedContentDiscoverabilityManagement $true delegates management to site administrators for their own sites.",
+      "claim": "Set-SPOTenant -DelegateRestrictedContentDiscoverabilityManagement $true delegates Restricted Content Discovery management to site administrators for their sites.",
       "status": "supported",
       "source": "https://learn.microsoft.com/sharepoint/restricted-content-discovery",
-      "quote": "If you want site administrators to manage the setting for their own sites, enable delegation by using the following PowerShell command:\nSet-SPOTenant -DelegateRestrictedContentDiscoverabilityManagement $true",
+      "quote": "Set-SPOTenant -DelegateRestrictedContentDiscoverabilityManagement $true ... When delegation is enabled, site administrators can manage Restricted Content Discovery for their sites.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 43,
-      "where": "Governance controls, propagation warning",
+      "n": 39,
+      "where": "Governance controls",
       "type": "behaviour",
-      "claim": "For sites with more than 500,000 items, a Restricted Content Discovery update could take more than a week to reflect in search and Copilot.",
+      "claim": "Restricted Content Discovery changes for sites with more than 500,000 items can take more than a week to reflect in search and Copilot.",
       "status": "supported",
       "source": "https://learn.microsoft.com/sharepoint/restricted-content-discovery",
       "quote": "For sites with more than 500,000 items, an update to Restricted Content Discovery could take more than a week to fully process and reflect in search and Copilot experiences.",
@@ -504,21 +454,10 @@
       "fix": null
     },
     {
-      "n": 44,
-      "where": "Governance guidance, After rollout",
+      "n": 40,
+      "where": "Governance guidance: Before rollout",
       "type": "behaviour",
-      "claim": "Microsoft describes Restricted Content Discovery as temporary and describes removing it after permissions review.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/sharepoint/restricted-content-discovery",
-      "quote": "Restricted Content Discovery is designed as a temporary governance control ... After the review is complete, you can remove the restriction and allow the sites to become discoverable again.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 45,
-      "where": "Governance guidance, Before rollout",
-      "type": "behaviour",
-      "claim": "The Restricted Content Discovery page recommends Data Access Governance reports and the content management assessment to identify sites needing review.",
+      "claim": "Microsoft points to Data Access Governance reports and content management assessment to identify sites needing review.",
       "status": "supported",
       "source": "https://learn.microsoft.com/sharepoint/restricted-content-discovery",
       "quote": "Before enabling Restricted Content Discovery, consider using one or more of the following tools and reports to identify sites that require review: ... Content management assessment ... Data Access Governance reports",
@@ -526,26 +465,59 @@
       "fix": null
     },
     {
-      "n": 46,
-      "where": "Open questions, lists larger than 20,000 items",
-      "type": "absence",
-      "claim": "The support article does not specify which items Copilot uses from a list larger than 20,000 items.",
+      "n": 41,
+      "where": "Governance guidance: After rollout",
+      "type": "behaviour",
+      "claim": "Microsoft describes Restricted Content Discovery as temporary and says restrictions can be removed after permissions review.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: 'Copilot referencing 20,000 items selection'; read the full references support article and list-related release-note results. The support article states the 20,000-item maximum but gives no item-selection rule for larger lists.",
+      "source": "https://learn.microsoft.com/sharepoint/restricted-content-discovery",
+      "quote": "Restricted Content Discovery is designed as a temporary governance control ... After the review is complete, you can remove the restriction and allow the sites to become discoverable again.",
       "severity": null,
       "fix": null
+    },
+    {
+      "n": 42,
+      "where": "controls[2]; summary; Why it matters; Governance controls",
+      "type": "absence",
+      "claim": "No feature-specific tenant UI switch or API to disable list references is documented.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Copilot Chat SharePoint list references disable tenant policy Graph Context IQ; \"Copilot\" \"Context IQ\" \"disable\" \"admin\". Read Copilot settings and copilotAdminSetting (Properties: None), plus the user selection steps; no list-reference switch found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 43,
+      "where": "front matter: defaultState",
+      "type": "default",
+      "claim": "List references are user-opt-in: the user selects a list to scope a prompt, with no documented feature-specific admin switch.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/release-notes",
+      "quote": "Select the desired list to scope your prompt before entering your query.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 44,
+      "where": "front matter: action",
+      "type": "consistency",
+      "claim": "The act-now rating fits the briefing's description of an optional list-reference capability.",
+      "status": "contradicted",
+      "source": "page",
+      "quote": "action: \"act-now\"; defaultState: \"user-opt-in\". The standard defines review as 'an optional capability ... that changes nothing until an admin or maker chooses it. Check fit.'",
+      "severity": "minor",
+      "fix": "Set action to \"review\": this is a user-selected new capability, and no supplied notice sets an administrator deadline."
     }
   ],
   "precheck": {
-    "at": "2026-12-04T06:08:49.286Z",
+    "at": "2026-12-04T07:56:59.591Z",
     "summary": {
       "links": 10,
-      "unreachable": 3,
+      "unreachable": 0,
       "uiPaths": 2,
-      "uiPathsWithMissingWords": 1,
+      "uiPathsWithMissingWords": 0,
       "apiCalls": 2,
-      "apiCallsNotOnPage": 1,
+      "apiCallsNotOnPage": 0,
       "roadmapDrift": 0
     },
     "linkChecks": [
@@ -566,8 +538,8 @@
       },
       {
         "url": "https://learn.microsoft.com/copilot/plan/microsoft-copilot-requirements",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/copilot/plan/copilot-overview",
@@ -581,8 +553,8 @@
       },
       {
         "url": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/resources/copilotadminsetting",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/microsoft-365/admin/manage/assign-licenses-to-users",
@@ -596,8 +568,8 @@
       },
       {
         "url": "https://learn.microsoft.com/sharepoint/restricted-content-discovery",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       }
     ],
     "controlChecks": [
@@ -629,31 +601,33 @@
         "side": "ui",
         "governs": "Whether a site's content is discoverable by Microsoft Copilot",
         "docs": "https://learn.microsoft.com/sharepoint/restricted-content-discovery",
-        "reachable": false,
+        "reachable": true,
         "segments": [
           "Sites",
           "Active sites",
           "Settings",
           "Restrict content from Microsoft Copilot"
         ],
-        "missing": [
-          "Sites",
-          "Active sites",
-          "Settings",
-          "Restrict content from Microsoft Copilot"
-        ]
+        "missing": []
       },
       {
         "index": 1,
         "side": "api",
         "governs": "Whether a site's content is discoverable by Microsoft Copilot",
         "docs": "https://learn.microsoft.com/sharepoint/restricted-content-discovery",
-        "reachable": false,
+        "reachable": true,
         "token": "Set-SPOSite",
-        "found": false
+        "found": true
       }
     ],
     "roadmapDrift": []
   },
-  "history": []
+  "history": [
+    {
+      "date": "2026-12-04",
+      "status": "held",
+      "version": 1,
+      "model": "gpt-6.1-sol"
+    }
+  ]
 }

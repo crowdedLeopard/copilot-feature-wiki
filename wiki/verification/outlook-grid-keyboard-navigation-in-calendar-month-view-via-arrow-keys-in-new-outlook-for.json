@@ -2,39 +2,33 @@
   "slug": "outlook-grid-keyboard-navigation-in-calendar-month-view-via-arrow-keys-in-new-outlook-for",
   "roadmapId": 486838,
   "title": "Outlook: arrow-key navigation of the calendar grid in Month view in new Outlook for Windows and Outlook on the web",
-  "status": "held",
+  "status": "verified-with-gaps",
   "date": "2026-12-04",
-  "version": 1,
+  "version": 2,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
-  "attempts": 1,
+  "attempts": 0,
   "standard": "8d9ea11d6387",
   "writerStandard": "09a7e0bf2292",
-  "verifierVerdict": "hold",
+  "verifierVerdict": "pass",
   "notes": [],
-  "hold": {
-    "reason": "failed",
-    "since": "2026-12-04",
-    "reasons": [
-      "3 blocking findings (claims 15, 19, 30)"
-    ]
-  },
+  "hold": null,
   "counts": {
-    "claims": 31,
-    "confirmed": 28,
-    "unconfirmed": 1,
-    "contradicted": 2,
-    "blocker": 3,
+    "claims": 35,
+    "confirmed": 35,
+    "unconfirmed": 0,
+    "contradicted": 0,
+    "blocker": 0,
     "major": 0,
     "minor": 1
   },
-  "summary": "Hold: Microsoft already documents Month view arrow-key navigation in new Outlook for Windows and says these features roll out automatically, contrary to the briefing's documentation and default-state gaps. The claim that the help desk cannot change the behaviour also goes beyond what the sources establish.",
+  "summary": "The briefing passes: the roadmap and Microsoft's release notes support Month view arrow-key navigation and automatic rollout. The licensing statements match Microsoft's documentation, and targeted searches found no feature-specific admin switch or meter; the user-settings path needs only a minor completion.",
   "claims": [
     {
       "n": 1,
       "where": "summary; What's changing; Governance guidance; rationale: risk",
       "type": "record",
-      "claim": "The roadmap describes left/right/up/down arrow-key navigation between time slots when the calendar grid has focus in Month view.",
+      "claim": "With focus on the Month view calendar grid, users can navigate time slots using the left, right, up and down arrow keys.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "When focused on the calendar grid, you will be able to navigate the time slots on the calendar via left/right/up/down arrow keys in month view.",
@@ -43,7 +37,18 @@
     },
     {
       "n": 2,
-      "where": "front matter: status; summary; What's changing; Scope",
+      "where": "title; What's changing; Scope: Users",
+      "type": "record",
+      "claim": "The roadmap title names new Outlook for Windows and Outlook on the web.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Outlook: Grid keyboard navigation in calendar month view via arrow keys in new Outlook for Windows and Web",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 3,
+      "where": "front matter: status; summary; What's changing; Scope: Rollout",
       "type": "record",
       "claim": "The roadmap status is Launched.",
       "status": "supported",
@@ -53,19 +58,19 @@
       "fix": null
     },
     {
-      "n": 3,
-      "where": "front matter: releasePhase; What's changing; Scope",
+      "n": 4,
+      "where": "front matter: releasePhase; What's changing; Scope: Rollout",
       "type": "record",
       "claim": "The release phase is General Availability.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"releasePhase\": [\"General Availability\"]",
+      "quote": "\"releasePhase\": [ \"General Availability\" ]",
       "severity": null,
       "fix": null
     },
     {
-      "n": 4,
-      "where": "front matter: targetDate; What's changing; Scope",
+      "n": 5,
+      "where": "front matter: targetDate; What's changing; Scope: Rollout",
       "type": "record",
       "claim": "The roadmap target is September CY2025.",
       "status": "supported",
@@ -75,10 +80,43 @@
       "fix": null
     },
     {
-      "n": 5,
+      "n": 6,
+      "where": "front matter: clouds; What's changing; Scope: Clouds",
+      "type": "record",
+      "claim": "The roadmap lists Worldwide (Standard Multi-Tenant).",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"clouds\": [ \"Worldwide (Standard Multi-Tenant)\" ]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 7,
+      "where": "Scope: Clouds",
+      "type": "record",
+      "claim": "No US Government cloud is listed on the roadmap record.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"clouds\": [ \"Worldwide (Standard Multi-Tenant)\" ]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 8,
+      "where": "front matter: platforms; What's changing; Risk assessment; Scope; Governance guidance",
+      "type": "record",
+      "claim": "The roadmap platform list contains only Web.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"platforms\": [ \"Web\" ]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 9,
       "where": "front matter: previewDate",
       "type": "record",
-      "claim": "The roadmap supplies no preview date.",
+      "claim": "The record provides no preview date.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"previewDate\": null",
@@ -86,54 +124,65 @@
       "fix": null
     },
     {
-      "n": 6,
-      "where": "front matter: clouds; What's changing; Scope",
-      "type": "record",
-      "claim": "The roadmap lists Worldwide (Standard Multi-Tenant).",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\"]",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 7,
-      "where": "front matter: platforms; What's changing; Risk assessment; Scope",
-      "type": "record",
-      "claim": "The roadmap platform list contains only Web.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"platforms\": [\"Web\"]",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 8,
-      "where": "title; What's changing; Scope",
-      "type": "record",
-      "claim": "The roadmap title names both new Outlook for Windows and Web.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "Outlook: Grid keyboard navigation in calendar month view via arrow keys in new Outlook for Windows and Web",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 9,
-      "where": "Scope: Clouds",
-      "type": "record",
-      "claim": "No US Government cloud is listed on the roadmap record.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\"]",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 10,
-      "where": "Scope: Views",
+      "where": "What's changing; Why it matters",
+      "type": "behaviour",
+      "claim": "Microsoft's January 9, 2026 release notes document arrow-key navigation around the calendar Month view surface.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/officeupdates/release-notes-outlook-new",
+      "quote": "## January 9, 2026\nUse arrow keys to navigate around the calendar month view surface. Use Shift + Arrow to select multiple days and create multi-day events.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 11,
+      "where": "front matter: defaultState; What's changing; Why it matters",
+      "type": "default",
+      "claim": "The default is on because the release notes say their features roll out automatically to all versions.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/officeupdates/release-notes-outlook-new",
+      "quote": "Version numbers will no longer be included in release notes. Features in these notes roll out to all versions automatically.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 12,
+      "where": "What's changing; Why it matters; Governance guidance; Open questions",
+      "type": "absence",
+      "claim": "The cited shortcut reference does not yet list unmodified arrow-key movement inside the Month view grid for new Outlook or Outlook on the web.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Month, month, arrow and calendar in Keyboard shortcuts for Outlook; read both new Outlook and Outlook on the web calendar tables. They list modified shortcuts and Tab, but no unmodified arrow-key Month grid navigation.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 13,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "The shortcut reference lists Tab to move to the next event or area in the current calendar view.",
+      "status": "supported",
+      "source": "https://support.microsoft.com/office/keyboard-shortcuts-for-outlook-3cdeb221-7ae5-4c1d-8c1d-9e63216c1efd",
+      "quote": "| Move to the next event or area in the current view. | Tab key |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 14,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "The shortcut reference lists Alt+PageUp and Alt+PageDown for changing months in Month view.",
+      "status": "supported",
+      "source": "https://support.microsoft.com/office/keyboard-shortcuts-for-outlook-3cdeb221-7ae5-4c1d-8c1d-9e63216c1efd",
+      "quote": "In Month view, move to the previous month. | Moving days: Ctrl+Alt+Left arrow keyMoving weeks: Alt+Down arrow keyMoving months: Alt+PageDown |\nIn Month view, move to the next month. | Moving days: Ctrl+Alt+Right arrow keyMoving weeks: Alt+Up arrow keyMoving months: Alt+PageUp |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 15,
+      "where": "Why it matters; Risk assessment: Data exposure; rationale: risk",
       "type": "record",
-      "claim": "The roadmap description does not mention Day, Week or Work week views.",
+      "claim": "The roadmap describes keyboard navigation, not a change to data access.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "When focused on the calendar grid, you will be able to navigate the time slots on the calendar via left/right/up/down arrow keys in month view. #newoutlookforwindows",
@@ -141,18 +190,7 @@
       "fix": null
     },
     {
-      "n": 11,
-      "where": "Why it matters; Risk assessment: Data exposure; rationale: risk",
-      "type": "record",
-      "claim": "The roadmap describes navigation within the calendar grid rather than new data access.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "When focused on the calendar grid, you will be able to navigate the time slots on the calendar via left/right/up/down arrow keys in month view.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 12,
+      "n": 16,
       "where": "Why it matters; Risk assessment: Security & identity; rationale: risk",
       "type": "record",
       "claim": "The roadmap describes no new sign-in, permission or connection.",
@@ -163,21 +201,10 @@
       "fix": null
     },
     {
-      "n": 13,
+      "n": 17,
       "where": "Risk assessment: Autonomy & actions; rationale: risk",
       "type": "record",
-      "claim": "The roadmap describes navigation, not autonomous creation, sending or changes.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "When focused on the calendar grid, you will be able to navigate the time slots on the calendar via left/right/up/down arrow keys in month view.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 14,
-      "where": "Why it matters; Cost and licensing: Meter and caps",
-      "type": "record",
-      "claim": "The roadmap names no licence, meter or spending change.",
+      "claim": "The roadmap describes no action the feature creates, sends or changes on its own.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "When focused on the calendar grid, you will be able to navigate the time slots on the calendar via left/right/up/down arrow keys in month view. #newoutlookforwindows",
@@ -185,65 +212,76 @@
       "fix": null
     },
     {
-      "n": 15,
-      "where": "What's changing; Governance guidance: Before rollout; Open questions",
-      "type": "absence",
-      "claim": "Microsoft has not documented this feature, leaving the roadmap as the only description and Windows applicability unresolved.",
-      "status": "contradicted",
-      "source": "https://learn.microsoft.com/officeupdates/release-notes-outlook-new",
-      "quote": "Use arrow keys to navigate around the calendar month view surface. Use Shift + Arrow to select multiple days and create multi-day events.",
-      "severity": "blocker",
-      "fix": "Replace the documentation-gap sentence with 'Microsoft's January 9, 2026 release notes for new Outlook for Windows document arrow-key navigation around the calendar Month view surface.' Cite https://learn.microsoft.com/officeupdates/release-notes-outlook-new. Remove the first Open questions bullet questioning Windows applicability and replace 'labelled as the roadmap's description until that page lists it' with 'citing Microsoft's release notes' in Before rollout. Retain the record's Web-only platform list as a separately attributed record fact."
-    },
-    {
-      "n": 16,
-      "where": "What's changing; Why it matters; Governance guidance; Open questions",
-      "type": "absence",
-      "claim": "The cited keyboard-shortcuts page does not list bare arrow-key movement inside the Month grid for new Outlook or Outlook on the web.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Outlook month view arrow keyboard; read the new Outlook and web Calendar tables in Keyboard shortcuts for Outlook and searched month/arrow. They list month changes and other navigation, not bare-arrow Month-grid movement.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 17,
-      "where": "What's changing",
-      "type": "behaviour",
-      "claim": "The keyboard-shortcuts page lists Tab for the next event or area in the current calendar view.",
-      "status": "supported",
-      "source": "https://support.microsoft.com/office/keyboard-shortcuts-for-outlook-3cdeb221-7ae5-4c1d-8c1d-9e63216c1efd",
-      "quote": "| Move to the next event or area in the current view. | Tab key |",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 18,
-      "where": "What's changing",
-      "type": "behaviour",
-      "claim": "The keyboard-shortcuts page lists Alt+PageUp and Alt+PageDown to change months in Month view.",
+      "where": "Why it matters; Cost and licensing: Meter and caps",
+      "type": "record",
+      "claim": "The roadmap describes no change to spend and names no licence, add-on or meter.",
       "status": "supported",
-      "source": "https://support.microsoft.com/office/keyboard-shortcuts-for-outlook-3cdeb221-7ae5-4c1d-8c1d-9e63216c1efd",
-      "quote": "In Month view, move to the previous month. | Moving days: Ctrl+Alt+Left arrow keyMoving weeks: Alt+Down arrow keyMoving months: Alt+PageDown",
+      "source": "roadmap record",
+      "quote": "When focused on the calendar grid, you will be able to navigate the time slots on the calendar via left/right/up/down arrow keys in month view. #newoutlookforwindows",
       "severity": null,
       "fix": null
     },
     {
       "n": 19,
-      "where": "front matter: defaultState; What's changing; Why it matters",
-      "type": "default",
-      "claim": "The default state is unknown because Microsoft has not stated how the feature arrives.",
-      "status": "contradicted",
-      "source": "https://learn.microsoft.com/officeupdates/release-notes-outlook-new",
-      "quote": "Features in these notes roll out to all versions automatically.",
-      "severity": "blocker",
-      "fix": "Set defaultState to 'on'. Replace the two statements that Microsoft has not stated what happens on arrival with 'Microsoft's January 9, 2026 release notes for new Outlook for Windows list Month view arrow-key navigation and state that features in these notes roll out to all versions automatically.' Cite https://learn.microsoft.com/officeupdates/release-notes-outlook-new."
+      "where": "Scope: Views",
+      "type": "record",
+      "claim": "The roadmap describes Month view and does not mention Day, Week or Work week views.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "When focused on the calendar grid, you will be able to navigate the time slots on the calendar via left/right/up/down arrow keys in month view.",
+      "severity": null,
+      "fix": null
     },
     {
       "n": 20,
-      "where": "front matter: licensing.model; Cost and licensing; rationale: cost",
+      "where": "controls[0] (ui and api); summary; Risk assessment; Governance controls",
+      "type": "absence",
+      "claim": "Microsoft documents no tenant, mailbox-policy or Cloud Policy admin switch, in UI or automation, for this Month view arrow-key behaviour.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Outlook calendar month view arrow keys navigation admin disable policy Set-MailboxCalendarConfiguration keyboard shortcuts; read Policy Management and searched Set-OwaMailboxPolicy and Set-MailboxCalendarConfiguration for keyboard, arrow, shortcut and navigation. No feature switch found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 21,
+      "where": "controls[0].note; Governance controls",
+      "type": "applicability",
+      "claim": "The CalendarEnabled parameter of Set-OwaMailboxPolicy is functional only in on-premises Exchange.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/set-owamailboxpolicy",
+      "quote": "### -CalendarEnabled\nThis parameter is functional only in on-premises Exchange.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 22,
+      "where": "controls[0].note; Governance controls",
+      "type": "behaviour",
+      "claim": "CalendarEnabled enables or disables access to the whole Outlook Web App calendar.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/set-owamailboxpolicy",
+      "quote": "The CalendarEnabled parameter specifies whether to enable or disable the calendar in Outlook Web App. Valid values are:\n$true: The Calendar is available in Outlook Web App. This value is the default.\n$false: The Calendar isn't available in Outlook Web App.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 23,
+      "where": "controls[0].note; Governance controls",
+      "type": "applicability",
+      "claim": "CalendarEnabled is not a switch for this keyboard behaviour in new Outlook or Outlook on the web.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/set-owamailboxpolicy",
+      "quote": "This parameter is functional only in on-premises Exchange.\nThe CalendarEnabled parameter specifies whether to enable or disable the calendar in Outlook Web App.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 24,
+      "where": "front matter: licensing.model; Cost and licensing; Scope: Licences; rationale: cost",
       "type": "licensing",
-      "claim": "The licensing model is included within Outlook's existing product licensing.",
+      "claim": "The licensing model is included: this calendar option is inside Outlook, whose general product licensing applies.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365-apps/outlook/get-started/licensing-options",
       "quote": "For example, a Business Standard or Business Premium plan provides access to a Microsoft 365 email address and the desktop versions of Outlook and other Microsoft 365 apps.",
@@ -251,10 +289,10 @@
       "fix": null
     },
     {
-      "n": 21,
-      "where": "front matter: licensing.notes; Cost and licensing: Licence; Scope",
+      "n": 25,
+      "where": "front matter: licensing.notes; Cost and licensing: Licence",
       "type": "licensing",
-      "claim": "Using new Outlook for Windows with a Microsoft 365 organizational email address requires a plan that includes the desktop Microsoft 365 apps.",
+      "claim": "Using new Outlook for Windows with a Microsoft 365 work email address requires a plan that includes the desktop Microsoft 365 apps.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365-apps/outlook/get-started/licensing-options",
       "quote": "To use the Outlook for Windows desktop app (either the classic or new version) with a Microsoft 365 organizational email address, you need to purchase a plan that includes the desktop versions of the Microsoft 365 apps.",
@@ -262,8 +300,8 @@
       "fix": null
     },
     {
-      "n": 22,
-      "where": "front matter: licensing.notes; Cost and licensing",
+      "n": 26,
+      "where": "front matter: licensing.notes; Cost and licensing: Licence",
       "type": "licensing",
       "claim": "Business Basic provides web and mobile Outlook access.",
       "status": "supported",
@@ -273,110 +311,110 @@
       "fix": null
     },
     {
-      "n": 23,
-      "where": "Cost and licensing; Scope: Licences",
+      "n": 27,
+      "where": "Cost and licensing: Licence; Scope: Licences",
       "type": "licensing",
-      "claim": "Frontline-licensed users must use web and mobile versions rather than add those accounts to new Outlook.",
+      "claim": "Microsoft says users with Frontline licences must use web and mobile Outlook.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365-apps/outlook/get-started/licensing-options",
-      "quote": "Can Microsoft 365 accounts with a Frontline license be added to new Outlook? No. ... Users with these licenses are required to use the web and mobile versions of Outlook and Microsoft 365 apps.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 24,
-      "where": "summary; licensing.notes; Cost and licensing: Meter and caps; rationale: cost",
-      "type": "absence",
-      "claim": "Microsoft publishes no licence, add-on, charge or meter specific to this keyboard feature.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Outlook Month arrow license; read Understand licensing in new Outlook for Windows and the feature's January 9 release note. Product plans are described, but no feature-specific licence, price, add-on or meter is named.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 25,
-      "where": "controls[0] (ui and api null); summary; Governance controls; Risk assessment",
-      "type": "absence",
-      "claim": "No feature-specific tenant UI, mailbox policy, Cloud Policy setting or automation switch is documented for Month-view arrow-key navigation.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Outlook keyboard navigation policy calendar; Outlook arrow-key Cloud Policy calendar. Read Policy Management; searched Set-OwaMailboxPolicy and Set-MailboxCalendarConfiguration for keyboard/arrow/navigation/month view. No feature switch found.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 26,
-      "where": "controls[0].note; Governance controls",
-      "type": "command",
-      "claim": "Set-OwaMailboxPolicy's CalendarEnabled parameter enables or disables the whole calendar, not just this keyboard behaviour.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/set-owamailboxpolicy",
-      "quote": "This parameter is functional only in on-premises Exchange. The CalendarEnabled parameter specifies whether to enable or disable the calendar in Outlook Web App.",
-      "severity": "minor",
-      "fix": "In the control note and Governance controls, replace the CalendarEnabled explanation with 'The CalendarEnabled parameter is functional only in on-premises Exchange and enables or disables the whole Outlook Web App calendar; it is not a switch for this keyboard behaviour.' The omission does not change the stated conclusion that it is not this feature's control."
-    },
-    {
-      "n": 27,
-      "where": "Governance controls",
-      "type": "behaviour",
-      "claim": "Outlook.com and new Outlook on the web users can choose a keyboard shortcut set or turn shortcuts off.",
-      "status": "supported",
-      "source": "https://support.microsoft.com/office/keyboard-shortcuts-for-outlook-3cdeb221-7ae5-4c1d-8c1d-9e63216c1efd",
-      "quote": "In Outlook on the web and Outlook.com, you can choose which keyboard shortcuts you want to use: Outlook.com, Yahoo Mail, Gmail, or Outlook. Alternatively, you can turn off the keyboard shortcuts.",
+      "quote": "Can Microsoft 365 accounts with a Frontline license be added to new Outlook?\nNo.\nUsers with these licenses are required to use the web and mobile versions of Outlook and Microsoft 365 apps.",
       "severity": null,
       "fix": null
     },
     {
       "n": 28,
-      "where": "Open questions: keyboard-shortcuts setting",
-      "type": "admin-path",
-      "claim": "The web keyboard-shortcuts setting is under Settings > General > Accessibility.",
+      "where": "front matter: licensing.notes; Cost and licensing: Meter and caps; rationale: cost",
+      "type": "absence",
+      "claim": "Microsoft publishes no licence or add-on specific to this arrow-key navigation feature.",
       "status": "supported",
-      "source": "https://support.microsoft.com/office/keyboard-shortcuts-for-outlook-3cdeb221-7ae5-4c1d-8c1d-9e63216c1efd",
-      "quote": "In Outlook.com and the new Outlook on the web, select Settings > General > Accessibility. Under Keyboard shortcuts, select the option you want, and then select Save.",
+      "source": null,
+      "quote": "Searched: new Outlook month view arrow navigation feature license add-on meter price; Outlook calendar month view arrow key navigation licensing price charge. Read Understand licensing in new Outlook for Windows and January 9 release notes; no feature-specific licence or add-on found.",
       "severity": null,
       "fix": null
     },
     {
       "n": 29,
-      "where": "Governance controls; Open questions",
+      "where": "summary; front matter: licensing.notes; Cost and licensing: Meter and caps; rationale: cost",
       "type": "absence",
-      "claim": "Microsoft has not stated whether the shortcut-set choice or disabling shortcuts affects Month-grid arrow navigation.",
+      "claim": "Microsoft publishes no charge or meter specific to this arrow-key navigation feature.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: new Outlook month view keyboard shortcuts turn off. Read Change the keyboard shortcuts version, both calendar shortcut tables and the January 9 release note; none connects the setting to Month-grid arrow navigation.",
+      "quote": "Searched: Outlook calendar month view arrow key navigation licensing price charge; new Outlook month view arrow navigation feature license add-on meter price. Read the Outlook licensing page and release notes; neither names a feature-specific charge or meter.",
       "severity": null,
       "fix": null
     },
     {
       "n": 30,
-      "where": "Risk assessment: Change & support",
-      "type": "applicability",
-      "claim": "The help desk cannot change this behaviour for a user.",
-      "status": "unsupported",
-      "source": null,
-      "quote": "Searched: Outlook keyboard navigation policy calendar; new Outlook month view keyboard shortcuts turn off. Policy Management and Exchange references show no feature switch; the shortcuts page documents a user setting but does not establish its effect here.",
-      "severity": "blocker",
-      "fix": "Remove ', so the help desk can explain it but not change it for a user'. Retain only 'Microsoft documents no admin setting to switch the behaviour off (see the controls table).' An undocumented control does not establish impossibility."
+      "where": "Governance controls",
+      "type": "behaviour",
+      "claim": "Outlook.com and Outlook on the web users can choose their keyboard shortcut set.",
+      "status": "supported",
+      "source": "https://support.microsoft.com/office/keyboard-shortcuts-for-outlook-3cdeb221-7ae5-4c1d-8c1d-9e63216c1efd",
+      "quote": "In Outlook on the web and Outlook.com, you can choose which keyboard shortcuts you want to use: Outlook.com, Yahoo Mail, Gmail, or Outlook.",
+      "severity": null,
+      "fix": null
     },
     {
       "n": 31,
-      "where": "Scope: Roles",
+      "where": "Governance controls; Open questions",
+      "type": "behaviour",
+      "claim": "Outlook.com and Outlook on the web users can turn keyboard shortcuts off.",
+      "status": "supported",
+      "source": "https://support.microsoft.com/office/keyboard-shortcuts-for-outlook-3cdeb221-7ae5-4c1d-8c1d-9e63216c1efd",
+      "quote": "Alternatively, you can turn off the keyboard shortcuts.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 32,
+      "where": "Open questions: first bullet",
+      "type": "admin-path",
+      "claim": "The user's keyboard-shortcut setting is under Outlook on the web Settings > General > Accessibility.",
+      "status": "supported",
+      "source": "https://support.microsoft.com/office/keyboard-shortcuts-for-outlook-3cdeb221-7ae5-4c1d-8c1d-9e63216c1efd",
+      "quote": "In Outlook.com and the new Outlook on the web, select Settings > General > Accessibility. Under Keyboard shortcuts, select the option you want, and then select Save.",
+      "severity": "minor",
+      "fix": "In the first Open questions bullet, replace 'Settings > General > Accessibility' with 'Settings > General > Accessibility > Keyboard shortcuts'. The printed path reaches the correct page but omits the setting's heading."
+    },
+    {
+      "n": 33,
+      "where": "Governance controls; Open questions: first bullet",
       "type": "absence",
-      "claim": "No feature-specific administrative role is documented for configuring this behaviour.",
+      "claim": "Microsoft has not stated whether disabling keyboard shortcuts affects arrow-key navigation inside the Month view grid.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Outlook keyboard navigation policy calendar; Outlook arrow-key Cloud Policy calendar. Read Policy Management and the feature release note; searched Exchange calendar and mailbox-policy references. No feature-specific setting or configuring role found.",
+      "quote": "Searched: Outlook calendar month view arrow navigation disable keyboard shortcuts setting accessibility. Read Keyboard shortcuts for Outlook, including shortcut selection and both calendar tables, and January 9 release notes; no relationship between disabling shortcuts and grid arrows stated.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 34,
+      "where": "Scope: Roles",
+      "type": "absence",
+      "claim": "No admin role is documented for configuring this feature-specific keyboard behaviour.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Outlook calendar month view arrow keys navigation admin disable policy Set-MailboxCalendarConfiguration keyboard shortcuts. Read Policy Management, release notes and the Exchange cmdlet references; no feature-specific switch or corresponding configuring role found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 35,
+      "where": "front matter: roadmapModified",
+      "type": "record",
+      "claim": "The roadmap record was modified on December 2, 2026 at 23:58:27.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"modified\": \"2026-12-02T23:58:27\"",
       "severity": null,
       "fix": null
     }
   ],
   "precheck": {
-    "at": "2026-12-04T06:08:49.619Z",
+    "at": "2026-12-04T07:57:06.327Z",
     "summary": {
-      "links": 5,
-      "unreachable": 3,
+      "links": 6,
+      "unreachable": 0,
       "uiPaths": 0,
       "uiPathsWithMissingWords": 0,
       "apiCalls": 0,
@@ -390,28 +428,40 @@
         "status": 200
       },
       {
+        "url": "https://learn.microsoft.com/officeupdates/release-notes-outlook-new",
+        "ok": true,
+        "status": 200
+      },
+      {
         "url": "https://support.microsoft.com/office/keyboard-shortcuts-for-outlook-3cdeb221-7ae5-4c1d-8c1d-9e63216c1efd",
         "ok": true,
         "status": 200
       },
       {
         "url": "https://learn.microsoft.com/microsoft-365-apps/outlook/get-started/licensing-options",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/microsoft-365-apps/outlook/manage/policy-management",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/powershell/module/exchangepowershell/set-owamailboxpolicy",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       }
     ],
     "controlChecks": [],
     "roadmapDrift": []
   },
-  "history": []
+  "history": [
+    {
+      "date": "2026-12-04",
+      "status": "held",
+      "version": 1,
+      "model": "gpt-6.1-sol"
+    }
+  ]
 }

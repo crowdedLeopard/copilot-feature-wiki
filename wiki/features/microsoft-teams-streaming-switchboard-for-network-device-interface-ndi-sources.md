@@ -69,15 +69,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 37 statements not yet confirmed"
   - date: "2026-12-01"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 41 statements not yet confirmed"
+  - date: "2026-12-04"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 43 statements not yet confirmed"
 version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-01"
+  date: "2026-12-04"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 41
-  confirmed: 40
+  claims: 43
+  confirmed: 42
   unconfirmed: 0
   contradicted: 1
   attempts: 0
@@ -175,8 +177,8 @@ cost: Low. The only cost the sources show is admin time to set the policy and br
 impact: Low. Microsoft's notice names event producers who use NDI streaming as the people affected; other users see no change unless an admin enables the policy for them.
 -->
 
-<!-- verifier-findings (2026-12-01, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-04, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [contradicted, minor] Governance guidance: At rollout; Governance controls / consistency: The checklist tells producers to set Production capabilities, but the controls table has no row for that client control. | Found: Tell producers to turn on Production capabilities under Settings > App Permissions before they try the switchboard. The sole table row is: Whether users can use NDI and SDI broadcast production in meetings. | Fix: Remove the At rollout bullet 'Tell producers to turn on Production capabilities under Settings > App Permissions before they try the switchboard.' Retain the verified user prerequisite and path in Scope.
+- [contradicted, minor] Governance guidance: At rollout; Governance controls / consistency: Every setting the governance checklist tells readers to configure is represented in the controls table. | Found: Tell producers to turn on Production capabilities under Settings > App Permissions before they try the switchboard. The sole table row is: Whether users can use NDI and SDI broadcast production in meetings. | Fix: Remove the At rollout bullet 'Tell producers to turn on Production capabilities under Settings > App Permissions before they try the switchboard.' Retain the verified user prerequisite and path in Scope.
 -->

@@ -1,0 +1,621 @@
+{
+  "slug": "outlook-manage-multiple-inbox-rules-at-once",
+  "roadmapId": 569430,
+  "title": "Outlook on the web: select several inbox rules and delete, enable or disable them in one action",
+  "status": "verified-with-gaps",
+  "date": "2026-12-04",
+  "version": 1,
+  "model": "gpt-6.1-sol",
+  "engine": "copilot",
+  "attempts": 0,
+  "standard": "8d9ea11d6387",
+  "writerStandard": "09a7e0bf2292",
+  "verifierVerdict": "pass",
+  "notes": [],
+  "hold": null,
+  "counts": {
+    "claims": 44,
+    "confirmed": 41,
+    "unconfirmed": 2,
+    "contradicted": 1,
+    "blocker": 0,
+    "major": 2,
+    "minor": 4
+  },
+  "summary": "The briefing passes: its roadmap facts, mailbox-policy control and audit-search instructions are supported. The assertions that the change adds no data access or reach go beyond the published evidence; the licensing discussion should also acknowledge conflicting Microsoft guidance about Kiosk plans.",
+  "claims": [
+    {
+      "n": 1,
+      "where": "summary; What's changing; governance guidance",
+      "type": "record",
+      "claim": "Outlook users can select every inbox rule or a chosen subset for a bulk action.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Select every rule or choose only the ones you want to update.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 2,
+      "where": "title; summary; What's changing; Risk assessment",
+      "type": "record",
+      "claim": "Selected inbox rules can be deleted in one action.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "You can then delete, enable, or disable the selected rules in one action.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 3,
+      "where": "title; summary; What's changing",
+      "type": "record",
+      "claim": "Selected inbox rules can be enabled in one action.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "You can then delete, enable, or disable the selected rules in one action.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 4,
+      "where": "title; summary; What's changing; Why it matters",
+      "type": "record",
+      "claim": "Selected inbox rules can be disabled in one action.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "You can then delete, enable, or disable the selected rules in one action.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 5,
+      "where": "front matter: status; summary; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap status is Rolling out.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"status\": \"Rolling out\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 6,
+      "where": "front matter: targetDate; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap target is November CY2026.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"targetDate\": \"November CY2026\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 7,
+      "where": "front matter: releasePhase; What's changing",
+      "type": "record",
+      "claim": "The release phase is General Availability.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"releasePhase\": [\"General Availability\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 8,
+      "where": "front matter: clouds; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap lists Worldwide (Standard Multi-Tenant).",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 9,
+      "where": "front matter: platforms; title; What's changing; Scope",
+      "type": "record",
+      "claim": "The listed platform is Web.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"platforms\": [\"Web\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 10,
+      "where": "What's changing; Scope; Open questions",
+      "type": "record",
+      "claim": "The description has #newoutlookforwindows but the structured record lists no Windows platform or separate Windows date.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"platforms\": [\"Web\"]; \"targetDate\": \"November CY2026\"; description ends: \"This makes it faster and easier to keep your rules organized. #newoutlookforwindows\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 11,
+      "where": "front matter: defaultState; summary; What's changing; rationale: impact",
+      "type": "default",
+      "claim": "This is a user-opt-in capability, requiring the user to select rules and initiate an action rather than an administrator enabling a separate bulk feature.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Select every rule or choose only the ones you want to update. You can then delete, enable, or disable the selected rules in one action.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 12,
+      "where": "controls[1]; summary; What's changing; Governance controls",
+      "type": "absence",
+      "claim": "Microsoft documents no separate admin UI or PowerShell switch for the bulk-selection actions as of December 2026.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Outlook \"multiple inbox rules\" \"bulk\" admin policy license; Outlook inbox rules manage multiple select disable enable RulesEnabled Set-OwaMailboxPolicy. Opened EAC policy creation/modification and Set-OwaMailboxPolicy; only the broader Inbox Rules/RulesEnabled control was documented.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 13,
+      "where": "What's changing",
+      "type": "absence",
+      "claim": "Microsoft Learn does not yet describe the new multiple-rule selection feature.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Outlook \"multiple inbox rules\" \"select\"; Outlook \"multiple inbox rules\" \"bulk\" admin policy license. Opened Outlook on the web overview, policy pages and Microsoft Support's Manage email messages by using rules in Outlook; these describe existing rules, not the new bulk-selection UI.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 14,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "Inbox rules in this context operate on the server.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/exchange/client-developer/exchange-web-services/inbox-management-and-ews-in-exchange",
+      "quote": "Exchange mailboxes come equipped with features to help users organize their incoming mail automatically. These features all operate on the server without user intervention",
+      "severity": "minor",
+      "fix": "Cite https://learn.microsoft.com/exchange/client-developer/exchange-web-services/inbox-management-and-ews-in-exchange for the server-side rules background."
+    },
+    {
+      "n": 15,
+      "where": "What's changing; Why it matters; Risk assessment",
+      "type": "behaviour",
+      "claim": "Inbox rules can move incoming messages into folders.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/audit-mailboxes",
+      "quote": "Inbox rules process messages in the user's Inbox based on conditions. Actions specify what to do to messages that match the conditions of the rule. For example, move the message to a specified folder or delete the message.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 16,
+      "where": "What's changing; Why it matters; Risk assessment",
+      "type": "behaviour",
+      "claim": "Mailbox rules can forward messages.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/audit-log-identify-mailbox-rules",
+      "quote": "The Get-InboxRule output shows: Current rule configuration: Rule configuration; Rule actions: Move, delete, or forward; Rule status: Enabled or disabled",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 17,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "Inbox rules can delete incoming messages.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/audit-mailboxes",
+      "quote": "For example, move the message to a specified folder or delete the message.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 18,
+      "where": "Why it matters; rationale: risk",
+      "type": "behaviour",
+      "claim": "Users could already delete, enable and disable individual rules in Outlook on the web.",
+      "status": "supported",
+      "source": "https://support.microsoft.com/en-us/office/manage-email-messages-by-using-rules-in-outlook-c24f5dea-9465-4df4-ad17-a50704d66c59",
+      "quote": "If you have an inbox rule that you no longer want, you can select it and then select Delete to remove it. If you just want to turn the rule off for a while, remove the check mark next to the rule.",
+      "severity": "minor",
+      "fix": "Add https://support.microsoft.com/en-us/office/manage-email-messages-by-using-rules-in-outlook-c24f5dea-9465-4df4-ad17-a50704d66c59 to sources for existing individual-rule management and the ordinary-user instructions."
+    },
+    {
+      "n": 19,
+      "where": "Scope: Roles",
+      "type": "role",
+      "claim": "The feature is an end-user rules-management action, not an admin-role operation.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "You will soon be able to manage multiple inbox rules at the same time. Select every rule or choose only the ones you want to update.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 20,
+      "where": "controls[0].note; Why it matters; Scope; Governance controls",
+      "type": "applicability",
+      "claim": "RulesEnabled controls whether users can view, create or modify server-side rules in Outlook on the web, so disabling it restricts rules management generally.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/set-owamailboxpolicy?view=exchange-ps",
+      "quote": "The RulesEnabled parameter specifies whether a user can view, create, or modify server-side rules in Outlook on the web. Valid values are: $true: Users can view, create, or modify server-side rules in Outlook on the web. This value is the default.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 21,
+      "where": "controls[0].ui; Governance controls table",
+      "type": "admin-path",
+      "claim": "The Exchange admin center route is Roles > Outlook web app policies > policy > Manage features > Information management > Inbox Rules.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-on-the-web/configure-outlook-web-app-mailbox-policy-properties",
+      "quote": "In the EAC, go to Roles > Outlook web app policies. ... select the policy ... Features: Select Manage features. ... Information management",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 22,
+      "where": "controls[0].api; Governance controls table",
+      "type": "command",
+      "claim": "Set-OwaMailboxPolicy -Identity <policy name> -RulesEnabled $false disables this policy's server-side rules management.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/set-owamailboxpolicy?view=exchange-ps",
+      "quote": "The Identity parameter specifies the Outlook on the web mailbox policy that you want to modify. ... $false: Users can't view, create, or modify server-side rules in Outlook on the web.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 23,
+      "where": "controls[0].note; Governance controls",
+      "type": "behaviour",
+      "claim": "Mailbox-policy changes might take up to 60 minutes to take effect.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/set-owamailboxpolicy?view=exchange-ps",
+      "quote": "Changes to Outlook on the web mailbox policies might take up to 60 minutes to take effect.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 24,
+      "where": "controls[0].governs; Scope; Governance controls",
+      "type": "applicability",
+      "claim": "Microsoft says mailbox policies set for Outlook on the web also affect new Outlook for Windows.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-on-the-web/outlook-on-the-web",
+      "quote": "All mailbox policies set for Outlook on the web will also affect new Outlook for Windows.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 25,
+      "where": "Scope: Roles",
+      "type": "role",
+      "claim": "Policy modification requires the permissions referenced under Outlook on the web mailbox policies in Feature permissions in Exchange Online.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-on-the-web/configure-outlook-web-app-mailbox-policy-properties",
+      "quote": "For information on the permissions you need, see the \"Outlook on the web mailbox policies\" entry in the Feature permissions in Exchange Online article.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 26,
+      "where": "controls[2].ui; Governance controls table",
+      "type": "admin-path",
+      "claim": "Microsoft Purview portal > Audit > Search > Activities - operations names is the route to searching by operation.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/audit-search",
+      "quote": "Select the Audit solution card. ... On the Search page, configure the following search criteria as applicable: ... Activities - operations names: Enter the exact operation names to search for audited activities to include in your search results.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 27,
+      "where": "controls[2].api; Governance controls table; governance guidance",
+      "type": "command",
+      "claim": "Search-UnifiedAuditLog -Operations New-InboxRule,Set-InboxRule,Remove-InboxRule searches for mailbox-rule modifications.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/audit-log-identify-mailbox-rules",
+      "quote": "Search-UnifiedAuditLog -Operations New-InboxRule,Set-InboxRule,Remove-InboxRule | Find who made rule changes.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 28,
+      "where": "controls[2].note; Scope",
+      "type": "role",
+      "claim": "Audit searches require Audit Logs or View-Only Audit Logs permissions.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/audit-search",
+      "quote": "You must be assigned the Audit Logs or View-Only Audit Logs roles in the Microsoft Purview portal to search the audit log. ... To access audit cmdlets, you must be assigned the Audit Logs or View-Only Audit Logs roles in the Exchange admin center.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 29,
+      "where": "Governance controls: investigation paragraph",
+      "type": "role",
+      "claim": "Identify who modified mailbox rules asks for the Audit Logs role in Microsoft Purview.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/audit-log-identify-mailbox-rules",
+      "quote": "To investigate mailbox rule modifications, you need: The Audit Logs role assigned in Microsoft Purview",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 30,
+      "where": "Governance controls; governance guidance",
+      "type": "behaviour",
+      "claim": "New-InboxRule is an audit operation for new mailbox rules.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/audit-log-identify-mailbox-rules",
+      "quote": "New-InboxRule | New mailbox rule created.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 31,
+      "where": "Risk assessment; Governance controls; governance guidance",
+      "type": "behaviour",
+      "claim": "Set-InboxRule is an audit operation for modifications of existing mailbox rules.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/audit-log-identify-mailbox-rules",
+      "quote": "Set-InboxRule | Existing mailbox rule modified.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 32,
+      "where": "Risk assessment; Governance controls; governance guidance",
+      "type": "behaviour",
+      "claim": "Remove-InboxRule is an audit operation for deleted mailbox rules.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/audit-log-identify-mailbox-rules",
+      "quote": "Remove-InboxRule | Mailbox rule deleted.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 33,
+      "where": "Governance controls; Governance guidance: After rollout",
+      "type": "command",
+      "claim": "Get-InboxRule -Mailbox <mailbox> shows current rules, their configuration and enabled status.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/audit-log-identify-mailbox-rules",
+      "quote": "Get-InboxRule -Mailbox <mailbox> | FL Name,Description,DeleteMessage,MoveToFolder,Enabled",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 34,
+      "where": "Governance controls",
+      "type": "behaviour",
+      "claim": "Mailbox auditing defines UpdateInboxRules for an inbox rule being added, removed or changed.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/audit-mailboxes",
+      "quote": "UpdateInboxRules | An inbox rule was added, removed, or changed.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 35,
+      "where": "front matter: licensing.model; Cost and licensing; rationale: cost",
+      "type": "licensing",
+      "claim": "Rules management is included in the existing Exchange Online product entitlement rather than a documented separate bulk-feature licence.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/office365/servicedescriptions/exchange-online-service-description/exchange-online-service-description",
+      "quote": "Each user who accesses the Exchange Online service must be assigned to a subscription plan ... Features available to all plans ... Recipients ... Capacity alerts, Clutter, MailTips Inbox rules, Resource mailboxes, Out-of-office replies",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 36,
+      "where": "front matter: licensing.notes; Cost and licensing",
+      "type": "licensing",
+      "claim": "The service description lists Outlook on the web across its plan table, including Kiosk, and lists Inbox rules among features available to all plans, subject to footnotes.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/office365/servicedescriptions/exchange-online-service-description/exchange-online-service-description",
+      "quote": "These features are available for all Business (basic, standard, and premium), Enterprise (E1, E3, E5 and F3) and Exchange Online plans (1, 2 and Kiosk) ... Recipients ... Inbox rules",
+      "severity": "minor",
+      "fix": "Add: 'Microsoft documentation conflicts on Kiosk: the service description lists Inbox rules among all-plan features, but https://learn.microsoft.com/troubleshoot/exchange/administration/you-dont-have-permissions-to-update-the-options-you-specified-error says Inbox rules are not available in Microsoft 365 kiosk plans.' Cite that troubleshooting page."
+    },
+    {
+      "n": 37,
+      "where": "Cost and licensing: Meter; rationale: cost",
+      "type": "absence",
+      "claim": "No meter or separate charge specific to bulk rule management is published.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Outlook \"bulk rule management\" licensing meter; Outlook \"multiple inbox rules\" \"bulk\" admin policy license. Opened Exchange Online service description and rules-management support article; no bulk-rule meter or separate charge was stated.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 38,
+      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
+      "type": "absence",
+      "claim": "Microsoft has published no licence requirement specific to bulk rule management.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Outlook \"bulk rule management\" licensing meter; Outlook \"multiple inbox rules\" \"bulk\" admin policy license. Read Exchange Online service description and rules-management support article; found product entitlements, not a bulk-specific licence.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 39,
+      "where": "Risk assessment: Change & support; Open questions",
+      "type": "absence",
+      "claim": "Recovery of rules deleted through the new bulk action is not documented.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Outlook recover restore deleted inbox rules; Outlook \"recover deleted rules\". Read Manage email messages by using rules in Outlook and Identify who modified mailbox rules; neither documents recovery of bulk-deleted rules. Community answers concern other cases, not this new feature.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 40,
+      "where": "Why it matters: The feature adds no new reach",
+      "type": "behaviour",
+      "claim": "The new bulk actions add no new reach.",
+      "status": "unsupported",
+      "source": null,
+      "quote": "Searched: Outlook \"multiple inbox rules\" \"data\"; Outlook \"multiple inbox rules\" \"select\". Read roadmap, Outlook on the web overview, RulesEnabled reference and rules-management support article; none states the new feature's access boundaries.",
+      "severity": "major",
+      "fix": "Remove 'The feature adds no new reach.' Keep the separately supported explanation that users already manage individual rules and mailbox policies govern rules management."
+    },
+    {
+      "n": 41,
+      "where": "Risk assessment: Data exposure",
+      "type": "behaviour",
+      "claim": "The roadmap states that the feature reads no new data.",
+      "status": "unsupported",
+      "source": null,
+      "quote": "Searched: Outlook \"multiple inbox rules\" \"data\". Read the full roadmap description and Outlook on the web overview; the roadmap describes selection, deletion, enablement and disablement but says nothing about data read.",
+      "severity": "major",
+      "fix": "Replace the Data exposure bullet with: 'The roadmap describes bulk actions on inbox rules; it does not describe the data the new interface reads.'"
+    },
+    {
+      "n": 42,
+      "where": "Risk assessment: Autonomy & actions; Why it matters; rationale: impact",
+      "type": "record",
+      "claim": "The described bulk actions are initiated by the user selecting rules and choosing an operation.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Select every rule or choose only the ones you want to update. You can then delete, enable, or disable the selected rules in one action.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 43,
+      "where": "Governance guidance: After rollout; controls",
+      "type": "consistency",
+      "claim": "The checklist's instruction to inspect current rules with Get-InboxRule has no corresponding controls-table row.",
+      "status": "contradicted",
+      "source": "page",
+      "quote": "After rollout: 'Run Get-InboxRule on the mailbox to see which rules remain and whether each is enabled.' The controls table covers rules-management policy, a bulk-actions switch and audit search, not current-rule inspection.",
+      "severity": "minor",
+      "fix": "Remove the final After rollout checklist bullet beginning 'Run Get-InboxRule'. Retain the supported command in the Governance controls explanatory paragraph; do not add a control row."
+    },
+    {
+      "n": 44,
+      "where": "front matter: roadmapModified",
+      "type": "record",
+      "claim": "The roadmap record was modified on 2026-11-25T00:10:31.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"modified\": \"2026-11-25T00:10:31\"",
+      "severity": null,
+      "fix": null
+    }
+  ],
+  "precheck": {
+    "at": "2026-12-04T07:57:07.527Z",
+    "summary": {
+      "links": 9,
+      "unreachable": 0,
+      "uiPaths": 2,
+      "uiPathsWithMissingWords": 0,
+      "apiCalls": 2,
+      "apiCallsNotOnPage": 0,
+      "roadmapDrift": 0
+    },
+    "linkChecks": [
+      {
+        "url": "https://www.microsoft.com/microsoft-365/roadmap?id=569430",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-on-the-web/create-outlook-web-app-mailbox-policy",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-on-the-web/outlook-on-the-web",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/office365/servicedescriptions/exchange-online-service-description/exchange-online-service-description",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/purview/audit-mailboxes",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-on-the-web/configure-outlook-web-app-mailbox-policy-properties",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/powershell/module/exchangepowershell/set-owamailboxpolicy?view=exchange-ps",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/purview/audit-search",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/purview/audit-log-identify-mailbox-rules",
+        "ok": true,
+        "status": 200
+      }
+    ],
+    "controlChecks": [
+      {
+        "index": 0,
+        "side": "ui",
+        "governs": "Whether users can view, create or modify inbox rules in Outlook on the web and new Outlook for Windows",
+        "docs": "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-on-the-web/configure-outlook-web-app-mailbox-policy-properties",
+        "reachable": true,
+        "segments": [
+          "Roles",
+          "Outlook web app policies",
+          "Manage features",
+          "Information management",
+          "Inbox Rules"
+        ],
+        "missing": []
+      },
+      {
+        "index": 0,
+        "side": "api",
+        "governs": "Whether users can view, create or modify inbox rules in Outlook on the web and new Outlook for Windows",
+        "docs": "https://learn.microsoft.com/powershell/module/exchangepowershell/set-owamailboxpolicy?view=exchange-ps",
+        "reachable": true,
+        "token": "Set-OwaMailboxPolicy",
+        "found": true
+      },
+      {
+        "index": 2,
+        "side": "ui",
+        "governs": "Audit search for inbox rule creation, changes and deletion",
+        "docs": "https://learn.microsoft.com/purview/audit-search",
+        "reachable": true,
+        "segments": [
+          "Audit",
+          "Search",
+          "Activities - operations names"
+        ],
+        "missing": []
+      },
+      {
+        "index": 2,
+        "side": "api",
+        "governs": "Audit search for inbox rule creation, changes and deletion",
+        "docs": "https://learn.microsoft.com/purview/audit-log-identify-mailbox-rules",
+        "reachable": true,
+        "token": "Search-UnifiedAuditLog",
+        "found": true
+      }
+    ],
+    "roadmapDrift": []
+  },
+  "history": []
+}

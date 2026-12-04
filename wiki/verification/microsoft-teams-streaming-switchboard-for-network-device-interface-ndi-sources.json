@@ -3,7 +3,7 @@
   "roadmapId": 573453,
   "title": "Microsoft Teams: streaming switchboard for NDI sources in meetings and events",
   "status": "verified-with-gaps",
-  "date": "2026-12-01",
+  "date": "2026-12-04",
   "version": 2,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
@@ -14,21 +14,21 @@
   "notes": [],
   "hold": null,
   "counts": {
-    "claims": 41,
-    "confirmed": 40,
+    "claims": 43,
+    "confirmed": 42,
     "unconfirmed": 0,
     "contradicted": 1,
     "blocker": 0,
     "major": 0,
     "minor": 1
   },
-  "summary": "The briefing passes: the rollout, administrator prerequisite, licensing description and configuration paths are supported. The changed policies reference still lists broadcast production as Off by default. One minor correction remains: the rollout checklist names a client control that has no controls-table row.",
+  "summary": "The rollout dates, admin prerequisite, policy default, licensing description and documented control paths are supported. One minor correction remains: the rollout checklist names a user setting that has no row in the controls table.",
   "claims": [
     {
       "n": 1,
-      "where": "summary; What's changing; title",
+      "where": "title; summary; What's changing",
       "type": "record",
-      "claim": "Teams is adding a streaming switchboard to send NDI sources from meetings and events to production software.",
+      "claim": "Teams is adding a streaming switchboard for sending NDI sources from meetings and events to production software.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "For Teams meetings and events, a new streaming switchboard will soon be available to easily manage and send NDI sources out to production software.",
@@ -37,20 +37,20 @@
     },
     {
       "n": 2,
-      "where": "What's changing; Risk assessment: Autonomy & actions",
-      "type": "record",
-      "claim": "Event producers individually choose the sources to stream.",
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "NDI stands for Network Device Interface.",
       "status": "supported",
-      "source": "Message Center post MC1521613",
-      "quote": "Event producers can individually select and stream up to eight NDI sources directly from a Teams meeting or event.",
+      "source": "https://learn.microsoft.com/microsoftteams/use-ndi-in-meetings",
+      "quote": "Network Device Interface (NewTek NDI®) is a modern solution for connecting multiple media devices",
       "severity": null,
       "fix": null
     },
     {
       "n": 3,
-      "where": "summary; What's changing; Open questions",
+      "where": "What's changing; Risk assessment: Autonomy & actions",
       "type": "record",
-      "claim": "The switchboard supports streaming up to eight NDI sources.",
+      "claim": "Event producers individually choose the sources they stream from a Teams meeting or event.",
       "status": "supported",
       "source": "Message Center post MC1521613",
       "quote": "Event producers can individually select and stream up to eight NDI sources directly from a Teams meeting or event.",
@@ -59,9 +59,20 @@
     },
     {
       "n": 4,
+      "where": "summary; What's changing; Open questions",
+      "type": "record",
+      "claim": "The switchboard supports streaming up to eight NDI sources.",
+      "status": "supported",
+      "source": "Message Center post MC1521613",
+      "quote": "Event producers will be able to individually select and stream up to eight NDI sources from a Teams meeting or event.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 5,
       "where": "What's changing; Risk assessment: Change & support; Governance guidance: At rollout",
       "type": "record",
-      "claim": "The switchboard is reached during a meeting or event through More actions > Streaming > Streaming switchboard.",
+      "claim": "During a meeting or event, the switchboard is reached through More actions > Streaming > Streaming switchboard.",
       "status": "supported",
       "source": "Message Center post MC1521613",
       "quote": "To access the feature during a meeting or event, select More actions, then Streaming > Streaming switchboard.",
@@ -69,8 +80,8 @@
       "fix": null
     },
     {
-      "n": 5,
-      "where": "front matter: defaultState; What's changing; Why it matters; rationales: risk and impact",
+      "n": 6,
+      "where": "front matter: defaultState; summary; What's changing; Why it matters; rationale: risk and impact",
       "type": "default",
       "claim": "The feature is admin-opt-in: administrators must enable NDI streaming before users can use it.",
       "status": "supported",
@@ -80,24 +91,13 @@
       "fix": null
     },
     {
-      "n": 6,
-      "where": "What's changing; Risk assessment: Security & identity; Scope; Governance controls",
-      "type": "record",
-      "claim": "After administrator enablement, each user must turn on production capabilities in Teams.",
-      "status": "supported",
-      "source": "Message Center post MC1521613",
-      "quote": "Yes. After an admin enables NDI streaming, users must turn on production capabilities in Teams.",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 7,
-      "where": "summary; Scope; controls[0].note; Governance controls",
+      "where": "What's changing; Risk assessment: Security & identity; Scope; Governance guidance: At rollout",
       "type": "record",
-      "claim": "Microsoft's notice identifies AllowNDIStreaming in CsTeamsMeetingPolicy as the administrator control.",
+      "claim": "After an admin enables NDI streaming, users must turn on production capabilities in Teams.",
       "status": "supported",
       "source": "Message Center post MC1521613",
-      "quote": "Admins can control NDI® streaming through the AllowNDIStreaming setting in CsTeamsMeetingPolicy.",
+      "quote": "After an admin enables NDI streaming, users must turn on production capabilities in Teams.",
       "severity": null,
       "fix": null
     },
@@ -119,7 +119,7 @@
       "claim": "Microsoft Learn does not yet describe the streaming switchboard itself.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: \"Teams\" \"streaming switchboard\" NDI licensing price production; \"Teams\" \"streaming switchboard\" AllowNDIStreaming existing policy changes. Read use-ndi-in-meetings and searched settings-policies-reference; no switchboard documentation found.",
+      "quote": "Searched: \"Teams\" \"streaming switchboard\". Opened use-ndi-in-meetings and settings-policies-reference; neither describes the switchboard, and search returned no switchboard documentation.",
       "severity": null,
       "fix": null
     },
@@ -158,6 +158,17 @@
     },
     {
       "n": 13,
+      "where": "front matter: previewDate",
+      "type": "record",
+      "claim": "The roadmap record supplies no preview date.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"previewDate\": null",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 14,
       "where": "front matter: clouds; What's changing; Scope",
       "type": "record",
       "claim": "The roadmap lists Worldwide (Standard Multi-Tenant).",
@@ -168,7 +179,7 @@
       "fix": null
     },
     {
-      "n": 14,
+      "n": 15,
       "where": "front matter: clouds; What's changing; Scope",
       "type": "record",
       "claim": "The roadmap lists GCC.",
@@ -179,7 +190,7 @@
       "fix": null
     },
     {
-      "n": 15,
+      "n": 16,
       "where": "front matter: platforms; What's changing; Scope",
       "type": "record",
       "claim": "The roadmap lists Desktop.",
@@ -190,7 +201,7 @@
       "fix": null
     },
     {
-      "n": 16,
+      "n": 17,
       "where": "front matter: platforms; What's changing; Scope",
       "type": "record",
       "claim": "The roadmap lists Mac.",
@@ -201,10 +212,10 @@
       "fix": null
     },
     {
-      "n": 17,
-      "where": "What's changing; changes: 2026-11-24",
+      "n": 18,
+      "where": "What's changing",
       "type": "record",
-      "claim": "The supplied notice was updated on 24 November 2026.",
+      "claim": "MC1521613 was updated on 24 November 2026.",
       "status": "supported",
       "source": "Message Center post MC1521613",
       "quote": "Updated November 24, 2026: We have updated the timeline. Thank you for your patience.",
@@ -212,10 +223,10 @@
       "fix": null
     },
     {
-      "n": 18,
-      "where": "What's changing; Risk assessment: Change & support; changes: 2026-11-21",
+      "n": 19,
+      "where": "What's changing; Risk assessment: Change & support",
       "type": "record",
-      "claim": "The notice gives the Worldwide general availability rollout beginning in mid-November 2026.",
+      "claim": "The notice gives Worldwide general availability beginning in mid-November 2026, previously early November.",
       "status": "supported",
       "source": "Message Center post MC1521613",
       "quote": "General Availability (Worldwide): Beginning in mid-November 2026 (previously early November)",
@@ -223,24 +234,13 @@
       "fix": null
     },
     {
-      "n": 19,
+      "n": 20,
       "where": "What's changing; Risk assessment: Change & support",
       "type": "record",
-      "claim": "The notice expects the Worldwide rollout to complete by mid-December 2026.",
+      "claim": "The notice expects rollout completion by mid-December 2026, previously mid-November.",
       "status": "supported",
       "source": "Message Center post MC1521613",
       "quote": "expected to complete by mid-December 2026 (previously mid-November)",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 20,
-      "where": "What's changing",
-      "type": "record",
-      "claim": "The notice previously gave early November as the rollout start.",
-      "status": "supported",
-      "source": "Message Center post MC1521613",
-      "quote": "Beginning in mid-November 2026 (previously early November)",
       "severity": null,
       "fix": null
     },
@@ -248,18 +248,7 @@
       "n": 21,
       "where": "What's changing",
       "type": "record",
-      "claim": "The notice previously gave mid-November as the expected rollout completion.",
-      "status": "supported",
-      "source": "Message Center post MC1521613",
-      "quote": "expected to complete by mid-December 2026 (previously mid-November)",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 22,
-      "where": "What's changing",
-      "type": "record",
-      "claim": "The notice sets no act-by date.",
+      "claim": "The supplied notice sets no act-by date.",
       "status": "supported",
       "source": "Message Center post MC1521613",
       "quote": "Act by: none",
@@ -267,10 +256,10 @@
       "fix": null
     },
     {
-      "n": 23,
+      "n": 22,
       "where": "Why it matters; Risk assessment: Data exposure",
       "type": "record",
-      "claim": "The notice describes a third-party integration that sends Teams meeting content to production software.",
+      "claim": "The notice describes a third-party software integration that sends Teams meeting content to production software.",
       "status": "supported",
       "source": "Message Center post MC1521613",
       "quote": "Does the change add any integration to third-party software products, and if so, what?Yes. NDI® enables Microsoft Teams meeting content to be sent to production software.",
@@ -278,13 +267,24 @@
       "fix": null
     },
     {
-      "n": 24,
+      "n": 23,
       "where": "Why it matters; Open questions",
       "type": "absence",
-      "claim": "Microsoft has not stated additional changes specifically for tenants that already enabled AllowNDIStreaming.",
+      "claim": "Microsoft has not stated whether anything else changes for tenants that already enabled AllowNDIStreaming.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: \"Teams\" \"streaming switchboard\" AllowNDIStreaming existing policy changes. Read MC1521613 and use-ndi-in-meetings; searched settings-policies-reference and Set-CsTeamsMeetingPolicy. No additional existing-tenant changes found.",
+      "quote": "Searched: \"Teams\" \"streaming switchboard\" \"already\". Read MC1521613 and use-ndi-in-meetings; no additional change for already-enabled tenants was specified.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 24,
+      "where": "controls[0].note; Risk assessment: Data exposure; Governance guidance; Governance controls",
+      "type": "behaviour",
+      "claim": "Microsoft Learn advises against enabling the broadcast production policy as a global setting.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/use-ndi-in-meetings",
+      "quote": "As an admin, you can allow your users to use NDI® and SDI for broadcast production in their meetings. For the most secure solution, don't turn on this policy as a global setting.",
       "severity": null,
       "fix": null
     },
@@ -292,7 +292,7 @@
       "n": 25,
       "where": "Risk assessment: Security & identity; Governance guidance: Before rollout; Open questions",
       "type": "record",
-      "claim": "The notice says its source does not specify whether Entra ID group membership can manage the control.",
+      "claim": "MC1521613 says its source does not specify whether Entra ID group membership can manage the control.",
       "status": "supported",
       "source": "Message Center post MC1521613",
       "quote": "The provided source does not specify whether the control can be managed through Entra ID group membership.",
@@ -302,41 +302,19 @@
     {
       "n": 26,
       "where": "Risk assessment: Autonomy & actions",
-      "type": "record",
-      "claim": "The roadmap and notice describe producer-selected streaming rather than an autonomous action.",
+      "type": "absence",
+      "claim": "The sources describe no autonomous switchboard behaviour.",
       "status": "supported",
-      "source": "Message Center post MC1521613",
-      "quote": "Event producers can individually select and stream up to eight NDI sources directly from a Teams meeting or event.",
+      "source": null,
+      "quote": "Searched: \"Teams\" \"NDI\" \"autonomous\". Read the roadmap record, MC1521613 and use-ndi-in-meetings: they describe producers selecting sources, not autonomous actions; search found no relevant autonomous NDI behaviour.",
       "severity": null,
       "fix": null
     },
     {
       "n": 27,
-      "where": "controls[0].note; Risk assessment: Data exposure; Governance guidance: Before rollout; Governance controls",
-      "type": "behaviour",
-      "claim": "Microsoft Learn advises against enabling the broadcast production policy as a global setting.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/use-ndi-in-meetings",
-      "quote": "For the most secure solution, don't turn on this policy as a global setting.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 28,
-      "where": "Cost and licensing",
+      "where": "front matter: licensing.model",
       "type": "licensing",
-      "claim": "The Learn NDI page gives administrator and user prerequisites without naming a licence.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/use-ndi-in-meetings",
-      "quote": "1. Turn on the broadcast production policy\n2. Instruct your users to turn on production capabilities",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 29,
-      "where": "front matter: licensing.model and licensing.notes; Cost and licensing",
-      "type": "licensing",
-      "claim": "The model is included under Teams' existing licensing, available through qualifying Microsoft 365 offerings or a standalone SKU.",
+      "claim": "The switchboard licensing model is included under Teams' product-level licensing, with no published switchboard-specific licence.",
       "status": "supported",
       "source": "https://learn.microsoft.com/office365/servicedescriptions/teams-service-description",
       "quote": "Microsoft Teams can be licensed as part of qualifying Microsoft 365 offerings or as a standalone SKU.",
@@ -344,51 +322,51 @@
       "fix": null
     },
     {
-      "n": 30,
+      "n": 28,
+      "where": "front matter: licensing.notes; Cost and licensing",
+      "type": "licensing",
+      "claim": "Teams can be licensed as part of qualifying Microsoft 365 offerings or as a standalone SKU.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/office365/servicedescriptions/teams-service-description",
+      "quote": "Microsoft Teams can be licensed as part of qualifying Microsoft 365 offerings or as a standalone SKU.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 29,
       "where": "summary; front matter: licensing.notes; Cost and licensing; Open questions; rationale: cost",
       "type": "absence",
-      "claim": "No licence specific to the streaming switchboard is published.",
+      "claim": "Microsoft has not published a licence specific to the streaming switchboard.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: \"Teams\" \"streaming switchboard\" NDI licensing price production. Read use-ndi-in-meetings, teams-service-description and MC1521613; reviewed the events-licensing search excerpt. No switchboard-specific licence found.",
+      "quote": "Searched: \"Teams\" \"streaming switchboard\" \"licensing\"; \"Teams\" \"NDI\" \"license\" \"price\". Opened teams-service-description and use-ndi-in-meetings; read MC1521613. No switchboard-specific licence was stated.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 30,
+      "where": "front matter: licensing.notes; Cost and licensing; Open questions; rationale: cost",
+      "type": "absence",
+      "claim": "Microsoft has not published a switchboard-specific price or charge.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Teams\" \"NDI\" \"license\" \"price\". Opened teams-service-description and use-ndi-in-meetings; read MC1521613. No switchboard-specific price or charge was stated.",
       "severity": null,
       "fix": null
     },
     {
       "n": 31,
-      "where": "front matter: licensing.notes; Cost and licensing; Open questions; rationale: cost",
+      "where": "Cost and licensing",
       "type": "absence",
-      "claim": "Microsoft has published no price or charge specific to the streaming switchboard.",
+      "claim": "The Learn NDI page gives admin and user prerequisites without naming a licence.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: \"Teams\" \"streaming switchboard\" NDI licensing price production. Read use-ndi-in-meetings, teams-service-description and MC1521613; reviewed pricing and events-licensing search results. No switchboard-specific price found.",
+      "quote": "Searched: \"Teams\" \"NDI\" \"license\" \"price\". Read all of use-ndi-in-meetings: its admin-policy and user-production-capabilities prerequisites name no licence.",
       "severity": null,
       "fix": null
     },
     {
       "n": 32,
-      "where": "Scope; rationale: impact",
-      "type": "record",
-      "claim": "The notice identifies event producers using NDI streaming in Teams meetings and events as the affected audience.",
-      "status": "supported",
-      "source": "Message Center post MC1521613",
-      "quote": "Who is affected\n\n- Event producers who use NDI streaming in Microsoft Teams meetings and events",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 33,
-      "where": "Scope; Governance guidance: At rollout",
-      "type": "admin-path",
-      "claim": "Users turn on Production capabilities under Settings > App Permissions in their Teams client.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/use-ndi-in-meetings",
-      "quote": "Users with an enabled Broadcast production with NDI and SDI hardware policy must turn on Production capabilities from Settings > App Permissions in their specific client.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 34,
       "where": "Scope",
       "type": "availability",
       "claim": "The Learn page states that NDI and SDI technology is supported in all locales.",
@@ -399,32 +377,10 @@
       "fix": null
     },
     {
-      "n": 35,
-      "where": "controls[0].ui; Governance controls; Governance guidance",
-      "type": "admin-path",
-      "claim": "The administrator path is Teams admin center > Meetings > Meeting policies > policy > Audio & video > Broadcast production with NDI and SDI hardware.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/use-ndi-in-meetings",
-      "quote": "In the left navigation of the Teams admin center, go to Meetings > Meeting policies.\nSelect an existing policy or create a new one.\nGo to the Audio & video section.\nTurn the Broadcast production with NDI and SDI hardware toggle On.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 36,
-      "where": "controls[0].api; Governance controls; Governance guidance: At rollout",
-      "type": "command",
-      "claim": "Set-CsTeamsMeetingPolicy -Identity <policy name> -AllowNDIStreaming $true enables NDI streaming on the selected meeting policy.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmeetingpolicy",
-      "quote": "Set-CsTeamsMeetingPolicy\n    [[-Identity] <XdsIdentity>]\n[-AllowNDIStreaming <Boolean>]\nThis parameter enables the use of NDI technology to capture and deliver broadcast-quality audio and video over your network.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 37,
-      "where": "controls[0].scope; Governance controls",
+      "n": 33,
+      "where": "controls[0].scope; Risk assessment: Security & identity; Governance controls",
       "type": "applicability",
-      "claim": "The broadcast production control applies per user through meeting-policy assignment.",
+      "claim": "The broadcast-production meeting policy controls users through policy assignment.",
       "status": "supported",
       "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmeetingpolicy",
       "quote": "The Set-CsTeamsMeetingPolicy cmdlet allows administrators to update existing meeting policies that can be assigned to particular users to control Teams features related to meetings.",
@@ -432,21 +388,54 @@
       "fix": null
     },
     {
-      "n": 38,
-      "where": "Governance controls",
-      "type": "absence",
-      "claim": "The pages read document AllowNDIStreaming as the administrator control, without a separate switchboard-specific administrator control.",
+      "n": 34,
+      "where": "controls[0].ui; Governance controls",
+      "type": "admin-path",
+      "claim": "The admin control is at Teams admin center > Meetings > Meeting policies > policy > Audio & video > Broadcast production with NDI and SDI hardware.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: \"Teams\" \"streaming switchboard\" AllowNDIStreaming existing policy changes. Read MC1521613 and use-ndi-in-meetings; searched settings-policies-reference and Set-CsTeamsMeetingPolicy for NDI. No separate switchboard administrator control found.",
+      "source": "https://learn.microsoft.com/microsoftteams/use-ndi-in-meetings",
+      "quote": "In the left navigation of the Teams admin center, go to Meetings > Meeting policies. Select an existing policy or create a new one. Go to the Audio & video section. Turn the Broadcast production with NDI and SDI hardware toggle On.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 39,
+      "n": 35,
+      "where": "controls[0].api; Governance guidance: At rollout; Governance controls",
+      "type": "command",
+      "claim": "Set-CsTeamsMeetingPolicy -Identity <policy name> -AllowNDIStreaming $true enables NDI streaming for the named policy.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmeetingpolicy",
+      "quote": "Set-CsTeamsMeetingPolicy\n    [[-Identity] <XdsIdentity>]\n[-AllowNDIStreaming <Boolean>]\nThis parameter enables the use of NDI technology to capture and deliver broadcast-quality audio and video over your network.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 36,
+      "where": "controls[0].governs; Governance controls; Governance guidance: At rollout",
+      "type": "applicability",
+      "claim": "The documented broadcast-production policy enables NDI and SDI broadcast features for users.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/use-ndi-in-meetings",
+      "quote": "To turn on NDI® and SDI broadcast features for a user, you can use the Teams admin center or PowerShell.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 37,
+      "where": "Scope; Governance guidance: At rollout; Governance controls",
+      "type": "admin-path",
+      "claim": "Users turn on Production capabilities under Settings > App Permissions in their Teams client.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/use-ndi-in-meetings",
+      "quote": "Users with an enabled Broadcast production with NDI and SDI hardware policy must turn on Production capabilities from Settings > App Permissions in their specific client.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 38,
       "where": "Governance controls",
       "type": "behaviour",
-      "claim": "The Learn NDI page names ContentSharingInExternalMeetings in its PowerShell introduction but uses AllowNDIStreaming in its script, which agrees with the cmdlet reference.",
+      "claim": "The NDI Learn page names -ContentSharingInExternalMeetings in its PowerShell section, but its script uses -AllowNDIStreaming.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/use-ndi-in-meetings",
       "quote": "You can use the -ContentSharingInExternalMeetings parameter in the CsTeamsMeetingPolicy cmdlet to enable broadcast production for your users.\nSet-CsTeamsMeetingPolicy -Identity <policy name> -AllowNDIStreaming $true",
@@ -454,10 +443,32 @@
       "fix": null
     },
     {
+      "n": 39,
+      "where": "Governance controls",
+      "type": "absence",
+      "claim": "The Production capabilities step is a user setting, not an admin policy shown in the cited pages.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Teams\" \"Production capabilities\" admin policy control. Read use-ndi-in-meetings, settings-policies-reference and Set-CsTeamsMeetingPolicy; no admin policy for the user step was shown.",
+      "severity": null,
+      "fix": null
+    },
+    {
       "n": 40,
+      "where": "Governance controls",
+      "type": "absence",
+      "claim": "AllowNDIStreaming is the one documented admin control identified for this switchboard.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Teams\" \"streaming switchboard\". Read MC1521613, use-ndi-in-meetings, settings-policies-reference and Set-CsTeamsMeetingPolicy; no additional switchboard admin control was documented.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 41,
       "where": "front matter: cost; Cost and licensing; rationale: cost",
       "type": "cost",
-      "claim": "The low cost rating reflects the documented preparation work of setting the policy and communicating the user prerequisite, while feature-specific pricing remains unpublished.",
+      "claim": "The documented preparation work is policy configuration and user communication, supporting a low indirect-cost rating.",
       "status": "supported",
       "source": "Message Center post MC1521613",
       "quote": "Enable AllowNDIStreaming for the appropriate users through the CsTeamsMeetingPolicy cmdlet.- Instruct affected users to turn on production capabilities in Teams.",
@@ -465,19 +476,30 @@
       "fix": null
     },
     {
-      "n": 41,
+      "n": 42,
+      "where": "Scope; rationale: impact",
+      "type": "record",
+      "claim": "The notice names event producers who use NDI streaming in Teams meetings and events as the affected audience.",
+      "status": "supported",
+      "source": "Message Center post MC1521613",
+      "quote": "Who is affected\n\n- Event producers who use NDI streaming in Microsoft Teams meetings and events",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 43,
       "where": "Governance guidance: At rollout; Governance controls",
       "type": "consistency",
-      "claim": "The checklist tells producers to set Production capabilities, but the controls table has no row for that client control.",
+      "claim": "Every setting the governance checklist tells readers to configure is represented in the controls table.",
       "status": "contradicted",
       "source": "page",
-      "quote": "Tell producers to turn on Production capabilities under Settings > App Permissions before they try the switchboard.\nThe sole table row is: Whether users can use NDI and SDI broadcast production in meetings.",
+      "quote": "Tell producers to turn on Production capabilities under Settings > App Permissions before they try the switchboard. The sole table row is: Whether users can use NDI and SDI broadcast production in meetings.",
       "severity": "minor",
       "fix": "Remove the At rollout bullet 'Tell producers to turn on Production capabilities under Settings > App Permissions before they try the switchboard.' Retain the verified user prerequisite and path in Scope."
     }
   ],
   "precheck": {
-    "at": "2026-12-01T20:08:02.655Z",
+    "at": "2026-12-04T07:57:12.716Z",
     "summary": {
       "links": 6,
       "unreachable": 0,
@@ -555,6 +577,12 @@
     },
     {
       "date": "2026-11-24",
+      "status": "verified-with-gaps",
+      "version": 2,
+      "model": "gpt-6.1-sol"
+    },
+    {
+      "date": "2026-12-01",
       "status": "verified-with-gaps",
       "version": 2,
       "model": "gpt-6.1-sol"

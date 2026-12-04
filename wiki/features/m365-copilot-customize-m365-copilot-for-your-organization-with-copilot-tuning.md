@@ -14,8 +14,8 @@ previewDate: "February CY2026"
 risk: "high"
 cost: "low"
 impact: "medium"
-defaultState: "on"
-action: "act-now"
+defaultState: "unknown"
+action: "prepare"
 licensing:
   model: "included"
   notes: "Earlier Copilot Tuning preview guidance allowed Microsoft Copilot-licensed users in eligible tenants to tune agents and specified at least 5,000 Microsoft Copilot licences. The current Frontier Tuning FAQ asks administrators to confirm private-preview eligibility. Licensing at general availability is not yet published."
@@ -85,19 +85,23 @@ changes:
     note: "Removed the 'not yet documented' DLP and retention row: the current Frontier Tuning admin guide documents Purview DLP and retention for supported content. Attributed default, licence, 5,000-licence and ADR statements to earlier preview guidance; added the private-preview no-charge statement."
   - date: "2026-12-04"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 103 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 3
+  - date: "2026-12-04"
+    note: "Removed the claim that pulling back after rollout means blocking or deleting agents one by one; default state now shown as Not stated, since the on-by-default statement comes from earlier preview guidance."
+  - date: "2026-12-04"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 101 statements confirmed"
+version: 4
 verification:
-  status: "held"
+  status: "verified"
   date: "2026-12-04"
-  version: 3
+  version: 4
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 103
-  confirmed: 102
+  claims: 101
+  confirmed: 101
   unconfirmed: 0
-  contradicted: 1
-  attempts: 2
-  hash: "6e893ed2d49939fa8b3ee0d3570340db"
+  contradicted: 0
+  attempts: 0
+  hash: "304fc07be65b75d1eb1e30f50da7beb8"
 ---
 
 ## What's changing
@@ -132,7 +136,7 @@ Earlier Copilot Tuning preview guidance describes **Enable for all users** as th
 
 **Change & support**
 - Earlier public-preview guidance says tuning data follows macro-region residency, Multi-Geo commitments do not apply, and Advanced Data Residency tenants do not get tuning by default and must waive ADR through their Microsoft account team. The current Frontier Tuning admin guide instead asks customers to confirm release-specific ADR and residency commitments before deployment; do not infer them from container location.
-- Restricting or disabling tuning is forward-looking: existing tuned agents stay usable and are not rolled back, so pulling back after rollout means blocking or deleting agents one by one. The same guide's description of **Disable tuning** says it prevents use of tuned agents until tuning is reenabled; see the notes under the controls table.
+- Restricting or disabling tuning is forward-looking: existing tuned agents stay usable and are not rolled back. The same guide's description of **Disable tuning** says it prevents use of tuned agents until tuning is reenabled; see the notes under the controls table.
 
 ## Cost and licensing
 
@@ -200,12 +204,4 @@ Earlier Copilot Tuning preview guidance describes **Enable for all users** as th
 risk: High. Model tuning copies the SharePoint content a user selects into a snapshot that, per earlier snapshot guidance, source-content DLP and retention policies do not automatically cover, and earlier Copilot Tuning preview guidance describes Enable for all users as the eligible-tenant default.
 cost: Low. Microsoft states there is no charge for Frontier Tuning during its private preview, and earlier preview guidance tied tuning to existing Microsoft Copilot licences; the known cost is admin and data-owner time.
 impact: Medium. Agent creators in Agent Builder see the new templates and the tune option; colleagues notice only when a tuned agent is shared with them.
--->
-
-<!-- verifier-findings (2026-12-04, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] Risk assessment: Change & support / behaviour: Pulling back after rollout means blocking or deleting agents one by one. | Found: Removing the maker's Work IQ spending-policy assignment stops their published agents and tools for all users. | Fix: Remove the clause ', so pulling back after rollout means blocking or deleting agents one by one'. The current guide documents another containment mechanism, so individual blocking or deletion must not be presented as necessary. | Source: https://learn.microsoft.com/copilot/manage/copilot-tuning-admin-guide
-These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] front matter: defaultState; summary; What's changing; Why it matters; rationale: risk / default: The default-on classification rests on earlier preview guidance saying Enable for all users is the eligible-tenant default. | Found: Enable for all users: All Microsoft Copilot-licensed users in the tenant can tune agents, including context tuning, tool tuning, and model tuning. This setting is the default setting for eligible tenants. | Fix: Set defaultState to "unknown" so the unqualified label does not present an earlier preview default as current. Retain the existing prose attributing Enable for all users to earlier guidance and asking administrators to confirm current enablement. | Source: https://learn.microsoft.com/copilot/manage/copilot-tuning-admin-guide
 -->

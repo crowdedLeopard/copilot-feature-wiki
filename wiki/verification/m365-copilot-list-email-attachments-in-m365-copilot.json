@@ -1,0 +1,642 @@
+{
+  "slug": "m365-copilot-list-email-attachments-in-m365-copilot",
+  "roadmapId": 497909,
+  "title": "Microsoft 365 Copilot: list the attachments on email a user sent or received",
+  "status": "held",
+  "date": "2026-12-04",
+  "version": 1,
+  "model": "gpt-6.1-sol",
+  "engine": "copilot",
+  "attempts": 1,
+  "standard": "8d9ea11d6387",
+  "writerStandard": "09a7e0bf2292",
+  "verifierVerdict": "hold",
+  "notes": [],
+  "hold": {
+    "reason": "failed",
+    "since": "2026-12-04",
+    "reasons": [
+      "1 blocking finding (claim 21)"
+    ]
+  },
+  "counts": {
+    "claims": 49,
+    "confirmed": 48,
+    "unconfirmed": 1,
+    "contradicted": 0,
+    "blocker": 1,
+    "major": 0,
+    "minor": 2
+  },
+  "summary": "Hold: the briefing treats attachment listing as automatically on, but Microsoft describes a capability users invoke and does not state automatic availability for every existing chat user. The roadmap facts and DLP command are supported; the licensing classification and the DLP navigation also need small corrections.",
+  "claims": [
+    {
+      "n": 1,
+      "where": "title; summary; What's changing; Risk assessment; Governance guidance; rationale: risk",
+      "type": "record",
+      "claim": "Microsoft 365 Copilot can list file attachments from email the user sent or received.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Users will be able to list the file attachments that they received or sent over email in M365 Copilot.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 2,
+      "where": "front matter: status; summary; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap marks the item Launched.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"status\": \"Launched\", \"statusKey\": \"launched\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 3,
+      "where": "front matter: releasePhase; What's changing",
+      "type": "record",
+      "claim": "The roadmap release phase is General Availability.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"releasePhase\": [\"General Availability\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 4,
+      "where": "front matter: targetDate; What's changing",
+      "type": "record",
+      "claim": "The roadmap target is May CY2026.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"targetDate\": \"May CY2026\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 5,
+      "where": "front matter: previewDate",
+      "type": "record",
+      "claim": "The roadmap gives no preview date.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"previewDate\": null",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 6,
+      "where": "front matter: clouds; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap lists Worldwide (Standard Multi-Tenant).",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 7,
+      "where": "front matter: platforms; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap platforms are Android, Desktop, Developer, iOS, Linux, Mac, Teams and Surface Devices, and Web.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"platforms\": [\"Android\", \"Desktop\", \"Developer\", \"iOS\", \"Linux\", \"Mac\", \"Teams and Surface Devices\", \"Web\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 8,
+      "where": "front matter: products",
+      "type": "record",
+      "claim": "The roadmap product is Microsoft Copilot (Microsoft 365).",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"products\": [\"Microsoft Copilot (Microsoft 365)\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 9,
+      "where": "front matter: roadmapModified",
+      "type": "record",
+      "claim": "The roadmap modification timestamp is 2026-05-19T22:45:25.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"modified\": \"2026-05-19T22:45:25\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 10,
+      "where": "What's changing; Why it matters; rationale: impact",
+      "type": "behaviour",
+      "claim": "Users can ask for attachments by sender or date and review the generated list instead of manually searching email.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/release-notes",
+      "quote": "Ask to list email attachments from a specific sender or date.\n1.3. Review the generated list of files attached to those emails.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 11,
+      "where": "What's changing; Scope: Rollout",
+      "type": "date",
+      "claim": "The attachment-listing feature appears in the July 29, 2026 release notes.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/release-notes",
+      "quote": "## July 29, 2026\nUpdates released between July 15, 2026, and July 29, 2026.\n### Microsoft 365 Copilot Chat\n1. **List email attachments in Microsoft 365 Copilot**",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 12,
+      "where": "What's changing",
+      "type": "date",
+      "claim": "That release-note update covers updates released between July 15 and July 29, 2026.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/release-notes",
+      "quote": "Updates released between July 15, 2026, and July 29, 2026.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 13,
+      "where": "What's changing; Cost and licensing",
+      "type": "behaviour",
+      "claim": "The release note calls the feature Microsoft 365 Copilot and places it under Microsoft 365 Copilot Chat.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/release-notes",
+      "quote": "### Microsoft 365 Copilot Chat\n1. **List email attachments in Microsoft 365 Copilot**",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 14,
+      "where": "What's changing; Scope: Platforms",
+      "type": "availability",
+      "claim": "The release note lists Android, Windows, iOS, Mac and Web.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/release-notes",
+      "quote": "**List email attachments in Microsoft 365 Copilot** [Android, Windows, iOS, Mac, Web]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 15,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "Microsoft describes gradual safe deployment to a subset of tenant users before wider deployment.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/release-notes",
+      "quote": "Copilot features are introduced using a safe deployment model, gradually rolling out to a subset of users within a tenant before expanding across the organization.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 16,
+      "where": "What's changing",
+      "type": "absence",
+      "claim": "No dedicated Microsoft Learn page for this capability beyond the release note was found.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Copilot \"list email attachments\" admin settings API license pricing shared mailbox DLP' and '\"Copilot\" \"list email attachments\" \"setting\" \"API\"'; read the returned release-note entry and Copilot configuration guidance; no dedicated capability page found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 17,
+      "where": "What's changing",
+      "type": "absence",
+      "claim": "Microsoft does not describe how the attachment list is built.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Copilot \"list email attachments\" admin settings API license pricing shared mailbox DLP'; read the July 29 release-note entry and Microsoft Copilot requirements; neither describes list construction.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 18,
+      "where": "What's changing; Risk assessment: Data exposure; Open questions",
+      "type": "absence",
+      "claim": "Microsoft does not specify whether this attachment list includes archive, shared or delegate mailboxes.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: '\"Copilot\" \"attachment\" \"list\" shared delegate archive mailbox'; read the release note, requirements and shared-mailbox release-note excerpt. General mailbox support is stated, but attachment-list mailbox scope is not.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 19,
+      "where": "What's changing; Why it matters",
+      "type": "absence",
+      "claim": "The attachment-listing release-note entry names no admin setting or administrator action.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: '\"Copilot\" \"list email attachments\" \"setting\" \"API\"'; read the July 29, 2026 entry. Its steps are to open chat, ask for attachments and review the list; it names no administrator step.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 20,
+      "where": "controls[0]; summary; Why it matters; Governance controls; rationale: impact",
+      "type": "absence",
+      "claim": "No tenant UI setting or API specifically switching attachment listing off is documented.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: '\"Copilot\" \"list email attachments\" \"setting\" \"API\"' and 'site:learn.microsoft.com/graph Copilot email attachment listing disable settings'; read release notes and configure-copilot-admin-center. No feature-specific switch or API found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 21,
+      "where": "front matter: defaultState; Why it matters: users already using chat have it whether anyone acts",
+      "type": "default",
+      "claim": "Attachment listing is on by default and existing Copilot chat users have it without anyone acting.",
+      "status": "unsupported",
+      "source": null,
+      "quote": "Searched: '\"497909\" \"default\"', '\"list email attachments\" \"automatically\" \"Copilot\"' and feature-specific setting/API queries; read release notes and admin configuration guidance. No automatic/default-on statement found; the entry tells users to ask for a list.",
+      "severity": "blocker",
+      "fix": "Set defaultState to \"user-opt-in\": the release note describes a capability users choose to invoke, and no feature-specific admin switch was found. Replace the sentence asserting existing chat users have it whether anyone acts with: 'Users can ask Microsoft 365 Copilot chat to list email attachments from a specific sender or date, then review the generated list.' Source: https://learn.microsoft.com/microsoft-365/copilot/release-notes."
+    },
+    {
+      "n": 22,
+      "where": "front matter: licensing.model and notes; Cost and licensing; Scope: Users; Open questions; rationale: cost",
+      "type": "licensing",
+      "claim": "The licensing model is unknown because no attachment-listing-specific licence statement is published.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/plan/microsoft-copilot-requirements",
+      "quote": "Users need a Microsoft Copilot license and a qualifying prerequisite license.",
+      "severity": "minor",
+      "fix": "Set licensing.model to \"included\" under the standard's product-level licensing rule. Replace the licensing-gap wording in the notes, Licence paragraph, Scope, first Open question and cost rationale with: 'Microsoft Copilot requires a Microsoft Copilot licence and a qualifying prerequisite licence. No licence requirement specific to attachment listing is published.' Retain the separately stated general Copilot Chat eligibility; do not treat the release-note category as proof that mailbox-wide listing is included for all Chat users. Cite https://learn.microsoft.com/copilot/plan/microsoft-copilot-requirements."
+    },
+    {
+      "n": 23,
+      "where": "front matter: licensing.notes; Cost and licensing",
+      "type": "licensing",
+      "claim": "Microsoft Copilot requires a Microsoft Copilot licence and a qualifying prerequisite licence.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/plan/microsoft-copilot-requirements",
+      "quote": "Users need a Microsoft Copilot license and a qualifying prerequisite license.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 24,
+      "where": "front matter: licensing.notes; Cost and licensing",
+      "type": "licensing",
+      "claim": "Microsoft Copilot Chat is available with an eligible Microsoft 365 subscription.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/plan/microsoft-copilot-requirements",
+      "quote": "Microsoft Copilot Chat is available to users with an eligible Microsoft 365 subscription.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 25,
+      "where": "Cost and licensing",
+      "type": "behaviour",
+      "claim": "Microsoft 365 Copilot is now named Microsoft Copilot.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/plan/microsoft-copilot-requirements",
+      "quote": "Microsoft 365 Copilot is now named Microsoft Copilot, and Microsoft 365 Copilot Chat is now named Microsoft Copilot Chat.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 26,
+      "where": "Cost and licensing; Scope: Users",
+      "type": "licensing",
+      "claim": "An Exchange Online mailbox is required for experiences using email, calendar, meeting or other mailbox data.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/plan/microsoft-copilot-requirements",
+      "quote": "An Exchange Online mailbox is required for experiences that use email, calendar, meeting, or other mailbox data.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 27,
+      "where": "Risk assessment: Data exposure",
+      "type": "behaviour",
+      "claim": "Copilot can use content the user is permitted to access in archive, shared and delegate mailboxes.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/plan/microsoft-copilot-requirements",
+      "quote": "Copilot can also use content that a user is permitted to access in archive, shared, and delegate mailboxes.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 28,
+      "where": "Scope: Users",
+      "type": "availability",
+      "claim": "Microsoft Copilot is not available in group mailboxes.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/plan/microsoft-copilot-requirements",
+      "quote": "Microsoft Copilot isn't available in group mailboxes.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 29,
+      "where": "Cost and licensing: Meter; rationale: cost",
+      "type": "absence",
+      "claim": "No meter or charge specific to attachment listing is published.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: '\"Copilot\" \"list email attachments\" license pricing meter'; read the release-note entry, requirements, Copilot overview licensing comparison and Microsoft Copilot service description. None names an attachment-listing-specific meter or charge.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 30,
+      "where": "Risk assessment: Data exposure; rationale: risk",
+      "type": "behaviour",
+      "claim": "Microsoft 365 Copilot prompts run in the initiating user's security context.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about",
+      "quote": "All Microsoft 365 Copilot prompts run in the security context of the user who initiates the prompt.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 31,
+      "where": "Why it matters; Risk assessment: Data exposure; rationale: risk",
+      "type": "behaviour",
+      "claim": "The capability does not grant access beyond content the user already has permission to access.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about",
+      "quote": "This means for a user to see an item in a prompt response, they must first have the necessary permissions to access the content of the item.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 32,
+      "where": "controls[1].note; Why it matters; Risk assessment; Governance guidance; Governance controls",
+      "type": "applicability",
+      "claim": "The Copilot DLP location with Content contains > Sensitivity labels excludes labelled email content from processing.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about",
+      "quote": "create DLP policies that use the **Microsoft Copilot, Copilot Chat, and Copilot Cowork** policy location with the **Content contains** > **Sensitivity labels** condition to exclude items from being processed.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 33,
+      "where": "controls[1].note; Risk assessment: Data exposure; Governance guidance; Governance controls",
+      "type": "behaviour",
+      "claim": "Items excluded by sensitivity label can still appear in citations even though Copilot does not use their content.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about",
+      "quote": "Identified items still appear in the citations of the response, but Copilot and Cowork don't access or use the content of the item in the response.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 34,
+      "where": "controls[1].note; Risk assessment: Change & support; Governance guidance",
+      "type": "date",
+      "claim": "Sensitivity-label email exclusion covers emails sent on or after January 1, 2025.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about",
+      "quote": "Emails sent on or after January 1, 2025.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 35,
+      "where": "Risk assessment: Change & support; Governance guidance; Governance controls",
+      "type": "behaviour",
+      "claim": "DLP policy updates can take up to four hours to reach Copilot experiences.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about",
+      "quote": "Updates to a DLP policy can take up to four hours to reflect in the Microsoft Copilot, Copilot Chat, and Copilot Cowork experiences.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 36,
+      "where": "controls[1].ui; Governance controls: table",
+      "type": "admin-path",
+      "claim": "The Purview route through Data Loss Prevention > Policies > + Create policy > Custom > Custom policy > Locations > Microsoft Copilot, Copilot Chat, and Copilot Cowork reaches the label-processing control.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about",
+      "quote": "Go to **Data Loss Prevention** > **Policies** and select **+ Create policy**.\n3. Select the **Custom** template, then **Custom policy**.\n4. On the **Locations** page, set the **Microsoft Copilot, Copilot Chat, and Copilot Cowork** location to on.",
+      "severity": "minor",
+      "fix": "The printed steps are correct but stop at selecting the location, before the label rule. Extend the path to 'Data Loss Prevention > Policies > + Create policy > Custom > Custom policy > Locations > Microsoft Copilot, Copilot Chat, and Copilot Cowork > Content contains > Sensitivity labels > Prevent Copilot and Cowork from processing content'. Retain the same docs URL; its sensitivity-label section and supported-conditions table document the condition and action."
+    },
+    {
+      "n": 37,
+      "where": "controls[1].api; Governance controls: table",
+      "type": "command",
+      "claim": "The cited PowerShell example uses New-DLPComplianceRule with Policy, AdvancedRule and RestrictAccess ExcludeContentProcessing=Block to block processing of label-selected content.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/new-dlpcompliancepolicy?view=exchange-ps",
+      "quote": "New-DLPComplianceRule -Name \"Copilot Rule\" -Policy \"Copilot Policy\" -AdvancedRule $advrule -RestrictAccess @(@{setting=\"ExcludeContentProcessing\";value=\"Block\"})",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 38,
+      "where": "controls[1].note",
+      "type": "command",
+      "claim": "The Copilot DLP example uses Security & Compliance PowerShell.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/new-dlpcompliancepolicy?view=exchange-ps",
+      "quote": "This cmdlet is available only in Security & Compliance PowerShell.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 39,
+      "where": "Risk assessment: Security & identity; Open questions",
+      "type": "availability",
+      "claim": "External-email blocking is a preview feature for Microsoft 365 Copilot and Copilot Chat.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about",
+      "quote": "This feature is in preview. It applies to Microsoft 365 Copilot and Copilot Chat, including email summarization and reasoning experiences that use email data.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 40,
+      "where": "Risk assessment: Security & identity",
+      "type": "applicability",
+      "claim": "External-email exclusion uses the Email is received from > External users condition.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about",
+      "quote": "create DLP policies that use the **Microsoft Copilot, Copilot Chat, and Copilot Cowork** policy location with the **Email is received from** > **External users** condition.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 41,
+      "where": "Risk assessment: Security & identity",
+      "type": "behaviour",
+      "claim": "The external-email condition excludes external email from grounding, summarization and citation.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about",
+      "quote": "When the policy detects that an email was received from a sender outside your organization's accepted domains, Copilot excludes that email from grounding, summarization, and citation.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 42,
+      "where": "Risk assessment: Data exposure and Security & identity; Governance guidance; Open questions",
+      "type": "absence",
+      "claim": "Microsoft does not describe the exact attachment-list output for label-excluded or external-email-excluded messages.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: '\"Copilot\" \"attachments\" \"list\" \"DLP\"'; read the Copilot DLP article and attachment-listing release-note entry. They state general processing and citation rules, but do not describe the list output for attachments on excluded messages.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 43,
+      "where": "Scope: Roles",
+      "type": "role",
+      "claim": "Roles allowed to create or edit the Copilot-location DLP policy include Microsoft Entra AI Admin, Purview Data Security AI Admin, Purview Compliance Administrator and Purview Security Administrator.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about",
+      "quote": "**Microsoft Entra AI Admin** ... **Purview Data Security AI Admin** ... **Purview Compliance Administrator** ... **Purview Security Administrator**",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 44,
+      "where": "Cost and licensing: Indirect costs",
+      "type": "licensing",
+      "claim": "The Copilot DLP article refers licensing questions to Microsoft 365 Enterprise Plans and Microsoft 365 Service Descriptions.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about",
+      "quote": "For information on licensing, see\n- [Microsoft 365 Enterprise Plans](https://aka.ms/M365EnterprisePlans)\n- [Microsoft 365 Service Descriptions]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 45,
+      "where": "Governance controls",
+      "type": "behaviour",
+      "claim": "The Copilot DLP policy location is available only in the Custom policy template.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about",
+      "quote": "The **Microsoft Copilot, Copilot Chat, and Copilot Cowork** policy location is only available in the **Custom** policy template.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 46,
+      "where": "Governance controls",
+      "type": "behaviour",
+      "claim": "Selecting the Copilot DLP policy location disables all other locations for that policy.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about",
+      "quote": "When you select the **Microsoft Copilot, Copilot Chat, and Copilot Cowork** policy location, all other locations for that policy are disabled.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 47,
+      "where": "Governance controls",
+      "type": "applicability",
+      "claim": "Copilot DLP scoping follows the prompting user rather than the owner of the accessed email.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about",
+      "quote": "DLP policy scoping for Microsoft 365 Copilot, Copilot Chat, and Cowork is based on the user who submits the prompt, not the owner of a file or email that the experience accesses.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 48,
+      "where": "Governance guidance: After rollout",
+      "type": "behaviour",
+      "claim": "DLP alerts are supported for the Copilot location.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about",
+      "quote": "DLP alerts and DLP notifications are supported.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 49,
+      "where": "Risk assessment: Autonomy & actions",
+      "type": "absence",
+      "claim": "The attachment-listing release note describes no action Copilot takes on the files themselves.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Copilot \"list email attachments\" admin settings API license pricing shared mailbox DLP'; read the complete July 29 feature entry. It describes opening chat, requesting a list and reviewing it, without file modification or autonomous file actions.",
+      "severity": null,
+      "fix": null
+    }
+  ],
+  "precheck": {
+    "at": "2026-12-04T07:56:59.093Z",
+    "summary": {
+      "links": 5,
+      "unreachable": 0,
+      "uiPaths": 1,
+      "uiPathsWithMissingWords": 0,
+      "apiCalls": 1,
+      "apiCallsNotOnPage": 0,
+      "roadmapDrift": 0
+    },
+    "linkChecks": [
+      {
+        "url": "https://www.microsoft.com/microsoft-365/roadmap?id=497909",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoft-365/copilot/release-notes",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/copilot/plan/microsoft-copilot-requirements",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/powershell/module/exchangepowershell/new-dlpcompliancepolicy?view=exchange-ps",
+        "ok": true,
+        "status": 200
+      }
+    ],
+    "controlChecks": [
+      {
+        "index": 1,
+        "side": "ui",
+        "governs": "Whether Copilot processes email carrying chosen sensitivity labels",
+        "docs": "https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about",
+        "reachable": true,
+        "segments": [
+          "Data Loss Prevention",
+          "Policies",
+          "+ Create policy",
+          "Custom",
+          "Custom policy",
+          "Locations",
+          "Microsoft Copilot, Copilot Chat, and Copilot Cowork"
+        ],
+        "missing": []
+      },
+      {
+        "index": 1,
+        "side": "api",
+        "governs": "Whether Copilot processes email carrying chosen sensitivity labels",
+        "docs": "https://learn.microsoft.com/powershell/module/exchangepowershell/new-dlpcompliancepolicy?view=exchange-ps",
+        "reachable": true,
+        "token": "New-DLPComplianceRule",
+        "found": true
+      }
+    ],
+    "roadmapDrift": []
+  },
+  "history": []
+}

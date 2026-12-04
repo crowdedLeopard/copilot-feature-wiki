@@ -81,13 +81,13 @@ controls:
     scope: "group"
     ui:
       surface: "Microsoft 365 Apps admin center"
-      path: "Customization > Policy Management > Create > Choose the scope > Configure Settings > Allow the use of additional optional connected experiences in Office"
+      path: "Customization > Policy Management > Policy configurations > Create > Choose the scope > Configure Settings > Allow the use of additional optional connected experiences in Office"
       docs: "https://learn.microsoft.com/microsoftteams/privacy/teams-privacy-oce-overview"
     api: null
     note: "Same setting governs optional connected experiences in Word, Excel and PowerPoint. Its effect on the new card is not documented."
 confidence: "medium"
 created: "2026-12-03"
-updated: "2026-12-03"
+updated: "2026-12-04"
 roadmapModified: "2025-05-28T23:15:12"
 changes:
   - date: "2026-12-03"
@@ -100,24 +100,28 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 54 statements confirmed"
   - date: "2026-12-04"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 61 statements contradicted, 1 unconfirmed; taken offline until corrected"
-version: 2
+  - date: "2026-12-04"
+    note: "Corrected: the opening no longer says the card draws on two named services; the availability checklist step now points to the full route in the controls table; added the Policy configurations step to the Cloud Policy path."
+  - date: "2026-12-04"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 65 statements confirmed"
+version: 3
 verification:
-  status: "held"
+  status: "verified"
   date: "2026-12-04"
-  version: 2
+  version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 61
-  confirmed: 59
-  unconfirmed: 1
-  contradicted: 1
-  attempts: 1
-  hash: "c7cb954db465692c8f849f581713c65a"
+  claims: 65
+  confirmed: 65
+  unconfirmed: 0
+  contradicted: 0
+  attempts: 0
+  hash: "682639361ec9dfe09c21a161c95ab738"
 ---
 
 ## What's changing
 
-Microsoft Teams is changing how a link to a Teams app or a Microsoft 365 Copilot agent looks when someone shares it in a chat. According to the roadmap item, the link will show a new preview card with user ratings for people to consider before installing, plus clear actions: **Add**, which installs the app or agent, and **View detail**. Microsoft Learn does not describe this card yet, so what follows about its behaviour is the roadmap's description, set beside what Learn says about the two services the card draws on.
+Microsoft Teams is changing how a link to a Teams app or a Microsoft 365 Copilot agent looks when someone shares it in a chat. According to the roadmap item, the link will show a new preview card with user ratings for people to consider before installing, plus clear actions: **Add**, which installs the app or agent, and **View detail**. Microsoft Learn does not describe this card yet, so what follows about its behaviour is the roadmap's description, set beside what Learn says about existing Teams app ratings and app link previews.
 
 Microsoft's [Teams privacy page](https://learn.microsoft.com/microsoftteams/privacy/teams-privacy-oce-overview) describes a Teams app link previews service that generates a preview snippet of the app's adaptive card when a user sends a URL that maps to an app in the Teams store, and says tenant admin and user settings for apps would be honoured. The same page says app ratings are powered by Microsoft AppSource, that users can rate only apps they have installed and that are publicly available from Microsoft or other companies, and that all Teams users can view ratings on the app's details page. Microsoft's developer documentation adds that ratings and reviews aren't available for custom apps built for your organisation, so expect links to your own custom apps to carry no rating.
 
@@ -164,7 +168,7 @@ Microsoft has not stated what happens on arrival. No source says existing app av
 
 ### Before rollout
 - Export the agent and app catalogue as CSV from **Teams apps > Manage apps** and list the third-party apps available to everyone.
-- Narrow availability for apps that should not be one click away, using **Users and groups > Edit availability** or `Update-M365TeamsApp`.
+- Narrow availability for apps that should not be one click away, using the app-availability control in the Governance controls table or `Update-M365TeamsApp`.
 - Decide whether ratings and app link previews fit your policy on optional connected experiences, and set the **Allow the use of additional optional connected experiences in Office** policy in Cloud Policy accordingly, remembering it also governs Word, Excel and PowerPoint.
 - Brief users that the star rating reflects AppSource reviews, not your organisation's approval.
 
@@ -186,7 +190,7 @@ Microsoft has not stated what happens on arrival. No source says existing app av
 <tbody>
 <tr><td data-label="Control"><strong>Whether an individual app or agent is allowed or blocked for the organisation</strong><br><small>Tenant</small><br><small class="controls__note">Teams Administrator role. Decides whether Add on a card can install the app.</small></td><td data-label="Admin UI"><strong>Teams admin center</strong><br>Teams apps › Manage apps › app › Allow or Block <a href="https://learn.microsoft.com/microsoftteams/manage-apps" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Update-M365TeamsApp -Id &lt;app-id&gt; -IsBlocked &lt;Boolean&gt;</code> <a href="https://learn.microsoft.com/powershell/module/microsoftteams/update-m365teamsapp" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Which users and groups can use each app or agent (Everyone, Specific users or groups, No one)</strong><br><small>App</small><br><small class="controls__note">The reference allows Everyone, UsersandGroups or Noone. Changes take up to 24 hours to apply.</small></td><td data-label="Admin UI"><strong>Teams admin center</strong><br>Teams apps › Manage apps › app › Users and groups › Select to manage who this app is installed for or available to in your organization › Availability › Edit availability › Available to <a href="https://learn.microsoft.com/microsoftteams/app-centric-management" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Update-M365TeamsApp -Id &lt;app id&gt; -AppAssignmentType Everyone</code> <a href="https://learn.microsoft.com/powershell/module/microsoftteams/update-m365teamsapp" rel="noopener" class="controls__docs">Learn</a></td></tr>
-<tr><td data-label="Control"><strong>Whether users may use optional connected experiences, which include Teams app ratings and app link previews</strong><br><small>Group</small><br><small class="controls__note">Same setting governs optional connected experiences in Word, Excel and PowerPoint. Its effect on the new card is not documented.</small></td><td data-label="Admin UI"><strong>Microsoft 365 Apps admin center</strong><br>Customization › Policy Management › Create › Choose the scope › Configure Settings › Allow the use of additional optional connected experiences in Office <a href="https://learn.microsoft.com/microsoftteams/privacy/teams-privacy-oce-overview" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
+<tr><td data-label="Control"><strong>Whether users may use optional connected experiences, which include Teams app ratings and app link previews</strong><br><small>Group</small><br><small class="controls__note">Same setting governs optional connected experiences in Word, Excel and PowerPoint. Its effect on the new card is not documented.</small></td><td data-label="Admin UI"><strong>Microsoft 365 Apps admin center</strong><br>Customization › Policy Management › Policy configurations › Create › Choose the scope › Configure Settings › Allow the use of additional optional connected experiences in Office <a href="https://learn.microsoft.com/microsoftteams/privacy/teams-privacy-oce-overview" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
 </tbody>
 </table>
 
@@ -206,13 +210,4 @@ Microsoft has not stated what happens on arrival. No source says existing app av
 risk: Low. The card adds no new route around app governance: Microsoft's Teams privacy page says tenant admin and user settings for apps are honoured by app link previews, so Add works within existing app availability.
 cost: Low. Teams is part of many Microsoft 365 licences and no card-specific licence or charge is published; the cost is admin time and user communication. Agents installed from a card may need a Microsoft 365 Copilot licence.
 impact: Medium. Teams users on Desktop and Mac who share or receive app and agent links in chats see the new card and its Add action; admins see more install activity and app requests.
--->
-
-<!-- verifier-findings (2026-12-04, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, major] What's changing: first paragraph / behaviour: The new card draws on the two services described in the Teams privacy page. | Found: Searched: Teams app agent link preview card ratings Add View detail 483356 default optional connected experiences; "Teams" "app" "preview card" ratings. Read Teams privacy overview and roadmap; neither identifies the new card's service architecture. | Fix: Replace 'set beside what Learn says about the two services the card draws on' with 'set beside what Learn says about existing Teams app ratings and app link previews'.
-- [contradicted, blocker] Governance guidance: Before rollout, second bullet / admin-path: Users and groups > Edit availability is the UI route for narrowing app availability. | Found: Select the Users and groups tab. Under Select to manage who this app is installed for or available to in your organization, select Availability. Select Edit availability. | Fix: Replace the second Before rollout bullet with: 'Narrow availability for apps that should not be one click away, using the app-availability control in the Governance controls table or Update-M365TeamsApp.' The printed shortcut omits the required Availability selection; the table already gives the full verified route. | Source: https://learn.microsoft.com/microsoftteams/app-centric-management
-These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[2].ui; Governance controls / admin-path: Microsoft 365 Apps admin center > Customization > Policy Management > Create > Choose the scope > Configure Settings > Allow the use of additional optional connected experiences in Office reaches the privacy control. | Found: Under Customization, select Policy Management. On the Policy configurations page, select Create. | Fix: Include the omitted page heading in controls[2].ui.path and the rendered row: 'Customization > Policy Management > Policy configurations > Create > Choose the scope > Configure Settings > Allow the use of additional optional connected experiences in Office'. The Cloud Policy overview gives the route; the cited Teams privacy page gives the final policy setting. | Source: https://learn.microsoft.com/microsoft-365-apps/admin-center/overview-cloud-policy
 -->
