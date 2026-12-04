@@ -92,17 +92,19 @@ changes:
     note: "Status moved to Rolling out; the Basic-versus-Pro question is answered from the release notes, which do not mark breakout room support as Pro-only."
   - date: "2026-12-02"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 53 statements not yet confirmed"
+  - date: "2026-12-04"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 53 statements not yet confirmed"
 version: 6
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-02"
+  date: "2026-12-04"
   version: 6
   model: "gpt-6.1-sol"
   engine: "copilot"
   claims: 53
   confirmed: 52
-  unconfirmed: 1
-  contradicted: 0
+  unconfirmed: 0
+  contradicted: 1
   attempts: 0
   hash: "c5e9e027a93f98e03d185fc0cfff5f9a"
 ---
@@ -188,8 +190,8 @@ cost: Low. Teams Rooms on Android devices already need a Teams Rooms Basic or Pr
 impact: Medium. Meeting organisers who use breakout rooms and people in rooms with Teams Rooms on Android devices notice it; Microsoft says the feature is available by default when rollout completes.
 -->
 
-<!-- verifier-findings (2026-12-02, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-04, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [unsupported, minor] rationale: risk / role: Teams Rooms on Android devices are moved only by meeting organisers. | Found: Searched: 'Teams Rooms Android breakout room only organizers breakout room managers move participants'; '"Teams Rooms" "breakout" "manager"'. Read MC1488847, release notes and Learn breakoutrooms excerpts: organiser movement is stated, but exclusive organiser authority is not. | Fix: In the risk rationale, replace 'moved only by meeting organisers' with 'moved by meeting organisers'. MC1488847 establishes that organisers can move the devices, not that no other meeting role can do so.
+- [contradicted, minor] rationale: risk / role: Teams Rooms on Android devices are moved only by meeting organisers. | Found: Appoint breakout room managers in a meeting for more help managing the rooms. Breakout room managers can: - Assign and reassign participants to rooms | Fix: In the risk rationale, replace 'moved only by meeting organisers' with 'moved by meeting organisers'. MC1488847 establishes organiser movement but not exclusive organiser authority, and Microsoft's breakout room guidance also permits appointed managers to assign and reassign participants. | Source: https://support.microsoft.com/en-us/office/use-breakout-rooms-in-microsoft-teams-meetings-7de1f48a-da07-466c-a5ab-4ebace28e461
 -->

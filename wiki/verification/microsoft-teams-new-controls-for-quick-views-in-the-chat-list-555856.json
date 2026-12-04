@@ -3,7 +3,7 @@
   "roadmapId": 555856,
   "title": "Microsoft Teams: quick view controls in the chat list for Worldwide, GCC, GCC High and DoD (desktop, Mac, Android and iOS)",
   "status": "verified",
-  "date": "2026-12-02",
+  "date": "2026-12-04",
   "version": 2,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
@@ -22,24 +22,90 @@
     "major": 0,
     "minor": 0
   },
-  "summary": "The briefing matches the roadmap and Microsoft's published description of quick view choices. The Teams licensing statement is supported, and independent searches found no documented tenant control or initial display default.",
+  "summary": "The briefing agrees with the roadmap and the current Microsoft documentation. The updated Government Channel release notes preserve the quick-view description; searches found no documented tenant control or initial display setting, and the Teams service description supports the licensing treatment.",
   "claims": [
     {
       "n": 1,
-      "where": "title; front matter: products; What's changing",
+      "where": "front matter: status; What's changing; Scope; Open questions",
       "type": "record",
-      "claim": "This roadmap item concerns Microsoft Teams.",
+      "claim": "Item 555856 is Rolling out.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"products\": [\"Microsoft Teams\"]",
+      "quote": "\"status\": \"Rolling out\", \"statusKey\": \"rolling-out\"",
       "severity": null,
       "fix": null
     },
     {
       "n": 2,
-      "where": "summary; What's changing; rationale: impact",
+      "where": "front matter: releasePhase; What's changing; Scope",
       "type": "record",
-      "claim": "Quick views sit at the top of the chat and channels list.",
+      "claim": "The release phases are General Availability and Targeted Release.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"releasePhase\": [\"General Availability\", \"Targeted Release\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 3,
+      "where": "front matter: targetDate; What's changing; Scope; Open questions",
+      "type": "record",
+      "claim": "The roadmap target is March CY2026.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"targetDate\": \"March CY2026\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 4,
+      "where": "front matter: previewDate",
+      "type": "record",
+      "claim": "The record gives no preview date.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"previewDate\": null",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 5,
+      "where": "title; summary; front matter: clouds; What's changing; Scope",
+      "type": "record",
+      "claim": "Item 555856 lists Worldwide (Standard Multi-Tenant), GCC, GCC High and DoD.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\", \"GCC\", \"GCC High\", \"DoD\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 6,
+      "where": "title; summary; front matter: platforms; What's changing; Why it matters; Scope",
+      "type": "record",
+      "claim": "Item 555856 lists Android, Desktop, iOS and Mac, but not Web.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"platforms\": [\"Android\", \"Desktop\", \"iOS\", \"Mac\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 7,
+      "where": "front matter: roadmapModified; What's changing",
+      "type": "record",
+      "claim": "The supplied record was last modified in March 2026.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"modified\": \"2026-03-05T00:15:18\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 8,
+      "where": "summary; What's changing; Cost and licensing; rationale: cost",
+      "type": "record",
+      "claim": "Quick views are positioned at the top of the Teams chat and channels list.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "Positioned at the top of the chat and channels list, quick views give users fast access to mentions, followed threads, and more.",
@@ -47,10 +113,10 @@
       "fix": null
     },
     {
-      "n": 3,
+      "n": 9,
       "where": "summary; What's changing; Why it matters",
       "type": "record",
-      "claim": "Quick views provide access to mentions, followed threads and more.",
+      "claim": "Quick views give users access to mentions.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "quick views give users fast access to mentions, followed threads, and more.",
@@ -58,19 +124,30 @@
       "fix": null
     },
     {
-      "n": 4,
+      "n": 10,
+      "where": "summary; What's changing; Why it matters",
+      "type": "record",
+      "claim": "Quick views give users access to followed threads.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "quick views give users fast access to mentions, followed threads, and more.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 11,
       "where": "What's changing; Scope: Users; rationale: risk",
       "type": "record",
       "claim": "The new chats and channels experience introduced quick views.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "The new chats and channels experience introduced quick views at the top of the chat and channels list.",
+      "quote": "Item 567301: The new chats and channels experience introduced quick views at the top of the chat and channels list.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 5,
-      "where": "What's changing; Governance guidance: Before rollout",
+      "n": 12,
+      "where": "What's changing; Governance guidance",
       "type": "record",
       "claim": "Users can choose always show for quick views.",
       "status": "supported",
@@ -80,8 +157,8 @@
       "fix": null
     },
     {
-      "n": 6,
-      "where": "What's changing; Risk assessment: Change & support; Governance guidance",
+      "n": 13,
+      "where": "What's changing; Why it matters; Governance guidance",
       "type": "record",
       "claim": "Users can choose always hide for quick views.",
       "status": "supported",
@@ -91,8 +168,8 @@
       "fix": null
     },
     {
-      "n": 7,
-      "where": "What's changing; Governance guidance: Before rollout",
+      "n": 14,
+      "where": "What's changing; Governance guidance",
       "type": "record",
       "claim": "Users can choose show only when unread for quick views.",
       "status": "supported",
@@ -102,7 +179,7 @@
       "fix": null
     },
     {
-      "n": 8,
+      "n": 15,
       "where": "summary; What's changing; Why it matters; Governance guidance",
       "type": "record",
       "claim": "Users can collapse the quick views section at any time.",
@@ -113,186 +190,10 @@
       "fix": null
     },
     {
-      "n": 9,
-      "where": "title; summary; front matter: clouds; What's changing; Scope: Clouds",
-      "type": "record",
-      "claim": "Item 555856 lists Worldwide (Standard Multi-Tenant), GCC, GCC High and DoD.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\", \"GCC\", \"GCC High\", \"DoD\"]",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 10,
-      "where": "title; summary; front matter: platforms; What's changing; Scope: Platforms; Risk assessment",
-      "type": "record",
-      "claim": "Item 555856 lists Android, Desktop, iOS and Mac, but does not list Web.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"platforms\": [\"Android\", \"Desktop\", \"iOS\", \"Mac\"]",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 11,
-      "where": "front matter: status; What's changing; Scope: Rollout; Open questions",
-      "type": "record",
-      "claim": "Item 555856 still has status Rolling out.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"status\": \"Rolling out\", \"statusKey\": \"rolling-out\"",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 12,
-      "where": "front matter: releasePhase; What's changing; Scope: Rollout",
-      "type": "record",
-      "claim": "Item 555856 lists General Availability and Targeted Release.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"releasePhase\": [\"General Availability\", \"Targeted Release\"]",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 13,
-      "where": "front matter: targetDate; What's changing; Scope: Rollout; Open questions",
-      "type": "record",
-      "claim": "Item 555856 has a March CY2026 target, which has passed by the run date.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"targetDate\": \"March CY2026\"",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 14,
-      "where": "front matter: previewDate",
-      "type": "record",
-      "claim": "The roadmap record supplies no preview date.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"previewDate\": null",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 15,
-      "where": "front matter: roadmapModified; What's changing",
-      "type": "record",
-      "claim": "The roadmap record was last modified in March 2026.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"modified\": \"2026-03-05T00:15:18\"",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 16,
-      "where": "front matter: defaultState; What's changing; Why it matters; Governance guidance; Open questions",
-      "type": "default",
-      "claim": "The initial quick view display option is not stated, so defaultState is unknown.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Teams \"quick views\" \"always show\" \"default\"; \"quick views\" \"default\". Read both roadmap records and the Government Channel quick views entry; none states the initial option.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 17,
-      "where": "front matter: licensing.model; Cost and licensing; rationale: cost",
-      "type": "licensing",
-      "claim": "Quick view display options inside Teams take the existing Teams entitlement, represented by licensing model included.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/office365/servicedescriptions/teams-service-description",
-      "quote": "Microsoft Teams can be licensed as part of qualifying Microsoft 365 offerings or as a standalone SKU.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 18,
-      "where": "front matter: licensing.notes; Cost and licensing",
-      "type": "licensing",
-      "claim": "Teams can be licensed through qualifying Microsoft 365 offerings or as a standalone SKU.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/office365/servicedescriptions/teams-service-description",
-      "quote": "Microsoft Teams can be licensed as part of qualifying Microsoft 365 offerings or as a standalone SKU.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 19,
-      "where": "front matter: licensing.notes; Cost and licensing",
-      "type": "licensing",
-      "claim": "The service description lists Chat in Teams Business plans, Enterprise plans, GCC, GCC High, DoD and Education.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/office365/servicedescriptions/teams-service-description",
-      "quote": "| Feature | Teams Business plans | Teams Enterprise plans | GCC | GCC - High | DOD | Education |\n| Chat | Yes | Yes | Yes | Yes | Yes | Yes |",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 20,
-      "where": "front matter: licensing.notes; Cost and licensing",
-      "type": "absence",
-      "claim": "No licence specific to quick view controls is published.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: \"quick views\" \"license\"; Teams quick views licensing pricing meter. Read the Teams service description and Government Channel entry; neither names a feature-specific licence.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 21,
-      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
-      "type": "absence",
-      "claim": "No meter specific to quick view controls is published.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Teams quick views licensing pricing meter. Read the Teams service description and Government Channel entry; no quick view meter is named, and search returned no relevant meter documentation.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 22,
-      "where": "Cost and licensing",
-      "type": "absence",
-      "claim": "The Teams service description publishes no separate price for quick view controls.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Teams quick views licensing pricing meter. Opened and read the complete Microsoft Teams service description; it gives no separate price for quick view controls.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 23,
-      "where": "controls[0] (ui and api null); summary; Governance controls; Risk assessment; rationale: impact",
-      "type": "absence",
-      "claim": "Microsoft documents no tenant or policy setting to configure, lock or report quick view display as of December 2026.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: \"quick views\" \"admin\"; Teams quick views tenant policy reporting PowerShell configuration. Opened messaging-policies-in-teams, settings-policies-reference, Set-CsTeamsMessagingPolicy and Set-CsTeamsMessagingConfiguration; no quick view setting.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 24,
-      "where": "What's changing",
-      "type": "absence",
-      "claim": "Learn has no dedicated description of these controls beyond the Government Channel release note.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: \"Teams\" \"quick views\"; Teams quick views always show always hide unread default admin policy license settings. The relevant result was the Government Channel release note, which was opened and read.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 25,
-      "where": "What's changing",
-      "type": "date",
-      "claim": "Government Channel release notes list New controls for quick views in the chat list under Teams app: September 09 for GCCH customers.",
+      "where": "What's changing: Government Channel release notes",
+      "type": "behaviour",
+      "claim": "The Government Channel notes list the feature under Teams app: September 09 for GCCH customers.",
       "status": "supported",
       "source": "https://learn.microsoft.com/officeupdates/governmentchannel",
       "quote": "## Teams app: September 09\n### GCCH Customers\n- **New controls for quick views in the chat list:**",
@@ -300,57 +201,156 @@
       "fix": null
     },
     {
-      "n": 26,
-      "where": "What's changing; front matter: sources",
+      "n": 17,
+      "where": "What's changing: documentation coverage",
+      "type": "absence",
+      "claim": "No dedicated Learn page describing these controls was found beyond the Government Channel release-note mention.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Teams quick views always show always hide only when unread default settings admin policy PowerShell; \"quick views\" \"chat\". Opened Government Channel release notes and messaging policies; only the release-note passage described this feature.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 18,
+      "where": "front matter: defaultState; What's changing; Why it matters; Governance guidance; Open questions",
+      "type": "default",
+      "claim": "The initial quick-view display option is not stated, so defaultState is unknown.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"quick views\" \"default\" Teams; Teams quick views always show always hide only when unread default settings admin policy PowerShell. Read both roadmap records and the Government Channel quick-view passage; none specifies the initial option.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 19,
+      "where": "controls[0] (ui and api); summary; Governance controls; rationale: impact",
+      "type": "absence",
+      "claim": "No tenant or policy control to configure, lock or report quick-view display is documented.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"quick views\" \"Teams\" admin policy settings; \"quick views\" \"Teams\" PowerShell Graph API; Teams chat quick views display preferences sync clients reporting administrator prerequisites. Read messaging policies and both cited messaging cmdlet references; no control found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 20,
+      "where": "front matter: licensing.model; Cost and licensing; rationale: cost",
+      "type": "licensing",
+      "claim": "The included licensing model uses the Teams entitlement for this option within Teams chat.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/office365/servicedescriptions/teams-service-description",
+      "quote": "Microsoft Teams can be licensed as part of qualifying Microsoft 365 offerings or as a standalone SKU.\n| Chat | Yes | Yes | Yes | Yes | Yes | Yes |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 21,
+      "where": "front matter: licensing.notes; Cost and licensing",
+      "type": "licensing",
+      "claim": "Teams is licensed through qualifying Microsoft 365 offerings or as a standalone SKU.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/office365/servicedescriptions/teams-service-description",
+      "quote": "Microsoft Teams can be licensed as part of qualifying Microsoft 365 offerings or as a standalone SKU.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 22,
+      "where": "front matter: licensing.notes; Cost and licensing",
+      "type": "licensing",
+      "claim": "The service description lists Chat in Business, Enterprise, GCC, GCC High, DoD and Education plan columns.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/office365/servicedescriptions/teams-service-description",
+      "quote": "| Feature | Teams Business plans | Teams Enterprise plans | GCC | GCC - High | DOD | Education |\n| Chat | Yes | Yes | Yes | Yes | Yes | Yes |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 23,
+      "where": "front matter: licensing.notes; Cost and licensing",
+      "type": "absence",
+      "claim": "No separate quick-view licence, price or meter is published in the service description or was found by search.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Teams quick views licensing price meter prerequisites; \"quick views\" Teams license pricing. Read the Teams service description in full and Teams Premium licensing excerpts; no quick-view-specific licence, price or meter found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 24,
+      "where": "What's changing: second roadmap item",
       "type": "record",
-      "claim": "Roadmap item 567301 describes the same quick view display choices.",
+      "claim": "Item 567301 names the same new quick-view controls feature.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "Users will have options such as always show, always hide and show only when unread. Users will also be able to collapse the quick views section.",
+      "quote": "Item 567301: \"title\": \"Microsoft Teams: New controls for quick views in the chat list\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 25,
+      "where": "What's changing: second roadmap item",
+      "type": "record",
+      "claim": "Item 567301 is Launched.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Item 567301: \"status\": \"Launched\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 26,
+      "where": "What's changing: second roadmap item",
+      "type": "record",
+      "claim": "Item 567301 has an August CY2026 target.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Item 567301: \"targetDate\": \"August CY2026\"",
       "severity": null,
       "fix": null
     },
     {
       "n": 27,
-      "where": "What's changing",
+      "where": "What's changing; Risk assessment: Change & support; Scope",
       "type": "record",
-      "claim": "Roadmap item 567301 has status Launched.",
+      "claim": "Item 567301 lists GCC High and DoD.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"id\": 567301; \"status\": \"Launched\"",
+      "quote": "Item 567301: \"clouds\": [\"GCC High\", \"DoD\"]",
       "severity": null,
       "fix": null
     },
     {
       "n": 28,
-      "where": "What's changing",
+      "where": "What's changing; Risk assessment: Change & support; Scope",
       "type": "record",
-      "claim": "Roadmap item 567301 has an August CY2026 target.",
+      "claim": "Item 567301 lists Desktop, Mac and Web.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"id\": 567301; \"targetDate\": \"August CY2026\"",
+      "quote": "Item 567301: \"platforms\": [\"Desktop\", \"Mac\", \"Web\"]",
       "severity": null,
       "fix": null
     },
     {
       "n": 29,
-      "where": "What's changing; Risk assessment: Change & support; Scope: Platforms",
-      "type": "record",
-      "claim": "Roadmap item 567301 lists GCC High and DoD.",
+      "where": "What's changing; Open questions",
+      "type": "date",
+      "claim": "The March CY2026 target has passed at the December 4, 2026 run date.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"id\": 567301; \"clouds\": [\"GCC High\", \"DoD\"]",
+      "quote": "\"targetDate\": \"March CY2026\"",
       "severity": null,
       "fix": null
     },
     {
       "n": 30,
-      "where": "What's changing; Risk assessment: Change & support; Scope: Platforms",
+      "where": "Risk assessment: Data exposure; rationale: risk",
       "type": "record",
-      "claim": "Roadmap item 567301 lists Desktop, Mac and Web.",
+      "claim": "The roadmap describes a display choice without naming a new data source.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"id\": 567301; \"platforms\": [\"Desktop\", \"Mac\", \"Web\"]",
+      "quote": "Positioned at the top of the chat and channels list, quick views give users fast access to mentions, followed threads, and more. Users can choose when and how quick views are displayed",
       "severity": null,
       "fix": null
     },
@@ -358,7 +358,7 @@
       "n": 31,
       "where": "Risk assessment: Data exposure; rationale: risk",
       "type": "record",
-      "claim": "The roadmap describes display choices and names no new data source, sharing or storage.",
+      "claim": "The roadmap names no sharing or storage change.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "Users can choose when and how quick views are displayed – selecting “always show,” “always hide,” or “show only when unread” – and can collapse the section at any time.",
@@ -372,7 +372,7 @@
       "claim": "The roadmap names no permission, sign-in or identity change.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "Positioned at the top of the chat and channels list, quick views give users fast access to mentions, followed threads, and more. Users can choose when and how quick views are displayed",
+      "quote": "Users can choose when and how quick views are displayed – selecting “always show,” “always hide,” or “show only when unread” – and can collapse the section at any time.",
       "severity": null,
       "fix": null
     },
@@ -389,75 +389,75 @@
     },
     {
       "n": 34,
-      "where": "Risk assessment: Change & support; Governance guidance: Before rollout",
-      "type": "behaviour",
-      "claim": "Hiding or collapsing quick views hides the mentions and followed-thread views at the top of the list.",
+      "where": "Why it matters",
+      "type": "absence",
+      "claim": "The sources do not ask administrators to act on these quick-view choices.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/officeupdates/governmentchannel",
-      "quote": "These are views into mentions, followed threads, and more. This update allows users to choose when and how these quick views are shown. Users will have options such as always show, always hide, and show only when unread. Users will also be able to collapse the quick views section.",
+      "source": null,
+      "quote": "Searched: \"quick views\" \"Teams\" admin policy settings. Read both roadmap descriptions, Government Channel quick-view notes, messaging policies, service description and the cited cmdlet references; no feature-specific administrator action was stated.",
       "severity": null,
       "fix": null
     },
     {
       "n": 35,
-      "where": "Why it matters; controls[0].note; Governance controls",
+      "where": "Scope: Roles and prerequisites",
       "type": "absence",
-      "claim": "The cited descriptions present the options as user choices and ask for no administrator action.",
+      "claim": "No feature-specific roles or prerequisites are stated beyond the Teams context and its general licensing.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: \"quick views\" \"admin\". Read both roadmap descriptions and the Government Channel entry; these describe user choices and specify no administrator action.",
+      "quote": "Searched: Teams quick views licensing price meter prerequisites; Teams chat quick views display preferences sync clients reporting administrator prerequisites. Read roadmap descriptions, Government Channel notes and Teams service description; no additional role or prerequisite found.",
       "severity": null,
       "fix": null
     },
     {
       "n": 36,
-      "where": "Scope: Roles and prerequisites",
+      "where": "Governance guidance: At rollout",
       "type": "absence",
-      "claim": "No feature-specific role or prerequisite is stated for these display choices.",
+      "claim": "Microsoft has not stated where the new display option sits on each client in the documentation found.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Teams quick views always show always hide unread default admin policy license settings; \"quick views\" \"admin\". Read roadmap descriptions and Government Channel entry; none specifies a feature-specific role or prerequisite.",
+      "quote": "Searched: Teams quick view display settings location always hide user prerequisites; Teams quick views always show always hide only when unread default settings admin policy PowerShell. Read roadmap descriptions and Government Channel quick-view notes; no client navigation steps found.",
       "severity": null,
       "fix": null
     },
     {
       "n": 37,
-      "where": "Governance controls",
+      "where": "Governance controls: messaging policy settings",
       "type": "absence",
-      "claim": "The documented Teams admin center messaging policy settings list no quick view display setting.",
+      "claim": "The cited Teams messaging-policy settings page lists no quick-view setting.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: \"quick views\" \"admin\". Opened Manage messaging policies in Teams and Teams settings and policies reference; read the messaging settings and searched the reference for quick views and followed threads; no setting found.",
+      "quote": "Searched: \"quick views\" \"Teams\" admin policy settings. Opened https://learn.microsoft.com/microsoftteams/messaging-policies-in-teams and read its Messaging policy settings list; no quick-view display setting appears.",
       "severity": null,
       "fix": null
     },
     {
       "n": 38,
-      "where": "Governance controls",
+      "where": "Governance controls: Set-CsTeamsMessagingPolicy",
       "type": "absence",
-      "claim": "Set-CsTeamsMessagingPolicy documents no quick view display parameter.",
+      "claim": "The Set-CsTeamsMessagingPolicy reference lists no quick-view parameter.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: \"quick views\" \"Set-CsTeamsMessagingPolicy\". Opened the cmdlet reference and searched all its text and parameter headings for quick, view and channel; no quick view parameter appears.",
+      "quote": "Searched: \"quick views\" \"Teams\" PowerShell Graph API. Opened https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmessagingpolicy and searched its full fetched text for quick, view and favorite; no quick-view parameter found.",
       "severity": null,
       "fix": null
     },
     {
       "n": 39,
-      "where": "Governance controls",
+      "where": "Governance controls: Set-CsTeamsMessagingConfiguration",
       "type": "absence",
-      "claim": "Set-CsTeamsMessagingConfiguration documents no quick view display parameter.",
+      "claim": "The Set-CsTeamsMessagingConfiguration reference lists no quick-view parameter.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Teams quick views tenant policy reporting PowerShell configuration. Opened and read the full Set-CsTeamsMessagingConfiguration reference, including its syntax and parameters; none configures quick views.",
+      "quote": "Searched: \"quick views\" \"Teams\" PowerShell Graph API. Opened https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmessagingconfiguration and read the complete syntax and parameters; no quick-view parameter found.",
       "severity": null,
       "fix": null
     },
     {
       "n": 40,
-      "where": "Governance controls",
+      "where": "Governance controls: nearest messaging policy setting",
       "type": "behaviour",
-      "claim": "On mobile devices, display favorite channels above recent chats moves favourite channels to the top of the mobile screen rather than configuring quick views.",
+      "claim": "On mobile devices, display favorite channels above recent chats concerns favourite channels on mobile rather than quick views.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/messaging-policies-in-teams",
       "quote": "**On mobile devices, display favorite channels above recent chats** - Enable this setting to move favorite channels to the top of the mobile device screen so that a user doesn't need to scroll to find them.",
@@ -466,21 +466,21 @@
     },
     {
       "n": 41,
-      "where": "Governance guidance: At rollout",
-      "type": "absence",
-      "claim": "The location of the quick view display option on each client is not stated in the available feature documentation.",
+      "where": "Risk assessment: Change & support; Governance guidance; rationale: impact",
+      "type": "behaviour",
+      "claim": "Hiding or collapsing quick views removes the displayed quick views into mentions and followed threads from the top of the list.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: Teams quick view display settings location mentions followed threads; \"Teams\" \"quick views\". Read the Government Channel entry and both roadmap descriptions; none gives a client settings location.",
+      "source": "https://learn.microsoft.com/officeupdates/governmentchannel",
+      "quote": "These are views into mentions, followed threads, and more. This update allows users to choose when and how these quick views are shown. Users will have options such as always show, always hide, and show only when unread. Users will also be able to collapse the quick views section.",
       "severity": null,
       "fix": null
     }
   ],
   "precheck": {
-    "at": "2026-12-02T20:10:24.311Z",
+    "at": "2026-12-04T06:08:51.131Z",
     "summary": {
       "links": 7,
-      "unreachable": 0,
+      "unreachable": 4,
       "uiPaths": 0,
       "uiPathsWithMissingWords": 0,
       "apiCalls": 0,
@@ -490,8 +490,8 @@
     "linkChecks": [
       {
         "url": "https://learn.microsoft.com/officeupdates/governmentchannel",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/office365/servicedescriptions/teams-service-description",
@@ -500,18 +500,18 @@
       },
       {
         "url": "https://learn.microsoft.com/microsoftteams/messaging-policies-in-teams",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmessagingpolicy",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmessagingconfiguration",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://www.microsoft.com/microsoft-365/roadmap?id=555856",
@@ -532,6 +532,12 @@
       "date": "2026-12-02",
       "status": "held",
       "version": 1,
+      "model": "gpt-6.1-sol"
+    },
+    {
+      "date": "2026-12-02",
+      "status": "verified",
+      "version": 2,
       "model": "gpt-6.1-sol"
     }
   ]

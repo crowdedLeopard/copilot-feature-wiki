@@ -15,7 +15,7 @@ risk: "medium"
 cost: "low"
 impact: "medium"
 defaultState: "unknown"
-action: "prepare"
+action: "act-now"
 licensing:
   model: "included"
   notes: "Learn's requirements page says Copilot Notebooks users \"need the Microsoft Copilot or Copilot Chat license\". The preview TCM reference instead says Copilot Notebooks also require a Microsoft 365 Copilot license. No licence or price specific to the audio overview updates is published."
@@ -51,6 +51,9 @@ sources:
     kind: "learn"
   - title: "2025 Microsoft 365 Copilot release notes"
     url: "https://learn.microsoft.com/microsoft-365/copilot/previous-year-release-notes"
+    kind: "learn"
+  - title: "Microsoft 365 Copilot release notes"
+    url: "https://learn.microsoft.com/microsoft-365/copilot/release-notes"
     kind: "learn"
   - title: "Configure Microsoft Copilot settings in the Microsoft 365 admin center"
     url: "https://learn.microsoft.com/copilot/implement/configure-copilot-admin-center"
@@ -100,19 +103,23 @@ changes:
     note: "Corrected the Graph control note to name the request-body properties (mode applyOnce, resourceType) that set the Notebooks policy, and updated the status to Rolling out from the roadmap record."
   - date: "2026-12-04"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 2 of 75 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 4
+  - date: "2026-12-04"
+    note: "Corrected the label statements: the July 2026 Copilot release notes document highest-label inheritance for Copilot-generated files, so only audio-overview-specific details remain open; action moved to act-now while rollout is under way."
+  - date: "2026-12-04"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 73 statements not yet confirmed"
+version: 5
 verification:
-  status: "held"
+  status: "verified-with-gaps"
   date: "2026-12-04"
-  version: 4
+  version: 5
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 75
+  claims: 73
   confirmed: 73
   unconfirmed: 0
-  contradicted: 2
-  attempts: 1
-  hash: "41496c0205d8e0e0d562585ff253485f"
+  contradicted: 0
+  attempts: 0
+  hash: "b966ec48916a22769b13b9dfcf130c79"
 ---
 
 ## What's changing
@@ -134,7 +141,7 @@ Microsoft has not stated what happens on arrival; do not assume users must opt i
 **Data exposure**
 
 - Audio overview draws on the content of a notebook, and the roadmap says the context will expand to more content types. Learn does not list those types, so you cannot yet say which files will be summarised aloud.
-- Learn says Copilot Notebooks have no container sensitivity labels because they share a container with all Copilot Pages. Microsoft documents that Copilot checks users' usage rights for source items encrypted by sensitivity labels and returns their data only when the user has the EXTRACT right. Audio overview output label inheritance for these updates is not yet documented.
+- Learn says Copilot Notebooks have no container sensitivity labels because they share a container with all Copilot Pages. Microsoft documents that Copilot checks users' usage rights for source items encrypted by sensitivity labels and returns their data only when the user has the EXTRACT right. Microsoft's July 2026 release notes say files generated with Microsoft 365 Copilot automatically receive the highest sensitivity label in their source data; if a label cannot be applied, users are notified (https://learn.microsoft.com/microsoft-365/copilot/release-notes#july-01,-2026). Audio-overview-specific implementation details for these updates are not separately described.
 
 **Security & identity**
 
@@ -194,11 +201,11 @@ The Cloud Policy setting turns creation of Copilot Notebooks on or off as a whol
 
 The preview Tenant Configuration Management (TCM) reference documents the same setting as the copilotpagesnotebooks resource type, set through an applyOnce monitor whose baseline resource has resourceVersion 1 and properties.value set to the string 0 (disable) or 1 (enable). It says TCM supports these settings only in tenant-level policies and that the operation fails for the resource if the setting is configured in a group-level policy. The signed-in user needs the AI Administrator role at least; the calling app needs the delegated ConfigurationMonitoring.ReadWrite.All permission and the TCM service principal needs the delegated CopilotPolicySettings.ReadWrite permission.
 
-Learn says a new or changed policy configuration takes up to 90 minutes to be reflected when other configurations existed, and up to 24 hours when none did. Sensitivity label and DLP behaviour for audio overview output are not described. Audio overviews saved to OneDrive fall within Microsoft's documented retention scope: all files stored in SharePoint, SharePoint Embedded or OneDrive sites can be retained by applying a retention policy or retention label (https://learn.microsoft.com/purview/retention-policies-sharepoint). Learn's release notes record that users can save an audio overview from Copilot Notebooks to OneDrive (https://learn.microsoft.com/microsoft-365/copilot/previous-year-release-notes#september-3,-2025). Learn also says Copilot Notebooks create and update .pod files.
+Learn says a new or changed policy configuration takes up to 90 minutes to be reflected when other configurations existed, and up to 24 hours when none did. Microsoft's July 2026 release notes say files generated with Microsoft 365 Copilot automatically receive the highest sensitivity label in their source data; if a label cannot be applied, users are notified (https://learn.microsoft.com/microsoft-365/copilot/release-notes#july-01,-2026). Audio-overview-specific implementation details for these updates are not separately described. DLP behaviour for audio overview output is not described. Audio overviews saved to OneDrive fall within Microsoft's documented retention scope: all files stored in SharePoint, SharePoint Embedded or OneDrive sites can be retained by applying a retention policy or retention label (https://learn.microsoft.com/purview/retention-policies-sharepoint). Learn's release notes record that users can save an audio overview from Copilot Notebooks to OneDrive (https://learn.microsoft.com/microsoft-365/copilot/previous-year-release-notes#september-3,-2025). Learn also says Copilot Notebooks create and update .pod files.
 
 ## Open questions
 
-- Will sensitivity labels on notebook sources be inherited by, or otherwise label, the generated audio overview output? Watch the Copilot Notebooks pages on Learn and the roadmap item.
+- How do these audio overview updates implement the generated-file label inheritance described in the Copilot release notes? Watch the Copilot Notebooks pages on Learn and the roadmap item.
 - Is the audio overview update on by default, and is there a tenant setting for it? Watch Message center and the Cloud Policy page.
 - Which additional content types will audio overview draw on, and do they respect the same permissions as the notebook's other content?
 - Are Critique and Debate formats or topic episodes part of the Preview phase, and does either need a licence beyond the Notebooks licence?
@@ -209,10 +216,8 @@ cost: Low. Learn says Copilot Notebooks need a Microsoft Copilot or Copilot Chat
 impact: Medium. Users who build notebooks and listen to audio overviews will notice new formats and episodes; the roadmap lists Desktop and Web, and admins notice only through label and governance questions.
 -->
 
-<!-- verifier-findings (2026-12-04, held; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-04, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] Risk assessment: Data exposure; Governance controls; Open questions / absence: Sensitivity label inheritance for generated audio overview output is not documented. | Found: When generating files with Microsoft 365 Copilot, sensitivity labels are automatically applied based on the highest label detected in the source data to protect organizational data. | Fix: Replace the blanket output-inheritance absence in Risk assessment and Governance controls with: "Microsoft's July 2026 release notes say files generated with Microsoft 365 Copilot automatically receive the highest sensitivity label in their source data; if a label cannot be applied, users are notified. Audio-overview-specific implementation details for these updates are not separately described." Cite https://learn.microsoft.com/microsoft-365/copilot/release-notes#july-01,-2026. Narrow the first Open question to: "How do these audio overview updates implement the generated-file label inheritance described in the Copilot release notes?" Keep the recommendation to test output behaviour. | Source: https://learn.microsoft.com/microsoft-365/copilot/release-notes#july-01,-2026
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [contradicted, minor] front matter: action / consistency: The prepare action rating fits a rolling-out update with medium risk and an existing access-control decision. | Found: status: "rolling-out"; risk: "medium"; action: "prepare". Why it matters: "whether to leave Copilot Notebooks available as they are, or restrict them with the existing Cloud Policy setting until the label behaviour is documented." | Fix: Set action to act-now: the roadmap says Rolling out, risk is medium, and the page identifies an access-control decision to take while rollout is underway.
+- [supported, minor] controls[0].api; controls[0].note; Governance controls table / command: POST /beta/admin/configurationManagement/configurationMonitors can set the Notebooks policy through a preview applyOnce monitor using resourceType microsoft.copilot.copilotpagesnotebooks. | Found: Create a new [configurationMonitor](resources/configurationmonitor?view=graph-rest-beta) object that runs periodically in the background at a scheduled frequency to detect configuration drift in `monitorOnly` mode, or applies a desired-state baseline once in `applyOnce` mode. | Fix: Append to controls[0].note and the matching table note: 'Set baseline.resources[].properties.value to the string "0" to disable or "1" to enable.' The deciding property is documented at https://learn.microsoft.com/graph/utcm-copilot-resources#copilotpagesnotebooks-resource-type; the endpoint, mode and resourceType already printed are correct. | Source: https://learn.microsoft.com/graph/api/configurationmanagement-post-configurationmonitors?view=graph-rest-beta
 -->

@@ -71,15 +71,17 @@ changes:
     note: "New briefing: presenters can pause a screen share in Teams meetings on desktop and Mac, targeted for January CY2027."
   - date: "2026-12-03"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 34 statements not yet confirmed"
+  - date: "2026-12-04"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 38 statements not yet confirmed"
 version: 1
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-03"
+  date: "2026-12-04"
   version: 1
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 34
-  confirmed: 33
+  claims: 38
+  confirmed: 37
   unconfirmed: 1
   contradicted: 0
   attempts: 0
@@ -175,8 +177,8 @@ cost: Low. Screen sharing is listed in the Teams Business and Enterprise plans i
 impact: Medium. Presenters on Teams desktop and Mac get a new choice on the sharing toolbar, and attendees in their meetings will see a still frame while a share is paused.
 -->
 
-<!-- verifier-findings (2026-12-03, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-04, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, major] Risk assessment: Autonomy & actions; Governance guidance: At rollout; rationale: impact / behaviour: The pause action, as well as resume, is on the sharing toolbar. | Found: Searched: Teams pause screen sharing resume sharing toolbar meeting policy licensing meter; "Teams" "pause" "screen share" "resume" "admin". Read roadmap, content-sharing policy and presentation-experience pages; only the roadmap's resume action specifies the toolbar. | Fix: Replace the Autonomy & actions bullet with 'No change: pausing and resuming are actions the presenter chooses; the roadmap places resuming on the sharing toolbar.' Replace the first At rollout bullet with 'Confirm on a Teams desktop client and a Mac client that presenters can pause a screen share and resume from the sharing toolbar when the feature reaches your tenant.' In the impact rationale, replace 'a new choice on the sharing toolbar' with 'a new choice to pause a screen share'.
+- [unsupported, major] Risk assessment: Autonomy & actions; Governance guidance: At rollout; rationale: impact / behaviour: The pause action, as well as resume, is on the sharing toolbar. | Found: Searched: "Teams" "pause" "sharing toolbar"; "Teams" "pause" "screen sharing". Read roadmap, content-sharing, settings reference and presentation-experience pages. Only resume is placed on the toolbar by the roadmap; no source locates pause there. | Fix: Replace the Autonomy & actions bullet with 'No change: pausing and resuming are actions the presenter chooses; the roadmap places resuming on the sharing toolbar.' Replace the first At rollout bullet with 'Confirm on a Teams desktop client and a Mac client that presenters can pause a screen share and resume from the sharing toolbar when the feature reaches your tenant.' In the impact rationale, replace 'a new choice on the sharing toolbar' with 'a new choice to pause a screen share'.
 -->

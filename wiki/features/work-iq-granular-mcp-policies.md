@@ -121,19 +121,23 @@ changes:
     note: "Removed the unsupported statement about earlier preview and general availability targets; the current January CY2027 preview and February CY2027 general availability targets are unchanged."
   - date: "2026-12-04"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 2 of 70 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 5
+  - date: "2026-12-04"
+    note: "Reworded Why it matters so it names three documented Work IQ MCP controls rather than calling every lever coarse, and states the narrower gap: the initial policy has no per-app or scenario-specific templates."
+  - date: "2026-12-04"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 70 statements not yet confirmed"
+version: 6
 verification:
-  status: "held"
+  status: "verified-with-gaps"
   date: "2026-12-04"
-  version: 5
+  version: 6
   model: "gpt-6.1-sol"
   engine: "copilot"
   claims: 70
-  confirmed: 68
+  confirmed: 70
   unconfirmed: 0
-  contradicted: 2
-  attempts: 2
-  hash: "46c0c1b7d12ec5bf89d2b0956f0a138b"
+  contradicted: 0
+  attempts: 0
+  hash: "016bde7e286e7c3d18d698ad85d5bc56"
 ---
 
 ## What's changing
@@ -148,7 +152,7 @@ The roadmap status is In development, with the preview targeted for January CY20
 
 ## Why it matters
 
-Every documented lever over Work IQ MCP today is coarse: the tenant-level policy switch, blocking the Work IQ MCP server in the Tools registry, and Microsoft Entra assignment on each client app. A security team that wants one AI platform to stay read-only while another may send mail on a user's behalf has no documented Work IQ setting for that split today. The roadmap's "trusted platforms, workloads, and supported operations" wording points at exactly that gap, which is why this item matters to security teams and owners of MCP clients.
+The tenant-level policy switch, Tools registry server block and Entra client-app assignment are three documented controls over Work IQ MCP. The initial tenant policy control surface does not include per-app or scenario-specific policy templates. The roadmap's "trusted platforms, workloads, and supported operations" wording points at exactly that gap, which is why this item matters to security teams and owners of MCP clients.
 
 Microsoft has not stated what happens when the granular policies arrive. No source says existing behaviour changes, so plan on today's tenant-level policy continuing until someone configures the new policies, and use the preview to learn what they cover before anyone relies on them as a boundary.
 
@@ -242,14 +246,8 @@ cost: Low. No charge for the policies themselves is published. Work IQ API usage
 impact: Medium. Administrators configure it, but developers and owners of agents and MCP clients that call Work IQ MCP would see requests denied by policy.
 -->
 
-<!-- verifier-findings (2026-12-04, held; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-04, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] Why it matters: first sentence / absence: Every documented lever over Work IQ MCP is coarse and consists of the tenant policy switch, server block and client assignment. | Found: Your agent or application needs either WorkIQ.Read or WorkIQ.Act in its access token to access the SharePoint Tools. Request the scope that matches your scenario. ... A read-only token doesn't expose paths for actions that change data. | Fix: Replace the first sentence of Why it matters with: 'The tenant-level policy switch, Tools registry server block and Entra client-app assignment are three documented controls over Work IQ MCP.' Removing 'Every' and the exhaustive framing avoids denying the documented read/read-write permission distinction. | Source: https://learn.microsoft.com/microsoft-365/copilot/extensibility/work-iq/sharepoint-iq
-- [contradicted, blocker] Why it matters: second sentence / absence: There is no documented Work IQ setting to keep one platform read-only while another has write access such as sending mail. | Found: WorkIQ.Read ... Allows the app to use WorkIQ to read Microsoft 365 data that the signed-in user can access. ... WorkIQ.Act ... Allows the app to use WorkIQ to read and make changes to Microsoft 365 data that the signed-in user can access. | Fix: Replace the second sentence of Why it matters with: 'The initial tenant policy control surface does not include per-app or scenario-specific policy templates.' This is the narrower gap stated at https://learn.microsoft.com/microsoft-365/copilot/extensibility/work-iq/mcp/policy-governance-mcp and does not deny the separate read and read/write OAuth permissions. | Source: https://learn.microsoft.com/microsoft-365/copilot/extensibility/work-iq/permissions
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] What's changing: MCP definition / behaviour: MCP means Model Context Protocol and is the protocol through which agents use the tools. | Found: The Work IQ MCP server exposes Microsoft 365 intelligence capabilities and connected enterprise sources to AI agents through the Model Context Protocol (MCP). | Fix: Add https://learn.microsoft.com/microsoft-365/copilot/extensibility/work-iq/mcp/overview to sources for the MCP definition. | Source: https://learn.microsoft.com/microsoft-365/copilot/extensibility/work-iq/mcp/overview
-- [supported, minor] What's changing; Risk assessment: Autonomy & actions / default: The Work IQ MCP policy page says mutation operations are not allowed by default. | Found: By default, mutation operations aren't allowed for safety. | Fix: After the mutation-default sentence, add: 'The Copilot Studio Microsoft Copilot experience page instead says write operations are on by default, subject to organizational permissions and policies.' Cite https://learn.microsoft.com/microsoft-copilot-studio/agents-experience/add-work-iq, which states 'Write operations are on by default. Your organization's permissions and policies still apply.' Keep the existing attribution to the MCP policy page rather than treating the two experiences as interchangeable. | Source: https://learn.microsoft.com/microsoft-365/copilot/extensibility/work-iq/mcp/policy-governance-mcp
-- [supported, minor] controls[0].ui; Governance guidance: Before rollout / admin-path: The Work IQ MCP tenant policy is reached in Microsoft 365 admin center through Agents > Tools > Work IQ MCP > Policy. | Found: In the left navigation, select Agents > Tools. ... In the tools registry, select Work IQ MCP. ... select the Policy tab when it's available. ... Review the current policy state, then turn policy on or off for the tenant as needed. | Fix: Keep the path, which correctly reaches the Policy tab, and append to controls[0].note: 'On the Policy tab, review the current policy state and turn policy on or off for the tenant.' This supplies the remaining documented action without inventing a setting label. | Source: https://learn.microsoft.com/microsoft-365/copilot/extensibility/work-iq/mcp/policy-governance-mcp
-- [supported, minor] controls[1].api / command: POST /beta/copilot/admin/catalog/packages/{id}/block blocks a package to prevent its use. | Found: Block a Copilot package to prevent its usage. ... POST https://graph.microsoft.com/beta/copilot/admin/catalog/packages/{id}/block | Fix: Append to controls[1].note: 'The Package Management block API is beta; Microsoft does not support beta APIs in production applications.' The cited reference explicitly states this limitation. | Source: https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/package/copilotpackage-block
+- [supported, minor] controls[1].api; controls[1].note / command: POST /beta/copilot/admin/catalog/packages/{id}/block blocks a package to prevent its usage. | Found: APIs under the /beta version are subject to change. Use of these APIs in production applications is not supported. POST https://graph.microsoft.com/beta/copilot/admin/catalog/packages/{id}/block | Fix: Append to controls[1].note and the corresponding rendered row: 'The block API is beta, subject to change, and not supported for production applications.' The cited block reference states this qualification. | Source: https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/package/copilotpackage-block
 -->

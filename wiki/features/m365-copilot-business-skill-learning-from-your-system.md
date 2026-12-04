@@ -82,19 +82,23 @@ changes:
     note: "New briefing from roadmap item 579976: suggested business skills learned from flows, plug-ins and Dataverse schema."
   - date: "2026-12-04"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 2 of 66 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 1
+  - date: "2026-12-04"
+    note: "Corrected the Environment Maker role: it can create and share only skills it owns; noted Copilot Cowork's Work IQ access is in preview; removed two checklist steps that had no control row."
+  - date: "2026-12-04"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 64 statements not yet confirmed"
+version: 2
 verification:
-  status: "held"
+  status: "verified-with-gaps"
   date: "2026-12-04"
-  version: 1
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 66
-  confirmed: 64
-  unconfirmed: 0
-  contradicted: 2
-  attempts: 1
-  hash: "1bd4af91b38db42bb7bfcf80d1fb500c"
+  claims: 64
+  confirmed: 63
+  unconfirmed: 1
+  contradicted: 0
+  attempts: 0
+  hash: "6c4698954238e8ba4716c1d1e055c2c3"
 ---
 
 ## What's changing
@@ -107,7 +111,7 @@ The roadmap record lists the item as In development, with preview targeted for N
 
 ## Why it matters
 
-Rules such as approval thresholds, routing and validation often live in plug-in code and flow logic that only their developers read. This feature writes them down as instructions that, once activated and shared, guide Copilot Chat, Copilot Cowork and connected agents. Two things follow: a rule the analysis misreads becomes agent behaviour as soon as someone activates it, and logic that was buried in code becomes text that anyone the skill is shared with can read. The approval step is the control that matters, so decide in advance who in each environment reviews suggestions.
+Rules such as approval thresholds, routing and validation often live in plug-in code and flow logic that only their developers read. This feature writes them down as instructions that, once activated and shared, guide Copilot Chat, Copilot Cowork (Business Applications access is in preview) and connected agents. Two things follow: a rule the analysis misreads becomes agent behaviour as soon as someone activates it, and logic that was buried in code becomes text that anyone the skill is shared with can read. The approval step is the control that matters, so decide in advance who in each environment reviews suggestions.
 
 Microsoft has not stated whether the analysis runs on its own once business skills are available or only when someone starts it. No source says existing agent behaviour changes: by the roadmap's account, suggestions stay inactive until approved.
 
@@ -118,7 +122,7 @@ Microsoft has not stated whether the analysis runs on its own once business skil
 - Sharing with **Anyone can view** makes an activated skill available to everyone in the environment, so sensitive rules (pricing, credit limits) should be shared by security role or direct access instead.
 
 **Security & identity**
-- Skills follow Dataverse security: Basic User can create skills they own, Environment Maker and System Administrator or System Customizer can create and share them. Microsoft has not said which identity runs the analysis or who owns the resulting suggestions.
+- Skills follow Dataverse security: Basic User can create skills they own; Environment Maker can create and share skills they own; System Administrator or System Customizer can create and share skills. Microsoft has not said which identity runs the analysis or who owns the resulting suggestions.
 
 **Autonomy & actions**
 - Skills are not executable code, but agents follow their instructions with whatever tools they are connected to. An inaccurate suggestion that is activated steers every agent that discovers it. **Deactivate** on the Business skills page stops agents discovering a skill and keeps its content (controls row 3).
@@ -147,11 +151,9 @@ Microsoft has not stated whether the analysis runs on its own once business skil
 ### Before rollout
 - Decide which environments should have business skills at all, using the **Work IQ** setting in each environment (controls row 1), remembering that new public production environments outside the documented exceptions have it on by default.
 - List the environments whose plug-ins and flows hold sensitive rules, such as pricing, credit limits or fraud checks, and name a reviewer for suggestions in each.
-- Check who holds Environment Maker, System Customizer, System Administrator and Skill Sharing Role in those environments, since these roles decide who can create and share skills.
 
 ### At rollout
 - Compare each suggested skill with the flow or plug-in behind it, including the tables and columns it names, before selecting **Save and activate** (controls row 3).
-- Share approved skills by security role or direct access rather than **Anyone can view** where the rule is sensitive.
 - Test each activated skill with the repeatable test steps on the *Create and use business skills* page before sharing it widely.
 
 ### After rollout
@@ -188,11 +190,10 @@ cost: Low. The known cost is reviewer time for each suggestion. Licensing and an
 impact: Low. Makers and administrators who manage business skills in Work IQ-enabled environments see suggestions; agent users notice only skills someone has activated.
 -->
 
-<!-- verifier-findings (2026-12-04, held; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-04, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] Risk assessment: Security & identity; Governance guidance: Before rollout / role: Environment Maker can create and share business skills. | Found: Environment Maker | Can create and share skills that they own.Can manage solution deployment. | Fix: Replace the role sentence with 'Skills follow Dataverse security: Basic User can create skills they own; Environment Maker can create and share skills they own; System Administrator or System Customizer can create and share skills.' The ownership restriction is stated at https://learn.microsoft.com/power-apps/maker/data-platform/data-platform-business-skill-overview#security-and-governance. | Source: https://learn.microsoft.com/power-apps/maker/data-platform/data-platform-business-skill-overview
+- [unsupported, major] Risk assessment: Data exposure / behaviour: An unapproved suggested skill is stored as plain text in the Dataverse Skill table. | Found: Searched: "business skill" "learning" flows plug-ins suggestions analysis approval licensing; "business skill" "learning" "automatic" "owner". Read roadmap, Skill table reference and Create and use business skills; none states where learning suggestions are stored. | Fix: Replace 'A suggested skill restates that logic in plain text in the Dataverse Skill table; who can read it depends on sharing, and Microsoft has not said who can see a suggestion before it is activated.' with 'Microsoft has not said where unapproved suggestions are stored or who can see them.'
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Why it matters; Cost and licensing / behaviour: Activated skills can guide Copilot Chat, Copilot Cowork and connected agents. | Found: After you create and activate business skills in your environment, Copilot Chat, Copilot Cowork, and connected agents can discover and use the skills you have access to | Fix: Qualify the first Cowork mention as 'Copilot Cowork (Business Applications access is in public preview)', as documented at https://learn.microsoft.com/power-platform/admin/business-applications-work-iq/default-settings#preview-features. | Source: https://learn.microsoft.com/power-apps/maker/data-platform/data-platform-business-skills
-- [contradicted, minor] Governance guidance: Before rollout and At rollout / consistency: The checklist tells readers to review security-role assignments and configure sharing, but neither control has a table row. | Found: Check who holds Environment Maker, System Customizer, System Administrator and Skill Sharing Role ... Share approved skills by security role or direct access ... Table rows cover only Work IQ availability, a separate analysis switch, and activation. | Fix: The 'Check who holds Environment Maker, System Customizer, System Administrator and Skill Sharing Role' checklist step and the 'Share approved skills by security role or direct access' step have no corresponding controls-table rows. Remove these checklist bullets to satisfy the table-coverage rule without adding unverified controls.
+- [supported, minor] Scope: Environments; Governance guidance: Before rollout / default: Work IQ is on by default for new public production environments except EU/EFTA, government-related and nonproduction environments. | Found: Business Applications in Work IQ is on by default for new public production environments created for new or existing tenants. ... European Union (EU) and European Free Trade Association (EFTA) environments ... Government-related environments ... Nonproduction environments | Fix: After the environment-default statement add: 'Microsoft documentation differs: Manage feature settings still marks Dataverse intelligence (Work IQ) as preview and lists its default as Off (https://learn.microsoft.com/power-platform/admin/settings-features#dataverse-intelligence-preview).' Cite that page. | Source: https://learn.microsoft.com/power-platform/admin/business-applications-work-iq/default-settings
 -->

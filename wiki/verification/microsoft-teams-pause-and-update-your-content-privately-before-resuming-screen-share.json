@@ -3,7 +3,7 @@
   "roadmapId": 582049,
   "title": "Microsoft Teams: pause a screen share, update content privately and resume",
   "status": "verified-with-gaps",
-  "date": "2026-12-03",
+  "date": "2026-12-04",
   "version": 1,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
@@ -14,98 +14,32 @@
   "notes": [],
   "hold": null,
   "counts": {
-    "claims": 34,
-    "confirmed": 33,
+    "claims": 38,
+    "confirmed": 37,
     "unconfirmed": 1,
     "contradicted": 0,
     "blocker": 0,
     "major": 1,
     "minor": 0
   },
-  "summary": "The briefing passes: its roadmap timing, licensing context and existing screen-sharing controls are supported. One descriptive detail needs narrowing: the roadmap explicitly places resuming on the sharing toolbar, but does not state where presenters pause sharing.",
+  "summary": "The roadmap facts, existing screen-sharing controls and product-level licensing are supported. One descriptive detail remains unsupported: the roadmap places resuming on the sharing toolbar but does not say where presenters pause a share. The cited Microsoft Learn pages opened successfully in this check.",
   "claims": [
     {
       "n": 1,
-      "where": "title; summary; What's changing; Risk assessment; Scope; rationale: impact",
-      "type": "record",
-      "claim": "Microsoft plans to let presenters pause their screen share during a Teams meeting.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "Presenters can now pause their screen share during a Teams meeting",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 2,
-      "where": "title; What's changing; Why it matters; Risk assessment; rationale: risk",
-      "type": "record",
-      "claim": "Presenters can update shared content privately while sharing is paused.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "Make changes to your shared content without attendees seeing every step.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 3,
-      "where": "title; summary; What's changing; Why it matters",
-      "type": "record",
-      "claim": "Presenters choose when to resume without stopping and restarting the share.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "update their content privately, and resume when they're ready--all without stopping and restarting the share.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 4,
-      "where": "summary; What's changing; Risk assessment; Governance guidance; rationales: risk, impact",
-      "type": "record",
-      "claim": "Attendees see the last shared frame while sharing is paused and can continue reading that content.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "Attendees see the last frame, allowing them to continue consuming paused content.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 5,
-      "where": "What's changing; Risk assessment: Autonomy & actions; Governance guidance",
-      "type": "record",
-      "claim": "Presenters resume sharing from the sharing toolbar.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "When you're ready, resume sharing from the sharing toolbar.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 6,
-      "where": "Risk assessment: Autonomy & actions; Governance guidance: At rollout; rationale: impact",
-      "type": "behaviour",
-      "claim": "The pause action, as well as resume, is on the sharing toolbar.",
-      "status": "unsupported",
-      "source": null,
-      "quote": "Searched: Teams pause screen sharing resume sharing toolbar meeting policy licensing meter; \"Teams\" \"pause\" \"screen share\" \"resume\" \"admin\". Read roadmap, content-sharing policy and presentation-experience pages; only the roadmap's resume action specifies the toolbar.",
-      "severity": "major",
-      "fix": "Replace the Autonomy & actions bullet with 'No change: pausing and resuming are actions the presenter chooses; the roadmap places resuming on the sharing toolbar.' Replace the first At rollout bullet with 'Confirm on a Teams desktop client and a Mac client that presenters can pause a screen share and resume from the sharing toolbar when the feature reaches your tenant.' In the impact rationale, replace 'a new choice on the sharing toolbar' with 'a new choice to pause a screen share'."
-    },
-    {
-      "n": 7,
       "where": "front matter: status; What's changing; Scope",
       "type": "record",
       "claim": "The roadmap status is In development.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"status\": \"In development\", \"statusKey\": \"in-development\"",
+      "quote": "\"status\": \"In development\"",
       "severity": null,
       "fix": null
     },
     {
-      "n": 8,
-      "where": "front matter: targetDate; summary; What's changing; Scope; changes",
+      "n": 2,
+      "where": "summary; front matter: targetDate; What's changing; Scope",
       "type": "record",
-      "claim": "The roadmap target is January CY2027, not a committed release date.",
+      "claim": "The roadmap target is January CY2027.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"targetDate\": \"January CY2027\"",
@@ -113,7 +47,7 @@
       "fix": null
     },
     {
-      "n": 9,
+      "n": 3,
       "where": "front matter: releasePhase; What's changing; Scope",
       "type": "record",
       "claim": "The roadmap release phase is General Availability.",
@@ -124,10 +58,10 @@
       "fix": null
     },
     {
-      "n": 10,
+      "n": 4,
       "where": "front matter: clouds; What's changing; Scope",
       "type": "record",
-      "claim": "The roadmap lists Worldwide (Standard Multi-Tenant) as the cloud.",
+      "claim": "The roadmap lists Worldwide (Standard Multi-Tenant).",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\"]",
@@ -135,10 +69,10 @@
       "fix": null
     },
     {
-      "n": 11,
-      "where": "front matter: platforms; summary; What's changing; Scope; Open questions; rationale: impact",
+      "n": 5,
+      "where": "summary; front matter: platforms; What's changing; Scope; Open questions; rationale: impact",
       "type": "record",
-      "claim": "The roadmap lists Desktop and Mac, without listing web, mobile or Teams Rooms.",
+      "claim": "The roadmap lists Desktop and Mac, not web, mobile or Teams Rooms.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"platforms\": [\"Desktop\", \"Mac\"]",
@@ -146,7 +80,7 @@
       "fix": null
     },
     {
-      "n": 12,
+      "n": 6,
       "where": "front matter: previewDate",
       "type": "record",
       "claim": "The roadmap supplies no preview date.",
@@ -157,10 +91,10 @@
       "fix": null
     },
     {
-      "n": 13,
+      "n": 7,
       "where": "front matter: roadmapModified",
       "type": "record",
-      "claim": "The roadmap modification timestamp is 2026-12-02T23:58:27.",
+      "claim": "The roadmap record was modified on December 2, 2026 at 23:58:27.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"modified\": \"2026-12-02T23:58:27\"",
@@ -168,98 +102,142 @@
       "fix": null
     },
     {
-      "n": 14,
-      "where": "Risk assessment: Security & identity",
+      "n": 8,
+      "where": "title; front matter: products",
       "type": "record",
-      "claim": "The roadmap describes no new identity, permission or data store.",
+      "claim": "The feature belongs to Microsoft Teams.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "Presenters can now pause their screen share during a Teams meeting, update their content privately, and resume when they're ready--all without stopping and restarting the share.",
+      "quote": "\"products\": [\"Microsoft Teams\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 9,
+      "where": "title; summary; What's changing; Scope",
+      "type": "record",
+      "claim": "Microsoft plans to let presenters pause their screen share during a Teams meeting.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Presenters can now pause their screen share during a Teams meeting",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 10,
+      "where": "title; What's changing; Why it matters; Risk assessment: Data exposure; rationale: risk",
+      "type": "record",
+      "claim": "Presenters can update shared content privately while the share is paused.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Make changes to your shared content without attendees seeing every step.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 11,
+      "where": "What's changing; Why it matters",
+      "type": "record",
+      "claim": "Pausing and resuming do not require stopping and restarting the share.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "resume when they're ready--all without stopping and restarting the share.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 12,
+      "where": "summary; What's changing; Risk assessment: Data exposure; Governance guidance; rationales",
+      "type": "record",
+      "claim": "Attendees see the last shared frame while sharing is paused.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Attendees see the last frame, allowing them to continue consuming paused content.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 13,
+      "where": "What's changing; Governance guidance: Before rollout",
+      "type": "record",
+      "claim": "Presenters resume sharing from the sharing toolbar.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "When you're ready, resume sharing from the sharing toolbar.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 14,
+      "where": "What's changing; Risk assessment: Autonomy & actions",
+      "type": "record",
+      "claim": "Pausing and resuming are choices made by the presenter.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Presenters can now pause their screen share during a Teams meeting, update their content privately, and resume when they're ready",
       "severity": null,
       "fix": null
     },
     {
       "n": 15,
-      "where": "Risk assessment: Change & support",
-      "type": "record",
-      "claim": "The roadmap does not say whether attendees receive an indication that sharing is paused.",
+      "where": "front matter: defaultState",
+      "type": "default",
+      "claim": "The feature is user-opt-in: presenters choose to use it and no admin enablement switch is documented.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "Attendees see the last frame, allowing them to continue consuming paused content. When you're ready, resume sharing from the sharing toolbar.",
+      "quote": "Presenters can now pause their screen share during a Teams meeting, update their content privately, and resume when they're ready",
       "severity": null,
       "fix": null
     },
     {
       "n": 16,
-      "where": "What's changing",
+      "where": "What's changing; front matter: confidence",
       "type": "absence",
-      "claim": "No Message Center post was supplied with this verification task.",
+      "claim": "Microsoft Learn does not yet describe the pause-and-resume feature, so its described behaviour rests on the roadmap.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: supplied task, pre-check file and roadmap record for Message Center posts; none was supplied.",
+      "quote": "Searched: \"Teams\" \"pause\" \"screen sharing\"; \"Teams\" \"pause\" \"sharing toolbar\". Opened content-sharing, settings-policies-reference and meeting-presentation-experience pages; none describes this feature.",
       "severity": null,
       "fix": null
     },
     {
       "n": 17,
-      "where": "What's changing; front matter: confidence",
+      "where": "controls[0]; summary; Why it matters; Governance controls",
       "type": "absence",
-      "claim": "Microsoft Learn does not yet describe this pause-and-resume feature; its specific behaviour rests on the roadmap.",
+      "claim": "No separate admin setting or API parameter for enabling or disabling screen-share pausing is documented.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Teams pause screen sharing resume sharing toolbar meeting policy licensing meter; site:learn.microsoft.com/microsoftteams \"pause\" \"screen sharing\". Opened content-sharing policy and sensitive-meeting presentation pages; results describe other sharing features, not this capability.",
+      "quote": "Searched: Teams pause resume screen sharing policy admin PauseScreenSharing licensing; \"Teams\" \"pause\" \"screen\" \"policy\". Read content-sharing and presentation pages; searched settings reference, Set-CsTeamsMeetingPolicy and Graph utcm-teams-resources for pause/resume; none found.",
       "severity": null,
       "fix": null
     },
     {
       "n": 18,
-      "where": "controls[0]; summary; Why it matters; Governance controls; controls[1].note",
-      "type": "absence",
-      "claim": "No separate admin UI setting or PowerShell parameter for pausing and resuming a share is documented.",
+      "where": "controls[1].ui; Governance controls",
+      "type": "admin-path",
+      "claim": "Screen sharing mode is reached in Teams admin center at Meetings > Meeting policies > policy > Content sharing > Screen sharing mode.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: \"Teams\" \"pause\" \"screen share\" \"resume\" \"admin\"; site:learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmeetingpolicy pause resume screen share. Read content-sharing policy and searched full Set-CsTeamsMeetingPolicy reference for pause/resume; no matching control.",
+      "source": "https://learn.microsoft.com/microsoftteams/meeting-policies-content-sharing",
+      "quote": "In the left navigation of the Teams admin center, go to Meetings > Meeting policies. ... Select the policy that you want to edit. ... Go to the Content sharing section. ... These settings are described in the Screen sharing mode ... sections in this article.",
       "severity": null,
       "fix": null
     },
     {
       "n": 19,
-      "where": "front matter: defaultState; What's changing",
-      "type": "default",
-      "claim": "The default state is user-opt-in: presenters choose to use pausing, with no documented admin enablement switch.",
+      "where": "controls[1].api; Governance controls",
+      "type": "command",
+      "claim": "Set-CsTeamsMeetingPolicy -Identity <policy name> -ScreenSharingMode SingleApplication changes the existing meeting policy to allow application sharing.",
       "status": "supported",
-      "source": "roadmap record",
-      "quote": "Presenters can now pause their screen share during a Teams meeting, update their content privately, and resume when they're ready--all without stopping and restarting the share.",
+      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmeetingpolicy",
+      "quote": "The Set-CsTeamsMeetingPolicy cmdlet allows administrators to update existing meeting policies ... -Identity ... Specify the name of the policy being created. ... Set this to SingleApplication to allow the user to share an application at a given point in time.",
       "severity": null,
       "fix": null
     },
     {
       "n": 20,
-      "where": "controls[1].ui; Governance controls: row 2",
-      "type": "admin-path",
-      "claim": "Screen sharing mode is reached in Teams admin center at Meetings > Meeting policies > policy > Content sharing > Screen sharing mode.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/meeting-policies-content-sharing",
-      "quote": "In the left navigation of the Teams admin center, go to Meetings > Meeting policies. Select the policy that you want to edit. Go to the Content sharing section. Select the settings you want to use. These settings are described in the Screen sharing mode",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 21,
-      "where": "controls[1].api; Governance controls: row 2",
-      "type": "command",
-      "claim": "MicrosoftTeams Set-CsTeamsMeetingPolicy -Identity <policy name> -ScreenSharingMode SingleApplication updates the selected policy to allow application sharing.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmeetingpolicy",
-      "quote": "Determines the mode in which a user can share a screen in calls or meetings. Set this to SingleApplication to allow the user to share an application at a given point in time.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 22,
-      "where": "controls[1].scope; controls[1].note; Risk assessment; Governance controls; rationale: risk",
+      "where": "controls[1].note; Risk assessment: Data exposure; Governance controls; rationale: risk",
       "type": "applicability",
-      "claim": "Screen sharing mode is a per-user meeting policy governing whether a user can share a desktop or window.",
+      "claim": "Screen sharing mode is a per-user policy governing whether a user can share a desktop or window in a Teams meeting.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/meeting-policies-content-sharing",
       "quote": "This setting is a per-user policy. The setting controls whether a user can share a desktop and window in a Teams meeting.",
@@ -267,13 +245,35 @@
       "fix": null
     },
     {
+      "n": 21,
+      "where": "controls[1].note; Governance controls",
+      "type": "default",
+      "claim": "The default screen-sharing setting is Entire screen.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/settings-policies-reference",
+      "quote": "| Screen sharing | Entire screen | Controls whether a user is allowed to share a desktop and a window in a Teams meeting.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 22,
+      "where": "controls[1].note; Governance controls",
+      "type": "command",
+      "claim": "ScreenSharingMode accepts EntireScreen, SingleApplication and Disabled.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmeetingpolicy",
+      "quote": "Set this to SingleApplication to allow the user to share an application at a given point in time. Set this to EntireScreen to allow the user to share anything on their screens. Set this to Disabled to prohibit the user from sharing their screens.",
+      "severity": null,
+      "fix": null
+    },
+    {
       "n": 23,
       "where": "Risk assessment: Data exposure; Governance guidance: Before rollout",
       "type": "behaviour",
-      "claim": "The Entire screen setting permits full desktop and application sharing.",
+      "claim": "Entire screen allows full desktop and application sharing.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/meeting-policies-content-sharing",
-      "quote": "Entire screen | Full desktop sharing and application sharing are allowed in the meeting.",
+      "quote": "| Entire screen | Full desktop sharing and application sharing are allowed in the meeting. |",
       "severity": null,
       "fix": null
     },
@@ -281,54 +281,54 @@
       "n": 24,
       "where": "Risk assessment: Data exposure; Governance guidance: Before rollout",
       "type": "behaviour",
-      "claim": "Single application restricts the briefing's Desktop and Mac users to application sharing.",
+      "claim": "Single application allows application sharing for the desktop clients in this briefing's scope.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/meeting-policies-content-sharing",
-      "quote": "Single application | Application sharing is allowed in the meeting. If your users are using Teams in a web browser and are assigned this value, this setting functions as Not enabled.",
+      "quote": "Application sharing is allowed in the meeting. If your users are using Teams in a web browser and are assigned this value, this setting functions as Not enabled.",
       "severity": null,
       "fix": null
     },
     {
       "n": 25,
-      "where": "Risk assessment: Data exposure; Governance guidance: Before rollout; controls[1].note",
+      "where": "Risk assessment: Data exposure; Governance guidance: Before rollout",
       "type": "behaviour",
       "claim": "Not enabled turns off screen and application sharing.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/meeting-policies-content-sharing",
-      "quote": "Not enabled | Screen sharing and application sharing turned off in the meeting.",
+      "quote": "| Not enabled | Screen sharing and application sharing turned off in the meeting. |",
       "severity": null,
       "fix": null
     },
     {
       "n": 26,
-      "where": "controls[1].note; Governance controls: row 2",
-      "type": "default",
-      "claim": "The default screen-sharing policy value is Entire screen.",
+      "where": "Scope: Prerequisite; rationale: risk",
+      "type": "applicability",
+      "claim": "A presenter must be allowed to share a screen or window under Screen sharing mode to use the planned screen-sharing capability.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/settings-policies-reference",
-      "quote": "Screen sharing | Entire screen | Controls whether a user is allowed to share a desktop and a window in a Teams meeting.",
+      "source": "https://learn.microsoft.com/microsoftteams/meeting-policies-content-sharing",
+      "quote": "The setting controls whether a user can share a desktop and window in a Teams meeting.",
       "severity": null,
       "fix": null
     },
     {
       "n": 27,
-      "where": "controls[1].note; Governance controls: row 2",
-      "type": "command",
-      "claim": "ScreenSharingMode accepts EntireScreen, SingleApplication and Disabled.",
+      "where": "front matter: licensing.model",
+      "type": "licensing",
+      "claim": "The licensing model is included within the existing Teams plans named in the notes.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/graph/utcm-teams-resources",
-      "quote": "Set this to EntireScreen to allow the user to share anything on their screens. Set this to Disabled to prohibit the user from sharing their screens. | `SingleApplication`, `EntireScreen`, `Disabled`",
+      "source": "https://learn.microsoft.com/office365/servicedescriptions/teams-service-description",
+      "quote": "| Feature | Teams Business plans | Teams Enterprise plans | GCC | GCC - High | DOD | Education |\n| Screen sharing PowerPoint Audio/Video Desktop | Yes | Yes | Yes | Yes | Yes | Yes |",
       "severity": null,
       "fix": null
     },
     {
       "n": 28,
-      "where": "front matter: licensing.model, licensing.notes; Cost and licensing; rationale: cost",
+      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
       "type": "licensing",
-      "claim": "Screen sharing is included in Teams Business and Enterprise plans, supporting an included model for the pause option within screen sharing.",
+      "claim": "The service description lists screen sharing as available in Teams Business plans and Teams Enterprise plans.",
       "status": "supported",
       "source": "https://learn.microsoft.com/office365/servicedescriptions/teams-service-description",
-      "quote": "Feature | Teams Business plans | Teams Enterprise plans | GCC | GCC - High | DOD | Education\nScreen sharing PowerPoint Audio/Video Desktop | Yes | Yes | Yes | Yes | Yes | Yes",
+      "quote": "| Feature | Teams Business plans | Teams Enterprise plans | GCC | GCC - High | DOD | Education |\n| Screen sharing PowerPoint Audio/Video Desktop | Yes | Yes | Yes | Yes | Yes | Yes |",
       "severity": null,
       "fix": null
     },
@@ -339,56 +339,78 @@
       "claim": "Microsoft has not published licensing specific to pausing a screen share.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Teams pause screen share licensing price meter Premium January 2027; \"Teams\" \"pause\" \"screen share\" \"licensing\" \"meter\". Read Teams service description and Teams Premium licensing excerpts; no pause-specific licensing was found.",
+      "quote": "Searched: Microsoft Teams pause resume screen sharing policy admin PauseScreenSharing licensing; Microsoft Teams pause screen sharing toolbar licensing meter pricing. Read Teams service description and returned Premium licensing excerpts; none names pause-specific licensing.",
       "severity": null,
       "fix": null
     },
     {
       "n": 30,
-      "where": "Cost and licensing: Meter; front matter: cost; rationale: cost",
+      "where": "Cost and licensing: Meter; rationale: cost",
       "type": "absence",
-      "claim": "No meter is documented for this feature; the stated low cost reflects communication and administration rather than a published direct charge.",
+      "claim": "No meter specific to this feature is documented.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Teams pause screen share licensing price meter Premium January 2027; \"Teams\" \"pause\" \"screen share\" \"licensing\" \"meter\". Read Teams service description and Teams Premium licensing results; no pause-screen-sharing meter or charge was documented.",
+      "quote": "Searched: Microsoft Teams pause screen sharing toolbar licensing meter pricing. Read Teams service description and returned Teams interoperability pricing excerpts; no pause-specific meter was documented.",
       "severity": null,
       "fix": null
     },
     {
       "n": 31,
-      "where": "Scope: Users",
-      "type": "behaviour",
-      "claim": "Meeting organisers can choose who can present.",
+      "where": "Risk assessment: Security & identity",
+      "type": "record",
+      "claim": "The roadmap mentions no new identity.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/settings-policies-reference",
-      "quote": "Who can present | Everyone | Controls who can be a presenter in Teams meetings. Organizers and co-organizers can change this when they set up Teams meetings.",
+      "source": "roadmap record",
+      "quote": "Presenters can now pause their screen share during a Teams meeting, update their content privately, and resume when they're ready--all without stopping and restarting the share.",
       "severity": null,
       "fix": null
     },
     {
       "n": 32,
-      "where": "Scope: Users",
-      "type": "applicability",
-      "claim": "The Who can present meeting policy also determines who can be a presenter, separately from Screen sharing mode.",
+      "where": "Risk assessment: Security & identity",
+      "type": "record",
+      "claim": "The roadmap mentions no new permission.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/settings-policies-reference",
-      "quote": "Who can present | Everyone | Controls who can be a presenter in Teams meetings. Organizers and co-organizers can change this when they set up Teams meetings.",
+      "source": "roadmap record",
+      "quote": "Presenters can now pause their screen share during a Teams meeting, update their content privately, and resume when they're ready--all without stopping and restarting the share.",
       "severity": null,
       "fix": null
     },
     {
       "n": 33,
-      "where": "Scope: Prerequisite; Risk assessment: Data exposure; rationale: risk",
-      "type": "applicability",
-      "claim": "A presenter must be permitted to share a screen or window under Screen sharing mode to use the screen-sharing capability.",
+      "where": "Risk assessment: Security & identity",
+      "type": "record",
+      "claim": "The roadmap mentions no new data store.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/meeting-policies-content-sharing",
-      "quote": "The setting controls whether a user can share a desktop and window in a Teams meeting.",
+      "source": "roadmap record",
+      "quote": "Presenters can now pause their screen share during a Teams meeting, update their content privately, and resume when they're ready--all without stopping and restarting the share.",
       "severity": null,
       "fix": null
     },
     {
       "n": 34,
+      "where": "Risk assessment: Change & support; Open questions",
+      "type": "record",
+      "claim": "The roadmap does not say whether attendees receive an indicator that sharing is paused.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Attendees see the last frame, allowing them to continue consuming paused content. When you're ready, resume sharing from the sharing toolbar.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 35,
+      "where": "Scope: Users",
+      "type": "behaviour",
+      "claim": "Meeting organizers and the Who can present meeting policy setting determine who can present.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/manage-meeting-presentation-experience",
+      "quote": "This setting doesn't enforce the value, but rather specifies the default for new meetings created by users. Users can override this setting and choose any of the other options unless a sensitivity label enforces a specific value.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 36,
       "where": "Open questions: Detect sensitive content during screen sharing",
       "type": "licensing",
       "claim": "Detect sensitive content during screen sharing is a Teams Premium feature.",
@@ -397,17 +419,39 @@
       "quote": "When you turn on the Detect sensitive content during screen sharing policy setting for organizers with a Teams Premium license, sensitive information like credit card and account numbers in shared screen content is identified during their meetings.",
       "severity": null,
       "fix": null
+    },
+    {
+      "n": 37,
+      "where": "Risk assessment: Autonomy & actions; Governance guidance: At rollout; rationale: impact",
+      "type": "behaviour",
+      "claim": "The pause action, as well as resume, is on the sharing toolbar.",
+      "status": "unsupported",
+      "source": null,
+      "quote": "Searched: \"Teams\" \"pause\" \"sharing toolbar\"; \"Teams\" \"pause\" \"screen sharing\". Read roadmap, content-sharing, settings reference and presentation-experience pages. Only resume is placed on the toolbar by the roadmap; no source locates pause there.",
+      "severity": "major",
+      "fix": "Replace the Autonomy & actions bullet with 'No change: pausing and resuming are actions the presenter chooses; the roadmap places resuming on the sharing toolbar.' Replace the first At rollout bullet with 'Confirm on a Teams desktop client and a Mac client that presenters can pause a screen share and resume from the sharing toolbar when the feature reaches your tenant.' In the impact rationale, replace 'a new choice on the sharing toolbar' with 'a new choice to pause a screen share'."
+    },
+    {
+      "n": 38,
+      "where": "Risk assessment: Data exposure",
+      "type": "record",
+      "claim": "Resuming makes the presenter's shared content visible to attendees again.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Make changes to your shared content without attendees seeing every step. ... When you're ready, resume sharing from the sharing toolbar.",
+      "severity": null,
+      "fix": null
     }
   ],
   "precheck": {
-    "at": "2026-12-03T03:55:05.105Z",
+    "at": "2026-12-04T06:08:50.099Z",
     "summary": {
       "links": 8,
-      "unreachable": 0,
+      "unreachable": 6,
       "uiPaths": 1,
-      "uiPathsWithMissingWords": 0,
+      "uiPathsWithMissingWords": 1,
       "apiCalls": 1,
-      "apiCallsNotOnPage": 0,
+      "apiCallsNotOnPage": 1,
       "roadmapDrift": 0
     },
     "linkChecks": [
@@ -418,13 +462,13 @@
       },
       {
         "url": "https://learn.microsoft.com/microsoftteams/meeting-policies-content-sharing",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/microsoftteams/settings-policies-reference",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/office365/servicedescriptions/teams-service-description",
@@ -433,23 +477,23 @@
       },
       {
         "url": "https://learn.microsoft.com/graph/utcm-teams-resources",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/microsoftteams/manage-meeting-presentation-experience",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmeetingpolicy",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/office365/servicedescriptions/teams-service-description#feature-availability",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       }
     ],
     "controlChecks": [
@@ -458,26 +502,38 @@
         "side": "ui",
         "governs": "Whether a user can share a desktop or window in meetings (existing control)",
         "docs": "https://learn.microsoft.com/microsoftteams/meeting-policies-content-sharing",
-        "reachable": true,
+        "reachable": false,
         "segments": [
           "Meetings",
           "Meeting policies",
           "Content sharing",
           "Screen sharing mode"
         ],
-        "missing": []
+        "missing": [
+          "Meetings",
+          "Meeting policies",
+          "Content sharing",
+          "Screen sharing mode"
+        ]
       },
       {
         "index": 1,
         "side": "api",
         "governs": "Whether a user can share a desktop or window in meetings (existing control)",
         "docs": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmeetingpolicy",
-        "reachable": true,
+        "reachable": false,
         "token": "Set-CsTeamsMeetingPolicy",
-        "found": true
+        "found": false
       }
     ],
     "roadmapDrift": []
   },
-  "history": []
+  "history": [
+    {
+      "date": "2026-12-03",
+      "status": "verified-with-gaps",
+      "version": 1,
+      "model": "gpt-6.1-sol"
+    }
+  ]
 }

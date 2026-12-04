@@ -5,7 +5,7 @@ slug: "external-access"
 summary: "Teams external access (federation) lets users find, chat, call and meet with people in other organisations who use Microsoft identities. Administrators use it to decide which domains are trusted or blocked, and which users may communicate externally."
 created: "2026-12-04"
 updated: "2026-12-04"
-version: 2
+version: 3
 tags: ["external-access","teams","guest-access","tenant-allow-block-list","defender-for-office-365","powershell","cross-tenant","admin-controls"]
 covers: []
 sources:
@@ -21,9 +21,6 @@ sources:
   - title: "Set-CsExternalAccessPolicy"
     url: "https://learn.microsoft.com/powershell/module/microsoftteams/set-csexternalaccesspolicy"
     kind: "learn"
-  - title: "Get-CsExternalAccessPolicy"
-    url: "https://learn.microsoft.com/powershell/module/microsoftteams/get-csexternalaccesspolicy"
-    kind: "learn"
   - title: "Set-CsTeamsExternalAccessConfiguration"
     url: "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsexternalaccessconfiguration"
     kind: "learn"
@@ -38,12 +35,6 @@ sources:
     kind: "learn"
   - title: "Microsoft Teams service description"
     url: "https://learn.microsoft.com/office365/servicedescriptions/teams-service-description"
-    kind: "learn"
-  - title: "Use guest access and external access to collaborate with people outside your organization"
-    url: "https://learn.microsoft.com/microsoftteams/communicate-with-users-from-other-organizations"
-    kind: "learn"
-  - title: "Unified external collab settings management"
-    url: "https://learn.microsoft.com/microsoftteams/unified-external-collab-settings-management-experience"
     kind: "learn"
 related: ["guest-access","meeting-policy","auditing","microsoft-teams-external-group-chat-policy-enforcements-for-max-two-orgs","microsoft-teams-external-domains-anomalies-report","microsoft-teams-simplified-controls-to-manage-external-collaboration","microsoft-teams-share-file-in-chat-with-external-users"]
 controls:
@@ -103,7 +94,7 @@ controls:
     scope: "user"
     ui:
       surface: "Teams admin center"
-      path: "Users > External access > Policies > Add"
+      path: "Users > External access > Policies > Add > Manage external domains for this policy"
       docs: "https://learn.microsoft.com/microsoftteams/trusted-organizations-external-meetings-chat"
     api:
       kind: "powershell"
@@ -143,18 +134,22 @@ changes:
     note: "Corrected: the Defender blocked-domains prerequisites now include the blocked-users setting; Get-CsExternalAccessPolicy no longer said to show group assignments; group-chat removal notes the initiator exception; checklist and open questions narrowed."
   - date: "2026-12-04"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 85 statements contradicted, 0 unconfirmed; taken offline until corrected"
+  - date: "2026-12-04"
+    note: "Corrected: the default is now stated with its exception (Teams trial-only tenants are blocked); the policy control path ends at Manage external domains for this policy; the Defender licensing prerequisite is attributed to the Teams admin page and contrasted with the Defender instructions."
+  - date: "2026-12-04"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 88 statements confirmed"
 verification:
-  status: "held"
+  status: "verified"
   date: "2026-12-04"
-  version: 2
+  version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 85
-  confirmed: 84
+  claims: 88
+  confirmed: 88
   unconfirmed: 0
-  contradicted: 1
-  attempts: 2
-  hash: "bafb08eb1fcdcdaed7b7fa09a3b90866"
+  contradicted: 0
+  attempts: 0
+  hash: "f241abde4d14cbd13750b87e39dc336f"
 ---
 
 ## What it is
@@ -175,7 +170,7 @@ The other organisation must also trust yours and enable its users for external a
 
 ## Why it matters
 
-External access decides who outside the organisation can reach your users by chat, call and meeting under their real identities. Microsoft documents the default as open: all external domains are allowed and both the organisation setting and the user policy are on. A tenant that has never reviewed the page therefore lets any user talk to any Teams organisation that also allows it.
+External access decides who outside the organisation can reach your users by chat, call and meeting under their real identities. Microsoft documents the default as open: all external domains are allowed and both the organisation setting and the user policy are on. By default, users can communicate with external Teams organisations that also allow it, except that Teams trial-only tenants are blocked.
 
 The settings are coarse at tenant level and fine-grained only through policies, so the practical decision is which of three shapes the tenant takes: open with a block list, closed with an allow list, or closed for most users with a custom policy for the groups that work with partners. Each choice also changes meetings: participants from organisations outside the trust join as anonymous, so the [meeting policy](/concepts/meeting-policy/) settings for anonymous join and the lobby decide whether they get in at all.
 
@@ -183,7 +178,7 @@ The settings are coarse at tenant level and fine-grained only through policies, 
 
 External access is a setting of Microsoft Teams, which Microsoft says can be licensed as part of qualifying Microsoft 365 offerings or as a standalone SKU. The Teams service description publishes no separate licence, price or meter for external access.
 
-One related option has its own prerequisite: letting the security team manage blocked domains from the Microsoft Defender portal requires Microsoft Defender for Office 365 Plan 1 or Plan 2, and is in public preview. External access with Teams trial-only tenants (tenants with no purchased licences) is blocked by default, set by `-ExternalAccessWithTrialTenants`.
+The Teams admin page lists Microsoft Defender for Office 365 Plan 1 or Plan 2 as a prerequisite for letting the security team manage blocked domains, and marks the option as public preview. The dedicated Defender instructions instead describe the capability as available in all organisations with Microsoft Teams and cloud mailboxes. External access with Teams trial-only tenants (tenants with no purchased licences) is blocked by default, set by `-ExternalAccessWithTrialTenants`.
 
 ## Risks and limits
 
@@ -207,7 +202,7 @@ One related option has its own prerequisite: letting the security team manage bl
 <tr><td data-label="Control"><strong>Which external domains the whole tenant blocks (block list)</strong><br><small>Tenant</small><br><small class="controls__note">Up to 4,000 domains. Subdomains are not blocked unless BlockAllSubdomains is True.</small></td><td data-label="Admin UI"><strong>Teams admin center</strong><br>Users › External access › Teams and Skype for Business users in external organizations › Block only specific external domains › Block external domains <a href="https://learn.microsoft.com/microsoftteams/trusted-organizations-external-meetings-chat" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-CsTenantFederationConfiguration -BlockedDomains &lt;List&gt;</code> <a href="https://learn.microsoft.com/powershell/module/microsoftteams/set-cstenantfederationconfiguration" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Whether subdomains of blocked domains are blocked too</strong><br><small>Tenant</small><br><small class="controls__note">Microsoft's admin page directs administrators to PowerShell for this setting.</small></td><td data-label="Admin UI"><em class="controls__gap">Not yet documented</em></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-CsTenantFederationConfiguration -BlockAllSubdomains $True</code> <a href="https://learn.microsoft.com/powershell/module/microsoftteams/set-cstenantfederationconfiguration" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Whether users can communicate with Teams accounts not managed by an organisation</strong><br><small>Tenant</small><br><small class="controls__note">-AllowTeamsConsumerInbound decides whether those accounts can start conversations. Not available in GCC, GCC High, DoD or private clouds.</small></td><td data-label="Admin UI"><strong>Teams admin center</strong><br>Users › External access › People in my organization can communicate with unmanaged Teams accounts <a href="https://learn.microsoft.com/microsoftteams/trusted-organizations-external-meetings-chat" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-CsTenantFederationConfiguration -AllowTeamsConsumer $false</code> <a href="https://learn.microsoft.com/powershell/module/microsoftteams/set-cstenantfederationconfiguration" rel="noopener" class="controls__docs">Learn</a></td></tr>
-<tr><td data-label="Control"><strong>Which users may chat and meet with other organisations (external access policy)</strong><br><small>User</small><br><small class="controls__note">Create the policy with EnableFederationAccess on, then assign it to users or groups; to limit access, turn the control off in the Global policy.</small></td><td data-label="Admin UI"><strong>Teams admin center</strong><br>Users › External access › Policies › Add <a href="https://learn.microsoft.com/microsoftteams/trusted-organizations-external-meetings-chat" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Grant-CsExternalAccessPolicy -Identity &lt;user&gt; -PolicyName &lt;policy name&gt;</code> <a href="https://learn.microsoft.com/powershell/module/microsoftteams/grant-csexternalaccesspolicy" rel="noopener" class="controls__docs">Learn</a></td></tr>
+<tr><td data-label="Control"><strong>Which users may chat and meet with other organisations (external access policy)</strong><br><small>User</small><br><small class="controls__note">Create the policy with EnableFederationAccess on, then assign it to users or groups; to limit access, turn the control off in the Global policy.</small></td><td data-label="Admin UI"><strong>Teams admin center</strong><br>Users › External access › Policies › Add › Manage external domains for this policy <a href="https://learn.microsoft.com/microsoftteams/trusted-organizations-external-meetings-chat" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Grant-CsExternalAccessPolicy -Identity &lt;user&gt; -PolicyName &lt;policy name&gt;</code> <a href="https://learn.microsoft.com/powershell/module/microsoftteams/grant-csexternalaccesspolicy" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Which external domains the users under a custom policy may communicate with</strong><br><small>User</small><br><small class="controls__note">Lists are set with -AllowedExternalDomains or -BlockedExternalDomains, up to 100 domains each. Works only while AllowFederatedUsers is True.</small></td><td data-label="Admin UI"><strong>Teams admin center</strong><br>Users › External access › Policies › policy › Manage external domains for this policy › Allow or block external domains <a href="https://learn.microsoft.com/microsoftteams/trusted-organizations-external-meetings-chat" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-CsExternalAccessPolicy -Identity &lt;policy name&gt; -CommunicationWithExternalOrgs &lt;choice&gt;</code> <a href="https://learn.microsoft.com/microsoftteams/trusted-organizations-external-meetings-chat" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Which individual external users are blocked from chatting with your organisation</strong><br><small>Tenant</small><br><small class="controls__note">Off by default; up to 200 users. Blocked users are removed from existing chats.</small></td><td data-label="Admin UI"><strong>Teams admin center</strong><br>Users › External access › Block specific users from communicating with people in my organization › Block a user <a href="https://learn.microsoft.com/microsoftteams/trusted-organizations-external-meetings-chat" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-CsTeamsExternalAccessConfiguration -Identity Global -BlockedUsers &lt;List&gt;</code> <a href="https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsexternalaccessconfiguration" rel="noopener" class="controls__docs">Learn</a></td></tr>
 </tbody>
@@ -231,12 +226,3 @@ Changes made by a Teams admin through the admin centre or PowerShell are logged 
 - Which default should administrators rely on for the Global external access policy, given that the Teams admin page and the `Set-CsExternalAccessPolicy` reference describe it differently?
 - When does the Defender portal option for managing Teams blocked domains leave public preview, and does its licensing prerequisite change?
 - Does the External collaboration section in the Teams admin center replace the Users > External access path for these settings?
-
-<!-- verifier-findings (2026-12-04, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] Why it matters: first paragraph / default: A tenant that has never reviewed external access lets any user talk to any Teams organisation that also allows it. | Found: The default value for this setting is Blocked ... When set to Blocked ... your users aren't able to reach users in these trial-only tenants. | Fix: Replace 'A tenant that has never reviewed the page therefore lets any user talk to any Teams organisation that also allows it.' with 'By default, users can communicate with external Teams organisations that also allow it, except that Teams trial-only tenants are blocked.' The same cited page documents that default exception; the existing trial-tenant explanation elsewhere on the concept page can remain. | Source: https://learn.microsoft.com/microsoftteams/trusted-organizations-external-meetings-chat
-These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[5].ui / admin-path: Users > External access > Policies > Add reaches creation of a policy controlling external communication. | Found: Select the Policies tab. Select + Add. Enter in a name and description for your policy. Adjust the settings as you need. | Fix: Extend controls[5].ui.path and the corresponding rendered path to 'Users > External access > Policies > Add > Manage external domains for this policy'. The same cited page documents that setting as the federation control inside the policy; the existing path stops at its creation page. | Source: https://learn.microsoft.com/microsoftteams/trusted-organizations-external-meetings-chat
-- [supported, minor] Cost and licensing: second paragraph / licensing: Delegating blocked-domain management to the security team requires Defender for Office 365 Plan 1 or Plan 2. | Found: Prerequisites: Microsoft Defender for Office 265 Plan 1 or Plan 2. | Fix: Replace the licensing sentence with 'The Teams admin page lists Microsoft Defender for Office 365 Plan 1 or Plan 2 as a prerequisite for letting the security team manage blocked domains, and marks the option as public preview. The dedicated Defender instructions instead describe the capability as available in all organisations with Microsoft Teams and cloud mailboxes.' Both URLs are already cited: trusted-organizations-external-meetings-chat and defender-office-365/tenant-allow-block-list-teams-domains-configure. | Source: https://learn.microsoft.com/microsoftteams/trusted-organizations-external-meetings-chat
--->

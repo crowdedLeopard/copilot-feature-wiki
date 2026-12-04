@@ -1,0 +1,594 @@
+{
+  "slug": "m365-copilot-take-screenshot-in-copilot",
+  "roadmapId": 558105,
+  "title": "Copilot Chat on Windows: built-in screenshot capture for prompts",
+  "status": "held",
+  "date": "2026-12-04",
+  "version": 1,
+  "model": "gpt-6.1-sol",
+  "engine": "copilot",
+  "attempts": 1,
+  "standard": "8d9ea11d6387",
+  "writerStandard": "09a7e0bf2292",
+  "verifierVerdict": "hold",
+  "notes": [],
+  "hold": {
+    "reason": "failed",
+    "since": "2026-12-04",
+    "reasons": [
+      "1 blocking finding (claim 29)"
+    ]
+  },
+  "counts": {
+    "claims": 42,
+    "confirmed": 41,
+    "unconfirmed": 0,
+    "contradicted": 1,
+    "blocker": 1,
+    "major": 0,
+    "minor": 0
+  },
+  "summary": "Hold: the briefing treats DLP inspection of attached screenshots as an unanswered question, but Microsoft explicitly says this control checks only typed prompt text and cannot scan directly uploaded files. The roadmap facts, licensing statements and Integrated Apps paths are supported.",
+  "claims": [
+    {
+      "n": 1,
+      "where": "front matter: status; summary; What's changing",
+      "type": "record",
+      "claim": "The roadmap item is Launched.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"status\": \"Launched\", \"statusKey\": \"launched\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 2,
+      "where": "front matter: targetDate; What's changing",
+      "type": "record",
+      "claim": "The roadmap target is March CY2026.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"targetDate\": \"March CY2026\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 3,
+      "where": "front matter: previewDate",
+      "type": "record",
+      "claim": "The roadmap supplies no preview date.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"previewDate\": null",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 4,
+      "where": "front matter: releasePhase; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap release phase is General Availability.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"releasePhase\": [\"General Availability\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 5,
+      "where": "front matter: clouds; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap lists Worldwide (Standard Multi-Tenant).",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 6,
+      "where": "front matter: platforms; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap platform is Desktop.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"platforms\": [\"Desktop\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 7,
+      "where": "front matter: products",
+      "type": "record",
+      "claim": "The roadmap products are Microsoft 365 and Microsoft Copilot (Microsoft 365).",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"products\": [\"Microsoft 365\", \"Microsoft Copilot (Microsoft 365)\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 8,
+      "where": "front matter: roadmapModified",
+      "type": "record",
+      "claim": "The roadmap modification timestamp is 2026-06-02T23:00:40.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"modified\": \"2026-06-02T23:00:40\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 9,
+      "where": "title; summary; What's changing; Change & support; rationale: impact",
+      "type": "behaviour",
+      "claim": "Copilot Chat has a built-in screenshot capture tool that adds images directly to prompts.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/release-notes",
+      "quote": "Copilot now includes a built-in screenshot capture tool that lets users add images directly to their prompts.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 10,
+      "where": "What's changing; Autonomy & actions; Why it matters; rationale: impact",
+      "type": "behaviour",
+      "claim": "Capture is initiated by the user selecting the button, choosing a screen area and including the screenshot in a submitted prompt.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/release-notes",
+      "quote": "1. In Copilot chat, select the screenshot capture button.\n2. Capture the desired screen area.\n3. Include the screenshot in your prompt and submit for assistance.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 11,
+      "where": "What's changing; Data exposure; Why it matters; rationale: risk",
+      "type": "behaviour",
+      "claim": "Previously users could capture and manually upload screenshots outside Copilot.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/release-notes",
+      "quote": "Previously, users had to capture and upload screenshots manually outside Copilot.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 12,
+      "where": "title; What's changing; Scope; Cost and licensing",
+      "type": "availability",
+      "claim": "The release notes list Take Screenshot in Copilot for Windows under Microsoft 365 Copilot Chat.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/release-notes",
+      "quote": "### Microsoft 365 Copilot Chat\n- **Take Screenshot in Copilot** [Windows]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 13,
+      "where": "What's changing",
+      "type": "date",
+      "claim": "The screenshot entry is in the release covering July 15 through July 29, 2026.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/release-notes",
+      "quote": "## July 29, 2026\nUpdates released between July 15, 2026, and July 29, 2026.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 14,
+      "where": "What's changing; Scope",
+      "type": "behaviour",
+      "claim": "Microsoft introduces Copilot features gradually to a subset of tenant users before expanding across the organisation.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/release-notes",
+      "quote": "Copilot features are introduced using a safe deployment model, gradually rolling out to a subset of users within a tenant before expanding across the organization.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 15,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "Microsoft 365 Copilot Chat has been renamed Microsoft Copilot Chat.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/plan/microsoft-copilot-requirements",
+      "quote": "Microsoft 365 Copilot is now named Microsoft Copilot, and Microsoft 365 Copilot Chat is now named Microsoft Copilot Chat.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 16,
+      "where": "front matter: defaultState; What's changing; Why it matters",
+      "type": "default",
+      "claim": "The screenshot capability is user-opt-in: each user chooses whether and when to capture.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/release-notes",
+      "quote": "In Copilot chat, select the screenshot capture button. Capture the desired screen area. Include the screenshot in your prompt and submit for assistance.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 17,
+      "where": "controls[2]; summary; Why it matters; Governance controls; Open questions",
+      "type": "absence",
+      "claim": "No feature-specific admin UI or API switch for the screenshot capture button is documented.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Copilot Chat screenshot capture disable policy screenshot price meter'; 'Copilot Chat screenshot disable'. Opened release notes, Configure Microsoft Copilot settings, Manage Copilot Chat and Windows client management; none documents a screenshot-specific switch or API.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 18,
+      "where": "front matter: licensing.model and notes",
+      "type": "licensing",
+      "claim": "Screenshot capture is included in the Copilot Chat experience rather than requiring a separate add-on.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/release-notes",
+      "quote": "### Microsoft 365 Copilot Chat\nCopilot now includes a built-in screenshot capture tool that lets users add images directly to their prompts.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 19,
+      "where": "front matter: licensing.notes; Cost and licensing; Scope",
+      "type": "licensing",
+      "claim": "Copilot Chat is available with an eligible Microsoft 365 subscription.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/plan/microsoft-copilot-requirements",
+      "quote": "Microsoft Copilot Chat is available to users with an eligible Microsoft 365 subscription.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 20,
+      "where": "front matter: licensing.notes; Cost and licensing",
+      "type": "licensing",
+      "claim": "Eligible Copilot Chat users do not require a Microsoft Copilot licence.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/plan/microsoft-copilot-requirements",
+      "quote": "| Microsoft Copilot license | Required for licensed Microsoft Copilot capabilities | Not required for eligible users |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 21,
+      "where": "front matter: cost; Cost and licensing; rationale: cost",
+      "type": "cost",
+      "claim": "Copilot Chat is available at no additional cost, supporting the none cost rating for this included capability.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/windows/client-management/manage-windows-copilot",
+      "quote": "Microsoft Copilot Chat is available at no additional cost.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 22,
+      "where": "front matter: licensing.notes; Cost and licensing",
+      "type": "absence",
+      "claim": "Microsoft publishes no price or meter specific to screenshot capture.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Copilot Chat screenshot capture disable policy screenshot price meter'; 'Copilot screenshot meter'; 'Copilot Chat screenshot capture pricing'. Read requirements, release notes, Windows client management and the pay-as-you-go meters search excerpt; no screenshot-specific charge found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 23,
+      "where": "Why it matters; Security & identity; rationale: risk",
+      "type": "applicability",
+      "claim": "Copilot Chat prompts from users signed in with Microsoft Entra work or school accounts are covered by enterprise data protection.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/windows/client-management/manage-windows-copilot",
+      "quote": "Users signing in with a Microsoft Entra work or school account to Microsoft Copilot Chat are covered by the enterprise data protection commitment.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 24,
+      "where": "Why it matters; rationale: risk",
+      "type": "behaviour",
+      "claim": "The screenshot integration does not itself expose sensitive data externally.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/release-notes",
+      "quote": "This integration improves prompt clarity and response relevance without exposing sensitive data externally.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 25,
+      "where": "Security & identity",
+      "type": "behaviour",
+      "claim": "Personal-account and work-account chats, files, permissions and protections remain separate.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/manage/manage-copilot-chat",
+      "quote": "Chats, files, permissions, available experiences, and protections remain separate based on the account used to sign in.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 26,
+      "where": "Security & identity",
+      "type": "applicability",
+      "claim": "Tenant Restrictions v2 is the documented control for managing personal-account sign-in.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/manage/manage-copilot-chat",
+      "quote": "To manage whether users can sign in with personal accounts, see Tenant Restrictions v2.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 27,
+      "where": "Data exposure; Governance controls",
+      "type": "applicability",
+      "claim": "Purview DLP at the Microsoft Copilot, Copilot Chat, and Copilot Cowork location can block responses to prompts containing sensitive information types.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about",
+      "quote": "To set this up, create DLP policies that use the Microsoft Copilot, Copilot Chat, and Copilot Cowork policy location with the Content contains > Sensitive information types condition. This policy prevents Copilot and Cowork from returning a response when prompts contain sensitive data.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 28,
+      "where": "Data exposure; Governance controls",
+      "type": "availability",
+      "claim": "DLP blocking of sensitive prompts is in preview.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about",
+      "quote": "This feature is in preview and is rolling out to all tenants with access to Microsoft 365 Copilot and Copilot Chat. Check whether rollout has reached your tenant.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 29,
+      "where": "Data exposure; Governance controls; Open questions",
+      "type": "absence",
+      "claim": "Microsoft has not stated whether the DLP sensitive-prompt check reads text inside an attached screenshot.",
+      "status": "contradicted",
+      "source": "https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about#files-uploaded-in-prompts",
+      "quote": "DLP can't scan the contents of files that you upload directly into prompts, so evaluation of the uploaded file for sensitive data doesn't occur. DLP only checks the text you type into the prompt itself.",
+      "severity": "blocker",
+      "fix": "Replace both statements that image inspection is unstated with: 'Microsoft states that this DLP control checks only text typed into the prompt and cannot scan files uploaded directly into prompts; do not rely on it to inspect attached screenshots.' Remove the corresponding Open questions bullet. Cite https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about#files-uploaded-in-prompts."
+    },
+    {
+      "n": 30,
+      "where": "controls[0].ui; Governance controls table",
+      "type": "admin-path",
+      "claim": "The Microsoft 365 admin center path to block an app is Settings > Integrated Apps > Available Apps > app > Block app.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/admin/manage/teams-apps-work-on-outlook-and-m365",
+      "quote": "Select Settings, and then select Integrated Apps.\nSelect the Available Apps list.\nSelect an app from the Available Apps list to open the overview pane.\nSelect Block app.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 31,
+      "where": "controls[0].api; Governance controls table",
+      "type": "absence",
+      "claim": "No API operation for the Copilot app's Integrated Apps blocking control is documented.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Copilot integrated apps block app availability PowerShell Graph API'; 'Copilot app block API Integrated'. Opened Manage Copilot Chat, cross-application app management and Package Management API overview; the latter covers agents/tools, not the Copilot Chat host app.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 32,
+      "where": "controls[1].ui; Governance controls table",
+      "type": "admin-path",
+      "claim": "The availability control is at Settings > Integrated Apps > Available Apps > app > Users > Specific users/group in the organization can install in the Microsoft 365 admin center.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/admin/manage/teams-apps-work-on-outlook-and-m365",
+      "quote": "Select Settings, then select Integrated Apps.\nSelect the Available Apps list.\nNext, select the app you want to edit.\nScroll down and select Edit Users or select the Users tab in the overview pane.\nSpecific users/group in the organization can install",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 33,
+      "where": "controls[1].api; Governance controls table",
+      "type": "absence",
+      "claim": "No API operation for controlling self-install availability of the Copilot app is documented.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Copilot integrated apps block app availability PowerShell Graph API'. Read cross-application app management, Manage Copilot Chat and Package Management API overview; no operation sets self-install availability of the Copilot Chat host app.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 34,
+      "where": "controls[0].note; controls[1].note; Scope; Governance controls",
+      "type": "role",
+      "claim": "The documented Integrated Apps controls require a Global Administrator.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/admin/manage/teams-apps-work-on-outlook-and-m365",
+      "quote": "The following controls on the integrated apps portal in the Microsoft 365 Admin Center are only available to Global Admins.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 35,
+      "where": "controls[0].note; Governance controls; Governance guidance",
+      "type": "applicability",
+      "claim": "Blocking the Copilot app affects Copilot Chat as a whole across the Microsoft Copilot app, Outlook and the web, including licensed users.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/manage/manage-copilot-chat",
+      "quote": "If you block the Copilot app using the Integrated app control, you block the Copilot app tenant-wide across the Microsoft Copilot app, Outlook, and the web, including for users assigned a Microsoft 365 Copilot license.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 36,
+      "where": "Governance controls; controls[0].governs; controls[1].note",
+      "type": "applicability",
+      "claim": "The Integrated Apps Copilot app settings apply to both Microsoft Copilot and Copilot Chat.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/admin/manage/teams-apps-work-on-outlook-and-m365",
+      "quote": "On the Integrated Apps page, the CoPilot app settings apply to both Microsoft Copilot and the Copilot Chat apps. Any changes made to this app from the integrated apps portal apply to both.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 37,
+      "where": "controls[1].note; Governance controls table",
+      "type": "behaviour",
+      "claim": "The self-install availability setting does not affect admin-deployed apps.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/admin/manage/teams-apps-work-on-outlook-and-m365",
+      "quote": "The availability setting of an app doesn't impact any admin deployed apps. The availability setting only allows you to control which end users can install and use these apps on their own.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 38,
+      "where": "controls[1].governs; Governance guidance",
+      "type": "behaviour",
+      "claim": "The Specific users/group availability option restricts self-installation and use to the selected users.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/admin/manage/teams-apps-work-on-outlook-and-m365",
+      "quote": "Specific users/group in the organization can install means that only the users selected by you are able to install the app on their own from the store and use it in the client. Unselected users are not able to do so.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 39,
+      "where": "Governance controls",
+      "type": "admin-path",
+      "claim": "Screen and camera sharing under Copilot > Settings > Copilot actions is documented as managing Vision in Microsoft Copilot.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/implement/configure-copilot-admin-center",
+      "quote": "Screen and camera sharing | Manage Vision in Microsoft Copilot. | Copilot > Settings > Copilot actions > Screen and camera sharing.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 40,
+      "where": "What's changing",
+      "type": "absence",
+      "claim": "The release notes are the only feature-specific Learn documentation found for screenshot capture.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Copilot Chat screenshot capture Windows screenshot button admin policy licensing'; 'Copilot Chat screenshot capture disable policy screenshot price meter'. Read release notes, requirements, Windows client management, Manage Copilot Chat and Copilot settings; no other feature page found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 41,
+      "where": "Governance controls",
+      "type": "absence",
+      "claim": "Microsoft does not document the Screen and camera sharing control as governing screenshot capture.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Copilot Chat screenshot capture disable policy screenshot price meter'; 'Copilot Chat screenshot disable'. Opened Configure Microsoft Copilot settings and the screenshot release entry; the setting is described as managing Vision, without screenshot capture applicability.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 42,
+      "where": "Open questions",
+      "type": "absence",
+      "claim": "The feature documentation does not specify which Windows client exposes the screenshot button.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Copilot Chat screenshot capture Windows screenshot button admin policy licensing'. Read the release notes entry, Manage Copilot Chat and Windows client management; the feature entry names Windows and Copilot chat but not a specific Windows client.",
+      "severity": null,
+      "fix": null
+    }
+  ],
+  "precheck": {
+    "at": "2026-12-04T06:08:49.725Z",
+    "summary": {
+      "links": 8,
+      "unreachable": 4,
+      "uiPaths": 2,
+      "uiPathsWithMissingWords": 2,
+      "apiCalls": 0,
+      "apiCallsNotOnPage": 0,
+      "roadmapDrift": 0
+    },
+    "linkChecks": [
+      {
+        "url": "https://learn.microsoft.com/microsoft-365/copilot/release-notes",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/copilot/plan/microsoft-copilot-requirements",
+        "ok": false,
+        "status": 429
+      },
+      {
+        "url": "https://learn.microsoft.com/windows/client-management/manage-windows-copilot",
+        "ok": false,
+        "status": 429
+      },
+      {
+        "url": "https://learn.microsoft.com/copilot/manage/manage-copilot-chat",
+        "ok": false,
+        "status": 429
+      },
+      {
+        "url": "https://learn.microsoft.com/copilot/implement/configure-copilot-admin-center",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://www.microsoft.com/microsoft-365/roadmap?id=558105",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoft-365/admin/manage/teams-apps-work-on-outlook-and-m365",
+        "ok": false,
+        "status": 429
+      }
+    ],
+    "controlChecks": [
+      {
+        "index": 0,
+        "side": "ui",
+        "governs": "Whether the Copilot app, which provides Copilot Chat, is blocked for the whole organisation",
+        "docs": "https://learn.microsoft.com/microsoft-365/admin/manage/teams-apps-work-on-outlook-and-m365",
+        "reachable": false,
+        "segments": [
+          "Settings",
+          "Integrated Apps",
+          "Available Apps",
+          "Block app"
+        ],
+        "missing": [
+          "Settings",
+          "Integrated Apps",
+          "Available Apps",
+          "Block app"
+        ]
+      },
+      {
+        "index": 1,
+        "side": "ui",
+        "governs": "Which users can self-install and use the Copilot app",
+        "docs": "https://learn.microsoft.com/microsoft-365/admin/manage/teams-apps-work-on-outlook-and-m365",
+        "reachable": false,
+        "segments": [
+          "Settings",
+          "Integrated Apps",
+          "Available Apps",
+          "Users",
+          "Specific users/group in the organization can install"
+        ],
+        "missing": [
+          "Settings",
+          "Integrated Apps",
+          "Available Apps",
+          "Users",
+          "Specific users/group in the organization can install"
+        ]
+      }
+    ],
+    "roadmapDrift": []
+  },
+  "history": []
+}

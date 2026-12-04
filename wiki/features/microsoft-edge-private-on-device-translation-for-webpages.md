@@ -54,7 +54,7 @@ controls:
       call: "Registry value TranslateEnabled (REG_DWORD) under SOFTWARE\\Policies\\Microsoft\\Edge"
       docs: "https://learn.microsoft.com/deployedge/microsoft-edge-policies/translateenabled"
     note: "Enabled by default when not configured. Per profile; can be mandatory or recommended. The roadmap item names this policy for on-device translation."
-  - governs: "Which types of translation users may use (planned TranslationAllowedTypes policy)"
+  - governs: "Planned administrator management of on-device translation (TranslationAllowedTypes)"
     scope: "other"
     ui: null
     api: null
@@ -68,19 +68,23 @@ changes:
     note: "New briefing: on-device webpage translation in Edge, with the TranslateEnabled policy and the not-yet-documented TranslationAllowedTypes policy."
   - date: "2026-12-04"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 0 of 43 statements contradicted, 1 unconfirmed; taken offline until corrected"
-version: 1
+  - date: "2026-12-04"
+    note: "Corrected the TranslationAllowedTypes row and notes: its translation types and whether it separates on-device from cloud translation are not yet documented, and are now an open question."
+  - date: "2026-12-04"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 44 statements confirmed"
+version: 2
 verification:
-  status: "held"
+  status: "verified"
   date: "2026-12-04"
-  version: 1
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 43
-  confirmed: 42
-  unconfirmed: 1
+  claims: 44
+  confirmed: 44
+  unconfirmed: 0
   contradicted: 0
-  attempts: 1
-  hash: "515fac8c9a32ef333685990bb6717c01"
+  attempts: 0
+  hash: "8bd81f4cc661266e61fdb557260276f8"
 ---
 
 ## What's changing
@@ -95,7 +99,7 @@ The roadmap item is **In development**, with a target of **February CY2027**, fo
 
 ## Why it matters
 
-For organisations that restrict webpage translation because page text leaves the device, the roadmap describes a translation path that keeps text local for the pairs a user has downloaded. That may let some tenants relax a blanket TranslateEnabled block, but only once the TranslationAllowedTypes policy is documented and shows how an administrator can allow one kind of translation and not the other.
+For organisations that restrict webpage translation because page text leaves the device, the roadmap describes a translation path that keeps text local for the pairs a user has downloaded. That may let some tenants relax a blanket TranslateEnabled block, but only once the TranslationAllowedTypes policy is documented and shows whether an administrator can allow one kind of translation and not the other.
 
 If nobody acts, the roadmap describes on-device translation as something each user sets up by choosing language pairs, so expect only interested users to try it. Tenants that already disable TranslateEnabled keep all built-in translation off, because the policy page says disabling it turns off all built-in translate features.
 
@@ -151,11 +155,11 @@ Indirect costs are admin time to review the TranslateEnabled setting and, once d
 <thead><tr><th>Control</th><th>Admin UI</th><th>API and automation</th></tr></thead>
 <tbody>
 <tr><td data-label="Control"><strong>Whether all built-in Edge translation, including on-device translation, is available</strong><br><small class="controls__note">Enabled by default when not configured. Per profile; can be mandatory or recommended. The roadmap item names this policy for on-device translation.</small></td><td data-label="Admin UI"><strong>Group Policy (Administrative Templates)</strong><br>Administrative Templates › Microsoft Edge › Enable Translate <a href="https://learn.microsoft.com/deployedge/microsoft-edge-policies/translateenabled" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>API</strong><br><code>Registry value TranslateEnabled (REG_DWORD) under SOFTWARE\Policies\Microsoft\Edge</code> <a href="https://learn.microsoft.com/deployedge/microsoft-edge-policies/translateenabled" rel="noopener" class="controls__docs">Learn</a></td></tr>
-<tr><td data-label="Control"><strong>Which types of translation users may use (planned TranslationAllowedTypes policy)</strong><br><small class="controls__note">Named in the roadmap item; no policy reference page published at the time of writing (December 2026).</small></td><td data-label="Admin UI"><em class="controls__gap">Not yet documented</em></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
+<tr><td data-label="Control"><strong>Planned administrator management of on-device translation (TranslationAllowedTypes)</strong><br><small class="controls__note">Named in the roadmap item; no policy reference page published at the time of writing (December 2026).</small></td><td data-label="Admin UI"><em class="controls__gap">Not yet documented</em></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
 </tbody>
 </table>
 
-TranslateEnabled is the documented control today. Disabling it turns off all built-in translate features, which the roadmap says will include on-device translation; leaving it unconfigured keeps translation enabled and lets users choose whether to use it. It can be set as recommended (users can override) or mandatory, and applies per profile. The roadmap's TranslationAllowedTypes policy is the control that would separate on-device from cloud translation, but Microsoft has published no reference page for it at the time of writing (December 2026). See also [/concepts/group-policy/](/concepts/group-policy/).
+TranslateEnabled is the documented control today. Disabling it turns off all built-in translate features, which the roadmap says will include on-device translation; leaving it unconfigured keeps translation enabled and lets users choose whether to use it. It can be set as recommended (users can override) or mandatory, and applies per profile. The roadmap also names a new TranslationAllowedTypes policy, but its supported translation types and configuration are not yet documented at the time of writing (December 2026). See also [/concepts/group-policy/](/concepts/group-policy/).
 
 ## Open questions
 
@@ -168,10 +172,4 @@ TranslateEnabled is the documented control today. Disabling it turns off all bui
 risk: Low. For the language pairs a user selects, the roadmap item states that page text and translations stay on the device, and the existing TranslateEnabled policy can switch off all built-in translation.
 cost: Low. The only cost the sources show is admin time to decide on policy settings; licensing for this feature is not yet published.
 impact: Low. Only users who choose language pairs and download models in Settings > Languages use on-device translation, according to the roadmap item.
--->
-
-<!-- verifier-findings (2026-12-04, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, blocker] controls[1].governs; Governance controls / applicability: TranslationAllowedTypes controls which translation types users may use and would separate on-device from cloud translation. | Found: Searched: 'TranslationAllowedTypes on-device cloud translation types policy values' and '"Edge" "TranslationAllowedTypes"'; read the roadmap, Edge policy index and TranslateEnabled. The roadmap names the policy but never states its translation types or separation behaviour. | Fix: Replace controls[1].governs and its rendered table label with 'Planned administrator management of on-device translation (TranslationAllowedTypes)'. In Governance controls replace 'The roadmap's TranslationAllowedTypes policy is the control that would separate on-device from cloud translation, but Microsoft has published no reference page for it at the time of writing (December 2026).' with 'The roadmap also names a new TranslationAllowedTypes policy, but its supported translation types and configuration are not yet documented at the time of writing (December 2026).' Keep the ability to allow on-device translation while blocking cloud translation as an open question, not an asserted capability.
 -->

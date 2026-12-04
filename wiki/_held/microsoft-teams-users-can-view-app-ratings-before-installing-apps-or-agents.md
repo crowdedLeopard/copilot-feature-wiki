@@ -98,18 +98,20 @@ changes:
     note: "Corrected: app data access now described as depending on consent; Cloud Policy's effect on the ratings card marked undocumented; removed an unsupported agent-licensing gap; fixed the Cloud Policy path and its docs link; reworded the URLP and org-wide app settings notes."
   - date: "2026-12-03"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 54 statements confirmed"
+  - date: "2026-12-04"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 61 statements contradicted, 1 unconfirmed; taken offline until corrected"
 version: 2
 verification:
-  status: "verified"
-  date: "2026-12-03"
+  status: "held"
+  date: "2026-12-04"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 54
-  confirmed: 54
-  unconfirmed: 0
-  contradicted: 0
-  attempts: 0
+  claims: 61
+  confirmed: 59
+  unconfirmed: 1
+  contradicted: 1
+  attempts: 1
   hash: "c7cb954db465692c8f849f581713c65a"
 ---
 
@@ -204,4 +206,13 @@ Microsoft has not stated what happens on arrival. No source says existing app av
 risk: Low. The card adds no new route around app governance: Microsoft's Teams privacy page says tenant admin and user settings for apps are honoured by app link previews, so Add works within existing app availability.
 cost: Low. Teams is part of many Microsoft 365 licences and no card-specific licence or charge is published; the cost is admin time and user communication. Agents installed from a card may need a Microsoft 365 Copilot licence.
 impact: Medium. Teams users on Desktop and Mac who share or receive app and agent links in chats see the new card and its Add action; admins see more install activity and app requests.
+-->
+
+<!-- verifier-findings (2026-12-04, held; checked by gpt-6.1-sol)
+The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [unsupported, major] What's changing: first paragraph / behaviour: The new card draws on the two services described in the Teams privacy page. | Found: Searched: Teams app agent link preview card ratings Add View detail 483356 default optional connected experiences; "Teams" "app" "preview card" ratings. Read Teams privacy overview and roadmap; neither identifies the new card's service architecture. | Fix: Replace 'set beside what Learn says about the two services the card draws on' with 'set beside what Learn says about existing Teams app ratings and app link previews'.
+- [contradicted, blocker] Governance guidance: Before rollout, second bullet / admin-path: Users and groups > Edit availability is the UI route for narrowing app availability. | Found: Select the Users and groups tab. Under Select to manage who this app is installed for or available to in your organization, select Availability. Select Edit availability. | Fix: Replace the second Before rollout bullet with: 'Narrow availability for apps that should not be one click away, using the app-availability control in the Governance controls table or Update-M365TeamsApp.' The printed shortcut omits the required Availability selection; the table already gives the full verified route. | Source: https://learn.microsoft.com/microsoftteams/app-centric-management
+These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
+- [supported, minor] controls[2].ui; Governance controls / admin-path: Microsoft 365 Apps admin center > Customization > Policy Management > Create > Choose the scope > Configure Settings > Allow the use of additional optional connected experiences in Office reaches the privacy control. | Found: Under Customization, select Policy Management. On the Policy configurations page, select Create. | Fix: Include the omitted page heading in controls[2].ui.path and the rendered row: 'Customization > Policy Management > Policy configurations > Create > Choose the scope > Configure Settings > Allow the use of additional optional connected experiences in Office'. The Cloud Policy overview gives the route; the cited Teams privacy page gives the final policy setting. | Source: https://learn.microsoft.com/microsoft-365-apps/admin-center/overview-cloud-policy
 -->

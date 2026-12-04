@@ -4,7 +4,7 @@ slug: "microsoft-purview-data-loss-prevention-restrict-cowork-grounding-on-conte
 roadmapId: 582559
 topic: "governance"
 products: ["Microsoft Purview"]
-summary: "A planned DLP condition lets admins stop Copilot Cowork using files and emails already classified with chosen sensitive information types, even unlabelled ones. Nothing changes until an admin adds it to a policy; target January CY2027."
+summary: "A planned DLP condition lets admins stop Copilot Cowork using files and emails already classified with chosen sensitive information types, even unlabelled ones. Microsoft has not stated its arrival default; target January CY2027."
 status: "in-development"
 releasePhase: ["General Availability","Preview"]
 clouds: ["Worldwide (Standard Multi-Tenant)"]
@@ -14,7 +14,7 @@ previewDate: "January CY2027"
 risk: "low"
 cost: "low"
 impact: "low"
-defaultState: "admin-opt-in"
+defaultState: "unknown"
 action: "review"
 licensing:
   model: "included"
@@ -39,6 +39,9 @@ sources:
     kind: "docs"
   - title: "Whether a DLP policy applies to Copilot and Cowork interactions, and for which users (PowerShell)"
     url: "https://learn.microsoft.com/powershell/module/exchangepowershell/new-dlpcompliancepolicy"
+    kind: "learn"
+  - title: "Learn about sensitive information types"
+    url: "https://learn.microsoft.com/purview/sit-sensitive-information-type-learn-about"
     kind: "learn"
 videos: []
 related: ["microsoft-purview-data-loss-prevention-for-microsoft-cowork","microsoft-purview-data-loss-prevention-to-prevent-m365-copilot-processing-content-with-sen","sensitive-information-types","sensitivity-labels","microsoft-purview-data-loss-prevention-admin-units-support-for-copilot-and-cowork-dlp"]
@@ -79,19 +82,23 @@ changes:
     note: "New briefing: planned DLP condition to exclude SIT-matched files and emails from Cowork grounding, with today's label-based alternative and licensing."
   - date: "2026-12-04"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 65 statements contradicted, 2 unconfirmed; taken offline until corrected"
-version: 1
+  - date: "2026-12-04"
+    note: "Corrected the default state to Not stated and reworded what happens on arrival, added the Learn page defining sensitive information types, and removed the simulation step from the At rollout checklist."
+  - date: "2026-12-04"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 69 statements not yet confirmed"
+version: 2
 verification:
-  status: "held"
+  status: "verified-with-gaps"
   date: "2026-12-04"
-  version: 1
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 65
-  confirmed: 62
-  unconfirmed: 2
-  contradicted: 1
-  attempts: 1
-  hash: "1dd4fb6d0fb0e559ba498701392ccdfe"
+  claims: 69
+  confirmed: 69
+  unconfirmed: 0
+  contradicted: 0
+  attempts: 0
+  hash: "6e4f441176dfff59cd81fe77cd85643d"
 ---
 
 ## What's changing
@@ -106,9 +113,9 @@ The item is **In development**, with preview and general availability both targe
 
 ## Why it matters
 
-Microsoft Learn documents file and email exclusion for this location by sensitivity label, so unlabelled content that contains regulated data stayed available for grounding to any user who could open it. This condition is aimed at that gap: tenants with patchy labelling can protect content by what it contains rather than by whether someone labelled it.
+Microsoft Learn documents file and email exclusion for this location by sensitivity label; the roadmap plans to extend exclusion to pre-classified SIT matches, including unlabelled content. This condition is aimed at that gap: tenants with patchy labelling can protect content by what it contains rather than by whether someone labelled it.
 
-It is a new option, not a change to existing policies. Nothing is excluded until an administrator adds the condition to a policy, so Cowork goes on grounding on whatever each user can access. The practical risk is in configuration: a broad SIT selection could quietly remove large amounts of useful content from Cowork answers,.
+Microsoft has not stated what happens on arrival; no source says existing behaviour changes. Cowork remains subject to existing permissions and applicable DLP policies. The practical risk is in configuration: a broad SIT selection could quietly remove large amounts of useful content from Cowork answers.
 
 ## Risk assessment
 
@@ -149,7 +156,7 @@ No meter is documented for this capability at the time of writing (December 2026
 - Review existing Copilot and Cowork DLP policies and their label rules, planning separate rules for SIT and label conditions until Microsoft documents how they combine.
 
 ### At rollout
-- Add the SIT condition in a new rule on a Copilot and Cowork DLP policy, scoped first to a pilot group, and run it in simulation mode.
+- Add the SIT condition in a new rule on a Copilot and Cowork DLP policy, scoped first to a pilot group.
 - Allow up to four hours after each policy change before testing Cowork responses.
 - Tell pilot users that some files may be cited or omitted without their content being used.
 
@@ -181,17 +188,13 @@ The roles listed under Scope can create or edit policies for this location; Purv
 - Will Security & Compliance PowerShell gain a documented value for this restriction? Watch the New-DlpComplianceRule reference.
 
 <!-- rationale
-risk: Low. This is a new restriction that applies only once an administrator adds it to a Copilot and Cowork DLP policy; left alone, Cowork keeps grounding on what users can already access, as it does today.
+risk: Low. With the arrival default unstated, this assessment assumes today's behaviour continues; Microsoft has not described a change to existing policies. Cowork remains subject to existing permissions and applicable DLP policies.
 cost: Low. DLP that restricts Copilot from processing files and emails is included in Microsoft 365 E5/A5, Office 365 E5/A5 and the Purview Suite plans; E3 and Business plans do not include it. Otherwise the cost is admin time.
 impact: Low. Compliance and security admins configure it; users notice only where a policy excludes content from their Cowork responses.
 -->
 
-<!-- verifier-findings (2026-12-04, held; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-04, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, blocker] front matter: defaultState; summary; Why it matters; rationale: risk / default: The new condition is admin-opt-in, changes no existing policies, and excludes nothing until an administrator adds it. | Found: Searched: '"Cowork" "DLP" "pre-classified" "default"' and '"Cowork" "DLP" "default" content condition policy'; read roadmap, Copilot DLP location and default-policy search excerpts. None states this condition's arrival default or existing-policy treatment. | Fix: Set defaultState to "unknown". Replace the summary's 'Nothing changes until an admin adds it to a policy' with 'Microsoft has not stated its arrival default'. Replace Why it matters' assertions that existing policies do not change and nothing is excluded until configuration with 'Microsoft has not stated what happens on arrival; no source says existing behaviour changes.' In the risk rationale replace the opt-in assertion with 'Low. With the arrival default unstated, this assessment assumes today's behaviour continues; Microsoft has not described a change to existing policies.'
-- [unsupported, major] Why it matters; rationale: risk / behaviour: Unlabelled regulated content stayed available for grounding to any user who could open it, and Cowork grounds on whatever each user can access. | Found: Searched: '"Cowork" "unlabeled" "grounding"'; read Copilot DLP location, Cowork Purview support and Responsible AI FAQ. They establish permission requirements and particular exclusions, not universal or historical availability of every accessible item. | Fix: Replace the first Why it matters sentence with 'Microsoft Learn documents file and email exclusion for this location by sensitivity label; the roadmap plans to extend exclusion to pre-classified SIT matches, including unlabelled content.' Replace 'Cowork goes on grounding on whatever each user can access' and 'Cowork keeps grounding on what users can already access, as it does today' with 'Cowork remains subject to existing permissions and applicable DLP policies.'
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] What's changing: SIT definition / behaviour: SITs are pattern-based classifiers used to recognize sensitive information such as card and passport numbers. | Found: Sensitive information types (SITs) are pattern-based classifiers. They detect sensitive information like social security, credit card, or bank account numbers | Fix: Add https://learn.microsoft.com/purview/sit-sensitive-information-type-learn-about to sources for the pattern-based-classifier definition; the cited Copilot DLP page supplies the card and passport examples. | Source: https://learn.microsoft.com/purview/sit-sensitive-information-type-learn-about
-- [contradicted, minor] Governance guidance: At rollout; Governance controls table / consistency: The checklist's instruction to run the policy in simulation mode has no corresponding controls-table row. | Found: At rollout: 'run it in simulation mode'. The controls table covers location/user scoping, the unpublished SIT content restriction, and label-based exclusion; it does not cover policy simulation mode. | Fix: Remove 'and run it in simulation mode' from the At rollout checklist: this instruction names a control that is not represented in the controls table.
+- [supported, minor] What's changing; controls[1].note / behaviour: Today's documented SIT condition evaluates text typed into prompts rather than SIT matches in grounding files or emails. | Found: This feature is in preview ... Detects when the text entered directly into a Copilot or Cowork prompt contains chosen sensitive information types. | Fix: In What's changing, replace 'documents the SIT condition only for text typed into a prompt' with 'documents SIT checks on text typed into a prompt, with prompt blocking in preview and a separate action to block external web search'. The cited page's Supported conditions and actions table gives both prompt-text actions. | Source: https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about
 -->

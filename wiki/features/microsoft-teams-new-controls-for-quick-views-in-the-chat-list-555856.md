@@ -64,10 +64,12 @@ changes:
     note: "Corrected the controls notes and impact rationale to say an admin setting for quick view display is not yet documented, rather than that none exists; added roadmap item 567301 to sources."
   - date: "2026-12-02"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 41 statements confirmed"
+  - date: "2026-12-04"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 41 statements confirmed"
 version: 2
 verification:
   status: "verified"
-  date: "2026-12-02"
+  date: "2026-12-04"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"

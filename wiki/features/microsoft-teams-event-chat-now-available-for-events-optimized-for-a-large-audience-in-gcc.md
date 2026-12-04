@@ -105,15 +105,17 @@ changes:
     note: "Removed the unqualified eDiscovery hold clause, noted that the Government Channel release notes list town hall Event chat for GCC, gave both documented defaults for the chat setting, and set the action to Review."
   - date: "2026-11-27"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 61 statements confirmed"
+  - date: "2026-12-04"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 67 statements confirmed"
 version: 3
 verification:
   status: "verified"
-  date: "2026-11-27"
+  date: "2026-12-04"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 61
-  confirmed: 61
+  claims: 67
+  confirmed: 67
   unconfirmed: 0
   contradicted: 0
   attempts: 0

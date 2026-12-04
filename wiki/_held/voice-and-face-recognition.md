@@ -123,17 +123,19 @@ changes:
     note: "Corrected the BYOD speaker attribution parameter to SpeakerAttributionForBYOD, removed the parameter spelling bullet, and noted the Intelligent Speaker page's statement that BYOD scenarios aren't supported for identification features."
   - date: "2026-12-02"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 96 statements confirmed"
+  - date: "2026-12-04"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 94 statements contradicted, 0 unconfirmed; taken offline until corrected"
 verification:
-  status: "verified"
-  date: "2026-12-02"
+  status: "held"
+  date: "2026-12-04"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 96
-  confirmed: 96
+  claims: 94
+  confirmed: 93
   unconfirmed: 0
-  contradicted: 0
-  attempts: 0
+  contradicted: 1
+  attempts: 1
   hash: "a45656dee378ecda6c8ee2893485c005"
 ---
 
@@ -224,3 +226,9 @@ The Teams admin center shows each user's voice and face enrolment status and let
 - What is the Teams admin center path for enrolment status and profile deletion, and is there a PowerShell or Graph equivalent?
 - Which audit events, if any, record enrolment, unenrolment or an administrator deleting a profile?
 - When will meeting policy-based room recognition be retired?
+
+<!-- verifier-findings (2026-12-04, held; checked by gpt-6.1-sol)
+The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [contradicted, blocker] Why it matters: enrolment defaults and the organisation that has made no decision / default: Every user may build a profile unless the Teams AI policy prevents it, so any organisation that has made no decision has already allowed collection. | Found: Voice and face enrollment is disabled for all tenants with Education licenses. If your institution has questions about this or needs these features, contact Microsoft Support from the Microsoft 365 admin center. | Fix: After the enrolment-default discussion, add: "Voice and face enrolment is disabled for all tenants with Education licenses; institutions needing these features should contact Microsoft Support from the Microsoft 365 admin center." Replace "so every user may build a profile unless the Teams AI policy says otherwise" with "so users in tenants without Education licenses may build a profile unless the Teams AI policy says otherwise". Change "An organisation that has made no decision" to "An organisation without Education licenses that has made no decision". Source: https://learn.microsoft.com/microsoftteams/rooms/voice-and-face-recognition#step-2-manage-enrollment-settings. | Source: https://learn.microsoft.com/microsoftteams/rooms/voice-and-face-recognition
+-->

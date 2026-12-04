@@ -62,15 +62,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 2 of 45 statements not yet confirmed"
   - date: "2026-12-01"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 2 of 46 statements not yet confirmed"
+  - date: "2026-12-04"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 2 of 50 statements not yet confirmed"
 version: 1
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-01"
+  date: "2026-12-04"
   version: 1
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 46
-  confirmed: 44
+  claims: 50
+  confirmed: 48
   unconfirmed: 2
   contradicted: 0
   attempts: 0
@@ -168,9 +170,9 @@ cost: Low. The feature is part of Teams, which each user needs a licence for; Mi
 impact: High. Microsoft's notice says all Microsoft Teams users are affected, on desktop, web and mobile; behaviour changes only for those who choose to pause.
 -->
 
-<!-- verifier-findings (2026-12-01, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-04, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, major] Risk assessment: Data exposure; rationale: risk / behaviour: Pausing touches no new data and does not change what data Teams holds. | Found: Searched: Teams pause notifications data permissions; read MC1465768 and Teams admin release notes. They state that existing notification settings remain unchanged, not that no data is touched or stored. | Fix: Replace 'pausing alters when a user is alerted, not what data Teams holds or who can see it' with 'the notice describes pausing notifications without changing existing notification settings'. Remove 'touches no new data and' from the risk rationale.
-- [unsupported, major] Risk assessment: Data exposure / behaviour: Pausing does not change who can see Teams data. | Found: Searched: Teams pause notifications data permissions; read MC1465768 and Teams admin release notes. Neither states how pausing affects access to Teams data. | Fix: Replace 'pausing alters when a user is alerted, not what data Teams holds or who can see it' with 'the notice describes pausing notifications without changing existing notification settings'. Keep the separate statement that MC1465768 identifies no compliance considerations.
+- [unsupported, major] Risk assessment: Data exposure; rationale: risk / behaviour: Pausing touches no new data and does not change what data Teams holds. | Found: Searched: 'Teams pause notifications data permissions'. Read MC1465768 and teams-admin. They describe unchanged notification settings, not unchanged data storage or the absence of additional data handling. | Fix: Replace 'pausing alters when a user is alerted, not what data Teams holds or who can see it' with 'the notice describes pausing notifications without changing existing notification settings'. Remove 'touches no new data and' from the risk rationale.
+- [unsupported, major] Risk assessment: Data exposure / behaviour: Pausing does not change who can see Teams data. | Found: Searched: 'Teams pause notifications data permissions'. Read MC1465768 and teams-admin. Neither describes the pause's effect on who can see Teams data. | Fix: Replace 'pausing alters when a user is alerted, not what data Teams holds or who can see it' with 'the notice describes pausing notifications without changing existing notification settings'. Keep the separate statement about the notice identifying no compliance considerations.
 -->

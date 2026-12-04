@@ -101,18 +101,20 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 62 statements confirmed"
   - date: "2026-12-02"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 61 statements confirmed"
+  - date: "2026-12-04"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 65 statements contradicted, 0 unconfirmed; taken offline until corrected"
 version: 3
 verification:
-  status: "verified"
-  date: "2026-12-02"
+  status: "held"
+  date: "2026-12-04"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 61
-  confirmed: 61
+  claims: 65
+  confirmed: 64
   unconfirmed: 0
-  contradicted: 0
-  attempts: 0
+  contradicted: 1
+  attempts: 1
   hash: "e492e957b4271305bda668d25c123aaf"
 ---
 
@@ -205,4 +207,12 @@ For the documented Windows experience, the room-level setting and the user enrol
 risk: Low. Recognition processes face profiles, but the roadmap says the organisation must turn facial recognition on, and Learn documents the room's Face Recognition setting as Off by default.
 cost: Medium. The roadmap and Learn tie recognition to a Teams Rooms Pro licence on each room device, so rooms on Teams Rooms Basic would need Pro first.
 impact: Low. Only meetings in Android rooms where an admin turns recognition on are affected, and only people who have enrolled a face profile are named.
+-->
+
+<!-- verifier-findings (2026-12-04, held; checked by gpt-6.1-sol)
+The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [contradicted, blocker] controls[1].note; Why it matters; Risk assessment: Security & identity; Governance controls table / default: Face enrollment through EnrollFace is enabled by default for all users without a tenant-license exception. | Found: Voice and face enrollment is disabled for all tenants with Education licenses. | Fix: Qualify each statement that enrollment is enabled by default for all users, including controls[1].note and its rendered table note, with: 'Voice and face enrollment is disabled for all tenants with Education licenses.' Keep the general default statement but carry this explicit exception from https://learn.microsoft.com/microsoftteams/rooms/voice-and-face-recognition#step-2-manage-enrollment-settings. | Source: https://learn.microsoft.com/microsoftteams/rooms/voice-and-face-recognition
+These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
+- [supported, minor] Governance guidance: At rollout / admin-path: Users can unenroll their face profile in Teams Settings > Recognition. | Found: In Teams, select **Settings and more** > **Settings** > **Recognition**. Under **Voice recognition** or **Face recognition**, select **Update** to re-enroll your profile or select **Opt out** to delete your profile. | Fix: Add https://support.microsoft.com/teams/calls-devices/create-your-microsoft-teams-recognition-profile to sources and cite its 'Update or remove your voice or face profile' section for the unenrollment advice. | Source: https://support.microsoft.com/teams/calls-devices/create-your-microsoft-teams-recognition-profile
 -->

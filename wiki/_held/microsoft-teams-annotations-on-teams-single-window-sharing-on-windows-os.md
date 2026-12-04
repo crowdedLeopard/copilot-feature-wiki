@@ -93,18 +93,20 @@ changes:
     note: "New briefing: annotation on single-window shares in Teams on Windows, with the meeting policy settings that govern annotations and screen sharing."
   - date: "2026-12-01"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 38 statements not yet confirmed"
+  - date: "2026-12-04"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 38 statements contradicted, 1 unconfirmed; taken offline until corrected"
 version: 1
 verification:
-  status: "verified-with-gaps"
-  date: "2026-12-01"
+  status: "held"
+  date: "2026-12-04"
   version: 1
   model: "gpt-6.1-sol"
   engine: "copilot"
   claims: 38
-  confirmed: 37
+  confirmed: 36
   unconfirmed: 1
-  contradicted: 0
-  attempts: 0
+  contradicted: 1
+  attempts: 1
   hash: "b08f72f8790f02510388da79b3e06067"
 ---
 
@@ -193,10 +195,9 @@ cost: Low. Screen sharing is part of the Teams Business and Enterprise plans in 
 impact: Low. Only Windows desktop presenters who share a single window and choose to turn on annotation, and the participants in those meetings, notice the change.
 -->
 
-<!-- verifier-findings (2026-12-01, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-04, held; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, major] Risk assessment: Security & identity / behaviour: There is no change to sign-in or identity. | Found: Searched: Teams screen annotation sign in identity authentication presenter start annotations single window. Read content-sharing policies, the roadmap and sign-in-teams excerpts; none states that this change leaves sign-in and identity unchanged. | Fix: Remove 'No change to sign-in or identity.' Retain the following documented sentence about Collaborative annotations and Whiteboard.
-These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Scope: Users / applicability: Annotation availability is subject to per-user meeting policy assignments. | Found: When you **Collaborative annotations** enable for users with an assigned policy, these users can use annotations | Fix: Replace the Users bullet with: 'Presenters using Teams on Windows desktop who share a single application window, and the participants in their meetings, subject to the Collaborative annotations and Whiteboard meeting policy settings.' The same cited article says external participants inherit the organiser's Whiteboard policy; narrowing the wording avoids implying that all dependencies follow each participant's own assignment without inferring annotation-specific inheritance. | Source: https://learn.microsoft.com/microsoftteams/meeting-policies-content-sharing
+- [unsupported, major] Risk assessment: Security & identity / behaviour: There is no change to sign-in or identity. | Found: Searched: "Teams" "annotations" "sign-in". Read roadmap, content-sharing policies, Teams service description and sign-in search excerpts; none states that this change leaves sign-in and identity unchanged. | Fix: Remove 'No change to sign-in or identity.' Retain the following sentence about Collaborative annotations and Whiteboard.
+- [contradicted, blocker] Scope: Users / applicability: Presenters and participants are subject to the meeting policy assigned to each user. | Found: The **Whiteboard** setting for Teams meetings is a per-user setting. This setting controls whether a user can share the Whiteboard in a meeting. External participants, including anonymous, guest, and external access users, inherit the meeting organizer's policy. | Fix: Replace the Users bullet with: 'Presenters using Teams on Windows desktop who share a single application window, and the participants in their meetings, subject to the Collaborative annotations and Whiteboard meeting policy settings.' This removes the incorrect universal assignment claim without asserting undocumented annotation-specific inheritance. | Source: https://learn.microsoft.com/microsoftteams/meeting-policies-content-sharing
 -->

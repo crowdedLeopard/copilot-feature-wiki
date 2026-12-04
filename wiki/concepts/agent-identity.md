@@ -191,14 +191,16 @@ changes:
     note: "Added the documented Dataverse Web API call (blockcopilotauthorauthentication on the organization table) for the maker-credential control, replaced the open question on its API, and completed the Conditional Access admin path."
   - date: "2026-12-01"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 108 statements confirmed"
+  - date: "2026-12-04"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 110 statements confirmed"
 verification:
   status: "verified"
-  date: "2026-12-01"
+  date: "2026-12-04"
   version: 7
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 108
-  confirmed: 108
+  claims: 110
+  confirmed: 110
   unconfirmed: 0
   contradicted: 0
   attempts: 0

@@ -2,39 +2,33 @@
   "slug": "work-iq-granular-mcp-policies",
   "roadmapId": 570671,
   "title": "Work IQ: granular MCP policies to restrict platforms, workloads and operations",
-  "status": "held",
+  "status": "verified-with-gaps",
   "date": "2026-12-04",
-  "version": 5,
+  "version": 6,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
-  "attempts": 2,
+  "attempts": 0,
   "standard": "8d9ea11d6387",
   "writerStandard": "09a7e0bf2292",
-  "verifierVerdict": "hold",
+  "verifierVerdict": "pass",
   "notes": [],
-  "hold": {
-    "reason": "failed",
-    "since": "2026-12-04",
-    "reasons": [
-      "2 blocking findings (claims 26, 27)"
-    ]
-  },
+  "hold": null,
   "counts": {
     "claims": 70,
-    "confirmed": 68,
+    "confirmed": 70,
     "unconfirmed": 0,
-    "contradicted": 2,
-    "blocker": 2,
+    "contradicted": 0,
+    "blocker": 0,
     "major": 0,
-    "minor": 4
+    "minor": 1
   },
-  "summary": "Hold: the briefing overstates the absence of existing granular access controls. Microsoft documents separate read and read/write Work IQ permissions, so the claims that every existing lever is coarse and that there is no documented read-only versus write-access split need narrowing. The roadmap dates and the listed control paths and API operations are supported.",
+  "summary": "The briefing distinguishes the planned granular policies from today's documented controls, and its roadmap dates, licensing and control routes are supported. The server-block API should be explicitly labelled beta, including Microsoft's warning that production use is not supported.",
   "claims": [
     {
       "n": 1,
-      "where": "title; summary; What's changing; controls[3].note",
+      "where": "summary; What's changing",
       "type": "record",
-      "claim": "Microsoft plans granular Work IQ MCP policies restricting trusted platforms, workloads and supported operations.",
+      "claim": "Microsoft plans granular Work IQ MCP restrictions by trusted platform.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "Provide granular policies that restrict MCP access to trusted platforms, workloads, and supported operations.",
@@ -43,17 +37,39 @@
     },
     {
       "n": 2,
-      "where": "front matter: status; What's changing",
+      "where": "summary; What's changing",
       "type": "record",
-      "claim": "The roadmap status is In development.",
+      "claim": "The planned policies restrict MCP access by workload.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"status\": \"In development\"",
+      "quote": "Provide granular policies that restrict MCP access to trusted platforms, workloads, and supported operations.",
       "severity": null,
       "fix": null
     },
     {
       "n": 3,
+      "where": "summary; What's changing",
+      "type": "record",
+      "claim": "The planned policies restrict MCP access by supported operation.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Provide granular policies that restrict MCP access to trusted platforms, workloads, and supported operations.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 4,
+      "where": "front matter: status; What's changing",
+      "type": "record",
+      "claim": "The roadmap status is In development.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"status\": \"In development\", \"statusKey\": \"in-development\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 5,
       "where": "front matter: previewDate; summary; What's changing; Governance guidance",
       "type": "record",
       "claim": "The preview target is January CY2027.",
@@ -64,29 +80,18 @@
       "fix": null
     },
     {
-      "n": 4,
+      "n": 6,
       "where": "front matter: targetDate; What's changing; Governance guidance",
       "type": "record",
       "claim": "The general availability target is February CY2027.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"targetDate\": \"February CY2027\"; \"releasePhase\": [\"General Availability\", \"Preview\"]",
+      "quote": "\"targetDate\": \"February CY2027\", \"releasePhase\": [\"General Availability\", \"Preview\"]",
       "severity": null,
       "fix": null
     },
     {
-      "n": 5,
-      "where": "front matter: products; Scope",
-      "type": "record",
-      "claim": "The record lists Work IQ and Microsoft Copilot (Microsoft 365) as products.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"products\": [\"Work IQ\", \"Microsoft Copilot (Microsoft 365)\"]",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 6,
+      "n": 7,
       "where": "front matter: clouds; What's changing; Scope",
       "type": "record",
       "claim": "The listed cloud is Worldwide (Standard Multi-Tenant).",
@@ -97,7 +102,7 @@
       "fix": null
     },
     {
-      "n": 7,
+      "n": 8,
       "where": "front matter: platforms; What's changing; Scope",
       "type": "record",
       "claim": "The listed platform is Developer.",
@@ -108,10 +113,10 @@
       "fix": null
     },
     {
-      "n": 8,
+      "n": 9,
       "where": "front matter: releasePhase",
       "type": "record",
-      "claim": "The release phases are General Availability and Preview.",
+      "claim": "The record lists General Availability and Preview release phases.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"releasePhase\": [\"General Availability\", \"Preview\"]",
@@ -119,7 +124,18 @@
       "fix": null
     },
     {
-      "n": 9,
+      "n": 10,
+      "where": "front matter: products; Scope",
+      "type": "record",
+      "claim": "The listed products are Work IQ and Microsoft Copilot (Microsoft 365).",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"products\": [\"Work IQ\", \"Microsoft Copilot (Microsoft 365)\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 11,
       "where": "Scope",
       "type": "record",
       "claim": "US Government clouds are not listed in this roadmap record.",
@@ -130,32 +146,21 @@
       "fix": null
     },
     {
-      "n": 10,
-      "where": "What's changing: MCP definition",
+      "n": 12,
+      "where": "What's changing",
       "type": "behaviour",
-      "claim": "MCP means Model Context Protocol and is the protocol through which agents use the tools.",
+      "claim": "MCP means Model Context Protocol and is the protocol used for the Work IQ tool connection.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/work-iq/mcp/overview",
-      "quote": "The Work IQ MCP server exposes Microsoft 365 intelligence capabilities and connected enterprise sources to AI agents through the Model Context Protocol (MCP).",
-      "severity": "minor",
-      "fix": "Add https://learn.microsoft.com/microsoft-365/copilot/extensibility/work-iq/mcp/overview to sources for the MCP definition."
-    },
-    {
-      "n": 11,
-      "where": "controls[3].ui; controls[3].api; What's changing; Open questions",
-      "type": "absence",
-      "claim": "The planned trusted-platform, workload and operation policy configuration is not yet documented on the UI or API.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Work IQ MCP per app per platform workload operation restrictions policy API trusted platform. Read policy-governance-mcp, permissions and Agent 365 server management; none documents the planned trusted-platform policy configuration.",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/work-iq/gemini-enterprise",
+      "quote": "Work IQ connects Gemini Enterprise to Microsoft 365 context through a custom Model Context Protocol (MCP) connection.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 12,
-      "where": "What's changing: policy implementation",
+      "n": 13,
+      "where": "What's changing",
       "type": "behaviour",
-      "claim": "The policy layer uses Rego, the policy language of Open Policy Agent.",
+      "claim": "Work IQ's policy layer uses Rego, the policy language of Open Policy Agent.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/work-iq/mcp/policy-governance-mcp",
       "quote": "The policy layer uses Rego, the policy language from Open Policy Agent (OPA), to express authorization rules.",
@@ -163,21 +168,21 @@
       "fix": null
     },
     {
-      "n": 13,
+      "n": 14,
       "where": "What's changing; Risk assessment: Security & identity",
       "type": "behaviour",
-      "claim": "Policy adds request-time allow or deny decisions based on tenant policy rather than replacing OAuth permissions.",
+      "claim": "Policy adds request-time governance that can allow or deny specific MCP requests based on tenant policy.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/work-iq/mcp/policy-governance-mcp",
-      "quote": "For Work IQ MCP, policy governance doesn't replace Microsoft Entra authentication, OAuth permissions, or the signed-in user's existing Microsoft 365 permissions. It adds a request-time governance layer that can allow or deny specific MCP tool requests based on tenant policy.",
+      "quote": "It adds a request-time governance layer that can allow or deny specific MCP tool requests based on tenant policy.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 14,
-      "where": "summary; What's changing; Risk assessment; controls[0].note; rationale: risk",
-      "type": "behaviour",
-      "claim": "The initial Work IQ MCP policy control is tenant-level and lets tenant administrators turn policy on or off.",
+      "n": 15,
+      "where": "What's changing; Why it matters; controls[0].note; rationale: risk",
+      "type": "applicability",
+      "claim": "The initial policy control is tenant-level, with administrators turning Work IQ MCP policy on or off across the tenant.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/work-iq/mcp/policy-governance-mcp",
       "quote": "In the initial release, Work IQ MCP provides tenant-level policy control. In the Microsoft 365 admin center, tenant administrators can turn Work IQ MCP policy on or off for the tenant.",
@@ -185,21 +190,54 @@
       "fix": null
     },
     {
-      "n": 15,
+      "n": 16,
       "where": "What's changing; controls[3].note",
-      "type": "behaviour",
-      "claim": "Per-user, per-app, per-agent and scenario-specific policy templates are not part of the initial policy control surface.",
+      "type": "applicability",
+      "claim": "Per-user policy templates are not part of the initial policy control surface.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/work-iq/mcp/policy-governance-mcp",
-      "quote": "Tenant-level control applies across the tenant. Per-user, per-app, per-agent, or scenario-specific policy templates aren't part of the initial policy control surface.",
+      "quote": "Per-user, per-app, per-agent, or scenario-specific policy templates aren't part of the initial policy control surface.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 16,
+      "n": 17,
+      "where": "What's changing; Why it matters; controls[3].note",
+      "type": "applicability",
+      "claim": "Per-app policy templates are not part of the initial policy control surface.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/work-iq/mcp/policy-governance-mcp",
+      "quote": "Per-user, per-app, per-agent, or scenario-specific policy templates aren't part of the initial policy control surface.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 18,
+      "where": "What's changing; controls[3].note",
+      "type": "applicability",
+      "claim": "Per-agent policy templates are not part of the initial policy control surface.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/work-iq/mcp/policy-governance-mcp",
+      "quote": "Per-user, per-app, per-agent, or scenario-specific policy templates aren't part of the initial policy control surface.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 19,
+      "where": "What's changing; Why it matters; controls[3].note",
+      "type": "applicability",
+      "claim": "Scenario-specific policy templates are not part of the initial policy control surface.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/work-iq/mcp/policy-governance-mcp",
+      "quote": "Per-user, per-app, per-agent, or scenario-specific policy templates aren't part of the initial policy control surface.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 20,
       "where": "What's changing; Open questions",
       "type": "behaviour",
-      "claim": "The policy page says more granular controls and templates might be added later based on customer requests, feedback and usage.",
+      "claim": "Microsoft says more granular controls and policy templates might be added later based on customer requests, feedback and usage.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/work-iq/mcp/policy-governance-mcp",
       "quote": "More granular controls and policy templates might be added later based on customer requests, feedback, and usage.",
@@ -207,42 +245,53 @@
       "fix": null
     },
     {
-      "n": 17,
-      "where": "What's changing; Open questions: roadmap relationship",
+      "n": 21,
+      "where": "What's changing; Open questions",
       "type": "absence",
-      "claim": "Microsoft has not explicitly linked this roadmap item to the future controls described by the policy page.",
+      "claim": "Microsoft has not explicitly identified this roadmap item as the later addition mentioned on the policy page.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Work IQ granular MCP policies trusted platforms workloads supported operations default January 2027; \"Work IQ\" \"granular policies\" licensing default. Read roadmap record and policy-governance-mcp; neither explicitly identifies the other's planned addition.",
+      "quote": "Searched: Work IQ MCP granular policies default policy API platform workload operation licensing; Work IQ MCP trusted platforms workload policy configuration. Read the roadmap record and Policy governance for Work IQ MCP; neither explicitly links that future addition to this item.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 18,
+      "n": 22,
+      "where": "controls[3].ui; controls[3].api; What's changing",
+      "type": "absence",
+      "claim": "The planned per-platform, per-workload and per-operation granular policy control has no documented UI or API yet.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Work IQ MCP trusted platforms workload policy configuration; Work IQ MCP granular Graph policy API platform workload. Read Policy governance for Work IQ MCP, copilotPolicySetting and Package Management API overview; no interface for the planned control was found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 23,
+      "where": "front matter: defaultState; summary; Why it matters; rationale: risk",
+      "type": "default",
+      "claim": "The planned granular policies' default and any automatic change on arrival are not stated.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Work IQ granular policies default; Work IQ granular policies default trusted platforms pricing. Read the roadmap, Policy governance for Work IQ MCP and Work IQ overview; none states the planned granular control's arrival default.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 24,
       "where": "What's changing; Risk assessment: Autonomy & actions",
       "type": "default",
-      "claim": "The Work IQ MCP policy page says mutation operations are not allowed by default.",
+      "claim": "Mutation operations are disallowed by default, including create, update, delete and actions that modify data such as sending email.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/work-iq/mcp/policy-governance-mcp",
-      "quote": "By default, mutation operations aren't allowed for safety.",
-      "severity": "minor",
-      "fix": "After the mutation-default sentence, add: 'The Copilot Studio Microsoft Copilot experience page instead says write operations are on by default, subject to organizational permissions and policies.' Cite https://learn.microsoft.com/microsoft-copilot-studio/agents-experience/add-work-iq, which states 'Write operations are on by default. Your organization's permissions and policies still apply.' Keep the existing attribution to the MCP policy page rather than treating the two experiences as interchangeable."
-    },
-    {
-      "n": 19,
-      "where": "What's changing: mutation definition; Risk assessment",
-      "type": "behaviour",
-      "claim": "Mutation operations include create, update, delete and actions modifying data, including sending email.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/work-iq/mcp/policy-governance-mcp",
-      "quote": "This restriction includes create, update, delete, and action requests that modify data, such as sending email.",
+      "quote": "By default, mutation operations aren't allowed for safety. This restriction includes create, update, delete, and action requests that modify data, such as sending email.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 20,
-      "where": "What's changing; Governance controls: first paragraph",
-      "type": "applicability",
+      "n": 25,
+      "where": "What's changing; Governance controls",
+      "type": "behaviour",
       "claim": "Administrators can enable supported mutation scenarios through tenant policy in the Microsoft 365 admin center.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/work-iq/mcp/policy-governance-mcp",
@@ -251,32 +300,32 @@
       "fix": null
     },
     {
-      "n": 21,
+      "n": 26,
       "where": "controls[0].ui; Governance guidance: Before rollout",
       "type": "admin-path",
-      "claim": "The Work IQ MCP tenant policy is reached in Microsoft 365 admin center through Agents > Tools > Work IQ MCP > Policy.",
+      "claim": "The Microsoft 365 admin center route is Agents > Tools > Work IQ MCP > Policy, with the Policy tab shown when available.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/work-iq/mcp/policy-governance-mcp",
-      "quote": "In the left navigation, select Agents > Tools. ... In the tools registry, select Work IQ MCP. ... select the Policy tab when it's available. ... Review the current policy state, then turn policy on or off for the tenant as needed.",
-      "severity": "minor",
-      "fix": "Keep the path, which correctly reaches the Policy tab, and append to controls[0].note: 'On the Policy tab, review the current policy state and turn policy on or off for the tenant.' This supplies the remaining documented action without inventing a setting label."
-    },
-    {
-      "n": 22,
-      "where": "controls[0].api; Governance controls; Open questions",
-      "type": "absence",
-      "claim": "No API for changing the Work IQ MCP tenant policy switch is documented as of December 2026.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Work IQ MCP policy settings Microsoft Graph API PowerShell tenant policy enable disable; \"Work IQ\" \"policy\" \"Graph\" \"settings\" API. Read policy-governance-mcp, copilotPolicySetting and package API overview; no Work IQ MCP switch operation or setting ID.",
+      "quote": "In the left navigation, select Agents > Tools. In the tools registry, select Work IQ MCP. On the Work IQ MCP details pane, select the Policy tab when it's available.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 23,
-      "where": "controls[0].note; Risk assessment; Governance guidance: At rollout",
+      "n": 27,
+      "where": "controls[0].api; Governance controls; Open questions",
+      "type": "absence",
+      "claim": "No API for the current Work IQ MCP tenant policy switch is documented at the time of writing.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Work IQ MCP policy settings Microsoft Graph API enable disable; Work IQ MCP granular Graph policy API platform workload. Read Policy governance for Work IQ MCP, copilotPolicySetting and Package Management API overview; no operation for this switch was found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 28,
+      "where": "controls[0].note; Risk assessment: Change & support; Governance guidance: At rollout",
       "type": "behaviour",
-      "claim": "A saved Work IQ MCP policy change can take up to 24 hours to apply across the tenant.",
+      "claim": "A saved policy change can take up to 24 hours to apply across the tenant.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/work-iq/mcp/policy-governance-mcp",
       "quote": "After you save the setting, it can take up to 24 hours for the policy change to apply across your tenant.",
@@ -284,10 +333,10 @@
       "fix": null
     },
     {
-      "n": 24,
-      "where": "Scope: policy management permissions",
+      "n": 29,
+      "where": "Scope",
       "type": "role",
-      "claim": "Policy configuration requires an account permitted to manage tenant-level Work IQ or Copilot settings.",
+      "claim": "The policy administrator needs permission to manage tenant-level Work IQ or Copilot settings.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/work-iq/mcp/policy-governance-mcp",
       "quote": "Sign in with an account that has permission to manage tenant-level Work IQ or Copilot settings.",
@@ -295,10 +344,10 @@
       "fix": null
     },
     {
-      "n": 25,
-      "where": "Scope: missing policy settings",
+      "n": 30,
+      "where": "Scope",
       "type": "behaviour",
-      "claim": "Learn tells administrators with missing policy settings to check tenant Work IQ MCP access and account permissions.",
+      "claim": "If policy settings are missing, Learn says to check tenant access to Work IQ MCP and the administrator's permissions.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/work-iq/mcp/policy-governance-mcp",
       "quote": "If you don't see the Work IQ MCP policy settings, check that your tenant has access to Work IQ MCP and that your admin account has the required permissions.",
@@ -306,65 +355,10 @@
       "fix": null
     },
     {
-      "n": 26,
-      "where": "Why it matters: first sentence",
-      "type": "absence",
-      "claim": "Every documented lever over Work IQ MCP is coarse and consists of the tenant policy switch, server block and client assignment.",
-      "status": "contradicted",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/work-iq/sharepoint-iq",
-      "quote": "Your agent or application needs either WorkIQ.Read or WorkIQ.Act in its access token to access the SharePoint Tools. Request the scope that matches your scenario. ... A read-only token doesn't expose paths for actions that change data.",
-      "severity": "blocker",
-      "fix": "Replace the first sentence of Why it matters with: 'The tenant-level policy switch, Tools registry server block and Entra client-app assignment are three documented controls over Work IQ MCP.' Removing 'Every' and the exhaustive framing avoids denying the documented read/read-write permission distinction."
-    },
-    {
-      "n": 27,
-      "where": "Why it matters: second sentence",
-      "type": "absence",
-      "claim": "There is no documented Work IQ setting to keep one platform read-only while another has write access such as sending mail.",
-      "status": "contradicted",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/work-iq/permissions",
-      "quote": "WorkIQ.Read ... Allows the app to use WorkIQ to read Microsoft 365 data that the signed-in user can access. ... WorkIQ.Act ... Allows the app to use WorkIQ to read and make changes to Microsoft 365 data that the signed-in user can access.",
-      "severity": "blocker",
-      "fix": "Replace the second sentence of Why it matters with: 'The initial tenant policy control surface does not include per-app or scenario-specific policy templates.' This is the narrower gap stated at https://learn.microsoft.com/microsoft-365/copilot/extensibility/work-iq/mcp/policy-governance-mcp and does not deny the separate read and read/write OAuth permissions."
-    },
-    {
-      "n": 28,
-      "where": "front matter: defaultState; Why it matters; Open questions; rationale: risk",
-      "type": "absence",
-      "claim": "The default enforcement state of the planned granular policies is not stated.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Work IQ granular MCP policies trusted platforms workloads supported operations default January 2027; \"Work IQ\" \"granular policies\" licensing default. Read roadmap and policy-governance-mcp; defaults there concern existing mutation policy, not the planned granular controls.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 29,
-      "where": "summary; Why it matters: second paragraph",
-      "type": "absence",
-      "claim": "No source states that the planned granular controls automatically change existing behavior on arrival.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Work IQ granular MCP policies trusted platforms workloads supported operations default January 2027; \"Work IQ\" \"granular policies\" licensing default. Read roadmap and policy-governance-mcp; neither describes an automatic transition for the planned policies.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 30,
-      "where": "Risk assessment: Data exposure; rationale: risk",
-      "type": "behaviour",
-      "claim": "Work IQ MCP tools access mail, calendar, files, people, chat and sites and can act on that data.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/work-iq/",
-      "quote": "provide direct access to Microsoft 365 data (mail, calendar, files, people, chat, and sites) and the ability to act on that data.",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 31,
-      "where": "Risk assessment: Data exposure; Governance controls: final sentence",
+      "where": "Risk assessment: Data exposure; Governance controls",
       "type": "applicability",
-      "claim": "Policy cannot grant access beyond the signed-in user's Microsoft 365 permissions, which are still checked on allowed requests.",
+      "claim": "Policy does not widen the user's Microsoft 365 permissions, which are still checked on every allowed request.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/work-iq/mcp/policy-governance-mcp",
       "quote": "If policy allows an MCP tool request, the underlying resource access is still checked against the signed-in user's Microsoft 365 permissions. The request fails if the user doesn't have access to the requested resource.",
@@ -373,6 +367,17 @@
     },
     {
       "n": 32,
+      "where": "Risk assessment: Data exposure; rationale: risk",
+      "type": "behaviour",
+      "claim": "Work IQ MCP tools provide direct access to mail, calendar, files, people, chat and sites and can act on that data.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/work-iq/",
+      "quote": "10 generic tools that provide direct access to Microsoft 365 data (mail, calendar, files, people, chat, and sites) and the ability to act on that data.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 33,
       "where": "Risk assessment: Data exposure",
       "type": "default",
       "claim": "Connector access through Work IQ is enabled by default.",
@@ -383,7 +388,7 @@
       "fix": null
     },
     {
-      "n": 33,
+      "n": 34,
       "where": "Risk assessment: Data exposure",
       "type": "applicability",
       "claim": "Administrators can enable or disable connector participation in Work IQ paths through tenant-level policies.",
@@ -394,10 +399,21 @@
       "fix": null
     },
     {
-      "n": 34,
+      "n": 35,
       "where": "Risk assessment: Security & identity",
       "type": "behaviour",
-      "claim": "The delegated WorkIQAgent.Ask permission includes read and write access and is not read-only.",
+      "claim": "WorkIQAgent.Ask is a delegated permission.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/work-iq/gemini-enterprise",
+      "quote": "Select Delegated permissions > WorkIQAgent.Ask, and then select Add permissions.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 36,
+      "where": "Risk assessment: Security & identity",
+      "type": "behaviour",
+      "claim": "WorkIQAgent.Ask includes read and write access and is not read-only.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/work-iq/gemini-enterprise",
       "quote": "WorkIQAgent.Ask includes read and write access to Microsoft 365 resources accessible to Work IQ agents and the signed-in user. It isn't read-only.",
@@ -405,10 +421,10 @@
       "fix": null
     },
     {
-      "n": 35,
+      "n": 37,
       "where": "Risk assessment: Security & identity",
       "type": "behaviour",
-      "claim": "A prompt asking an AI client not to change data does not restrict its OAuth grant.",
+      "claim": "A prompt asking the client not to make changes does not restrict its OAuth grant.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/work-iq/gemini-enterprise",
       "quote": "A Gemini Enterprise review card or a prompt asking not to make changes doesn't restrict the OAuth grant.",
@@ -416,29 +432,29 @@
       "fix": null
     },
     {
-      "n": 36,
+      "n": 38,
       "where": "Risk assessment: Security & identity; Open questions",
       "type": "absence",
-      "claim": "How the planned policies identify a trusted platform is not described.",
+      "claim": "Microsoft has not described how the planned policies will identify a trusted platform.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: \"Work IQ\" \"trusted platform\" \"policy\"; Work IQ MCP per app per platform workload operation restrictions policy API trusted platform. Read roadmap, policy-governance-mcp and permissions; no trusted-platform identification contract.",
+      "quote": "Searched: Work IQ MCP trusted platforms workload policy configuration; Work IQ MCP granular Graph policy API platform workload. Read the roadmap and Policy governance for Work IQ MCP; neither defines trusted-platform identification.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 37,
-      "where": "controls[2].ui; Risk assessment: Security & identity",
+      "n": 39,
+      "where": "controls[2].ui; Risk assessment: Security & identity; Governance guidance: Before rollout",
       "type": "admin-path",
-      "claim": "Client application assignment is configured in Microsoft Entra admin center at Entra ID > Enterprise apps > application > Properties > Assignment required?.",
+      "claim": "Client assignment is configured in Microsoft Entra admin center at Entra ID > Enterprise apps > application > Properties > Assignment required?.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/work-iq/gemini-enterprise",
-      "quote": "Open Entra ID > Enterprise apps and find the client application by its client ID. ... Under Properties, set Assignment required? to Yes and save.",
+      "quote": "Open Entra ID > Enterprise apps and find the client application by its client ID. Under Properties, set Assignment required? to Yes and save. Under Users and groups, assign approved test users or groups.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 38,
+      "n": 40,
       "where": "controls[2].api; controls[2].note",
       "type": "command",
       "claim": "PATCH /v1.0/servicePrincipals/{id} sets the client assignment requirement using appRoleAssignmentRequired.",
@@ -449,19 +465,19 @@
       "fix": null
     },
     {
-      "n": 39,
-      "where": "Governance guidance: Before rollout; Risk assessment: Security & identity",
+      "n": 41,
+      "where": "controls[2].governs; controls[2].scope; controls[2].note; Governance controls",
       "type": "applicability",
-      "claim": "Requiring assignment and assigning approved users or groups restricts sign-in through the selected Work IQ client app.",
+      "claim": "The assignment requirement governs users or groups of the particular client application, rather than individual Work IQ operations or workloads.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/work-iq/gemini-enterprise",
-      "quote": "Under Properties, set Assignment required? to Yes and save. ... Under Users and groups, assign approved test users or groups.",
+      "source": "https://learn.microsoft.com/graph/api/serviceprincipal-update?view=graph-rest-1.0",
+      "quote": "appRoleAssignmentRequired | Boolean | Specifies whether an appRoleAssignment to a user or group is required before Microsoft Entra ID will issue a user or access token to the application.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 40,
-      "where": "Governance controls: final paragraph",
+      "n": 42,
+      "where": "Governance controls",
       "type": "licensing",
       "claim": "Group assignment can require extra licensing.",
       "status": "supported",
@@ -471,18 +487,18 @@
       "fix": null
     },
     {
-      "n": 41,
+      "n": 43,
       "where": "Risk assessment: Change & support; rationale: impact",
       "type": "behaviour",
-      "claim": "Tenant policy can deny requests even when authentication and the required OAuth grant are present.",
+      "claim": "Tenant policy can deny requests even when authentication and OAuth permissions are in place.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/work-iq/mcp/policy-governance-mcp",
-      "quote": "an MCP request can fail because of tenant policy even when the user is authenticated and the app has the required OAuth permission.",
+      "quote": "An MCP request can fail because of tenant policy even when the user is authenticated and the app has the required OAuth permission.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 42,
+      "n": 44,
       "where": "Risk assessment: Change & support; Governance guidance: At rollout",
       "type": "behaviour",
       "claim": "Learn tells developers to treat policy-denied responses as governance decisions.",
@@ -493,32 +509,43 @@
       "fix": null
     },
     {
-      "n": 43,
+      "n": 45,
       "where": "controls[1].ui",
       "type": "admin-path",
-      "claim": "An MCP server can be blocked in Microsoft 365 admin center through Agents > Tools > Registry > MCP server > Block.",
+      "claim": "A server is blocked in Microsoft 365 admin center through Agents > Tools > Registry > MCP server > Block.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-agent-365/admin/manage-plugins-skills-mcp-servers",
-      "quote": "Select Agents > Tools, and then select the Registry tab. ... Select an MCP server from the list to open its overview pane. ... Select Block to restrict the server across your organization",
+      "quote": "Select Agents > Tools, and then select the Registry tab. Select an MCP server from the list to open its overview pane. Select Block to restrict the server across your organization",
       "severity": null,
       "fix": null
     },
     {
-      "n": 44,
-      "where": "controls[1].note; Governance controls: second paragraph",
-      "type": "behaviour",
-      "claim": "Blocking an MCP server disables all tools exposed by that server.",
+      "n": 46,
+      "where": "controls[1].api; controls[1].note",
+      "type": "command",
+      "claim": "POST /beta/copilot/admin/catalog/packages/{id}/block blocks a package to prevent its usage.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-agent-365/admin/manage-plugins-skills-mcp-servers",
-      "quote": "Blocking an MCP server disables all the tools it exposes.",
-      "severity": null,
-      "fix": null
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/package/copilotpackage-block",
+      "quote": "APIs under the /beta version are subject to change. Use of these APIs in production applications is not supported.\nPOST https://graph.microsoft.com/beta/copilot/admin/catalog/packages/{id}/block",
+      "severity": "minor",
+      "fix": "Append to controls[1].note and the corresponding rendered row: 'The block API is beta, subject to change, and not supported for production applications.' The cited block reference states this qualification."
     },
     {
-      "n": 45,
-      "where": "controls[1].governs; controls[1].note; Risk assessment; Governance guidance",
+      "n": 47,
+      "where": "controls[1].note; Governance controls",
       "type": "applicability",
-      "claim": "Blocking Work IQ MCP governs Agent 365 and admin center pathways but does not automatically disable its underlying API outside those pathways.",
+      "claim": "Blocking the MCP server disables every tool it exposes.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-agent-365/admin/manage-plugins-skills-mcp-servers",
+      "quote": "Blocking an MCP server disables all the tools it exposes. This action targets the server component, rather than a whole plugin package.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 48,
+      "where": "controls[1].governs; controls[1].note; Risk assessment: Change & support; Governance guidance",
+      "type": "applicability",
+      "claim": "Blocking Work IQ MCP stops use through governed Agent 365 and admin center pathways but does not automatically disable its underlying API outside those pathways.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-agent-365/admin/manage-plugins-skills-mcp-servers",
       "quote": "Blocking an MCP server (including WorkIQ MCP) blocks usage through governed Agent 365 and Microsoft 365 admin center (MAC) pathways. It doesn’t automatically disable the underlying API or service endpoint outside that governed path unless separately controlled by service and API policy.",
@@ -526,21 +553,10 @@
       "fix": null
     },
     {
-      "n": 46,
-      "where": "controls[1].api",
-      "type": "command",
-      "claim": "POST /beta/copilot/admin/catalog/packages/{id}/block blocks a package to prevent its use.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/package/copilotpackage-block",
-      "quote": "Block a Copilot package to prevent its usage. ... POST https://graph.microsoft.com/beta/copilot/admin/catalog/packages/{id}/block",
-      "severity": "minor",
-      "fix": "Append to controls[1].note: 'The Package Management block API is beta; Microsoft does not support beta APIs in production applications.' The cited reference explicitly states this limitation."
-    },
-    {
-      "n": 47,
+      "n": 49,
       "where": "controls[1].note; Cost and licensing",
       "type": "licensing",
-      "claim": "Access to the Package Management API requires a Microsoft Agent 365 licence.",
+      "claim": "Using the Package Management API to block the server requires a Microsoft Agent 365 licence.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/package/copilotpackage-block",
       "quote": "Access to the Package Management API requires a Microsoft Agent 365 license.",
@@ -548,10 +564,10 @@
       "fix": null
     },
     {
-      "n": 48,
+      "n": 50,
       "where": "controls[1].note",
       "type": "role",
-      "claim": "The package block API requires CopilotPackages.ReadWrite.All.",
+      "claim": "The block API requires CopilotPackages.ReadWrite.All.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/package/copilotpackage-block",
       "quote": "Delegated (work or school account) | CopilotPackages.ReadWrite.All | Not available.",
@@ -559,7 +575,18 @@
       "fix": null
     },
     {
-      "n": 49,
+      "n": 51,
+      "where": "front matter: licensing.model; Cost and licensing; rationale: cost",
+      "type": "licensing",
+      "claim": "Work IQ API uses consumption-based billing, supporting the consumption licensing model.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/work-iq/",
+      "quote": "Work IQ API access is independent of Microsoft 365 Copilot licensing and available through usage-based billing.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 52,
       "where": "front matter: licensing.notes; Cost and licensing",
       "type": "licensing",
       "claim": "Work IQ API access is independent of Microsoft 365 Copilot licensing.",
@@ -570,21 +597,10 @@
       "fix": null
     },
     {
-      "n": 50,
-      "where": "front matter: licensing.model; licensing.notes; Cost and licensing; rationale: cost",
+      "n": 53,
+      "where": "Cost and licensing",
       "type": "licensing",
-      "claim": "The surrounding Work IQ API uses a consumption model billed in Copilot Credits.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/work-iq/",
-      "quote": "Work IQ API access is independent of Microsoft 365 Copilot licensing and available through usage-based billing. ... Work IQ API usage consumes Copilot Credits shared with other eligible services.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 51,
-      "where": "Cost and licensing: first paragraph",
-      "type": "licensing",
-      "claim": "Microsoft 365 Copilot licensed users get Work IQ in Microsoft 365 Copilot experiences and agents.",
+      "claim": "Microsoft 365 Copilot licensed users get Work IQ in all Microsoft 365 Copilot experiences and agents.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/work-iq/",
       "quote": "For Microsoft 365 Copilot licensed users, Work IQ is available in all Microsoft 365 Copilot experiences and agents.",
@@ -592,8 +608,19 @@
       "fix": null
     },
     {
-      "n": 52,
-      "where": "Cost and licensing: first paragraph",
+      "n": 54,
+      "where": "Cost and licensing",
+      "type": "licensing",
+      "claim": "Work IQ remains subject to usage-based billing for custom and third-party agents used by Microsoft 365 Copilot licensed users.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/work-iq/",
+      "quote": "For Microsoft 365 Copilot licensed users, Work IQ is available in all Microsoft 365 Copilot experiences and agents. It is subject to usage-based billing for custom and third-party agents.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 55,
+      "where": "Cost and licensing",
       "type": "licensing",
       "claim": "Users without a Microsoft 365 Copilot licence are billed based on usage.",
       "status": "supported",
@@ -603,8 +630,8 @@
       "fix": null
     },
     {
-      "n": 53,
-      "where": "front matter: licensing.notes; Cost and licensing",
+      "n": 56,
+      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
       "type": "cost",
       "claim": "Work IQ API usage consumes Copilot Credits shared with other eligible services.",
       "status": "supported",
@@ -614,8 +641,8 @@
       "fix": null
     },
     {
-      "n": 54,
-      "where": "Cost and licensing: second paragraph",
+      "n": 57,
+      "where": "Cost and licensing",
       "type": "cost",
       "claim": "Work IQ API usage is billed in Copilot Credits through the Microsoft 365 admin center.",
       "status": "supported",
@@ -625,10 +652,10 @@
       "fix": null
     },
     {
-      "n": 55,
-      "where": "Cost and licensing: second paragraph",
+      "n": 58,
+      "where": "Cost and licensing",
       "type": "applicability",
-      "claim": "The Gemini setup uses an identity-based spending policy covering Work IQ API for custom apps and agents.",
+      "claim": "The Gemini setup uses an identity-based spending policy covering the Work IQ API for custom apps and agents service.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/work-iq/gemini-enterprise",
       "quote": "After configuring usage-based billing, create or update an identity-based spending policy covering the approved users and the Work IQ API for custom apps and agents service.",
@@ -636,43 +663,76 @@
       "fix": null
     },
     {
-      "n": 56,
+      "n": 59,
       "where": "front matter: licensing.notes; Cost and licensing",
       "type": "absence",
-      "claim": "A separate licence for the planned granular policies is not published.",
+      "claim": "No separate licence for the planned granular policies has been published.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Work IQ granular MCP policies licensing price Copilot Credits rate; \"Work IQ\" \"granular policies\" licensing default. Read Work IQ overview, API overview licensing excerpt, Gemini billing and policy-governance-mcp; none names a separate granular-policy licence.",
+      "quote": "Searched: Work IQ granular MCP policies licensing price Copilot Credits. Read Work IQ overview, Policy governance for Work IQ MCP and licensing search results from Work IQ API overview and Plan licensing and cost; no separate granular-policy licence was found.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 57,
+      "n": 60,
       "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
       "type": "absence",
-      "claim": "Microsoft has not published a separate price or charge for the planned policies themselves.",
+      "claim": "No separate price or charge for the planned granular policies themselves is published.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Work IQ granular MCP policies licensing price Copilot Credits rate; \"Work IQ\" \"granular policies\" licensing default. Read overview Access and pricing, Gemini billing, policy governance and Plan licensing and cost search excerpt; no separate policy price.",
+      "quote": "Searched: Work IQ granular MCP policies licensing price Copilot Credits; Work IQ granular policies default trusted platforms pricing. Read Work IQ overview, Policy governance for Work IQ MCP and Plan licensing and cost search excerpts; no separate policy price was found.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 58,
-      "where": "Cost and licensing: final paragraph",
+      "n": 61,
+      "where": "Cost and licensing",
       "type": "absence",
-      "claim": "A Copilot Credits rate specifically for the planned granular policies is not published.",
+      "claim": "No Copilot Credits rate specific to the planned granular policies is published.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Work IQ granular MCP policies licensing price Copilot Credits rate; \"Work IQ\" \"granular policies\" licensing default. Read Work IQ overview, API overview licensing excerpt, Gemini billing and pricing search results; none states a granular-policy credit rate.",
+      "quote": "Searched: Work IQ granular MCP policies licensing price Copilot Credits. Read Work IQ overview and Policy governance for Work IQ MCP, and Plan licensing and cost and Work IQ API overview search excerpts; no rate for administering the planned granular policies was found.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 59,
-      "where": "Governance controls: tool-level controls",
+      "n": 62,
+      "where": "Scope",
+      "type": "role",
+      "claim": "Approving MCP registration requests requires access to the Tools page.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-agent-365/admin/manage-plugins-skills-mcp-servers",
+      "quote": "You must have access to the Tools page in the Microsoft 365 admin center to manage agent tools and review MCP server registration requests.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 63,
+      "where": "Scope",
+      "type": "role",
+      "claim": "Completing MCP request review and approval also requires the ability to grant tenant-wide consent.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-agent-365/admin/manage-plugins-skills-mcp-servers",
+      "quote": "To complete the review and approval process, you must meet two requirements: ... You must be able to grant tenant-wide consent.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 64,
+      "where": "Scope",
+      "type": "role",
+      "claim": "AI Administrator and Global Administrator meet both MCP approval requirements.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-agent-365/admin/manage-plugins-skills-mcp-servers",
+      "quote": "Two roles meet both requirements: AI Administrator. Global Administrator.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 65,
+      "where": "Governance controls",
       "type": "availability",
-      "claim": "Agent 365 tool-level granular control is rolling out and supports only specific registered MCP server types.",
+      "claim": "Agent 365 tool-level granular control is rolling out and supports only specific types of registered MCP servers.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-agent-365/admin/manage-plugins-skills-mcp-servers",
       "quote": "Tool-level granular control is rolling out to tenants and supports only specific types of MCP servers registered on Agent 365.",
@@ -680,21 +740,10 @@
       "fix": null
     },
     {
-      "n": 60,
-      "where": "Governance controls: tool-level controls",
-      "type": "absence",
-      "claim": "The Agent 365 management page does not explicitly identify Work IQ MCP as supporting individual-tool toggles.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Work IQ MCP Agent 365 Tools tab individual tools supported Work IQ. Read manage-plugins-skills-mcp-servers and tooling-servers-overview search excerpt; both qualify individual controls as for supported servers without explicitly naming the unified Work IQ MCP endpoint.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 61,
-      "where": "Governance controls: tool-level controls",
-      "type": "behaviour",
-      "claim": "Supported MCP servers expose individual Enabled or Disabled tool toggles on their Tools tab.",
+      "n": 66,
+      "where": "Governance controls",
+      "type": "admin-path",
+      "claim": "Supported MCP servers have a Tools tab containing Enabled or Disabled toggles for individual tools.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-agent-365/admin/manage-plugins-skills-mcp-servers",
       "quote": "Select the Tools tab. The list shows every tool the server exposes, along with its description and an Enabled or Disabled toggle.",
@@ -702,8 +751,19 @@
       "fix": null
     },
     {
-      "n": 62,
-      "where": "Governance controls: Package Management API",
+      "n": 67,
+      "where": "Governance controls",
+      "type": "absence",
+      "claim": "The Agent 365 management page does not identify whether Work IQ MCP supports its rolling-out individual-tool controls.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Work IQ MCP only policy control settings; Work IQ MCP granular Graph policy API platform workload. Read Manage plugins, skills, and MCP servers: WorkIQ is named for server blocking, but not identified among server types supporting individual-tool controls.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 68,
+      "where": "Governance controls",
       "type": "applicability",
       "claim": "A Package Management API package can represent an MCP server.",
       "status": "supported",
@@ -713,96 +773,30 @@
       "fix": null
     },
     {
-      "n": 63,
-      "where": "controls[2].scope; controls[2].note; Governance controls: final paragraph",
-      "type": "applicability",
-      "claim": "Entra assignment requirement is per client app, not a per-operation or per-workload policy.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/graph/api/serviceprincipal-update?view=graph-rest-1.0",
-      "quote": "appRoleAssignmentRequired | Boolean | Specifies whether an appRoleAssignment to a user or group is required before Microsoft Entra ID will issue a user or access token to the application. Not nullable.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 64,
-      "where": "Governance controls: Copilot policy settings API",
+      "n": 69,
+      "where": "Governance controls",
       "type": "behaviour",
-      "claim": "The Copilot policy settings API lists five supported setting IDs and none is Work IQ MCP.",
+      "claim": "The Copilot policy settings Graph reference lists five supported settings and Work IQ MCP is not one of them.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/resources/copilotpolicysetting",
-      "quote": "microsoft.copilot.copilotchatpinning; microsoft.copilot.blockaccesstoopenfiles; microsoft.copilot.imagegeneration; microsoft.copilot.allowwebsearch; microsoft.copilot.allowinadmincenters",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 65,
-      "where": "Scope: MCP registration approval roles",
-      "type": "role",
-      "claim": "AI Administrator meets the Tools access and tenant-wide consent requirements for approving MCP registrations.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-agent-365/admin/manage-plugins-skills-mcp-servers",
-      "quote": "Two roles meet both requirements: ... AI Administrator. ... Global Administrator.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 66,
-      "where": "Scope: MCP registration approval roles",
-      "type": "role",
-      "claim": "Global Administrator meets the Tools access and tenant-wide consent requirements for approving MCP registrations.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-agent-365/admin/manage-plugins-skills-mcp-servers",
-      "quote": "Two roles meet both requirements: ... AI Administrator. ... Global Administrator.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 67,
-      "where": "Scope: MCP registration approval requirements",
-      "type": "role",
-      "claim": "Approving MCP registration requests requires Tools page access and ability to grant tenant-wide consent.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-agent-365/admin/manage-plugins-skills-mcp-servers",
-      "quote": "You must have access to the Tools page in the Microsoft 365 admin center to manage agent tools and review MCP server registration requests. ... You must be able to grant tenant-wide consent.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 68,
-      "where": "Cost and licensing: first paragraph",
-      "type": "cost",
-      "claim": "Work IQ for Microsoft 365 Copilot licensed users remains subject to usage-based billing for custom and third-party agents.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/work-iq/",
-      "quote": "For Microsoft 365 Copilot licensed users, Work IQ is available in all Microsoft 365 Copilot experiences and agents. It is subject to usage-based billing for custom and third-party agents.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 69,
-      "where": "front matter: roadmapModified",
-      "type": "record",
-      "claim": "The roadmap record was modified on December 4, 2026 at 00:17:04.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"modified\": \"2026-12-04T00:17:04\"",
+      "quote": "Only these values are accepted as the {id} path parameter. ... Pin Microsoft 365 Copilot Chat; Block Copilot Access to Open Content; Control access to Designer Image Generation; Allow web search in Copilot; Control Admin Copilot availability in Microsoft 365 Admin Center",
       "severity": null,
       "fix": null
     },
     {
       "n": 70,
-      "where": "controls[0].note; Governance guidance: Before rollout",
-      "type": "availability",
-      "claim": "The documented route qualifies the Work IQ MCP Policy tab with 'when it's available'.",
+      "where": "summary; Governance controls; rationale: risk",
+      "type": "absence",
+      "claim": "The tenant-level switch is the only currently documented Work IQ MCP-specific policy configuration control, distinct from server blocking and client assignment.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/work-iq/mcp/policy-governance-mcp",
-      "quote": "On the Work IQ MCP details pane, select the Policy tab when it's available.",
+      "source": null,
+      "quote": "Searched: Work IQ MCP only policy control settings; Work IQ MCP policy settings Microsoft Graph API enable disable. Read Policy governance for Work IQ MCP, copilotPolicySetting, Gemini setup and the Agent 365 MCP management page; no additional MCP-specific policy interface was found.",
       "severity": null,
       "fix": null
     }
   ],
   "precheck": {
-    "at": "2026-12-04T04:15:09.458Z",
+    "at": "2026-12-04T06:08:43.161Z",
     "summary": {
       "links": 10,
       "unreachable": 0,
@@ -970,6 +964,12 @@
       "date": "2026-12-04",
       "status": "held",
       "version": 4,
+      "model": "gpt-6.1-sol"
+    },
+    {
+      "date": "2026-12-04",
+      "status": "held",
+      "version": 5,
       "model": "gpt-6.1-sol"
     }
   ]

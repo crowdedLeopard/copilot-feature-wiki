@@ -4,7 +4,7 @@ slug: "microsoft-edge-fix-an-issue-experience-in-edge-settings"
 roadmapId: 582586
 topic: "modern-work"
 products: ["Microsoft Edge"]
-summary: "Edge plans a Settings page where users signed in with a personal Microsoft account describe a problem and, with consent, let Edge use diagnostic and settings data to suggest fixes. The controlling policy is not yet documented."
+summary: "Edge plans a troubleshooting experience in Settings where users signed in with a personal Microsoft account describe a problem and, with consent, let Edge use diagnostic and settings data to suggest fixes. The controlling policy is not yet documented."
 status: "in-development"
 releasePhase: ["General Availability"]
 clouds: ["Worldwide (Standard Multi-Tenant)"]
@@ -40,6 +40,9 @@ sources:
   - title: "Configure Microsoft Edge policies to support enterprise privacy"
     url: "https://learn.microsoft.com/deployedge/microsoft-edge-enterprise-privacy-settings"
     kind: "learn"
+  - title: "Microsoft Edge for Business Recommended Configuration Settings"
+    url: "https://learn.microsoft.com/deployedge/microsoft-edge-for-business-config-recommendations"
+    kind: "learn"
 videos: []
 related: ["microsoft-edge-improved-website-compatibility-with-site-troubleshooting-controls","group-policy","microsoft-edge-choose-a-profile-at-startup","microsoft-edge-v-154-sign-in-to-edge-with-a-google-account"]
 controls:
@@ -68,19 +71,23 @@ changes:
     note: "New briefing: planned Fix an issue troubleshooting in Edge Settings, its undocumented policy, and the existing sign-in restriction policy."
   - date: "2026-12-04"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 0 of 38 statements contradicted, 3 unconfirmed; taken offline until corrected"
-version: 1
+  - date: "2026-12-04"
+    note: "Corrected three statements the check could not support: the summary now calls it a troubleshooting experience in Settings, and Why it matters keeps to the roadmap's description of the data used. Added the Edge for Business configuration page as a source."
+  - date: "2026-12-04"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 0 of 37 statements contradicted, 1 unconfirmed; taken offline until corrected"
+version: 2
 verification:
   status: "held"
   date: "2026-12-04"
-  version: 1
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 38
-  confirmed: 35
-  unconfirmed: 3
+  claims: 37
+  confirmed: 36
+  unconfirmed: 1
   contradicted: 0
-  attempts: 1
-  hash: "d940de40dc2d6d9ec815f42a89d04ce9"
+  attempts: 2
+  hash: "367f52babd2ea8d6e3569c387c3475b7"
 ---
 
 ## What's changing
@@ -93,7 +100,7 @@ The roadmap item is **In development**, with general availability targeted for *
 
 ## Why it matters
 
-The feature is aimed at personal Microsoft account sign-ins, which many organisations allow alongside the work profile on the same device. Its premise is that Edge reads browser diagnostic and settings information to explain a problem, and on an organisation device those settings include ones the organisation has set by policy. Microsoft has not described what information is used, where it is processed or whether it leaves the device, so a privacy or security team cannot yet assess it against the organisation's rules on diagnostic data.
+The feature is aimed at personal Microsoft account sign-ins. The roadmap says Edge can use relevant browser diagnostic and settings information to identify potential causes. Microsoft has not described what information is used, where it is processed or whether it leaves the device, so a privacy or security team cannot yet assess it against the organisation's rules on diagnostic data.
 
 Microsoft has not stated what happens on arrival if nobody acts. The roadmap makes use conditional on the user's consent, and names a policy to switch it off; until that policy appears in the reference with its values and Group Policy path, there is nothing to configure. The practical step now is to decide whether personal Microsoft account sign-in to Edge is allowed at all on managed devices, which is an existing, documented control.
 
@@ -176,9 +183,5 @@ impact: Low. The roadmap scopes it to enterprise users signed in to Edge with a 
 <!-- verifier-findings (2026-12-04, held; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, major] summary / behaviour: The planned experience is a Settings page. | Found: Searched: Microsoft Edge "Fix an issue" "policy" "settings"; Microsoft Edge "Fix an issue" Settings diagnostic consent default processing retention change settings. Opened Edge policy reference and Beta release notes; the roadmap says experience, not page. | Fix: Replace 'Edge plans a Settings page where' with 'Edge plans a troubleshooting experience in Settings where'.
-- [unsupported, major] Why it matters: first paragraph / behaviour: Many organisations allow personal Microsoft account sign-ins alongside the work profile on the same device. | Found: Searched: Microsoft Edge personal browser work profile many organizations allow personal Microsoft account sign in. Read Edge for Business and its FAQ; they establish support for separate windows, not how many organisations permit personal sign-ins. | Fix: Remove ', which many organisations allow alongside the work profile on the same device' from the first sentence of Why it matters.
-- [unsupported, major] Why it matters: first paragraph / behaviour: The browser settings information used by this experience includes settings the organisation has set by policy. | Found: Searched: Microsoft Edge "Fix an issue" diagnostic settings information organization policies. Read roadmap, Edge enterprise privacy, and searched User data and privacy in Microsoft Edge; none identifies organisation-enforced settings as this feature's input. | Fix: Replace 'Its premise is that Edge reads browser diagnostic and settings information to explain a problem, and on an organisation device those settings include ones the organisation has set by policy.' with 'The roadmap says Edge can use relevant browser diagnostic and settings information to identify potential causes.'
-These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Cost and licensing: Licence / licensing: The Edge for Business documentation names licence requirements for separate capabilities such as Global Secure Access, rather than for Fix an issue. | Found: Licenses are required for the Global Secure Access capabilities you use. | Fix: Add https://learn.microsoft.com/deployedge/microsoft-edge-for-business-config-recommendations to sources for the Global Secure Access licensing example. | Source: https://learn.microsoft.com/deployedge/microsoft-edge-for-business-config-recommendations
+- [unsupported, blocker] controls[0].scope; Governance controls table: User / applicability: PreventDataCollectionForResolvingBrowsingIssues is a user-scoped policy. | Found: Searched: PreventDataCollectionForResolvingBrowsingIssues registry Group Policy default; exact policy-name search in fetched Edge Policies and Learn results. No policy reference or supported targeting scope found; the roadmap names availability control, not its scope. | Fix: Set controls[0].scope to "other" and append "Policy scope is not yet documented." to its note. The roadmap's audience does not establish the policy's configuration scope.
 -->

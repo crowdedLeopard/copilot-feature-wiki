@@ -94,15 +94,17 @@ changes:
     note: "Corrected: default state now Not stated (the client collection policy is off by default in government clouds), BYOD analytics licensing and the MCA requirement, portal roles and the Administrative Unit limit; cost raised to medium."
   - date: "2026-11-27"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 74 statements not yet confirmed"
+  - date: "2026-12-04"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 79 statements not yet confirmed"
 version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-11-27"
+  date: "2026-12-04"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 74
-  confirmed: 74
+  claims: 79
+  confirmed: 79
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -200,9 +202,9 @@ cost: Medium. Portal access requires a qualifying licence, and BYOD room usage a
 impact: Medium. Users who join meetings from their own PC in BYOD rooms see the room-screen behaviour change; room and device admins gain an inventory and reports.
 -->
 
-<!-- verifier-findings (2026-11-27, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-04, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[0].note; Governance controls / behaviour: The PowerShell setting requires MicrosoftTeams module version 6.5.0 or later. | Found: First, ensure that your Microsoft Teams module is on version 6.5.0 or higher. | Fix: Keep the 6.5.0-or-later requirement, but add: 'The Bookable Desks page says 6.5.0 or higher; the BYOD rooms page says greater than 6.5.0, although its update instruction refers to versions older than 6.5.0.' Cite https://learn.microsoft.com/microsoftteams/rooms/bookable-desks and https://learn.microsoft.com/microsoftteams/rooms/bring-your-own-device. | Source: https://learn.microsoft.com/microsoftteams/rooms/bookable-desks
-- [supported, minor] controls[2].ui; Risk assessment: Security & identity / admin-path: Teams Rooms Pro Manager assignments are opened at Settings > Roles > Teams Rooms Pro Manager > Assignments > Add. | Found: Navigate to Settings > Roles and then select Teams Rooms Pro Manager. ... select the Assignments tab and then select Add. | Fix: Keep the path supported by the access page. Add to the row note: 'The RBAC page instead labels the button Add assignment.' Cite https://learn.microsoft.com/microsoftteams/rooms/rooms-pro-rbac#assign-a-role. | Source: https://learn.microsoft.com/microsoftteams/rooms/enrolling-mtrp-managed-service
+- [supported, minor] controls[0].note; Governance controls / behaviour: The PowerShell setting requires MicrosoftTeams module version 6.5.0 or later. | Found: First, ensure that your Microsoft Teams module is on version 6.5.0 or higher. | Fix: Keep the requirement but add to the note: 'The Bookable Desks page says 6.5.0 or higher; the BYOD rooms page says greater than 6.5.0, although its update instruction refers to versions older than 6.5.0.' Cite https://learn.microsoft.com/microsoftteams/rooms/bookable-desks and https://learn.microsoft.com/microsoftteams/rooms/bring-your-own-device. | Source: https://learn.microsoft.com/microsoftteams/rooms/bookable-desks
+- [supported, minor] controls[2].ui; Risk assessment: Security & identity / admin-path: The Pro Manager assignment path is Settings > Roles > Teams Rooms Pro Manager > Assignments > Add. | Found: Navigate to Settings > Roles and then select Teams Rooms Pro Manager. ... select the Assignments tab and then select Add. | Fix: Keep the access-page path and add to the row note: 'The RBAC page instead labels the button Add assignment.' Cite https://learn.microsoft.com/microsoftteams/rooms/rooms-pro-rbac#assign-a-role. | Source: https://learn.microsoft.com/microsoftteams/rooms/enrolling-mtrp-managed-service
 -->

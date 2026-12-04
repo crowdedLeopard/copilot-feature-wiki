@@ -1,0 +1,504 @@
+{
+  "slug": "outlook-calendar-support-for-copying-cutting-and-pasting-events-and-appointments",
+  "roadmapId": 483489,
+  "title": "Outlook: copy, cut and paste calendar events with keyboard shortcuts in new Outlook",
+  "status": "held",
+  "date": "2026-12-04",
+  "version": 1,
+  "model": "gpt-6.1-sol",
+  "engine": "copilot",
+  "attempts": 1,
+  "standard": "8d9ea11d6387",
+  "writerStandard": "09a7e0bf2292",
+  "verifierVerdict": "hold",
+  "notes": [],
+  "hold": {
+    "reason": "failed",
+    "since": "2026-12-04",
+    "reasons": [
+      "2 blocking findings (claims 23, 33)"
+    ]
+  },
+  "counts": {
+    "claims": 35,
+    "confirmed": 31,
+    "unconfirmed": 3,
+    "contradicted": 1,
+    "blocker": 2,
+    "major": 2,
+    "minor": 1
+  },
+  "summary": "Hold: the PowerShell reference says CalendarEnabled is functional only in on-premises Exchange, so the command cannot be presented as an unqualified Exchange Online control. The briefing also makes unsupported assurances about data access and mailbox boundaries, and overstates the completeness of its admin controls.",
+  "claims": [
+    {
+      "n": 1,
+      "where": "title; summary; What's changing; Scope; Governance guidance; rationale: impact",
+      "type": "record",
+      "claim": "New Outlook users can copy, cut and paste calendar meetings and appointments with Ctrl+C, Ctrl+X and Ctrl+V.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Customers can now copy, cut, and paste meetings and appointments on their calendar in the new Outlook using CTRL+C, CTRL+X, and CTRL+V keyboard shortcuts.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 2,
+      "where": "front matter: status; summary; What's changing; Scope; changes",
+      "type": "record",
+      "claim": "The roadmap status is Launched.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"status\": \"Launched\", \"statusKey\": \"launched\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 3,
+      "where": "front matter: targetDate; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap target is October CY2025.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"targetDate\": \"October CY2025\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 4,
+      "where": "front matter: releasePhase; What's changing; Scope",
+      "type": "record",
+      "claim": "The release phase is General Availability.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"releasePhase\": [\"General Availability\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 5,
+      "where": "front matter: clouds; What's changing; Scope",
+      "type": "record",
+      "claim": "Worldwide (Standard Multi-Tenant) is the only cloud listed in the roadmap record.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 6,
+      "where": "front matter: platforms; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap platform is Web.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"platforms\": [\"Web\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 7,
+      "where": "What's changing",
+      "type": "record",
+      "claim": "The roadmap description is tagged for new Outlook for Windows.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "#newoutlookforwindows",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 8,
+      "where": "front matter: previewDate",
+      "type": "record",
+      "claim": "The record gives no preview date.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"previewDate\": null",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 9,
+      "where": "What's changing",
+      "type": "record",
+      "claim": "The roadmap does not describe effects on attendees, invitations or recurring series.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Customers can now copy, cut, and paste meetings and appointments on their calendar in the new Outlook using CTRL+C, CTRL+X, and CTRL+V keyboard shortcuts. #newoutlookforwindows",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 10,
+      "where": "What's changing",
+      "type": "record",
+      "claim": "The roadmap does not describe pasting across calendars, including shared or delegated calendars.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Customers can now copy, cut, and paste meetings and appointments on their calendar in the new Outlook using CTRL+C, CTRL+X, and CTRL+V keyboard shortcuts. #newoutlookforwindows",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 11,
+      "where": "What's changing; front matter: confidence",
+      "type": "absence",
+      "claim": "Microsoft Learn has no feature documentation beyond the roadmap description.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: new Outlook calendar copy cut paste Ctrl+C Ctrl+X Ctrl+V attendees shared calendar admin policy licence. Opened cited Outlook policy, access and mapping pages; results supplied Q&A and surrounding-product documentation, not a feature article.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 12,
+      "where": "Why it matters; Risk assessment: Change & support; Open questions",
+      "type": "absence",
+      "claim": "Microsoft has not documented how these shortcuts handle attendees, meeting updates or recurring occurrences.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: new Outlook calendar cut paste meeting attendees recurring shared calendars clipboard data; \"new Outlook\" \"copy\" \"paste\" \"attendees\". Read returned excerpts and cited policy pages; none specified this feature's meeting-update or recurrence behaviour.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 13,
+      "where": "Risk assessment: Data exposure; Open questions",
+      "type": "absence",
+      "claim": "No source located describes this feature pasting into another person's, shared or delegated calendar.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: new Outlook calendar cut paste meeting attendees recurring shared calendars clipboard data. Read returned excerpts and cited Outlook policy pages; results concerned classic Outlook, Mac, calendar sharing or unrelated copying, not this feature's destinations.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 14,
+      "where": "controls[0]; summary; Governance controls; changes",
+      "type": "absence",
+      "claim": "No dedicated admin UI setting or PowerShell parameter is documented for enabling or disabling these calendar shortcuts.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Outlook calendar copy cut paste events appointments admin disable policy Set-OwaMailboxPolicy keyboard shortcuts. Opened policy creation/modification, mapping and Set-OwaMailboxPolicy; searched reference for copy, paste and clipboard. No per-feature switch found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 15,
+      "where": "front matter: defaultState; Why it matters; rationale: impact",
+      "type": "default",
+      "claim": "The capability is user-opt-in: users choose to use the shortcuts rather than an administrator enabling a dedicated feature setting.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Customers can now copy, cut, and paste meetings and appointments on their calendar in the new Outlook using CTRL+C, CTRL+X, and CTRL+V keyboard shortcuts.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 16,
+      "where": "Scope: Admin roles; summary; Why it matters",
+      "type": "absence",
+      "claim": "No administrator role or enabling procedure is documented for switching this individual feature on.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Outlook calendar copy cut paste events appointments admin disable policy Set-OwaMailboxPolicy keyboard shortcuts. Opened Outlook policy, access and mapping pages and searched Set-OwaMailboxPolicy; no feature-specific enabling procedure or role found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 17,
+      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
+      "type": "licensing",
+      "claim": "Using Outlook with a work or school mailbox requires the correct Microsoft 365 or Office 365 licence.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-on-the-web/enable-disable-employee-access-new-outlook",
+      "quote": "To use any version of Outlook with a work or school mailbox, you need the correct Microsoft 365 or Office 365 license.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 18,
+      "where": "front matter: licensing.model; Cost and licensing; rationale: cost",
+      "type": "licensing",
+      "claim": "The licensing model is included under Outlook's existing product-level licence requirement.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-on-the-web/enable-disable-employee-access-new-outlook",
+      "quote": "To use any version of Outlook with a work or school mailbox, you need the correct Microsoft 365 or Office 365 license.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 19,
+      "where": "front matter: licensing.notes; Cost and licensing",
+      "type": "absence",
+      "claim": "Microsoft publishes no separate licence for this shortcut feature.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Outlook calendar copy cut paste events appointments licensing meter price charge. Opened Enable or disable user access to Outlook for Windows; it gives the general Outlook licence requirement, and no search result specified a separate feature licence.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 20,
+      "where": "Cost and licensing",
+      "type": "absence",
+      "claim": "Microsoft publishes no meter for this shortcut feature.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Outlook calendar copy cut paste events appointments licensing meter price charge. Read returned excerpts and Outlook access/licensing page; no feature-specific meter was documented.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 21,
+      "where": "Cost and licensing",
+      "type": "absence",
+      "claim": "Microsoft publishes no separate charge for this shortcut feature.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Outlook calendar copy cut paste events appointments licensing meter price charge. Read returned excerpts and Outlook access/licensing page; no feature-specific charge was documented.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 22,
+      "where": "controls[1].ui",
+      "type": "admin-path",
+      "claim": "The Exchange admin center route is Roles > Outlook web app policies > policy > Features > Manage features > Time management > Calendar.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-on-the-web/configure-outlook-web-app-mailbox-policy-properties",
+      "quote": "In the EAC, go to Roles > Outlook web app policies. ... Features: Select Manage features. ... Time management",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 23,
+      "where": "controls[1].api",
+      "type": "command",
+      "claim": "Set-OwaMailboxPolicy -Identity <PolicyIdentity> -CalendarEnabled $false disables the calendar in Exchange Online and new Outlook.",
+      "status": "contradicted",
+      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/set-owamailboxpolicy",
+      "quote": "### -CalendarEnabled\nThis parameter is functional only in on-premises Exchange.",
+      "severity": "blocker",
+      "fix": "Remove this API call rather than present it as a working Exchange Online control. State: 'The Exchange Online policy article demonstrates CalendarEnabled, but its PowerShell reference says the parameter is functional only in on-premises Exchange; its Exchange Online effect is not established.' Cite https://learn.microsoft.com/powershell/module/exchangepowershell/set-owamailboxpolicy."
+    },
+    {
+      "n": 24,
+      "where": "controls[1].note; Risk assessment: Change & support; Governance controls",
+      "type": "applicability",
+      "claim": "The documented Calendar mailbox-policy setting controls the entire calendar in Outlook on the web and new Outlook, not just these shortcuts.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-on-the-web/create-outlook-web-app-mailbox-policy",
+      "quote": "Calendar: If set to Enabled, users can use the Calendar in Outlook on the web and the new Outlook for Windows.",
+      "severity": "minor",
+      "fix": "Qualify the whole-calendar control description: 'The Exchange Online policy article lists a Calendar setting for Outlook on the web and new Outlook, but the CalendarEnabled PowerShell reference says that parameter is functional only in on-premises Exchange.' Cite https://learn.microsoft.com/powershell/module/exchangepowershell/set-owamailboxpolicy alongside the policy article."
+    },
+    {
+      "n": 25,
+      "where": "controls[1].governs; controls[1].scope; controls[1].note",
+      "type": "applicability",
+      "claim": "Mailbox policies apply settings to the mailboxes assigned to them and can cover groups of users.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-on-the-web/outlook-on-the-web",
+      "quote": "A mailbox can only have one Outlook on the web mailbox policy applied to it. You can create different policies for different types of users in your Exchange Online organization.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 26,
+      "where": "controls[1].note; Governance controls",
+      "type": "behaviour",
+      "claim": "Changes to Outlook on the web mailbox policies might take up to 60 minutes to take effect.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/set-owamailboxpolicy",
+      "quote": "Changes to Outlook on the web mailbox policies might take up to 60 minutes to take effect.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 27,
+      "where": "Governance controls",
+      "type": "applicability",
+      "claim": "Microsoft states that all mailbox policies set for Outlook on the web also affect new Outlook for Windows.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-on-the-web/outlook-on-the-web",
+      "quote": "All mailbox policies set for Outlook on the web will also affect new Outlook for Windows.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 28,
+      "where": "Scope: Admin roles; Governance controls",
+      "type": "role",
+      "claim": "The policy article directs administrators to the Outlook on the web mailbox policies entry of Feature permissions in Exchange Online.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-on-the-web/configure-outlook-web-app-mailbox-policy-properties",
+      "quote": "For information on the permissions you need, see the \"Outlook on the web mailbox policies\" entry in the Feature permissions in Exchange Online article.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 29,
+      "where": "Why it matters",
+      "type": "behaviour",
+      "claim": "The feature reads no new data.",
+      "status": "unsupported",
+      "source": null,
+      "quote": "Searched: \"new Outlook\" \"copy\" \"calendar\" \"data\" \"clipboard\". Read roadmap, cited Outlook policy pages and returned excerpts; none describes the data read by this shortcut implementation.",
+      "severity": "major",
+      "fix": "Remove 'It reads no new data'; the roadmap describes the shortcuts but not their data-access implementation."
+    },
+    {
+      "n": 30,
+      "where": "Why it matters; Risk assessment: Data exposure; rationale: risk",
+      "type": "behaviour",
+      "claim": "Copying and moving calendar items opens no new route for data to leave the user's mailbox.",
+      "status": "unsupported",
+      "source": null,
+      "quote": "Searched: \"new Outlook\" \"copy\" \"calendar\" \"data\" \"clipboard\"; new Outlook calendar cut paste meeting attendees recurring shared calendars clipboard data. Read roadmap, cited policies and excerpts; none establishes clipboard destinations or mailbox confinement.",
+      "severity": "major",
+      "fix": "Remove the assurance that no new route leaves the mailbox and 'No change' under Data exposure. Replace the risk rationale with 'Low. The roadmap describes user-triggered keyboard shortcuts for calendar items.' Retain the existing statement that cross-calendar paste is not documented."
+    },
+    {
+      "n": 31,
+      "where": "Risk assessment: Security & identity",
+      "type": "record",
+      "claim": "The roadmap describes no new sign-in, permission or identity.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Customers can now copy, cut, and paste meetings and appointments on their calendar in the new Outlook using CTRL+C, CTRL+X, and CTRL+V keyboard shortcuts. #newoutlookforwindows",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 32,
+      "where": "Why it matters; Risk assessment: Autonomy & actions; rationale: impact",
+      "type": "record",
+      "claim": "The described copy, cut and paste operations are triggered by the user's keystrokes, not autonomous actions.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Customers can now copy, cut, and paste meetings and appointments on their calendar in the new Outlook using CTRL+C, CTRL+X, and CTRL+V keyboard shortcuts.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 33,
+      "where": "Risk assessment: Change & support",
+      "type": "applicability",
+      "claim": "Disabling the entire calendar is the only documented admin lever relevant to the feature.",
+      "status": "unsupported",
+      "source": null,
+      "quote": "Searched: Outlook calendar copy cut paste events appointments admin disable policy Set-OwaMailboxPolicy keyboard shortcuts. Opened mailbox-policy, mapping and Outlook access pages; no passage establishes this exclusive claim, and CalendarEnabled has an on-premises-only qualification.",
+      "severity": "blocker",
+      "fix": "Remove the sentence beginning 'The only documented admin lever'. Keep the narrower, verified statement that no dedicated shortcut switch is documented."
+    },
+    {
+      "n": 34,
+      "where": "rationale: impact",
+      "type": "absence",
+      "claim": "No source states that this capability changes the calendar's existing default behaviour.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: new Outlook calendar copy cut paste Ctrl+C Ctrl+X Ctrl+V attendees shared calendar admin policy licence. Read roadmap and cited Outlook policy/access pages; none describes replacement of existing default calendar behaviour.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 35,
+      "where": "front matter: roadmapModified",
+      "type": "record",
+      "claim": "The roadmap modification timestamp is 2026-12-02T23:58:27.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"modified\": \"2026-12-02T23:58:27\"",
+      "severity": null,
+      "fix": null
+    }
+  ],
+  "precheck": {
+    "at": "2026-12-04T06:08:48.842Z",
+    "summary": {
+      "links": 7,
+      "unreachable": 6,
+      "uiPaths": 1,
+      "uiPathsWithMissingWords": 1,
+      "apiCalls": 1,
+      "apiCallsNotOnPage": 1,
+      "roadmapDrift": 0
+    },
+    "linkChecks": [
+      {
+        "url": "https://www.microsoft.com/microsoft-365/roadmap?id=483489",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-on-the-web/configure-outlook-web-app-mailbox-policy-properties",
+        "ok": false,
+        "status": 429
+      },
+      {
+        "url": "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-on-the-web/create-outlook-web-app-mailbox-policy",
+        "ok": false,
+        "status": 429
+      },
+      {
+        "url": "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-on-the-web/outlook-on-the-web",
+        "ok": false,
+        "status": 429
+      },
+      {
+        "url": "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-on-the-web/enable-disable-employee-access-new-outlook",
+        "ok": false,
+        "status": 429
+      },
+      {
+        "url": "https://learn.microsoft.com/troubleshoot/outlook/installation/map-classic-outlook-policies-to-new-outlook",
+        "ok": false,
+        "status": 429
+      },
+      {
+        "url": "https://learn.microsoft.com/powershell/module/exchangepowershell/set-owamailboxpolicy",
+        "ok": false,
+        "status": 429
+      }
+    ],
+    "controlChecks": [
+      {
+        "index": 1,
+        "side": "ui",
+        "governs": "Whether the calendar is available in Outlook on the web and new Outlook for mailboxes under a policy",
+        "docs": "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-on-the-web/configure-outlook-web-app-mailbox-policy-properties",
+        "reachable": false,
+        "segments": [
+          "Roles",
+          "Outlook web app policies",
+          "Features",
+          "Manage features",
+          "Time management",
+          "Calendar"
+        ],
+        "missing": [
+          "Roles",
+          "Outlook web app policies",
+          "Features",
+          "Manage features",
+          "Time management",
+          "Calendar"
+        ]
+      },
+      {
+        "index": 1,
+        "side": "api",
+        "governs": "Whether the calendar is available in Outlook on the web and new Outlook for mailboxes under a policy",
+        "docs": "https://learn.microsoft.com/powershell/module/exchangepowershell/set-owamailboxpolicy",
+        "reachable": false,
+        "token": "Set-OwaMailboxPolicy",
+        "found": false
+      }
+    ],
+    "roadmapDrift": []
+  },
+  "history": []
+}

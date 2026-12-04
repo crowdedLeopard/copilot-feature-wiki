@@ -2,8 +2,8 @@
   "slug": "microsoft-teams-chat-for-organizers-and-presenters-in-structured-meetings-and-webinars-in",
   "roadmapId": 580452,
   "title": "Microsoft Teams: private chat for organisers and presenters in webinars and structured meetings (GCC High and DoD)",
-  "status": "verified",
-  "date": "2026-11-27",
+  "status": "verified-with-gaps",
+  "date": "2026-12-04",
   "version": 2,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
@@ -20,15 +20,15 @@
     "contradicted": 0,
     "blocker": 0,
     "major": 0,
-    "minor": 0
+    "minor": 1
   },
-  "summary": "The briefing matches the roadmap and the Microsoft documentation checked. It distinguishes the planned GCC High and DoD chat from documented town hall attendee chat, and accurately identifies the remaining gaps in feature-specific controls, defaults and licensing.",
+  "summary": "The briefing accurately separates the planned GCC High and DoD capability from the documented town hall chat experience, and its roadmap details match the record. The meeting-chat command is supported by its cited guidance, but the PowerShell reference gives an additional lobby-chat requirement that should be disclosed.",
   "claims": [
     {
       "n": 1,
       "where": "title; summary; What's changing; Scope",
       "type": "record",
-      "claim": "This roadmap item concerns Microsoft Teams chat in structured meetings and webinars.",
+      "claim": "Microsoft plans this capability for Teams structured meetings and webinars.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "Microsoft Teams: Chat for organizers and presenters in structured meetings and webinars in GCC High and DoD",
@@ -37,9 +37,9 @@
     },
     {
       "n": 2,
-      "where": "summary; What's changing; Risk assessment; Scope; rationale: risk and impact",
+      "where": "summary; What's changing; Scope; rationale: impact",
       "type": "record",
-      "claim": "Organisers, co-organisers and presenters can chat privately in a separate chat from attendees.",
+      "claim": "Organisers, co-organisers and presenters are the intended chat participants.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "Organizers, co-organizers, and presenters can chat privately in a separate chat from attendees.",
@@ -48,9 +48,20 @@
     },
     {
       "n": 3,
+      "where": "summary; What's changing; Risk assessment; Scope; rationales",
+      "type": "record",
+      "claim": "The planned private chat is separate from attendees and does not include them.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Organizers, co-organizers, and presenters can chat privately in a separate chat from attendees.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 4,
       "where": "What's changing",
       "type": "record",
-      "claim": "The roadmap describes access to this chat before, during and after the event.",
+      "claim": "The roadmap says the chat is accessible before the event.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "This chat is available to access before, during, and after the event.",
@@ -58,35 +69,24 @@
       "fix": null
     },
     {
-      "n": 4,
-      "where": "front matter: status; What's changing; Scope",
-      "type": "record",
-      "claim": "The roadmap status is In development.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"status\": \"In development\", \"statusKey\": \"in-development\"",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 5,
-      "where": "front matter: releasePhase; What's changing; Scope",
+      "where": "What's changing",
       "type": "record",
-      "claim": "The roadmap release phase is General Availability.",
+      "claim": "The roadmap says the chat is accessible during the event.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"releasePhase\": [\"General Availability\"]",
+      "quote": "This chat is available to access before, during, and after the event.",
       "severity": null,
       "fix": null
     },
     {
       "n": 6,
-      "where": "front matter: targetDate; summary; What's changing; Scope; changes",
+      "where": "What's changing",
       "type": "record",
-      "claim": "The roadmap targets December CY2026.",
+      "claim": "The roadmap says the chat is accessible after the event.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"targetDate\": \"December CY2026\"",
+      "quote": "This chat is available to access before, during, and after the event.",
       "severity": null,
       "fix": null
     },
@@ -94,7 +94,7 @@
       "n": 7,
       "where": "front matter: clouds; title; summary; What's changing; Scope",
       "type": "record",
-      "claim": "The listed clouds are GCC High and DoD.",
+      "claim": "The roadmap lists GCC High and DoD.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"clouds\": [\"GCC High\", \"DoD\"]",
@@ -114,9 +114,42 @@
     },
     {
       "n": 9,
+      "where": "front matter: status; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap status is In development.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"status\": \"In development\", \"statusKey\": \"in-development\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 10,
+      "where": "front matter: releasePhase; What's changing; Scope",
+      "type": "record",
+      "claim": "The release phase is General Availability.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"releasePhase\": [\"General Availability\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 11,
+      "where": "front matter: targetDate; summary; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap target is December CY2026.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"targetDate\": \"December CY2026\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 12,
       "where": "front matter: previewDate",
       "type": "record",
-      "claim": "The roadmap supplies no preview date.",
+      "claim": "The record publishes no preview date.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"previewDate\": null",
@@ -124,46 +157,13 @@
       "fix": null
     },
     {
-      "n": 10,
-      "where": "front matter: roadmapModified",
-      "type": "record",
-      "claim": "The roadmap modification timestamp is 2026-11-13T23:01:18.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"modified\": \"2026-11-13T23:01:18\"",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 11,
+      "n": 13,
       "where": "summary",
       "type": "absence",
-      "claim": "No admin action is stated for this roadmap change.",
+      "claim": "No administrator action is stated for this planned release.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: roadmap description for required admin action; 'event group chat' automatically default enabled organizer disable. Read the record, Manage chat for Teams events and Manage chat in Microsoft Teams meetings; no action for this GCC High/DoD change was stated.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 12,
-      "where": "What's changing",
-      "type": "behaviour",
-      "claim": "Learn describes an event group chat for events optimised for large audiences, such as town halls.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/manage-event-chat",
-      "quote": "In events optimized for large audiences, such as town halls, the chat experience differs depending on the event role.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 13,
-      "where": "What's changing",
-      "type": "behaviour",
-      "claim": "The documented town hall event group chat lets organisers, co-organisers and presenters chat with each other.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/manage-event-chat",
-      "quote": "Organizers, co-organizers, and presenters can chat with each other in the event group chat.",
+      "quote": "Searched: Teams event group chat webinar structured meeting GCC High DoD default disable policy license; read roadmap, manage-event-chat, manage-meeting-chat and governmentchannel; no required admin action for this release.",
       "severity": null,
       "fix": null
     },
@@ -171,18 +171,29 @@
       "n": 14,
       "where": "What's changing",
       "type": "behaviour",
-      "claim": "The documented event group chat is available before, during and after an event.",
+      "claim": "Learn documents event group chat for events optimised for large audiences, such as town halls.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/manage-event-chat",
-      "quote": "The event group chat is available before, during, and after an event",
+      "quote": "In events optimized for large audiences, such as town halls, the chat experience differs depending on the event role.",
       "severity": null,
       "fix": null
     },
     {
       "n": 15,
-      "where": "What's changing; Governance controls; Governance guidance",
+      "where": "What's changing",
       "type": "behaviour",
-      "claim": "Learn distinguishes the event group chat from the chat with attendees.",
+      "claim": "Learn describes organisers, co-organisers and presenters chatting with each other in the event group chat.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/manage-event-chat",
+      "quote": "Organizers, co-organizers, and presenters can chat with each other in the event group chat.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 16,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "The documented town hall event group chat is available before the event.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/manage-event-chat",
       "quote": "The event group chat is available before, during, and after an event, and is a separate experience from the chat with attendees.",
@@ -190,32 +201,65 @@
       "fix": null
     },
     {
-      "n": 16,
-      "where": "What's changing; Governance guidance: After rollout",
-      "type": "absence",
-      "claim": "Learn does not yet describe the separate event group chat for webinars or structured meetings.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: 'event group chat' webinars; Teams 'event group chat' webinar structured meetings GCC High DoD policy disable automatic license price. Read Manage chat for Teams events, Manage chat in Microsoft Teams meetings and Government Channel excerpts; none describes that scope.",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 17,
-      "where": "What's changing; Governance guidance: After rollout",
-      "type": "absence",
-      "claim": "Learn does not yet describe the event group chat specifically for GCC High and DoD.",
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "The documented town hall event group chat is available during the event.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: 'event group chat' 'GCC High' 'DoD' external presenters. Read Government Channel December 12 and January 09 excerpts, both listing event group chat under GCC Customers, and Manage chat for Teams events; no GCC High/DoD description found.",
+      "source": "https://learn.microsoft.com/microsoftteams/manage-event-chat",
+      "quote": "The event group chat is available before, during, and after an event, and is a separate experience from the chat with attendees.",
       "severity": null,
       "fix": null
     },
     {
       "n": 18,
       "where": "What's changing",
+      "type": "behaviour",
+      "claim": "The documented town hall event group chat is available after the event.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/manage-event-chat",
+      "quote": "The event group chat is available before, during, and after an event, and is a separate experience from the chat with attendees.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 19,
+      "where": "What's changing; Governance controls",
+      "type": "behaviour",
+      "claim": "Learn calls the event group chat a separate experience from attendee chat.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/manage-event-chat",
+      "quote": "The event group chat is available before, during, and after an event, and is a separate experience from the chat with attendees.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 20,
+      "where": "What's changing",
+      "type": "absence",
+      "claim": "Learn does not yet describe event group chat for webinars or structured meetings.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"event group chat\" \"webinars\" \"structured\"; opened manage-event-chat and manage-meeting-chat. Their event-group-chat descriptions concern events optimized for large audiences, not webinars or structured meetings.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 21,
+      "where": "What's changing",
+      "type": "absence",
+      "claim": "Learn does not specifically document this event group chat experience in GCC High and DoD.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"event group chat\" license GCC High DoD webinars default; \"event group chat\" \"GCC High\" \"role\". Read manage-event-chat and searched all governmentchannel text; event group chat entries concern GCC, not GCCH or DoD.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 22,
+      "where": "What's changing",
       "type": "availability",
-      "claim": "The GCC, GCCH and DoD unavailability line appears among limits on town hall attendee meeting chat, not as a limit on the separate event group chat.",
+      "claim": "The event-chat page's government-cloud limitation is in the attendee meeting-chat section, rather than describing the separate event group chat.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/manage-event-chat",
       "quote": "The following limitations apply to meeting chat in events optimized for large audiences: ... Chat isn't available on the GCC, GCCH, and DoD government clouds at this time.",
@@ -223,32 +267,43 @@
       "fix": null
     },
     {
-      "n": 19,
+      "n": 23,
       "where": "front matter: defaultState; What's changing; Why it matters; Open questions",
       "type": "default",
-      "claim": "The default state is unknown: Microsoft has not stated whether this chat appears automatically or must be enabled for webinars and structured meetings.",
+      "claim": "The arrival default for this planned webinar and structured-meeting chat is not stated.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: 'event group chat' automatically default enabled organizer disable. Read roadmap, Manage chat for Teams events, Manage chat in Microsoft Teams meetings and Plan for Teams events search excerpt; none states this feature's arrival default.",
+      "quote": "Searched: \"event group chat\" \"default\" \"disable\"; read roadmap, manage-event-chat, manage-meeting-chat and governmentchannel. None states automatic creation, an opt-in requirement or changed existing behaviour for this release.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 20,
-      "where": "controls[0]; What's changing; Governance controls; Open questions",
+      "n": 24,
+      "where": "controls[0]; What's changing; Governance controls",
       "type": "absence",
-      "claim": "No tenant or policy switch, admin UI setting or PowerShell parameter specific to the event group chat is documented.",
+      "claim": "No tenant or policy switch specific to event group chat is documented in the admin UI or PowerShell.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: 'event group chat' 'MeetingChatEnabledType' disable setting; 'event group chat' automatically default enabled organizer disable. Read Manage chat for Teams events, Manage chat in Microsoft Teams meetings and Set-CsTeamsMeetingPolicy search excerpt; no specific switch found.",
+      "quote": "Searched: \"event group chat\" \"policy\"; \"event group chat\" \"default\" \"disable\"; \"Set-CsTeamsMeetingPolicy\" \"event group\". Read manage-event-chat, manage-meeting-chat and searched Set-CsTeamsMeetingPolicy reference; no event-group-specific switch.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 21,
-      "where": "controls[1].ui; Governance controls table; Governance guidance: Before rollout; Scope",
+      "n": 25,
+      "where": "controls[1].note; Risk assessment; Governance controls; Open questions",
+      "type": "absence",
+      "claim": "Learn does not establish whether the general Meeting chat policy governs the separate event group chat.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"event group chat\" \"policy\"; \"Set-CsTeamsMeetingPolicy\" \"event group\". Read manage-meeting-chat and manage-event-chat; they distinguish event group chat but do not state whether Meeting chat controls that separate experience.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 26,
+      "where": "controls[1].ui; Governance guidance",
       "type": "admin-path",
-      "claim": "Meeting chat is reached in Teams admin center at Meetings > Meeting policies > policy > Meeting engagement > Meeting chat.",
+      "claim": "The Meeting chat path is Teams admin center > Meetings > Meeting policies > policy > Meeting engagement > Meeting chat.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/manage-meeting-chat",
       "quote": "go to Meetings > Meeting policies. ... Select the policy you want to edit. ... Go to the Meeting engagement section. ... Set Meeting chat to your chosen value",
@@ -256,43 +311,32 @@
       "fix": null
     },
     {
-      "n": 22,
-      "where": "controls[1].api; Governance controls table",
+      "n": 27,
+      "where": "controls[1].api",
       "type": "command",
-      "claim": "Set-CsTeamsMeetingPolicy -Identity <policy name> -MeetingChatEnabledType Disabled turns off meeting chat for users assigned the policy.",
+      "claim": "Set-CsTeamsMeetingPolicy -Identity <policy name> -MeetingChatEnabledType Disabled turns off meeting chat.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/manage-meeting-chat",
-      "quote": "To turn off meeting chat for users with this assigned policy, run the following command: ... Set-CsTeamsMeetingPolicy -Identity <policy name> -MeetingChatEnabledType Disabled",
-      "severity": null,
-      "fix": null
+      "quote": "To turn off meeting chat for users with this assigned policy, run the following command: Set-CsTeamsMeetingPolicy -Identity <policy name> -MeetingChatEnabledType Disabled",
+      "severity": "minor",
+      "fix": "Keep the cited command, but add this qualification to the row note and cite https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmeetingpolicy?view=teams-ps: 'The PowerShell reference additionally says that setting MeetingChatEnabledType to Disabled requires -LobbyChat Disabled; the meeting-chat guidance omits that parameter.'"
     },
     {
-      "n": 23,
-      "where": "controls[1].governs; Risk assessment: Change & support; Governance controls",
+      "n": 28,
+      "where": "controls[1].governs; Risk assessment; Governance controls",
       "type": "applicability",
-      "claim": "Admins can control whether participants in their users' meetings and events with up to 1,000 attendees can read and send chat messages.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/manage-meeting-chat",
-      "quote": "As an admin, you can control: Whether participants in your users' meetings and events with up to 1,000 attendees can read and send chat messages.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 24,
-      "where": "controls[1].note; Governance controls",
-      "type": "applicability",
-      "claim": "The general meeting chat control covers webinars with up to 1,000 attendees.",
+      "claim": "The general meeting-chat control covers participants' ability to read and send messages in meetings and events with up to 1,000 attendees, including webinars.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/manage-event-chat",
-      "quote": "Chat in events with up to 1,000 attendees, such as webinars, uses the same experience as chat in Teams meetings. ... As an admin, you can control whether participants in your organizers' events with up to 1,000 attendees can read and send chat messages.",
+      "quote": "Chat in events with up to 1,000 attendees, such as webinars, uses the same experience as chat in Teams meetings.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 25,
-      "where": "controls[1].note; Governance controls table; Governance guidance: At rollout",
+      "n": 29,
+      "where": "controls[1].note; Governance guidance",
       "type": "behaviour",
-      "claim": "Meeting chat Off corresponds to Disabled and turns meeting chat off for all participants.",
+      "claim": "The Meeting chat policy's Off value corresponds to Disabled and turns meeting chat off for all participants.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/manage-meeting-chat",
       "quote": "Off | Disabled | Meeting chat is turned off for all participants; organizers can't use their Allow meeting chat to turn on chat in their meetings. Organizers can't override this setting.",
@@ -300,79 +344,35 @@
       "fix": null
     },
     {
-      "n": 26,
+      "n": 30,
       "where": "controls[1].scope; Governance controls",
       "type": "applicability",
-      "claim": "The Meeting chat policy is per-user.",
+      "claim": "Meeting chat is a per-user policy.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/manage-meeting-chat",
       "quote": "This setting doesn't apply to channel meetings and is a per-user and per-organizer policy.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 27,
-      "where": "Governance controls",
-      "type": "applicability",
-      "claim": "The Meeting chat policy is per-organiser.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/manage-meeting-chat",
-      "quote": "This setting doesn't apply to channel meetings and is a per-user and per-organizer policy.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 28,
-      "where": "Governance controls",
-      "type": "applicability",
-      "claim": "The Meeting chat setting does not apply to channel meetings.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/manage-meeting-chat",
-      "quote": "This setting doesn't apply to channel meetings",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 29,
-      "where": "controls[1].note; Risk assessment; Governance guidance; Governance controls; Open questions",
-      "type": "absence",
-      "claim": "Learn does not state whether the Meeting chat policy also governs the separate event group chat.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: 'event group chat' 'MeetingChatEnabledType' disable setting. Read Manage chat in Microsoft Teams meetings, Manage chat for Teams events and Plan for Teams events search excerpt; they document general chat controls but do not identify their effect on the separate group chat.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 30,
-      "where": "Why it matters",
-      "type": "behaviour",
-      "claim": "Town hall attendee meeting chat messages are stored only in an organiser's mailbox.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/manage-event-chat",
-      "quote": "Meeting chat messages in events optimized for large audiences, excluding the event group chat, are stored only in an organizer's mailbox for up to 30 days.",
       "severity": null,
       "fix": null
     },
     {
       "n": 31,
-      "where": "Why it matters",
-      "type": "behaviour",
-      "claim": "The documented town hall attendee-chat mailbox storage period is up to 30 days, subject to the stated legal-hold exception.",
+      "where": "Governance controls",
+      "type": "applicability",
+      "claim": "Meeting chat is a per-organiser policy.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/manage-event-chat",
-      "quote": "are stored only in an organizer's mailbox for up to 30 days. ... However, if you place the organizer's mailbox on legal hold, the mailbox keeps the chat messages for longer.",
+      "source": "https://learn.microsoft.com/microsoftteams/manage-meeting-chat",
+      "quote": "This setting doesn't apply to channel meetings and is a per-user and per-organizer policy.",
       "severity": null,
       "fix": null
     },
     {
       "n": 32,
-      "where": "Why it matters; Risk assessment: Data exposure",
+      "where": "Governance controls",
       "type": "applicability",
-      "claim": "The event group chat is explicitly excluded from the separate town hall attendee-chat storage rule.",
+      "claim": "The Meeting chat policy does not apply to channel meetings.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/manage-event-chat",
-      "quote": "Meeting chat messages in events optimized for large audiences, excluding the event group chat, are stored only in an organizer's mailbox for up to 30 days.",
+      "source": "https://learn.microsoft.com/microsoftteams/manage-meeting-chat",
+      "quote": "This setting doesn't apply to channel meetings and is a per-user and per-organizer policy.",
       "severity": null,
       "fix": null
     },
@@ -380,7 +380,18 @@
       "n": 33,
       "where": "Why it matters",
       "type": "behaviour",
-      "claim": "Placing the organiser's mailbox on legal hold keeps the town hall attendee-chat messages for longer.",
+      "claim": "Town hall attendee-chat messages are stored only in the organiser's mailbox for up to 30 days, subject to the stated legal-hold exception.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/manage-event-chat",
+      "quote": "Meeting chat messages in events optimized for large audiences, excluding the event group chat, are stored only in an organizer's mailbox for up to 30 days.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 34,
+      "where": "Why it matters",
+      "type": "behaviour",
+      "claim": "Legal hold on the organiser's mailbox retains the town hall attendee-chat messages for longer.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/manage-event-chat",
       "quote": "However, if you place the organizer’s mailbox on legal hold, the mailbox keeps the chat messages for longer.",
@@ -388,8 +399,19 @@
       "fix": null
     },
     {
-      "n": 34,
-      "where": "Why it matters; Risk assessment: Data exposure",
+      "n": 35,
+      "where": "Why it matters; Risk assessment",
+      "type": "applicability",
+      "claim": "The town hall attendee-chat storage rule explicitly excludes event group chat.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/manage-event-chat",
+      "quote": "Meeting chat messages in events optimized for large audiences, excluding the event group chat, are stored only in an organizer's mailbox for up to 30 days.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 36,
+      "where": "Why it matters; Risk assessment",
       "type": "behaviour",
       "claim": "Microsoft documents Teams chat compliance copies in hidden folders in chat participants' mailboxes.",
       "status": "supported",
@@ -399,10 +421,10 @@
       "fix": null
     },
     {
-      "n": 35,
-      "where": "Why it matters; Risk assessment: Data exposure",
+      "n": 37,
+      "where": "Why it matters; Risk assessment",
       "type": "behaviour",
-      "claim": "Compliance administrators can search the Teams chat data in those hidden folders with eDiscovery tools.",
+      "claim": "Compliance administrators can search those Teams chat copies using eDiscovery tools.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/retention-policies-teams",
       "quote": "These hidden folders aren't designed to be directly accessible to users or administrators, but instead, store data that compliance administrators can search with eDiscovery tools.",
@@ -410,21 +432,10 @@
       "fix": null
     },
     {
-      "n": 36,
-      "where": "Why it matters",
-      "type": "absence",
-      "claim": "No source states that this change alters existing webinar or meeting chat behaviour.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Teams 'event group chat' webinar structured meetings GCC High DoD policy disable automatic license price; 'event group chat' webinars. Read roadmap, Manage chat for Teams events and Manage chat in Microsoft Teams meetings; no replacement or change to existing chat was stated.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 37,
+      "n": 38,
       "where": "Risk assessment: Security & identity",
       "type": "record",
-      "claim": "The roadmap description does not mention external or guest presenters.",
+      "claim": "The roadmap does not specify whether presenters may be external users or guests.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "Organizers, co-organizers, and presenters can chat privately in a separate chat from attendees. This chat is available to access before, during, and after the event.",
@@ -432,32 +443,21 @@
       "fix": null
     },
     {
-      "n": 38,
-      "where": "Risk assessment: Security & identity; Open questions",
-      "type": "absence",
-      "claim": "Whether external presenters can join this event group chat in GCC High and DoD is not documented.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: 'event group chat' 'GCC High' 'DoD' external presenters. Read Government Channel excerpts on external presenter join links and mobile joining, plus Manage chat for Teams events; none establishes external membership of this group chat in those clouds.",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 39,
-      "where": "Scope: Configuration role",
-      "type": "absence",
-      "claim": "Learn names no configuration role specific to the event group chat.",
+      "where": "front matter: licensing.model",
+      "type": "licensing",
+      "claim": "The licensing model is included under the product's eligible Teams licensing, with feature-specific and government-plan details left unpublished.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: 'event group chat' 'role' administrator policy. Read Manage chat for Teams events and Manage chat in Microsoft Teams meetings; neither names an administrative role for configuring the separate group chat.",
+      "source": "https://learn.microsoft.com/microsoftteams/events-licensing",
+      "quote": "All eligible Teams licenses include the foundational capabilities needed to create and run events, engage attendees, review attendance reports, and publish event recordings.",
       "severity": null,
       "fix": null
     },
     {
       "n": 40,
-      "where": "front matter: licensing.model and licensing.notes; rationale: cost",
+      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
       "type": "licensing",
-      "claim": "The licensing model is included on the basis of the product's eligible Teams licences, with feature-specific and government-plan details explicitly left unpublished.",
+      "claim": "The Teams events licensing overview says eligible Teams licences include foundational event capabilities.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/events-licensing",
       "quote": "All eligible Teams licenses include the foundational capabilities needed to create and run events, engage attendees, review attendance reports, and publish event recordings.",
@@ -466,20 +466,9 @@
     },
     {
       "n": 41,
-      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
-      "type": "licensing",
-      "claim": "Microsoft's events licensing overview says all eligible Teams licences include foundational event capabilities.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/events-licensing",
-      "quote": "All eligible Teams licenses include the foundational capabilities needed to create and run events, engage attendees, review attendance reports, and publish event recordings.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 42,
       "where": "Cost and licensing",
       "type": "licensing",
-      "claim": "The licensing page lists events with up to 1,000 attendees among foundational event capabilities.",
+      "claim": "The licensing overview includes events with up to 1,000 attendees in foundational event capabilities.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/events-licensing",
       "quote": "Organizers can create and host events with up to 1,000 attendees using the following foundational event capabilities.",
@@ -487,24 +476,35 @@
       "fix": null
     },
     {
+      "n": 42,
+      "where": "front matter: licensing.notes; Cost and licensing",
+      "type": "absence",
+      "claim": "The cited licensing overview does not list event group chat specifically.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"event group chat\" \"license\" \"webinars\"; read the entire events-licensing article and its foundational and advanced feature tables. Neither table names event group chat.",
+      "severity": null,
+      "fix": null
+    },
+    {
       "n": 43,
       "where": "front matter: licensing.notes; Cost and licensing",
       "type": "absence",
-      "claim": "The Teams events licensing overview does not list the event group chat.",
+      "claim": "The cited licensing overview does not name US Government plans.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: 'event group chat' license price metered Teams. Opened and read https://learn.microsoft.com/microsoftteams/events-licensing in full; its feature tables list Chat for attendees, not the event group chat.",
+      "quote": "Searched: \"event group chat\" license GCC High DoD webinars default; read all of events-licensing, including its plan table. It names SMB, frontline, enterprise, EDU and other licences, but no US Government plans.",
       "severity": null,
       "fix": null
     },
     {
       "n": 44,
-      "where": "front matter: licensing.notes; Cost and licensing",
+      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
       "type": "absence",
-      "claim": "The Teams events licensing overview does not name US Government plans.",
+      "claim": "No licence specific to this feature is published.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Teams 'event group chat' webinar structured meetings GCC High DoD policy disable automatic license price. Read https://learn.microsoft.com/microsoftteams/events-licensing in full; its licence table has SMB, Frontline, Enterprise, EDU and Other, but no US Government plans.",
+      "quote": "Searched: \"event group chat\" \"license\" \"webinars\"; \"event group chat\" license GCC High DoD webinars default. Read events-licensing and manage-event-chat; neither names a licence specific to this chat.",
       "severity": null,
       "fix": null
     },
@@ -512,32 +512,32 @@
       "n": 45,
       "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
       "type": "absence",
-      "claim": "No licence specific to this feature is published.",
+      "claim": "No price specific to this feature is published.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: 'event group chat' license price metered Teams. Read Teams events licensing overview and Manage chat for Teams events; results provided general Teams event licensing but no licence specific to this chat.",
+      "quote": "Searched: \"event group chat\" \"meter\" \"price\"; \"event group chat\" \"license\" \"webinars\". Read events-licensing and manage-event-chat; no event-group-chat price found.",
       "severity": null,
       "fix": null
     },
     {
       "n": 46,
-      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
-      "type": "absence",
-      "claim": "No price specific to this feature is published.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: 'event group chat' license price metered Teams. Read Teams events licensing overview and Manage chat for Teams events; no feature-specific price found. Search pricing results concerned Azure Communication Services interoperability, not this event group chat.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 47,
       "where": "Cost and licensing; rationale: cost",
       "type": "absence",
       "claim": "No meter specific to this feature is published.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: 'event group chat' license price metered Teams. Read Teams events licensing overview and Manage chat for Teams events; no chat-specific meter found. Search results about Azure Communication Services metering did not describe this feature.",
+      "quote": "Searched: \"event group chat\" \"meter\" \"price\"; read events-licensing and manage-event-chat. No relevant event-group-chat meter found; search results for other products' chat meters do not establish Teams charges.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 47,
+      "where": "Scope: Configuration role",
+      "type": "absence",
+      "claim": "Learn names no configuration role specific to event group chat.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"event group chat\" \"GCC High\" \"role\"; \"event group chat\" \"policy\". Read manage-event-chat, manage-meeting-chat and relevant governmentchannel entries; no event-group-chat-specific configuration role.",
       "severity": null,
       "fix": null
     },
@@ -545,23 +545,23 @@
       "n": 48,
       "where": "Governance controls",
       "type": "applicability",
-      "claim": "The town hall attendee-chat setting in events policies controls whether organisers can turn on chat for attendees.",
+      "claim": "The events-policy town hall attendee-chat setting controls whether organisers can turn on chat for attendees.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/manage-event-chat",
-      "quote": "You can use the Teams admin center or PowerShell to manage whether organizers can turn on chat for their attendees in events optimized for large audiences. ... go to Meetings > Events policies.",
+      "quote": "To manage whether organizers can turn on chat for their attendees, use the -TownhallChatExperience parameter within the CsTeamsEventsPolicy PowerShell cmdlet.",
       "severity": null,
       "fix": null
     }
   ],
   "precheck": {
-    "at": "2026-11-27T10:11:00.886Z",
+    "at": "2026-12-04T06:08:52.330Z",
     "summary": {
       "links": 6,
-      "unreachable": 0,
+      "unreachable": 5,
       "uiPaths": 1,
-      "uiPathsWithMissingWords": 0,
+      "uiPathsWithMissingWords": 1,
       "apiCalls": 1,
-      "apiCallsNotOnPage": 0,
+      "apiCallsNotOnPage": 1,
       "roadmapDrift": 0
     },
     "linkChecks": [
@@ -572,28 +572,28 @@
       },
       {
         "url": "https://learn.microsoft.com/microsoftteams/manage-event-chat",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/microsoftteams/manage-meeting-chat",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/microsoftteams/events-licensing",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/purview/retention-policies-teams",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/officeupdates/governmentchannel",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       }
     ],
     "controlChecks": [
@@ -602,23 +602,28 @@
         "side": "ui",
         "governs": "Whether participants in meetings and events with up to 1,000 attendees can read and send chat (Meeting chat policy)",
         "docs": "https://learn.microsoft.com/microsoftteams/manage-meeting-chat",
-        "reachable": true,
+        "reachable": false,
         "segments": [
           "Meetings",
           "Meeting policies",
           "Meeting engagement",
           "Meeting chat"
         ],
-        "missing": []
+        "missing": [
+          "Meetings",
+          "Meeting policies",
+          "Meeting engagement",
+          "Meeting chat"
+        ]
       },
       {
         "index": 1,
         "side": "api",
         "governs": "Whether participants in meetings and events with up to 1,000 attendees can read and send chat (Meeting chat policy)",
         "docs": "https://learn.microsoft.com/microsoftteams/manage-meeting-chat",
-        "reachable": true,
+        "reachable": false,
         "token": "Set-CsTeamsMeetingPolicy",
-        "found": true
+        "found": false
       }
     ],
     "roadmapDrift": []
@@ -628,6 +633,12 @@
       "date": "2026-11-27",
       "status": "held",
       "version": 1,
+      "model": "gpt-6.1-sol"
+    },
+    {
+      "date": "2026-11-27",
+      "status": "verified",
+      "version": 2,
       "model": "gpt-6.1-sol"
     }
   ]

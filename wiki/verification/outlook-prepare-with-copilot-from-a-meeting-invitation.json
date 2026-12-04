@@ -1,0 +1,626 @@
+{
+  "slug": "outlook-prepare-with-copilot-from-a-meeting-invitation",
+  "roadmapId": 582703,
+  "title": "Outlook mobile and Mac: Copilot meeting brief from a meeting invitation email",
+  "status": "held",
+  "date": "2026-12-04",
+  "version": 1,
+  "model": "gpt-6.1-sol",
+  "engine": "copilot",
+  "attempts": 1,
+  "standard": "8d9ea11d6387",
+  "writerStandard": "09a7e0bf2292",
+  "verifierVerdict": "hold",
+  "notes": [],
+  "hold": {
+    "reason": "failed",
+    "since": "2026-12-04",
+    "reasons": [
+      "2 blocking findings (claims 30, 43)"
+    ]
+  },
+  "counts": {
+    "claims": 43,
+    "confirmed": 41,
+    "unconfirmed": 1,
+    "contradicted": 1,
+    "blocker": 2,
+    "major": 0,
+    "minor": 3
+  },
+  "summary": "Hold: the Cloud Policy control links to an overview that does not document the named setting, although other cited Microsoft pages support the setting and route. The advice also overstates which documents Copilot can use: being able to open a document does not always allow Copilot to summarize it.",
+  "claims": [
+    {
+      "n": 1,
+      "where": "What's changing; title; summary",
+      "type": "record",
+      "claim": "Microsoft plans a Copilot card at the top of an email containing a meeting invitation.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "When you open an email with a meeting invitation, you'll see a Copilot card at the top of the message.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 2,
+      "where": "What's changing; summary",
+      "type": "record",
+      "claim": "Tapping the card gives a meeting brief of 3-4 key points.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Tap it to get a short meeting brief of 3–4 key points",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 3,
+      "where": "What's changing; Risk assessment; Governance guidance; rationale: risk",
+      "type": "record",
+      "claim": "The planned brief draws on related emails, documents and chats the user can access.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "based on related emails, documents and chats you can access.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 4,
+      "where": "What's changing",
+      "type": "record",
+      "claim": "The user can continue the conversation in chat for more detail.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "If you want more detail, you can continue the conversation in chat.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 5,
+      "where": "front matter: status; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap status is In development.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"status\": \"In development\", \"statusKey\": \"in-development\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 6,
+      "where": "front matter: targetDate, previewDate; summary; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap target is January CY2027, with no preview date specified.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"targetDate\": \"January CY2027\", \"previewDate\": null",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 7,
+      "where": "front matter: releasePhase; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap release phase is General Availability.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"releasePhase\": [\"General Availability\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 8,
+      "where": "front matter: platforms; title; summary; What's changing; Scope; rationale: impact",
+      "type": "record",
+      "claim": "The roadmap lists Android, iOS and Mac.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"platforms\": [\"Android\", \"iOS\", \"Mac\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 9,
+      "where": "front matter: clouds; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap lists Worldwide (Standard Multi-Tenant), GCC and GCC High.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\", \"GCC\", \"GCC High\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 10,
+      "where": "Scope: Platforms",
+      "type": "record",
+      "claim": "Windows and the web are not listed on this roadmap item.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"platforms\": [\"Android\", \"iOS\", \"Mac\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 11,
+      "where": "Risk assessment: Security & identity",
+      "type": "record",
+      "claim": "The roadmap describes no new sign-in or permission requirement.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Tap it to get a short meeting brief of 3–4 key points based on related emails, documents and chats you can access.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 12,
+      "where": "Risk assessment: Autonomy & actions",
+      "type": "record",
+      "claim": "The roadmap describes a user-opened brief and chat, not autonomous actions on the user's behalf.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Tap it to get a short meeting brief of 3–4 key points based on related emails, documents and chats you can access. If you want more detail, you can continue the conversation in chat.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 13,
+      "where": "What's changing: second paragraph",
+      "type": "absence",
+      "claim": "Microsoft Learn does not yet describe the invitation-email card itself.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Outlook Prepare Copilot meeting invitation card default enabled license meeting brief mobile Mac 582703; \"Outlook\" \"meeting invitation\" \"Copilot\" \"card\". Read release-notes and returned excerpts; no matching invitation-email card documentation.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 14,
+      "where": "What's changing: second paragraph",
+      "type": "behaviour",
+      "claim": "The documented Outlook meeting-preparation experience summarizes context, tasks, documents and other resources.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/release-notes",
+      "quote": "Copilot quickly prepares you for meetings within minutes by bringing real-time insights and summarizing relevant context, tasks, documents, and other resources.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 15,
+      "where": "What's changing: second paragraph",
+      "type": "behaviour",
+      "claim": "Users can chat directly with Copilot to prepare more deeply in the documented meeting-preparation experience.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/release-notes",
+      "quote": "You can also chat directly with Copilot to prepare more deeply, to ensure you're ready to go.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 16,
+      "where": "What's changing; Cost and licensing",
+      "type": "availability",
+      "claim": "The August 11, 2026 release-note entry says Outlook meeting preparation is already available in new Outlook for Windows, Web, Mac and Mobile.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/release-notes#august-11,-2026",
+      "quote": "This feature is already available in the new Outlook for Windows, Web, Mac, and Mobile and is now being adding to classic Outlook for Windows.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 17,
+      "where": "front matter: licensing.notes; Cost and licensing; Scope; controls[0].note",
+      "type": "licensing",
+      "claim": "The release notes require a Microsoft 365 Copilot license for Outlook meeting preparation.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/release-notes#august-11,-2026",
+      "quote": "It is only available for users with a Microsoft 365 Copilot license.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 18,
+      "where": "front matter: licensing.model; rationale: cost",
+      "type": "licensing",
+      "claim": "The included licensing model refers to the documented Microsoft 365 Copilot meeting-preparation entitlement, not an asserted free Outlook entitlement.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/release-notes#august-11,-2026",
+      "quote": "This feature is already available in the new Outlook for Windows, Web, Mac, and Mobile and is now being adding to classic Outlook for Windows. It is only available for users with a Microsoft 365 Copilot license.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 19,
+      "where": "front matter: licensing.notes; Cost and licensing; Why it matters; Open questions",
+      "type": "absence",
+      "claim": "Licensing specific to the invitation card, including access for users with only Copilot Chat, has not been published in the documentation found.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Outlook\" \"meeting invitation\" \"Copilot Chat\" license; Outlook meeting preparation Copilot license metered billing pay as you go meeting brief. Read release-notes and Copilot overview excerpts; none specifies the invitation card's entitlement.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 20,
+      "where": "front matter: defaultState; What's changing; Why it matters; Open questions; rationale: impact",
+      "type": "default",
+      "claim": "The invitation card's default state and whether it requires admin action are not stated.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Outlook Prepare Copilot meeting invitation card default enabled license meeting brief mobile Mac 582703; \"Outlook\" \"meeting preparation\" \"default\" \"license\". Read roadmap, release-notes and configure-copilot-admin-center; no explicit arrival/default rule for this card.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 21,
+      "where": "What's changing: second paragraph",
+      "type": "absence",
+      "claim": "The documentation found does not identify the invitation card as opening the same experience described in the meeting-preparation release notes.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Outlook\" \"meeting invitation\" \"Copilot\" \"card\"; Outlook Prepare Copilot meeting invitation card default enabled license meeting brief mobile Mac 582703. Read release-notes; no passage connects the new invitation card to the existing experience.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 22,
+      "where": "Cost and licensing: Meter; rationale: cost",
+      "type": "absence",
+      "claim": "No meeting-preparation meter or separate invitation-card price was found.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Copilot\" \"meeting preparation\" \"meter\"; Outlook meeting preparation Copilot license metered billing pay as you go meeting brief. Read release-notes and pay-as-you-go-meters/pay-as-you-go-overview search excerpts; no meeting-preparation meter or card price.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 23,
+      "where": "Why it matters; rationale: risk",
+      "type": "behaviour",
+      "claim": "Copilot only surfaces organizational data to which the individual user has at least view permissions; the card does not grant new access.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/plan/microsoft-365-copilot-privacy",
+      "quote": "Microsoft Copilot only surfaces organizational data to which individual users have at least view permissions.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 24,
+      "where": "Risk assessment: Data exposure",
+      "type": "behaviour",
+      "claim": "Copilot respects SharePoint and OneDrive permissions and can surface already-overshared content to people with access.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/plan/architecture-data-protection-auditing",
+      "quote": "Copilot respects existing SharePoint and OneDrive permissions. If content is already overshared, Copilot can surface it to anyone who has access.",
+      "severity": "minor",
+      "fix": "Replace the unfetchable source URL https://learn.microsoft.com/copilot/plan/copilot-architecture-data-protection-auditing with https://learn.microsoft.com/copilot/plan/architecture-data-protection-auditing, which supports both the oversharing and DLP statements."
+    },
+    {
+      "n": 25,
+      "where": "Risk assessment: Data exposure",
+      "type": "applicability",
+      "claim": "A DLP policy for Copilot can prevent summarization of labeled files and emails.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/plan/architecture-data-protection-auditing",
+      "quote": "A DLP policy for Copilot can keep Copilot from summarizing labeled files and emails. Copilot can still return a link so the user can open the item outside Copilot.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 26,
+      "where": "Risk assessment: Autonomy & actions",
+      "type": "behaviour",
+      "claim": "Microsoft warns that generative AI responses are not guaranteed to be fully factual.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/plan/microsoft-365-copilot-privacy",
+      "quote": "The responses that generative AI produces aren't guaranteed to be 100% factual.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 27,
+      "where": "Why it matters; Risk assessment; Governance guidance; controls[1].note; Governance controls",
+      "type": "applicability",
+      "claim": "Turning off connected experiences that analyze content disables Copilot features in Outlook, Excel, OneNote, PowerPoint and Word on the listed device platforms.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/plan/microsoft-365-copilot-privacy",
+      "quote": "If you turn off connected experiences that analyze your content on devices in your organization, Microsoft Copilot features won't be available to your users in the following apps:\n- Excel\n- OneNote\n- Outlook\n- PowerPoint\n- Word",
+      "severity": "minor",
+      "fix": "Add to the first explanation of this control's reach: \"Microsoft specifies that this applies when users run the most current versions of these apps on Windows, Mac, iOS or Android.\""
+    },
+    {
+      "n": 28,
+      "where": "controls[0].ui; Governance controls table; Governance guidance: Before rollout",
+      "type": "admin-path",
+      "claim": "License assignment is at Microsoft 365 admin center > Users > Active users > user > Licenses and Apps > Licenses.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/admin/manage/assign-licenses-to-users",
+      "quote": "In the admin center, go to the **Users** > [Active users] page.\n2. Select the row of the user that you want to assign a license to.\n3. In the right pane, select **Licenses and Apps**.\n4. Expand the **Licenses** section",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 29,
+      "where": "controls[0].api; Governance controls table",
+      "type": "command",
+      "claim": "The printed Set-MgUserLicense command assigns the specified SKU to the target user.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/enterprise/assign-licenses-to-user-accounts-with-microsoft-365-powershell",
+      "quote": "To assign a license to a user, use the following command in PowerShell.\nSet-MgUserLicense -UserId $userUPN -AddLicenses @{SkuId = \"<SkuId>\"} -RemoveLicenses @()",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 30,
+      "where": "controls[1].ui; Governance controls table",
+      "type": "admin-path",
+      "claim": "The linked Cloud Policy overview documents the route through Configure Settings to Allow the use of connected experiences in Office that analyze content.",
+      "status": "unsupported",
+      "source": null,
+      "quote": "Searched: full overview-cloud-policy page and ios-privacy-preferences, android-privacy-controls, mac-privacy-preferences. The route and setting are supported across these pages, but the cited overview never names the setting or documents its own part of the path.",
+      "severity": "blocker",
+      "fix": "Set controls[1].ui.docs to https://learn.microsoft.com/microsoft-365-apps/privacy/ios-privacy-preferences, which names this Cloud Policy setting; retain the overview in sources for the navigation. Set the path to 'Customization > Policy Management > Create > Start with the basics > Choose the scope > Configure Settings > Allow the use of connected experiences in Office that analyze content'."
+    },
+    {
+      "n": 31,
+      "where": "controls[1].api; controls[1].note; Governance controls table",
+      "type": "absence",
+      "claim": "No API for configuring this Cloud Policy configuration was found.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Cloud Policy service configurations API Microsoft Graph PowerShell create update policy configuration Office; \"Cloud Policy\" \"API\" \"configurations\" Office. Read overview-cloud-policy and Management Activity API schema excerpt; no settings-write API found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 32,
+      "where": "controls[2]; summary; Why it matters; Governance controls; Open questions",
+      "type": "absence",
+      "claim": "No tenant or user control specifically for the invitation card alone was found on either the UI or automation surface.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Outlook Copilot meeting preparation disable invitation card Exchange Online PowerShell Graph setting; \"Outlook\" \"meeting invitation\" \"Copilot\" \"disable\". Read configure-copilot-admin-center and searched the full mobile app-configuration reference; no card-specific control.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 33,
+      "where": "Governance controls: user objects; controls[1].scope",
+      "type": "applicability",
+      "claim": "Cloud Policy applies only to user objects.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/admin-center/overview-cloud-policy",
+      "quote": "Policies only apply to **user objects**.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 34,
+      "where": "Scope: Roles; controls[1].note; Governance controls",
+      "type": "role",
+      "claim": "Office Apps Administrator is the recommended role for Cloud Policy.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/admin-center/overview-cloud-policy",
+      "quote": "Office Apps Administrator (**Recommended**)",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 35,
+      "where": "Governance controls: final bullet",
+      "type": "role",
+      "claim": "Creating Cloud Policy settings requires the Office Apps admin role.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/implement/configure-copilot-admin-center",
+      "quote": "For example, creating Cloud Policy settings for Microsoft 365 apps requires the **Office Apps admin** role.",
+      "severity": "minor",
+      "fix": "Replace the final bullet with: \"Office Apps Administrator is the recommended role for Cloud Policy; the Cloud Policy overview also lists Security Administrator and Global Administrator as supported roles.\" The alternative roles are documented at https://learn.microsoft.com/microsoft-365-apps/admin-center/overview-cloud-policy."
+    },
+    {
+      "n": 36,
+      "where": "Scope: Clouds",
+      "type": "admin-path",
+      "claim": "GCC High customers can access Microsoft 365 Apps admin center at https://config.office365.us.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/admin-center/overview-cloud-policy",
+      "quote": "US Government Community (GCC) High customers can access the Microsoft 365 Apps admin center at https://config.office365.us",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 37,
+      "where": "Governance controls: iOS privacy settings",
+      "type": "applicability",
+      "claim": "Outlook for iOS privacy settings can only be configured through Cloud Policy.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/privacy/ios-privacy-preferences",
+      "quote": "Privacy settings for Outlook for iOS and OneDrive for iOS can only be configured by using Cloud Policy.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 38,
+      "where": "Governance controls; controls[1]: Android applicability",
+      "type": "applicability",
+      "claim": "The connected-experiences policy for Office on Android is applied using Cloud Policy.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/privacy/android-privacy-controls",
+      "quote": "Allow the use of connected experiences in Office that analyze content\nTo apply any of these four policy settings for Office on Android devices, you need to use Cloud Policy.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 39,
+      "where": "Governance controls; controls[1]: Mac applicability",
+      "type": "applicability",
+      "claim": "Cloud Policy can configure connected experiences that analyze content on Mac.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/privacy/mac-privacy-preferences",
+      "quote": "You can also use Cloud Policy and these five policy settings:\n- Configure the level of client software diagnostic data sent by Office to Microsoft\n- Allow the use of connected experiences in Office that analyze content",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 40,
+      "where": "Governance controls: Mac preference",
+      "type": "command",
+      "claim": "On Mac, OfficeExperiencesAnalyzingContentPreference in com.microsoft.office set to FALSE disables connected experiences that analyze content and makes Copilot unavailable in the documented apps.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/privacy/mac-privacy-preferences",
+      "quote": "**Preference Domain** | `com.microsoft.office`\n**Key** | `OfficeExperiencesAnalyzingContentPreference`\n`FALSE`*(disabled)*\nIf you set this preference to FALSE, Microsoft Copilot features won’t be available to your users in certain apps.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 41,
+      "where": "Governance controls: Mac preference enforcement",
+      "type": "applicability",
+      "claim": "The Mac preference can be enforced through a Configuration Profile or MDM server.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/privacy/mac-privacy-preferences",
+      "quote": "These new preference settings are CFPreferences API compatible and can be set using the `defaults` command in Terminal, or enforced through a Configuration Profile or Mobile Device Management (MDM) server.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 42,
+      "where": "Governance guidance: After rollout",
+      "type": "admin-path",
+      "claim": "The Microsoft 365 admin center has a Copilot > Settings page where administrators can recheck available controls.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/implement/configure-copilot-admin-center",
+      "quote": "As an administrator, you can manage many Microsoft Copilot settings from **Copilot** > **Settings** in the [Microsoft 365 admin center]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 43,
+      "where": "Governance guidance: Before rollout, SharePoint pre-reads bullet",
+      "type": "applicability",
+      "claim": "The brief can draw on any document the attendee can open.",
+      "status": "contradicted",
+      "source": "https://learn.microsoft.com/copilot/plan/architecture-data-protection-auditing",
+      "quote": "**VIEW without EXTRACT limits what Copilot returns.** If the user has VIEW but not EXTRACT, Copilot doesn't summarize the content, but it can return a link so the user can open it outside Copilot.",
+      "severity": "blocker",
+      "fix": "Replace 'because the brief can draw on any document the attendee can open' with 'because the roadmap says the brief can draw on related documents the attendee can access'."
+    }
+  ],
+  "precheck": {
+    "at": "2026-12-04T06:08:49.867Z",
+    "summary": {
+      "links": 12,
+      "unreachable": 3,
+      "uiPaths": 2,
+      "uiPathsWithMissingWords": 1,
+      "apiCalls": 1,
+      "apiCallsNotOnPage": 0,
+      "roadmapDrift": 0
+    },
+    "linkChecks": [
+      {
+        "url": "https://www.microsoft.com/microsoft-365/roadmap?id=582703",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoft-365/copilot/release-notes",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/copilot/plan/microsoft-365-copilot-privacy",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/copilot/plan/copilot-architecture-data-protection-auditing",
+        "ok": false,
+        "status": 429
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoft-365-apps/privacy/ios-privacy-preferences",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoft-365-apps/privacy/android-privacy-controls",
+        "ok": false,
+        "status": 429
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoft-365-apps/privacy/mac-privacy-preferences",
+        "ok": false,
+        "status": 429
+      },
+      {
+        "url": "https://learn.microsoft.com/copilot/implement/configure-copilot-admin-center",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-for-ios-and-android/outlook-for-ios-and-android-configuration-with-microsoft-intune",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoft-365/admin/manage/assign-licenses-to-users",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoft-365/enterprise/assign-licenses-to-user-accounts-with-microsoft-365-powershell",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoft-365-apps/admin-center/overview-cloud-policy",
+        "ok": true,
+        "status": 200
+      }
+    ],
+    "controlChecks": [
+      {
+        "index": 0,
+        "side": "ui",
+        "governs": "Which users hold the Microsoft 365 Copilot licence that Copilot meeting preparation in Outlook requires",
+        "docs": "https://learn.microsoft.com/microsoft-365/admin/manage/assign-licenses-to-users",
+        "reachable": true,
+        "segments": [
+          "Users",
+          "Active users",
+          "Licenses and Apps",
+          "Licenses"
+        ],
+        "missing": []
+      },
+      {
+        "index": 0,
+        "side": "api",
+        "governs": "Which users hold the Microsoft 365 Copilot licence that Copilot meeting preparation in Outlook requires",
+        "docs": "https://learn.microsoft.com/microsoft-365/enterprise/assign-licenses-to-user-accounts-with-microsoft-365-powershell",
+        "reachable": true,
+        "token": "Set-MgUserLicense",
+        "found": true
+      },
+      {
+        "index": 1,
+        "side": "ui",
+        "governs": "Whether Copilot features are available in Outlook on iOS, Android and Mac (connected experiences that analyze content)",
+        "docs": "https://learn.microsoft.com/microsoft-365-apps/admin-center/overview-cloud-policy",
+        "reachable": true,
+        "segments": [
+          "Customization",
+          "Policy Management",
+          "Create",
+          "Choose the scope",
+          "Configure Settings",
+          "Allow the use of connected experiences in Office that analyze content"
+        ],
+        "missing": [
+          "Allow the use of connected experiences in Office that analyze content"
+        ]
+      }
+    ],
+    "roadmapDrift": []
+  },
+  "history": []
+}

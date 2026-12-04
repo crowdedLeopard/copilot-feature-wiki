@@ -1,0 +1,1051 @@
+{
+  "slug": "m365-copilot-copilot-extensibility-customers-can-connect-m365-copilot-with-15five-to-surfa",
+  "roadmapId": 515160,
+  "title": "Microsoft 365 Copilot: 15Five Priorities and High Fives connectors for team priorities and recognition",
+  "status": "verified-with-gaps",
+  "date": "2026-12-04",
+  "version": 1,
+  "model": "gpt-6.1-sol",
+  "engine": "copilot",
+  "attempts": 0,
+  "standard": "8d9ea11d6387",
+  "writerStandard": "09a7e0bf2292",
+  "verifierVerdict": "pass",
+  "notes": [],
+  "hold": null,
+  "counts": {
+    "claims": 80,
+    "confirmed": 79,
+    "unconfirmed": 0,
+    "contradicted": 1,
+    "blocker": 0,
+    "major": 0,
+    "minor": 5
+  },
+  "summary": "The briefing's deployment requirements, access permissions and licensing are supported by Microsoft documentation, and its release details match the roadmap. Minor corrections should complete the creation paths, acknowledge an older page that still labels High Fives preview, and reconcile the monitoring checklist with the controls table.",
+  "claims": [
+    {
+      "n": 1,
+      "where": "front matter: status; What's changing",
+      "type": "record",
+      "claim": "The roadmap item is Launched.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"status\": \"Launched\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 2,
+      "where": "front matter: targetDate; What's changing",
+      "type": "record",
+      "claim": "The roadmap target is April CY2026.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"targetDate\": \"April CY2026\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 3,
+      "where": "front matter: previewDate; What's changing",
+      "type": "record",
+      "claim": "The roadmap preview date is June CY2025.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"previewDate\": \"June CY2025\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 4,
+      "where": "front matter: releasePhase; What's changing",
+      "type": "record",
+      "claim": "The roadmap lists General Availability.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"releasePhase\": [\"General Availability\"]",
+      "severity": "minor",
+      "fix": "Keep the roadmap phase, but add: 'An older Microsoft Learn page still labels High Fives preview, although the roadmap lists Launched and General Availability.' Cite https://learn.microsoft.com/microsoft-365/copilot/connectors/15five-high-fives-connector, whose title is '15Five High Fives Microsoft 365 Copilot connector (preview)'."
+    },
+    {
+      "n": 5,
+      "where": "front matter: clouds; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap lists Worldwide (Standard Multi-Tenant).",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 6,
+      "where": "front matter: platforms; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap lists Web.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"platforms\": [\"Web\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 7,
+      "where": "front matter: products; title",
+      "type": "record",
+      "claim": "The feature belongs to Microsoft Copilot (Microsoft 365).",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"products\": [\"Microsoft Copilot (Microsoft 365)\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 8,
+      "where": "summary; What's changing; Why it matters",
+      "type": "behaviour",
+      "claim": "The Priorities connector indexes 15Five priority data for Microsoft 365 Copilot.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/15five-priorities-overview",
+      "quote": "The 15Five Priorities Microsoft 365 Copilot connector enables your organization to index 15Five priority data so the data surfaces in Microsoft 365 Copilot and Microsoft Search experiences.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 9,
+      "where": "summary; What's changing; rationale: impact",
+      "type": "behaviour",
+      "claim": "Indexed priorities appear in Microsoft Search.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/15five-priorities-overview",
+      "quote": "Surface priority status and ownership information in Microsoft Search results.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 10,
+      "where": "summary; What's changing; Why it matters",
+      "type": "behaviour",
+      "claim": "The High Fives connector indexes 15Five recognition data for Microsoft 365 Copilot.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/15five-high-fives-overview",
+      "quote": "The 15Five High Fives Microsoft 365 Copilot connector enables your organization to index 15Five high-five data to make it available to Microsoft 365 Copilot and Microsoft Search.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 11,
+      "where": "summary; What's changing; rationale: impact",
+      "type": "behaviour",
+      "claim": "Indexed High Fives data appears in Microsoft Search.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/15five-high-fives-overview",
+      "quote": "Retrieve recognition data within Microsoft 365 Copilot and Microsoft Search.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 12,
+      "where": "summary; What's changing",
+      "type": "behaviour",
+      "claim": "These are Microsoft-built synced connectors.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/prebuilt-connectors-overview",
+      "quote": "The articles in this section provide information about how to deploy connectors published by Microsoft in the Microsoft 365 admin center.",
+      "severity": "minor",
+      "fix": "Add https://learn.microsoft.com/microsoft-365/copilot/connectors/prebuilt-connectors-overview to sources for the Microsoft-built classification; the cited deployment pages document the recurring indexing."
+    },
+    {
+      "n": 13,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "Priorities can provide knowledge for declarative agents built with Copilot Studio, Agent Builder or the Microsoft 365 Agents Toolkit.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/15five-priorities-overview",
+      "quote": "Developers can use this connector as a knowledge source in declarative agents they build with Copilot Studio, Agent Builder in Microsoft 365 Copilot, or the Microsoft 365 Agents Toolkit.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 14,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "High Fives can provide knowledge for declarative agents built with Copilot Studio, Agent Builder or the Microsoft 365 Agents Toolkit.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/15five-high-fives-overview",
+      "quote": "Developers can use this connector as a knowledge source in declarative agents they build with Copilot Studio, Agent Builder in Microsoft 365 Copilot, or the Microsoft 365 Agents Toolkit.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 15,
+      "where": "front matter: defaultState; summary; Why it matters; rationales",
+      "type": "default",
+      "claim": "The feature is admin-opt-in: an administrator must create a connection before it indexes content.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/15five-high-fives-deployment",
+      "quote": "Select Create to deploy the connection. The 15Five High Fives connector starts indexing content right away.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 16,
+      "where": "controls[0].ui; What's changing; Governance controls table",
+      "type": "admin-path",
+      "claim": "The Priorities creation path is Microsoft 365 admin center > Copilot > Connectors > Gallery > 15Five Priorities.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/15five-priorities-deployment",
+      "quote": "In the Microsoft 365 admin center, in the left pane, choose Copilot > Connectors. Choose the Gallery tab. From the list of available connectors, choose 15Five Priorities.",
+      "severity": "minor",
+      "fix": "Extend controls[0].ui.path to 'Copilot > Connectors > Gallery > 15Five Priorities > Create'. The existing path reaches the correct setup page but ends before the creation control; the cited page says 'Choose Create to deploy the connection.'"
+    },
+    {
+      "n": 17,
+      "where": "controls[1].ui; What's changing; Governance controls table",
+      "type": "admin-path",
+      "claim": "The High Fives creation path is Microsoft 365 admin center > Copilot > Connectors > Gallery > 15Five High Fives.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/15five-high-fives-deployment",
+      "quote": "In the Microsoft 365 admin center, in the left pane, choose Copilot > Connectors. Choose the Gallery tab. From the list of available connectors, choose 15Five High Fives.",
+      "severity": "minor",
+      "fix": "Extend controls[1].ui.path to 'Copilot > Connectors > Gallery > 15Five High Fives > Create'. The existing path reaches the correct setup page but ends before the creation control; the cited page says 'Select Create to deploy the connection.'"
+    },
+    {
+      "n": 18,
+      "where": "controls[2].ui; Governance guidance: At rollout; Governance controls table",
+      "type": "admin-path",
+      "claim": "Priorities access permissions are under Copilot > Connectors > Gallery > 15Five Priorities > Custom setup > Customize user settings > Access permissions.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/15five-priorities-deployment",
+      "quote": "To customize settings, on the connector page in the admin center, choose Custom setup.\n\n### Customize user settings\n\n#### Access permissions",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 19,
+      "where": "controls[3].ui; Governance guidance: After rollout; Governance controls table",
+      "type": "admin-path",
+      "claim": "Staged rollout is edited under Copilot > Connectors > Your Connections > connector > Staged Rollout > Edit.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/staged-rollout",
+      "quote": "In the Microsoft 365 admin center, go to Copilot > Connectors > Your Connections. Find the connector that you want to modify. In the Staged Rollout column, next to Staged, choose Edit.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 20,
+      "where": "controls[4].ui; Governance controls table",
+      "type": "admin-path",
+      "claim": "Copilot Visibility is under Copilot > Connectors > Your Connections > connection > Copilot Visibility.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-connector",
+      "quote": "Go to Copilot > Connectors > Your Connections. Select the connection that you want to modify. Under Copilot Visibility, select the toggle to turn the connector on or off, and choose Save.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 21,
+      "where": "controls[0].api; Governance controls",
+      "type": "absence",
+      "claim": "No API is documented for creating the 15Five Priorities gallery connection.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: '15Five Priorities High Fives gallery connector create configure API Microsoft Graph PowerShell access permissions'; '\"15Five\" \"API\" \"connector\" \"create\"'. Opened Priorities deployment, Graph connectors API overview and externalConnection beta reference; no gallery creation operation.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 22,
+      "where": "controls[1].api; Governance controls",
+      "type": "absence",
+      "claim": "No API is documented for creating the 15Five High Fives gallery connection.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: '15Five Priorities High Fives gallery connector create configure API Microsoft Graph PowerShell access permissions'; '\"15Five\" \"API\" \"connector\" \"create\"'. Opened High Fives deployment, Graph connectors API overview and externalConnection beta reference; no gallery creation operation.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 23,
+      "where": "controls[2].api; Governance controls",
+      "type": "absence",
+      "claim": "No API is documented for configuring the Priorities gallery connection's access permissions.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: '15Five Priorities High Fives gallery connector create configure API Microsoft Graph PowerShell access permissions'. Read Priorities deployment, manage-access-permissions search excerpt, externalConnection and configuration beta references; no API for this setting.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 24,
+      "where": "controls[3].api; Governance controls",
+      "type": "absence",
+      "claim": "No API is documented for connector staged rollout.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Copilot connectors staged rollout API Microsoft Graph externalConnection users groups configuration'; '\"externalConnection\" \"staged\" \"rollout\"'. Read staged-rollout and externalConnection/configuration beta references; no staged-audience operation or property.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 25,
+      "where": "controls[4].api; Governance controls",
+      "type": "absence",
+      "claim": "No API is documented for the Copilot Visibility toggle.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Copilot Visibility connector toggle Microsoft Graph API PowerShell'; '\"Copilot Visibility\" \"API\"'. Read manage-connector and externalConnection/configuration beta references; no operation or property documented as this toggle.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 26,
+      "where": "What's changing; Scope; controls[0].note",
+      "type": "behaviour",
+      "claim": "Both connectors require an instance URL, whose default is https://my.15five.com.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/15five-high-fives-deployment",
+      "quote": "Enter your 15Five instance URL. The default 15Five instance URL is https://my.15five.com.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 27,
+      "where": "What's changing; Risk assessment: Security & identity; Scope; controls[0].note",
+      "type": "behaviour",
+      "claim": "Both connectors authenticate using an access token generated from a 15Five company API key.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/15five-priorities-deployment",
+      "quote": "In the Authentication type box, select API Key and enter the access token that you got from your 15Five company API keys setting.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 28,
+      "where": "What's changing; controls[0].note",
+      "type": "behaviour",
+      "claim": "Indexing starts immediately after a connection is created.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/15five-priorities-deployment",
+      "quote": "Choose Create to deploy the connection. The Copilot connector starts indexing content right away.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 29,
+      "where": "What's changing",
+      "type": "default",
+      "claim": "Both connectors default to an incremental crawl every 15 minutes.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/15five-high-fives-deployment",
+      "quote": "Incremental crawl - Every 15 minutes.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 30,
+      "where": "What's changing",
+      "type": "default",
+      "claim": "Both connectors default to a full crawl every day.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/15five-priorities-deployment",
+      "quote": "Incremental crawl runs every 15 minutes and full crawl runs every day by default.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 31,
+      "where": "What's changing: Priorities",
+      "type": "behaviour",
+      "claim": "Priorities indexes the priority description.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/15five-priorities-overview",
+      "quote": "Text | Not applicable | Description of the priority.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 32,
+      "where": "What's changing: Priorities",
+      "type": "behaviour",
+      "claim": "Priorities indexes priority status.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/15five-priorities-overview",
+      "quote": "Status | Not applicable | Status of the priority.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 33,
+      "where": "What's changing: Priorities",
+      "type": "behaviour",
+      "claim": "Priorities indexes the submitter's email.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/15five-priorities-overview",
+      "quote": "UserEmail | Not applicable | Email of the priority submitter.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 34,
+      "where": "What's changing: Priorities",
+      "type": "behaviour",
+      "claim": "Priorities indexes the manager's email.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/15five-priorities-overview",
+      "quote": "ManagerEmail | Not applicable | Email of the manager of the submitter.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 35,
+      "where": "What's changing: Priorities",
+      "type": "behaviour",
+      "claim": "Priorities indexes the creation time.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/15five-priorities-overview",
+      "quote": "CreateTime | createdDateTime | The time at which the priority was created.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 36,
+      "where": "What's changing: Priorities",
+      "type": "behaviour",
+      "claim": "Priorities indexes the last modification time.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/15five-priorities-overview",
+      "quote": "UpdateTime | lastModifiedDateTime | The last time the priority was modified.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 37,
+      "where": "controls[2].note; What's changing; Why it matters; Risk assessment; Scope",
+      "type": "default",
+      "claim": "Priorities follows the permissions defined in 15Five by default.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/15five-priorities-deployment",
+      "quote": "Users | Indexed data is visible to users based on access permissions defined in the 15Five source system.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 38,
+      "where": "What's changing; Scope; Open questions",
+      "type": "availability",
+      "claim": "The Priorities overview says only the employee and their direct manager can access priority data through Copilot and Search.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/15five-priorities-overview",
+      "quote": "Only the employee and their direct manager can access the priority data by using Microsoft 365 Copilot and Microsoft Search.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 39,
+      "where": "controls[2].note; What's changing; Why it matters; Risk assessment; rationale: risk",
+      "type": "behaviour",
+      "claim": "Priorities Custom setup offers visibility to everyone or only users with source access.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/15five-priorities-deployment",
+      "quote": "Choose whether indexed data is visible to everyone in the organization or only to users who have access to the data source.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 40,
+      "where": "summary; controls[1].note; What's changing",
+      "type": "behaviour",
+      "claim": "High Fives indexes only public high fives.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/15five-high-fives-overview",
+      "quote": "It indexes only public high fives.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 41,
+      "where": "What's changing: High Fives",
+      "type": "behaviour",
+      "claim": "High Fives indexes the recognition text.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/15five-high-fives-deployment",
+      "quote": "Text | Not applicable | Description of the high-five content.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 42,
+      "where": "What's changing: High Fives",
+      "type": "behaviour",
+      "claim": "High Fives indexes the giver's name.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/15five-high-fives-deployment",
+      "quote": "CreatorName | createdBy | Name of the user who gives a high five.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 43,
+      "where": "What's changing: High Fives",
+      "type": "behaviour",
+      "claim": "High Fives indexes the giver's email.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/15five-high-fives-deployment",
+      "quote": "CreatorEmail | Not applicable | Email of the user who gives a high five.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 44,
+      "where": "What's changing: High Fives",
+      "type": "behaviour",
+      "claim": "High Fives indexes the receivers.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/15five-high-fives-deployment",
+      "quote": "Receivers | Not applicable | Name of the users who receive a high five.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 45,
+      "where": "What's changing: High Fives",
+      "type": "behaviour",
+      "claim": "High Fives indexes creation timestamps.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/15five-high-fives-deployment",
+      "quote": "CreateTime | createdDateTime | The time at which the high five was created.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 46,
+      "where": "What's changing: High Fives",
+      "type": "behaviour",
+      "claim": "High Fives indexes modification timestamps.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/15five-high-fives-deployment",
+      "quote": "UpdateTime | lastModifiedDateTime | The last time the high five was modified.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 47,
+      "where": "summary; controls[1].note; What's changing; Why it matters; Risk assessment; Scope; rationales",
+      "type": "availability",
+      "claim": "Indexed High Fives data is visible to all Microsoft 365 users in the tenant, rather than only 15Five account holders.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/15five-high-fives-deployment",
+      "quote": "All 15Five High Fives data indexed through the connector is visible to all Microsoft 365 users in your tenant in Microsoft Search or Microsoft 365 Copilot.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 48,
+      "where": "Why it matters; Governance guidance: Before rollout; Open questions",
+      "type": "absence",
+      "claim": "The High Fives deployment page offers no source-access permission choice.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: '15Five High Fives connector access permissions restrict users write back actions'. Read High Fives deployment and overview plus manage-access-permissions excerpt; the High Fives user-settings section states tenant-wide visibility, with no source-access choice.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 49,
+      "where": "What's changing",
+      "type": "date",
+      "claim": "Microsoft's Copilot release notes list the 15Five connector under 16 June 2026.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/release-notes#june-16,-2026",
+      "quote": "## June 16, 2026\n### Microsoft 365 Copilot extensibility\n1. **Connect 15Five data to surface team priorities and recognition** [Web]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 50,
+      "where": "Risk assessment: Security & identity; Cost and licensing; Scope; Governance guidance",
+      "type": "role",
+      "claim": "A 15Five HR administrator account is required to create the company API key and obtain the token.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/15five-high-fives-deployment",
+      "quote": "Create a 15Five account with HR administrator permission. As an HR administrator, go to the Integrations admin setting page in 15Five and create a company API key to get the access token.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 51,
+      "where": "Scope; Open questions",
+      "type": "role",
+      "claim": "The Priorities deployment page lists being a Microsoft 365 admin as a prerequisite.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/15five-priorities-deployment",
+      "quote": "You must be a Microsoft 365 admin.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 52,
+      "where": "Scope; Governance guidance: Before rollout; Governance controls; Open questions",
+      "type": "role",
+      "claim": "The connector prerequisites and management documentation require the AI administrator role for configuring, deploying and managing these controls.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/prerequisites",
+      "quote": "To configure and deploy Copilot connectors, you must be an AI administrator in the Microsoft 365 admin center.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 53,
+      "where": "Cost and licensing; rationale: cost",
+      "type": "cost",
+      "claim": "Indexing synced connector data incurs no extra cost for tenants with Microsoft 365 licences.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/prerequisites",
+      "quote": "Indexing of synced connector data incurs no extra cost for tenants with Microsoft 365 licenses.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 54,
+      "where": "front matter: licensing.model",
+      "type": "licensing",
+      "claim": "The licensing model is mixed, with licensed-product inclusion, add-on entitlement and pay-as-you-go alternatives depending on the experience.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/prerequisites",
+      "quote": "The surfaces available to your users (Microsoft Search, Microsoft 365 Copilot grounding, Copilot Chat agents) and the connector types you can deploy depend on your organization's licensing.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 55,
+      "where": "front matter: licensing.notes; Cost and licensing",
+      "type": "licensing",
+      "claim": "Any Microsoft 365 plan provides synced connector results in Microsoft Search.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/prerequisites",
+      "quote": "Microsoft 365 (any plan) | ✅ | ❌ | ❌",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 56,
+      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
+      "type": "licensing",
+      "claim": "Microsoft 365 plus the Microsoft 365 Copilot add-on, or Microsoft 365 E7, provides synced connector Copilot grounding.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/prerequisites",
+      "quote": "Microsoft 365 + Microsoft 365 Copilot add-on | ✅ | ✅ | ✅\nMicrosoft 365 E7 | ✅ | ✅ | ✅",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 57,
+      "where": "Cost and licensing",
+      "type": "licensing",
+      "claim": "The Microsoft 365 Copilot add-on and Microsoft 365 E7 also provide synced connector use in agents.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/prerequisites",
+      "quote": "Synced connectors - Copilot grounding and agents\nMicrosoft 365 + Microsoft 365 Copilot add-on | ✅ | ✅ | ✅\nMicrosoft 365 E7 | ✅ | ✅ | ✅",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 58,
+      "where": "front matter: licensing.notes; Cost and licensing",
+      "type": "licensing",
+      "claim": "The Copilot Studio licence and Microsoft 365 Copilot pay-as-you-go alternatives provide agents only, without Copilot grounding.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/prerequisites",
+      "quote": "Microsoft 365 + Copilot Studio license | ✅ | Agents only (no Copilot grounding) | ❌\nMicrosoft 365 Copilot pay-as-you-go | ✅ | Agents only (no Copilot grounding) | ❌",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 59,
+      "where": "Cost and licensing",
+      "type": "cost",
+      "claim": "Connector grounding is included without extra charges when the organisation has Microsoft 365 Copilot licences.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/prerequisites",
+      "quote": "If your organization has Microsoft 365 Copilot licenses, connector grounding in Copilot is included, and no extra charges apply.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 60,
+      "where": "Cost and licensing",
+      "type": "licensing",
+      "claim": "Semantic search requires at least one Microsoft 365 Copilot licence in the tenant.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/prerequisites",
+      "quote": "Advanced features such as semantic search require at least one Microsoft 365 Copilot license in the tenant.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 61,
+      "where": "Cost and licensing",
+      "type": "cost",
+      "claim": "The prerequisites page points readers to Copilot Studio billing rates for usage billing.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/prerequisites",
+      "quote": "For information about usage billing rates, see Billing rates and management.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 62,
+      "where": "Cost and licensing",
+      "type": "licensing",
+      "claim": "The two 15Five deployment pages name no additional Microsoft licence in their prerequisites.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/15five-priorities-deployment",
+      "quote": "You must be a Microsoft 365 admin. You must have a 15Five account with HR administrator permissions. You must create a company API key and obtain the access token from the integrations admin settings page in 15Five.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 63,
+      "where": "controls[3].note; Scope",
+      "type": "availability",
+      "claim": "Staged rollout supports up to 100 users.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/staged-rollout",
+      "quote": "You can only add up to 100 users and 15 Microsoft 365 groups to the staged rollout list.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 64,
+      "where": "controls[3].note; Scope",
+      "type": "availability",
+      "claim": "Staged rollout supports up to 15 Microsoft 365 groups.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/staged-rollout",
+      "quote": "You can only add up to 100 users and 15 Microsoft 365 groups to the staged rollout list.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 65,
+      "where": "controls[3].note; Risk assessment; Scope",
+      "type": "applicability",
+      "claim": "Staged rollout limits connector results in Search and Copilot experiences to the selected audience, subject to permissions.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/staged-rollout",
+      "quote": "Staged rollout settings are applicable to all Search and Copilot experiences.\nWhen the rollout finishes, only the users and groups you specified see connector data in results, depending on their permissions.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 66,
+      "where": "controls[3].note; Governance controls",
+      "type": "behaviour",
+      "claim": "Ending staging exposes results to all authorised users, which is everyone in the tenant for High Fives.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/staged-rollout",
+      "quote": "When you remove staged rollout, the connection results start appearing to all users in the organization who have access.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 67,
+      "where": "Governance guidance: At rollout; Risk assessment: Data exposure",
+      "type": "admin-path",
+      "claim": "A new gallery connection can be piloted by selecting Rollout to limited audience during setup.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/staged-rollout",
+      "quote": "On the Gallery tab, choose the connector that you want to deploy. Configure the connection settings as described in the Deployment overview article. Select the toggle next to Rollout to limited audience.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 68,
+      "where": "Risk assessment: Autonomy & actions",
+      "type": "absence",
+      "claim": "Microsoft documents no write-back to 15Five by these indexing connectors.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: '15Five Priorities connector write back actions update priority'; '15Five High Fives connector access permissions restrict users write back actions'. Read both overviews and deployments; no source write-back documented.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 69,
+      "where": "Risk assessment: Change & support",
+      "type": "behaviour",
+      "claim": "A permanent crawl failure marks a connection Failed.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-connector",
+      "quote": "If a permanent failure occurs, the connection is marked as Failed",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 70,
+      "where": "Risk assessment: Change & support",
+      "type": "behaviour",
+      "claim": "Permanent crawl failures generate service health notifications under Issues.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-connector",
+      "quote": "notifications are sent to the service health dashboard under the Issues section for your organization to act on.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 71,
+      "where": "Risk assessment: Change & support",
+      "type": "behaviour",
+      "claim": "Data indexed before a connection failure remains searchable.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-connector",
+      "quote": "Data that was indexed until the error occurred is searchable.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 72,
+      "where": "Governance guidance: After rollout",
+      "type": "admin-path",
+      "claim": "The Connection state column on Your Connections shows Failed connections.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-connector",
+      "quote": "You can view the connection state for your deployed connectors on the Your Connections tab in the admin center. The state shows in the Connection state column.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 73,
+      "where": "Governance controls",
+      "type": "behaviour",
+      "claim": "The Microsoft 365 admin center supports deleting a Microsoft-built connection.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-connector",
+      "quote": "Operation | Connectors by Microsoft | Connectors by partners\nDelete a connection | ✔️ | ✔️",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 74,
+      "where": "Governance controls",
+      "type": "behaviour",
+      "claim": "The Microsoft Graph Copilot connectors REST API is documented for building custom connectors.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/connecting-external-content-connectors-api-overview",
+      "quote": "To build custom connectors, you use the Copilot connectors REST API.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 75,
+      "where": "controls[4].note; Open questions",
+      "type": "applicability",
+      "claim": "The Copilot Visibility toggle is documented for partner connectors and controls their Copilot Search and Copilot Chat exposure.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-connector",
+      "quote": "Admins can control the visibility of partner connectors in Copilot and Copilot Search via a simple toggle.\nWhen the visibility is off, the connector is excluded from all Copilot Search and Copilot Chat results and responses.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 76,
+      "where": "controls[4].note",
+      "type": "behaviour",
+      "claim": "Turning Copilot Visibility off does not prevent crawling.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-connector",
+      "quote": "If the connection is off, it can still crawl the data source, but the data isn't used for search results.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 77,
+      "where": "controls[4].note; Open questions",
+      "type": "absence",
+      "claim": "Microsoft's visibility documentation does not establish whether the partner-connector toggle applies to these Microsoft-built 15Five connectors.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: '\"Copilot Visibility\" \"Microsoft-built\" \"15Five\"'; 'Copilot Visibility connector toggle Microsoft Graph API PowerShell'. Read manage-connector and both 15Five deployments; the toggle's documented scope is partner connectors, with no 15Five applicability statement.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 78,
+      "where": "Governance guidance: After rollout; Governance controls",
+      "type": "consistency",
+      "claim": "The checklist's Connection state monitoring step has a corresponding control row.",
+      "status": "contradicted",
+      "source": "page",
+      "quote": "Checklist: 'Check the Connection state column on Your Connections for connections marked Failed.' The five control rows cover creation, access permissions, staged rollout and Copilot Visibility, not connection-state monitoring.",
+      "severity": "minor",
+      "fix": "Remove the final After rollout checklist bullet, 'Check the Connection state column on Your Connections for connections marked Failed.' Retain the supported crawl-failure explanation in Risk assessment; do not add a control row as part of this correction."
+    },
+    {
+      "n": 79,
+      "where": "Governance guidance: At rollout",
+      "type": "behaviour",
+      "claim": "The Priorities overview includes an example prompt asking for the status of direct reports' priorities.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/15five-priorities-overview",
+      "quote": "Management | Show the current status of priorities for my direct reports.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 80,
+      "where": "front matter: roadmapModified",
+      "type": "record",
+      "claim": "The roadmap record was modified at 2026-05-27T23:15:50.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"modified\": \"2026-05-27T23:15:50\"",
+      "severity": null,
+      "fix": null
+    }
+  ],
+  "precheck": {
+    "at": "2026-12-04T06:08:44.683Z",
+    "summary": {
+      "links": 10,
+      "unreachable": 0,
+      "uiPaths": 5,
+      "uiPathsWithMissingWords": 0,
+      "apiCalls": 0,
+      "apiCallsNotOnPage": 0,
+      "roadmapDrift": 0
+    },
+    "linkChecks": [
+      {
+        "url": "https://www.microsoft.com/microsoft-365/roadmap?id=515160",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoft-365/copilot/connectors/15five-priorities-overview",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoft-365/copilot/connectors/15five-priorities-deployment",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoft-365/copilot/connectors/15five-high-fives-overview",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoft-365/copilot/connectors/15five-high-fives-deployment",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoft-365/copilot/connectors/prerequisites",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-connector",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoft-365/copilot/connectors/staged-rollout",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/graph/connecting-external-content-connectors-api-overview",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoft-365/copilot/release-notes",
+        "ok": true,
+        "status": 200
+      }
+    ],
+    "controlChecks": [
+      {
+        "index": 0,
+        "side": "ui",
+        "governs": "Whether a 15Five Priorities connection is created and indexed",
+        "docs": "https://learn.microsoft.com/microsoft-365/copilot/connectors/15five-priorities-deployment",
+        "reachable": true,
+        "segments": [
+          "Copilot",
+          "Connectors",
+          "Gallery",
+          "15Five Priorities"
+        ],
+        "missing": []
+      },
+      {
+        "index": 1,
+        "side": "ui",
+        "governs": "Whether a 15Five High Fives connection is created and indexed",
+        "docs": "https://learn.microsoft.com/microsoft-365/copilot/connectors/15five-high-fives-deployment",
+        "reachable": true,
+        "segments": [
+          "Copilot",
+          "Connectors",
+          "Gallery",
+          "15Five High Fives"
+        ],
+        "missing": []
+      },
+      {
+        "index": 2,
+        "side": "ui",
+        "governs": "Who can see indexed 15Five priorities in Copilot and Search",
+        "docs": "https://learn.microsoft.com/microsoft-365/copilot/connectors/15five-priorities-deployment",
+        "reachable": true,
+        "segments": [
+          "Copilot",
+          "Connectors",
+          "Gallery",
+          "15Five Priorities",
+          "Custom setup",
+          "Customize user settings",
+          "Access permissions"
+        ],
+        "missing": []
+      },
+      {
+        "index": 3,
+        "side": "ui",
+        "governs": "Which users and groups see the connection's results during staged rollout",
+        "docs": "https://learn.microsoft.com/microsoft-365/copilot/connectors/staged-rollout",
+        "reachable": true,
+        "segments": [
+          "Copilot",
+          "Connectors",
+          "Your Connections",
+          "Staged Rollout",
+          "Edit"
+        ],
+        "missing": []
+      },
+      {
+        "index": 4,
+        "side": "ui",
+        "governs": "Whether a connection's data appears in Copilot Search and Copilot Chat",
+        "docs": "https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-connector",
+        "reachable": true,
+        "segments": [
+          "Copilot",
+          "Connectors",
+          "Your Connections",
+          "connection",
+          "Copilot Visibility"
+        ],
+        "missing": []
+      }
+    ],
+    "roadmapDrift": []
+  },
+  "history": []
+}

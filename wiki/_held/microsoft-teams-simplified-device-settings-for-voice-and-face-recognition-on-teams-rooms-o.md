@@ -114,18 +114,20 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 77 statements not yet confirmed"
   - date: "2026-12-02"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 66 statements not yet confirmed"
+  - date: "2026-12-04"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 66 statements contradicted, 0 unconfirmed; taken offline until corrected"
 version: 3
 verification:
-  status: "verified-with-gaps"
-  date: "2026-12-02"
+  status: "held"
+  date: "2026-12-04"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
   claims: 66
-  confirmed: 66
+  confirmed: 65
   unconfirmed: 0
-  contradicted: 0
-  attempts: 0
+  contradicted: 1
+  attempts: 1
   hash: "bbab695aeafb7b902001351e5790b4cb"
 ---
 
@@ -225,8 +227,10 @@ cost: Low. Recognition is exclusive to rooms with a Teams Rooms Pro licence; bey
 impact: Low. Room administrators see the new settings; enrolled meeting participants can notice speaker attribution in rooms configured for recognition.
 -->
 
-<!-- verifier-findings (2026-12-02, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-04, held; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [contradicted, blocker] controls[3].note; Why it matters: final sentence; Governance controls table / default: Voice and face enrollment is enabled by default for all users without a tenant-license qualification. | Found: Voice and face enrollment is disabled for all tenants with Education licenses. If your institution has questions about this or needs these features, contact Microsoft Support from the Microsoft 365 admin center. | Fix: Qualify the default in controls[3].note, its rendered table row, and Why it matters: 'Voice and face enrollment is enabled by default, except that enrollment is disabled for all tenants with Education licenses. Institutions needing these features should contact Microsoft Support from the Microsoft 365 admin center.' Retain the existing enrollment-overview citation. | Source: https://learn.microsoft.com/microsoftteams/rooms/voice-and-face-recognition
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[3].note; Why it matters / default: The enrollment overview describes voice enrollment as enabled by default for all users. | Found: By default, voice and face recognition is available and enrollment is enabled for all users in the organization. | Fix: After the enrollment-default sentence, add: 'The Set-CsTeamsAIPolicy reference qualifies the express-enrollment default: organizations that previously disabled EnrollVoice received the same initial state for PassiveVoiceEnrollment.' Cite https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsaipolicy, which documents this one-time state duplication; retain the overview's general default. | Source: https://learn.microsoft.com/microsoftteams/rooms/voice-and-face-recognition
+- [supported, minor] controls[3].note; Governance guidance: Before rollout; Governance controls table / behaviour: PassiveVoiceEnrollment governs express voice enrollment from meeting audio. | Found: This setting is typically enabled by default; however any organization that previously had EnrollVoice set to disabled will see a one-time manual state duplication so that both EnrollVoice and PassiveVoiceEnrollment will have the same state when launching this new functionality. | Fix: After the enrollment-default statement in Why it matters, add: 'The Set-CsTeamsAIPolicy reference also qualifies the express-enrollment default: organizations that previously disabled EnrollVoice received the same initial state for PassiveVoiceEnrollment.' Cite https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsaipolicy and add it to sources. | Source: https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsaipolicy
 -->

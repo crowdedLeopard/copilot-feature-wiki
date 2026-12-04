@@ -99,18 +99,20 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 64 statements not yet confirmed"
   - date: "2026-12-02"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 64 statements not yet confirmed"
+  - date: "2026-12-04"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 2 of 69 statements contradicted, 1 unconfirmed; taken offline until corrected"
 version: 2
 verification:
-  status: "verified-with-gaps"
-  date: "2026-12-02"
+  status: "held"
+  date: "2026-12-04"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 64
-  confirmed: 62
+  claims: 69
+  confirmed: 66
   unconfirmed: 1
-  contradicted: 1
-  attempts: 0
+  contradicted: 2
+  attempts: 1
   hash: "9c5ec4f5fb67d4de2ae3d045a5ec6944"
 ---
 
@@ -202,11 +204,12 @@ cost: Low. The only cost the sources show is admin time to review the dashboard;
 impact: Low. Only Teams administrators see the dashboard; users notice it when an administrator deletes their profile and they must enrol again.
 -->
 
-<!-- verifier-findings (2026-12-02, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-04, held; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, major] Risk assessment: Autonomy & actions / behaviour: The dashboard takes no action on its own. | Found: Searched: Teams voice face enrollment dashboard automatic actions manual delete profiles audit log activity. Opened voice-and-face-recognition and teams-admin; they describe administrator actions but do not state that the dashboard never acts autonomously. | Fix: Remove 'No change: the dashboard takes no action on its own.' Retain the following sentence about administrator deletion and re-enrollment.
+- [contradicted, blocker] Why it matters / default: By default enrollment is enabled for all users, without a tenant-license qualification. | Found: Voice and face enrollment is disabled for all tenants with Education licenses. | Fix: Replace 'Learn states that by default enrolment is enabled for all users, who then choose whether to enrol' with 'Learn states that enrolment is enabled by default for users in non-Education tenants, who still choose whether to enrol; enrolment is disabled for all tenants with Education licences.' Cite https://learn.microsoft.com/microsoftteams/rooms/voice-and-face-recognition. | Source: https://learn.microsoft.com/microsoftteams/rooms/voice-and-face-recognition
+- [unsupported, major] Risk assessment: Autonomy & actions / behaviour: The dashboard takes no action on its own. | Found: Searched: Teams voice face enrollment dashboard automatic actions administrator deletion audit activity. Opened voice-and-face-recognition and teams-admin on Learn. They describe administrator viewing and deletion, but do not state that the dashboard never takes autonomous action. | Fix: Remove 'No change: the dashboard takes no action on its own.' Retain the following sentence about administrator deletion and re-enrollment.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[2].note; Governance controls table; Governance guidance: Before rollout / default: PassiveVoiceEnrollment has a default value of Enabled. | Found: This setting is typically enabled by default; however any organization that previously had EnrollVoice set to disabled will see a one-time manual state duplication so that both EnrollVoice and PassiveVoiceEnrollment will have the same state when launching this new functionality. | Fix: Replace the first sentence of controls[2].note and its rendered counterpart with 'Default value Enabled; at express voice enrollment launch, organizations with EnrollVoice already Disabled inherited Disabled for PassiveVoiceEnrollment.' Add that qualification to the default-value statement in Governance guidance: Before rollout, citing https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsaipolicy. | Source: https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsaipolicy
-- [contradicted, minor] Governance guidance: At rollout and After rollout; Governance controls / consistency: The dashboard-review controls named in the governance checklist are represented in the controls table. | Found: Checklist: 'Open the dashboard in the Teams admin center' and 'Review the dashboard after policy changes'. The table covers only EnrollFace, EnrollVoice, PassiveVoiceEnrollment and custom AI policy assignment. | Fix: Remove the 'Open the dashboard in the Teams admin center and compare enrollment numbers...' bullet under At rollout and the 'Review the dashboard after policy changes...' bullet under After rollout: neither has a controls-table row. Retain the prose describing the dashboard and its undocumented navigation.
+- [supported, minor] controls[2].note; Governance controls table; Governance guidance: Before rollout / default: PassiveVoiceEnrollment has a default value of Enabled. | Found: This setting is typically enabled by default; however any organization that previously had EnrollVoice set to disabled will see a one-time manual state duplication so that both EnrollVoice and PassiveVoiceEnrollment will have the same state when launching this new functionality. | Fix: Replace 'Default value Enabled.' in controls[2].note and the rendered row with 'Default value Enabled; at express voice enrolment launch, organisations with EnrollVoice already Disabled inherited Disabled for PassiveVoiceEnrollment.' In Governance guidance: Before rollout, replace the Get-CsTeamsAIPolicy bullet with 'Run Get-CsTeamsAIPolicy to review EnrollVoice, EnrollFace and PassiveVoiceEnrollment in the Global policy. Their parameter defaults are Enabled, but PassiveVoiceEnrollment inherited Disabled where EnrollVoice was already Disabled at express voice enrolment launch.' Cite https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsaipolicy. | Source: https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsaipolicy
+- [contradicted, minor] Governance guidance: At rollout and After rollout; Governance controls / consistency: The governance checklist's dashboard-review steps have corresponding controls-table rows. | Found: Checklist: 'Open the dashboard in the Teams admin center' and 'Review the dashboard after policy changes'. The table covers only EnrollFace, EnrollVoice, PassiveVoiceEnrollment and custom AI policy assignment. | Fix: Remove the 'Open the dashboard in the Teams admin center and compare enrolment numbers with the rooms licensed for Teams Rooms Pro recognition' bullet under At rollout and the 'Review the dashboard after policy changes to confirm enrolment trends match what the policy allows' bullet under After rollout. Retain the descriptive dashboard prose; do not add a control row.
 -->

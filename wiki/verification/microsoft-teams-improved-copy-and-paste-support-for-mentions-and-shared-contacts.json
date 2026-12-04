@@ -3,7 +3,7 @@
   "roadmapId": 558254,
   "title": "Microsoft Teams: copy and paste keeps @mentions and shared contacts",
   "status": "verified-with-gaps",
-  "date": "2026-12-01",
+  "date": "2026-12-04",
   "version": 1,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
@@ -14,30 +14,19 @@
   "notes": [],
   "hold": null,
   "counts": {
-    "claims": 36,
-    "confirmed": 33,
+    "claims": 33,
+    "confirmed": 30,
     "unconfirmed": 2,
     "contradicted": 1,
     "blocker": 0,
     "major": 2,
     "minor": 2
   },
-  "summary": "Pass with two unsupported descriptive details: Microsoft does not establish that preserved shared contacts appear as contact cards or what destination conversation members can see. The roadmap facts and the absence of a documented feature-specific switch remain supported; the impact rating understates a change to ordinary copy-and-paste behaviour.",
+  "summary": "The briefing passes: its roadmap facts, Teams licensing basis and undocumented feature-specific switch check out. Two descriptive details remain unsupported: contact-card rendering and recipient visibility. The low impact rating also understates a change to ordinary user behaviour.",
   "claims": [
     {
       "n": 1,
-      "where": "front matter: products; title",
-      "type": "record",
-      "claim": "This feature belongs to Microsoft Teams.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"products\": [\"Microsoft Teams\"]",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 2,
-      "where": "title; summary; What's changing; Scope; rationale: impact",
+      "where": "title; summary; What's changing; Governance guidance",
       "type": "record",
       "claim": "Teams preserves @mentions when messages are copied and pasted.",
       "status": "supported",
@@ -47,8 +36,8 @@
       "fix": null
     },
     {
-      "n": 3,
-      "where": "title; summary; What's changing; Scope; rationale: impact",
+      "n": 2,
+      "where": "title; summary; What's changing; Governance guidance",
       "type": "record",
       "claim": "Teams preserves shared contacts when messages are copied and pasted.",
       "status": "supported",
@@ -58,43 +47,21 @@
       "fix": null
     },
     {
+      "n": 3,
+      "where": "summary; What's changing; Scope: Where; rationale: risk",
+      "type": "record",
+      "claim": "The change concerns messages in chats and channels.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "when you copy and paste messages in chats and channels",
+      "severity": null,
+      "fix": null
+    },
+    {
       "n": 4,
-      "where": "summary; What's changing; Scope: Where",
-      "type": "record",
-      "claim": "The described copy-and-paste behaviour applies in chats.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "when you copy and paste messages in chats and channels",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 5,
-      "where": "summary; What's changing; Scope: Where",
-      "type": "record",
-      "claim": "The described copy-and-paste behaviour applies in channels.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "when you copy and paste messages in chats and channels",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 6,
-      "where": "What's changing; Why it matters; Risk assessment: Change & support",
-      "type": "record",
-      "claim": "The roadmap describes a change from defaulting to plain text when pasting.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "Instead of defaulting to plain text, Teams intelligently displays an @mention, shared contact, or plain text based on where the content is pasted",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 7,
       "where": "What's changing; Risk assessment: Change & support; Governance guidance: At rollout",
       "type": "record",
-      "claim": "Teams chooses between an @mention, shared contact and plain text based on the paste destination.",
+      "claim": "Teams displays an @mention, shared contact or plain text depending on the paste destination.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "Teams intelligently displays an @mention, shared contact, or plain text based on where the content is pasted",
@@ -102,7 +69,18 @@
       "fix": null
     },
     {
-      "n": 8,
+      "n": 5,
+      "where": "What's changing; Why it matters; Risk assessment: Change & support",
+      "type": "record",
+      "claim": "The roadmap contrasts the new behaviour with defaulting to plain text.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Instead of defaulting to plain text, Teams intelligently displays an @mention, shared contact, or plain text based on where the content is pasted",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 6,
       "where": "What's changing",
       "type": "record",
       "claim": "The roadmap describes reducing manual rework as the benefit.",
@@ -113,7 +91,7 @@
       "fix": null
     },
     {
-      "n": 9,
+      "n": 7,
       "where": "front matter: status; What's changing; Why it matters; Scope: Rollout",
       "type": "record",
       "claim": "The roadmap status is Launched.",
@@ -124,7 +102,7 @@
       "fix": null
     },
     {
-      "n": 10,
+      "n": 8,
       "where": "front matter: targetDate; What's changing; Scope: Rollout",
       "type": "record",
       "claim": "The roadmap target is May CY2026.",
@@ -135,21 +113,10 @@
       "fix": null
     },
     {
-      "n": 11,
-      "where": "front matter: previewDate",
-      "type": "record",
-      "claim": "The roadmap supplies no preview date.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"previewDate\": null",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 12,
+      "n": 9,
       "where": "front matter: releasePhase; What's changing; Scope: Rollout",
       "type": "record",
-      "claim": "General Availability is a listed release phase.",
+      "claim": "The release phases are General Availability and Targeted Release.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"releasePhase\": [\"General Availability\", \"Targeted Release\"]",
@@ -157,21 +124,10 @@
       "fix": null
     },
     {
-      "n": 13,
-      "where": "front matter: releasePhase; What's changing; Scope: Rollout",
-      "type": "record",
-      "claim": "Targeted Release is a listed release phase.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"releasePhase\": [\"General Availability\", \"Targeted Release\"]",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 14,
+      "n": 10,
       "where": "front matter: platforms; summary; What's changing; Scope: Users; Governance guidance",
       "type": "record",
-      "claim": "The listed platforms are Desktop, Mac and Web.",
+      "claim": "The roadmap lists Desktop, Mac and Web.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"platforms\": [\"Desktop\", \"Mac\", \"Web\"]",
@@ -179,10 +135,10 @@
       "fix": null
     },
     {
-      "n": 15,
+      "n": 11,
       "where": "front matter: clouds; What's changing; Scope: Clouds",
       "type": "record",
-      "claim": "The listed clouds are Worldwide (Standard Multi-Tenant), GCC, GCC High and DoD.",
+      "claim": "The roadmap lists Worldwide (Standard Multi-Tenant), GCC, GCC High and DoD.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\", \"GCC\", \"GCC High\", \"DoD\"]",
@@ -190,10 +146,10 @@
       "fix": null
     },
     {
-      "n": 16,
+      "n": 12,
       "where": "Scope: Users; Open questions: mobile",
       "type": "record",
-      "claim": "Mobile platforms are not listed in this roadmap item.",
+      "claim": "The roadmap does not list mobile platforms.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"platforms\": [\"Desktop\", \"Mac\", \"Web\"]",
@@ -201,128 +157,29 @@
       "fix": null
     },
     {
-      "n": 17,
-      "where": "front matter: roadmapModified",
-      "type": "record",
-      "claim": "The roadmap record was modified on 2026-09-22T22:57:16.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"modified\": \"2026-09-22T22:57:16\"",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 18,
+      "n": 13,
       "where": "front matter: defaultState; What's changing; Why it matters",
       "type": "default",
-      "claim": "The default state on arrival is not stated.",
+      "claim": "The default state is unknown: Microsoft has not stated what happens on arrival in a tenant.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Teams improved copy paste mentions shared contacts 558254 default admin policy license. Read roadmap, Teams settings and policies reference and Set-CsTeamsMessagingPolicy; none states this feature's arrival default.",
+      "quote": "Searched: Teams preserved mentions shared contacts copy paste automatically default rollout destinations. Read roadmap, Teams settings and policies reference and Set-CsTeamsMessagingPolicy; results describe other features and do not state this feature's arrival default.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 19,
-      "where": "What's changing: Microsoft Learn documentation; front matter: confidence",
-      "type": "absence",
-      "claim": "No Microsoft Learn description of this specific copy-and-paste enhancement was found.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: \"Teams\" \"preserves\" \"mentions\" \"paste\"; \"Teams\" \"shared contacts\" \"paste\" default notifications licensing. Read returned excerpts and cited Teams reference pages; no feature-specific Learn description found.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 20,
-      "where": "What's changing; Open questions: destinations",
-      "type": "absence",
-      "claim": "Microsoft has not specified which destinations preserve rich content and which use plain text.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Teams pasted shared contact chat channel members see contact card @mention notification copying pasting. Read roadmap and returned excerpts; no destination matrix for preserved Teams mentions or shared contacts found.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 21,
-      "where": "What's changing; Risk assessment: Autonomy & actions; Open questions: notifications",
-      "type": "absence",
-      "claim": "Microsoft has not stated whether a pasted @mention notifies the mentioned person.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Teams pasted shared contact chat channel members see contact card @mention notification copying pasting. Read roadmap, returned mention excerpts and deleted-message notification guidance; none establishes pasted-mention notification behaviour.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 22,
-      "where": "Risk assessment: Data exposure; Open questions: destinations",
-      "type": "absence",
-      "claim": "Microsoft has not described this feature's treatment of shared contacts pasted into chats with external or guest participants.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Teams pasted shared contact chat channel members see contact card @mention notification copying pasting. Read roadmap and returned excerpts; Business Central cards are a different feature and give no evidence for this case.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 23,
-      "where": "Risk assessment: Data exposure",
-      "type": "record",
-      "claim": "The roadmap does not describe the contents displayed by a pasted shared contact.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "Teams intelligently displays an @mention, shared contact, or plain text based on where the content is pasted",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 24,
-      "where": "controls[0]; summary; Why it matters; Risk assessment: Data exposure; Governance controls",
-      "type": "absence",
-      "claim": "No feature-specific Teams admin UI setting or PowerShell parameter is documented for preserving pasted @mentions and shared contacts.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Teams copy paste shared contacts mentions admin setting Set-CsTeamsMessagingPolicy. Read updated Teams settings and policies reference Messaging policies table; searched that page and cmdlet reference for paste, mention and shared contact; no matching switch.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 25,
-      "where": "Governance controls: AllowPasteInternetImage",
-      "type": "command",
-      "claim": "Set-CsTeamsMessagingPolicy has an AllowPasteInternetImage parameter governing pasting internet-based images in compose.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmessagingpolicy?view=teams-ps",
-      "quote": "### -AllowPasteInternetImage\n\nDetermines if a user is allowed to paste internet-based images in compose. Possible values: True, False",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 26,
-      "where": "Governance controls: AllowPasteInternetImage reference",
-      "type": "absence",
-      "claim": "The AllowPasteInternetImage reference does not mention @mentions or shared contacts.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: paste, mention and shared contact in the fetched Set-CsTeamsMessagingPolicy reference. Read AllowPasteInternetImage: it describes internet-based images in compose, not mentions or contacts.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 27,
+      "n": 14,
       "where": "front matter: licensing.model; Cost and licensing; rationale: cost",
       "type": "licensing",
-      "claim": "The enhancement is included within the Teams licence users already need for chat.",
+      "claim": "This Teams chat option uses the Teams entitlement users already hold, so the licensing model is included.",
       "status": "supported",
       "source": "https://learn.microsoft.com/office365/servicedescriptions/teams-service-description",
-      "quote": "Microsoft Teams can be licensed as part of qualifying Microsoft 365 offerings or as a standalone SKU.\n| Chat | Yes | Yes | Yes | Yes | Yes | Yes |",
+      "quote": "Microsoft Teams can be licensed as part of qualifying Microsoft 365 offerings or as a standalone SKU. | Chat | Yes | Yes | Yes | Yes | Yes | Yes |",
       "severity": null,
       "fix": null
     },
     {
-      "n": 28,
+      "n": 15,
       "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
       "type": "licensing",
       "claim": "The service description lists Chat as available in Teams Business plans, Teams Enterprise plans, GCC, GCC - High, DOD and Education.",
@@ -333,54 +190,120 @@
       "fix": null
     },
     {
-      "n": 29,
+      "n": 16,
       "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
       "type": "absence",
-      "claim": "Microsoft publishes no licence or add-on specific to this enhancement.",
+      "claim": "Microsoft publishes no licence or add-on specific to this copy-and-paste change.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Teams improved copy paste mentions shared contacts 558254 default admin policy license; \"Teams\" \"shared contacts\" \"paste\" default notifications licensing. Read Teams service description and licensing search excerpts; no feature-specific licence found.",
+      "quote": "Searched: Teams shared contacts license meter copy paste; Teams copy paste mentions shared contacts preserved notifications admin policy licensing. Read Teams service description and Teams Premium licensing excerpts; no feature-specific entitlement found.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 30,
+      "n": 17,
       "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
       "type": "absence",
-      "claim": "Microsoft publishes no meter specific to this enhancement.",
+      "claim": "Microsoft publishes no meter specific to this feature.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Teams improved copy paste mentions shared contacts 558254 default admin policy license; \"Teams\" \"shared contacts\" \"paste\" default notifications licensing. Read Teams service description and returned licensing excerpts; no meter for this enhancement found.",
+      "quote": "Searched: Teams shared contacts license meter copy paste; Teams copy paste mentions shared contacts preserved notifications admin policy licensing. Read Teams service description and licensing search results; none names a meter for preserved mentions or contacts.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 31,
+      "n": 18,
+      "where": "controls[0]; summary; Why it matters; Risk assessment: Data exposure; Governance controls",
+      "type": "absence",
+      "claim": "Microsoft documents no feature-specific admin UI control or Teams PowerShell parameter for retaining pasted @mentions and shared contacts.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Teams copy and paste mentions policy Set-CsTeamsMessagingPolicy. Opened and searched Teams settings and policies reference and Set-CsTeamsMessagingPolicy for paste, mention and shared contact; neither lists a feature-specific switch or parameter.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 19,
+      "where": "What's changing; front matter: confidence",
+      "type": "absence",
+      "claim": "Microsoft Learn does not describe this specific feature, leaving the roadmap as the source for its behaviour.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Teams paste shared contacts; Teams preserved mentions shared contacts copy paste automatically default rollout destinations. Opened Teams policies and cmdlet references; search excerpts concern Business Central cards and other products, not this roadmap feature.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 20,
+      "where": "What's changing; Open questions: destinations",
+      "type": "absence",
+      "claim": "Microsoft has not specified which paste destinations preserve mentions or contacts and which produce plain text.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Teams preserved mentions shared contacts copy paste automatically default rollout destinations; Teams pasted mention notification policy default. Read roadmap and search excerpts; no destination matrix or feature-specific destination rule found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 21,
+      "where": "What's changing; Risk assessment: Autonomy & actions; Open questions: notifications",
+      "type": "absence",
+      "claim": "Microsoft has not stated whether a pasted @mention notifies the mentioned person.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Teams pasted mention notification policy default; Teams copy paste mentions shared contacts preserved notifications admin policy licensing. Read roadmap, settings reference and notification excerpts; none states whether a preserved pasted mention triggers a notification.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 22,
+      "where": "Risk assessment: Data exposure; Open questions: destinations",
+      "type": "absence",
+      "claim": "The roadmap does not explain paste handling in chats with external or guest participants.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Teams intelligently displays an @mention, shared contact, or plain text based on where the content is pasted",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 23,
+      "where": "Risk assessment: Data exposure",
+      "type": "record",
+      "claim": "The roadmap does not specify what a pasted shared contact displays.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Teams intelligently displays an @mention, shared contact, or plain text based on where the content is pasted",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 24,
       "where": "Why it matters; Risk assessment: Change & support; Governance guidance: After rollout",
       "type": "behaviour",
       "claim": "Preserved shared contacts can appear as contact cards in pasted messages.",
       "status": "unsupported",
       "source": null,
-      "quote": "Searched: Teams pasted shared contact chat channel members see contact card @mention notification copying pasting. Read roadmap and search excerpts; card passages concern Business Central or Dynamics links, not preservation of Teams shared contacts.",
+      "quote": "Searched: Teams copied pasted shared contact card visible recipients guests external; Teams paste shared contacts. Read roadmap and Business Central contact-card excerpts; those describe an app integration, not the rendering of this feature's preserved shared contacts.",
       "severity": "major",
       "fix": "In Why it matters replace 'a live @mention or a contact card' with 'an @mention or a shared contact'. Replace 'contact cards' with 'shared contacts' in Risk assessment: Change & support and Governance guidance: After rollout."
     },
     {
-      "n": 32,
+      "n": 25,
       "where": "Risk assessment: Data exposure",
       "type": "behaviour",
       "claim": "Pasting a shared contact into another chat or channel shows that contact to the members of that conversation.",
       "status": "unsupported",
       "source": null,
-      "quote": "Searched: Teams pasted shared contact chat channel members see contact card @mention notification copying pasting. Read roadmap and excerpts; recipient visibility is stated for Business Central cards, not this feature, whose rendering is destination-dependent.",
+      "quote": "Searched: Teams copied pasted shared contact card visible recipients guests external. Read roadmap and Business Central Teams FAQ and contact-card excerpts; recipient visibility passages concern Business Central cards, not this destination-dependent paste feature.",
       "severity": "major",
       "fix": "Replace the first sentence with 'Test what members of the destination conversation can see after a shared contact is pasted and sent.'"
     },
     {
-      "n": 33,
+      "n": 26,
       "where": "Risk assessment: Security & identity; rationale: risk",
       "type": "record",
-      "claim": "The roadmap describes display changes, not new access, sign-in requirements, permissions or automated actions.",
+      "claim": "The roadmap describes display changes, not new access, sign-in or permissions.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "Microsoft Teams preserves @mentions and shared contacts when you copy and paste messages in chats and channels. Instead of defaulting to plain text, Teams intelligently displays an @mention, shared contact, or plain text based on where the content is pasted, reducing manual rework.",
@@ -388,21 +311,54 @@
       "fix": null
     },
     {
-      "n": 34,
-      "where": "Why it matters: what users can copy",
-      "type": "absence",
-      "claim": "No checked source describes this enhancement as changing what users can copy.",
+      "n": 27,
+      "where": "rationale: risk",
+      "type": "record",
+      "claim": "The roadmap describes no automated action beyond how copied content is displayed.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: Teams improved copy paste mentions shared contacts 558254 default admin policy license. Read roadmap and Teams policy references; no changed copying entitlement for this enhancement found. General meeting copy restrictions describe a separate control.",
+      "source": "roadmap record",
+      "quote": "Microsoft Teams preserves @mentions and shared contacts when you copy and paste messages in chats and channels. Instead of defaulting to plain text, Teams intelligently displays an @mention, shared contact, or plain text based on where the content is pasted, reducing manual rework.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 35,
+      "n": 28,
+      "where": "Why it matters; rationale: risk",
+      "type": "absence",
+      "claim": "No source describes this change as expanding what users can copy.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Teams copy paste mentions shared contacts preserved notifications admin policy licensing; Teams preserved mentions shared contacts copy paste automatically default rollout destinations. Read roadmap and policy references; no expansion of copyable content described.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 29,
+      "where": "Governance controls",
+      "type": "command",
+      "claim": "Set-CsTeamsMessagingPolicy has an AllowPasteInternetImage parameter.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmessagingpolicy?view=teams-ps",
+      "quote": "[-AllowPasteInternetImage <Boolean>]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 30,
+      "where": "Governance controls",
+      "type": "behaviour",
+      "claim": "AllowPasteInternetImage controls whether a user can paste internet-based images in compose.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmessagingpolicy?view=teams-ps",
+      "quote": "### -AllowPasteInternetImage\nDetermines if a user is allowed to paste internet-based images in compose. Possible values: True, False",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 31,
       "where": "Open questions: notifications",
       "type": "behaviour",
-      "claim": "Ordinary @mentions can generate recipient notifications.",
+      "claim": "An ordinary @mention can notify the mentioned person.",
       "status": "supported",
       "source": "https://learn.microsoft.com/troubleshoot/microsoftteams/teams-im-presence/deleted-messages-send-notifications-with-link",
       "quote": "When a user is \"at-mentioned\" (@ mentioned) in a deleted message, the notification in the feed will navigate to the channel but not to a specific message.",
@@ -410,22 +366,33 @@
       "fix": "Remove ', as a typed @mention does' from the first Open questions bullet; the comparison relies on an uncited source and is unnecessary to the question."
     },
     {
-      "n": 36,
+      "n": 32,
       "where": "front matter: impact; rationale: impact",
       "type": "consistency",
-      "claim": "The low impact rating fits a change to ordinary copy and paste across the listed Teams clients.",
+      "claim": "The low impact rating fits a change to ordinary Teams copy and paste across the listed clients.",
       "status": "contradicted",
       "source": "page",
-      "quote": "impact: \"low\"; 'This is a convenience change to a common task'. Standard: low means 'admins only, or a small opt-in group'; high means 'most users, or a change to default behaviour'.",
+      "quote": "impact: \"low\"; \"This is a convenience change to a common task\". The standard defines low as \"admins only, or a small opt-in group\" and high as \"most users, or a change to default behaviour\".",
       "severity": "minor",
       "fix": "Set impact to 'high' and replace its rationale with 'High. The roadmap describes a change to ordinary chat and channel copy and paste on Desktop, Mac and Web, rather than an admin-only capability or a small opt-in pilot.'"
+    },
+    {
+      "n": 33,
+      "where": "front matter: previewDate",
+      "type": "record",
+      "claim": "The roadmap supplies no preview date.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"previewDate\": null",
+      "severity": null,
+      "fix": null
     }
   ],
   "precheck": {
-    "at": "2026-12-01T05:53:41.216Z",
+    "at": "2026-12-04T06:08:51.942Z",
     "summary": {
       "links": 4,
-      "unreachable": 3,
+      "unreachable": 2,
       "uiPaths": 0,
       "uiPathsWithMissingWords": 0,
       "apiCalls": 0,
@@ -440,8 +407,8 @@
       },
       {
         "url": "https://learn.microsoft.com/office365/servicedescriptions/teams-service-description",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/microsoftteams/settings-policies-reference",
@@ -460,6 +427,12 @@
   "history": [
     {
       "date": "2026-11-28",
+      "status": "verified-with-gaps",
+      "version": 1,
+      "model": "gpt-6.1-sol"
+    },
+    {
+      "date": "2026-12-01",
       "status": "verified-with-gaps",
       "version": 1,
       "model": "gpt-6.1-sol"

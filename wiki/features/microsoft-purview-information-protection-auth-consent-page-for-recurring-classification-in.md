@@ -48,7 +48,7 @@ controls:
     ui: null
     api: null
     note: "Planned on the roadmap; Microsoft Learn documents no setting or cmdlet for it at the time of writing (December 2026)."
-  - governs: "Creating an on-demand classification scan and its scope, classifiers and file filters (today's alternative)"
+  - governs: "Creating an on-demand classification scan and its SharePoint location scope (today's alternative)"
     scope: "tenant"
     ui:
       surface: "Microsoft Purview portal"
@@ -63,7 +63,7 @@ controls:
     scope: "tenant"
     ui:
       surface: "Microsoft Purview portal"
-      path: "Usage center > Pay-as-you-go"
+      path: "Usage center > Pay-as-you-go > On-Demand Classification"
       docs: "https://learn.microsoft.com/purview/purview-billing-usage"
     api: null
     note: "Usage center is in preview. Whether recurring classification bills under On-Demand Classification is not yet published."
@@ -76,19 +76,23 @@ changes:
     note: "First briefing: roadmap plan for a consent page before recurring classification, with today's on-demand classification controls and billing as background."
   - date: "2026-12-04"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 2 of 46 statements contradicted, 1 unconfirmed; taken offline until corrected"
-version: 1
+  - date: "2026-12-04"
+    note: "Corrected: removed an unsupported claim that the consent page reads no data, narrowed the scan cmdlet row to SharePoint location scope, extended the Usage center path to On-Demand Classification, completed the pay-as-you-go consent route and dropped an unsupported policy-inventory step."
+  - date: "2026-12-04"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 47 statements confirmed"
+version: 2
 verification:
-  status: "held"
+  status: "verified"
   date: "2026-12-04"
-  version: 1
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 46
-  confirmed: 43
-  unconfirmed: 1
-  contradicted: 2
-  attempts: 1
-  hash: "aeee000d6667f922c7a95cd638915a31"
+  claims: 47
+  confirmed: 47
+  unconfirmed: 0
+  contradicted: 0
+  attempts: 0
+  hash: "51ecd4190f433a788bca9fec65e5ec03"
 ---
 
 ## What's changing
@@ -108,7 +112,7 @@ Microsoft has not stated what the page does on arrival. The roadmap's wording me
 ## Risk assessment
 
 **Data exposure**
-- The consent page reads no data itself. What recurring classification would read once consent is given is not documented; today's on-demand scans classify historical files in SharePoint, OneDrive and endpoints.
+- What recurring classification would read once consent is given is not documented; today's on-demand scans classify historical files in SharePoint, OneDrive and endpoints.
 
 **Security & identity**
 - The record does not say which role grants consent, or whether consent is a Microsoft Entra application permission, a billing agreement or a portal setting. Running an on-demand scan today needs membership of the Compliance Administrator role group.
@@ -141,8 +145,7 @@ Microsoft has not stated what the page does on arrival. The roadmap's wording me
 
 ### Before rollout
 - Decide who in the compliance team may grant consent for recurring classification, and record the decision.
-- List the active DLP, auto-labeling, retention and Insider Risk Management policies that act on SharePoint and OneDrive files, since refreshed classification on on-demand scans triggers them.
-- Check On-Demand Classification usage and its paused or active state in Usage center > Pay-as-you-go to see what scans cost today.
+- Check On-Demand Classification usage and its paused or active state in Usage center > Pay-as-you-go > On-Demand Classification to see what scans cost today.
 
 ### At rollout
 - Read the consent page in full when it appears in preview, and note what it says about scope, billing and withdrawal before accepting.
@@ -160,8 +163,8 @@ Microsoft has not stated what the page does on arrival. The roadmap's wording me
 <thead><tr><th>Control</th><th>Admin UI</th><th>API and automation</th></tr></thead>
 <tbody>
 <tr><td data-label="Control"><strong>Granting or withdrawing consent for recurring classification</strong><br><small>Tenant</small><br><small class="controls__note">Planned on the roadmap; Microsoft Learn documents no setting or cmdlet for it at the time of writing (December 2026).</small></td><td data-label="Admin UI"><em class="controls__gap">Not yet documented</em></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
-<tr><td data-label="Control"><strong>Creating an on-demand classification scan and its scope, classifiers and file filters (today's alternative)</strong><br><small>Tenant</small><br><small class="controls__note">Needs the Compliance Administrator role group. Governs today's admin-started scans, not recurring classification.</small></td><td data-label="Admin UI"><strong>Microsoft Purview portal</strong><br>Information Protection › Classifiers › On-demand classification › New scan <a href="https://learn.microsoft.com/purview/on-demand-classification" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>New-SensitiveInformationScan -Name &lt;name&gt; -SharePointLocation All</code> <a href="https://learn.microsoft.com/powershell/module/exchangepowershell/new-sensitiveinformationscan" rel="noopener" class="controls__docs">Learn</a></td></tr>
-<tr><td data-label="Control"><strong>Whether On-Demand Classification pay-as-you-go usage is paused or active</strong><br><small>Tenant</small><br><small class="controls__note">Usage center is in preview. Whether recurring classification bills under On-Demand Classification is not yet published.</small></td><td data-label="Admin UI"><strong>Microsoft Purview portal</strong><br>Usage center › Pay-as-you-go <a href="https://learn.microsoft.com/purview/purview-billing-usage" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
+<tr><td data-label="Control"><strong>Creating an on-demand classification scan and its SharePoint location scope (today's alternative)</strong><br><small>Tenant</small><br><small class="controls__note">Needs the Compliance Administrator role group. Governs today's admin-started scans, not recurring classification.</small></td><td data-label="Admin UI"><strong>Microsoft Purview portal</strong><br>Information Protection › Classifiers › On-demand classification › New scan <a href="https://learn.microsoft.com/purview/on-demand-classification" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>New-SensitiveInformationScan -Name &lt;name&gt; -SharePointLocation All</code> <a href="https://learn.microsoft.com/powershell/module/exchangepowershell/new-sensitiveinformationscan" rel="noopener" class="controls__docs">Learn</a></td></tr>
+<tr><td data-label="Control"><strong>Whether On-Demand Classification pay-as-you-go usage is paused or active</strong><br><small>Tenant</small><br><small class="controls__note">Usage center is in preview. Whether recurring classification bills under On-Demand Classification is not yet published.</small></td><td data-label="Admin UI"><strong>Microsoft Purview portal</strong><br>Usage center › Pay-as-you-go › On-Demand Classification <a href="https://learn.microsoft.com/purview/purview-billing-usage" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
 </tbody>
 </table>
 
@@ -170,7 +173,7 @@ Microsoft Learn documents no setting or cmdlet for granting or withdrawing conse
 ## Open questions
 
 - Who can grant consent for recurring classification: a Global Administrator, a Compliance Administrator or another role? Watch the Information Protection pages on Learn.
-- Is this consent the same as the existing [pay-as-you-go consent](https://learn.microsoft.com/purview/purview-payg-consent-based-enablement) under Settings > Account overview, a Microsoft Entra app permission, or something new?
+- Is this consent the same as the existing [pay-as-you-go consent](https://learn.microsoft.com/purview/purview-payg-consent-based-enablement) under Settings > Account overview > Review Consent, a Microsoft Entra app permission, or something new?
 - Can consent be withdrawn, and does withdrawing it stop refreshes already scheduled?
 - How is recurring classification billed, and does it count under On-Demand Classification in the Usage center?
 - Does a recurring refresh trigger the same DLP, labeling, retention and Insider Risk Management policy actions as an on-demand scan?
@@ -179,15 +182,4 @@ Microsoft Learn documents no setting or cmdlet for granting or withdrawing conse
 risk: Low. The roadmap item says recurring classification needs the customer to grant consent, so the page is a gate in front of the refresh rather than a change that acts on content by itself.
 cost: Low. The only known cost is admin time to decide on consent. Licensing and any meter for recurring classification are not yet published; today's on-demand classification is billed pay-as-you-go per asset classified.
 impact: Low. Compliance administrators are the people who would see and act on a consent page; no source describes the page reaching end users.
--->
-
-<!-- verifier-findings (2026-12-04, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, major] Risk assessment: Data exposure / behaviour: The consent page reads no data itself. | Found: Searched: Purview recurring classification data access consent page. Read the roadmap, on-demand-classification and purview-payg-consent-based-enablement; none states that this planned page reads no data. | Fix: Remove the sentence 'The consent page reads no data itself.' Keep the following sentence stating that recurring classification's data access is not documented.
-- [contradicted, blocker] controls[1].api / command: New-SensitiveInformationScan -Name <name> -SharePointLocation All implements the row's creation, scope, classifier and file-filter control. | Found: New-SensitiveInformationScan "SharePoint scan" -SharePointLocation All New-SensitiveInformationScanRule "SharePoint scan rule" -ContentExtensionMatchesWords "pdf", "docx" -Policy "SharePoint scan" -Workload SharePoint | Fix: Keep the valid call, but narrow controls[1].governs and its rendered table label to "Creating an on-demand classification scan and its SharePoint location scope (today's alternative)". The call sets locations, not classifiers or file filters; the cited example sets file filters with a separate New-SensitiveInformationScanRule operation. | Source: https://learn.microsoft.com/powershell/module/exchangepowershell/new-sensitiveinformationscan
-These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[2].ui; Governance guidance: Before rollout / admin-path: Microsoft Purview portal > Usage center > Pay-as-you-go is the route to the On-Demand Classification pause control. | Found: To access the Usage center > Pay-as-you-go and Usage center > Premium usage pages The pay-as-you-go usage page also lets you toggle the features listed between paused and active states. | Fix: Extend controls[2].ui.path and its rendered route to 'Usage center > Pay-as-you-go > On-Demand Classification', ending at that feature's paused/active toggle rather than the page containing it. | Source: https://learn.microsoft.com/purview/purview-billing-usage
-- [supported, minor] Open questions: existing pay-as-you-go consent / admin-path: The existing pay-as-you-go consent experience is under Microsoft Purview portal > Settings > Account overview. | Found: Open the Microsoft Purview portal > Settings > Account overview in the new Microsoft Purview portal. Select Review Consent and switch to the pay-as-you-go model. | Fix: Replace the route in the question with 'Settings > Account overview > Review Consent'. This is the documented existing consent route, not a route to the planned recurring-classification consent page. | Source: https://learn.microsoft.com/purview/purview-payg-consent-based-enablement
-- [contradicted, minor] Governance guidance: Before rollout / consistency: The checklist asks readers to inventory active DLP, auto-labeling, retention and Insider Risk Management policies, but the controls table has no corresponding policy-control row. | Found: List the active DLP, auto-labeling, retention and Insider Risk Management policies that act on SharePoint and OneDrive files Controls: recurring-classification consent; creating an on-demand scan; On-Demand Classification usage paused or active. | Fix: The Before rollout policy-inventory step has no corresponding controls-table row. Remove that checklist bullet; do not add unverified control rows.
 -->

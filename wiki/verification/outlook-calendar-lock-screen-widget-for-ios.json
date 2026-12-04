@@ -2,39 +2,44 @@
   "slug": "outlook-calendar-lock-screen-widget-for-ios",
   "roadmapId": 582705,
   "title": "Outlook for iOS: calendar widget on the iPhone and iPad lock screen",
-  "status": "held",
+  "status": "verified-with-gaps",
   "date": "2026-12-04",
-  "version": 1,
+  "version": 2,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
-  "attempts": 1,
+  "attempts": 0,
   "standard": "8d9ea11d6387",
   "writerStandard": "09a7e0bf2292",
-  "verifierVerdict": "hold",
+  "verifierVerdict": "pass",
   "notes": [],
-  "hold": {
-    "reason": "failed",
-    "since": "2026-12-04",
-    "reasons": [
-      "4 blocking findings (claims 22, 23, 48, 53)"
-    ]
-  },
+  "hold": null,
   "counts": {
-    "claims": 53,
-    "confirmed": 49,
-    "unconfirmed": 3,
-    "contradicted": 1,
-    "blocker": 4,
+    "claims": 55,
+    "confirmed": 55,
+    "unconfirmed": 0,
+    "contradicted": 0,
+    "blocker": 0,
     "major": 0,
     "minor": 1
   },
-  "summary": "Hold: the briefing promises that restricted users will not see work meetings in the new widget without documentation confirming that the existing controls govern it. The broad native-app control is paired with automation documented only for widget sync, its UI link omits the setting, and the commercial licensing description drops the desktop-app entitlement requirement.",
+  "summary": "The roadmap description, licensing and documented Intune controls support the briefing. The app protection path omits intermediate wizard pages, a minor correction; the page appropriately leaves the new lock screen widget's default and specific control behaviour unconfirmed.",
   "claims": [
     {
       "n": 1,
-      "where": "title; What's changing; Scope: Users",
+      "where": "title; summary; What's changing; rationale: cost",
       "type": "record",
-      "claim": "Microsoft plans an Outlook calendar widget for the iPhone and iPad lock screen.",
+      "claim": "Microsoft plans an Outlook calendar lock screen widget for iOS.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Outlook: Calendar Lock Screen Widget for iOS",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 2,
+      "where": "title; What's changing; Scope: Users; rationale: risk and impact",
+      "type": "record",
+      "claim": "The planned widget is for the iPhone and iPad lock screen.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "Stay on top of your day with the new Outlook calendar widget for the iPhone and iPad lock screen.",
@@ -42,10 +47,10 @@
       "fix": null
     },
     {
-      "n": 2,
-      "where": "summary; What's changing; Risk assessment; rationale: risk",
+      "n": 3,
+      "where": "summary; What's changing; Risk assessment: Data exposure; rationale: risk",
       "type": "record",
-      "claim": "The widget shows the user's next meeting.",
+      "claim": "The widget identifies the user's next meeting on the lock screen.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "See what your next meeting is, when it starts, and where it is at a glance, without opening Outlook.",
@@ -53,8 +58,8 @@
       "fix": null
     },
     {
-      "n": 3,
-      "where": "summary; What's changing; Risk assessment; rationale: risk",
+      "n": 4,
+      "where": "summary; What's changing; Risk assessment: Data exposure; rationale: risk",
       "type": "record",
       "claim": "The widget shows the next meeting's start time.",
       "status": "supported",
@@ -64,8 +69,8 @@
       "fix": null
     },
     {
-      "n": 4,
-      "where": "summary; What's changing; Risk assessment; rationale: risk",
+      "n": 5,
+      "where": "summary; What's changing; Risk assessment: Data exposure; rationale: risk",
       "type": "record",
       "claim": "The widget shows the next meeting's location.",
       "status": "supported",
@@ -75,21 +80,21 @@
       "fix": null
     },
     {
-      "n": 5,
+      "n": 6,
       "where": "What's changing; Why it matters",
       "type": "record",
-      "claim": "Meeting details can be seen on the lock screen without opening Outlook.",
+      "claim": "The meeting information can be viewed without opening Outlook.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "new Outlook calendar widget for the iPhone and iPad lock screen. See what your next meeting is, when it starts, and where it is at a glance, without opening Outlook.",
+      "quote": "See what your next meeting is, when it starts, and where it is at a glance, without opening Outlook.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 6,
+      "n": 7,
       "where": "What's changing",
       "type": "record",
-      "claim": "Tapping the widget opens the meeting or calendar.",
+      "claim": "Tapping the widget takes the user to the meeting or calendar.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "Tap the widget to go straight to the meeting or your calendar.",
@@ -97,7 +102,7 @@
       "fix": null
     },
     {
-      "n": 7,
+      "n": 8,
       "where": "front matter: status; What's changing; Scope: Status",
       "type": "record",
       "claim": "The roadmap status is In development.",
@@ -108,10 +113,10 @@
       "fix": null
     },
     {
-      "n": 8,
+      "n": 9,
       "where": "front matter: targetDate; summary; What's changing; Scope: Status",
       "type": "record",
-      "claim": "The roadmap targets January CY2027.",
+      "claim": "The roadmap targets January CY2027 rather than committing to a release date.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"targetDate\": \"January CY2027\"",
@@ -119,10 +124,10 @@
       "fix": null
     },
     {
-      "n": 9,
+      "n": 10,
       "where": "front matter: releasePhase; What's changing",
       "type": "record",
-      "claim": "The release phase is General Availability.",
+      "claim": "The listed release phase is General Availability.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"releasePhase\": [\"General Availability\"]",
@@ -130,10 +135,10 @@
       "fix": null
     },
     {
-      "n": 10,
+      "n": 11,
       "where": "front matter: clouds; What's changing; Scope: Clouds",
       "type": "record",
-      "claim": "The record lists Worldwide (Standard Multi-Tenant), GCC and GCC High.",
+      "claim": "The roadmap lists Worldwide (Standard Multi-Tenant), GCC and GCC High.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\", \"GCC\", \"GCC High\"]",
@@ -141,10 +146,10 @@
       "fix": null
     },
     {
-      "n": 11,
+      "n": 12,
       "where": "front matter: platforms; What's changing; Scope: Platform",
       "type": "record",
-      "claim": "iOS is the only platform listed in the record.",
+      "claim": "iOS is the only platform listed in the roadmap record.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"platforms\": [\"iOS\"]",
@@ -152,21 +157,10 @@
       "fix": null
     },
     {
-      "n": 12,
-      "where": "front matter: roadmapModified",
-      "type": "record",
-      "claim": "The roadmap record was modified at 2026-12-04T00:17:04.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"modified\": \"2026-12-04T00:17:04\"",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 13,
       "where": "front matter: previewDate",
       "type": "record",
-      "claim": "The record supplies no preview date.",
+      "claim": "The roadmap supplies no preview date.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"previewDate\": null",
@@ -175,317 +169,174 @@
     },
     {
       "n": 14,
-      "where": "front matter: defaultState; What's changing; Why it matters",
+      "where": "front matter: defaultState; What's changing; Why it matters; Open questions",
       "type": "default",
-      "claim": "Microsoft has not stated the new lock screen widget's arrival default or whether every user receives it with an app update.",
+      "claim": "Microsoft has not stated the new lock screen widget's arrival default or universal availability after updating.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Outlook iOS \"lock screen\" \"widget\"; \"Outlook\" \"lock screen widget\" \"default\" \"private\". Read roadmap, Outlook app configuration and iOS app protection references; none states this widget's arrival default.",
+      "quote": "Searched: Outlook \"lock screen widget\" \"default\"; Outlook iOS calendar lock screen widget default availability. Read roadmap, Outlook app configuration and mobile release notes; no arrival default stated.",
       "severity": null,
       "fix": null
     },
     {
       "n": 15,
-      "where": "What's changing; Governance controls; Open questions",
+      "where": "What's changing; Governance guidance: At rollout",
       "type": "absence",
-      "claim": "The technical documentation does not yet describe the new lock screen widget or confirm how the existing widget controls work with it.",
+      "claim": "Microsoft Learn does not yet describe this planned lock screen widget's specific behaviour.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Outlook iOS \"lock screen\" \"widget\"; \"Outlook\" \"lock screen widget\" \"WidgetsAvailable\". Read Outlook app configuration and iOS app protection references: they discuss widgets generally, not this new widget.",
+      "quote": "Searched: \"Outlook\" \"lock screen widget\". Opened Outlook app configuration and mobile release notes; found general widgets and an older Timeline Widget, not this planned lock screen widget.",
       "severity": null,
       "fix": null
     },
     {
       "n": 16,
-      "where": "What's changing; Open questions",
+      "where": "What's changing; Open questions: private meetings",
       "type": "absence",
-      "claim": "Microsoft has not stated what the new widget shows for private meetings.",
+      "claim": "Microsoft has not stated what the planned widget shows for private meetings.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: \"Outlook\" \"lock screen\" \"private meetings\" widget; \"Outlook\" \"lock screen widget\" \"default\" \"private\". Read roadmap and Outlook app configuration reference; no private-meeting rendering rule was found.",
+      "quote": "Searched: \"Outlook\" \"lock screen widget\" \"private\". Opened Outlook app configuration and mobile release notes; neither documents this widget's private-meeting display.",
       "severity": null,
       "fix": null
     },
     {
       "n": 17,
-      "where": "What's changing; Open questions",
+      "where": "What's changing; Open questions: sensitivity labels",
       "type": "absence",
-      "claim": "Microsoft has not stated what the new widget shows for sensitivity-labelled meetings.",
+      "claim": "Microsoft has not stated what the planned widget shows for sensitivity-labelled meetings.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Outlook iOS calendar lock screen widget default private sensitivity meeting licensing price. Read sensitivity-labels-meetings search excerpts and Outlook app configuration reference; neither describes this widget's labelled-meeting display.",
+      "quote": "Searched: Outlook iOS calendar lock screen widget default availability licensing price meter sensitivity private meetings selective wipe. Opened sensitivity-labels-meetings, Outlook app configuration and mobile release notes; no widget-specific display rules found.",
       "severity": null,
       "fix": null
     },
     {
       "n": 18,
-      "where": "Risk assessment: Security & identity",
-      "type": "record",
-      "claim": "The roadmap description names no new sign-in requirement.",
+      "where": "controls[0].ui; Governance controls: first table row",
+      "type": "admin-path",
+      "claim": "The Intune path reaches Sync policy managed app data with native apps or add-ins through an iOS/iPadOS policy's Data protection page.",
       "status": "supported",
-      "source": "roadmap record",
-      "quote": "See what your next meeting is, when it starts, and where it is at a glance, without opening Outlook. Tap the widget to go straight to the meeting or your calendar.",
-      "severity": null,
-      "fix": null
+      "source": "https://learn.microsoft.com/intune/app-management/protection/create-policy",
+      "quote": "Select Apps > Protection. ... Select Create policy and select either iOS/iPadOS or Android. ... On the Basics page ... Select Next to display the Apps page. ... Select Next to display the Data protection page.",
+      "severity": "minor",
+      "fix": "In controls[0].ui.path and the first rendered table row, include the omitted wizard pages and app selection: 'Apps > Protection > Create policy > iOS/iPadOS > Basics > Apps > Target policy to > Selected apps > Select public apps > app > Data protection > Sync policy managed app data with native apps or add-ins'. The route is documented at https://learn.microsoft.com/intune/app-management/protection/create-policy; the existing settings-reference docs link correctly documents the final control."
     },
     {
       "n": 19,
-      "where": "Risk assessment: Security & identity",
-      "type": "record",
-      "claim": "The roadmap description names no new permission.",
+      "where": "controls[0].api; Governance controls: first table row",
+      "type": "command",
+      "claim": "Update-MgBetaDeviceAppManagementiOSManagedAppProtection with IosManagedAppProtectionId and AllowWidgetContentSync:$false updates widget content sync for the identified iOS app protection policy.",
       "status": "supported",
-      "source": "roadmap record",
-      "quote": "Stay on top of your day with the new Outlook calendar widget for the iPhone and iPad lock screen. See what your next meeting is, when it starts, and where it is at a glance, without opening Outlook.",
+      "source": "https://learn.microsoft.com/powershell/module/microsoft.graph.beta.devices.corporatemanagement/update-mgbetadeviceappmanagementiosmanagedappprotection?view=graph-powershell-beta",
+      "quote": "Update-MgBetaDeviceAppManagementiOSManagedAppProtection ... -IosManagedAppProtectionId <string> ... [-AllowWidgetContentSync] ... Indicates if content sync for widgets is allowed for iOS on App Protection Policies",
       "severity": null,
       "fix": null
     },
     {
       "n": 20,
-      "where": "Risk assessment: Security & identity",
-      "type": "record",
-      "claim": "The roadmap description names no new account requirement.",
+      "where": "controls[0].scope; Governance controls: first table row",
+      "type": "applicability",
+      "claim": "An app protection policy can be assigned at user-group scope.",
       "status": "supported",
-      "source": "roadmap record",
-      "quote": "Stay on top of your day with the new Outlook calendar widget for the iPhone and iPad lock screen. See what your next meeting is, when it starts, and where it is at a glance, without opening Outlook.",
+      "source": "https://learn.microsoft.com/intune/app-management/protection/create-policy",
+      "quote": "The Assignments page allows you to assign the app protection policy to groups of users. You must apply the policy to a group of users to have the policy take effect.",
       "severity": null,
       "fix": null
     },
     {
       "n": 21,
-      "where": "Risk assessment: Autonomy & actions",
-      "type": "record",
-      "claim": "The roadmap describes a display and tap-through widget rather than autonomous actions.",
+      "where": "controls[0].governs; Why it matters; Risk assessment: Data exposure",
+      "type": "applicability",
+      "claim": "Setting Sync policy managed app data with native apps or add-ins to Block prevents policy-managed Outlook for iOS from saving work data to widgets.",
       "status": "supported",
-      "source": "roadmap record",
-      "quote": "See what your next meeting is, when it starts, and where it is at a glance, without opening Outlook. Tap the widget to go straight to the meeting or your calendar.",
+      "source": "https://learn.microsoft.com/intune/app-management/protection/ref-settings-ios#data-protection",
+      "quote": "Choose Block to prevent policy managed apps from saving data to the device's native apps (Contacts, Calendar and widgets) ... The following apps support this feature: ... Outlook for iOS",
       "severity": null,
       "fix": null
     },
     {
       "n": 22,
-      "where": "controls[0].ui",
-      "type": "admin-path",
-      "claim": "The linked create-policy reference documents the route through Data protection to Sync policy managed app data with native apps or add-ins.",
-      "status": "unsupported",
-      "source": null,
-      "quote": "Searched: setting label in create-policy and ref-settings-ios. Opened both: create-policy reaches Data protection and links to the settings reference, but does not contain the control's own label or final steps; ref-settings-ios contains the setting.",
-      "severity": "blocker",
-      "fix": "Set controls[0].ui.docs and the corresponding rendered UI Learn link to https://learn.microsoft.com/intune/app-management/protection/ref-settings-ios#data-protection. Keep create-policy in sources for the route into the wizard; the route itself is supported by the two pages together."
+      "where": "controls[0].note; Risk assessment: Change & support; Governance controls",
+      "type": "behaviour",
+      "claim": "The broad app protection Block setting also disables Save Contacts for the work account.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-for-ios-and-android/outlook-for-ios-and-android-configuration-with-microsoft-intune",
+      "quote": "If this setting is set to Block, Save Contacts, Sync Calendars, and Add-ins are disabled for the work or school account and their associated App Configuration Policy settings are ignored.",
+      "severity": null,
+      "fix": null
     },
     {
       "n": 23,
-      "where": "controls[0].api",
-      "type": "command",
-      "claim": "Update-MgBetaDeviceAppManagementiOSManagedAppProtection -IosManagedAppProtectionId <string> -AllowWidgetContentSync:$false automates the row's broad native-app, widget and add-in control.",
-      "status": "unsupported",
-      "source": null,
-      "quote": "Searched: \"Sync policy managed app data\" \"contactSyncBlocked\"; \"AllowWidgetContentSync\" \"native\". Read Update/New cmdlet references and Outlook configuration. The parameter is documented for widget sync, not the broad UI setting or its native-app/add-in effects.",
-      "severity": "blocker",
-      "fix": "Retain the valid widget-sync call, but narrow controls[0].governs to 'Whether Outlook for iOS may sync work data to widgets under an app protection policy'. Replace its note with 'The UI Block setting also disables Save Contacts, Sync Calendars and add-ins. The PowerShell parameter controls widget content sync; it is not documented as equivalent to the broader UI setting.' Apply the same changes to the rendered row. Reference: https://learn.microsoft.com/powershell/module/microsoft.graph.beta.devices.corporatemanagement/update-mgbetadeviceappmanagementiosmanagedappprotection?view=graph-powershell-beta."
+      "where": "controls[0].note; Risk assessment: Change & support; Governance controls",
+      "type": "behaviour",
+      "claim": "The broad app protection Block setting also disables Sync Calendars for the work account.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-for-ios-and-android/outlook-for-ios-and-android-configuration-with-microsoft-intune",
+      "quote": "If this setting is set to Block, Save Contacts, Sync Calendars, and Add-ins are disabled for the work or school account and their associated App Configuration Policy settings are ignored.",
+      "severity": null,
+      "fix": null
     },
     {
       "n": 24,
-      "where": "controls[0].note",
+      "where": "controls[0].note; Risk assessment: Change & support; Governance controls",
       "type": "behaviour",
-      "claim": "AllowWidgetContentSync indicates whether widget content sync is allowed for iOS app protection policies.",
+      "claim": "The broad app protection Block setting also disables add-ins for the work account.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/powershell/module/microsoft.graph.beta.devices.corporatemanagement/update-mgbetadeviceappmanagementiosmanagedappprotection?view=graph-powershell-beta",
-      "quote": "Indicates if content sync for widgets is allowed for iOS on App Protection Policies",
+      "source": "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-for-ios-and-android/outlook-for-ios-and-android-configuration-with-microsoft-intune",
+      "quote": "If this setting is set to Block, Save Contacts, Sync Calendars, and Add-ins are disabled for the work or school account and their associated App Configuration Policy settings are ignored.",
       "severity": null,
       "fix": null
     },
     {
       "n": 25,
-      "where": "controls[1].ui",
-      "type": "admin-path",
-      "claim": "A Managed apps configuration policy is reached through Apps > Configuration > Create > Managed apps > Select public apps > app > Settings > General configuration settings.",
+      "where": "controls[0].note; Governance controls: first table row",
+      "type": "absence",
+      "claim": "AllowWidgetContentSync is not documented as equivalent to the broader native-apps UI setting.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/intune/app-management/configuration/configure-managed-apps",
-      "quote": "Choose the **Apps** > **Configuration** > **Create** > **Managed apps**. ... On the **Basics** page ... Choose either **Select public apps** or **Select custom apps** ... Click **Next** to display the **Settings** page.",
-      "severity": "minor",
-      "fix": "Include the omitted Basics heading: 'Apps > Configuration > Create > Managed apps > Basics > Select public apps > app > Settings > General configuration settings', in both the front matter and rendered row."
+      "source": null,
+      "quote": "Searched: \"AllowWidgetContentSync\" \"native\"; \"allowWidgetContentSync\" \"iOS\". Read the update cmdlet's syntax and parameter description, iOS APP reference and Outlook app configuration; the parameter describes widget content sync, not the broader setting.",
+      "severity": null,
+      "fix": null
     },
     {
       "n": 26,
-      "where": "controls[1].api; controls[1].note",
-      "type": "command",
-      "claim": "PATCH /v1.0/deviceAppManagement/targetedManagedAppConfigurations/{targetedManagedAppConfigurationId} updates an app configuration policy, with customSettings carrying configuration key/value pairs.",
+      "where": "controls[1].ui; Governance controls: second table row",
+      "type": "admin-path",
+      "claim": "Intune exposes managed-app key/value configuration at Apps > Configuration > Create > Managed apps > Basics > Select public apps > app > Settings > General configuration settings.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/graph/api/intune-mam-targetedmanagedappconfiguration-update?view=graph-rest-1.0",
-      "quote": "PATCH https://graph.microsoft.com/v1.0/deviceAppManagement/targetedManagedAppConfigurations/{targetedManagedAppConfigurationId} ... customSettings ... A set of string key and string value pairs to be sent to apps for users to whom the configuration is scoped",
+      "source": "https://learn.microsoft.com/intune/app-management/configuration/configure-managed-apps",
+      "quote": "Choose the Apps > Configuration > Create > Managed apps. ... On the Basics page ... Choose either Select public apps or Select custom apps ... Click Next to display the Settings page. ... General configuration settings",
       "severity": null,
       "fix": null
     },
     {
       "n": 27,
-      "where": "Why it matters; Risk assessment: Data exposure",
-      "type": "applicability",
-      "claim": "The native-app/add-in app protection setting can block policy-managed Outlook for iOS data from being saved to widgets.",
+      "where": "controls[1].api; Governance controls: second table row",
+      "type": "command",
+      "claim": "PATCH /v1.0/deviceAppManagement/targetedManagedAppConfigurations/{targetedManagedAppConfigurationId} updates a managed-app configuration.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/intune/app-management/protection/ref-settings-ios",
-      "quote": "Choose Block to prevent policy managed apps from saving data to the device's native apps (Contacts, Calendar and widgets) and to prevent the use of add-ins within the policy managed apps.",
+      "source": "https://learn.microsoft.com/graph/api/intune-mam-targetedmanagedappconfiguration-update?view=graph-rest-1.0",
+      "quote": "Update the properties of a targetedManagedAppConfiguration object. ... PATCH https://graph.microsoft.com/v1.0/deviceAppManagement/targetedManagedAppConfigurations/{targetedManagedAppConfigurationId}",
       "severity": null,
       "fix": null
     },
     {
       "n": 28,
-      "where": "controls[0].note; Risk assessment: Change & support; Governance controls",
-      "type": "behaviour",
-      "claim": "Setting the broad app protection control to Block disables Save Contacts for the work or school account.",
+      "where": "controls[1].note; Governance controls: second table row",
+      "type": "command",
+      "claim": "The Graph request sets the app configuration key/value pairs through customSettings.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-for-ios-and-android/outlook-for-ios-and-android-configuration-with-microsoft-intune",
-      "quote": "If this setting is set to **Block**, *Save Contacts*, *Sync Calendars*, and *Add-ins* are disabled for the work or school account and their associated App Configuration Policy settings are ignored.",
+      "source": "https://learn.microsoft.com/graph/api/intune-mam-targetedmanagedappconfiguration-update?view=graph-rest-1.0",
+      "quote": "customSettings | keyValuePair collection | A set of string key and string value pairs to be sent to apps for users to whom the configuration is scoped, unalterned by this service",
       "severity": null,
       "fix": null
     },
     {
       "n": 29,
-      "where": "controls[0].note; Risk assessment: Change & support; Governance controls",
-      "type": "behaviour",
-      "claim": "Setting the broad app protection control to Block disables Sync Calendars for the work or school account.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-for-ios-and-android/outlook-for-ios-and-android-configuration-with-microsoft-intune",
-      "quote": "If this setting is set to **Block**, *Save Contacts*, *Sync Calendars*, and *Add-ins* are disabled for the work or school account and their associated App Configuration Policy settings are ignored.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 30,
-      "where": "controls[0].note; Risk assessment: Change & support; Governance controls",
-      "type": "behaviour",
-      "claim": "Setting the broad app protection control to Block disables add-ins for the work or school account.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-for-ios-and-android/outlook-for-ios-and-android-configuration-with-microsoft-intune",
-      "quote": "If this setting is set to **Block**, *Save Contacts*, *Sync Calendars*, and *Add-ins* are disabled for the work or school account and their associated App Configuration Policy settings are ignored.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 31,
-      "where": "Governance controls",
-      "type": "behaviour",
-      "claim": "The associated app configuration settings for those features are ignored when the broad control is Block.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-for-ios-and-android/outlook-for-ios-and-android-configuration-with-microsoft-intune",
-      "quote": "If this setting is set to **Block**, *Save Contacts*, *Sync Calendars*, and *Add-ins* are disabled for the work or school account and their associated App Configuration Policy settings are ignored.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 32,
-      "where": "Governance controls",
-      "type": "default",
-      "claim": "The existing native-app/add-in app protection setting defaults to Allow.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-for-ios-and-android/outlook-for-ios-and-android-configuration-with-microsoft-intune",
-      "quote": "the setting **Sync policy managed app data with native apps or add-ins** defines whether *Save Contacts*, *Sync Calendars*, and *Add-ins* are available for use within the work or school account. By default, this setting is set to **Allow**.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 33,
-      "where": "controls[1].note; Why it matters; Risk assessment; Governance guidance",
-      "type": "behaviour",
-      "claim": "Setting com.microsoft.outlook.WidgetsAvailable.IntuneMAMOnly to false blocks Outlook widget synchronization.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-for-ios-and-android/outlook-for-ios-and-android-configuration-with-microsoft-intune",
-      "quote": "com.microsoft.outlook.WidgetsAvailable.IntuneMAMOnly ... Configuring this setting to *false* blocks the widget synchronization when the **App Protection Policy** setting is set to **Allowed**.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 34,
-      "where": "controls[1].note; Governance controls",
-      "type": "behaviour",
-      "claim": "The Outlook widget key provides granular blocking when the app protection setting is Allow.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-for-ios-and-android/outlook-for-ios-and-android-configuration-with-microsoft-intune",
-      "quote": "Configuring this setting to *false* blocks the widget synchronization when the **App Protection Policy** setting is set to **Allowed**.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 35,
-      "where": "controls[1].governs; Risk assessment: Change & support; Governance guidance",
-      "type": "behaviour",
-      "claim": "The widget key can block widget sync independently rather than imposing the broad native-app/add-in block.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-for-ios-and-android/outlook-for-ios-and-android-configuration-with-microsoft-intune",
-      "quote": "Here's an example that allows calendar sync but disallows widget sync: ... Sync policy managed app data with native apps or add-ins ... allow ... com.microsoft.outlook.WidgetsAvailable.IntuneMAMOnly ... false",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 36,
-      "where": "Risk assessment: Data exposure",
+      "where": "controls[1].scope; Governance controls: second table row",
       "type": "applicability",
-      "claim": "Org Data Notifications is documented for removing sensitive data from mail and calendar notifications.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-for-ios-and-android/outlook-for-ios-and-android-configuration-with-microsoft-intune",
-      "quote": "Recognizing that these notifications may include sensitive data, organizations can use an Intune App Protection Policy setting, **Org Data Notifications** to remove the sensitive data.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 37,
-      "where": "Governance controls",
-      "type": "behaviour",
-      "claim": "The app protection reference warns that applications might not honour the native-app/add-in setting.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/intune/app-management/protection/ref-settings-ios",
-      "quote": "Applications might provide more controls to customize the data sync behavior to specific native apps or not honor this control.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 38,
-      "where": "Scope: Controls",
-      "type": "behaviour",
-      "claim": "Outlook configuration keys marked Managed apps are delivered through the App Protection Policy channel.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-for-ios-and-android/outlook-for-ios-and-android-configuration-with-microsoft-intune",
-      "quote": "Configuration keys identified with the **Managed apps** device enrollment type are delivered through the App Protection Policy channel.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 39,
-      "where": "Scope: Controls",
-      "type": "applicability",
-      "claim": "Managed apps configuration can reach enrolled and unenrolled devices.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/intune/app-management/configuration/configure-managed-apps",
-      "quote": "By using the MAM channel, apps can receive app configuration policies regardless of the device enrollment state.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 40,
-      "where": "Scope: Controls",
-      "type": "applicability",
-      "claim": "The controls govern work or school data in policy-managed Outlook rather than personal app use.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/intune/app-management/protection/create-policy",
-      "quote": "These policy settings are enforced only when using apps in the work context. When end users use the app to do a personal task, they aren't affected by these policies.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 41,
-      "where": "controls[0].scope; Governance guidance",
-      "type": "applicability",
-      "claim": "The app protection policy can be assigned to groups of users.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/intune/app-management/protection/create-policy",
-      "quote": "The **Assignments** page allows you to assign the app protection policy to groups of users. You must apply the policy to a group of users to have the policy take effect.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 42,
-      "where": "controls[1].scope; Governance guidance",
-      "type": "applicability",
-      "claim": "Managed apps configuration policies can be assigned to groups of users.",
+      "claim": "A managed-app configuration policy can be assigned at user-group scope.",
       "status": "supported",
       "source": "https://learn.microsoft.com/intune/app-management/configuration/configure-managed-apps",
       "quote": "After the configuration is created, you can assign its settings to groups of users.",
@@ -493,8 +344,96 @@
       "fix": null
     },
     {
-      "n": 43,
-      "where": "Governance controls",
+      "n": 30,
+      "where": "controls[1].note; Why it matters; Risk assessment; Governance guidance",
+      "type": "behaviour",
+      "claim": "Setting com.microsoft.outlook.WidgetsAvailable.IntuneMAMOnly to false blocks Outlook widget synchronization.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-for-ios-and-android/outlook-for-ios-and-android-configuration-with-microsoft-intune",
+      "quote": "com.microsoft.outlook.WidgetsAvailable.IntuneMAMOnly ... Configuring this setting to false blocks the widget synchronization when the App Protection Policy setting is set to Allowed.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 31,
+      "where": "controls[1].note; Governance controls",
+      "type": "behaviour",
+      "claim": "The widget-specific configuration key takes effect when the app protection setting is Allow.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-for-ios-and-android/outlook-for-ios-and-android-configuration-with-microsoft-intune",
+      "quote": "Configuring this setting to false blocks the widget synchronization when the App Protection Policy setting is set to Allowed.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 32,
+      "where": "controls[1].governs; Risk assessment: Change & support; Governance guidance",
+      "type": "behaviour",
+      "claim": "Using the widget-specific block instead of the broad app protection block can leave contact sync available.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-for-ios-and-android/outlook-for-ios-and-android-configuration-with-microsoft-intune",
+      "quote": "organizations can enable Save Contacts (by setting Sync policy managed app data with native apps to Allow) ... com.microsoft.outlook.WidgetsAvailable.IntuneMAMOnly ... false blocks the widget synchronization",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 33,
+      "where": "controls[1].governs; Why it matters",
+      "type": "behaviour",
+      "claim": "The widget configuration key allows widget sync to be blocked independently of calendar sync.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-for-ios-and-android/outlook-for-ios-and-android-configuration-with-microsoft-intune",
+      "quote": "Here's an example that allows calendar sync but disallows widget sync: ... Sync policy managed app data with native apps or add-ins == allow com.microsoft.outlook.WidgetsAvailable.IntuneMAMOnly = false",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 34,
+      "where": "controls[1].governs; Risk assessment: Change & support; Governance guidance",
+      "type": "behaviour",
+      "claim": "The widget-specific block can leave add-ins available when the broad app protection setting is Allow.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-for-ios-and-android/outlook-for-ios-and-android-configuration-with-microsoft-intune",
+      "quote": "com.microsoft.outlook.AddinsAvailable.IntuneMAMOnly ... By default, an App Protection Policy allows users to utilize third-party add-ins ... com.microsoft.outlook.WidgetsAvailable.IntuneMAMOnly ... blocks the widget synchronization",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 35,
+      "where": "Risk assessment: Data exposure; Why it matters",
+      "type": "behaviour",
+      "claim": "Org Data Notifications can remove sensitive information from Outlook mail and calendar notifications.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-for-ios-and-android/outlook-for-ios-and-android-configuration-with-microsoft-intune",
+      "quote": "organizations can use an Intune App Protection Policy setting, Org Data Notifications to remove the sensitive data. ... Block Org Data | Not Configured | Sensitive data isn't available in mail or calendar notifications",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 36,
+      "where": "Governance controls: interaction paragraph",
+      "type": "behaviour",
+      "claim": "The broad app protection Block setting overrides the associated contact, calendar-sync and add-in app configuration settings.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-for-ios-and-android/outlook-for-ios-and-android-configuration-with-microsoft-intune",
+      "quote": "If this setting is set to Block, Save Contacts, Sync Calendars, and Add-ins are disabled for the work or school account and their associated App Configuration Policy settings are ignored.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 37,
+      "where": "Governance controls: interaction paragraph",
+      "type": "default",
+      "claim": "Allow is the default value of Sync policy managed app data with native apps or add-ins.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-for-ios-and-android/outlook-for-ios-and-android-configuration-with-microsoft-intune",
+      "quote": "With Intune App Protection Policies, the setting Sync policy managed app data with native apps or add-ins defines whether Save Contacts, Sync Calendars, and Add-ins are available ... By default, this setting is set to Allow.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 38,
+      "where": "Governance controls: interaction paragraph",
       "type": "behaviour",
       "claim": "App configuration keys are case sensitive.",
       "status": "supported",
@@ -504,8 +443,63 @@
       "fix": null
     },
     {
+      "n": 39,
+      "where": "Governance controls: final paragraph",
+      "type": "behaviour",
+      "claim": "The iOS app protection reference warns that applications might not honour the native-app data-sync control.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/intune/app-management/protection/ref-settings-ios#data-protection",
+      "quote": "Applications might provide more controls to customize the data sync behavior to specific native apps or not honor this control.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 40,
+      "where": "Governance controls: final paragraph; Open questions: controls",
+      "type": "absence",
+      "claim": "The documentation for the general Outlook widget controls does not specifically confirm their behaviour for this new lock screen widget.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Outlook \"lock screen widget\" \"Intune\" default private meetings. Read iOS APP settings, Outlook widget key and mobile release notes; controls cover widgets generally but do not describe the planned lock screen implementation.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 41,
+      "where": "Scope: Controls",
+      "type": "behaviour",
+      "claim": "Outlook configuration marked Managed apps is delivered through the Intune App Protection Policy channel.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-for-ios-and-android/outlook-for-ios-and-android-configuration-with-microsoft-intune",
+      "quote": "app configuration delivered through the App Protection Policy (APP) channel is referred to as a Managed Apps App Configuration Policy.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 42,
+      "where": "Scope: Controls",
+      "type": "applicability",
+      "claim": "The managed-app channel reaches enrolled and unenrolled devices.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/intune/app-management/configuration/configure-managed-apps",
+      "quote": "By using the MAM channel, apps can receive app configuration policies regardless of the device enrollment state.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 43,
+      "where": "Scope: Controls; controls[0].governs; controls[1].governs",
+      "type": "applicability",
+      "claim": "The described controls govern work or school data in Outlook under Intune app protection.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/intune/app-management/protection/create-policy",
+      "quote": "These policy settings are enforced only when using apps in the work context. When end users use the app to do a personal task, they aren't affected by these policies.",
+      "severity": null,
+      "fix": null
+    },
+    {
       "n": 44,
-      "where": "Governance controls",
+      "where": "Governance controls: final paragraph",
       "type": "behaviour",
       "claim": "Managed apps check app configuration policy status every 30 minutes when an app protection policy is also assigned.",
       "status": "supported",
@@ -516,23 +510,23 @@
     },
     {
       "n": 45,
-      "where": "Scope: Graph automation",
-      "type": "role",
-      "claim": "The Graph configuration update requires DeviceManagementApps.ReadWrite.All.",
+      "where": "front matter: licensing.notes; Cost and licensing: Licence",
+      "type": "licensing",
+      "claim": "Commercial Outlook mobile use requires a Microsoft 365 or Office 365 subscription including desktop Office applications, subject to the stated small-screen exceptions.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/graph/api/intune-mam-targetedmanagedappconfiguration-update?view=graph-rest-1.0",
-      "quote": "| Delegated (work or school account) | DeviceManagementApps.ReadWrite.All | ... | Application | DeviceManagementApps.ReadWrite.All |",
+      "source": "https://learn.microsoft.com/exchange/clients/outlook-for-ios-and-android/use-hybrid-modern-auth",
+      "quote": "commercial users require a Microsoft 365 or Office 365 subscription that includes the Office desktop applications",
       "severity": null,
       "fix": null
     },
     {
       "n": 46,
-      "where": "Cost and licensing: Intune",
+      "where": "front matter: licensing.notes; Cost and licensing: Licence",
       "type": "licensing",
-      "claim": "The Microsoft Graph API for Intune requires an active Intune licence for the tenant.",
+      "claim": "The documented licensing exceptions allow certain lower plans, including Exchange Online alone, on devices with screens of 10.1 inches diagonally or less.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/graph/api/intune-mam-targetedmanagedappconfiguration-update?view=graph-rest-1.0",
-      "quote": "**Note:** The Microsoft Graph API for Intune requires an active Intune license for the tenant.",
+      "source": "https://learn.microsoft.com/exchange/clients/outlook-for-ios-and-android/use-hybrid-modern-auth",
+      "quote": "allowed to use the Outlook mobile app on devices with integrated screens 10.1\" diagonally or less: Office 365 Enterprise E1, Office 365 F1, Office 365 A1, Microsoft 365 Business Basic, and if you only have an Exchange Online license (without Office).",
       "severity": null,
       "fix": null
     },
@@ -540,7 +534,7 @@
       "n": 47,
       "where": "front matter: licensing.notes; Cost and licensing: Intune; Governance controls",
       "type": "licensing",
-      "claim": "Users need Intune licensing for the Intune app protection policies on which the described controls rely.",
+      "claim": "Users must be licensed for the Intune app protection controls described.",
       "status": "supported",
       "source": "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-for-ios-and-android/secure-outlook-for-ios-and-android",
       "quote": "All users must be licensed in order to use the conditional access and Intune app protection policies that are discussed in this article.",
@@ -549,23 +543,23 @@
     },
     {
       "n": 48,
-      "where": "front matter: licensing.notes; Cost and licensing: Licence; rationale: cost",
+      "where": "Cost and licensing: Intune",
       "type": "licensing",
-      "claim": "The commercial Outlook licensing requirement is a Microsoft 365 or Office 365 subscription, without stating that it must include desktop applications outside the small-screen exceptions.",
-      "status": "contradicted",
-      "source": "https://learn.microsoft.com/exchange/clients/outlook-for-ios-and-android/use-hybrid-modern-auth",
-      "quote": "commercial users require a Microsoft 365 or Office 365 subscription that includes the Office desktop applications",
-      "severity": "blocker",
-      "fix": "In licensing.notes and the Licence bullet, qualify the general requirement as 'Commercial use requires a Microsoft 365 or Office 365 subscription that includes the Office desktop applications, subject to the documented exceptions for devices with screens of 10.1 inches diagonally or less.' Retain the existing small-screen exception text. In the cost rationale, replace 'the user's Microsoft 365 or Office 365 subscription already covers' with 'a qualifying Outlook mobile subscription covers'. Source: https://learn.microsoft.com/exchange/clients/outlook-for-ios-and-android/use-hybrid-modern-auth#technical-and-licensing-requirements."
+      "claim": "The Microsoft Graph API for Intune requires an active Intune licence for the tenant.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/api/intune-mam-targetedmanagedappconfiguration-update?view=graph-rest-1.0",
+      "quote": "The Microsoft Graph API for Intune requires an active Intune license for the tenant.",
+      "severity": null,
+      "fix": null
     },
     {
       "n": 49,
-      "where": "Cost and licensing: Licence",
-      "type": "licensing",
-      "claim": "Certain lower plans, including an Exchange Online licence alone, permit Outlook mobile use on integrated screens of 10.1 inches diagonally or less.",
+      "where": "Scope: Graph automation",
+      "type": "command",
+      "claim": "The documented Graph configuration update requires DeviceManagementApps.ReadWrite.All.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/exchange/clients/outlook-for-ios-and-android/use-hybrid-modern-auth",
-      "quote": "devices with integrated screens 10.1\" diagonally or less: Office 365 Enterprise E1, Office 365 F1, Office 365 A1, Microsoft 365 Business Basic, and if you only have an Exchange Online license (without Office).",
+      "source": "https://learn.microsoft.com/graph/api/intune-mam-targetedmanagedappconfiguration-update?view=graph-rest-1.0",
+      "quote": "Delegated (work or school account) | DeviceManagementApps.ReadWrite.All ... Application | DeviceManagementApps.ReadWrite.All",
       "severity": null,
       "fix": null
     },
@@ -573,7 +567,7 @@
       "n": 50,
       "where": "front matter: licensing.model; rationale: cost",
       "type": "licensing",
-      "claim": "The widget is treated as included in the product's existing entitlement rather than a separately licensed product.",
+      "claim": "The licensing model is included within Outlook mobile's qualifying product subscription, with no widget-specific entitlement published.",
       "status": "supported",
       "source": "https://learn.microsoft.com/exchange/clients/outlook-for-ios-and-android/use-hybrid-modern-auth",
       "quote": "commercial users require a Microsoft 365 or Office 365 subscription that includes the Office desktop applications",
@@ -584,43 +578,65 @@
       "n": 51,
       "where": "front matter: licensing.notes; Cost and licensing: Licence; rationale: cost",
       "type": "absence",
-      "claim": "No widget-specific licence has been published.",
+      "claim": "Microsoft has not published a separate licence specific to the widget.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Outlook iOS calendar widget license pricing meter; \"Outlook\" \"lock screen widget\" \"subscription\". Read hybrid Modern Authentication licensing requirements and Outlook mobile FAQ licensing excerpt; no widget-specific licence was found.",
+      "quote": "Searched: Outlook iOS \"lock screen\" \"widget\" \"license\". Opened Outlook mobile hybrid Modern Authentication requirements, Outlook app configuration and mobile release notes; no separate widget licence found.",
       "severity": null,
       "fix": null
     },
     {
       "n": 52,
-      "where": "Cost and licensing: Meter",
+      "where": "Cost and licensing: Meter; rationale: cost",
       "type": "absence",
-      "claim": "No consumption meter is documented for this widget.",
+      "claim": "No meter is documented for the widget.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Outlook iOS calendar widget license pricing meter; \"Outlook\" \"lock screen widget\" \"licence\" \"price\". Read product licensing requirements and Outlook configuration reference; no feature meter was found.",
+      "quote": "Searched: \"Outlook\" \"lock screen widget\" \"price\"; Outlook iOS calendar lock screen widget default availability licensing price meter sensitivity private meetings selective wipe. Read product requirements, app configuration and mobile release notes; no widget meter found.",
       "severity": null,
       "fix": null
     },
     {
       "n": 53,
-      "where": "Governance guidance: At rollout",
-      "type": "applicability",
-      "claim": "Users in restricted groups will not see work meetings in the new lock screen widget.",
-      "status": "unsupported",
+      "where": "Risk assessment: Security & identity",
+      "type": "record",
+      "claim": "The roadmap description names no new sign-in, permission or account requirement.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Stay on top of your day with the new Outlook calendar widget for the iPhone and iPad lock screen. See what your next meeting is, when it starts, and where it is at a glance, without opening Outlook. Tap the widget to go straight to the meeting or your calendar.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 54,
+      "where": "Risk assessment: Autonomy & actions",
+      "type": "record",
+      "claim": "The roadmap describes a display and navigation widget, not autonomous actions.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "See what your next meeting is, when it starts, and where it is at a glance, without opening Outlook. Tap the widget to go straight to the meeting or your calendar.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 55,
+      "where": "Open questions: selective wipe",
+      "type": "absence",
+      "claim": "Whether selective wipe clears the planned lock screen widget's content remains an implementation-specific open question.",
+      "status": "supported",
       "source": null,
-      "quote": "Searched: \"Outlook\" \"lock screen widget\" \"WidgetsAvailable\". Read roadmap, Outlook configuration and iOS protection references; none confirms these controls suppress this new widget. The briefing itself lists that applicability as an open question.",
-      "severity": "blocker",
-      "fix": "Replace 'Tell users in restricted groups that the widget will not show work meetings, so the help desk is not asked why it is empty.' with 'After testing confirms how the controls affect the new lock screen widget, tell users in restricted groups what they will see.'"
+      "quote": "Searched: \"Outlook\" \"lock screen widget\" \"wipe\". Read iOS APP reference and Outlook app configuration: selective wipe removes directly synced native-app data generally, but neither documents this future lock screen widget's content or caching.",
+      "severity": null,
+      "fix": null
     }
   ],
   "precheck": {
-    "at": "2026-12-04T04:15:18.387Z",
+    "at": "2026-12-04T06:08:45.159Z",
     "summary": {
-      "links": 10,
-      "unreachable": 0,
+      "links": 11,
+      "unreachable": 3,
       "uiPaths": 2,
-      "uiPathsWithMissingWords": 1,
+      "uiPathsWithMissingWords": 2,
       "apiCalls": 2,
       "apiCallsNotOnPage": 0,
       "roadmapDrift": 0
@@ -648,8 +664,8 @@
       },
       {
         "url": "https://learn.microsoft.com/intune/app-management/configuration/configure-managed-apps",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/graph/api/intune-mam-targetedmanagedappconfiguration-update?view=graph-rest-1.0",
@@ -658,13 +674,13 @@
       },
       {
         "url": "https://learn.microsoft.com/powershell/module/microsoft.graph.beta.devices.corporatemanagement/new-mgbetadeviceappmanagementiosmanagedappprotection?view=graph-powershell-beta",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/exchange/clients/outlook-for-ios-and-android/use-hybrid-modern-auth",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-for-ios-and-android/secure-outlook-for-ios-and-android",
@@ -675,14 +691,19 @@
         "url": "https://learn.microsoft.com/powershell/module/microsoft.graph.beta.devices.corporatemanagement/update-mgbetadeviceappmanagementiosmanagedappprotection?view=graph-powershell-beta",
         "ok": true,
         "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/intune/app-management/protection/ref-settings-ios#data-protection",
+        "ok": true,
+        "status": 200
       }
     ],
     "controlChecks": [
       {
         "index": 0,
         "side": "ui",
-        "governs": "Whether Outlook for iOS may sync work data to native apps and widgets under an app protection policy",
-        "docs": "https://learn.microsoft.com/intune/app-management/protection/create-policy",
+        "governs": "Whether Outlook for iOS may sync work data to widgets under an app protection policy",
+        "docs": "https://learn.microsoft.com/intune/app-management/protection/ref-settings-ios#data-protection",
         "reachable": true,
         "segments": [
           "Apps",
@@ -693,13 +714,13 @@
           "Sync policy managed app data with native apps or add-ins"
         ],
         "missing": [
-          "Sync policy managed app data with native apps or add-ins"
+          "Create policy"
         ]
       },
       {
         "index": 0,
         "side": "api",
-        "governs": "Whether Outlook for iOS may sync work data to native apps and widgets under an app protection policy",
+        "governs": "Whether Outlook for iOS may sync work data to widgets under an app protection policy",
         "docs": "https://learn.microsoft.com/powershell/module/microsoft.graph.beta.devices.corporatemanagement/update-mgbetadeviceappmanagementiosmanagedappprotection?view=graph-powershell-beta",
         "reachable": true,
         "token": "Update-MgBetaDeviceAppManagementiOSManagedAppProtection",
@@ -710,17 +731,27 @@
         "side": "ui",
         "governs": "Whether Outlook widgets sync work data, independently of contacts, calendar sync and add-ins",
         "docs": "https://learn.microsoft.com/intune/app-management/configuration/configure-managed-apps",
-        "reachable": true,
+        "reachable": false,
         "segments": [
           "Apps",
           "Configuration",
           "Create",
           "Managed apps",
+          "Basics",
           "Select public apps",
           "Settings",
           "General configuration settings"
         ],
-        "missing": []
+        "missing": [
+          "Apps",
+          "Configuration",
+          "Create",
+          "Managed apps",
+          "Basics",
+          "Select public apps",
+          "Settings",
+          "General configuration settings"
+        ]
       },
       {
         "index": 1,
@@ -734,5 +765,12 @@
     ],
     "roadmapDrift": []
   },
-  "history": []
+  "history": [
+    {
+      "date": "2026-12-04",
+      "status": "held",
+      "version": 1,
+      "model": "gpt-6.1-sol"
+    }
+  ]
 }
