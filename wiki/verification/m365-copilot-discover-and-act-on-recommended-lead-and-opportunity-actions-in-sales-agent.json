@@ -2,33 +2,39 @@
   "slug": "m365-copilot-discover-and-act-on-recommended-lead-and-opportunity-actions-in-sales-agent",
   "roadmapId": 579977,
   "title": "Sales agent: recommended lead and opportunity actions in Microsoft 365 Copilot",
-  "status": "verified-with-gaps",
-  "date": "2026-11-26",
+  "status": "held",
+  "date": "2026-12-04",
   "version": 3,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
-  "attempts": 0,
+  "attempts": 1,
   "standard": "8d9ea11d6387",
   "writerStandard": "09a7e0bf2292",
-  "verifierVerdict": "pass",
+  "verifierVerdict": "hold",
   "notes": [],
-  "hold": null,
-  "counts": {
-    "claims": 80,
-    "confirmed": 80,
-    "unconfirmed": 0,
-    "contradicted": 0,
-    "blocker": 0,
-    "major": 0,
-    "minor": 1
+  "hold": {
+    "reason": "failed",
+    "since": "2026-12-04",
+    "reasons": [
+      "13 blocking findings (claims 15, 18, 20, 25, 28, 34, 36, 47, 51, 53, 66, 75, 76)"
+    ]
   },
-  "summary": "The briefing passes: the roadmap facts and documented product controls are supported, and it keeps the unconfirmed Microsoft 365 experience separate from the Dynamics 365 background. The tenant access path should extend to Microsoft 365 Copilot to identify the application toggle.",
+  "counts": {
+    "claims": 76,
+    "confirmed": 63,
+    "unconfirmed": 0,
+    "contradicted": 13,
+    "blocker": 13,
+    "major": 0,
+    "minor": 6
+  },
+  "summary": "Hold: Microsoft now documents the recommended-actions experience and the source-agent settings that enable it, contrary to the briefing's claims that these controls and prerequisites are undocumented. The briefing also misses the Dynamics 365-only restriction and treats documented consumption billing as unconfirmed; its unconditional default-on advice needs qualification.",
   "claims": [
     {
       "n": 1,
-      "where": "title; front matter: products, roadmapId; What's changing",
+      "where": "title; front matter: products",
       "type": "record",
-      "claim": "Roadmap item 579977 concerns recommended lead and opportunity actions in Sales agent in Microsoft 365 Copilot.",
+      "claim": "This roadmap item concerns recommended lead and opportunity actions in Sales agent in Microsoft 365 Copilot.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "Microsoft Copilot (Microsoft 365): Discover and act on recommended lead and opportunity actions in Sales agent",
@@ -37,28 +43,94 @@
     },
     {
       "n": 2,
-      "where": "front matter: status; What's changing",
+      "where": "summary; What's changing",
       "type": "record",
-      "claim": "The roadmap status is In development.",
+      "claim": "Microsoft plans a single prioritised list of recommended lead and opportunity actions.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"status\": \"In development\", \"statusKey\": \"in-development\"",
+      "quote": "A single prioritized list helps sellers see what needs attention without monitoring each agent separately or prioritizing the actions themselves.",
       "severity": null,
       "fix": null
     },
     {
       "n": 3,
-      "where": "front matter: targetDate; summary; What's changing; Why it matters; Open questions",
+      "where": "What's changing",
       "type": "record",
-      "claim": "The roadmap target is November CY2026, presented as a target rather than a commitment.",
+      "claim": "The roadmap says sellers can review each action's details and business context.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"targetDate\": \"November CY2026\", \"status\": \"In development\"",
+      "quote": "Sellers can review each recommended action, understand its details and business context",
       "severity": null,
       "fix": null
     },
     {
       "n": 4,
+      "where": "What's changing; Risk assessment: Autonomy & actions",
+      "type": "record",
+      "claim": "The roadmap says sellers can act from the same experience.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "take action from the same experience.",
+      "severity": "minor",
+      "fix": "Keep the roadmap attribution, then add: 'Learn clarifies that sellers review recommendations on Home but complete the underlying sales task in Dynamics 365 Sales, not directly on Home.' Cite https://learn.microsoft.com/microsoft-sales-copilot/use-recommended-actions."
+    },
+    {
+      "n": 5,
+      "where": "What's changing; Scope; Governance guidance",
+      "type": "record",
+      "claim": "Initial lead outreach recommendations come from Sales qualification agent.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "The initial release focuses on lead outreach actions from Sales qualification agent",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 6,
+      "where": "What's changing; Scope; Governance guidance",
+      "type": "record",
+      "claim": "Initial opportunity risk recommendations come from Sales opportunity agent.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "opportunity risk actions from Sales opportunity agent.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 7,
+      "where": "What's changing",
+      "type": "record",
+      "claim": "Additional and custom agents are a future direction, not an initial-release commitment.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Additional agents, including custom agents, are a future direction and are not part of this initial release commitment.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 8,
+      "where": "front matter: status; What's changing",
+      "type": "record",
+      "claim": "The supplied roadmap record lists In development.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"status\": \"In development\"",
+      "severity": "minor",
+      "fix": "Retain the supplied roadmap status and add: 'The supplied roadmap still says In development, but the Sales agent FAQ now describes Home with recommended actions as generally available, with no separate sign-up or preview enrollment.' Cite https://learn.microsoft.com/microsoft-sales-copilot/sales-m365-copilot-faq#sales-agent-in-microsoft-365-copilot."
+    },
+    {
+      "n": 9,
+      "where": "summary; front matter: targetDate; What's changing; Why it matters",
+      "type": "record",
+      "claim": "The roadmap target is November CY2026, rather than a committed release date.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"targetDate\": \"November CY2026\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 10,
       "where": "front matter: previewDate; What's changing",
       "type": "record",
       "claim": "The roadmap supplies no preview date.",
@@ -69,186 +141,65 @@
       "fix": null
     },
     {
-      "n": 5,
+      "n": 11,
       "where": "front matter: clouds; What's changing; Scope",
       "type": "record",
-      "claim": "The roadmap lists Worldwide (Standard Multi-Tenant), without listing US Government clouds.",
+      "claim": "The record lists Worldwide (Standard Multi-Tenant), not the US Government clouds.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\"]",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 6,
-      "where": "front matter: platforms; What's changing; Scope",
-      "type": "record",
-      "claim": "The roadmap lists the Web platform.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"platforms\": [\"Web\"]",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 7,
-      "where": "front matter: releasePhase; What's changing; Scope",
-      "type": "record",
-      "claim": "The roadmap release phase is General Availability.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"releasePhase\": [\"General Availability\"]",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 8,
-      "where": "front matter: roadmapModified",
-      "type": "record",
-      "claim": "The roadmap record was modified at 2026-11-13T19:37:39.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"modified\": \"2026-11-13T19:37:39\"",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 9,
-      "where": "summary; What's changing",
-      "type": "record",
-      "claim": "Microsoft plans a single prioritized list of lead and opportunity recommendations for sellers in Sales agent.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "Sellers can discover and act on lead and opportunity recommendations that are already prioritized for them in Sales agent. A single prioritized list helps sellers see what needs attention",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 10,
-      "where": "What's changing",
-      "type": "record",
-      "claim": "The planned list removes the need to monitor each agent separately or prioritize the actions themselves.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "without monitoring each agent separately or prioritizing the actions themselves.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 11,
-      "where": "What's changing",
-      "type": "record",
-      "claim": "Sellers can review each recommended action in the planned experience.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "Sellers can review each recommended action",
+      "quote": "\"clouds\": [\n    \"Worldwide (Standard Multi-Tenant)\"\n  ]",
       "severity": null,
       "fix": null
     },
     {
       "n": 12,
-      "where": "What's changing",
+      "where": "front matter: releasePhase; What's changing; Scope",
       "type": "record",
-      "claim": "Sellers can understand a recommended action's details.",
+      "claim": "The roadmap release phase is General Availability.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "understand its details and business context",
+      "quote": "\"releasePhase\": [\n    \"General Availability\"\n  ]",
       "severity": null,
       "fix": null
     },
     {
       "n": 13,
-      "where": "What's changing",
+      "where": "front matter: platforms; What's changing; Scope",
       "type": "record",
-      "claim": "Sellers can understand a recommended action's business context.",
+      "claim": "The roadmap lists Web.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "understand its details and business context",
+      "quote": "\"platforms\": [\n    \"Web\"\n  ]",
       "severity": null,
       "fix": null
     },
     {
       "n": 14,
-      "where": "What's changing; Risk assessment: Autonomy & actions; rationale: risk",
-      "type": "record",
-      "claim": "The roadmap says sellers can take action from the same experience.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "and take action from the same experience.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 15,
-      "where": "What's changing; Risk assessment: Data exposure; Scope; Governance guidance: Before rollout",
-      "type": "record",
-      "claim": "The initial release includes lead outreach actions from Sales qualification agent.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "The initial release focuses on lead outreach actions from Sales qualification agent",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 16,
-      "where": "What's changing; Risk assessment: Data exposure; Scope; Governance guidance: Before rollout",
-      "type": "record",
-      "claim": "The initial release includes opportunity risk actions from Sales opportunity agent.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "and opportunity risk actions from Sales opportunity agent.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 17,
-      "where": "front matter: defaultState; summary; What's changing; Risk assessment; Governance guidance; rationales",
+      "where": "front matter: defaultState; summary; What's changing; Risk assessment; Governance guidance",
       "type": "default",
-      "claim": "Recommended actions are planned to be on by default for the sellers the feature reaches.",
+      "claim": "The roadmap says recommended actions will be on by default.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "Recommended actions will be turned on by default.",
-      "severity": null,
-      "fix": null
+      "severity": "minor",
+      "fix": "Preserve the roadmap attribution but qualify every unconditional arrival statement: 'The roadmap says on by default; current Learn setup instructions require recommended actions to be enabled for at least one supported agent in the connected Dynamics 365 environment. If already enabled, Home needs no separate sign-up.' Cite https://learn.microsoft.com/microsoft-sales-copilot/set-up-sales-chat#step-9-optional-enable-recommended-actions-for-home."
     },
     {
-      "n": 18,
-      "where": "What's changing",
-      "type": "record",
-      "claim": "Additional agents, including custom agents, are a future direction.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "Additional agents, including custom agents, are a future direction",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 19,
-      "where": "What's changing; Scope",
-      "type": "record",
-      "claim": "Additional agents, including custom agents, are outside the initial release commitment.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "and are not part of this initial release commitment.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 20,
+      "n": 15,
       "where": "What's changing; Governance guidance: After rollout",
       "type": "absence",
-      "claim": "No Microsoft Learn page describing this specific recommended-actions experience in Sales agent in Microsoft 365 Copilot was found in November 2026.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: \"recommended actions\" \"Sales agent\" \"Microsoft 365\"; opened Sales agent setup, overview and use pages, Dynamics 365 recommended-actions overview and configuration, and Agents, Copilot, and AI capabilities in Dynamics 365 apps; no feature-specific Sales agent description.",
-      "severity": null,
-      "fix": null
+      "claim": "No Microsoft Learn page describes this feature in Sales agent in Microsoft 365 Copilot, so it is documented only through the roadmap.",
+      "status": "contradicted",
+      "source": "https://learn.microsoft.com/microsoft-sales-copilot/use-recommended-actions",
+      "quote": "Use recommended actions on the Home tab of Sales agent to identify sales work that needs your attention. Home brings together prioritized recommendations for your leads and opportunities in Dynamics 365 Sales",
+      "severity": "blocker",
+      "fix": "Replace the absence statements with: 'Microsoft Learn documents recommended actions on the Home tab of Sales agent, combining lead and opportunity recommendations from Dynamics 365 Sales.' Add https://learn.microsoft.com/microsoft-sales-copilot/use-recommended-actions to sources."
     },
     {
-      "n": 21,
+      "n": 16,
       "where": "What's changing",
       "type": "behaviour",
-      "claim": "Dynamics 365 Sales Recommended Actions evaluates actions from multiple agents and presents them in one prioritized experience.",
+      "claim": "The Dynamics 365 Recommended Actions agent evaluates actions from multiple agents in a single prioritised experience.",
       "status": "supported",
       "source": "https://learn.microsoft.com/dynamics365/sales/recommended-actions-overview",
       "quote": "This agent evaluates actions from multiple agents and presents them in a single, prioritized experience.",
@@ -256,10 +207,10 @@
       "fix": null
     },
     {
-      "n": 22,
+      "n": 17,
       "where": "What's changing",
       "type": "behaviour",
-      "claim": "The documented Dynamics 365 Sales experience uses a carousel on list pages.",
+      "claim": "Dynamics 365 Sales has a recommended-actions carousel on list pages.",
       "status": "supported",
       "source": "https://learn.microsoft.com/dynamics365/sales/next-best-actions-to-manage-opportunities",
       "quote": "The action cards appear in a carousel for contacts, opportunities, leads, and accounts that you and your team own in Dynamics 365 Sales.",
@@ -267,32 +218,21 @@
       "fix": null
     },
     {
-      "n": 23,
-      "where": "What's changing; controls[1].note; Governance guidance: At rollout; Governance controls; Open questions",
+      "n": 18,
+      "where": "What's changing; Open questions",
       "type": "absence",
-      "claim": "Microsoft has not confirmed that the Dynamics 365 Recommended Actions experience or its source-agent toggle governs this Microsoft 365 Copilot roadmap experience.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: \"recommended actions\" \"Sales agent\" \"Microsoft 365\"; opened Sales agent setup, overview and use pages, Dynamics 365 recommended-actions overview, configuration and custom-agent quick start; no stated connection to this Microsoft 365 roadmap experience.",
-      "severity": null,
-      "fix": null
+      "claim": "Microsoft has not linked the Dynamics 365 Recommended Actions capability to the Sales agent experience.",
+      "status": "contradicted",
+      "source": "https://learn.microsoft.com/dynamics365/sales/recommended-actions-overview",
+      "quote": "Recommended actions are also available on the Sales agent home page. For more information, see Use recommended actions in Sales agent.",
+      "severity": "blocker",
+      "fix": "Replace the claim that the relationship is unconfirmed with: 'The Recommended Actions overview explicitly links this capability to the Sales agent home page; Home combines the Dynamics 365 lead and opportunity recommendations.' Cite https://learn.microsoft.com/dynamics365/sales/recommended-actions-overview and https://learn.microsoft.com/microsoft-sales-copilot/use-recommended-actions. Remove the corresponding open question about whether the capability is related."
     },
     {
-      "n": 24,
-      "where": "Why it matters; Cost and licensing; Open questions",
-      "type": "absence",
-      "claim": "Microsoft has not stated that the Dynamics 365 recommended-actions message or credit meter applies to this Sales agent in Microsoft 365 Copilot experience.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: \"Sales agent\" \"recommended actions\" licensing billing rate Copilot credits Microsoft 365; opened Sales agent setup, Dynamics 365 consumption-based billing and custom-agent quick start; no meter applicability statement for this Microsoft 365 feature.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 25,
+      "n": 19,
       "where": "Risk assessment: Data exposure; rationale: risk",
       "type": "applicability",
-      "claim": "Sales agent CRM access is bounded by users' assigned security roles and privileges for environments, records, tables and fields.",
+      "claim": "CRM security roles and privileges limit the environments, records, tables and fields users can access.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-sales-copilot/access-settings-apps",
       "quote": "Users can access only the CRM environments, records, tables, and fields permitted by their assigned security roles and privileges.",
@@ -300,32 +240,21 @@
       "fix": null
     },
     {
-      "n": 26,
+      "n": 20,
       "where": "Risk assessment: Data exposure",
       "type": "absence",
-      "claim": "The additional data read by the ranking for this Microsoft 365 Sales agent feature is not documented.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: \"Sales agent\" \"Microsoft 365 Copilot\" \"recommended actions\" ranking confirmation email prerequisites feedback; opened Sales agent overview, setup and use pages and Dynamics 365 ranking documentation; only the Dynamics 365 scoring model was found.",
-      "severity": null,
-      "fix": null
+      "claim": "The data used to rank these recommendations is undocumented and the Dynamics 365 scoring description is background only.",
+      "status": "contradicted",
+      "source": "https://learn.microsoft.com/dynamics365/sales/faqs-about-recommended-actions-agent-responsible-ai#what-data-does-the-recommended-actions-agent-use",
+      "quote": "Entity data from Dataverse: Records, field values, and historical interactions from accounts, opportunities, contacts, and leads that you own or have access to.",
+      "severity": "blocker",
+      "fix": "Remove the sentence claiming the ranking data is undocumented and the instruction to treat the scoring description as unrelated background. The Recommended Actions overview now explicitly includes the Sales agent home page."
     },
     {
-      "n": 27,
-      "where": "controls[0].governs, scope; Risk assessment: Security & identity; Governance controls; rationale: risk",
+      "n": 21,
+      "where": "Risk assessment: Security & identity; Governance guidance; Governance controls",
       "type": "applicability",
-      "claim": "Tenant access settings control whether Sales agent can be used separately in each application, including Microsoft 365 Copilot.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-sales-copilot/access-settings-apps",
-      "quote": "Sales agent: Manage access separately in Microsoft 365 Copilot, the Sales pane in Outlook, Teams, and Dynamics 365.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 28,
-      "where": "controls[0].governs; Risk assessment: Security & identity; Governance guidance; Governance controls",
-      "type": "behaviour",
-      "claim": "Microsoft Entra security groups can control who has Sales agent access.",
+      "claim": "Tenant settings manage Sales agent access separately per application using Microsoft Entra security groups.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-sales-copilot/access-settings-apps",
       "quote": "For each, you can turn access on or off and use Microsoft Entra security groups to control who has access.",
@@ -333,7 +262,7 @@
       "fix": null
     },
     {
-      "n": 29,
+      "n": 22,
       "where": "Risk assessment: Security & identity; Governance controls",
       "type": "behaviour",
       "claim": "Tenant access settings do not grant CRM data access.",
@@ -344,10 +273,10 @@
       "fix": null
     },
     {
-      "n": 30,
+      "n": 23,
       "where": "Risk assessment: Security & identity",
       "type": "default",
-      "claim": "Users who receive Sales agent through automatic installation are blocked in Microsoft 365 Copilot by default.",
+      "claim": "Auto-installed users are blocked in Microsoft 365 Copilot by default.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-sales-copilot/access-settings-apps",
       "quote": "Microsoft 365 Copilot | Auto-installed users are blocked. Other eligible users have access.",
@@ -355,10 +284,10 @@
       "fix": null
     },
     {
-      "n": 31,
+      "n": 24,
       "where": "Risk assessment: Security & identity",
       "type": "default",
-      "claim": "Other eligible users have Sales agent access in Microsoft 365 Copilot by default.",
+      "claim": "Other eligible users have access to Sales agent in Microsoft 365 Copilot by default.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-sales-copilot/access-settings-apps",
       "quote": "Microsoft 365 Copilot | Auto-installed users are blocked. Other eligible users have access.",
@@ -366,54 +295,54 @@
       "fix": null
     },
     {
-      "n": 32,
+      "n": 25,
       "where": "Risk assessment: Autonomy & actions; Open questions",
       "type": "absence",
-      "claim": "The exact actions available from this recommended-actions list are not yet documented.",
+      "claim": "Which actions sellers can take from recommendations is not yet documented.",
+      "status": "contradicted",
+      "source": "https://learn.microsoft.com/microsoft-sales-copilot/use-recommended-actions",
+      "quote": "Select the action on the card, such as sending an outreach email. The lead opens in Dynamics 365 Sales.",
+      "severity": "blocker",
+      "fix": "Replace this absence with: 'Sellers review the recommendation and supporting research on Home, then open the lead or opportunity in Dynamics 365 Sales to complete the sales task. Suggested CRM updates are not included on Home in this release.' Cite https://learn.microsoft.com/microsoft-sales-copilot/use-recommended-actions. Remove the open question asking which actions are available."
+    },
+    {
+      "n": 26,
+      "where": "Risk assessment: Autonomy & actions; Open questions",
+      "type": "absence",
+      "claim": "The briefing has no published confirmation requirements for every underlying source-agent action.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: \"Sales agent\" \"Microsoft 365 Copilot\" \"recommended actions\" ranking confirmation email prerequisites feedback; opened Sales agent setup, overview and use pages and Dynamics 365 action-card documentation; no action inventory for this roadmap experience.",
+      "quote": "Searched: Sales agent recommended actions ranking data feedback confirmation email. Opened use-recommended-actions, set-up-sales-chat, sales-m365-copilot-faq and Dynamics 365 next-best-actions-to-manage-opportunities; no universal confirmation rule for source-agent actions is stated.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 33,
-      "where": "Risk assessment: Autonomy & actions; Open questions",
-      "type": "absence",
-      "claim": "Whether this recommended-actions experience can run actions without seller confirmation is not yet documented.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: \"Sales agent\" \"Microsoft 365 Copilot\" \"recommended actions\" ranking confirmation email prerequisites feedback; opened Use Sales agent, which requires confirmation for its CRM updates but does not describe this recommended-actions experience.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 34,
+      "n": 27,
       "where": "Risk assessment: Autonomy & actions",
       "type": "behaviour",
       "claim": "Sales Qualification Agent can send outreach emails.",
       "status": "supported",
       "source": "https://learn.microsoft.com/dynamics365/copilot/ai-get-started",
-      "quote": "Helps sales teams qualify leads effortlessly by autonomously researching leads, determining if they're a good fit for further engagement, sending outreach emails, and engaging with leads.",
+      "quote": "Sales Qualification Agent | Helps sales teams qualify leads effortlessly by autonomously researching leads, determining if they're a good fit for further engagement, sending outreach emails, and engaging with leads.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 35,
-      "where": "Risk assessment: Autonomy & actions; Open questions",
+      "n": 28,
+      "where": "Risk assessment: Autonomy & actions",
       "type": "absence",
-      "claim": "Microsoft has not documented whether actions taken through this recommended-actions experience send email.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: \"Sales agent\" \"Microsoft 365 Copilot\" \"recommended actions\" ranking confirmation email prerequisites feedback; opened Sales agent setup, overview and use pages and Agents, Copilot, and AI capabilities in Dynamics 365 apps; no email behavior for this specific list.",
-      "severity": null,
-      "fix": null
+      "claim": "Whether recommended actions send mail from this experience is undocumented.",
+      "status": "contradicted",
+      "source": "https://learn.microsoft.com/microsoft-sales-copilot/use-recommended-actions",
+      "quote": "Complete recommended sales tasks in Dynamics 365 Sales, not directly on Home.",
+      "severity": "blocker",
+      "fix": "Replace 'Whether recommended actions send mail is not documented' with 'Home opens the lead in Dynamics 365 Sales for the seller to complete an outreach task; the sales task is not completed directly on Home.' Cite https://learn.microsoft.com/microsoft-sales-copilot/use-recommended-actions."
     },
     {
-      "n": 36,
+      "n": 29,
       "where": "Risk assessment: Change & support",
       "type": "behaviour",
-      "claim": "Dynamics 365 Sales action cards support thumbs up and thumbs down feedback.",
+      "claim": "Dynamics 365 action cards support thumbs-up and thumbs-down feedback.",
       "status": "supported",
       "source": "https://learn.microsoft.com/dynamics365/sales/next-best-actions-to-manage-opportunities",
       "quote": "To provide feedback on the relevance of an action card, hover over the card and select the thumbs up or thumbs down icon on the card.",
@@ -421,43 +350,21 @@
       "fix": null
     },
     {
-      "n": 37,
+      "n": 30,
       "where": "Risk assessment: Change & support",
       "type": "absence",
-      "claim": "Microsoft has not stated whether the same action-card feedback exists in this Microsoft 365 Copilot experience.",
+      "claim": "The same thumbs-up or thumbs-down control is not documented on Sales agent Home.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: \"Sales agent\" \"Microsoft 365 Copilot\" \"recommended actions\" ranking confirmation email prerequisites feedback; opened Use Sales agent and Dynamics 365 action-card documentation; no recommended-action card feedback description for Microsoft 365.",
+      "quote": "Searched: \"Sales agent\" \"recommended actions\" \"feedback\". Opened use-recommended-actions and sales-m365-copilot-faq; Home documents mark-as-done and dismiss, not thumbs-up/down. Dynamics 365 feedback docs describe the carousel.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 38,
-      "where": "front matter: licensing.model; rationale: cost",
-      "type": "licensing",
-      "claim": "The licensing model is included within the product's documented licensing requirements, with feature-specific entitlements left open.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-sales-copilot/set-up-sales-chat",
-      "quote": "To use Sales agent in Microsoft 365 Copilot, you must meet one of the following licensing options:",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 39,
+      "n": 31,
       "where": "front matter: licensing.notes; Cost and licensing",
       "type": "licensing",
-      "claim": "One Sales agent licensing option requires an appropriate Microsoft 365 Copilot licence plus Dynamics 365 Sales or Salesforce access.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-sales-copilot/set-up-sales-chat",
-      "quote": "An appropriate license to access Microsoft 365 Copilot and access to Dynamics 365 Sales or Salesforce",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 40,
-      "where": "front matter: licensing.notes; Cost and licensing",
-      "type": "licensing",
-      "claim": "That Microsoft 365 Copilot licensing option provides CRM data and Microsoft 365 Graph grounding.",
+      "claim": "One Sales agent option is an appropriate Microsoft 365 Copilot licence plus Dynamics 365 Sales or Salesforce access, providing CRM and Graph grounding.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-sales-copilot/set-up-sales-chat",
       "quote": "An appropriate license to access Microsoft 365 Copilot and access to Dynamics 365 Sales or Salesforce | CRM data and Microsoft 365 Graph grounding",
@@ -465,32 +372,21 @@
       "fix": null
     },
     {
-      "n": 41,
+      "n": 32,
       "where": "front matter: licensing.notes; Cost and licensing",
       "type": "licensing",
-      "claim": "A second licensing option is Dynamics 365 Sales Enterprise or Premium access without a Microsoft 365 Copilot licence.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-sales-copilot/set-up-sales-chat",
-      "quote": "Dynamics 365 Sales Enterprise or Premium access, without a Microsoft 365 Copilot license",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 42,
-      "where": "front matter: licensing.notes; Cost and licensing",
-      "type": "licensing",
-      "claim": "The option without a Microsoft 365 Copilot licence provides CRM data only.",
+      "claim": "Dynamics 365 Sales Enterprise or Premium access without a Microsoft 365 Copilot licence provides CRM data only.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-sales-copilot/set-up-sales-chat",
       "quote": "Dynamics 365 Sales Enterprise or Premium access, without a Microsoft 365 Copilot license | CRM data only",
-      "severity": null,
-      "fix": null
+      "severity": "minor",
+      "fix": "Keep the setup page's two options and add: 'The Sales agent FAQ still says a Microsoft 365 Copilot licence is required to access Sales agent, while the setup page lists a CRM-only option without it.' Cite https://learn.microsoft.com/microsoft-sales-copilot/sales-m365-copilot-faq#sales-agent-in-microsoft-365-copilot alongside the setup page."
     },
     {
-      "n": 43,
+      "n": 33,
       "where": "Cost and licensing",
       "type": "licensing",
-      "claim": "Sales agent requires a Microsoft 365 Copilot licence to access Microsoft 365 Graph grounded data.",
+      "claim": "Sales agent needs a Microsoft 365 Copilot licence to access Microsoft 365 Graph-grounded data.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-sales-copilot/set-up-sales-chat",
       "quote": "A Microsoft 365 Copilot license is required for Sales agent to access this data.",
@@ -498,21 +394,43 @@
       "fix": null
     },
     {
-      "n": 44,
+      "n": 34,
+      "where": "front matter: licensing.model",
+      "type": "licensing",
+      "claim": "Included licensing alone describes entitlement to this recommended-actions capability.",
+      "status": "contradicted",
+      "source": "https://learn.microsoft.com/dynamics365/sales/recommended-actions-overview",
+      "quote": "Recommended actions are also available on the Sales agent home page. ... The system charges for recommended actions based on the number of actions the prioritization engine processes.",
+      "severity": "blocker",
+      "fix": "Change licensing.model to 'mixed'. Retain the published Sales agent access options, and add to licensing.notes: 'The underlying Recommended Actions capability, also surfaced on the Sales agent home page, charges for actions processed by its prioritization engine.' Cite https://learn.microsoft.com/dynamics365/sales/recommended-actions-overview; do not infer a separate charge simply for viewing Home."
+    },
+    {
+      "n": 35,
       "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
       "type": "absence",
-      "claim": "Additional entitlement or metering specific to this Microsoft 365 recommended-actions feature is not yet published.",
+      "claim": "A separate additional entitlement specific to the Home presentation is not published.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: \"Sales agent\" \"recommended actions\" licensing billing rate Copilot credits Microsoft 365; opened Sales agent setup and use pages, Dynamics 365 billing and recommended-actions overview; only product licensing and Dynamics 365 metering were found.",
+      "quote": "Searched: \"Sales agent\" \"recommended actions\" billing credits licensing Home. Opened set-up-sales-chat, use-recommended-actions, sales-m365-copilot-faq and recommended-actions-overview; no separate Home-specific add-on entitlement is named.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 45,
+      "n": 36,
+      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
+      "type": "absence",
+      "claim": "Metering for these recommended actions is not yet published.",
+      "status": "contradicted",
+      "source": "https://learn.microsoft.com/dynamics365/sales/recommended-actions-overview",
+      "quote": "Each action from a supported agent that the engine evaluates and prioritizes counts toward your usage.",
+      "severity": "blocker",
+      "fix": "Replace the metering absence with: 'The Recommended Actions overview includes the Sales agent home page and states that each action evaluated and prioritised by the engine counts toward usage.' Keep any uncertainty narrowly about a separate Home-specific rate, not whether the underlying ranking is metered. Cite https://learn.microsoft.com/dynamics365/sales/recommended-actions-overview."
+    },
+    {
+      "n": 37,
       "where": "Cost and licensing",
       "type": "licensing",
-      "claim": "Access to Dynamics 365 Sales Enterprise can make a user eligible for Sales agent and automatic distribution.",
+      "claim": "Dynamics 365 Sales Enterprise or Premium access can make users eligible for Sales agent and automatic distribution.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-sales-copilot/access-settings-apps",
       "quote": "Access to either Dynamics 365 Sales Enterprise or Dynamics 365 Sales Premium can make a user eligible for Sales agent and automatic distribution.",
@@ -520,21 +438,10 @@
       "fix": null
     },
     {
-      "n": 46,
+      "n": 38,
       "where": "Cost and licensing",
       "type": "licensing",
-      "claim": "Access to Dynamics 365 Sales Premium can make a user eligible for Sales agent and automatic distribution.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-sales-copilot/access-settings-apps",
-      "quote": "Access to either Dynamics 365 Sales Enterprise or Dynamics 365 Sales Premium can make a user eligible for Sales agent and automatic distribution.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 47,
-      "where": "Cost and licensing",
-      "type": "licensing",
-      "claim": "Additional Microsoft 365 licences or entitlements might be required for Microsoft 365-grounded features and data.",
+      "claim": "Microsoft 365-grounded features can require additional Microsoft 365 licences or entitlements.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-sales-copilot/access-settings-apps",
       "quote": "Additional Microsoft 365 licenses or entitlements might be required to access Microsoft 365-grounded features and data.",
@@ -542,10 +449,10 @@
       "fix": null
     },
     {
-      "n": 48,
+      "n": 39,
       "where": "Why it matters; Cost and licensing",
       "type": "cost",
-      "claim": "Dynamics 365 recommended actions are charged by the number of actions the prioritization engine processes.",
+      "claim": "Recommended Actions charges by the number of actions the prioritisation engine processes.",
       "status": "supported",
       "source": "https://learn.microsoft.com/dynamics365/sales/recommended-actions-overview",
       "quote": "The system charges for recommended actions based on the number of actions the prioritization engine processes.",
@@ -553,21 +460,10 @@
       "fix": null
     },
     {
-      "n": 49,
+      "n": 40,
       "where": "Cost and licensing",
       "type": "cost",
-      "claim": "The Dynamics 365 overview lists Sales Opportunity Agent recommendations as charged.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/dynamics365/sales/recommended-actions-overview",
-      "quote": "Sales Opportunity Agent | Provides prioritized actions | Charged",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 50,
-      "where": "Cost and licensing",
-      "type": "cost",
-      "claim": "The Dynamics 365 overview lists Sales Qualification Agent recommendations as charged.",
+      "claim": "Prioritised Sales Qualification Agent actions are charged.",
       "status": "supported",
       "source": "https://learn.microsoft.com/dynamics365/sales/recommended-actions-overview",
       "quote": "Sales Qualification Agent | Provides prioritized actions | Charged",
@@ -575,10 +471,21 @@
       "fix": null
     },
     {
-      "n": 51,
+      "n": 41,
       "where": "Cost and licensing",
       "type": "cost",
-      "claim": "The Dynamics 365 consumption-based billing page describes Copilot Studio messages as billing units for selected Copilot and agent capabilities.",
+      "claim": "Prioritised Sales Opportunity Agent actions are charged.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/dynamics365/sales/recommended-actions-overview",
+      "quote": "Sales Opportunity Agent | Provides prioritized actions | Charged",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 42,
+      "where": "Cost and licensing",
+      "type": "cost",
+      "claim": "The Dynamics 365 billing page calls the billing unit Microsoft Copilot Studio messages.",
       "status": "supported",
       "source": "https://learn.microsoft.com/dynamics365/sales/copilot-consumption-based-billing",
       "quote": "These capabilities use Microsoft Copilot Studio messages for AI interactions and tasks, like retrieving information and responding to prompts. Messages are the billing units that measure usage.",
@@ -586,10 +493,10 @@
       "fix": null
     },
     {
-      "n": 52,
+      "n": 43,
       "where": "Cost and licensing",
       "type": "cost",
-      "claim": "The Dynamics 365 billing page offers prepaid capacity.",
+      "claim": "Prepaid capacity is a supported billing model.",
       "status": "supported",
       "source": "https://learn.microsoft.com/dynamics365/sales/copilot-consumption-based-billing",
       "quote": "Copilot and agent capabilities in Dynamics 365 Sales support two billing models: prepaid capacity and pay-as-you-go.",
@@ -597,21 +504,21 @@
       "fix": null
     },
     {
-      "n": 53,
+      "n": 44,
       "where": "Cost and licensing",
       "type": "cost",
-      "claim": "The Dynamics 365 billing page offers pay-as-you-go.",
+      "claim": "Pay-as-you-go is a supported billing model.",
       "status": "supported",
       "source": "https://learn.microsoft.com/dynamics365/sales/copilot-consumption-based-billing",
-      "quote": "Copilot and agent capabilities in Dynamics 365 Sales support two billing models: prepaid capacity and pay-as-you-go.",
+      "quote": "The pay-as-you-go model charges for the actual number of messages consumed by agents during the month.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 54,
+      "n": 45,
       "where": "Cost and licensing",
-      "type": "behaviour",
-      "claim": "The Dynamics 365 billing page says a depleted quota makes the AI capability unavailable until capacity is added.",
+      "type": "cost",
+      "claim": "The Dynamics 365 billing page says depleted quota makes the AI capability unavailable until capacity is added.",
       "status": "supported",
       "source": "https://learn.microsoft.com/dynamics365/sales/copilot-consumption-based-billing",
       "quote": "When the quota is depleted, the AI capability is unavailable until more capacity is added.",
@@ -619,10 +526,10 @@
       "fix": null
     },
     {
-      "n": 55,
+      "n": 46,
       "where": "Cost and licensing",
       "type": "cost",
-      "claim": "The Dynamics 365 custom-agent quick start instead says Recommended Actions uses Copilot credits.",
+      "claim": "The custom-agent connection guide instead uses the term Copilot credits.",
       "status": "supported",
       "source": "https://learn.microsoft.com/dynamics365/sales/connect-custom-agent-recommended-actions",
       "quote": "Recommended Actions uses Copilot credits.",
@@ -630,21 +537,43 @@
       "fix": null
     },
     {
-      "n": 56,
+      "n": 47,
+      "where": "Why it matters; Cost and licensing; Open questions",
+      "type": "absence",
+      "claim": "Microsoft has not said the underlying Recommended Actions meter applies to the Sales agent experience.",
+      "status": "contradicted",
+      "source": "https://learn.microsoft.com/dynamics365/sales/recommended-actions-overview",
+      "quote": "Recommended actions are also available on the Sales agent home page. ... The system charges for recommended actions based on the number of actions the prioritization engine processes.",
+      "severity": "blocker",
+      "fix": "Remove the caveat that the documented Recommended Actions meter is unconfirmed for this experience. Replace it with: 'The Recommended Actions overview links to Sales agent Home and meters actions evaluated and prioritised by its engine. The billing guide calls its units Copilot Studio messages, while the custom-agent guide calls them Copilot credits.' Retain the existing citations; remove the corresponding either-metered-or-included open question."
+    },
+    {
+      "n": 48,
       "where": "Cost and licensing",
       "type": "absence",
-      "claim": "The reviewed pages do not publish a rate specifically for recommended actions.",
+      "claim": "The cited feature and billing pages do not publish a numerical rate for recommended actions.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: \"Sales agent\" \"recommended actions\" licensing billing rate Copilot credits Microsoft 365; opened Dynamics 365 recommended-actions overview, consumption-based billing and custom-agent quick start, and Sales agent setup; no recommended-actions-specific rate.",
+      "quote": "Searched: \"recommended actions\" \"Sales agent\" price rate credits per action. Opened recommended-actions-overview, copilot-consumption-based-billing, connect-custom-agent-recommended-actions and set-up-sales-chat; these pages state usage units but no numerical per-recommendation rate.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 57,
+      "n": 49,
       "where": "Scope",
       "type": "behaviour",
-      "claim": "Sales agent is useful only when users are connected to a CRM system.",
+      "claim": "Sales agent supports Dynamics 365 Sales and Salesforce.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-sales-copilot/set-up-sales-chat",
+      "quote": "Currently, it supports Dynamics 365 Sales and Salesforce.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 50,
+      "where": "Scope",
+      "type": "behaviour",
+      "claim": "Sales agent is useful only when connected to CRM.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-sales-copilot/set-up-sales-chat",
       "quote": "Sales agent is useful only when users are connected to a CRM system.",
@@ -652,43 +581,43 @@
       "fix": null
     },
     {
-      "n": 58,
+      "n": 51,
+      "where": "Scope",
+      "type": "availability",
+      "claim": "Sellers using Sales agent are in scope without a Dynamics 365-only qualification.",
+      "status": "contradicted",
+      "source": "https://learn.microsoft.com/microsoft-sales-copilot/set-up-sales-chat",
+      "quote": "This step applies only to organizations connected to Dynamics 365 Sales. ... Users connected to Salesforce don't see this Home tab.",
+      "severity": "blocker",
+      "fix": "Replace 'Sellers who use Sales agent are in scope' with 'Recommended actions on Home are available only for Dynamics 365 Sales connections with recommended actions enabled for Sales Qualification Agent, Sales Opportunity Agent, or both. Salesforce-connected users do not see Home.' Cite https://learn.microsoft.com/microsoft-sales-copilot/set-up-sales-chat#step-9-optional-enable-recommended-actions-for-home."
+    },
+    {
+      "n": 52,
       "where": "Scope",
       "type": "behaviour",
-      "claim": "Sales agent supports Dynamics 365 Sales.",
+      "claim": "Sales agent prerequisites are documented in its setup page.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-sales-copilot/set-up-sales-chat",
-      "quote": "Currently, it supports Dynamics 365 Sales and Salesforce.",
+      "quote": "Prerequisites ... The Sales agent is installed in both Outlook and Teams. ... The Sales agent must be connected to a CRM system.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 59,
-      "where": "Scope",
-      "type": "behaviour",
-      "claim": "Sales agent supports Salesforce.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-sales-copilot/set-up-sales-chat",
-      "quote": "Currently, it supports Dynamics 365 Sales and Salesforce.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 60,
+      "n": 53,
       "where": "Scope",
       "type": "absence",
-      "claim": "Additional prerequisites specific to this recommended-actions experience are not yet documented.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: \"Sales agent\" \"Microsoft 365 Copilot\" \"recommended actions\" ranking confirmation email prerequisites feedback; opened Set up Sales agent, Use Sales agent, and Dynamics 365 recommended-actions configuration and quick start; no Microsoft 365 feature-specific prerequisites.",
-      "severity": null,
-      "fix": null
+      "claim": "Prerequisites specific to recommended actions in Sales agent are undocumented.",
+      "status": "contradicted",
+      "source": "https://learn.microsoft.com/microsoft-sales-copilot/set-up-sales-chat",
+      "quote": "To make the Home tab with recommended actions available to sellers, your organization must use the Sales Qualification Agent, the Sales Opportunity Agent, or both.",
+      "severity": "blocker",
+      "fix": "Replace the absence with: 'For Home, the organisation must connect Sales agent to Dynamics 365 Sales and enable recommended actions for Sales Qualification Agent, Sales Opportunity Agent, or both in that connected environment.' Cite https://learn.microsoft.com/microsoft-sales-copilot/set-up-sales-chat#step-9-optional-enable-recommended-actions-for-home."
     },
     {
-      "n": 61,
+      "n": 54,
       "where": "controls[0].note; Scope",
       "type": "role",
-      "claim": "Global Administrator, Exchange Administrator or Power Platform Administrator can configure tenant Sales agent access settings.",
+      "claim": "Global Administrator can configure tenant access.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-sales-copilot/access-settings-apps",
       "quote": "You must have one of the following Microsoft Entra roles: Global Administrator; Exchange Administrator; Power Platform Administrator",
@@ -696,76 +625,109 @@
       "fix": null
     },
     {
-      "n": 62,
-      "where": "controls[0].ui; Governance guidance: Before rollout; Governance controls",
-      "type": "admin-path",
-      "claim": "Sales agent administrator settings > Tenant > Access settings > Allow access to Sales agent reaches the tenant access pane.",
+      "n": 55,
+      "where": "controls[0].note; Scope",
+      "type": "role",
+      "claim": "Exchange Administrator can configure tenant access.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-sales-copilot/access-settings-apps",
-      "quote": "Under Tenant, select Access settings. ... Select Allow access to Sales agent. ... Microsoft 365 Copilot: Allows access to the Sales agent in Microsoft 365 Copilot. ... Use the toggle next to the application to turn Sales agent access on or off",
+      "quote": "You must have one of the following Microsoft Entra roles: Global Administrator; Exchange Administrator; Power Platform Administrator",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 56,
+      "where": "controls[0].note; Scope",
+      "type": "role",
+      "claim": "Power Platform Administrator can configure tenant access.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-sales-copilot/access-settings-apps",
+      "quote": "You must have one of the following Microsoft Entra roles: Global Administrator; Exchange Administrator; Power Platform Administrator",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 57,
+      "where": "controls[0].ui; Governance guidance: Before rollout; rendered controls table",
+      "type": "admin-path",
+      "claim": "Sales agent administrator settings > Tenant > Access settings > Allow access to Sales agent reaches the access pane.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-sales-copilot/access-settings-apps",
+      "quote": "Under Tenant, select Access settings. ... Select Allow access to Sales agent. ... Microsoft 365 Copilot: Allows access to the Sales agent in Microsoft 365 Copilot.",
       "severity": "minor",
-      "fix": "Extend controls[0].ui.path and the corresponding rendered and prose paths to 'Tenant > Access settings > Allow access to Sales agent > Microsoft 365 Copilot', identifying the application whose adjacent toggle controls access, as documented at https://learn.microsoft.com/microsoft-sales-copilot/access-settings-apps."
+      "fix": "Extend controls[0].ui.path and its rendered and prose equivalents to 'Tenant > Access settings > Allow access to Sales agent > Microsoft 365 Copilot', the application whose adjacent toggle controls access, as documented at https://learn.microsoft.com/microsoft-sales-copilot/access-settings-apps."
+    },
+    {
+      "n": 58,
+      "where": "controls[0].api; Governance controls",
+      "type": "absence",
+      "claim": "An automation equivalent for tenant Sales agent access settings is not documented.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Sales agent tenant access settings API Microsoft Graph PowerShell restrict auto installed users; \"Sales agent\" \"Access settings\" \"API\" tenant; site:learn.microsoft.com/graph \"Sales agent\" \"access settings\". Opened access-settings-apps; no matching operation found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 59,
+      "where": "controls[0].note",
+      "type": "absence",
+      "claim": "The tenant access toggle governs Sales agent as a whole, not a separately documented recommended-actions switch.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Sales agent\" \"recommended actions\" billing credits licensing Home; Sales agent tenant access settings API. Opened access-settings-apps, set-up-sales-chat and configure-recommended-actions; recommended-actions enablement is on source agents, not this tenant toggle.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 60,
+      "where": "controls[1].ui; Governance guidance: At rollout; rendered controls table",
+      "type": "admin-path",
+      "claim": "Sales Hub > Change area > App Settings > General settings > Dynamics 365 AI hub > Create and manage agents > agent > Connected skills > Recommended Actions is documented.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/dynamics365/sales/configure-recommended-actions",
+      "quote": "select App Settings. ... General settings > Dynamics 365 AI hub > Create and manage agents. ... Select the agent ... select Connected skills from the left pane. ... Turn on the toggle for Recommended Actions.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 61,
+      "where": "controls[1].api; rendered controls table; Governance controls",
+      "type": "command",
+      "claim": "The Dataverse table supports PATCH /msdyn_recommendedactionsourceagentconfigs(msdyn_recommendedactionsourceagentconfigid).",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/dynamics365/developer/reference/entities/msdyn_recommendedactionsourceagentconfig",
+      "quote": "Update ... PATCH /msdyn_recommendedactionsourceagentconfigs(msdyn_recommendedactionsourceagentconfigid)",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 62,
+      "where": "controls[1].note; rendered controls table",
+      "type": "command",
+      "claim": "The request body can set msdyn_isrecommendedactionagentenabled.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/dynamics365/developer/reference/entities/msdyn_recommendedactionsourceagentconfig",
+      "quote": "Writable columns/attributes ... msdyn_isrecommendedactionagentenabled ... DisplayName | Is Recommended Actions Agent Enabled ... LogicalName | msdyn_isrecommendedactionagentenabled ... Type | Boolean",
+      "severity": null,
+      "fix": null
     },
     {
       "n": 63,
-      "where": "controls[0].api; Governance controls",
-      "type": "absence",
-      "claim": "No documented automation equivalent was found for the tenant Sales agent access settings.",
+      "where": "controls[1].note; rendered controls table; Governance guidance: At rollout",
+      "type": "applicability",
+      "claim": "The documented source-agent control is presented with a caveat that Microsoft has not confirmed its reach to Sales agent Home.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: \"Sales agent\" \"access settings\" \"Graph\" \"API\"; \"Sales agent\" \"Access settings\" \"entity reference\"; opened tenant access documentation and msdyn_salesagentconfiguration reference; no operation or column documented as these tenant application-access settings.",
-      "severity": null,
-      "fix": null
+      "source": "https://learn.microsoft.com/microsoft-sales-copilot/set-up-sales-chat",
+      "quote": "Enable recommended actions for at least one of these agents in the Dynamics 365 environment connected to Sales agent. For configuration instructions, see Enable recommended actions for agents.",
+      "severity": "minor",
+      "fix": "Replace the unconfirmed-applicability caveat in controls[1].note, the rendered note and the rollout checklist with: 'Sales agent Home requires recommended actions enabled for Sales Qualification Agent, Sales Opportunity Agent, or both in the connected Dynamics 365 environment.' Cite https://learn.microsoft.com/microsoft-sales-copilot/set-up-sales-chat#step-9-optional-enable-recommended-actions-for-home. Keep the existing API-property note."
     },
     {
       "n": 64,
-      "where": "controls[1].ui; Governance guidance: At rollout; Governance controls",
-      "type": "admin-path",
-      "claim": "Sales Hub > Change area > App Settings > General settings > Dynamics 365 AI hub > Create and manage agents > agent > Connected skills > Recommended Actions reaches the source-agent toggle.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/dynamics365/sales/configure-recommended-actions",
-      "quote": "Change area ... App Settings. ... General settings > Dynamics 365 AI hub > Create and manage agents. ... Select the agent ... select Connected skills from the left pane. ... Turn on the toggle for Recommended Actions.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 65,
-      "where": "controls[1].api; Governance controls",
-      "type": "command",
-      "claim": "PATCH /msdyn_recommendedactionsourceagentconfigs(msdyn_recommendedactionsourceagentconfigid) updates the Dynamics 365 source-agent configuration.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/dynamics365/developer/reference/entities/msdyn_recommendedactionsourceagentconfig",
-      "quote": "Update ... PATCH /msdyn_recommendedactionsourceagentconfigs(msdyn_recommendedactionsourceagentconfigid) ... Writable columns/attributes ... msdyn_isrecommendedactionagentenabled",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 66,
-      "where": "controls[1].note; Governance controls",
-      "type": "command",
-      "claim": "The request-body property msdyn_isrecommendedactionagentenabled sets whether Recommended Actions is enabled for a source-agent configuration.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/dynamics365/developer/reference/entities/msdyn_recommendedactionsourceagentconfig",
-      "quote": "Writable columns/attributes ... msdyn_isrecommendedactionagentenabled ... Description | Indicates whether the recommended actions agent is enabled for this source agent config ... Type | Boolean",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 67,
       "where": "Governance guidance: Before rollout",
       "type": "behaviour",
-      "claim": "Restrict auto-installed users is a configurable per-application access restriction.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-sales-copilot/access-settings-apps",
-      "quote": "This checkbox applies per app, and clearing it removes the block for all auto-installed users of that app, not only the selected user. Other access rules still apply.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 68,
-      "where": "Governance guidance: Before rollout",
-      "type": "behaviour",
-      "claim": "Microsoft suggests clearing Restrict auto-installed users and using Allow access groups for a selected-user pilot.",
+      "claim": "Microsoft suggests clearing Restrict auto-installed users and using Allow access groups for a pilot.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-sales-copilot/access-settings-apps",
       "quote": "When you pilot Sales agent with an allow list, clear Restrict auto-installed users, and then use groups under Allow access to limit the pilot to selected users.",
@@ -773,54 +735,54 @@
       "fix": null
     },
     {
-      "n": 69,
-      "where": "Governance guidance: At rollout",
-      "type": "behaviour",
-      "claim": "Allow access identifies security groups whose members can use Sales agent, subject to other applicable access rules.",
+      "n": 65,
+      "where": "Governance guidance: Before rollout",
+      "type": "record",
+      "claim": "Sales Qualification Agent and Sales Opportunity Agent are the two initial sources named by the roadmap.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-sales-copilot/access-settings-apps",
-      "quote": "Allow access: Search for and add security groups whose members can use Sales agent.",
+      "source": "roadmap record",
+      "quote": "The initial release focuses on lead outreach actions from Sales qualification agent and opportunity risk actions from Sales opportunity agent.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 70,
-      "where": "Governance guidance: At rollout",
-      "type": "behaviour",
-      "claim": "Restrict access identifies security groups whose members cannot use Sales agent.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-sales-copilot/access-settings-apps",
-      "quote": "Restrict access: Search for and add security groups whose members can't use Sales agent.",
-      "severity": null,
-      "fix": null
+      "n": 66,
+      "where": "Governance controls; rationale: risk; Open questions",
+      "type": "absence",
+      "claim": "No documented control can disable recommended actions while leaving Sales agent on; both listed controls govern only neighbouring things.",
+      "status": "contradicted",
+      "source": "https://learn.microsoft.com/microsoft-sales-copilot/set-up-sales-chat",
+      "quote": "Enabling Sales agent doesn't automatically enable recommended actions. If recommended actions are already enabled for a supported agent, no separate Home tab sign-up is required.",
+      "severity": "blocker",
+      "fix": "Replace the no-control claim and corresponding risk rationale with: 'Recommended actions for Home depend on the supported source agents in the connected Dynamics 365 environment. Their Recommended Actions toggles control whether their insights appear; disabling a source leaves that source agent running.' Cite https://learn.microsoft.com/microsoft-sales-copilot/set-up-sales-chat and https://learn.microsoft.com/dynamics365/sales/configure-recommended-actions. Remove the open question implying that no control exists."
     },
     {
-      "n": 71,
+      "n": 67,
       "where": "Governance controls",
       "type": "behaviour",
       "claim": "Tenant access settings do not install applications.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-sales-copilot/access-settings-apps",
-      "quote": "These settings control access only. They don't install apps, assign licenses, connect to a CRM environment, or grant access to CRM data.",
+      "quote": "They don't install apps, assign licenses, connect to a CRM environment, or grant access to CRM data.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 72,
+      "n": 68,
       "where": "Governance controls",
-      "type": "licensing",
+      "type": "behaviour",
       "claim": "Tenant access settings do not assign licences.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-sales-copilot/access-settings-apps",
-      "quote": "These settings control access only. They don't install apps, assign licenses, connect to a CRM environment, or grant access to CRM data.",
+      "quote": "They don't install apps, assign licenses, connect to a CRM environment, or grant access to CRM data.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 73,
+      "n": 69,
       "where": "Governance controls",
       "type": "behaviour",
-      "claim": "Access-setting changes can take up to 15 minutes to take effect.",
+      "claim": "Access-setting changes can take up to 15 minutes.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-sales-copilot/access-settings-apps",
       "quote": "Access setting changes can take up to 15 minutes to take effect.",
@@ -828,10 +790,10 @@
       "fix": null
     },
     {
-      "n": 74,
+      "n": 70,
       "where": "Governance controls",
       "type": "behaviour",
-      "claim": "Microsoft Entra security-group membership changes can take up to one hour to affect access evaluations.",
+      "claim": "Entra group-membership changes can take up to one hour.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-sales-copilot/access-settings-apps",
       "quote": "Microsoft Entra security group membership changes can take up to one hour to appear in access evaluations.",
@@ -839,10 +801,10 @@
       "fix": null
     },
     {
-      "n": 75,
-      "where": "controls[1].governs, scope; Governance controls",
+      "n": 71,
+      "where": "Governance controls",
       "type": "behaviour",
-      "claim": "Turning off the Dynamics 365 source-agent Recommended Actions toggle leaves that source agent running and generating insights.",
+      "claim": "Disabling recommended actions for a source leaves the source agent running.",
       "status": "supported",
       "source": "https://learn.microsoft.com/dynamics365/sales/configure-recommended-actions",
       "quote": "When disabled, the agent continues to run and generate insights in its own interface",
@@ -850,32 +812,32 @@
       "fix": null
     },
     {
-      "n": 76,
-      "where": "controls[1].governs; Governance controls",
+      "n": 72,
+      "where": "Governance controls",
       "type": "behaviour",
-      "claim": "Turning off the Dynamics 365 source-agent toggle removes that agent's insights from the recommended-actions interface.",
+      "claim": "Disabling the source's recommended-actions toggle removes its insights from the recommended-actions interface.",
       "status": "supported",
       "source": "https://learn.microsoft.com/dynamics365/sales/configure-recommended-actions",
-      "quote": "but the insights don't appear in the recommended actions interface.",
+      "quote": "the insights don't appear in the recommended actions interface. You can re-enable the source at any time to get the insights back",
       "severity": null,
       "fix": null
     },
     {
-      "n": 77,
+      "n": 73,
       "where": "Governance controls",
       "type": "behaviour",
-      "claim": "The separate Sales Opportunity Agent recommended-actions integration page marks that integration as preview.",
+      "claim": "The separate Sales Opportunity Agent connected-skills article marks that integration as preview.",
       "status": "supported",
       "source": "https://learn.microsoft.com/dynamics365/sales/configure-sales-opportunity-agent-connected-skills",
-      "quote": "This article is prerelease documentation and is subject to change. ... This is a preview feature.",
+      "quote": "This is a preview feature. ... The Sales Opportunity Agent can integrate with the Recommended Actions Agent",
       "severity": null,
       "fix": null
     },
     {
-      "n": 78,
+      "n": 74,
       "where": "Governance controls",
       "type": "admin-path",
-      "claim": "The separate Sales Opportunity Agent integration page places its toggle under Advanced > Connected skills > Recommended action inside the agent settings.",
+      "claim": "Within the Sales Opportunity Agent settings, the separate article places the toggle under Advanced > Connected skills > Recommended action.",
       "status": "supported",
       "source": "https://learn.microsoft.com/dynamics365/sales/configure-sales-opportunity-agent-connected-skills",
       "quote": "Open the Sales Opportunity Agent settings page. ... Under Advanced, select Connected skills. ... In the Recommended action section, turn on the toggle.",
@@ -883,37 +845,37 @@
       "fix": null
     },
     {
-      "n": 79,
-      "where": "controls[0].note; Governance controls; rationale: risk; Open questions",
-      "type": "absence",
-      "claim": "No documented control was found that disables these recommended actions in Sales agent in Microsoft 365 Copilot while leaving Sales agent enabled.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: \"Sales agent\" \"recommended actions\" disable access settings Microsoft Graph API PowerShell tenant; opened tenant and environment access-setting documentation, Dynamics 365 recommended-actions configuration and Sales agent setup; no separate switch for this Microsoft 365 experience.",
-      "severity": null,
-      "fix": null
+      "n": 75,
+      "where": "front matter: cost; rationale: cost",
+      "type": "consistency",
+      "claim": "Cost low and a rationale limited to preparation and communication accurately reflect the known cost.",
+      "status": "contradicted",
+      "source": "https://learn.microsoft.com/dynamics365/sales/recommended-actions-overview",
+      "quote": "The system charges for recommended actions based on the number of actions the prioritization engine processes. Each action from a supported agent that the engine evaluates and prioritizes counts toward your usage.",
+      "severity": "blocker",
+      "fix": "Set cost to 'variable'. Replace its rationale with: 'Variable. The underlying Recommended Actions engine charges for each action it evaluates and prioritises, and its overview includes the Sales agent home page. The Dynamics 365 billing guide calls the units Copilot Studio messages; the custom-agent guide calls them Copilot credits.' Cite the already-listed overview, billing guide and custom-agent guide; do not assert that viewing an existing recommendation incurs another charge."
     },
     {
-      "n": 80,
-      "where": "Scope",
-      "type": "behaviour",
-      "claim": "Set up Sales agent in Microsoft 365 Copilot documents the general Sales agent prerequisites.",
-      "status": "supported",
+      "n": 76,
+      "where": "rationale: impact; Why it matters",
+      "type": "default",
+      "claim": "Every seller who can use Sales agent will see the changed experience without administrator action.",
+      "status": "contradicted",
       "source": "https://learn.microsoft.com/microsoft-sales-copilot/set-up-sales-chat",
-      "quote": "Prerequisites ... The Sales agent is installed in both Outlook and Teams. ... Sales Chat must be turned on in Access settings. ... The Sales agent must be connected to a CRM system.",
-      "severity": null,
-      "fix": null
+      "quote": "Enabling Sales agent doesn't automatically enable recommended actions. If recommended actions are already enabled for a supported agent, no separate Home tab sign-up is required. ... Users connected to Salesforce don't see this Home tab.",
+      "severity": "blocker",
+      "fix": "Replace the universal arrival claim with: 'For Dynamics 365 Sales users whose connected environment already has recommended actions enabled for a supported source agent, Home requires no separate sign-up. Enabling Sales agent alone does not enable recommended actions, and Salesforce-connected users do not see Home.' Cite https://learn.microsoft.com/microsoft-sales-copilot/set-up-sales-chat#step-9-optional-enable-recommended-actions-for-home."
     }
   ],
   "precheck": {
-    "at": "2026-11-26T02:11:20.012Z",
+    "at": "2026-12-04T14:10:27.520Z",
     "summary": {
       "links": 12,
-      "unreachable": 11,
+      "unreachable": 0,
       "uiPaths": 2,
-      "uiPathsWithMissingWords": 2,
+      "uiPathsWithMissingWords": 0,
       "apiCalls": 1,
-      "apiCallsNotOnPage": 1,
+      "apiCallsNotOnPage": 0,
       "roadmapDrift": 0
     },
     "linkChecks": [
@@ -924,58 +886,58 @@
       },
       {
         "url": "https://learn.microsoft.com/microsoft-sales-copilot/set-up-sales-chat",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/microsoft-sales-copilot/access-settings-apps",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/dynamics365/developer/reference/entities/msdyn_recommendedactionsourceagentconfig",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/dynamics365/sales/recommended-actions-overview",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/dynamics365/sales/configure-recommended-actions",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/dynamics365/sales/next-best-actions-to-manage-opportunities",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/dynamics365/sales/copilot-consumption-based-billing",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/microsoft-sales-copilot/introduction",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/dynamics365/copilot/ai-get-started",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/dynamics365/sales/connect-custom-agent-recommended-actions",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/dynamics365/sales/configure-sales-opportunity-agent-connected-skills",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       }
     ],
     "controlChecks": [
@@ -984,22 +946,19 @@
         "side": "ui",
         "governs": "Whether Sales agent can be used in Microsoft 365 Copilot, and by which groups",
         "docs": "https://learn.microsoft.com/microsoft-sales-copilot/access-settings-apps",
-        "reachable": false,
+        "reachable": true,
         "segments": [
           "Access settings",
           "Allow access to Sales agent"
         ],
-        "missing": [
-          "Access settings",
-          "Allow access to Sales agent"
-        ]
+        "missing": []
       },
       {
         "index": 1,
         "side": "ui",
         "governs": "Whether a source agent's actions appear in the recommended actions experience (Dynamics 365 Sales)",
         "docs": "https://learn.microsoft.com/dynamics365/sales/configure-recommended-actions",
-        "reachable": false,
+        "reachable": true,
         "segments": [
           "Change area",
           "App Settings",
@@ -1009,24 +968,16 @@
           "Connected skills",
           "Recommended Actions"
         ],
-        "missing": [
-          "Change area",
-          "App Settings",
-          "General settings",
-          "Dynamics 365 AI hub",
-          "Create and manage agents",
-          "Connected skills",
-          "Recommended Actions"
-        ]
+        "missing": []
       },
       {
         "index": 1,
         "side": "api",
         "governs": "Whether a source agent's actions appear in the recommended actions experience (Dynamics 365 Sales)",
         "docs": "https://learn.microsoft.com/dynamics365/developer/reference/entities/msdyn_recommendedactionsourceagentconfig",
-        "reachable": false,
+        "reachable": true,
         "token": "PATCH /msdyn_recommendedactionsourceagentconfigs(msdyn_recommendedactionsourceagentconfigid)",
-        "found": false
+        "found": true
       }
     ],
     "roadmapDrift": []
@@ -1058,6 +1009,12 @@
     },
     {
       "date": "2026-11-25",
+      "status": "verified-with-gaps",
+      "version": 3,
+      "model": "gpt-6.1-sol"
+    },
+    {
+      "date": "2026-11-26",
       "status": "verified-with-gaps",
       "version": 3,
       "model": "gpt-6.1-sol"

@@ -120,18 +120,20 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 99 statements confirmed"
   - date: "2026-11-26"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 109 statements not yet confirmed"
+  - date: "2026-12-04"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 3 of 100 statements contradicted, 0 unconfirmed; taken offline until corrected"
 version: 5
 verification:
-  status: "verified-with-gaps"
-  date: "2026-11-26"
+  status: "held"
+  date: "2026-12-04"
   version: 5
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 109
-  confirmed: 109
+  claims: 100
+  confirmed: 97
   unconfirmed: 0
-  contradicted: 0
-  attempts: 0
+  contradicted: 3
+  attempts: 1
   hash: "f2e27ddf090611bb7b904a93a3dc207f"
 ---
 
@@ -239,8 +241,12 @@ cost: Variable. Business Central bills agent capabilities in Copilot Credits (pr
 impact: Low. Learn aims the designer at product owners, domain experts, consultants and developers working in sandboxes; most Business Central users will not see it in day-to-day work.
 -->
 
-<!-- verifier-findings (2026-11-26, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-04, held; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [contradicted, blocker] Risk assessment: Change & support, first bullet / behaviour: Learn currently describes a move to GPT-5.3-chat as the default agent model for version 28 onwards. | Found: In late November and early December 2026, the AI models used for custom agent execution in Business Central are being updated to GPT-5.6-Ceres and GPT-6-Luna | Fix: Replace the model-and-version wording with: 'Learn says that in late November and early December 2026, the models used for custom agent execution are being updated to GPT-5.6-Ceres and GPT-6-Luna.' Cite https://learn.microsoft.com/dynamics365/business-central/enable-ai. | Source: https://learn.microsoft.com/dynamics365/business-central/enable-ai
+- [contradicted, blocker] Risk assessment: Change & support, first bullet / availability: The United Kingdom, India and Australia are excluded from the initial model rollout described by Learn. | Found: The update rolls out gradually to environments across all regions. | Fix: Replace 'with environments in the UK, India and Australia excluded from the initial rollout' with 'with a gradual rollout to environments across all regions'. Cite https://learn.microsoft.com/dynamics365/business-central/enable-ai. | Source: https://learn.microsoft.com/dynamics365/business-central/enable-ai
+- [contradicted, blocker] Governance controls, data-movement paragraph; Open questions, final bullet / absence: Learn does not say whether the Allow data movement toggle affects the Custom Agent capability. | Found: The Allow data movement setting described in the next section applies to geographic processing for Business Central Copilot and agent capabilities that use Microsoft-managed AI resources through Business Central. | Fix: Replace 'Learn does not say whether it affects the Custom Agent capability' with 'It applies to geographic processing for Business Central Copilot and agent capabilities that use Microsoft-managed AI resources through Business Central.' Remove the final Open questions bullet asking whether the toggle governs custom agents. Cite https://learn.microsoft.com/dynamics365/business-central/enable-ai. | Source: https://learn.microsoft.com/dynamics365/business-central/enable-ai
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[1].note; Governance controls; Open questions / applicability: The correctly documented general data-movement control is presented with a caveat that Learn does not confirm applicability to Custom Agent. | Found: The Allow data movement setting ... applies to geographic processing for Business Central Copilot and agent capabilities that use Microsoft-managed AI resources through Business Central. | Fix: Replace 'Learn does not say it applies to Custom Agent' in the row note and rendered table with 'Applies to geographic processing for Business Central Copilot and agent capabilities that use Microsoft-managed AI resources through Business Central.' Remove the corresponding applicability question from Open questions; cite https://learn.microsoft.com/dynamics365/business-central/enable-ai. | Source: https://learn.microsoft.com/dynamics365/business-central/enable-ai
+- [supported, minor] controls[1].note; Governance controls, second row note / applicability: The correctly documented general data-movement control is qualified as not confirmed for Custom Agent. | Found: The Allow data movement setting described in the next section applies to geographic processing for Business Central Copilot and agent capabilities that use Microsoft-managed AI resources through Business Central. | Fix: Replace 'Learn does not say it applies to Custom Agent' in the row note and rendered table with 'Applies to geographic processing for Business Central Copilot and agent capabilities that use Microsoft-managed AI resources through Business Central.' Cite https://learn.microsoft.com/dynamics365/business-central/enable-ai. | Source: https://learn.microsoft.com/dynamics365/business-central/enable-ai
 -->

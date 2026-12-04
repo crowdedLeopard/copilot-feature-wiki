@@ -1,0 +1,688 @@
+{
+  "slug": "m365-copilot-intelligent-meeting-recap-can-summarize-content-shared-on-screen",
+  "roadmapId": 490052,
+  "title": "Microsoft Teams: intelligent meeting recap summarises content shared on screen",
+  "status": "verified-with-gaps",
+  "date": "2026-12-04",
+  "version": 1,
+  "model": "gpt-6.1-sol",
+  "engine": "copilot",
+  "attempts": 0,
+  "standard": "8d9ea11d6387",
+  "writerStandard": "09a7e0bf2292",
+  "verifierVerdict": "pass",
+  "notes": [],
+  "hold": null,
+  "counts": {
+    "claims": 51,
+    "confirmed": 51,
+    "unconfirmed": 0,
+    "contradicted": 0,
+    "blocker": 0,
+    "major": 0,
+    "minor": 4
+  },
+  "summary": "The roadmap facts and both documented policy controls check out, and searches confirmed the narrowly stated gaps about screen-content summarisation. Minor qualifications are needed to distinguish storage, retention and external sharing for recaps without saved transcripts, and to acknowledge another conflicting Microsoft control overview.",
+  "claims": [
+    {
+      "n": 1,
+      "where": "summary; What's changing; Why it matters; Risk assessment; rationales",
+      "type": "record",
+      "claim": "Intelligent meeting recap can incorporate shared-screen content, including details not spoken aloud, in its post-meeting AI summary.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "It captures details that are shown when a participant shares their screen, ensuring those unspoken insights become part of the meeting recap.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 2,
+      "where": "front matter: status; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap status is Launched.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"status\": \"Launched\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 3,
+      "where": "front matter: targetDate; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap target is February CY2026.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"targetDate\": \"February CY2026\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 4,
+      "where": "front matter: releasePhase; What's changing; Scope",
+      "type": "record",
+      "claim": "The listed release phases are General Availability and Targeted Release.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"releasePhase\": [\n    \"General Availability\",\n    \"Targeted Release\"\n  ]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 5,
+      "where": "front matter: clouds; What's changing; Scope",
+      "type": "record",
+      "claim": "Worldwide (Standard Multi-Tenant) is the only cloud listed on the roadmap record.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"clouds\": [\n    \"Worldwide (Standard Multi-Tenant)\"\n  ]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 6,
+      "where": "front matter: platforms; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap lists Android, Desktop, iOS, Mac and Web.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"platforms\": [\n    \"Android\",\n    \"Desktop\",\n    \"iOS\",\n    \"Mac\",\n    \"Web\"\n  ]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 7,
+      "where": "front matter: products; Cost and licensing",
+      "type": "record",
+      "claim": "The roadmap assigns the item to Microsoft Copilot (Microsoft 365).",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"products\": [\n    \"Microsoft Copilot (Microsoft 365)\"\n  ]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 8,
+      "where": "front matter: roadmapModified",
+      "type": "record",
+      "claim": "The roadmap modification timestamp is 2026-04-13T23:15:13.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"modified\": \"2026-04-13T23:15:13\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 9,
+      "where": "front matter: previewDate",
+      "type": "record",
+      "claim": "The roadmap provides no preview date.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"previewDate\": null",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 10,
+      "where": "What's changing; Risk assessment: Change & support",
+      "type": "absence",
+      "claim": "Microsoft Learn does not describe screen-content summarisation in intelligent recap at the time of writing.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: '\"intelligent recap\" \"screen\" \"content\" \"summary\"'; opened intelligent-recap-calls-meetings, manage-intelligent-recap-meetings and privacy/intelligent-recap. These describe recap and screen-sharing markers, not summarising screen content.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 11,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "Learn's privacy table identifies the meeting transcript as the source for AI-generated notes, unlike the roadmap's screen-content description.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/privacy/intelligent-recap",
+      "quote": "| AI-generated notes | Understand key points from the discussion | Meeting transcript |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 12,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "The privacy table lists the transcript and recording as the sources for screen-sharing timeline markers.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/privacy/intelligent-recap",
+      "quote": "|  | Video markers for when a screen was shared | - Meeting transcript  - Meeting recording |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 13,
+      "where": "front matter: defaultState; What's changing; Why it matters; Open questions",
+      "type": "default",
+      "claim": "The default state of screen-content inclusion is not stated.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Teams recap summarizing on-screen content \"default\" \"recording\"'; read the roadmap and intelligent-recap-calls-meetings, manage-intelligent-recap-meetings and privacy/intelligent-recap. They do not state a screen-content inclusion default.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 14,
+      "where": "What's changing; Scope: Prerequisites; Open questions",
+      "type": "absence",
+      "claim": "Microsoft has not stated whether screen-content summarisation requires recording or works in transcript-only meetings.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: '\"intelligent recap\" \"screen\" \"license\" \"recording\"'; read intelligent-recap-calls-meetings and privacy/intelligent-recap. Their general recap requirements do not identify a recording prerequisite for screen-content summarisation.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 15,
+      "where": "What's changing; Scope: Who; Open questions",
+      "type": "absence",
+      "claim": "Microsoft has not stated whether screen content is used in recaps without saved transcripts.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Teams recap summarizing on-screen content \"default\" \"recording\"'; opened intelligent-recap-without-saving-transcripts and manage-intelligent-recap-meetings. Neither documents screen-content use in that experience.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 16,
+      "where": "Why it matters; Risk assessment: Data exposure",
+      "type": "behaviour",
+      "claim": "AI-generated notes are stored in Exchange folders in meeting participants' mailboxes.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/privacy/intelligent-recap",
+      "quote": "AI-generated notes are stored in an Exchange folder in the mailboxes of the meeting participants.",
+      "severity": "minor",
+      "fix": "Qualify the storage statements: 'Learn's intelligent recap privacy table places AI-generated notes in participants' Exchange mailboxes; for recaps without saved transcripts, Microsoft instead documents a read-only Word summary in the organiser's OneDrive.' Cite https://learn.microsoft.com/microsoftteams/intelligent-recap-without-saving-transcripts alongside the privacy page."
+    },
+    {
+      "n": 17,
+      "where": "Risk assessment: Data exposure; Governance guidance: At rollout",
+      "type": "behaviour",
+      "claim": "AI-generated notes follow the meeting recording retention policy.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/privacy/intelligent-recap",
+      "quote": "All the features listed in the table follow the meeting recording retention policy.",
+      "severity": "minor",
+      "fix": "Replace the unqualified retention statements with: 'Learn's intelligent recap privacy table says its listed features follow the meeting recording retention policy; the management page separately documents configurable expiration for AI summary documents from meetings without a saved transcript.' Cite https://learn.microsoft.com/microsoftteams/manage-intelligent-recap-meetings#configure-expiration-for-ai-summary-documents."
+    },
+    {
+      "n": 18,
+      "where": "Why it matters; Risk assessment: Data exposure",
+      "type": "behaviour",
+      "claim": "Meeting recaps can be shared with external attendees through Outlook.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/intelligent-recap-calls-meetings",
+      "quote": "Intelligent meeting recap for external meetings allows your users to share the meeting's recap with external attendees.",
+      "severity": "minor",
+      "fix": "Add to the external-sharing discussion: 'For the separate experience without saved transcripts, Microsoft says guests and external attendees cannot access the AI summary.' Cite https://learn.microsoft.com/microsoftteams/intelligent-recap-without-saving-transcripts#who-can-access-the-ai-summary."
+    },
+    {
+      "n": 19,
+      "where": "Risk assessment: Data exposure",
+      "type": "admin-path",
+      "claim": "The user route for sharing a recap through Outlook is Recap > Share > Share via Outlook.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/intelligent-recap-calls-meetings",
+      "quote": "To share the recap via Outlook with specified external attendees, after the meeting, in the Recap tab, users can select Share > Share via Outlook.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 20,
+      "where": "Why it matters",
+      "type": "default",
+      "claim": "Intelligent recap itself is enabled by default in Teams meeting policies.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/manage-intelligent-recap-meetings",
+      "quote": "Intelligent recap is enabled by default in Teams meeting policies.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 21,
+      "where": "Risk assessment: Security & identity",
+      "type": "applicability",
+      "claim": "Intelligent recap inherits the organisation's Teams security, compliance and privacy policies.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/privacy/intelligent-recap",
+      "quote": "Intelligent recap automatically inherits your organization’s security, compliance, and privacy policies for Microsoft Teams.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 22,
+      "where": "Risk assessment: Security & identity",
+      "type": "absence",
+      "claim": "No new identity, permission or connection is documented for the screen-content extension.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: '\"intelligent recap\" \"screen\" \"identity\" permissions'; opened intelligent-recap-calls-meetings, privacy/intelligent-recap and manage-intelligent-recap-meetings. No new identity, permission or connection for screen summarisation was documented.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 23,
+      "where": "Risk assessment: Autonomy & actions",
+      "type": "record",
+      "claim": "The roadmap describes richer summaries rather than new actions taken on users' behalf.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Intelligent meeting recap can incorporate content shared on screen in the AI-based summary provided after the meeting, providing a richer and more comprehensive recap of the meeting.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 24,
+      "where": "front matter: licensing.model; licensing.notes; Cost and licensing",
+      "type": "licensing",
+      "claim": "The add-on licensing model is appropriate for intelligent recap, with Teams Premium documented as an add-on.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/privacy/intelligent-recap",
+      "quote": "Intelligent recap is available as part of Teams Premium, which is an add-on license",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 25,
+      "where": "front matter: licensing.notes; Cost and licensing",
+      "type": "licensing",
+      "claim": "Users need a Microsoft 365 subscription including Teams, or a no-Teams subscription with a separate Teams licence.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/intelligent-recap-calls-meetings",
+      "quote": "You must assign your users a Microsoft 365 subscription that includes Teams or a Microsoft 365 (no Teams) subscription with a separate Teams license.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 26,
+      "where": "summary; front matter: licensing.notes; Cost and licensing; Scope; rationales",
+      "type": "licensing",
+      "claim": "Intelligent recap requires a Teams Premium or Microsoft Copilot licence.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/intelligent-recap-calls-meetings",
+      "quote": "You must assign a Teams Premium license or Microsoft Copilot license to your users.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 27,
+      "where": "Cost and licensing",
+      "type": "licensing",
+      "claim": "Audio recap requires a Microsoft Copilot licence.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/intelligent-recap-calls-meetings",
+      "quote": "For audio recap, you must assign a Microsoft Copilot license.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 28,
+      "where": "front matter: licensing.notes; Cost and licensing",
+      "type": "licensing",
+      "claim": "The Microsoft Copilot licence is an add-on licence.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/copilot-teams-transcription",
+      "quote": "An add-on Microsoft Copilot license for intended users.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 29,
+      "where": "front matter: licensing.notes; rationale: cost",
+      "type": "absence",
+      "claim": "No separate licence specific to screen-content summarisation is published.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: '\"intelligent recap\" \"screen\" \"license\" \"recording\"'; read intelligent-recap-calls-meetings licensing and Teams Premium licensing search excerpts. Neither names a separate licence for summarising screen content.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 30,
+      "where": "front matter: licensing.notes; Cost and licensing: Meter; rationale: cost",
+      "type": "absence",
+      "claim": "No meter or price specific to screen-content summarisation is published.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: '\"intelligent recap\" \"screen\" \"price\"' and 'Teams intelligent recap shared screen content \"meter\" \"pricing\"'; read recap licensing, privacy and management pages; no screen-specific price or meter found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 31,
+      "where": "Cost and licensing; Open questions",
+      "type": "absence",
+      "claim": "Entitlement to screen-content summarisation for Teams Premium-only users is not specifically published.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: '\"intelligent recap\" \"screen\" \"license\" \"recording\"'; read intelligent-recap-calls-meetings and Teams Premium licensing excerpts. They license intelligent recap generally but do not distinguish entitlement to this screen-content extension.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 32,
+      "where": "Scope: Who",
+      "type": "behaviour",
+      "claim": "For scheduled meetings, organisers with a Microsoft Copilot licence can generate AI summaries without saving a transcript.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/intelligent-recap-calls-meetings",
+      "quote": "For scheduled meetings, organizers with a Microsoft Copilot license can generate AI summaries without saving a transcript.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 33,
+      "where": "Scope: Prerequisites",
+      "type": "behaviour",
+      "claim": "The full intelligent meeting recap experience requires a saved transcript.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/intelligent-recap-calls-meetings",
+      "quote": "A saved transcript is required for intelligent recap in calls and events, and for the full intelligent recap experience in meetings.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 34,
+      "where": "Scope: Prerequisites",
+      "type": "behaviour",
+      "claim": "When recording is turned off, recap lacks the recording, speakers, topics and chapters.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/intelligent-recap-calls-meetings",
+      "quote": "If recording is turned off, users experience recap without the recording, speakers, topics, and chapters.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 35,
+      "where": "controls[0].ui; Governance guidance: Before rollout; Governance controls",
+      "type": "admin-path",
+      "claim": "The Teams admin center route is Meetings > Meeting policies > policy > Copilot and other AI > Intelligent recap.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/manage-intelligent-recap-meetings",
+      "quote": "go to Meetings > Meeting policies. 2. Select the policy you want to change. 3. Under Copilot and other AI, choose one of the Intelligent recap options",
+      "severity": "minor",
+      "fix": "Retain the path. Add to the existing documentation-disagreement discussion: 'The Teams Premium overview also still says intelligent meeting recap has no admin on/off control and directs administrators to support.' Cite https://learn.microsoft.com/microsoftteams/enhanced-teams-experience#intelligent-meeting-features."
+    },
+    {
+      "n": 36,
+      "where": "controls[0].api; Governance controls",
+      "type": "command",
+      "claim": "Set-CsTeamsMeetingPolicy -Identity <policy name> -AllowIntelligentRecap $false is documented to disable both meeting types, subject to the explicitly reported reference disagreement.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/manage-intelligent-recap-meetings",
+      "quote": "To turn off intelligent recap for both meeting types, use the Set-CsTeamsMeetingPolicy cmdlet and set -AllowIntelligentRecap to $false.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 37,
+      "where": "controls[0].governs; controls[0].scope; Governance controls",
+      "type": "applicability",
+      "claim": "The recap policy governs meetings created by organisers assigned that policy.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/manage-intelligent-recap-meetings",
+      "quote": "As an admin, you use Teams meeting policies to control intelligent recap for meetings created by organizers who are assigned the policy.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 38,
+      "where": "controls[0].note; Governance controls",
+      "type": "behaviour",
+      "claim": "The Intelligent recap UI options are For all meetings, Only for transcribed meetings and Off.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/manage-intelligent-recap-meetings",
+      "quote": "choose one of the Intelligent recap options: For all meetings, Only for transcribed meetings, or Off.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 39,
+      "where": "controls[0].note; Governance controls",
+      "type": "availability",
+      "claim": "The meeting-type controls are rolling out and may not yet be available in every tenant.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/manage-intelligent-recap-meetings",
+      "quote": "The meeting type controls are currently rolling out and might not be available in your tenant yet.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 40,
+      "where": "Governance controls",
+      "type": "behaviour",
+      "claim": "Turning off AllowIntelligentRecap takes precedence over meeting-type controls.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/manage-intelligent-recap-meetings",
+      "quote": "This setting takes precedence over the meeting type controls.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 41,
+      "where": "Governance controls",
+      "type": "behaviour",
+      "claim": "Turning off intelligent recap does not turn off Copilot.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/manage-intelligent-recap-meetings",
+      "quote": "This setting doesn't turn off Copilot.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 42,
+      "where": "Governance controls",
+      "type": "behaviour",
+      "claim": "Intelligent recap policy changes apply to newly created meetings.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/manage-intelligent-recap-meetings",
+      "quote": "Changes to the intelligent recap policy apply to newly created meetings.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 43,
+      "where": "Governance controls",
+      "type": "behaviour",
+      "claim": "Policy changes do not affect existing recaps from meetings with saved transcripts.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/manage-intelligent-recap-meetings",
+      "quote": "Existing recaps from meetings with saved transcripts aren't affected by policy changes.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 44,
+      "where": "controls[0].note; Governance guidance: After rollout; Governance controls",
+      "type": "behaviour",
+      "claim": "The cmdlet reference says AllowIntelligentRecap has not been fully released and has no effect, conflicting with the management page.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmeetingpolicy",
+      "quote": "This feature has not been fully released yet, so the setting will have no effect. Controls whether Intelligent Recap is allowed for the user's meetings.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 45,
+      "where": "controls[1].ui; Governance guidance: Before rollout; Governance controls",
+      "type": "admin-path",
+      "claim": "The Teams admin center route is Meetings > Meeting policies > policy > Content sharing > Screen sharing mode.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/meeting-policies-content-sharing",
+      "quote": "go to Meetings > Meeting policies. 2. Select the policy that you want to edit. 3. Go to the Content sharing section. 4. Select the settings you want to use. These settings are described in the Screen sharing mode",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 46,
+      "where": "controls[1].api; Governance controls; Governance guidance: Before rollout",
+      "type": "command",
+      "claim": "Set-CsTeamsMeetingPolicy -Identity <policy name> -ScreenSharingMode SingleApplication restricts sharing to an application at a time.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmeetingpolicy",
+      "quote": "Set this to SingleApplication to allow the user to share an application at a given point in time.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 47,
+      "where": "controls[1].scope; Governance controls",
+      "type": "applicability",
+      "claim": "Screen sharing mode is a per-user policy controlling desktop and window sharing, rather than recap's use of content.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/meeting-policies-content-sharing",
+      "quote": "This setting is a per-user policy. The setting controls whether a user can share a desktop and window in a Teams meeting.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 48,
+      "where": "Cost and licensing: Indirect costs",
+      "type": "behaviour",
+      "claim": "Screen-sharing timeline markers are stored with the recording in OneDrive or SharePoint.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/privacy/intelligent-recap",
+      "quote": "Video markers for when a screen was shared are stored in OneDrive or SharePoint together with the meeting recording.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 49,
+      "where": "Governance controls",
+      "type": "behaviour",
+      "claim": "In Teams on the web, Single application functions as Not enabled.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/meeting-policies-content-sharing",
+      "quote": "If your users are using Teams in a web browser and are assigned this value, this setting functions as Not enabled.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 50,
+      "where": "controls[2]; Risk assessment; Governance controls; Open questions; rationale: risk",
+      "type": "absence",
+      "claim": "No separate admin UI setting or supported PowerShell call is documented to exclude shared-screen content while leaving recap enabled.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Teams intelligent recap \"screen\" \"AllowScreenContentDigitization\"'; read manage-intelligent-recap-meetings and searched Set-CsTeamsMeetingPolicy for screen and recap parameters. No separate supported control found; AllowScreenContentDigitization is reserved for internal Microsoft use.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 51,
+      "where": "controls[1].governs; Risk assessment: Data exposure; Governance guidance: Before rollout",
+      "type": "behaviour",
+      "claim": "Screen sharing mode can allow an application, allow the entire screen, or disable screen sharing.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmeetingpolicy",
+      "quote": "Set this to SingleApplication to allow the user to share an application at a given point in time. Set this to EntireScreen to allow the user to share anything on their screens. Set this to Disabled to prohibit the user from sharing their screens.",
+      "severity": null,
+      "fix": null
+    }
+  ],
+  "precheck": {
+    "at": "2026-12-04T14:10:12.760Z",
+    "summary": {
+      "links": 7,
+      "unreachable": 0,
+      "uiPaths": 2,
+      "uiPathsWithMissingWords": 0,
+      "apiCalls": 2,
+      "apiCallsNotOnPage": 0,
+      "roadmapDrift": 0
+    },
+    "linkChecks": [
+      {
+        "url": "https://www.microsoft.com/microsoft-365/roadmap?id=490052",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoftteams/intelligent-recap-calls-meetings",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoftteams/manage-intelligent-recap-meetings",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoftteams/privacy/intelligent-recap",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoftteams/meeting-policies-content-sharing",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmeetingpolicy",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoftteams/copilot-teams-transcription",
+        "ok": true,
+        "status": 200
+      }
+    ],
+    "controlChecks": [
+      {
+        "index": 0,
+        "side": "ui",
+        "governs": "Whether intelligent recap is generated for meetings that organisers with the policy create",
+        "docs": "https://learn.microsoft.com/microsoftteams/manage-intelligent-recap-meetings",
+        "reachable": true,
+        "segments": [
+          "Meetings",
+          "Meeting policies",
+          "Copilot and other AI",
+          "Intelligent recap"
+        ],
+        "missing": []
+      },
+      {
+        "index": 0,
+        "side": "api",
+        "governs": "Whether intelligent recap is generated for meetings that organisers with the policy create",
+        "docs": "https://learn.microsoft.com/microsoftteams/manage-intelligent-recap-meetings",
+        "reachable": true,
+        "token": "Set-CsTeamsMeetingPolicy",
+        "found": true
+      },
+      {
+        "index": 1,
+        "side": "ui",
+        "governs": "What a user can share on screen in meetings: entire screen, one application, or nothing",
+        "docs": "https://learn.microsoft.com/microsoftteams/meeting-policies-content-sharing",
+        "reachable": true,
+        "segments": [
+          "Meetings",
+          "Meeting policies",
+          "Content sharing",
+          "Screen sharing mode"
+        ],
+        "missing": []
+      },
+      {
+        "index": 1,
+        "side": "api",
+        "governs": "What a user can share on screen in meetings: entire screen, one application, or nothing",
+        "docs": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmeetingpolicy",
+        "reachable": true,
+        "token": "Set-CsTeamsMeetingPolicy",
+        "found": true
+      }
+    ],
+    "roadmapDrift": []
+  },
+  "history": []
+}

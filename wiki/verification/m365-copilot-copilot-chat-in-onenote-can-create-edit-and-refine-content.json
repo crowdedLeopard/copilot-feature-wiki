@@ -3,7 +3,7 @@
   "roadmapId": 573446,
   "title": "OneNote: Copilot Chat can create, edit and refine notebook content",
   "status": "verified-with-gaps",
-  "date": "2026-11-26",
+  "date": "2026-12-04",
   "version": 3,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
@@ -14,21 +14,21 @@
   "notes": [],
   "hold": null,
   "counts": {
-    "claims": 79,
-    "confirmed": 79,
+    "claims": 80,
+    "confirmed": 80,
     "unconfirmed": 0,
     "contradicted": 0,
     "blocker": 0,
     "major": 0,
     "minor": 2
   },
-  "summary": "The briefing's rollout, platform scope and planned notebook actions match the roadmap and Microsoft's notice. The Frontier licensing and roles are documented; the two navigation paths reach the correct settings pages but could include the final access controls.",
+  "summary": "The briefing matches the roadmap and Microsoft's tenant notice, including the planned rollout, affected platforms and lack of required immediate admin action. The Frontier access paths reach the correct settings pages but should extend to the enrollment controls. The changed Copilot overview does not establish an entitlement specific to OneNote edit mode.",
   "claims": [
     {
       "n": 1,
       "where": "title; summary; What's changing",
       "type": "record",
-      "claim": "Copilot Chat in OneNote is getting an edit mode that generates content and directly edits notebook content.",
+      "claim": "Copilot Chat in OneNote is getting an edit mode for creating and refining content.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "Copilot in OneNote can generate new content and directly edit when in edit mode.",
@@ -37,105 +37,6 @@
     },
     {
       "n": 2,
-      "where": "summary; What's changing; Risk assessment; Governance guidance",
-      "type": "record",
-      "claim": "The planned edit mode can create pages, sections or notebooks.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "In this mode you can create, rename, and delete pages, sections, or notebooks",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 3,
-      "where": "summary; What's changing; Risk assessment",
-      "type": "record",
-      "claim": "The planned edit mode can rename pages, sections or notebooks.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "In this mode you can create, rename, and delete pages, sections, or notebooks",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 4,
-      "where": "summary; What's changing; Why it matters; Risk assessment; rationale: risk",
-      "type": "record",
-      "claim": "The planned edit mode can delete pages, sections or notebooks.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "In this mode you can create, rename, and delete pages, sections, or notebooks",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 5,
-      "where": "What's changing; Risk assessment",
-      "type": "record",
-      "claim": "The planned edit mode can add content in pages.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "as well as add or edit content in pages.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 6,
-      "where": "What's changing; Risk assessment; rationale: impact",
-      "type": "record",
-      "claim": "The planned edit mode can edit content in pages.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "as well as add or edit content in pages.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 7,
-      "where": "What's changing; Risk assessment; rationale: risk",
-      "type": "record",
-      "claim": "The roadmap says Copilot can bring content from across Work IQ into OneNote.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "Copilot can bring content from across WorkIQ",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 8,
-      "where": "What's changing; Risk assessment; Open questions",
-      "type": "record",
-      "claim": "The roadmap includes creating Word files across other workflows.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "complete actions across other workflows such as creating Word, Excel, and PowerPoint files.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 9,
-      "where": "What's changing; Risk assessment; Open questions",
-      "type": "record",
-      "claim": "The roadmap includes creating Excel files across other workflows.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "complete actions across other workflows such as creating Word, Excel, and PowerPoint files.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 10,
-      "where": "What's changing; Risk assessment; Open questions",
-      "type": "record",
-      "claim": "The roadmap includes creating PowerPoint files across other workflows.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "complete actions across other workflows such as creating Word, Excel, and PowerPoint files.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 11,
       "where": "front matter: status; What's changing",
       "type": "record",
       "claim": "The roadmap status is In development.",
@@ -146,51 +47,7 @@
       "fix": null
     },
     {
-      "n": 12,
-      "where": "front matter: targetDate; What's changing",
-      "type": "record",
-      "claim": "The roadmap general availability target is January CY2027.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"targetDate\": \"January CY2027\"",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 13,
-      "where": "front matter: previewDate; What's changing",
-      "type": "record",
-      "claim": "The roadmap preview target is November CY2026.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"previewDate\": \"November CY2026\"",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 14,
-      "where": "front matter: clouds; What's changing; Scope",
-      "type": "record",
-      "claim": "The roadmap lists Worldwide (Standard Multi-Tenant) as its sole cloud.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\"]",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 15,
-      "where": "front matter: platforms; What's changing; Scope",
-      "type": "record",
-      "claim": "The roadmap lists Desktop as its platform.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"platforms\": [\"Desktop\"]",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 16,
+      "n": 3,
       "where": "front matter: releasePhase",
       "type": "record",
       "claim": "The roadmap release phase is General Availability.",
@@ -201,7 +58,51 @@
       "fix": null
     },
     {
-      "n": 17,
+      "n": 4,
+      "where": "front matter: clouds; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap lists Worldwide (Standard Multi-Tenant) only.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 5,
+      "where": "front matter: platforms; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap lists Desktop as the platform.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"platforms\": [\"Desktop\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 6,
+      "where": "front matter: targetDate; What's changing",
+      "type": "record",
+      "claim": "The roadmap general availability target is January CY2027.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"targetDate\": \"January CY2027\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 7,
+      "where": "front matter: previewDate; What's changing",
+      "type": "record",
+      "claim": "The roadmap preview target is November CY2026.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"previewDate\": \"November CY2026\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 8,
       "where": "front matter: products",
       "type": "record",
       "claim": "The roadmap products are OneNote and Microsoft Copilot (Microsoft 365).",
@@ -212,7 +113,7 @@
       "fix": null
     },
     {
-      "n": 18,
+      "n": 9,
       "where": "front matter: roadmapModified",
       "type": "record",
       "claim": "The roadmap modification timestamp is 2026-11-11T00:51:09.",
@@ -223,10 +124,175 @@
       "fix": null
     },
     {
+      "n": 10,
+      "where": "summary; What's changing; Risk assessment",
+      "type": "record",
+      "claim": "The roadmap says edit mode can create pages.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "In this mode you can create, rename, and delete pages, sections, or notebooks",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 11,
+      "where": "summary; What's changing; Risk assessment",
+      "type": "record",
+      "claim": "The roadmap says edit mode can rename pages.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "In this mode you can create, rename, and delete pages, sections, or notebooks",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 12,
+      "where": "summary; What's changing; Why it matters; Risk assessment; rationale: risk",
+      "type": "record",
+      "claim": "The roadmap says edit mode can delete pages.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "In this mode you can create, rename, and delete pages, sections, or notebooks",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 13,
+      "where": "summary; What's changing; Risk assessment",
+      "type": "record",
+      "claim": "The roadmap says edit mode can create sections.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "In this mode you can create, rename, and delete pages, sections, or notebooks",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 14,
+      "where": "summary; What's changing; Risk assessment",
+      "type": "record",
+      "claim": "The roadmap says edit mode can rename sections.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "In this mode you can create, rename, and delete pages, sections, or notebooks",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 15,
+      "where": "summary; What's changing; Why it matters; Risk assessment; rationale: risk",
+      "type": "record",
+      "claim": "The roadmap says edit mode can delete sections.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "In this mode you can create, rename, and delete pages, sections, or notebooks",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 16,
+      "where": "summary; What's changing; Risk assessment",
+      "type": "record",
+      "claim": "The roadmap says edit mode can create notebooks.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "In this mode you can create, rename, and delete pages, sections, or notebooks",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 17,
+      "where": "summary; What's changing; Risk assessment",
+      "type": "record",
+      "claim": "The roadmap says edit mode can rename notebooks.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "In this mode you can create, rename, and delete pages, sections, or notebooks",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 18,
+      "where": "summary; What's changing; Why it matters; Risk assessment; rationale: risk",
+      "type": "record",
+      "claim": "The roadmap says edit mode can delete notebooks.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "In this mode you can create, rename, and delete pages, sections, or notebooks",
+      "severity": null,
+      "fix": null
+    },
+    {
       "n": 19,
+      "where": "What's changing; Risk assessment",
+      "type": "record",
+      "claim": "The roadmap says edit mode can add content in pages.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "as well as add or edit content in pages.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 20,
+      "where": "What's changing; Risk assessment",
+      "type": "record",
+      "claim": "The roadmap says edit mode can edit content in pages.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "as well as add or edit content in pages.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 21,
+      "where": "What's changing; Risk assessment; rationale: risk",
+      "type": "record",
+      "claim": "The roadmap says Copilot can bring content from across Work IQ.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Copilot can bring content from across WorkIQ",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 22,
+      "where": "What's changing; Risk assessment; Open questions",
+      "type": "record",
+      "claim": "The roadmap says cross-workflow actions include creating Word files.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "complete actions across other workflows such as creating Word, Excel, and PowerPoint files.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 23,
+      "where": "What's changing; Risk assessment; Open questions",
+      "type": "record",
+      "claim": "The roadmap says cross-workflow actions include creating Excel files.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "complete actions across other workflows such as creating Word, Excel, and PowerPoint files.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 24,
+      "where": "What's changing; Risk assessment; Open questions",
+      "type": "record",
+      "claim": "The roadmap says cross-workflow actions include creating PowerPoint files.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "complete actions across other workflows such as creating Word, Excel, and PowerPoint files.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 25,
       "where": "What's changing",
       "type": "record",
-      "claim": "Microsoft's notice MC1559641 was published on 18 November 2026.",
+      "claim": "MC1559641 was published on 18 November 2026.",
       "status": "supported",
       "source": "Message Center post MC1559641",
       "quote": "Published 2026-11-18; last updated 2026-11-18",
@@ -234,10 +300,10 @@
       "fix": null
     },
     {
-      "n": 20,
+      "n": 26,
       "where": "What's changing",
       "type": "record",
-      "claim": "The notice describes expanded edit and reasoning capabilities across notebook content.",
+      "claim": "The notice describes a refreshed experience with expanded edit and reasoning capabilities across notebook content.",
       "status": "supported",
       "source": "Message Center post MC1559641",
       "quote": "We are introducing a refreshed Copilot experience in OneNote with expanded edit and reasoning capabilities across notebook content",
@@ -245,76 +311,65 @@
       "fix": null
     },
     {
-      "n": 21,
-      "where": "What's changing; Risk assessment",
-      "type": "record",
-      "claim": "The expanded capabilities include ink.",
-      "status": "supported",
-      "source": "Message Center post MC1559641",
-      "quote": "including ink, annotations, and embedded files.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 22,
-      "where": "What's changing; Risk assessment",
-      "type": "record",
-      "claim": "The expanded capabilities include annotations.",
-      "status": "supported",
-      "source": "Message Center post MC1559641",
-      "quote": "including ink, annotations, and embedded files.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 23,
-      "where": "What's changing; Risk assessment",
-      "type": "record",
-      "claim": "The expanded capabilities include embedded files.",
-      "status": "supported",
-      "source": "Message Center post MC1559641",
-      "quote": "including ink, annotations, and embedded files.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 24,
-      "where": "What's changing; Scope; rationale: impact",
-      "type": "record",
-      "claim": "The notice describes the recipients as eligible users without naming their licence.",
-      "status": "supported",
-      "source": "Message Center post MC1559641",
-      "quote": "Eligible users will have broader Copilot capabilities in OneNote on supported app versions on Windows and iPad",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 25,
-      "where": "What's changing; Risk assessment; Scope; rationale: impact",
-      "type": "record",
-      "claim": "OneNote on Windows is in the notice's rollout.",
-      "status": "supported",
-      "source": "Message Center post MC1559641",
-      "quote": "Eligible users will have broader Copilot capabilities in OneNote on supported app versions on Windows and iPad",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 26,
-      "where": "What's changing; Risk assessment; Scope; rationale: impact",
-      "type": "record",
-      "claim": "OneNote on iPad is in the notice's rollout.",
-      "status": "supported",
-      "source": "Message Center post MC1559641",
-      "quote": "Eligible users will have broader Copilot capabilities in OneNote on supported app versions on Windows and iPad",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 27,
+      "where": "What's changing; Risk assessment",
+      "type": "record",
+      "claim": "The notice includes ink in the expanded content capabilities.",
+      "status": "supported",
+      "source": "Message Center post MC1559641",
+      "quote": "including ink, annotations, and embedded files.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 28,
+      "where": "What's changing; Risk assessment",
+      "type": "record",
+      "claim": "The notice includes annotations in the expanded content capabilities.",
+      "status": "supported",
+      "source": "Message Center post MC1559641",
+      "quote": "including ink, annotations, and embedded files.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 29,
+      "where": "What's changing; Risk assessment",
+      "type": "record",
+      "claim": "The notice includes embedded files in the expanded content capabilities.",
+      "status": "supported",
+      "source": "Message Center post MC1559641",
+      "quote": "including ink, annotations, and embedded files.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 30,
+      "where": "What's changing; Scope; Risk assessment; rationale: impact",
+      "type": "record",
+      "claim": "Eligible OneNote users on Windows are in scope.",
+      "status": "supported",
+      "source": "Message Center post MC1559641",
+      "quote": "Eligible users will have broader Copilot capabilities in OneNote on supported app versions on Windows and iPad",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 31,
+      "where": "What's changing; Scope; Risk assessment; rationale: impact",
+      "type": "record",
+      "claim": "Eligible OneNote users on iPad are in scope.",
+      "status": "supported",
+      "source": "Message Center post MC1559641",
+      "quote": "Eligible users will have broader Copilot capabilities in OneNote on supported app versions on Windows and iPad",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 32,
       "where": "What's changing; Scope",
       "type": "record",
-      "claim": "The rollout applies to supported app versions.",
+      "claim": "The notice qualifies availability to supported app versions.",
       "status": "supported",
       "source": "Message Center post MC1559641",
       "quote": "on supported app versions on Windows and iPad",
@@ -322,10 +377,10 @@
       "fix": null
     },
     {
-      "n": 28,
+      "n": 33,
       "where": "What's changing; Risk assessment; Scope; rationale: impact",
       "type": "record",
-      "claim": "OneNote on Mac is not included in this rollout.",
+      "claim": "OneNote on Mac is excluded from this rollout.",
       "status": "supported",
       "source": "Message Center post MC1559641",
       "quote": "OneNote on Mac, iPhone, Android, and web is not included in this rollout",
@@ -333,10 +388,10 @@
       "fix": null
     },
     {
-      "n": 29,
+      "n": 34,
       "where": "What's changing; Risk assessment; Scope; rationale: impact",
       "type": "record",
-      "claim": "OneNote on iPhone is not included in this rollout.",
+      "claim": "OneNote on iPhone is excluded from this rollout.",
       "status": "supported",
       "source": "Message Center post MC1559641",
       "quote": "OneNote on Mac, iPhone, Android, and web is not included in this rollout",
@@ -344,10 +399,10 @@
       "fix": null
     },
     {
-      "n": 30,
+      "n": 35,
       "where": "What's changing; Risk assessment; Scope; rationale: impact",
       "type": "record",
-      "claim": "OneNote on Android is not included in this rollout.",
+      "claim": "OneNote on Android is excluded from this rollout.",
       "status": "supported",
       "source": "Message Center post MC1559641",
       "quote": "OneNote on Mac, iPhone, Android, and web is not included in this rollout",
@@ -355,10 +410,10 @@
       "fix": null
     },
     {
-      "n": 31,
+      "n": 36,
       "where": "What's changing; Risk assessment; Scope; rationale: impact",
       "type": "record",
-      "claim": "OneNote on the web is not included in this rollout.",
+      "claim": "OneNote on the web is excluded from this rollout.",
       "status": "supported",
       "source": "Message Center post MC1559641",
       "quote": "OneNote on Mac, iPhone, Android, and web is not included in this rollout",
@@ -366,7 +421,7 @@
       "fix": null
     },
     {
-      "n": 32,
+      "n": 37,
       "where": "What's changing; Risk assessment",
       "type": "record",
       "claim": "The notice says the excluded platforms will receive the update later.",
@@ -377,7 +432,7 @@
       "fix": null
     },
     {
-      "n": 33,
+      "n": 38,
       "where": "summary; What's changing; Scope",
       "type": "record",
       "claim": "Frontier Public began in November 2026.",
@@ -388,7 +443,7 @@
       "fix": null
     },
     {
-      "n": 34,
+      "n": 39,
       "where": "summary; What's changing; Scope; Governance guidance",
       "type": "record",
       "claim": "Worldwide general availability rollout is expected to begin in January 2027.",
@@ -399,10 +454,10 @@
       "fix": null
     },
     {
-      "n": 35,
+      "n": 40,
       "where": "What's changing",
       "type": "record",
-      "claim": "The supplied notice sets no act-by date.",
+      "claim": "The notice sets no act-by date.",
       "status": "supported",
       "source": "Message Center post MC1559641",
       "quote": "Act by: none",
@@ -410,10 +465,10 @@
       "fix": null
     },
     {
-      "n": 36,
-      "where": "summary; What's changing; Why it matters; Governance controls; rationale: risk",
+      "n": 41,
+      "where": "summary; What's changing; Why it matters; rationale: risk",
       "type": "record",
-      "claim": "The notice says no immediate admin action is required for the update.",
+      "claim": "Microsoft says no immediate admin action is required.",
       "status": "supported",
       "source": "Message Center post MC1559641",
       "quote": "No immediate admin action is required.",
@@ -421,8 +476,8 @@
       "fix": null
     },
     {
-      "n": 37,
-      "where": "What's changing",
+      "n": 42,
+      "where": "What's changing; Governance guidance",
       "type": "record",
       "claim": "Microsoft recommends informing affected users.",
       "status": "supported",
@@ -432,7 +487,7 @@
       "fix": null
     },
     {
-      "n": 38,
+      "n": 43,
       "where": "What's changing; Risk assessment; Governance guidance",
       "type": "record",
       "claim": "Microsoft recommends updating internal OneNote and Copilot guidance and training materials.",
@@ -443,21 +498,21 @@
       "fix": null
     },
     {
-      "n": 39,
-      "where": "front matter: defaultState; Why it matters; rationale: risk",
+      "n": 44,
+      "where": "front matter: defaultState",
       "type": "default",
-      "claim": "The update reaches eligible users without administrator enablement at general availability, represented as defaultState on.",
+      "claim": "The default state is on for eligible users when the change rolls out.",
       "status": "supported",
       "source": "Message Center post MC1559641",
-      "quote": "Eligible users will have broader Copilot capabilities in OneNote on supported app versions on Windows and iPad, including richer cross-note reasoning and content creation workflows. No immediate admin action is required.",
+      "quote": "Eligible users will have broader Copilot capabilities in OneNote on supported app versions on Windows and iPad. No immediate admin action is required.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 40,
+      "n": 45,
       "where": "front matter: licensing.model",
       "type": "licensing",
-      "claim": "The published Frontier entitlement is based on users holding a qualifying Copilot licence, represented as per-user.",
+      "claim": "The documented Frontier entitlement is per-user.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/admin/manage/get-started-frontier",
       "quote": "to use Frontier features for Copilot, users need a Microsoft Copilot license or a license that includes access to Copilot.",
@@ -465,7 +520,7 @@
       "fix": null
     },
     {
-      "n": 41,
+      "n": 46,
       "where": "front matter: licensing.notes; Cost and licensing; Scope; rationale: cost",
       "type": "licensing",
       "claim": "Copilot-related Frontier features require a Microsoft Copilot license or a license that includes access to Copilot.",
@@ -476,21 +531,21 @@
       "fix": null
     },
     {
-      "n": 42,
+      "n": 47,
       "where": "front matter: licensing.notes; Cost and licensing; Open questions; rationale: cost",
       "type": "absence",
-      "claim": "The general-availability entitlement specific to OneNote edit mode is not yet published.",
+      "claim": "An entitlement specific to OneNote edit mode at general availability is not yet published.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: OneNote edit mode license approval; OneNote edit mode credit rate charge licensing; OneNote Copilot edit mode pricing Copilot Credits. Read Copilot requirements, license options, overview and Frontier prerequisites; none identifies this edit mode's GA entitlement.",
+      "quote": "Searched: OneNote Copilot edit mode license general availability Copilot Credits pricing. Read requirements, license options, changed Copilot overview and Frontier prerequisites; none identifies the GA edit-mode entitlement. Overview distinguishes Basic drafting from Premium full app experiences.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 43,
+      "n": 48,
       "where": "Cost and licensing",
       "type": "licensing",
-      "claim": "The requirements page says Microsoft Copilot users need a Microsoft Copilot licence.",
+      "claim": "Learn's requirements page says Microsoft Copilot users need a Microsoft Copilot license and a qualifying prerequisite license.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/plan/microsoft-copilot-requirements",
       "quote": "Users need a Microsoft Copilot license and a qualifying prerequisite license.",
@@ -498,21 +553,10 @@
       "fix": null
     },
     {
-      "n": 44,
+      "n": 49,
       "where": "Cost and licensing",
       "type": "licensing",
-      "claim": "The requirements page says Microsoft Copilot users also need a qualifying prerequisite licence.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/copilot/plan/microsoft-copilot-requirements",
-      "quote": "Users need a Microsoft Copilot license and a qualifying prerequisite license.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 45,
-      "where": "Cost and licensing",
-      "type": "licensing",
-      "claim": "Microsoft Copilot Chat is available to users with an eligible Microsoft 365 subscription.",
+      "claim": "Microsoft Copilot Chat is available with an eligible Microsoft 365 subscription.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/plan/microsoft-copilot-requirements",
       "quote": "Microsoft Copilot Chat is available to users with an eligible Microsoft 365 subscription.",
@@ -520,7 +564,7 @@
       "fix": null
     },
     {
-      "n": 46,
+      "n": 50,
       "where": "Cost and licensing",
       "type": "cost",
       "claim": "Certain Frontier experiences may only be available on a paid basis.",
@@ -531,7 +575,7 @@
       "fix": null
     },
     {
-      "n": 47,
+      "n": 51,
       "where": "Cost and licensing",
       "type": "cost",
       "claim": "The Frontier page points to the Microsoft Copilot Credits Guide for credit consumption requirements.",
@@ -542,29 +586,84 @@
       "fix": null
     },
     {
-      "n": 48,
+      "n": 52,
       "where": "Cost and licensing; Open questions; rationale: cost",
       "type": "absence",
-      "claim": "A credit rate specific to OneNote edit mode is not yet published.",
+      "claim": "A credit rate or separate charge specific to OneNote edit mode is not yet published.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: OneNote edit mode credit rate charge licensing; OneNote Copilot edit mode pricing Copilot Credits. Read Frontier cost terms, Copilot overview and billing-rate search excerpts; no result supplies a OneNote edit-mode rate.",
+      "quote": "Searched: OneNote Copilot edit mode license general availability Copilot Credits pricing; \"OneNote\" \"Copilot Credits\". Read Frontier paid-preview terms, Copilot overview and license options; no edit-mode-specific charge or rate found.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 49,
-      "where": "Cost and licensing; Open questions",
+      "n": 53,
+      "where": "What's changing",
       "type": "absence",
-      "claim": "A separate charge specific to OneNote edit mode is not yet published.",
+      "claim": "Microsoft Learn does not describe this OneNote edit mode.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: OneNote edit mode credit rate charge licensing; OneNote Copilot edit mode pricing Copilot Credits. Read Frontier terms, Copilot requirements, license options and overview; no passage identifies a separate edit-mode charge.",
+      "quote": "Searched: \"OneNote\" \"edit mode\"; \"OneNote\" \"edit\" \"Copilot\" \"573446\". Read Copilot overview and search excerpts for release notes and Cowork. Cowork notebook edits are a different experience; no Learn description of this in-OneNote mode found.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 50,
+      "n": 54,
+      "where": "Why it matters",
+      "type": "behaviour",
+      "claim": "Existing Copilot in OneNote capabilities include drafting text.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/plan/copilot-overview",
+      "quote": "OneNote: Draft plans, ideas, and lists",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 55,
+      "where": "Risk assessment: Data exposure; Open questions",
+      "type": "absence",
+      "claim": "The edit-mode-specific scope of data retrieved through Work IQ is not described.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"OneNote\" \"edit mode\" \"Work IQ\"; OneNote Copilot edit mode approval undo created Word Excel PowerPoint files saved Work IQ data. Read overview, privacy and Work IQ search excerpts; general grounding is described, not this mode's retrieval scope.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 56,
+      "where": "Risk assessment: Data exposure; Open questions",
+      "type": "absence",
+      "claim": "The save location for Word, Excel and PowerPoint files created by this OneNote mode is not described.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: OneNote Copilot edit mode approval undo created Word Excel PowerPoint files saved Work IQ data. Read results for Cowork output files and Word/Excel/PowerPoint agents; neither establishes that OneNote edit mode uses those workflows or locations.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 57,
+      "where": "Risk assessment: Autonomy & actions; Open questions",
+      "type": "absence",
+      "claim": "Whether this OneNote edit mode asks for approval before each change is not described.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: OneNote Copilot edit mode approval undo created Word Excel PowerPoint files saved Work IQ data; \"OneNote\" \"edit mode\". Read Cowork approval excerpts: these concern Cowork, not the in-OneNote mode. Neither supplied record describes approval.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 58,
+      "where": "Open questions",
+      "type": "absence",
+      "claim": "Whether changes made by OneNote edit mode can be undone remains an open question.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: OneNote Copilot edit mode approval undo created Word Excel PowerPoint files saved Work IQ data. Read OneNote for the web undo and Cowork excerpts; neither documents undo for this Windows/iPad edit mode.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 59,
       "where": "Risk assessment: Security & identity",
       "type": "behaviour",
       "claim": "Frontier features are preview.",
@@ -575,7 +674,7 @@
       "fix": null
     },
     {
-      "n": 51,
+      "n": 60,
       "where": "Risk assessment: Security & identity",
       "type": "behaviour",
       "claim": "Frontier experiences may be modified.",
@@ -586,7 +685,7 @@
       "fix": null
     },
     {
-      "n": 52,
+      "n": 61,
       "where": "Risk assessment: Security & identity",
       "type": "behaviour",
       "claim": "Frontier experiences may be suspended.",
@@ -597,7 +696,7 @@
       "fix": null
     },
     {
-      "n": 53,
+      "n": 62,
       "where": "Risk assessment: Security & identity",
       "type": "behaviour",
       "claim": "Frontier experiences may be discontinued.",
@@ -608,7 +707,7 @@
       "fix": null
     },
     {
-      "n": 54,
+      "n": 63,
       "where": "Risk assessment: Security & identity",
       "type": "behaviour",
       "claim": "Frontier experiences may not be covered by standard support commitments.",
@@ -619,7 +718,7 @@
       "fix": null
     },
     {
-      "n": 55,
+      "n": 64,
       "where": "Risk assessment: Security & identity",
       "type": "applicability",
       "claim": "HIPAA Business Associate Agreement coverage is not included for Frontier experiences.",
@@ -630,21 +729,98 @@
       "fix": null
     },
     {
-      "n": 56,
-      "where": "Scope: Users and licences; controls[0].scope",
-      "type": "behaviour",
-      "claim": "Frontier is managed at tenant level.",
+      "n": 65,
+      "where": "controls[0].ui; Governance controls table",
+      "type": "admin-path",
+      "claim": "Microsoft 365 admin center > Copilot > Settings > View all > Copilot Frontier reaches the Frontier access settings.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/implement/configure-copilot-admin-center",
+      "quote": "Copilot Frontier | Choose which users or groups can access eligible preview features. | Copilot > Settings > View all > Copilot Frontier.",
+      "severity": "minor",
+      "fix": "Extend the path to 'Copilot > Settings > View all > Copilot Frontier > Turn on Frontier > Specific users and groups' for selective enrollment, as documented at https://learn.microsoft.com/microsoft-365/admin/manage/get-started-frontier. Retain the current docs link, which documents the Frontier portion of the route."
+    },
+    {
+      "n": 66,
+      "where": "controls[0].governs; Scope; Governance controls",
+      "type": "applicability",
+      "claim": "Tenant-level Frontier enrollment governs access to this feature during its Frontier phase.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/admin/manage/get-started-frontier",
-      "quote": "Frontier is managed at the tenant level.",
+      "quote": "Frontier is managed at the tenant level. Production tenants can safely enroll users into the Frontier program to allow your organization access to Frontier features.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 57,
+      "n": 67,
+      "where": "controls[0].api; Governance controls table",
+      "type": "absence",
+      "claim": "An API for selecting the users who receive the desktop OneNote Frontier experience is not documented.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Frontier\" \"enroll\" \"API\" users groups; OneNote Copilot edit mode administrator policy disable PowerShell Graph Frontier enrollment API. Read Frontier enrollment, TCM Copilot resources and Create configurationMonitor; no user/group enrollment operation found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 68,
+      "where": "controls[0].note; Scope: Roles; Governance guidance",
+      "type": "role",
+      "claim": "Frontier enrollment requires an account with AI Administrator, Security Administrator or Office Apps Administrator.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/admin/manage/get-started-frontier",
+      "quote": "You need an account that includes one of the following roles: AI Administrator; Security Administrator; Office Apps Administrator",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 69,
+      "where": "controls[1].ui and api; Why it matters; Risk assessment; Governance controls; rationale: risk",
+      "type": "absence",
+      "claim": "No tenant-wide setting specific to OneNote edit mode is documented on the UI or API surface.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"OneNote\" \"edit mode\" \"policy\"; OneNote Copilot edit mode administrator policy disable PowerShell Graph Frontier enrollment API. Read configure-Copilot settings, OneNote deployment search excerpt and TCM resources; no mode-specific switch or operation found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 70,
+      "where": "controls[0].note; Governance controls",
+      "type": "applicability",
+      "claim": "The preview microsoft.copilot.frontier resource is described as governing Frontier features in Microsoft 365 web apps.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/utcm-copilot-resources",
+      "quote": "Controls whether users can access experimental Frontier features in Microsoft 365 web apps.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 71,
+      "where": "controls[0].note; Governance controls",
+      "type": "absence",
+      "claim": "The microsoft.copilot.frontier resource's coverage of desktop OneNote is unconfirmed.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: OneNote Copilot edit mode administrator policy disable PowerShell Graph Frontier enrollment API; \"Frontier\" \"enroll\" \"API\" users groups. Read TCM frontier description and parameters: both specify Microsoft 365 web apps, not desktop OneNote.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 72,
+      "where": "Governance controls",
+      "type": "absence",
+      "claim": "The TCM frontier resource is not documented as automation for selecting Frontier users.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Frontier\" \"enroll\" \"API\" users groups. Read TCM frontier parameters and baseline plus Create configurationMonitor: frontier has a singleton value of 0 or 1, with no user/group selection parameter.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 73,
       "where": "Scope: Users and licences",
       "type": "behaviour",
-      "claim": "An administrator can assign Frontier access to all users.",
+      "claim": "An administrator can enroll all users in Frontier.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/admin/manage/get-started-frontier",
       "quote": "All users - All users automatically receive Frontier features and agents.",
@@ -652,10 +828,10 @@
       "fix": null
     },
     {
-      "n": 58,
-      "where": "Scope: Users and licences; Governance guidance; controls[0].governs",
+      "n": 74,
+      "where": "Scope: Users and licences",
       "type": "behaviour",
-      "claim": "An administrator can assign Frontier access to specific users and groups.",
+      "claim": "An administrator can enroll specific users and groups in Frontier.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/admin/manage/get-started-frontier",
       "quote": "Specific users and groups - Only specified users and groups automatically receive Frontier features and agents.",
@@ -663,43 +839,10 @@
       "fix": null
     },
     {
-      "n": 59,
-      "where": "controls[0].note; Scope: Roles; Governance guidance",
-      "type": "role",
-      "claim": "AI Administrator is an eligible role for Frontier enrolment.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/admin/manage/get-started-frontier",
-      "quote": "You need an account that includes one of the following roles: AI Administrator; Security Administrator; Office Apps Administrator",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 60,
-      "where": "controls[0].note; Scope: Roles; Governance guidance",
-      "type": "role",
-      "claim": "Security Administrator is an eligible role for Frontier enrolment.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/admin/manage/get-started-frontier",
-      "quote": "You need an account that includes one of the following roles: AI Administrator; Security Administrator; Office Apps Administrator",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 61,
-      "where": "controls[0].note; Scope: Roles; Governance guidance",
-      "type": "role",
-      "claim": "Office Apps Administrator is an eligible role for Frontier enrolment.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/admin/manage/get-started-frontier",
-      "quote": "You need an account that includes one of the following roles: AI Administrator; Security Administrator; Office Apps Administrator",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 62,
+      "n": 75,
       "where": "Scope: Users and licences",
       "type": "licensing",
-      "claim": "Users enrolled without a Microsoft Copilot licence are not presented with Copilot-related Frontier features.",
+      "claim": "Copilot-related Frontier features are not presented to enrolled users without the required Copilot license.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/admin/manage/get-started-frontier",
       "quote": "Users enrolled in Frontier without a Microsoft Copilot license aren't presented with Copilot-related Frontier features.",
@@ -707,7 +850,7 @@
       "fix": null
     },
     {
-      "n": 63,
+      "n": 76,
       "where": "Scope: Rollout",
       "type": "behaviour",
       "claim": "The Office Feature Updates task must run on its regular schedule for core Copilot experiences including OneNote.",
@@ -718,10 +861,10 @@
       "fix": null
     },
     {
-      "n": 64,
+      "n": 77,
       "where": "Scope: Rollout",
       "type": "behaviour",
-      "claim": "The Office Feature Updates task must reach its required network resources.",
+      "claim": "The Office Feature Updates task must reach its required network resources for core Copilot experiences including OneNote.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/plan/microsoft-copilot-requirements",
       "quote": "The Office Feature Updates task must run on its regular schedule and reach the required network resources for core Copilot experiences in apps such as Word, Excel, PowerPoint, and OneNote.",
@@ -729,84 +872,18 @@
       "fix": null
     },
     {
-      "n": 65,
-      "where": "controls[0].ui; Governance controls table",
+      "n": 78,
+      "where": "Governance controls: unified release preferences path",
       "type": "admin-path",
-      "claim": "Microsoft 365 admin center > Copilot > Settings > View all > Copilot Frontier reaches the Frontier access settings page.",
+      "claim": "Microsoft 365 admin center > Settings > Org settings > Organization profile > Release preferences reaches the unified Frontier settings.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/copilot/implement/configure-copilot-admin-center",
-      "quote": "Copilot Frontier | Choose which users or groups can access eligible preview features. | Copilot > Settings > View all > Copilot Frontier.",
+      "source": "https://learn.microsoft.com/microsoft-365/admin/manage/get-started-frontier",
+      "quote": "In the Microsoft 365 admin center, go to Settings > Org settings. Under the Organization profile tab, select Release preferences. To opt in to Frontier preview, toggle Turn on Frontier to On.",
       "severity": "minor",
-      "fix": "The path reaches the correct settings page but stops before the access controls. Extend it to 'Copilot > Settings > View all > Copilot Frontier > Turn on Frontier > Specific users and groups' for selective enrolment, as documented at https://learn.microsoft.com/microsoft-365/admin/manage/get-started-frontier; retain the existing docs link, which documents the Frontier part of the route."
+      "fix": "Extend the route to 'Microsoft 365 admin center > Settings > Org settings > Organization profile > Release preferences > Turn on Frontier > Specific users and groups' for selective enrollment, as documented at https://learn.microsoft.com/microsoft-365/admin/manage/get-started-frontier."
     },
     {
-      "n": 66,
-      "where": "controls[0].api; Governance controls table",
-      "type": "absence",
-      "claim": "Automation equivalent to selecting Frontier preview users for desktop OneNote is not documented.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: OneNote Copilot edit mode disable admin policy Frontier Graph users groups; Microsoft Graph Frontier enrollment specific users groups API release preferences. Read Frontier, TCM Copilot resources and Create configurationMonitor; no desktop OneNote enrolment operation is documented.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 67,
-      "where": "controls[1]; Why it matters; Risk assessment; Governance controls; rationale: risk",
-      "type": "absence",
-      "claim": "No tenant-wide UI setting or API specifically for OneNote Copilot edit mode is documented as of November 2026.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: OneNote Copilot edit mode disable admin policy Frontier Graph users groups; OneNote Copilot edit mode license admin disable approval save files Work IQ Frontier. Read Copilot admin settings, privacy controls and TCM resources; none documents an edit-mode-specific tenant control.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 68,
-      "where": "controls[0].note; Governance controls",
-      "type": "behaviour",
-      "claim": "Tenant Configuration Management documents microsoft.copilot.frontier as a preview resource.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/graph/utcm-copilot-resources",
-      "quote": "This article lists the Copilot resource types supported in preview ... \"resourceType\": \"microsoft.copilot.frontier\"",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 69,
-      "where": "controls[0].note; Governance controls",
-      "type": "applicability",
-      "claim": "The documented microsoft.copilot.frontier resource covers Frontier features in Microsoft 365 web apps.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/graph/utcm-copilot-resources",
-      "quote": "Controls whether users can access experimental Frontier features in Microsoft 365 web apps.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 70,
-      "where": "controls[0].note; Governance controls",
-      "type": "absence",
-      "claim": "The microsoft.copilot.frontier resource's coverage of OneNote on Windows is unconfirmed.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: OneNote Copilot edit mode disable admin policy Frontier Graph users groups; Microsoft Graph Frontier enrollment specific users groups API release preferences. Read TCM frontier description: it specifies Microsoft 365 web apps, not desktop OneNote.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 71,
-      "where": "Governance controls",
-      "type": "absence",
-      "claim": "The TCM frontier resource is not documented as automation for selecting Frontier users.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Microsoft Graph Frontier enrollment specific users groups API release preferences. Read TCM frontier parameters and Create configurationMonitor: frontier is a tenant singleton with string value 0 or 1; neither documents Frontier enrolment user selection.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 72,
+      "n": 79,
       "where": "Governance controls",
       "type": "date",
       "claim": "The unified release preferences experience is rolling out gradually from mid-November 2026.",
@@ -817,85 +894,19 @@
       "fix": null
     },
     {
-      "n": 73,
-      "where": "Governance controls: unified release preferences path",
-      "type": "admin-path",
-      "claim": "Microsoft 365 admin center > Settings > Org settings > Organization profile > Release preferences reaches the unified Frontier settings page.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/admin/manage/get-started-frontier",
-      "quote": "In the Microsoft 365 admin center, go to Settings > Org settings. Under the Organization profile tab, select Release preferences. To opt in to Frontier preview, toggle Turn on Frontier to On.",
-      "severity": "minor",
-      "fix": "Extend the route to 'Microsoft 365 admin center > Settings > Org settings > Organization profile > Release preferences > Turn on Frontier > Specific users and groups' for selective enrolment, as documented at https://learn.microsoft.com/microsoft-365/admin/manage/get-started-frontier."
-    },
-    {
-      "n": 74,
-      "where": "controls[0].governs; Risk assessment; Governance controls",
-      "type": "applicability",
-      "claim": "Frontier enrolment is the documented gate for eligible preview features before general availability, including this notice's Frontier phase.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/admin/manage/get-started-frontier",
-      "quote": "Users who are opted in to Frontier receive eligible Microsoft 365 features before general availability. After you turn on Frontier experiences for your organization, eligible users can access supported preview features as they're released.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 75,
-      "where": "What's changing",
-      "type": "absence",
-      "claim": "Microsoft Learn does not yet describe the specific OneNote edit mode in November 2026.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: OneNote Copilot edit mode license admin disable approval save files Work IQ Frontier; OneNote edit mode license approval; OneNote Copilot edit mode Work IQ data sources output files storage. Read overview and requirements; results describe adjacent Cowork, not this mode.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 76,
-      "where": "Risk assessment: Data exposure; Open questions",
-      "type": "absence",
-      "claim": "The retrieved-data scope specific to OneNote edit mode is not described.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: OneNote Copilot edit mode Work IQ data sources output files storage. Read Copilot privacy and overview, Work IQ search excerpts, roadmap and notice; these describe general data access but not edit-mode-specific retrieval scope.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 77,
-      "where": "Risk assessment: Data exposure; Open questions",
-      "type": "absence",
-      "claim": "The save locations of files created by this OneNote edit mode are not described.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: OneNote Copilot edit mode Work IQ data sources output files storage; OneNote Copilot edit mode license admin disable approval save files Work IQ Frontier. Read roadmap, notice and Cowork search excerpts; Cowork output locations do not establish this mode's locations.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 78,
-      "where": "Risk assessment: Autonomy & actions; Open questions",
-      "type": "absence",
-      "claim": "Whether this OneNote edit mode asks approval before each change is not described.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: OneNote edit mode license approval; OneNote Copilot edit mode license admin disable approval save files Work IQ Frontier. Read roadmap and notice; search excerpts specify Cowork OneNote approval, not approval in OneNote's own edit mode.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 79,
-      "where": "Why it matters",
+      "n": 80,
+      "where": "Governance controls",
       "type": "behaviour",
-      "claim": "Drafting text is an existing documented OneNote Copilot capability, the background for the analysis about notebook structure changes.",
+      "claim": "Frontier is access before general availability, rather than a gate for the general availability rollout.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/copilot/plan/copilot-overview",
-      "quote": "OneNote: Draft plans, ideas, and lists",
+      "source": "https://learn.microsoft.com/microsoft-365/admin/manage/get-started-frontier",
+      "quote": "Frontier is for access to pre-GA features and Targeted release is for access to features early within general availability.",
       "severity": null,
       "fix": null
     }
   ],
   "precheck": {
-    "at": "2026-11-26T10:11:03.454Z",
+    "at": "2026-12-04T14:10:26.249Z",
     "summary": {
       "links": 10,
       "unreachable": 0,
@@ -991,6 +1002,12 @@
     {
       "date": "2026-11-19",
       "status": "verified",
+      "version": 3,
+      "model": "gpt-6.1-sol"
+    },
+    {
+      "date": "2026-11-26",
+      "status": "verified-with-gaps",
       "version": 3,
       "model": "gpt-6.1-sol"
     }

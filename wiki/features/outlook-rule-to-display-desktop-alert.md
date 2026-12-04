@@ -28,6 +28,9 @@ sources:
   - title: "Create a mailbox policy in Exchange Online for Outlook on the web and the new Outlook for Windows"
     url: "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-on-the-web/create-outlook-web-app-mailbox-policy"
     kind: "learn"
+  - title: "View or modify policy properties in Exchange Online for Outlook on the web and the new Outlook for Windows"
+    url: "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-on-the-web/configure-outlook-web-app-mailbox-policy-properties"
+    kind: "learn"
   - title: "Policy Management in new Outlook for Windows"
     url: "https://learn.microsoft.com/microsoft-365-apps/outlook/manage/policy-management"
     kind: "learn"
@@ -49,9 +52,6 @@ sources:
   - title: "New-InboxRule"
     url: "https://learn.microsoft.com/powershell/module/exchangepowershell/new-inboxrule?view=exchange-ps"
     kind: "docs"
-  - title: "Whether users can create and edit inbox rules in Outlook on the web and new Outlook for Windows (Exchange admin center)"
-    url: "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-on-the-web/configure-outlook-web-app-mailbox-policy-properties"
-    kind: "learn"
   - title: "Whether users can create and edit inbox rules in Outlook on the web and new Outlook for Windows (PowerShell)"
     url: "https://learn.microsoft.com/powershell/module/exchangepowershell/set-owamailboxpolicy?view=exchange-ps"
     kind: "learn"
@@ -63,7 +63,7 @@ controls:
     ui:
       surface: "Exchange admin center"
       path: "Roles > Outlook web app policies > policy > Features > Manage features > Information management > Inbox Rules"
-      docs: "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-on-the-web/configure-outlook-web-app-mailbox-policy-properties"
+      docs: "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-on-the-web/create-outlook-web-app-mailbox-policy"
     api:
       kind: "powershell"
       call: "Set-OwaMailboxPolicy -Identity <policy name> -RulesEnabled $false"
@@ -83,19 +83,23 @@ changes:
     note: "New briefing on the Display a Desktop Alert inbox rule action for GCC, GCC High and DoD, with the Inbox Rules mailbox policy control."
   - date: "2026-12-04"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 41 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 1
+  - date: "2026-12-04"
+    note: "Corrected the Learn link for the Inbox Rules admin path to the page that lists Information management > Inbox Rules; the policy properties page stays in sources for the route into an existing policy."
+  - date: "2026-12-04"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 51 statements not yet confirmed"
+version: 2
 verification:
-  status: "held"
+  status: "verified-with-gaps"
   date: "2026-12-04"
-  version: 1
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 41
-  confirmed: 40
+  claims: 51
+  confirmed: 51
   unconfirmed: 0
-  contradicted: 1
-  attempts: 1
-  hash: "47486ecf305178cb19e88a3f1f2ff868"
+  contradicted: 0
+  attempts: 0
+  hash: "f50359c53998422d9357937dc4af0eda"
 ---
 
 ## What's changing
@@ -166,7 +170,7 @@ If nobody acts, the action is available in the rule editor for users to choose. 
 <table class="controls">
 <thead><tr><th>Control</th><th>Admin UI</th><th>API and automation</th></tr></thead>
 <tbody>
-<tr><td data-label="Control"><strong>Whether users can create and edit inbox rules in Outlook on the web and new Outlook for Windows</strong><br><small class="controls__note">Applies per Outlook on the web mailbox policy and covers all custom rules, not this action alone. The reference gives $true as the default.</small></td><td data-label="Admin UI"><strong>Exchange admin center</strong><br>Roles › Outlook web app policies › policy › Features › Manage features › Information management › Inbox Rules <a href="https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-on-the-web/configure-outlook-web-app-mailbox-policy-properties" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-OwaMailboxPolicy -Identity &lt;policy name&gt; -RulesEnabled $false</code> <a href="https://learn.microsoft.com/powershell/module/exchangepowershell/set-owamailboxpolicy?view=exchange-ps" rel="noopener" class="controls__docs">Learn</a></td></tr>
+<tr><td data-label="Control"><strong>Whether users can create and edit inbox rules in Outlook on the web and new Outlook for Windows</strong><br><small class="controls__note">Applies per Outlook on the web mailbox policy and covers all custom rules, not this action alone. The reference gives $true as the default.</small></td><td data-label="Admin UI"><strong>Exchange admin center</strong><br>Roles › Outlook web app policies › policy › Features › Manage features › Information management › Inbox Rules <a href="https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-on-the-web/create-outlook-web-app-mailbox-policy" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-OwaMailboxPolicy -Identity &lt;policy name&gt; -RulesEnabled $false</code> <a href="https://learn.microsoft.com/powershell/module/exchangepowershell/set-owamailboxpolicy?view=exchange-ps" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Admin switch for the Display a Desktop Alert rule action alone</strong><br><small>Tenant</small><br><small class="controls__note">Microsoft Learn documents no setting for this action alone at the time of writing (December 2026).</small></td><td data-label="Admin UI"><em class="controls__gap">Not yet documented</em></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
 </tbody>
 </table>
@@ -189,8 +193,8 @@ cost: Low. It comes with the Outlook licence users already hold for new Outlook 
 impact: Low. Only users who build a rule with the new action notice it; existing rules and default notifications are not described as changing.
 -->
 
-<!-- verifier-findings (2026-12-04, held; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-04, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] controls[0].ui.docs; Governance controls table: Admin UI Learn link / admin-path: The linked configure-outlook-web-app-mailbox-policy-properties page documents the control's final Information management > Inbox Rules steps. | Found: Features: Select Manage features. In the Edit features flyout that opens, the available settings are visible in the following expandable sections: Communication management; Information management; Security; User experience; Time management. | Fix: Keep the path. Set controls[0].ui.docs and its rendered Learn link to https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-on-the-web/create-outlook-web-app-mailbox-policy, which explicitly lists Information management > Inbox Rules. Keep the existing configure page in sources for the route into the existing policy. | Source: https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-on-the-web/configure-outlook-web-app-mailbox-policy-properties
+These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
+- [supported, minor] What's changing; Scope: Clouds / record: The same feature for Worldwide tenants is recorded under roadmap item 496141. | Found: "id": 496141; "title": "Outlook: Rule to display desktop alert"; "clouds": ["Worldwide (Standard Multi-Tenant)"] | Fix: Add https://www.microsoft.com/microsoft-365/roadmap?id=496141 to sources as a roadmap reference titled 'Microsoft 365 Roadmap: Outlook: Rule to display desktop alert'. Its locally supplied roadmap record supports the Worldwide statement.
 -->

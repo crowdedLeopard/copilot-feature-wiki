@@ -4,7 +4,7 @@ slug: "microsoft-teams-express-voice-enrollment-in-microsoft-teams"
 roadmapId: 537269
 topic: "m365-copilot"
 products: ["Microsoft Teams","Microsoft Copilot (Microsoft 365)"]
-summary: "Teams users can opt in to create a voice profile from their speech in meetings. Microsoft Learn documents the policy as enabled by default, so decide whether to leave it on or turn it off with PowerShell."
+summary: "Teams users can opt in to create a voice profile from their speech in meetings. Learn documents the policy as enabled by default, except in tenants with Education licenses, so decide whether to leave it on or turn it off with PowerShell."
 status: "launched"
 releasePhase: ["General Availability","Targeted Release"]
 clouds: ["Worldwide (Standard Multi-Tenant)"]
@@ -15,7 +15,7 @@ risk: "medium"
 cost: "low"
 impact: "medium"
 defaultState: "user-opt-in"
-action: "prepare"
+action: "act-now"
 licensing:
   model: "included"
   notes: "Teams use requires a Teams license; no licence requirement specific to express voice enrollment is stated on the cited enrollment and policy pages. Teams Rooms recognition is stated as exclusive to devices with a Teams Rooms Pro license."
@@ -53,7 +53,7 @@ controls:
       kind: "powershell"
       call: "Set-CsTeamsAIPolicy -Identity Global -PassiveVoiceEnrollment Disabled"
       docs: "https://learn.microsoft.com/powershell/module/teams/set-csteamsaipolicy"
-    note: "Learn documents the default as Enabled. Use New-CsTeamsAIPolicy and Grant-CsTeamsAIPolicy to apply a custom policy to selected users."
+    note: "Learn documents the default as Enabled, except in tenants with Education licenses, where enrollment is disabled. Use New-CsTeamsAIPolicy and Grant-CsTeamsAIPolicy to apply a custom policy to selected users."
   - governs: "Whether users can enrol their voice manually from the Recognition settings (active enrolment)"
     scope: "user"
     ui: null
@@ -75,7 +75,7 @@ controls:
     note: "Device setting defaults to Off. Needs a Teams Rooms Pro license. Meeting-policy configuration is documented as to be retired in the future."
 confidence: "medium"
 created: "2026-11-20"
-updated: "2026-11-20"
+updated: "2026-12-04"
 roadmapModified: "2026-11-13T19:41:44"
 changes:
   - date: "2026-11-20"
@@ -90,19 +90,23 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 82 statements not yet confirmed"
   - date: "2026-12-04"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 3 of 76 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 2
+  - date: "2026-12-04"
+    note: "Corrected the default-state statements to note that voice and face enrollment is disabled for tenants with Education licenses, set action to act-now, and removed checklist steps that had no control row."
+  - date: "2026-12-04"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 80 statements confirmed"
+version: 3
 verification:
-  status: "held"
+  status: "verified"
   date: "2026-12-04"
-  version: 2
+  version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 76
-  confirmed: 73
+  claims: 80
+  confirmed: 80
   unconfirmed: 0
-  contradicted: 3
-  attempts: 1
-  hash: "2eb9c98903c7bbe215f3259224d8b995"
+  contradicted: 0
+  attempts: 0
+  hash: "d1d3b99b1339816fc9c358646ee2e32f"
 ---
 
 ## What's changing
@@ -111,13 +115,13 @@ Express voice enrollment lets a Teams user create a voice profile from their spe
 
 The roadmap item states that the profile also enables identification in a meeting room and in transcripts, and enhanced meeting recaps and insights from Microsoft 365 Copilot. It adds that administrators can enable or disable the feature.
 
-An admin policy, `PassiveVoiceEnrollment` in the Teams AI policy, controls it, separately from `EnrollVoice` (manual, active enrollment). Learn documents both as enabled by default, and says users still have to opt in before a profile is created. The Set-CsTeamsAIPolicy reference says that an organisation that previously had `EnrollVoice` disabled gets a one-time copy of that state into `PassiveVoiceEnrollment` when the setting launches.
+An admin policy, `PassiveVoiceEnrollment` in the Teams AI policy, controls it, separately from `EnrollVoice` (manual, active enrollment). Learn documents both as enabled by default, except in tenants with Education licenses, and says users still have to opt in before a profile is created. Voice and face enrollment is disabled for all tenants with Education licenses; institutions needing these features should contact Microsoft Support from the Microsoft 365 admin center. The Set-CsTeamsAIPolicy reference says that an organisation that previously had `EnrollVoice` disabled gets a one-time copy of that state into `PassiveVoiceEnrollment` when the setting launches.
 
 The roadmap item is Launched, with a target date of June CY2026, for Desktop, Mac and Teams and Surface Devices. The Set-CsTeamsAIPolicy reference says the setting starts in May 2026; the Microsoft 365 Copilot release notes list it under November 17, 2026 for Windows and Mac.
 
 ## Why it matters
 
-This is a biometric-style profile built from what people say in meetings, so it is a privacy and works-council conversation as much as a feature. Because Learn documents the policy as enabled by default, users in a tenant that has changed nothing can already be offered express enrolment; whether any individual enrols depends on their opt-in.
+This is a biometric-style profile built from what people say in meetings, so it is a privacy and works-council conversation as much as a feature. Because Learn documents the policy as enabled by default, except in tenants with Education licenses, users in a tenant that has changed nothing can already be offered express enrolment; whether any individual enrols depends on their opt-in.
 
 The benefit is real for transcripts and Copilot recaps, which depend on knowing who spoke. An administrator should decide before users find the option: leave it on and communicate it, or disable `PassiveVoiceEnrollment` for the whole organisation or for selected users. Learn says users who already enrolled can still unenroll if enrolment is later disabled.
 
@@ -149,7 +153,7 @@ Indirect cost is admin time to set the policy and to brief users.
 
 ## Scope
 
-- **Users:** any user whose Teams AI policy allows `PassiveVoiceEnrollment` and who opts in at Settings > Recognition. Users on policies with it disabled cannot use express enrolment, per the Learn voice isolation page.
+- **Users:** any user whose Teams AI policy allows `PassiveVoiceEnrollment` and who opts in at Settings > Recognition. Users on policies with it disabled cannot use express enrolment, per the Learn voice isolation page. Voice and face enrollment is disabled for all tenants with Education licenses; institutions needing these features should contact Microsoft Support from the Microsoft 365 admin center.
 - **Roles:** Learn says enterprise administrators manage enrolment settings with PowerShell, using the Teams AI policy. The role needed is not stated on the pages read.
 - **Cloud:** the roadmap record lists Worldwide (Standard Multi-Tenant) only. Learn's FAQ lists voice and face enrolment as available up to GCC and not in GCC High or DoD.
 - **Platforms:** the record lists Desktop, Mac and Teams and Surface Devices; the Copilot release notes list Windows and Mac. Release phase per the record: General Availability and Targeted Release.
@@ -165,11 +169,8 @@ Indirect cost is admin time to set the policy and to brief users.
 ### At rollout
 - Set `PassiveVoiceEnrollment` to `Disabled` on the Global policy, or on a custom policy granted to specific users, if you do not want express enrolment offered.
 - Set `EnrollVoice` to `Disabled` as well if you want to turn off voice enrolment completely; Learn says both must be disabled for that.
-- Allow `*.speech.microsoft.com` on the network so that enrolment does not fail.
 
 ### After rollout
-- Review enrolment status for your users in the Teams admin center, and delete profiles where required; the experience is described on the voice and face enrolment page.
-- Check that voice isolation and room recognition settings still match your intent, because these features use enrolled profiles.
 - Re-read the Learn voice and face enrolment page each quarter; the documented behaviour and policy names have already changed once, from `EnrollUserOverride` to the Teams AI policy.
 
 ## Governance controls
@@ -179,7 +180,7 @@ Indirect cost is admin time to set the policy and to brief users.
 <table class="controls">
 <thead><tr><th>Control</th><th>Admin UI</th><th>API and automation</th></tr></thead>
 <tbody>
-<tr><td data-label="Control"><strong>Whether users can enrol their voice from meeting audio (express enrolment)</strong><br><small>User</small><br><small class="controls__note">Learn documents the default as Enabled. Use New-CsTeamsAIPolicy and Grant-CsTeamsAIPolicy to apply a custom policy to selected users.</small></td><td data-label="Admin UI"><em class="controls__gap">Not yet documented</em></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-CsTeamsAIPolicy -Identity Global -PassiveVoiceEnrollment Disabled</code> <a href="https://learn.microsoft.com/powershell/module/teams/set-csteamsaipolicy" rel="noopener" class="controls__docs">Learn</a></td></tr>
+<tr><td data-label="Control"><strong>Whether users can enrol their voice from meeting audio (express enrolment)</strong><br><small>User</small><br><small class="controls__note">Learn documents the default as Enabled, except in tenants with Education licenses, where enrollment is disabled. Use New-CsTeamsAIPolicy and Grant-CsTeamsAIPolicy to apply a custom policy to selected users.</small></td><td data-label="Admin UI"><em class="controls__gap">Not yet documented</em></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-CsTeamsAIPolicy -Identity Global -PassiveVoiceEnrollment Disabled</code> <a href="https://learn.microsoft.com/powershell/module/teams/set-csteamsaipolicy" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Whether users can enrol their voice manually from the Recognition settings (active enrolment)</strong><br><small>User</small><br><small class="controls__note">Independent of PassiveVoiceEnrollment; Learn says to set both to Disabled to turn voice enrolment off completely.</small></td><td data-label="Admin UI"><em class="controls__gap">Not yet documented</em></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-CsTeamsAIPolicy -Identity Global -EnrollVoice Disabled</code> <a href="https://learn.microsoft.com/powershell/module/teams/set-csteamsaipolicy" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Whether Teams Rooms use enrolled voice profiles to identify speakers</strong><br><small class="controls__note">Device setting defaults to Off. Needs a Teams Rooms Pro license. Meeting-policy configuration is documented as to be retired in the future.</small></td><td data-label="Admin UI"><strong>Teams Pro Management Portal</strong><br>Rooms › Settings › Recognition › Configure with device settings › Voice Recognition <a href="https://learn.microsoft.com/microsoftteams/rooms/teams-rooms-people-recognition" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-CsTeamsMeetingPolicy -Identity PolicyName -roomAttributeUserOverride Attribute</code> <a href="https://learn.microsoft.com/microsoftteams/rooms/teams-rooms-people-recognition" rel="noopener" class="controls__docs">Learn</a></td></tr>
 </tbody>
@@ -198,16 +199,7 @@ Voice isolation is controlled by `-VoiceIsolation` in `Set-CsTeamsMeetingPolicy`
 - Which admin role is needed to set the Teams AI policy? Watch the Set-CsTeamsAIPolicy reference.
 
 <!-- rationale
-risk: Medium. Once a user opts in, Teams captures voice data from meetings on an ongoing basis to build a voice profile, and the policy that allows this is documented as enabled by default.
+risk: Medium. Once a user opts in, Teams captures voice data from meetings on an ongoing basis to build a voice profile, and the policy that allows this is documented as enabled by default, except in tenants with Education licenses.
 cost: Low. The cost shown is admin and communication time; the Learn pages read for this briefing name no licence or meter for express voice enrollment, and Teams Rooms recognition needs a Teams Rooms Pro licence.
 impact: Medium. Users who opt in notice it, and their profile feeds voice isolation, transcript speaker attribution, meeting-room identification and Microsoft 365 Copilot meeting recaps.
--->
-
-<!-- verifier-findings (2026-12-04, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] summary; What's changing; Why it matters; Scope: Users; controls[0].note; rationale: risk / default: Enrollment policies are enabled by default, so an unchanged tenant can offer express enrollment, without an Education-tenant exception. | Found: Voice and face enrollment is disabled for all tenants with Education licenses. If your institution has questions about this or needs these features, contact Microsoft Support from the Microsoft 365 admin center. | Fix: Qualify the default-enabled statements with 'except tenants with Education licenses'. Add to What's changing and Scope: 'Voice and face enrollment is disabled for all tenants with Education licenses; institutions needing these features should contact Microsoft Support from the Microsoft 365 admin center.' Keep user-opt-in for individual enrollment where available. | Source: https://learn.microsoft.com/microsoftteams/rooms/voice-and-face-recognition
-These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [contradicted, minor] front matter: action / consistency / consistency: The prepare rating fits the briefing's launched, medium-risk feature available without administrator action in eligible tenants. | Found: action: "prepare"; status: "launched"; risk: "medium"; users in a tenant that has changed nothing can already be offered express enrolment | Fix: Set action to 'act-now': in eligible tenants the feature is launched, risk is medium and administrators have a decision to take about default enrollment availability. Individual profile creation remains user-opt-in.
-- [contradicted, minor] Governance guidance: At rollout and After rollout / consistency / consistency: Every control the governance checklist tells readers to configure or review has a controls-table row. | Found: Allow *.speech.microsoft.com on the network; Review enrolment status for your users in the Teams admin center, and delete profiles where required; Check that voice isolation and room recognition settings still match your intent. | Fix: Remove the At rollout bullet beginning 'Allow *.speech.microsoft.com' and the After rollout bullets beginning 'Review enrolment status' and 'Check that voice isolation'. Network allow-listing, enrollment-data management and voice isolation have no table rows; their factual descriptions may remain elsewhere.
 -->

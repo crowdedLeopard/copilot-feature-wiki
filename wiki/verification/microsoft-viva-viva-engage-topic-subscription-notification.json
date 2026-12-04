@@ -1,0 +1,545 @@
+{
+  "slug": "microsoft-viva-viva-engage-topic-subscription-notification",
+  "roadmapId": 395940,
+  "title": "Viva Engage: subscribe to a topic to get bell notifications for tagged posts",
+  "status": "verified-with-gaps",
+  "date": "2026-12-04",
+  "version": 1,
+  "model": "gpt-6.1-sol",
+  "engine": "copilot",
+  "attempts": 0,
+  "standard": "8d9ea11d6387",
+  "writerStandard": "09a7e0bf2292",
+  "verifierVerdict": "pass",
+  "notes": [],
+  "hold": null,
+  "counts": {
+    "claims": 39,
+    "confirmed": 39,
+    "unconfirmed": 0,
+    "contradicted": 0,
+    "blocker": 0,
+    "major": 0,
+    "minor": 1
+  },
+  "summary": "The briefing's roadmap facts, notification behaviour and documented controls are supported. Its licensing explanation should also disclose that the Answers FAQ requires the Viva Engage Knowledge service plan, whereas the cited setup page describes Answers core experiences under Microsoft 365.",
+  "claims": [
+    {
+      "n": 1,
+      "where": "title; front matter: products",
+      "type": "record",
+      "claim": "This is a Microsoft Viva feature for Viva Engage topic subscription notifications.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Microsoft Viva: Viva Engage - Topic Subscription notification",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 2,
+      "where": "summary; What's changing; Risk assessment; rationale: risk",
+      "type": "record",
+      "claim": "Subscribers receive a Viva Engage bell notification when a new post is tagged with a subscribed topic.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Users will receive a Viva Engage bell notification when a new post is tagged with a topic they are subscribed to",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 3,
+      "where": "What's changing",
+      "type": "record",
+      "claim": "Adding the subscribed topic to an existing post also generates the notification.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "or when the topic is added to an existing post.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 4,
+      "where": "front matter: status; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap status is Launched.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"status\": \"Launched\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 5,
+      "where": "front matter: releasePhase; What's changing; Scope",
+      "type": "record",
+      "claim": "The release phase is General Availability.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"releasePhase\": [\"General Availability\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 6,
+      "where": "front matter: targetDate; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap target is September CY2024.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"targetDate\": \"September CY2024\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 7,
+      "where": "front matter: clouds; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap lists GCC.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"clouds\": [\"GCC\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 8,
+      "where": "front matter: platforms; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap platforms are Web and Teams and Surface Devices.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"platforms\": [\"Teams and Surface Devices\", \"Web\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 9,
+      "where": "What's changing; Why it matters; Governance guidance",
+      "type": "behaviour",
+      "claim": "The Answers admin guide identifies the Bell icon as the action for following a topic.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/engage/eac-answers-admin-scenarios",
+      "quote": "When a user follows a topic by selecting the Bell icon",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 10,
+      "where": "What's changing; Why it matters; Governance guidance",
+      "type": "behaviour",
+      "claim": "Following a topic brings changes to that topic into the user's Viva Engage feed.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/engage/eac-answers-admin-scenarios",
+      "quote": "changes to that topic appear in their Viva Engage feed",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 11,
+      "where": "What's changing; Risk assessment; rationale: impact",
+      "type": "behaviour",
+      "claim": "Following alone does not generate notifications about topic changes.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/engage/eac-answers-admin-scenarios",
+      "quote": "When a user follows a topic by selecting the Bell icon, changes to that topic appear in their Viva Engage feed, but they don't receive notifications about them.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 12,
+      "where": "What's changing; controls[0].note; Governance guidance",
+      "type": "behaviour",
+      "claim": "Selecting the plus sign subscribes the user to notifications in Engage for posts tagged with the topic.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/engage/eac-answers-admin-scenarios",
+      "quote": "When a user selects the plus (+) sign to subscribe, they receive notifications in Engage when a post is tagged with the topic, or if the topic is added to a post.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 13,
+      "where": "front matter: defaultState; summary; Why it matters; rationales: risk, impact",
+      "type": "default",
+      "claim": "Topic notification subscription is user-opt-in, rather than a notification sent merely because someone follows the topic.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/engage/eac-answers-admin-scenarios",
+      "quote": "When a user follows a topic by selecting the Bell icon, changes to that topic appear in their Viva Engage feed, but they don't receive notifications about them.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 14,
+      "where": "controls[0].ui; controls[0].api; summary; Governance controls",
+      "type": "absence",
+      "claim": "Microsoft Learn documents no tenant-wide switch specifically for topic subscription notifications.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Viva Engage topic subscription notifications tenant admin switch PowerShell Microsoft Graph disable. Opened Configure the Viva Engage tenant, feature access management, Answers setup, Graph engagement overview and legacy Core APIs; no topic-notification switch.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 15,
+      "where": "Why it matters; Governance guidance; Governance controls",
+      "type": "applicability",
+      "claim": "Microsoft's data-subject-request guidance says an admin cannot change user notification settings for the user.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/engage/manage-security-and-compliance/gdpr-requests-in-viva-engage-enterprise",
+      "quote": "User settings, including notification, application, and language settings ... As an admin, you can't change this information for a user.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 16,
+      "where": "Governance controls",
+      "type": "absence",
+      "claim": "No per-user admin setting specifically for topic subscription notifications is documented.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Viva Engage topic subscription notifications tenant admin switch PowerShell Microsoft Graph disable. Opened GDPR requests, tenant settings, feature access management and legacy subscriptions; GDPR guidance says admins cannot change user notification settings.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 17,
+      "where": "Risk assessment: Data exposure; Open questions",
+      "type": "absence",
+      "claim": "Learn does not explain how topic subscription notifications treat private-community posts.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"topic\" \"subscription\" \"notifications\" \"private\" \"Engage\". Opened Answers admin tasks and Answers FAQ; results about keyword-monitoring private-post alerts describe a different notification, not topic subscriptions.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 18,
+      "where": "Risk assessment: Security & identity",
+      "type": "absence",
+      "claim": "The published description presents a user notification choice, not a new identity mechanism.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Viva Engage topic subscription notifications admin settings private communities licensing topic remove API. Read roadmap description and Answers admin tasks; both describe subscriptions and notifications, not a change to identity.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 19,
+      "where": "Risk assessment: Autonomy & actions",
+      "type": "behaviour",
+      "claim": "The feature as described sends notifications rather than performing actions on the tagged content.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Users will receive a Viva Engage bell notification when a new post is tagged with a topic they are subscribed to or when the topic is added to an existing post.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 20,
+      "where": "controls[1].note; Risk assessment; Governance guidance",
+      "type": "behaviour",
+      "claim": "Removing a topic removes all its applications and cannot be undone.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/engage/eac-answers-admin-scenarios",
+      "quote": "Removing a topic also removes all applications of the topic. You can't undo this action.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 21,
+      "where": "Risk assessment: Change & support",
+      "type": "behaviour",
+      "claim": "The per-user export excludes followed topics.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/engage/eac-as-manage-data",
+      "quote": "This data export doesn't include:\n\n- Bookmarked messages\n- Group membership or org chart\n- Followed users, following users, followed topics",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 22,
+      "where": "Risk assessment: Change & support",
+      "type": "behaviour",
+      "claim": "The per-user export excludes user notifications and therefore does not identify their recipients.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/engage/eac-as-manage-data",
+      "quote": "User notifications from Viva Engage (or in Microsoft Teams or Microsoft Outlook)",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 23,
+      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
+      "type": "licensing",
+      "claim": "The service description lists Topics and Hashtags as available for Small Business, Enterprise and Education.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/office365/servicedescriptions/viva-engage-service-description/viva-engage-service-description",
+      "quote": "| Feature | Small Business | Enterprise | Education |\n| Topics and Hashtags | Yes | Yes | Yes |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 24,
+      "where": "front matter: licensing.model, licensing.notes; Cost and licensing",
+      "type": "licensing",
+      "claim": "The included licensing model rests on the setup page placing Engage core and Answers core experiences under the Microsoft 365 Viva Engage Core service plan.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/engage/setup",
+      "quote": "Viva Engage Core or Yammer enterprise | Engage core experiences and the Answers in Viva core experiences Examples: Communities, storyline | Microsoft 365",
+      "severity": "minor",
+      "fix": "Keep the cited setup-page statement, but add to the licensing notes and paragraph: 'The Answers FAQ separately says that using Answers requires the Viva Engage Knowledge service plan, available in Viva Suite and Employee Communications and Communities, and describes topic subscriptions for licensed Answers users.' Cite https://learn.microsoft.com/viva/engage/eac-answers-faq. Preserve the open question about topic subscriptions outside Answers rather than resolving the difference by inference."
+    },
+    {
+      "n": 25,
+      "where": "Cost and licensing",
+      "type": "licensing",
+      "claim": "When Viva Engage licensing is enforced, each user needs a Microsoft 365 licence and a Viva Engage Core Service Plan.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/engage/setup",
+      "quote": "If you do enforce Viva Engage licensing, users access the Viva Engage Core experience, but each user must have the following:\n\n- a Microsoft 365 license.\n- a Viva Engage Core Service Plan.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 26,
+      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
+      "type": "absence",
+      "claim": "A licence or price specific to topic notifications is not published.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Viva Engage topic subscription notifications licence price meter private community; \"Viva Engage\" \"topic\" \"notifications\" \"license\". Opened service description, setup, Answers FAQ and Answers setup; general product/Answers licensing, no separate notification licence or price.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 27,
+      "where": "Cost and licensing: Meter; rationale: cost",
+      "type": "absence",
+      "claim": "The service description publishes no meter or charge for topic notifications.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Viva Engage topic subscription notifications licence price meter private community. Read the full Viva Engage service description and setup requirements; neither names a topic-notification meter or charge.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 28,
+      "where": "Scope: Users; Governance guidance",
+      "type": "behaviour",
+      "claim": "When an admin creates a topic in Answers, all network users with correct licensing see it and can use it.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/engage/eac-answers-admin-scenarios",
+      "quote": "When an admin creates a new topic, all network users with correct licensing see it and can use it in Viva Engage.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 29,
+      "where": "Scope: Roles; controls[1].note; Governance controls",
+      "type": "role",
+      "claim": "Answers administration and its topic management require the Engage admin or Answers admin role.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/engage/eac-answers-admin-scenarios",
+      "quote": "Administration of Answers requires either an Engage admin or Answers admin role.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 30,
+      "where": "Scope: Roles",
+      "type": "role",
+      "claim": "A Microsoft 365 Global administrator can designate an Answers admin by adding a Knowledge manager in Microsoft Entra ID.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/engage/eac-answers-admin-scenarios",
+      "quote": "The Microsoft 365 Global administrator can designate an Answers admin by adding a Knowledge manager in Microsoft Entra ID.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 31,
+      "where": "Scope: Clouds; Open questions",
+      "type": "availability",
+      "claim": "The Teams documentation says Engage experiences in Teams are unavailable for unsupported tenants including special clouds, GCC and GCC-H.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/teams-viva-experiences",
+      "quote": "Engage experiences in Teams aren't available for educational (EDU) tenants or for tenants that don't support the Engage app, such as special clouds, GCC, and GCC-H.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 32,
+      "where": "controls[1].ui; Governance controls table",
+      "type": "admin-path",
+      "claim": "Topic management is reached in Viva Engage through Answers > Topics to follow > Discover more topics, then the ellipsis on the chosen topic.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/engage/eac-answers-admin-scenarios",
+      "quote": "Select Answers, choose Topics to follow, and select Discover more topics. The main Topics page appears. ... To edit and remove any single topic, select the ellipsis icon (...) on any topic.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 33,
+      "where": "controls[1].api; Governance controls table",
+      "type": "absence",
+      "claim": "No API for creating, editing or removing the managed Answers topics is documented.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Viva Engage Answers topics delete remove topic API Yammer Microsoft Graph. Opened Answers admin tasks, Graph engagement overview and legacy Core APIs; topic metadata retrieval and subscriptions are documented, not topic management writes.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 34,
+      "where": "Governance controls",
+      "type": "behaviour",
+      "claim": "The tenant settings table's notification entry allows immediate community-announcement email delivery.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/engage/configure-your-viva-engage-network/configure-viva-engage",
+      "quote": "Notification settings | Allow immediate email delivery for community announcements, overriding the standard two-hour email delay.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 35,
+      "where": "Governance controls",
+      "type": "behaviour",
+      "claim": "The feature access management table lists AI Summarization as its only Viva Engage feature.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/feature-access-management",
+      "quote": "| AI Summarization | Yes | Engage admin | Viva Engage |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 36,
+      "where": "Governance controls",
+      "type": "command",
+      "claim": "The legacy API lists POST subscriptions to subscribe to a topic or user.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/rest/api/yammer/yammer-core-apis",
+      "quote": "POST subscriptions | Subscribe to a topic or user",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 37,
+      "where": "Governance controls",
+      "type": "command",
+      "claim": "The legacy API lists DEL subscriptions to unsubscribe from a topic or user.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/rest/api/yammer/yammer-core-apis",
+      "quote": "DEL subscriptions | Unsubscribe from a topic or user",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 38,
+      "where": "Governance controls",
+      "type": "behaviour",
+      "claim": "The legacy subscription operation targets the current user's subscription to a user or topic.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/rest/api/yammer/subscriptions",
+      "quote": "The target type (\"user\" or \"topic\") to which user_current will subscribe/unsubscribe. Must be used in combination with target_id.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 39,
+      "where": "Governance controls",
+      "type": "absence",
+      "claim": "The legacy subscription reference does not identify whether its operation follows a topic or enables the new bell notifications.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Viva Engage topic subscription notifications admin settings private communities licensing topic remove API. Opened legacy Core APIs, /subscriptions - Post and /subscriptions - Delete; none distinguishes Bell-icon following from plus-sign notification subscriptions.",
+      "severity": null,
+      "fix": null
+    }
+  ],
+  "precheck": {
+    "at": "2026-12-04T14:10:14.883Z",
+    "summary": {
+      "links": 11,
+      "unreachable": 0,
+      "uiPaths": 1,
+      "uiPathsWithMissingWords": 0,
+      "apiCalls": 0,
+      "apiCallsNotOnPage": 0,
+      "roadmapDrift": 0
+    },
+    "linkChecks": [
+      {
+        "url": "https://learn.microsoft.com/viva/engage/eac-answers-admin-scenarios",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/office365/servicedescriptions/viva-engage-service-description/viva-engage-service-description",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/viva/engage/setup",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/viva/engage/configure-your-viva-engage-network/configure-viva-engage",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/viva/feature-access-management",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/rest/api/yammer/yammer-core-apis",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/rest/api/yammer/subscriptions",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/viva/engage/manage-security-and-compliance/gdpr-requests-in-viva-engage-enterprise",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/viva/engage/eac-as-manage-data",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoftteams/teams-viva-experiences",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://www.microsoft.com/microsoft-365/roadmap?id=395940",
+        "ok": true,
+        "status": 200
+      }
+    ],
+    "controlChecks": [
+      {
+        "index": 1,
+        "side": "ui",
+        "governs": "Which topics exist in Answers, including removing a topic and all its applications",
+        "docs": "https://learn.microsoft.com/viva/engage/eac-answers-admin-scenarios",
+        "reachable": true,
+        "segments": [
+          "Answers",
+          "Topics to follow",
+          "Discover more topics",
+          "topic",
+          "ellipsis icon"
+        ],
+        "missing": []
+      }
+    ],
+    "roadmapDrift": []
+  },
+  "history": []
+}

@@ -1,0 +1,878 @@
+{
+  "slug": "microsoft-viva-campaigns-hub-in-engage-and-engage-in-teams-mobile",
+  "roadmapId": 570157,
+  "title": "Viva Engage: Campaigns Hub on mobile in the Engage app and Engage in Teams",
+  "status": "held",
+  "date": "2026-12-04",
+  "version": 1,
+  "model": "gpt-6.1-sol",
+  "engine": "copilot",
+  "attempts": 1,
+  "standard": "8d9ea11d6387",
+  "writerStandard": "09a7e0bf2292",
+  "verifierVerdict": "hold",
+  "notes": [
+    "claim 59: severity major on a rationale: risk rating lowered to minor; ratings are judgements and cannot hold a page"
+  ],
+  "hold": {
+    "reason": "failed",
+    "since": "2026-12-04",
+    "reasons": [
+      "2 blocking findings (claims 57, 62)"
+    ]
+  },
+  "counts": {
+    "claims": 64,
+    "confirmed": 59,
+    "unconfirmed": 4,
+    "contradicted": 1,
+    "blocker": 2,
+    "major": 1,
+    "minor": 3
+  },
+  "summary": "Hold: the briefing asserts that the hub preserves existing access without a source establishing that behaviour, and turns the roadmap's listed cloud into an exclusive availability claim. The documented control paths, commands and campaign licensing are supported, but the assurances about autonomous actions and data sources also need narrowing.",
+  "claims": [
+    {
+      "n": 1,
+      "where": "front matter: status; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap status is Rolling out.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"status\": \"Rolling out\", \"statusKey\": \"rolling-out\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 2,
+      "where": "front matter: releasePhase; What's changing; Scope",
+      "type": "record",
+      "claim": "The release phase is General Availability.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"releasePhase\": [\"General Availability\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 3,
+      "where": "front matter: targetDate; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap target is November CY2026.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"targetDate\": \"November CY2026\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 4,
+      "where": "front matter: previewDate",
+      "type": "record",
+      "claim": "The record gives no preview date.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"previewDate\": null",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 5,
+      "where": "front matter: clouds; What's changing; Scope",
+      "type": "record",
+      "claim": "The record lists Worldwide (Standard Multi-Tenant).",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 6,
+      "where": "front matter: platforms; summary; What's changing; Scope",
+      "type": "record",
+      "claim": "The record lists Android, iOS, and Teams and Surface Devices.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"platforms\": [\"Android\", \"iOS\", \"Teams and Surface Devices\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 7,
+      "where": "front matter: products",
+      "type": "record",
+      "claim": "The products are Microsoft Teams and Microsoft Viva.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"products\": [\"Microsoft Teams\", \"Microsoft Viva\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 8,
+      "where": "front matter: roadmapModified",
+      "type": "record",
+      "claim": "The roadmap modification timestamp is 2026-11-19T00:53:06.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"modified\": \"2026-11-19T00:53:06\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 9,
+      "where": "title; summary; What's changing; Why it matters; rationale: impact",
+      "type": "record",
+      "claim": "The hub provides a central mobile destination to discover and participate in organisational campaigns.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "The Campaigns Hub in Viva Engage provides a centralized mobile destination where employees can discover and participate in organizational campaigns.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 10,
+      "where": "title; What's changing; Scope; Governance guidance",
+      "type": "record",
+      "claim": "The roadmap describes the hub in the Viva Engage app and Viva Engage in Teams mobile.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Available in the Viva Engage app and Viva Engage in Teams mobile",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 11,
+      "where": "What's changing",
+      "type": "record",
+      "claim": "The hub highlights top campaigns.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "the hub highlights top and sponsored campaigns",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 12,
+      "where": "What's changing",
+      "type": "record",
+      "claim": "The hub highlights sponsored campaigns.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "the hub highlights top and sponsored campaigns",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 13,
+      "where": "What's changing; Governance guidance",
+      "type": "record",
+      "claim": "Users can browse active campaigns in the hub.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "enables users to browse active and completed campaigns",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 14,
+      "where": "What's changing; Why it matters; Risk assessment; Governance guidance",
+      "type": "record",
+      "claim": "Users can browse completed campaigns in the hub.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "enables users to browse active and completed campaigns",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 15,
+      "where": "What's changing; Risk assessment: Autonomy & actions",
+      "type": "record",
+      "claim": "Users can view campaign details in the hub.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "makes it easy to view campaign details",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 16,
+      "where": "summary; What's changing; Risk assessment: Autonomy & actions",
+      "type": "record",
+      "claim": "Users can follow campaigns through the hub.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "follow the campaigns that matter to them",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 17,
+      "where": "What's changing; Risk assessment: Data exposure; rationale: risk",
+      "type": "availability",
+      "claim": "Official campaigns are available across the organisation.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/engage/campaigns",
+      "quote": "Official campaigns, which are available to the entire organization",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 18,
+      "where": "What's changing; Risk assessment: Data exposure",
+      "type": "availability",
+      "claim": "Community campaigns are exclusive to the community's membership.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/engage/campaigns",
+      "quote": "community campaigns, which are exclusive to the community's membership",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 19,
+      "where": "What's changing; Scope: Roles",
+      "type": "role",
+      "claim": "Licensed Engage admins and corporate communicators can create official campaigns.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/engage/campaigns",
+      "quote": "Licensed Engage admins and corporate communicators can create, manage, and delete official campaigns.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 20,
+      "where": "What's changing; controls[0].governs; Risk assessment: Security & identity",
+      "type": "role",
+      "claim": "Engage admins and corporate communicators can publish official campaigns.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/engage/eac-key-admin-roles-permissions",
+      "quote": "Create and manage official campaigns: - Publish draft campaigns to Active and viewable to the network",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 21,
+      "where": "What's changing; controls[0].governs; Scope: Roles",
+      "type": "role",
+      "claim": "Engage admins and corporate communicators can end official campaigns.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/engage/campaigns",
+      "quote": "Use the campaign dashboard to create, edit, and end campaigns.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 22,
+      "where": "What's changing; controls[0].governs; Scope: Roles",
+      "type": "role",
+      "claim": "Engage admins and corporate communicators can delete official campaigns.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/engage/campaigns",
+      "quote": "Licensed Engage admins and corporate communicators can create, manage, and delete official campaigns. Unlicensed admins can access the campaign management dashboard to delete campaigns.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 23,
+      "where": "What's changing; Risk assessment: Data exposure",
+      "type": "availability",
+      "claim": "A newly created campaign remains a draft visible only to Engage admins and corporate communicators until publication.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/engage/campaigns",
+      "quote": "The campaign is in draft state. Until you publish the campaign, only Engage admins and corporate communicators can view the campaign.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 24,
+      "where": "front matter: licensing.model; Cost and licensing; Scope: Prerequisite; rationale: cost",
+      "type": "licensing",
+      "claim": "Campaigns are an included Viva Engage Premium experience.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/engage/campaigns",
+      "quote": "Campaigns are available in Viva Engage Premium.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 25,
+      "where": "front matter: licensing.notes; Cost and licensing",
+      "type": "licensing",
+      "claim": "A tenant can use premium Engage experiences, including campaigns, with Microsoft Viva Suite or Microsoft Viva Employee Communications and Communities.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/engage/setup",
+      "quote": "Your organization can use premium Viva Engage experiences if your tenant owns either of these plans: - Microsoft Viva Suite - Microsoft Viva Employee Communications and Communities",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 26,
+      "where": "Cost and licensing: Admins",
+      "type": "licensing",
+      "claim": "Admins do not need Viva Engage licences to configure Viva Engage core or premium.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/engage/setup",
+      "quote": "Viva Engage licenses aren't required for admins to configure Viva Engage core or premium.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 27,
+      "where": "Cost and licensing: Engage access",
+      "type": "licensing",
+      "claim": "Users with a Viva Engage Core licence can access the Viva Engage in Teams application if installed through the Teams admin center.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/engage/manage-engage-licenses-microsoft-365",
+      "quote": "Users who have a Viva Engage Core license can access the Viva Engage in Teams application, if it's installed through the Teams admin center.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 28,
+      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
+      "type": "absence",
+      "claim": "Microsoft has published no licence specific to the Campaigns Hub.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Viva Engage Campaigns Hub licensing pricing meter premium browse mobile' and '\"Campaigns Hub\" default enable disable license price'; read Engage setup, campaigns, and Core licensing pages; no Hub-specific licence found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 29,
+      "where": "Cost and licensing: Not yet published",
+      "type": "absence",
+      "claim": "Microsoft has published no Campaigns Hub-specific price.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Viva Engage Campaigns Hub licensing pricing meter premium browse mobile' and '\"Campaigns Hub\" default enable disable license price'; read Engage setup and licensing pages; no Hub-specific price found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 30,
+      "where": "Cost and licensing: Meter; rationale: cost",
+      "type": "absence",
+      "claim": "Microsoft documents no meter for campaigns or the hub.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: '\"Viva Engage\" campaigns meter pricing consumption' and 'Viva Engage Campaigns Hub licensing pricing meter premium browse mobile'; read campaigns, setup, and Core licensing pages; no campaign or Hub meter found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 31,
+      "where": "Cost and licensing: Not yet published; Open questions",
+      "type": "absence",
+      "claim": "Microsoft has not specified whether browsing the hub requires a premium user licence.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Viva Engage Campaigns Hub licensing pricing meter premium browse mobile'; read campaigns, setup, and Core licensing pages. Campaigns are premium and campaign landing pages are visible to Engage-licensed users, but Hub browsing entitlement is not stated.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 32,
+      "where": "front matter: defaultState; What's changing; Why it matters; Open questions",
+      "type": "default",
+      "claim": "The hub's default arrival state is unknown.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Viva Engage Campaigns Hub enable disable default permissions community campaigns sponsored mobile' and '\"Campaigns Hub\" default enable disable license price'; read roadmap, campaigns, setup, feature-access management and Teams experiences; no Hub default stated.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 33,
+      "where": "What's changing",
+      "type": "absence",
+      "claim": "Microsoft Learn does not yet describe the Campaigns Hub itself.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: '\"Campaigns Hub\"' and 'Viva Engage Campaigns Hub community official campaigns mobile documentation'; read campaigns, setup and Teams experiences. Found surrounding campaign documentation but no Learn description of the mobile Hub.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 34,
+      "where": "controls[0].ui; Governance controls table; Governance guidance: Before rollout",
+      "type": "admin-path",
+      "claim": "Corporate communicator assignment is at Viva Engage admin center > Setup and configuration > Admin roles > Corporate communicator > Add user.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/engage/eac-key-admin-roles-permissions",
+      "quote": "In the Viva Engage admin center, on the Setup and configuration tab, select Admin roles. Select the Corporate communicator tab > Add user to search for a user by name or email ID.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 35,
+      "where": "controls[0].api; Governance controls table",
+      "type": "command",
+      "claim": "POST /v1.0/employeeExperience/roles/{engagementRoleId}/members assigns a Viva Engage role.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/api/engagementrole-post-members",
+      "quote": "Create a new engagementRoleMember object that assigns a Viva Engage role to a user. POST https://graph.microsoft.com/v1.0/employeeExperience/roles/a40473a5-0fb4-a250-e029-f6fe33d07733/members",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 36,
+      "where": "controls[0].note; Governance controls table",
+      "type": "command",
+      "claim": "The role-assignment request body can set userId.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/api/engagementrole-post-members",
+      "quote": "You can specify the following properties when you create an engagementRoleMember. userId | String | The Microsoft Entra ID of the user who has the role assigned.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 37,
+      "where": "controls[0].note; Scope: Roles; Governance controls table",
+      "type": "role",
+      "claim": "Engage admins, network admins, verified admins and corporate communicators can assign the Corporate communicator role.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/engage/eac-key-admin-roles-permissions",
+      "quote": "Who can assign | Engage admin, network admin, verified admin, and other corporate communicators",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 38,
+      "where": "controls[0].note; Governance controls",
+      "type": "applicability",
+      "claim": "The Graph Viva Engage API supports native-mode networks only.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/api/resources/engagement-api-overview",
+      "quote": "The Viva Engage API in Microsoft Graph is only supported for Viva Engage networks in native mode. You can't use this API to manage legacy or external Viva Engage networks.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 39,
+      "where": "controls[1].ui; Governance controls table; Governance guidance: Before rollout",
+      "type": "admin-path",
+      "claim": "Ending a campaign is at Viva Engage admin center > Feature management > Campaigns > campaign > Actions > End campaign.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/engage/campaigns",
+      "quote": "From the Feature management tab, select Campaigns. Select the campaign, and in the Actions column select the ellipses icon, and select End campaign or Delete.",
+      "severity": "minor",
+      "fix": "In the front matter and rendered control row, use 'Feature management > Campaigns > campaign > Actions > ... > End campaign' to include the omitted ellipses menu documented at https://learn.microsoft.com/viva/engage/campaigns."
+    },
+    {
+      "n": 40,
+      "where": "controls[1].api; Governance controls table",
+      "type": "absence",
+      "claim": "No API or automation operation is documented to end or delete an official campaign.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Viva Engage campaigns end delete campaign API PowerShell Microsoft Graph' and '\"Viva Engage\" campaigns API delete end'; read campaigns and Graph engagement-api-overview. Found UI campaign management and community/role APIs, but no campaign end/delete operation.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 41,
+      "where": "controls[1].note; Governance controls table",
+      "type": "admin-path",
+      "claim": "Delete is available beside End campaign in the campaign's Actions menu.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/engage/campaigns",
+      "quote": "Select the campaign, and in the Actions column select the ellipses icon, and select End campaign or Delete.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 42,
+      "where": "Risk assessment: Change & support",
+      "type": "behaviour",
+      "claim": "Ending an official campaign disables its follow button.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/engage/campaigns",
+      "quote": "When an official campaign ends, the follow button and default publisher on the campaign landing page are disabled.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 43,
+      "where": "Risk assessment: Change & support",
+      "type": "behaviour",
+      "claim": "Ending an official campaign disables its default publisher.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/engage/campaigns",
+      "quote": "When an official campaign ends, the follow button and default publisher on the campaign landing page are disabled.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 44,
+      "where": "Risk assessment: Change & support",
+      "type": "behaviour",
+      "claim": "Users can still post with an ended campaign's verified hashtag.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/engage/campaigns",
+      "quote": "Users can still post in communities and storylines using the verified campaign hashtag",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 45,
+      "where": "controls[1].note; Risk assessment: Change & support; Governance controls",
+      "type": "behaviour",
+      "claim": "Posts using the verified hashtag still appear on the ended campaign's landing page.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/engage/campaigns",
+      "quote": "Users can still post in communities and storylines using the verified campaign hashtag, and those posts appear on the campaign landing page.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 46,
+      "where": "controls[2].ui; Governance controls table; Governance guidance: Before rollout",
+      "type": "admin-path",
+      "claim": "Teams apps can be allowed or blocked at Teams admin center > Teams apps > Manage apps > app > Allow or Block.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/manage-apps",
+      "quote": "Sign in to the Teams admin center and access Teams apps > Manage apps. Select the app on the Manage apps page and select Allow or Block option.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 47,
+      "where": "controls[2].api; Governance controls table",
+      "type": "command",
+      "claim": "MicrosoftTeams Update-M365TeamsApp -Id <app-id> -IsBlocked <Boolean> changes a Teams app's blocked state.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/update-m365teamsapp",
+      "quote": "Module: MicrosoftTeams PowerShell module. -Id: Application ID of Microsoft Teams app. -IsBlocked: The state of the app in the tenant. Type: Boolean",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 48,
+      "where": "controls[2].note; Governance controls",
+      "type": "role",
+      "claim": "Teams Administrator is the role used to manage apps in the Teams admin center.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/manage-apps",
+      "quote": "To use Teams admin center, you must have a Teams Administrator role. Some admins with a higher privilege role can accomplish agent and app governance tasks but we recommend using the lower privilege role where possible.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 49,
+      "where": "controls[2].governs; controls[2].note; Governance controls",
+      "type": "applicability",
+      "claim": "Allowing or blocking the Viva Engage Teams app controls that app as a whole rather than just the hub.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/manage-apps",
+      "quote": "You can allow or block specific agents and apps on either the Manage apps page or in the app details page. Screenshot of Viva Engage app details in Teams admin center with Status toggle set to Allowed.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 50,
+      "where": "controls[2].note; Governance controls",
+      "type": "applicability",
+      "claim": "The Teams app availability control is not a control over the standalone Viva Engage mobile app.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/manage-apps",
+      "quote": "You can view and manage all agents and apps that are available in Teams for your organization from the Manage apps and Built-in Teams agents pages.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 51,
+      "where": "controls[3]; summary; Why it matters; Governance guidance; Governance controls; Open questions",
+      "type": "absence",
+      "claim": "No tenant-wide or per-user Campaigns Hub switch is documented in UI or API.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Viva Engage Campaigns Hub enable disable default permissions community campaigns sponsored mobile' and '\"Campaigns Hub\" default enable disable license price'; read campaigns, setup, feature-access-management, Teams experiences and Graph overview; no Hub switch found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 52,
+      "where": "controls[3].note; Governance controls",
+      "type": "absence",
+      "claim": "The feature-access management table lists AI Summarization for Viva Engage, not campaigns.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/feature-access-management",
+      "quote": "AI Summarization | Yes | Engage admin | Viva Engage",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 53,
+      "where": "controls[3].note; Governance controls",
+      "type": "behaviour",
+      "claim": "The documented Teams Viva Engage messaging settings cover communities and storylines rather than campaigns.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/teams-viva-experiences",
+      "quote": "Viva Engage experiences in Teams include communities and storylines. Both are enabled by default across your organization, and each has its own setting so it can be disabled independently in Teams.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 54,
+      "where": "Scope: Platforms",
+      "type": "availability",
+      "claim": "Learn documents Viva Engage support for the two most-recent iOS versions.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/engage/admin-key-concepts",
+      "quote": "iOS support for the two most-recent versions",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 55,
+      "where": "Scope: Platforms",
+      "type": "availability",
+      "claim": "Learn documents Viva Engage support for the four most-recent Android versions.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/engage/admin-key-concepts",
+      "quote": "Android support for the four most-recent versions",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 56,
+      "where": "Why it matters; Risk assessment: Security & identity",
+      "type": "absence",
+      "claim": "The roadmap and checked Learn documentation describe no new hub permission or change to existing campaign permissions or visibility.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Viva Engage Campaigns Hub permissions existing access security' and '\"Campaigns Hub\" permissions access autonomous data'; read roadmap, campaigns, roles, setup and Teams experiences. No statement changing campaign permissions or visibility was found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 57,
+      "where": "Risk assessment: Security & identity",
+      "type": "applicability",
+      "claim": "The hub uses the user's existing Viva Engage access without a security or identity change.",
+      "status": "unsupported",
+      "source": null,
+      "quote": "Searched: 'Viva Engage Campaigns Hub permissions existing access security' and '\"Campaigns Hub\" permissions access autonomous data'; read roadmap, campaigns, roles, setup and Teams experiences. None states the Hub's access behaviour or guarantees unchanged permissions.",
+      "severity": "blocker",
+      "fix": "Replace 'No change: the hub uses the user's existing Viva Engage access, and the roadmap describes no new permission' with 'The roadmap describes no new permission; Microsoft has not documented the hub's access behaviour.'"
+    },
+    {
+      "n": 58,
+      "where": "Risk assessment: Autonomy & actions; rationale: risk",
+      "type": "behaviour",
+      "claim": "The hub takes no action on users' behalf and adds no automated action.",
+      "status": "unsupported",
+      "source": null,
+      "quote": "Searched: 'Viva Engage Campaigns Hub automatically act behalf data sources' and '\"Campaigns Hub\" permissions access autonomous data'; read roadmap and campaigns. The roadmap describes viewing and following but does not state that no automated actions occur.",
+      "severity": "major",
+      "fix": "Replace the Autonomy & actions bullet with 'The roadmap describes users viewing campaign details and following campaigns.' Remove 'or automated action' from the risk rationale."
+    },
+    {
+      "n": 59,
+      "where": "rationale: risk",
+      "type": "behaviour",
+      "claim": "The hub adds no new data source.",
+      "status": "unsupported",
+      "source": null,
+      "quote": "Searched: 'Viva Engage Campaigns Hub automatically act behalf data sources' and '\"Campaigns Hub\" permissions access autonomous data'; read roadmap, campaigns and setup. No source specifies the Hub's data sources.",
+      "severity": "minor",
+      "fix": "Remove the risk-rationale clause 'it adds no new data source or automated action', retaining the preceding explanation about a mobile view of published campaigns."
+    },
+    {
+      "n": 60,
+      "where": "Risk assessment: Change & support; Open questions",
+      "type": "absence",
+      "claim": "Microsoft Learn does not define sponsored campaigns for this hub.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: '\"Viva Engage\" \"sponsored\" campaigns' and 'Viva Engage Campaigns Hub enable disable default permissions community campaigns sponsored mobile'; read campaigns. Executive sponsors are mentioned, but sponsored Hub campaigns are not defined.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 61,
+      "where": "Risk assessment: Data exposure; Open questions",
+      "type": "absence",
+      "claim": "The sources do not describe whether community campaigns appear in the hub.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Viva Engage Campaigns Hub community official campaigns mobile documentation'; read roadmap, campaigns and Teams experiences. Campaign types are documented, but community campaign inclusion in the Hub is not stated.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 62,
+      "where": "Scope: Cloud",
+      "type": "availability",
+      "claim": "The feature is available in Worldwide (Standard Multi-Tenant) only.",
+      "status": "unsupported",
+      "source": null,
+      "quote": "Searched: 'Viva Engage Campaigns Hub cloud availability Worldwide GCC DoD'; read roadmap and Teams experiences. The record lists Worldwide; no Hub-specific source establishes exclusion of every other cloud.",
+      "severity": "blocker",
+      "fix": "Replace the Scope cloud bullet with '**Cloud:** The roadmap lists Worldwide (Standard Multi-Tenant).' The record establishes the listed cloud, not an exhaustive exclusion."
+    },
+    {
+      "n": 63,
+      "where": "Governance guidance: After rollout",
+      "type": "role",
+      "claim": "Corporate communicators can remove unsuitable posts from a campaign landing page.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/engage/campaigns",
+      "quote": "If a post doesn't align with an official campaign's purpose, a corporate communicator or Engage admin can remove it. This action removes the post from the official campaign landing page without affecting the original post on the storyline or the community.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 64,
+      "where": "Governance guidance: After rollout; Governance controls",
+      "type": "consistency",
+      "claim": "The checklist's post-removal control has no corresponding controls-table row.",
+      "status": "contradicted",
+      "source": "page",
+      "quote": "Checklist: 'Have corporate communicators remove posts that do not fit a campaign's purpose from its landing page.' Table: Corporate communicator assignment, campaign lifecycle, Teams app availability, and Hub switch; no post-removal row.",
+      "severity": "minor",
+      "fix": "Remove the After rollout checklist bullet 'Have corporate communicators remove posts that do not fit a campaign's purpose from its landing page'; its control is not recorded in the table."
+    }
+  ],
+  "precheck": {
+    "at": "2026-12-04T14:10:11.944Z",
+    "summary": {
+      "links": 12,
+      "unreachable": 0,
+      "uiPaths": 3,
+      "uiPathsWithMissingWords": 0,
+      "apiCalls": 2,
+      "apiCallsNotOnPage": 0,
+      "roadmapDrift": 0
+    },
+    "linkChecks": [
+      {
+        "url": "https://www.microsoft.com/microsoft-365/roadmap?id=570157",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/viva/engage/campaigns",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/viva/engage/setup",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/viva/engage/manage-engage-licenses-microsoft-365",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/viva/engage/eac-key-admin-roles-permissions",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/graph/api/resources/engagement-api-overview",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/viva/feature-access-management",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoftteams/teams-viva-experiences",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/viva/engage/admin-key-concepts",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/graph/api/engagementrole-post-members",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoftteams/manage-apps",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/powershell/module/microsoftteams/update-m365teamsapp",
+        "ok": true,
+        "status": 200
+      }
+    ],
+    "controlChecks": [
+      {
+        "index": 0,
+        "side": "ui",
+        "governs": "Which users can publish, end and delete official campaigns (Corporate communicator role)",
+        "docs": "https://learn.microsoft.com/viva/engage/eac-key-admin-roles-permissions",
+        "reachable": true,
+        "segments": [
+          "Setup and configuration",
+          "Admin roles",
+          "Corporate communicator",
+          "Add user"
+        ],
+        "missing": []
+      },
+      {
+        "index": 0,
+        "side": "api",
+        "governs": "Which users can publish, end and delete official campaigns (Corporate communicator role)",
+        "docs": "https://learn.microsoft.com/graph/api/engagementrole-post-members",
+        "reachable": true,
+        "token": "/v1.0/employeeExperience/roles",
+        "found": true
+      },
+      {
+        "index": 1,
+        "side": "ui",
+        "governs": "Which official campaigns stay active, ended or deleted",
+        "docs": "https://learn.microsoft.com/viva/engage/campaigns",
+        "reachable": true,
+        "segments": [
+          "Feature management",
+          "Campaigns",
+          "campaign",
+          "Actions",
+          "End campaign"
+        ],
+        "missing": []
+      },
+      {
+        "index": 2,
+        "side": "ui",
+        "governs": "Whether the Viva Engage app is allowed or blocked in Teams",
+        "docs": "https://learn.microsoft.com/microsoftteams/manage-apps",
+        "reachable": true,
+        "segments": [
+          "Teams apps",
+          "Manage apps",
+          "Allow or Block"
+        ],
+        "missing": []
+      },
+      {
+        "index": 2,
+        "side": "api",
+        "governs": "Whether the Viva Engage app is allowed or blocked in Teams",
+        "docs": "https://learn.microsoft.com/powershell/module/microsoftteams/update-m365teamsapp",
+        "reachable": true,
+        "token": "Update-M365TeamsApp",
+        "found": true
+      }
+    ],
+    "roadmapDrift": []
+  },
+  "history": []
+}

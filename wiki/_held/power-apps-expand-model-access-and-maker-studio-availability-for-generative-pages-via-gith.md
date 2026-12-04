@@ -87,18 +87,20 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 50 statements confirmed"
   - date: "2026-11-27"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 54 statements confirmed"
+  - date: "2026-12-04"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 5 of 48 statements contradicted, 0 unconfirmed; taken offline until corrected"
 version: 6
 verification:
-  status: "verified"
-  date: "2026-11-27"
+  status: "held"
+  date: "2026-12-04"
   version: 6
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 54
-  confirmed: 54
+  claims: 48
+  confirmed: 43
   unconfirmed: 0
-  contradicted: 0
-  attempts: 0
+  contradicted: 5
+  attempts: 1
   hash: "329c19aa2ab68ba9f13a8f3fc738b026"
 ---
 
@@ -197,4 +199,16 @@ Microsoft Learn lists no property for that setting in the tenant settings API re
 risk: Medium. The roadmap describes requests running through a maker's GitHub account, and Microsoft has not published what data that path sends or where it is processed; no generative-page-specific admin switch is documented.
 cost: Variable. The roadmap item states that requests consume the maker's GitHub credits, which is a GitHub meter, not a Power Platform one; a credit rate for this feature is not yet published.
 impact: Low. Makers building generative pages in model-driven apps are the people who would notice; end users of published pages and most admins see no change.
+-->
+
+<!-- verifier-findings (2026-12-04, held; checked by gpt-6.1-sol)
+The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [contradicted, blocker] front matter: defaultState; What's changing; Why it matters / default: Microsoft has not stated whether an administrator or each maker turns the GitHub connection on, so its default is unknown. | Found: Optionally choose the AI model you want to use to generate the page. ... Select Proceed to continue connecting your account. | Fix: Set defaultState to user-opt-in. Replace the unknown-default statements with: 'Learn documents a preview connection that each maker chooses: review the Connect GitHub account dialog and select Proceed to connect. No generative-page-specific tenant switch is documented.' Searches for generative pages GitHub admin enable/disable/default found no such switch; the cited Tenant settings page describes only the canvas authoring agent switch. | Source: https://learn.microsoft.com/power-apps/maker/model-driven-apps/generative-pages
+- [contradicted, blocker] What's changing; Scope: Prerequisites; Governance guidance: At rollout / absence: Learn does not yet describe the generative pages GitHub connection, so its behaviour and connection steps remain roadmap-only. | Found: Currently in preview, you can connect your GitHub account to access additional advanced AI models directly in the generative page designer. | Fix: Replace the documentation-gap statements with: 'The roadmap still lists In development, with a December CY2026 preview target and March CY2027 target, while Learn now documents the GitHub connection in preview. Makers review the Connect GitHub account dialog and select Proceed to connect; using these models consumes GitHub AI Credits.' Remove the instruction to wait for Microsoft to document connection steps, without adding a disconnect procedure. | Source: https://learn.microsoft.com/power-apps/maker/model-driven-apps/generative-pages
+- [contradicted, blocker] What's changing / availability: GPT-4.1 is currently the only model available in the browser experience. | Found: You can connect your GitHub account to access additional advanced AI models when creating and refining generative pages directly in the Power Apps designer. | Fix: Replace the GPT-4.1-only clause with: 'Learn now documents a preview GitHub connection for additional advanced AI models in the designer.' Do not add a model list: the article does not enumerate those models. | Source: https://learn.microsoft.com/power-apps/maker/model-driven-apps/generative-pages
+- [contradicted, blocker] Why it matters; Risk assessment: Data exposure; Open questions / absence: Learn does not state that the generative pages connection uses the GitHub account's terms for processing and storage. | Found: Your prompts and application context will be sent to GitHub to be processed and stored under the GitHub terms applicable to your or your organization's GitHub account | Fix: Replace the statements that these terms are unconfirmed for generative pages with: 'For the generative pages GitHub preview, Learn says prompts and application context are sent to GitHub for processing and storage under the GitHub terms applicable to your or your organisation's account, and either the GitHub General Privacy Statement or GitHub DPA.' | Source: https://learn.microsoft.com/power-apps/maker/model-driven-apps/generative-pages
+- [contradicted, blocker] Risk assessment: Data exposure; rationale: risk; Open questions / absence: Microsoft has not published what inputs the generative pages GitHub connection sends. | Found: Your prompts and application context will be sent to GitHub | Fix: Replace the blanket input-data gap, including in the risk rationale and open question, with: 'Learn says prompts and application context are sent to GitHub; it does not enumerate whether that context includes selected Dataverse table metadata or attached images.' Retain the advice not to put sensitive data in prompts and attachments. | Source: https://learn.microsoft.com/power-apps/maker/model-driven-apps/generative-pages
+These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
+- [supported, minor] Why it matters; Cost and licensing: Existing experience / cost: The generative pages FAQ says the maker experience does not require additional AI or message credits. | Found: No, the maker experience for generative pages (and plans) don't require any additional AI or message credits. | Fix: Replace the explanation that the difference is merely between the current experience and a future roadmap path with: 'The article's FAQ still says the maker experience needs no additional AI or message credits, while its GitHub preview section explicitly says those models consume GitHub AI Credits and GitHub bills the connected account.' | Source: https://learn.microsoft.com/power-apps/maker/model-driven-apps/generative-pages
 -->

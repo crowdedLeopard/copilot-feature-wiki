@@ -3,7 +3,7 @@
   "roadmapId": 577900,
   "title": "Power Pages: plugin for GitHub Copilot CLI and Claude Code edits traditional sites",
   "status": "verified-with-gaps",
-  "date": "2026-11-27",
+  "date": "2026-12-04",
   "version": 5,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
@@ -14,73 +14,29 @@
   "notes": [],
   "hold": null,
   "counts": {
-    "claims": 40,
-    "confirmed": 40,
+    "claims": 35,
+    "confirmed": 35,
     "unconfirmed": 0,
     "contradicted": 0,
     "blocker": 0,
     "major": 0,
-    "minor": 2
+    "minor": 3
   },
-  "summary": "The briefing passes: its roadmap facts, download and upload controls, and coding-agent billing statements are supported. Licensing should name the general Power Pages subscription requirement rather than leave the model unknown, and the wording about code sites should distinguish their CLI workflow from traditional-site commands.",
+  "summary": "The documented upload and download controls and coding-agent billing statements check out, including the updated Azure billing reference. The briefing needs minor updates: Learn now documents traditional-site support in preview, the licensing field should acknowledge Power Pages subscriptions, and SPA sites use different CLI commands.",
   "claims": [
     {
       "n": 1,
-      "where": "front matter: products; title",
+      "where": "front matter: status",
       "type": "record",
-      "claim": "The roadmap item concerns Power Pages.",
+      "claim": "The roadmap status is In development.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"products\": [\"Power Pages\"]",
+      "quote": "\"status\": \"In development\"",
       "severity": null,
       "fix": null
     },
     {
       "n": 2,
-      "where": "front matter: status",
-      "type": "record",
-      "claim": "The item is in development.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"status\": \"In development\", \"statusKey\": \"in-development\"",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 3,
-      "where": "front matter: releasePhase",
-      "type": "record",
-      "claim": "The record lists General Availability and Preview release phases.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"releasePhase\": [\"General Availability\", \"Preview\"]",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 4,
-      "where": "front matter: clouds; What's changing; Scope",
-      "type": "record",
-      "claim": "Worldwide (Standard Multi-Tenant) is listed on the roadmap.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\"]",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 5,
-      "where": "front matter: platforms",
-      "type": "record",
-      "claim": "The roadmap platform is Developer.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"platforms\": [\"Developer\"]",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 6,
       "where": "front matter: targetDate; What's changing",
       "type": "record",
       "claim": "General availability is listed for November CY2026.",
@@ -91,7 +47,7 @@
       "fix": null
     },
     {
-      "n": 7,
+      "n": 3,
       "where": "front matter: previewDate; What's changing",
       "type": "record",
       "claim": "Preview is listed for October CY2026.",
@@ -102,21 +58,43 @@
       "fix": null
     },
     {
-      "n": 8,
-      "where": "front matter: roadmapModified",
+      "n": 4,
+      "where": "front matter: releasePhase",
       "type": "record",
-      "claim": "The roadmap record was modified at 2026-10-23T21:59:27.",
+      "claim": "The roadmap lists General Availability and Preview release phases.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"modified\": \"2026-10-23T21:59:27\"",
+      "quote": "\"releasePhase\": [\n    \"General Availability\",\n    \"Preview\"\n  ]",
       "severity": null,
       "fix": null
     },
     {
-      "n": 9,
+      "n": 5,
+      "where": "front matter: clouds; What's changing; Scope",
+      "type": "record",
+      "claim": "Worldwide (Standard Multi-Tenant) is listed on the roadmap.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"clouds\": [\n    \"Worldwide (Standard Multi-Tenant)\"\n  ]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 6,
+      "where": "front matter: platforms",
+      "type": "record",
+      "claim": "The roadmap platform is Developer.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"platforms\": [\n    \"Developer\"\n  ]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 7,
       "where": "title; summary; What's changing",
       "type": "record",
-      "claim": "Microsoft plans traditional non-SPA site creation and editing through the Power Pages plugin for GitHub Copilot CLI and Claude Code.",
+      "claim": "The planned plugin support creates and edits traditional non-SPA Power Pages sites in GitHub Copilot CLI and Claude Code.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "The Power Pages plugin for GitHub Copilot CLI and Claude Code now supports creating and editing traditional (non-SPA) Power Pages sites.",
@@ -124,7 +102,7 @@
       "fix": null
     },
     {
-      "n": 10,
+      "n": 8,
       "where": "What's changing",
       "type": "record",
       "claim": "Developers can use natural-language prompts to create a traditional site.",
@@ -135,10 +113,10 @@
       "fix": null
     },
     {
-      "n": 11,
-      "where": "What's changing; rationale: risk",
+      "n": 9,
+      "where": "What's changing",
       "type": "record",
-      "claim": "Developers can download, inspect and update existing site metadata through the coding agent.",
+      "claim": "The planned workflow downloads, inspects and updates existing site metadata.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "download, inspect, and update existing site metadata",
@@ -146,21 +124,21 @@
       "fix": null
     },
     {
-      "n": 12,
+      "n": 10,
       "where": "What's changing; rationale: risk",
       "type": "record",
-      "claim": "The listed metadata includes web pages, web templates, content snippets, basic and multistep forms, lists, table permissions, web roles and site settings.",
+      "claim": "The roadmap's editable metadata includes pages, templates, snippets, forms, lists, table permissions, web roles and site settings.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "such as web pages, web templates, content snippets, basic and multistep forms, lists, table permissions, web roles, and site settings",
+      "quote": "web pages, web templates, content snippets, basic and multistep forms, lists, table permissions, web roles, and site settings",
       "severity": null,
       "fix": null
     },
     {
-      "n": 13,
-      "where": "summary; What's changing",
+      "n": 11,
+      "where": "summary; What's changing; Governance controls",
       "type": "record",
-      "claim": "The planned traditional-site workflow uploads changes back to the environment using the Power Platform CLI.",
+      "claim": "Changes are uploaded to the environment using the Power Platform CLI.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "then upload changes back to their environment using the Power Platform CLI.",
@@ -168,21 +146,21 @@
       "fix": null
     },
     {
-      "n": 14,
-      "where": "What's changing",
+      "n": 12,
+      "where": "What's changing: Learn documentation comparison",
       "type": "behaviour",
-      "claim": "The current Learn plugin article describes modern SPA sites.",
+      "claim": "Learn describes the plugin for modern SPA sites.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-pages/configure/create-code-site-using-claude-code",
-      "quote": "provides an AI-assisted workflow for creating, deploying, and managing modern single-page application (SPA) sites on Power Pages.",
-      "severity": null,
-      "fix": null
+      "quote": "creating, deploying, and managing modern single-page application (SPA) sites on Power Pages. ... The plugin also supports creating and editing non-SPA sites that use web templates and Liquid, in preview.",
+      "severity": "minor",
+      "fix": "Replace 'Learn today describes the plugin for modern SPA sites, with a warning that generated code and configuration can be inaccurate and must be reviewed.' with 'The roadmap still lists In development, while Learn now documents creating and editing non-SPA sites in preview. Learn warns that generated code and configuration can be inaccurate and must be reviewed.' The SPA description remains true, but no longer conveys the current documentation or its preview qualification."
     },
     {
-      "n": 15,
-      "where": "What's changing",
+      "n": 13,
+      "where": "What's changing: generated content warning",
       "type": "behaviour",
-      "claim": "Microsoft warns that code and configuration generated by the coding agent can be inaccurate.",
+      "claim": "AI-generated code and configuration can be inaccurate.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-pages/configure/create-code-site-using-claude-code",
       "quote": "Code and configuration generated by the AI coding agent can be inaccurate.",
@@ -190,10 +168,10 @@
       "fix": null
     },
     {
-      "n": 16,
-      "where": "What's changing; Risk assessment: Autonomy & actions",
+      "n": 14,
+      "where": "Risk assessment: Autonomy & actions",
       "type": "behaviour",
-      "claim": "Microsoft says to review, test and validate generated content before approving or deploying it.",
+      "claim": "Learn instructs developers to review, test and validate generated content before approval or deployment.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-pages/configure/create-code-site-using-claude-code",
       "quote": "Review, test, and validate all generated content before you approve or deploy it. Always review agent proposals before approving them.",
@@ -201,7 +179,7 @@
       "fix": null
     },
     {
-      "n": 17,
+      "n": 15,
       "where": "Why it matters; Risk assessment: Security & identity",
       "type": "applicability",
       "claim": "Table permissions assigned to web roles control access to Dataverse data.",
@@ -212,10 +190,10 @@
       "fix": null
     },
     {
-      "n": 18,
+      "n": 16,
       "where": "Risk assessment: Security & identity",
       "type": "behaviour",
-      "claim": "Granting table access through the anonymous web role exposes that data to site visitors.",
+      "claim": "An incorrect permission or role edit could widen anonymous or authenticated access.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-pages/security/assign-table-permissions",
       "quote": "When the Anonymous users web role is granted access to a table, any user who visits the site can access the data in the table.",
@@ -223,10 +201,10 @@
       "fix": null
     },
     {
-      "n": 19,
-      "where": "Why it matters",
+      "n": 17,
+      "where": "Why it matters: third-party AI tools",
       "type": "behaviour",
-      "claim": "The workflow brings a third-party AI coding tool into Power Platform development.",
+      "claim": "This workflow introduces third-party AI tooling into Power Pages development.",
       "status": "supported",
       "source": "https://learn.microsoft.com/azure/foundry/foundry-models/how-to/configure-claude-code",
       "quote": "Anthropic's Claude Code is an agentic coding tool that reads your codebase, edits files, runs commands, and integrates with your development tools.",
@@ -234,10 +212,10 @@
       "fix": null
     },
     {
-      "n": 20,
+      "n": 18,
       "where": "Risk assessment: Data exposure",
       "type": "behaviour",
-      "claim": "Site metadata and configuration are downloaded to the developer's local machine.",
+      "claim": "The site-development workflow downloads configuration metadata to the developer's local filesystem.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-pages/configure/power-platform-cli",
       "quote": "Support for download/upload of website configuration data to/from the local file system",
@@ -245,10 +223,10 @@
       "fix": null
     },
     {
-      "n": 21,
+      "n": 19,
       "where": "controls[0].note; Governance controls",
-      "type": "behaviour",
-      "claim": "The download and upload workflow uses the developer's authenticated environment session.",
+      "type": "applicability",
+      "claim": "The developer workflow uses an authenticated session for the target environment.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-pages/configure/create-code-site-using-claude-code",
       "quote": "An authenticated PAC CLI session connected to your target environment.",
@@ -256,10 +234,10 @@
       "fix": null
     },
     {
-      "n": 22,
+      "n": 20,
       "where": "controls[0].note; Governance controls; rationale: risk",
       "type": "applicability",
-      "claim": "Environment data operations are constrained by the signed-in developer's roles and privileges.",
+      "claim": "Dataverse operations are constrained by the developer account's assigned roles and privileges.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-apps/developer/data-platform/security-model",
       "quote": "Your code will only be able to perform operations based on the privileges assigned to the user account through security roles or team membership.",
@@ -267,21 +245,21 @@
       "fix": null
     },
     {
-      "n": 23,
+      "n": 21,
       "where": "controls[0].ui; Governance controls table",
       "type": "admin-path",
-      "claim": "Visual Studio Code Power Platform Tools provides Explorer > Power Pages Actions > Active Sites > site (right-click) > Download / Upload.",
+      "claim": "Power Platform Tools exposes Download and Upload via Explorer > Power Pages Actions > Active Sites > site (right-click).",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-pages/configure/vs-code-extension",
-      "quote": "Power Pages Actions is available in the pane titled Power Pages Actions in the Explorer sidebar of Visual Studio Code. Right-click on Active Sites to access the following actions: Upload: Uploads local changes back to your environment. Download: Downloads the site content to a local folder",
+      "quote": "Power Pages Actions is available in the pane titled Power Pages Actions in the Explorer sidebar of Visual Studio Code. ... Upload: Uploads local changes back to your environment. ... Download: Downloads the site content to a local folder for offline editing.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 24,
-      "where": "controls[0].api; Governance controls table",
+      "n": 22,
+      "where": "controls[0].api: download; Governance controls table",
       "type": "command",
-      "claim": "pac pages download --path <download-folder> --webSiteId <site-guid> --modelVersion <model-version> downloads site content.",
+      "claim": "pac pages download accepts --path, --webSiteId and --modelVersion to download website content.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-platform/developer/cli/reference/pages",
       "quote": "pac pages download --path \"C:\\portals\" --webSiteId f88b70cc-580b-4f1a-87c3-41debefeb902 --modelVersion 2",
@@ -289,109 +267,87 @@
       "fix": null
     },
     {
-      "n": 25,
-      "where": "controls[0].api; Governance controls table",
+      "n": 23,
+      "where": "controls[0].api: upload; Governance controls table",
       "type": "command",
-      "claim": "pac pages upload --path <site-folder> --modelVersion <model-version> uploads site content to the current Dataverse environment.",
+      "claim": "pac pages upload accepts --path and --modelVersion to upload website content.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-platform/developer/cli/reference/pages",
-      "quote": "Upload Power Pages website content to current Dataverse environment. pac pages upload --path \"C:\\portals\\starter-portal\" --modelVersion 2",
+      "quote": "pac pages upload --path \"C:\\portals\\starter-portal\" --modelVersion 2",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 24,
+      "where": "controls[1].ui and controls[1].api; Governance controls table",
+      "type": "absence",
+      "claim": "Microsoft has not documented a tenant admin switch specific to the coding-agent plugin on either UI or automation surfaces.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Power Pages plugin admin disable; Power Pages coding agent plugin disable tenant Power Platform API PowerShell pac admin setting. Read plugin guide, Copilot hub, CLI admin and tenant-settings search results. No plugin-specific switch documented.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 25,
+      "where": "front matter: defaultState",
+      "type": "default",
+      "claim": "The capability is user-opt-in: developers install the plugin and choose to invoke its workflows.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-pages/configure/create-code-site-using-claude-code",
+      "quote": "Install the Power Pages plugin from the marketplace. ... Run /create-site and ask for a site that uses web templates and Liquid, or choose a supported template labeled Non-SPA.",
       "severity": null,
       "fix": null
     },
     {
       "n": 26,
-      "where": "controls[0].note; Governance controls table",
-      "type": "behaviour",
-      "claim": "The listed UI is a developer site-management surface rather than a plugin-specific tenant switch.",
+      "where": "licensing.notes; Cost and licensing; rationale: cost",
+      "type": "absence",
+      "claim": "Microsoft has not published a plugin-specific price.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/power-pages/configure/vs-code-extension",
-      "quote": "Power Pages Actions streamline site management and reduce reliance on Microsoft Power Platform CLI commands.",
+      "source": null,
+      "quote": "Searched: Power Pages plugin pricing; Power Pages licensing subscriptions production sites plugin coding agents. Opened plugin guide and Power Pages licensing; read licensing FAQ search excerpts. Product and coding-agent charges are described, but no separate plugin price.",
       "severity": null,
       "fix": null
     },
     {
       "n": 27,
-      "where": "controls[1].ui; controls[1].api; Governance controls table",
-      "type": "absence",
-      "claim": "Microsoft has not documented a tenant admin switch for the coding-agent plugin on either the UI or automation surface.",
+      "where": "front matter: licensing.model",
+      "type": "licensing",
+      "claim": "The feature's licensing model is unknown.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: Power Pages coding agent plugin disable admin tenant switch Power Platform API pac admin; read plugin article, Copilot hub, pac admin and pac power-pages search results. Hub describes Studio and VS Code Prodev Copilot; no CLI-plugin switch was identified.",
-      "severity": null,
-      "fix": null
+      "source": "https://learn.microsoft.com/power-pages/go-live/assign-licensing",
+      "quote": "As you work on projects and need to establish permanent sites that don't expire, you can apply Power Pages subscriptions and convert websites from trial to production.",
+      "severity": "minor",
+      "fix": "Set licensing.model to included under the standard's product-level licensing rule. Replace 'Plugin pricing is not published.' in licensing.notes with 'Power Pages subscriptions cover permanent production sites; no plugin-specific price is published.' Retain the coding-agent billing qualification and cite https://learn.microsoft.com/power-pages/go-live/assign-licensing."
     },
     {
       "n": 28,
-      "where": "front matter: defaultState",
-      "type": "default",
-      "claim": "The plugin is user-opt-in: developers install and choose to use it.",
+      "where": "licensing.notes; Cost and licensing; rationale: cost",
+      "type": "cost",
+      "claim": "Coding-agent costs depend on the provider, plan and billing arrangement.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/power-pages/configure/create-code-site-using-claude-code",
-      "quote": "Install the Power Pages plugin from the marketplace. Invoke each skill conversationally, either as a slash command or by describing what you want to do. Searched: Power Pages coding agent plugin disable admin tenant switch Power Platform API pac admin; no plugin-specific switch found.",
+      "source": "https://learn.microsoft.com/azure/cost-management-billing/reservations/github-pre-purchase",
+      "quote": "The GitHub Pre-Purchase plan covers usage across all products under the GitHub services umbrella, including GitHub Enterprise, GitHub Copilot, GitHub Advanced Security, and GitHub Actions",
       "severity": null,
       "fix": null
     },
     {
       "n": 29,
-      "where": "front matter: licensing.model",
-      "type": "licensing",
-      "claim": "Feature-specific licensing is unknown.",
+      "where": "licensing.notes; Cost and licensing",
+      "type": "cost",
+      "claim": "GitHub usage, including GitHub Copilot, can be billed through the Azure subscription linked to the GitHub organisation.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/power-pages/go-live/assign-licensing",
-      "quote": "As you work on projects and need to establish permanent sites that don't expire, you can apply Power Pages subscriptions and convert websites from trial to production.",
-      "severity": "minor",
-      "fix": "Set licensing.model to included under the standard's product-level licensing rule. Replace the first sentence of licensing.notes with 'Power Pages subscriptions cover permanent production sites; no plugin-specific price is published.' Retain the coding-agent billing qualification and cite https://learn.microsoft.com/power-pages/go-live/assign-licensing."
+      "source": "https://learn.microsoft.com/azure/cost-management-billing/reservations/github-pre-purchase",
+      "quote": "All GitHub usage from that organization — including GitHub Copilot and GitHub Actions — flows to that subscription.",
+      "severity": null,
+      "fix": null
     },
     {
       "n": 30,
-      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
-      "type": "absence",
-      "claim": "Microsoft has not published a plugin-specific charge or price.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Power Pages plugin GitHub Copilot CLI Claude Code license pricing subscription; read full plugin article, Power Pages licensing, GitHub pre-purchase and Claude Code Foundry billing guidance. No plugin-specific price was stated.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 31,
-      "where": "front matter: licensing.notes; Cost and licensing",
-      "type": "cost",
-      "claim": "GitHub Copilot usage can be billed through the Azure subscription linked to the GitHub organisation.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/azure/cost-management-billing/reservations/github-pre-purchase",
-      "quote": "Each GitHub organization is linked to a specific Azure subscription for billing purposes. All GitHub usage from that organization — including GitHub Copilot and GitHub Actions — flows to that subscription.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 32,
-      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
-      "type": "cost",
-      "claim": "Coding-agent costs depend on the organisation's plan and billing arrangement.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/azure/cost-management-billing/reservations/github-pre-purchase",
-      "quote": "Your GitHub Pre-Purchase plan automatically uses your GCUs to pay for eligible GitHub usage during its one-year term or until GitHub CUs run out.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 33,
-      "where": "Cost and licensing",
-      "type": "cost",
-      "claim": "Claude Code billing depends on the service it is configured to use.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/azure/foundry/foundry-models/how-to/configure-claude-code",
-      "quote": "Claude models use Global Standard deployments with pay-per-token billing, so idle deployments don't incur charges. Without this variable, Claude Code uses the default Anthropic API.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 34,
       "where": "Cost and licensing",
       "type": "licensing",
-      "claim": "The Microsoft Foundry configuration of Claude Code requires a paid Azure subscription.",
+      "claim": "The documented Claude Code configuration for Microsoft Foundry requires a paid Azure subscription.",
       "status": "supported",
       "source": "https://learn.microsoft.com/azure/foundry/foundry-models/how-to/configure-claude-code",
       "quote": "To use Claude models in Microsoft Foundry, you must have a paid Azure subscription with a billing account in a country or region where Anthropic offers the models for purchase.",
@@ -399,10 +355,10 @@
       "fix": null
     },
     {
-      "n": 35,
-      "where": "Cost and licensing; rationale: cost; front matter: cost",
+      "n": 31,
+      "where": "Cost and licensing; front matter: cost; rationale: cost",
       "type": "cost",
-      "claim": "Claude Code configured with Microsoft Foundry uses pay-per-token billing.",
+      "claim": "Claude Code configured with Microsoft Foundry uses pay-per-token billing, supporting the variable cost rating.",
       "status": "supported",
       "source": "https://learn.microsoft.com/azure/foundry/foundry-models/how-to/configure-claude-code",
       "quote": "Claude models use Global Standard deployments with pay-per-token billing, so idle deployments don't incur charges.",
@@ -410,10 +366,10 @@
       "fix": null
     },
     {
-      "n": 36,
-      "where": "Governance controls",
+      "n": 32,
+      "where": "Governance controls: source control guidance",
       "type": "behaviour",
-      "claim": "Power Platform CLI guidance for Power Pages supports putting site configuration in source control.",
+      "claim": "The Power Platform CLI guidance supports putting website configuration in source control.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-pages/configure/power-platform-cli",
       "quote": "You can now check in the website configuration to source control and move the website configuration to any environment using Microsoft Power Platform CLI.",
@@ -421,7 +377,18 @@
       "fix": null
     },
     {
-      "n": 37,
+      "n": 33,
+      "where": "Governance controls: CLI governance surface",
+      "type": "applicability",
+      "claim": "Traditional-site deployment through the plugin uses PAC CLI and the selected target environment.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-pages/configure/create-code-site-using-claude-code",
+      "quote": "For non-SPA sites, the plugin uses pac pages upload. It confirms the target environment and website identity, and specifies the data model.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 34,
       "where": "Governance controls: Code sites",
       "type": "behaviour",
       "claim": "Code sites follow the same CLI-based development path.",
@@ -429,44 +396,22 @@
       "source": "https://learn.microsoft.com/power-pages/configure/create-code-sites",
       "quote": "Power Pages SPA sites are managed using the PAC CLI commands upload-code-site and download-code-site.",
       "severity": "minor",
-      "fix": "Replace '[Code sites](https://learn.microsoft.com/power-pages/configure/create-code-sites) follow the same path.' with '[Code sites](https://learn.microsoft.com/power-pages/configure/create-code-sites) are also managed through PAC CLI, using upload-code-site and download-code-site.' This distinguishes the shared CLI workflow from the traditional-site commands in the table."
+      "fix": "Replace '[Code sites](https://learn.microsoft.com/power-pages/configure/create-code-sites) follow the same path.' with '[Code sites](https://learn.microsoft.com/power-pages/configure/create-code-sites) are also managed through PAC CLI, using upload-code-site and download-code-site.' This distinguishes the shared development workflow from the traditional-site commands in the table."
     },
     {
-      "n": 38,
-      "where": "Governance controls",
+      "n": 35,
+      "where": "Governance controls: plugin-specific upload identifier",
       "type": "absence",
-      "claim": "Microsoft has not documented a plugin-specific upload identifier in the admin center as of November 2026.",
+      "claim": "Microsoft has not documented a plugin-specific upload identifier in the admin center.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Power Pages plugin upload identifier admin center audit pac pages upload; read plugin article, Copilot hub, CLI pages reference, Power Pages CLI guidance and tutorial; governance search excerpt. No admin-center identifier distinguishing plugin uploads was documented.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 39,
-      "where": "Governance controls; Scope",
-      "type": "behaviour",
-      "claim": "The Power Pages plugin drives Power Platform CLI operations through the coding agent.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/power-pages/configure/create-code-site-using-claude-code",
-      "quote": "Deploy site | /deploy-site | Builds the project and uploads it to Power Pages by using PAC CLI",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 40,
-      "where": "Open questions: existing security review skills",
-      "type": "behaviour",
-      "claim": "The existing plugin has security review skills.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/power-pages/configure/create-code-site-using-claude-code",
-      "quote": "Run /security-review to perform an end-to-end security review of your site before going to production. The skill orchestrates the focused security skills and consolidates every finding into a single HTML report",
+      "quote": "Searched: Power Pages plugin upload identifier; Power Pages plugin audit upload. Read plugin guide, PAC pages reference, CLI guidance and Copilot hub, plus returned audit excerpts. No plugin-specific admin-center upload identifier was documented.",
       "severity": null,
       "fix": null
     }
   ],
   "precheck": {
-    "at": "2026-11-27T20:13:25.316Z",
+    "at": "2026-12-04T14:10:21.418Z",
     "summary": {
       "links": 10,
       "unreachable": 0,
@@ -584,6 +529,12 @@
     },
     {
       "date": "2026-11-20",
+      "status": "verified-with-gaps",
+      "version": 5,
+      "model": "gpt-6.1-sol"
+    },
+    {
+      "date": "2026-11-27",
       "status": "verified-with-gaps",
       "version": 5,
       "model": "gpt-6.1-sol"

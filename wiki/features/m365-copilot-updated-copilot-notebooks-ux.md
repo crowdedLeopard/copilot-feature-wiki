@@ -4,7 +4,7 @@ slug: "m365-copilot-updated-copilot-notebooks-ux"
 roadmapId: 516042
 topic: "m365-copilot"
 products: ["Microsoft 365 app","Microsoft Copilot (Microsoft 365)"]
-summary: "Copilot Notebooks on the web has a redesigned interface with an updated navigation pane. It is launched and reaches Notebooks users without admin action; admins only need to brief help desks."
+summary: "Copilot Notebooks on the web has a redesigned interface with an updated navigation pane. The roadmap lists it as launched; brief help desks on the changed navigation."
 status: "launched"
 releasePhase: ["General Availability","Preview"]
 clouds: ["Worldwide (Standard Multi-Tenant)"]
@@ -14,8 +14,8 @@ previewDate: "November CY2025"
 risk: "low"
 cost: "low"
 impact: "medium"
-defaultState: "on"
-action: "none"
+defaultState: "unknown"
+action: "prepare"
 licensing:
   model: "included"
   notes: "Comes with the licence Copilot Notebooks already needs. Microsoft's pages word it differently: \"Microsoft Copilot or Copilot Chat license\", \"Microsoft Copilot license\" and \"Microsoft 365 Copilot license\". Nothing specific to the redesign is published."
@@ -74,19 +74,23 @@ changes:
     note: "New briefing: launched web redesign of Copilot Notebooks, with the Cloud Policy setting that governs Notebooks and its Graph beta route."
   - date: "2026-12-04"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 0 of 49 statements contradicted, 3 unconfirmed; taken offline until corrected"
-version: 1
+  - date: "2026-12-04"
+    note: "Corrected: default state is now Not stated (was on) and the summary no longer says the redesign arrives without admin action; removed unsupported statements on autonomous actions and storage; added the OneDrive exception to the Not configured value."
+  - date: "2026-12-04"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 53 statements not yet confirmed"
+version: 2
 verification:
-  status: "held"
+  status: "verified-with-gaps"
   date: "2026-12-04"
-  version: 1
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 49
-  confirmed: 46
-  unconfirmed: 3
+  claims: 53
+  confirmed: 53
+  unconfirmed: 0
   contradicted: 0
-  attempts: 1
-  hash: "f51578d450bb76b418fc65747ac4ab58"
+  attempts: 0
+  hash: "819df2a038cbb1c83b9f6cd86cd80f47"
 ---
 
 ## What's changing
@@ -95,7 +99,7 @@ Copilot Notebooks on the web has a redesigned interface. The roadmap item states
 
 Microsoft's Microsoft 365 Copilot release notes, in the entry dated August 25, 2026, describe it as shipped: "The Copilot Notebooks user experience has been revamped with a streamlined flow for opening items and navigating the product." The same entry says that previously users faced a more complex and less cohesive interface, and its suggested steps are to open Copilot Notebooks from the Microsoft 365 app launcher, use the updated navigation pane to browse notebooks and sections, and open and edit notebook items with the new controls.
 
-The redesign replaces the previous interface for users who have Notebooks; Microsoft documents no setting to keep the old one. The roadmap record shows the item as Launched, with a preview date of November CY2025 and a general availability target of February CY2026, on the Web platform, in the Worldwide (Standard Multi-Tenant) cloud. The release notes entry that lists it is dated August 25, 2026, later than the roadmap target.
+Microsoft has not stated the redesign's rollout default; Microsoft documents no setting to keep the old one. The roadmap record shows the item as Launched, with a preview date of November CY2025 and a general availability target of February CY2026, on the Web platform, in the Worldwide (Standard Multi-Tenant) cloud. The release notes entry that lists it is dated August 25, 2026, later than the roadmap target.
 
 ## Why it matters
 
@@ -106,13 +110,13 @@ The one real trap is confusing the redesign with a policy effect. Where the Clou
 ## Risk assessment
 
 **Data exposure**
-- No change described. The release notes describe a new flow for opening items and navigating; Notebooks content stays in the user-owned SharePoint Embedded container the requirements page describes, as `.pod` files.
+- No change described. The release notes describe a new flow for opening items and navigating; the requirements page describes Notebooks content as stored in the user-owned SharePoint Embedded container, as `.pod` files.
 
 **Security & identity**
 - No change described. Microsoft names no new sign-in, permission or sharing behaviour for the redesign.
 
 **Autonomy & actions**
-- No change described. The redesign adds no action that Copilot takes on its own, according to the release notes entry.
+- No change described. The release notes entry describes no new autonomous action.
 
 **Change & support**
 - Users lose familiar navigation: the release notes point to an updated navigation pane and new controls for opening items. Help-desk scripts and training material written for the old layout will mislead.
@@ -124,7 +128,7 @@ The one real trap is confusing the redesign with a policy effect. Where the Clou
 
 **Meter.** No meter is documented for Notebooks or for this redesign at the time of writing (December 2026).
 
-**Storage.** Notebooks create `.pod` files in the user-owned SharePoint Embedded container, and Microsoft says storage counts against the organisation's SharePoint quota. The redesign does not change that.
+**Storage.** Notebooks create `.pod` files in the user-owned SharePoint Embedded container, and Microsoft says storage counts against the organisation's SharePoint quota.
 
 **Indirect cost.** Help-desk time and updates to user guides.
 
@@ -165,7 +169,7 @@ The one real trap is confusing the redesign with a policy effect. Where the Clou
 </tbody>
 </table>
 
-**What the table controls.** The Cloud Policy setting turns Copilot Pages and Copilot Notebooks on or off for a scope; it does not choose between the old and new Notebooks interface. Left Not configured, creation and integration are available to users. Disabling it hides the Notebooks module in the Microsoft Copilot app, does not delete existing Pages and Notebooks, and breaks sharing links to Copilot Notebooks.
+**What the table controls.** The Cloud Policy setting turns Copilot Pages and Copilot Notebooks on or off for a scope; it does not choose between the old and new Notebooks interface. Left Not configured, creation and integration are available to users, except that users for whom OneDrive creation is disabled cannot create Pages or Notebooks. Disabling it hides the Notebooks module in the Microsoft Copilot app, does not delete existing Pages and Notebooks, and breaks sharing links to Copilot Notebooks.
 
 **Timing.** A change takes up to 90 minutes to apply where policy configurations already existed, and up to 24 hours where none did.
 
@@ -185,12 +189,9 @@ cost: Low. The only cost the sources show is help-desk and training time; Copilo
 impact: Medium. Users who open Copilot Notebooks on the web see the new navigation, but Notebooks needs a Copilot licence, so it is the licensed Notebooks users who notice.
 -->
 
-<!-- verifier-findings (2026-12-04, held; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-04, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, blocker] front matter: defaultState; summary; What's changing / default: The redesign is on by default and replaces the previous interface without administrator action. | Found: Searched: '"Copilot Notebooks" "516042" "default"'; '"Copilot Notebooks" "redesign" "automatically"'; opened release-notes, cpcn-admin-configuration and configure-copilot-admin-center. They describe the revamped UX and general availability policy, not the redesign's rollout default. | Fix: Set defaultState to "unknown". Replace the summary with "Copilot Notebooks on the web has a redesigned interface with an updated navigation pane. The roadmap lists it as launched; brief help desks on the changed navigation." Replace "The redesign replaces the previous interface for users who have Notebooks" with "Microsoft has not stated the redesign's rollout default".
-- [unsupported, major] Risk assessment: Autonomy & actions / behaviour: According to the release notes, the redesign adds no action that Copilot takes on its own. | Found: Searched: '"516042" "permissions" "autonomous"'; read the release-notes entry for 516042. It describes navigation and opening/editing items, but does not state that no autonomous action is added. | Fix: Replace "The redesign adds no action that Copilot takes on its own, according to the release notes entry" with "The release notes entry describes no new autonomous action".
-- [unsupported, major] Cost and licensing: Storage; Risk assessment: Data exposure / behaviour: The redesign does not change the existing storage arrangement or quota treatment. | Found: Searched: 'Copilot Notebooks licensing pricing meter credits updated UX 516042'; read release-notes and cpcn-requirements. Requirements establish current storage and quota treatment, but neither source describes a before-and-after storage comparison for this redesign. | Fix: Remove "The redesign does not change that" from Cost and licensing. In Risk assessment replace "Notebooks content stays in" with "The requirements page describes Notebooks content as stored in"; retain the documented current container and .pod file facts.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[0].note; Governance controls: What the table controls / default: Leaving the Cloud Policy setting Not configured makes Pages and Notebooks creation and integration available. | Found: Not configured: Copilot Pages and Copilot Notebooks creation and integration are available to the users. ... If your organization disabled the creation of OneDrive ... these people ... can't create Copilot Pages or Copilot Notebooks. | Fix: Qualify "Not configured = available" in controls[0].note as "Not configured = available, except that users for whom OneDrive creation is disabled cannot create Pages or Notebooks". Add the same exception to the sentence beginning "Left Not configured". The policy path and values do not change. | Source: https://learn.microsoft.com/microsoft-365/loop/cpcn-admin-configuration
+- [supported, minor] Risk assessment: Data exposure; Cost and licensing: Storage / behaviour: The requirements page describes Notebooks content as stored in a user-owned SharePoint Embedded container. | Found: Copilot Pages create `.page` files and Copilot Notebooks create `.pod` files, both stored in the same user-owned SharePoint Embedded container used by Loop My workspace. | Fix: After the storage statement add: 'Microsoft's storage page gives different guidance: current Pages and Notebooks are stored in OneDrive for Business; only those created before November 2025 remain in the user-owned SharePoint Embedded container.' Cite https://learn.microsoft.com/microsoft-365/loop/cpcn-storage. | Source: https://learn.microsoft.com/microsoft-365/loop/cpcn-requirements
+- [supported, minor] Cost and licensing: Storage / cost: Microsoft's cited pages say Notebooks storage counts against the organisation's SharePoint quota. | Found: Storage counts against your organization's SharePoint quota. | Fix: Add: 'The storage page instead says current Pages and Notebooks count against the user's OneDrive storage limit, while legacy content created before November 2025 counts against the organisation's SharePoint storage quota.' Cite https://learn.microsoft.com/microsoft-365/loop/cpcn-storage. | Source: https://learn.microsoft.com/microsoft-365/loop/cpcn-requirements
 -->

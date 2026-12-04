@@ -100,18 +100,20 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 63 statements not yet confirmed"
   - date: "2026-11-26"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 68 statements not yet confirmed"
+  - date: "2026-12-04"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 67 statements contradicted, 1 unconfirmed; taken offline until corrected"
 version: 2
 verification:
-  status: "verified-with-gaps"
-  date: "2026-11-26"
+  status: "held"
+  date: "2026-12-04"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 68
-  confirmed: 67
+  claims: 67
+  confirmed: 65
   unconfirmed: 1
-  contradicted: 0
-  attempts: 0
+  contradicted: 1
+  attempts: 1
   hash: "163dde4547375015985bf7ff5f534e28"
 ---
 
@@ -204,11 +206,12 @@ cost: Low. The only cost the sources show is admin time; Microsoft Learn publish
 impact: Low. Admins who deploy Copilot connectors notice it at setup; end users see no new feature beyond the connector content itself.
 -->
 
-<!-- verifier-findings (2026-11-26, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-04, held; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, major] What's changing: first sentence / behaviour: The guided OAuth experience authorises a connector by consenting in a pop-up flow. | Found: Searched: Copilot connectors OAuth pop-up. Opened Gong, GitHub Cloud Knowledge and monday.com deployment pages and release-note excerpts. monday.com documents a pop-up install window; the other pages do not establish pop-up consent as the general mechanism. | Fix: Replace the first sentence with: 'Microsoft 365 Copilot connector setup now offers a guided OAuth sign-in, so an admin signs in and grants the connector access to its source system.' The Gong, GitHub and monday.com deployment pages document sign-in and granting access, but not a universal pop-up consent mechanism.
+- [unsupported, major] What's changing: first paragraph / behaviour: The guided OAuth experience generally authorises connectors through consent in a pop-up flow. | Found: Searched: connectors OAuth pop-up Gong. Opened Gong, GitHub Cloud Knowledge and monday.com deployment pages and release-note excerpts. Only monday.com describes a pop-up installation window; no passage establishes pop-up consent for the experience generally. | Fix: Replace the first sentence with: 'Microsoft 365 Copilot connector setup now offers a guided OAuth sign-in, so an admin signs in and grants the connector access to its source system.'
+- [contradicted, blocker] controls[1].api; Governance controls: row 2 / absence: Microsoft has not documented API automation for the tenant-wide User access setting. | Found: These resources also support remediation and applyOnce. ... userAssignmentCategory | Write | String | Specifies whether all users or no users can access agents and plugins. | everyone, noOne | Fix: Replace controls[1].api null with kind 'graph', call 'POST /beta/admin/configurationManagement/configurationDrifts/{configurationDrift-id}/remediate', and docs 'https://learn.microsoft.com/graph/api/configurationdrift-remediate?view=graph-rest-beta'. Append to the note: 'Preview automation can restore a detected drift to its baseline for microsoft.agent.useraccess, resourceVersion 1; baseline properties.valueObject.userAssignmentCategory is everyone or noOne. This route does not document assigning specific users or groups. Remediation requires delegated ConfigurationMonitoring.ReadWrite.All for the calling app, delegated CopilotPolicySettings.ReadWrite for the TCM service principal, and an AI Administrator signed-in user; TCM is global-service only.' Cite https://learn.microsoft.com/graph/utcm-agent-resources#useraccess-resource-type and https://learn.microsoft.com/graph/utcm-remediation-applyonce-resources. Mirror the replacement in the rendered table. | Source: https://learn.microsoft.com/graph/utcm-agent-resources#useraccess-resource-type
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[2].note; Risk assessment: Data exposure; Governance controls / behaviour: Microsoft says updating access permissions after connection creation is not currently supported. | Found: Updating access permissions after you create the connection isn't currently supported. | Fix: After the attributed manage-access-permissions guidance, add: 'The monday.com deployment page differs: it says default values can be customized after creation through Custom setup and includes Access permissions among those settings.' Cite https://learn.microsoft.com/microsoft-365/copilot/connectors/monday-deployment#customize-settings-optional. Do not silently resolve the disagreement. | Source: https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-access-permissions
-- [supported, minor] Risk assessment: Autonomy & actions / behaviour: Federated connectors capable of writing to source systems are distinct from the synced connector OAuth authentication change. | Found: Where a connector provides the tools, Copilot can also create, update, or delete data in the connected system on the user's behalf. | Fix: Remove the sentence 'Federated connectors that can write to source systems are a separate feature (see /features/m365-copilot-federated-connectors-write-update-delete/).' The cited federated overview supports write actions, but https://learn.microsoft.com/microsoft-365/copilot/connectors/overview#types-of-copilot-connectors still describes federated connectors as read-only alongside an October 2026 write-actions announcement. | Source: https://learn.microsoft.com/microsoft-365/copilot/connectors/federated-connectors-overview
+- [supported, minor] controls[2].note; Risk assessment: Data exposure; Governance controls / behaviour: The Manage access permissions page says updating access permissions after connection creation is not supported. | Found: Updating access permissions after you create the connection isn't currently supported. | Fix: After the attributed guidance in Governance controls, add: 'The monday.com deployment page differs: it says default values can be customized after creation through Custom setup and includes Access permissions among those settings.' Cite https://learn.microsoft.com/microsoft-365/copilot/connectors/monday-deployment#customize-settings-optional. | Source: https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-access-permissions
+- [supported, minor] Risk assessment: Autonomy & actions / behaviour: Federated connectors that can write to source systems are distinct from this synced connector OAuth setup change. | Found: Where a connector provides the tools, Copilot can also create, update, or delete data in the connected system on the user's behalf. | Fix: Remove the sentence 'Federated connectors that can write to source systems are a separate feature (see /features/m365-copilot-federated-connectors-write-update-delete/).' The cited federated overview supports it, but https://learn.microsoft.com/microsoft-365/copilot/connectors/overview#types-of-copilot-connectors still says federated connectors are read-only alongside an October 2026 write-actions note. | Source: https://learn.microsoft.com/microsoft-365/copilot/connectors/federated-connectors-overview
 -->

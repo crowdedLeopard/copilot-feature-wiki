@@ -91,18 +91,20 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 80 statements not yet confirmed"
   - date: "2026-11-28"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 72 statements not yet confirmed"
+  - date: "2026-12-04"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 3 of 72 statements contradicted, 0 unconfirmed; taken offline until corrected"
 version: 2
 verification:
-  status: "verified-with-gaps"
-  date: "2026-11-28"
+  status: "held"
+  date: "2026-12-04"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
   claims: 72
-  confirmed: 71
+  confirmed: 69
   unconfirmed: 0
-  contradicted: 1
-  attempts: 0
+  contradicted: 3
+  attempts: 1
   hash: "632a56e4f6d121ed7140ab4cf8b84c77"
 ---
 
@@ -202,8 +204,11 @@ cost: Variable. Learn lists Microsoft Copilot credits setup as a prerequisite an
 impact: Medium. Service representatives and supervisors who send email, and anyone running autonomous email agents, notice warnings or blocks once policies are published; other users do not.
 -->
 
-<!-- verifier-findings (2026-11-28, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-04, held; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [contradicted, blocker] Governance controls: paragraph after table / absence: Learn does not say which column holds a policy's enforcement level. | Found: msdyn\_detectionaction Description | **type of action to be taken after guardrail execution** 192350000 | **Log Only** 192350001 | **Log and Block** 192350002 | **Log and Warn** | Fix: Remove the clause saying Learn does not identify a column for a policy's enforcement level. The msdyn_guardrail_consumer_mapping reference documents msdyn_detectionaction with Log Only, Log and Block, and Log and Warn options: https://learn.microsoft.com/dynamics365/developer/reference/entities/msdyn_guardrail_consumer_mapping. Do not change the existing policy-record creation row, which is correctly limited to creating records. | Source: https://learn.microsoft.com/dynamics365/developer/reference/entities/msdyn_guardrail_consumer_mapping
+- [contradicted, blocker] Governance controls: paragraph after table / absence: Learn does not say which column holds policy strictness. | Found: msdyn\_decisionthreshold Description | **Score threshold for violation determination. LLM score less than threshold equals violated, score greater than or equal to threshold equals pass.** | Fix: Remove the remaining assertion that Learn documents no strictness column. If retaining a narrower gap, replace the whole sentence with: 'The version reference documents msdyn_decisionthreshold as the score threshold for determining a violation; it does not map the UI choices Low, Medium, High and Very High to threshold values.' Source: https://learn.microsoft.com/dynamics365/developer/reference/entities/msdyn_guardrail_rule_version. Retain the separate statement about the absence of an explicit toggle-to-column mapping. | Source: https://learn.microsoft.com/dynamics365/developer/reference/entities/msdyn_guardrail_rule_version
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [contradicted, minor] Governance guidance; Governance controls / consistency: Every control the checklist tells readers to take stock of, check or set has a corresponding controls-table row. | Found: Checklist: role privileges, credits setup, cross-region consent, AI agents, simulations, custom Send validation, logs and consumption. Table: Whether governance is turned on for the environment; Creation of governance policy records. | Fix: Remove checklist instructions to take stock of role privileges, check credits setup, provide cross-region consent, confirm AI agents enablement, run simulations, check custom Send integration, review logs and monitor credits, because these have no corresponding table rows. Retain their sourced explanatory prose; do not add rows.
+- [contradicted, minor] Governance guidance; Governance controls / consistency: Every control the governance checklist tells readers to set, check or take stock of has a corresponding controls-table row. | Found: Checklist: role privileges, credits setup, cross-region consent, AI agents, simulations, custom Send validation, logs and consumption. Table: Whether governance is turned on for the environment; Creation of governance policy records. | Fix: Remove checklist instructions to take stock of role privileges, check credits setup, provide cross-region consent, confirm AI agents enablement, run simulations, check custom Send integration, review logs and monitor credits, because these have no corresponding controls-table rows. Retain the sourced explanatory prose; do not add rows.
 -->

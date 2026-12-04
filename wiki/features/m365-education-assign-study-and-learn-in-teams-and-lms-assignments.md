@@ -94,19 +94,23 @@ changes:
     note: "New briefing: assigning Study and Learn in Teams and LMS assignments, with the K-12 tenant type and student age group controls that decide who can open it."
   - date: "2026-12-04"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 53 statements contradicted, 3 unconfirmed; taken offline until corrected"
-version: 1
+  - date: "2026-12-04"
+    note: "Corrected four held statements: educator visibility of conversations, who can assign Study and Learn, what attachments expose, and the cause of K-12 access problems; completed the agent block path."
+  - date: "2026-12-04"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 56 statements not yet confirmed"
+version: 2
 verification:
-  status: "held"
+  status: "verified-with-gaps"
   date: "2026-12-04"
-  version: 1
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 53
-  confirmed: 49
-  unconfirmed: 3
-  contradicted: 1
-  attempts: 1
-  hash: "b43f211a241cbc643983b2222d684b35"
+  claims: 56
+  confirmed: 55
+  unconfirmed: 1
+  contradicted: 0
+  attempts: 0
+  hash: "0562c477d045ef63ccda751b81f966f5"
 ---
 
 ## What's changing
@@ -121,14 +125,14 @@ The roadmap item is Launched, in General Availability, with a preview date of Oc
 
 ## Why it matters
 
-This puts an AI tutor inside coursework that educators set. For schools that have already set age groups so teenagers can use Copilot Chat, every educator can now point a class at Study and Learn from the assignment itself, which will raise use and support questions from parents and staff. Because educators can't view learner conversations in Study and Learn, the school's view of how a student used the tutor on an assignment is limited to what the student hands in.
+This puts an AI tutor inside coursework that educators set. The roadmap says educators can assign Study and Learn; plan for questions from parents and staff as schools adopt it. Educators cannot view learner conversations in the Study and Learn experience.
 
 Microsoft has not stated whether the option appears for educators without admin action. In K-12 tenants where age groups have not been set, students aged 13 to 17 are treated as minors and cannot use Study and Learn, so an educator could assign something those students cannot open. Settle the age group question before educators start using the option.
 
 ## Risk assessment
 
 **Data exposure**
-- Study and Learn is grounded in the assignment's title, instructions and supported files and resources, according to the roadmap item. Anything an educator attaches can be summarised back to the student, so material meant only for staff should not go into a student assignment.
+- Study and Learn is grounded in the assignment's title, instructions and supported files and resources, according to the roadmap item. Keep material meant only for staff out of student assignments.
 - Educators can't view learner conversations in Study and Learn, according to Microsoft's application card. Safeguarding teams cannot rely on the class teacher to review what a student asked.
 
 **Security & identity**
@@ -138,7 +142,7 @@ Microsoft has not stated whether the option appears for educators without admin 
 - The application card says Study and Learn can create or read supported learning resources through approved tools, and is not designed for grading, proctoring or assessment. It does not mark the assignment. Learners might try to get round its refusals to complete the work, which the card names as a limitation.
 
 **Change & support**
-- Educators will ask why some students cannot open the tutor. In K-12 tenants that is usually an unset age group; changes are processed asynchronously and may take time to appear.
+- Educators will ask why some students cannot open the tutor. In K-12 tenants, check the student's age group when investigating access problems; changes are processed asynchronously and may take time to appear.
 
 ## Cost and licensing
 
@@ -183,7 +187,7 @@ Microsoft's page Enable Copilot Chat for learners asks admins to confirm that st
 
 The documented controls decide which students can reach Study and Learn at all; Microsoft Learn documents no setting specific to assigning it at the time of writing (December 2026). In a K-12 tenant the tenant identifier and the student's age group work together: K-12 treats students as minors until ageGroup is set. The bulk upload also grants the required **Consent provided for minor** value; if you set ageGroup in Microsoft Entra ID, through Microsoft Graph or with PowerShell, set the consent value as well. Both setup pages ask for a Global Administrator.
 
-Two general controls may also bear on this feature, but their pages do not mention Study and Learn. Microsoft 365 admin center > Agents > All agents lets an admin block an agent for the whole organisation ([agent actions](https://learn.microsoft.com/microsoft-agent-365/admin/agent-actions)), and Teams admin center > Education > Institution settings > AI content recommendations turns off generative AI enhancements for Assignments, Classwork, Reading Progress and Insights ([institution settings](https://learn.microsoft.com/microsoftteams/institution-settings)). Test either before relying on it to hide Study and Learn from assignments.
+Two general controls may also bear on this feature, but their pages do not mention Study and Learn. Microsoft 365 admin center > Agents > All agents > agent > Block lets an admin block an agent for the whole organisation ([agent actions](https://learn.microsoft.com/microsoft-agent-365/admin/agent-actions)), and Teams admin center > Education > Institution settings > AI content recommendations turns off generative AI enhancements for Assignments, Classwork, Reading Progress and Insights ([institution settings](https://learn.microsoft.com/microsoftteams/institution-settings)). Test either before relying on it to hide Study and Learn from assignments.
 
 ## Open questions
 
@@ -199,13 +203,10 @@ cost: Low. Microsoft ties student access to an eligible Microsoft 365 Education 
 impact: Medium. Educators who build assignments and the students aged 13 or over who receive them notice the change; other staff do not.
 -->
 
-<!-- verifier-findings (2026-12-04, held; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-04, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, major] Risk assessment: Change & support / behaviour: An unset age group is usually the cause when a K-12 student cannot open the tutor. | Found: Searched: "Study and Learn" "cannot" "age" access troubleshooting; "Study and Learn". Opened learner setup, age-group setup and Study and Learn Agent overview; none establishes the usual cause or frequency of access failures. | Fix: Replace 'In K-12 tenants that is usually an unset age group' with 'In K-12 tenants, check the student's age group when investigating access problems'.
-- [contradicted, blocker] Why it matters / absence: The school's view of how a student used the tutor is limited to what the student hands in. | Found: Because user prompts and responses for AI apps are stored in a user's mailbox, you can create a case and use search when a user's mailbox is selected as the source for a search query. | Fix: Replace 'Because educators can't view learner conversations in Study and Learn, the school's view of how a student used the tutor on an assignment is limited to what the student hands in' with 'Educators cannot view learner conversations in the Study and Learn experience'. The application card limits educator visibility in that experience, not institutional compliance access; https://learn.microsoft.com/purview/ai-m365-copilot documents organisational discovery of Copilot interactions. | Source: https://learn.microsoft.com/purview/ai-m365-copilot
-- [unsupported, major] Why it matters / behaviour: Once a school has configured teenagers' age groups, every educator can point a class at Study and Learn from an assignment. | Found: Searched: "Study and Learn" assigning assignments "license" "default"; "Study and Learn" "Student AI Guidelines". Opened Manage Microsoft 365 for Education AI Features, learner setup and agent overview; none says student age setup makes the assign option available to every educator. | Fix: Replace the sentence beginning 'For schools that have already set age groups' with 'The roadmap says educators can assign Study and Learn; plan for questions from parents and staff as schools adopt it'.
-- [unsupported, major] Risk assessment: Data exposure / behaviour: Anything an educator attaches can be summarised back to the student. | Found: Searched: "Study and Learn" assignment grading "files"; "Study and Learn". Opened application card and Study and Learn Agent overview. Sources describe supported grounding sources, processing limitations and protected files, not summarisation of every attachment. | Fix: Replace 'Anything an educator attaches can be summarised back to the student, so material meant only for staff should not go into a student assignment' with 'Keep material meant only for staff out of student assignments'. Keep the preceding roadmap-grounding sentence.
+- [unsupported, major] Risk assessment: Autonomy & actions / behaviour: Study and Learn does not mark the assignment. | Found: Searched: Study Learn agent grading proctoring marking assessment; "Study and Learn". Read application card sections 3, 4 and 7: they state intended-use limits, not an assurance that the agent cannot or never does mark work. | Fix: Remove 'It does not mark the assignment.' The preceding sentence already gives the supported qualification that Study and Learn is not designed for grading, proctoring or assessment.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Governance controls: general agent blocking / admin-path: Microsoft 365 admin center > Agents > All agents is where an admin can block an agent for the organisation. | Found: Select Agents > All agents. In the All agents page, select an agent from the list of agents. In the agent details pane that opens, immediately under the agent's name, select Block or Unblock. | Fix: Extend the prose path to 'Microsoft 365 admin center > Agents > All agents > agent > Block'. The existing path stops on the correct list page but omits the control. | Source: https://learn.microsoft.com/microsoft-agent-365/admin/agent-actions
+- [supported, minor] controls[2].ui; Governance controls table / admin-path: An individual age group is at Microsoft Entra admin center > Users > user > Properties > Parental Controls > Age group. | Found: Select Users and search for the user. ... Select the Properties tab. ... Find the Parental Controls section and select the edit icon. ... Adjust the Age group value from the dropdown menu, as needed. | Fix: Include the unlabelled edit-icon step: Microsoft Entra admin center > Users > user > Properties > Parental Controls > edit icon > Age group, in controls[2].ui.path and the rendered table. | Source: https://learn.microsoft.com/microsoft-365/education/guide/2-baseline/setup/baseline-setup-set-student-age-group
 -->

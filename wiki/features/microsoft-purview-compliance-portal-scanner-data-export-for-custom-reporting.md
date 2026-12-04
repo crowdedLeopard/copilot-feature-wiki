@@ -65,7 +65,7 @@ sources:
     url: "https://learn.microsoft.com/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-365-security-compliance-licensing-guidance"
     kind: "learn"
 videos: []
-related: ["sensitivity-labels","microsoft-purview-information-protection-auto-labeling-per-policy-coverage-report","microsoft-purview-auto-labeling-scalability-policy-management-and-reporting-enhancements"]
+related: ["sensitivity-labels"]
 controls:
   - governs: "Whether a content scan job enforces labelling policy on scanned files"
     scope: "other"
@@ -99,7 +99,7 @@ controls:
     note: "Preview; off by default. Enables reporting for the cluster on the next scan cycle. Set CustomReporting to $false to stop new writes; existing reporting data is retained."
 confidence: "high"
 created: "2026-11-20"
-updated: "2026-11-20"
+updated: "2026-12-04"
 roadmapModified: "2026-10-29T23:01:00"
 changes:
   - date: "2026-11-20"
@@ -118,19 +118,23 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 71 statements confirmed"
   - date: "2026-12-04"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 0 of 71 statements contradicted, 1 unconfirmed; taken offline until corrected"
-version: 3
+  - date: "2026-12-04"
+    note: "Corrected after the independent check: the SQL Server requirement now states Microsoft's support-lifecycle rule (mainstream or extended support, or active ESUs) instead of a SQL Server 2016 minimum."
+  - date: "2026-12-04"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 70 statements not yet confirmed"
+version: 4
 verification:
-  status: "held"
+  status: "verified-with-gaps"
   date: "2026-12-04"
-  version: 3
+  version: 4
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 71
-  confirmed: 70
-  unconfirmed: 1
-  contradicted: 0
-  attempts: 1
-  hash: "b5850794611c3c3acf764597ad6a0519"
+  claims: 70
+  confirmed: 69
+  unconfirmed: 0
+  contradicted: 1
+  attempts: 0
+  hash: "00fd09a93b7e9fd7de4be361147aac6a"
 ---
 
 ## What's changing
@@ -175,7 +179,7 @@ Custom Reporting is off by default and starts populating reporting data on the n
 
 **Meter.** No meter, price or charge for the export is documented at the time of writing.
 
-**Indirect costs.** The scanner needs a Windows Server computer and an SQL Server instance (SQL Server 2016 is the minimum version for the editions listed; SQL Server Express is recommended for test environments only). The prerequisites page gives the example that scanning 1 million files with an average file name length of 250 bytes needs 2 GB of disk space for the configuration database. Plan administrator time for SQL access and role design.
+**Indirect costs.** The scanner needs a Windows Server computer and an SQL Server instance (the SQL Server version must be in mainstream or extended support, or have active Extended Security Updates (ESUs) coverage; SQL Server Express is recommended for test environments only). The prerequisites page gives the example that scanning 1 million files with an average file name length of 250 bytes needs 2 GB of disk space for the configuration database. Plan administrator time for SQL access and role design.
 
 ## Scope
 
@@ -229,8 +233,8 @@ cost: Low. Microsoft has published no licence or meter specific to the export; t
 impact: Low. Administrators and reporting teams that run the information protection scanner would notice it; the roadmap item names no effect on end users.
 -->
 
-<!-- verifier-findings (2026-12-04, held; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-04, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, blocker] Cost and licensing: Indirect costs / availability: SQL Server 2016 is the minimum version for the listed scanner database editions. | Found: Searched: "information protection scanner" "SQL Server 2016" minimum. Read deploy-scanner-prereqs SQL server requirements and matching Learn search excerpts; they specify lifecycle support or active ESUs, not a fixed SQL Server 2016 minimum. | Fix: Replace 'SQL Server 2016 is the minimum version for the editions listed' with 'the SQL Server version must be in mainstream or extended support, or have active Extended Security Updates (ESUs) coverage', as stated at https://learn.microsoft.com/purview/deploy-scanner-prereqs#sql-server-requirements.
+These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
+- [contradicted, minor] Governance guidance: Before rollout, first bullet / consistency: The checklist inventories administrator role membership without a corresponding controls-table row. | Found: Confirm which administrators hold Compliance Administrator, Compliance Data Administrator, Security Administrator or Organization Management ... Controls table: policy enforcement; scan timing; Custom Reporting switch. | Fix: Remove the first Before rollout checklist bullet beginning 'Confirm which administrators hold': role-membership inventory has no controls-table row. Keep the verified role requirements in Scope and the existing control note.
 -->

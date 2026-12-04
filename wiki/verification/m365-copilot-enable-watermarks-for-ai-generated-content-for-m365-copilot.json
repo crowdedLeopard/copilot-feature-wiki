@@ -2,62 +2,44 @@
   "slug": "m365-copilot-enable-watermarks-for-ai-generated-content-for-m365-copilot",
   "roadmapId": 547831,
   "title": "Microsoft 365 Copilot: watermarks on AI-generated video, audio and images",
-  "status": "held",
+  "status": "verified-with-gaps",
   "date": "2026-12-04",
-  "version": 1,
+  "version": 2,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
-  "attempts": 1,
+  "attempts": 0,
   "standard": "8d9ea11d6387",
   "writerStandard": "09a7e0bf2292",
-  "verifierVerdict": "hold",
+  "verifierVerdict": "pass",
   "notes": [],
-  "hold": {
-    "reason": "failed",
-    "since": "2026-12-04",
-    "reasons": [
-      "1 blocking finding (claim 61)",
-      "4 major findings"
-    ]
-  },
+  "hold": null,
   "counts": {
     "claims": 64,
-    "confirmed": 58,
-    "unconfirmed": 4,
-    "contradicted": 2,
-    "blocker": 1,
-    "major": 4,
-    "minor": 5
+    "confirmed": 64,
+    "unconfirmed": 0,
+    "contradicted": 0,
+    "blocker": 0,
+    "major": 0,
+    "minor": 2
   },
-  "summary": "Hold: Microsoft documents a preview, tenant-level API for the Designer image-generation setting, so the blanket statement that no Cloud Policy setting API is documented is incorrect. The page also overstates what Microsoft establishes about watermark removal and data access; its roadmap facts and core watermark policy behaviour are supported.",
+  "summary": "The briefing's default, licensing context, watermark behaviour and automation limitations are supported by Microsoft documentation. The automatic path warnings are resolved by the cited Cloud Policy overview; the two paths would benefit from spelling out the policy-creation route.",
   "claims": [
     {
       "n": 1,
-      "where": "front matter: title, products; What's changing",
+      "where": "front matter: status; What's changing",
       "type": "record",
-      "claim": "Roadmap item 547831 concerns watermarks for AI-generated video, audio and images in Microsoft Clipchamp and Microsoft Copilot (Microsoft 365).",
+      "claim": "The roadmap item is Launched.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"description\": \"Add watermarks for AI-generated video, audio, and image gen content.\", \"products\": [\"Microsoft Clipchamp\", \"Microsoft Copilot (Microsoft 365)\"]",
+      "quote": "\"status\": \"Launched\"",
       "severity": null,
       "fix": null
     },
     {
       "n": 2,
-      "where": "front matter: status; What's changing",
-      "type": "record",
-      "claim": "The roadmap status is Launched.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"status\": \"Launched\", \"statusKey\": \"launched\"",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 3,
       "where": "front matter: releasePhase; What's changing",
       "type": "record",
-      "claim": "The roadmap release phase is General Availability.",
+      "claim": "The release phase is General Availability.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"releasePhase\": [\"General Availability\"]",
@@ -65,7 +47,7 @@
       "fix": null
     },
     {
-      "n": 4,
+      "n": 3,
       "where": "front matter: targetDate; What's changing",
       "type": "record",
       "claim": "The roadmap target is February CY2026.",
@@ -76,18 +58,7 @@
       "fix": null
     },
     {
-      "n": 5,
-      "where": "front matter: previewDate",
-      "type": "record",
-      "claim": "The roadmap gives no preview date.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"previewDate\": null",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 6,
+      "n": 4,
       "where": "front matter: clouds; What's changing; Scope",
       "type": "record",
       "claim": "The roadmap lists Worldwide (Standard Multi-Tenant).",
@@ -98,7 +69,7 @@
       "fix": null
     },
     {
-      "n": 7,
+      "n": 5,
       "where": "front matter: platforms; What's changing; Scope",
       "type": "record",
       "claim": "The roadmap platforms are Android, Desktop, iOS, Mac and Web.",
@@ -109,10 +80,21 @@
       "fix": null
     },
     {
-      "n": 8,
+      "n": 6,
+      "where": "front matter: products",
+      "type": "record",
+      "claim": "The roadmap products are Microsoft Clipchamp and Microsoft Copilot (Microsoft 365).",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"products\": [\"Microsoft Clipchamp\", \"Microsoft Copilot (Microsoft 365)\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 7,
       "where": "front matter: roadmapModified",
       "type": "record",
-      "claim": "The roadmap was modified at 2026-04-28T22:45:03.",
+      "claim": "The roadmap modification timestamp is 2026-04-28T22:45:03.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"modified\": \"2026-04-28T22:45:03\"",
@@ -120,10 +102,21 @@
       "fix": null
     },
     {
+      "n": 8,
+      "where": "front matter: previewDate",
+      "type": "record",
+      "claim": "The roadmap supplies no preview date.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"previewDate\": null",
+      "severity": null,
+      "fix": null
+    },
+    {
       "n": 9,
-      "where": "summary; What's changing; Scope; controls[0].governs",
+      "where": "summary; What's changing; Risk assessment; Scope",
       "type": "behaviour",
-      "claim": "An administrator's policy can add visual watermarks to video generated or altered using AI in Microsoft 365.",
+      "claim": "An administrator policy adds visual or spoken watermarks to video and audio generated or altered using AI in Microsoft 365.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/manage/watermarks",
       "quote": "A policy setting controls your organization's ability to add a visual or audio watermark to video and audio content that your users generate or alter by using AI in Microsoft 365.",
@@ -132,20 +125,9 @@
     },
     {
       "n": 10,
-      "where": "summary; What's changing; Scope; controls[0].governs; rationale: impact",
-      "type": "behaviour",
-      "claim": "An administrator's policy can add spoken watermarks to audio generated or altered using AI in Microsoft 365.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/copilot/manage/watermarks",
-      "quote": "Visual or audio watermarks can be added to video and audio content that your users generate or alter by using AI in Microsoft 365.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 11,
-      "where": "What's changing; Why it matters; Governance guidance: After rollout",
-      "type": "behaviour",
-      "claim": "Microsoft gives a Clipchamp-generated video as an example of visual watermarking.",
+      "where": "What's changing; Why it matters; Governance guidance",
+      "type": "applicability",
+      "claim": "Microsoft gives Clipchamp-generated video as an example covered by the watermark.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/manage/watermarks",
       "quote": "A visual watermark is added to a video generated with Clipchamp.",
@@ -153,10 +135,10 @@
       "fix": null
     },
     {
-      "n": 12,
-      "where": "What's changing; Why it matters; Governance guidance: After rollout",
-      "type": "behaviour",
-      "claim": "Microsoft gives a Copilot audio overview generated from a Word document as an example of audio watermarking.",
+      "n": 11,
+      "where": "What's changing; Why it matters; Governance guidance",
+      "type": "applicability",
+      "claim": "Microsoft gives a Copilot audio overview generated from a Word document as an example covered by the watermark.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/manage/watermarks",
       "quote": "An audio watermark is added to an audio overview generated by Copilot from a Word document.",
@@ -164,10 +146,10 @@
       "fix": null
     },
     {
-      "n": 13,
-      "where": "front matter: defaultState; summary; What's changing; Why it matters; rationales: risk, impact",
+      "n": 12,
+      "where": "front matter: defaultState; summary; What's changing; Why it matters; rationales",
       "type": "default",
-      "claim": "The video and audio watermark control is admin-opt-in: watermarks are not added until an administrator enables the policy.",
+      "claim": "The video and audio watermark policy is admin-opt-in, adding no watermark until enabled.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/manage/watermarks",
       "quote": "You need to enable a policy setting for watermarks to be added to video and audio content.",
@@ -175,24 +157,35 @@
       "fix": null
     },
     {
-      "n": 14,
-      "where": "controls[0].note; What's changing; Governance guidance: At rollout; Governance controls table",
+      "n": 13,
+      "where": "controls[0].note; What's changing; Governance guidance",
       "type": "behaviour",
-      "claim": "Enabled adds video and audio watermarks; Disabled or Not configured does not.",
+      "claim": "Setting Include a watermark when content from Microsoft 365 is generated or altered by AI to Enabled adds watermarks.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/manage/watermarks",
-      "quote": "If you want to add a watermark to video and audio content, you need to set this policy to Enabled. If you set this policy to Disabled or Not configured, a visual or audio watermark isn't added.",
+      "quote": "If you want to add a watermark to video and audio content, you need to set this policy to Enabled.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 14,
+      "where": "controls[0].note; What's changing",
+      "type": "behaviour",
+      "claim": "Setting the watermark policy to Disabled adds no visual or audio watermark.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/manage/watermarks",
+      "quote": "If you set this policy to Disabled or Not configured, a visual or audio watermark isn't added.",
       "severity": null,
       "fix": null
     },
     {
       "n": 15,
-      "where": "What's changing; Governance controls: prose",
-      "type": "applicability",
-      "claim": "The Include a watermark when content from Microsoft 365 is generated or altered by AI policy is available only in Cloud Policy.",
+      "where": "controls[0].note; What's changing",
+      "type": "behaviour",
+      "claim": "Leaving the watermark policy Not configured adds no visual or audio watermark.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/manage/watermarks",
-      "quote": "you need to use the \"Include a watermark when content from Microsoft 365 is generated or altered by AI\" policy. This policy is available only in Cloud Policy service for Microsoft 365.",
+      "quote": "If you set this policy to Disabled or Not configured, a visual or audio watermark isn't added.",
       "severity": null,
       "fix": null
     },
@@ -211,12 +204,12 @@
       "n": 17,
       "where": "What's changing",
       "type": "behaviour",
-      "claim": "The video watermark usually consists of the words AI-Generated.",
-      "status": "unsupported",
-      "source": null,
-      "quote": "Searched: Microsoft 365 AI watermark cannot remove reads data watermark authors; watermark remove Clipchamp AI. Opened learn.microsoft.com/copilot/manage/watermarks and read the July 01 release notes excerpt; the screenshot shows AI-Generated, but neither establishes its frequency.",
-      "severity": "major",
-      "fix": "Replace 'usually as the words \"AI-Generated\"' with 'shown in Microsoft's example as the words \"AI-Generated\"'. The example is at https://learn.microsoft.com/copilot/manage/watermarks."
+      "claim": "Microsoft's video example shows the words AI-Generated.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/manage/watermarks",
+      "quote": "In the bottom right corner is a watermark that is the word AI-Generated.",
+      "severity": null,
+      "fix": null
     },
     {
       "n": 18,
@@ -244,7 +237,7 @@
       "n": 20,
       "where": "What's changing",
       "type": "behaviour",
-      "claim": "The audio watermark is heard at the beginning or end of the audio.",
+      "claim": "The spoken watermark occurs at the beginning or end of the audio.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/manage/watermarks",
       "quote": "The watermark will be heard at either the beginning or at the end of the audio content.",
@@ -253,7 +246,7 @@
     },
     {
       "n": 21,
-      "where": "What's changing; Risk assessment: Change & support; Scope",
+      "where": "What's changing; Why it matters; Risk assessment; Scope",
       "type": "behaviour",
       "claim": "Watermark placement cannot be customised.",
       "status": "supported",
@@ -264,7 +257,7 @@
     },
     {
       "n": 22,
-      "where": "What's changing; Why it matters; Risk assessment: Change & support; Scope",
+      "where": "What's changing; Why it matters; Risk assessment; Scope",
       "type": "behaviour",
       "claim": "Watermark wording cannot be customised.",
       "status": "supported",
@@ -275,9 +268,9 @@
     },
     {
       "n": 23,
-      "where": "What's changing; Scope; Governance controls: prose",
+      "where": "What's changing; Scope; Governance controls",
       "type": "applicability",
-      "claim": "The video and audio watermark policy does not apply to images.",
+      "claim": "The administrator watermark policy does not apply to images.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/manage/watermarks",
       "quote": "The \"Include a watermark when content from Microsoft 365 is generated or altered by AI\" policy doesn't apply to images.",
@@ -286,9 +279,9 @@
     },
     {
       "n": 24,
-      "where": "summary; What's changing; controls[2].note; Governance guidance; Open questions",
+      "where": "summary; controls[2].note; What's changing; Open questions",
       "type": "admin-path",
-      "claim": "Image watermarks are a per-user choice in My Account > Data and Privacy > Data options.",
+      "claim": "Microsoft documents image watermarks as a user choice in My Account under Data and Privacy and Data options.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/manage/watermarks",
       "quote": "your users will be able to turn on watermarks for images by going to My Account > Data and Privacy > Data options > Watermarks for AI-generated content at https://myaccount.microsoft.com.",
@@ -297,42 +290,20 @@
     },
     {
       "n": 25,
-      "where": "What's changing",
+      "where": "What's changing; Scope",
       "type": "behaviour",
-      "claim": "When users enable image watermarks, new images they generate using AI in Microsoft 365 receive a visual watermark.",
+      "claim": "After a user enables image watermarks, new or altered AI images, including Designer and Word or PowerPoint image generation, receive a visual watermark.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/manage/watermarks",
-      "quote": "If your users decide to turn on watermarks for images, any new image they generate or existing images they alter by using AI in Microsoft 365 will have a visual watermark added.",
+      "quote": "any new image they generate or existing images they alter by using AI in Microsoft 365 will have a visual watermark added. For example, when they use Microsoft Designer or the image generation capabilities in Word or PowerPoint.",
       "severity": null,
       "fix": null
     },
     {
       "n": 26,
-      "where": "What's changing",
+      "where": "What's changing; Risk assessment",
       "type": "behaviour",
-      "claim": "When users enable image watermarks, existing images they alter using AI in Microsoft 365 receive a visual watermark.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/copilot/manage/watermarks",
-      "quote": "any new image they generate or existing images they alter by using AI in Microsoft 365 will have a visual watermark added.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 27,
-      "where": "What's changing",
-      "type": "applicability",
-      "claim": "Microsoft's image-watermark examples include Designer and image generation in Word and PowerPoint.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/copilot/manage/watermarks",
-      "quote": "For example, when they use Microsoft Designer or the image generation capabilities in Word or PowerPoint.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 28,
-      "where": "What's changing; Risk assessment: Data exposure",
-      "type": "behaviour",
-      "claim": "Provenance metadata is added to AI-generated or altered images even when image watermarks are off.",
+      "claim": "AI-generated or altered images receive provenance metadata even when image watermarks are off.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/manage/watermarks",
       "quote": "Even if your users don't turn on watermarks for images, additional information is added to the metadata of images that your users generate or alter by using AI in Microsoft 365.",
@@ -340,10 +311,10 @@
       "fix": null
     },
     {
-      "n": 29,
-      "where": "What's changing; Open questions",
+      "n": 27,
+      "where": "What's changing; Risk assessment",
       "type": "behaviour",
-      "claim": "Although the documentation describes metadata for all media, its current-availability note limits that information to images.",
+      "claim": "A qualifying note says provenance metadata is currently added only to images.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/manage/watermarks",
       "quote": "Currently, this additional information is added only to the metadata of images.",
@@ -351,10 +322,10 @@
       "fix": null
     },
     {
-      "n": 30,
+      "n": 28,
       "where": "What's changing; Open questions",
       "type": "date",
-      "claim": "Microsoft gives no specific time frame for adding the provenance information to video and audio.",
+      "claim": "Microsoft states no specific time frame for adding provenance metadata to video and audio.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/manage/watermarks",
       "quote": "We're working on getting the information added to video and audio content, but we don't have a specific time frame for when that will happen.",
@@ -362,65 +333,32 @@
       "fix": null
     },
     {
-      "n": 31,
-      "where": "What's changing; Risk assessment: Data exposure",
+      "n": 29,
+      "where": "What's changing; Risk assessment",
       "type": "behaviour",
-      "claim": "The metadata can identify the AI model used.",
+      "claim": "Examples of provenance metadata include the AI model, generating app and generation time.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/manage/watermarks",
-      "quote": "the additional information added to the metadata of the content might include which AI model was used",
+      "quote": "For example, the additional information added to the metadata of the content might include which AI model was used, which app generated the content, or when the content was generated.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 32,
-      "where": "What's changing; Risk assessment: Data exposure",
-      "type": "behaviour",
-      "claim": "The metadata can identify the application that generated the content.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/copilot/manage/watermarks",
-      "quote": "the additional information added to the metadata of the content might include which AI model was used, which app generated the content, or when the content was generated.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 33,
-      "where": "What's changing; Risk assessment: Data exposure",
-      "type": "behaviour",
-      "claim": "The metadata can identify when content was generated.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/copilot/manage/watermarks",
-      "quote": "the additional information added to the metadata of the content might include which AI model was used, which app generated the content, or when the content was generated.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 34,
-      "where": "What's changing",
-      "type": "behaviour",
-      "claim": "The image provenance information described here is based on the C2PA standard.",
-      "status": "unsupported",
-      "source": null,
-      "quote": "Searched: AI-generated images C2PA Microsoft 365. Opened learn.microsoft.com/copilot/manage/watermarks and /copilot/manage/content-provenance-ai-generated; the former links to C2PA for more information, while the latter's explicit C2PA implementation describes Office files, not these images.",
-      "severity": "major",
-      "fix": "Remove 'based on the C2PA standard,' from the parenthesis. Keep the documented model, app and generation-time examples."
-    },
-    {
-      "n": 35,
+      "n": 30,
       "where": "What's changing",
       "type": "date",
-      "claim": "The release notes list watermarking in updates released between June 17, 2026, and July 01, 2026.",
+      "claim": "The release notes list the watermark feature among updates released between June 17, 2026, and July 01, 2026.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/release-notes#july-01,-2026",
-      "quote": "Updates released between June 17, 2026, and July 01, 2026. ... Enable watermarks for AI-generated content for Microsoft 365 Copilot",
+      "quote": "Updates released between June 17, 2026, and July 01, 2026.\n### Microsoft 365 Copilot app\n1. **Enable watermarks for AI-generated content for Microsoft 365 Copilot**",
       "severity": null,
       "fix": null
     },
     {
-      "n": 36,
+      "n": 31,
       "where": "Why it matters",
       "type": "behaviour",
-      "claim": "Microsoft says organisations remain responsible under the Microsoft Enterprise AI Services Code of Conduct for not generating or sharing deceptive AI content.",
+      "claim": "Microsoft says customers are responsible for following its Enterprise AI Services Code of Conduct, including not sharing deceptive AI content.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/manage/watermarks",
       "quote": "Your organization is always responsible for following the Microsoft Enterprise AI Services Code of Conduct, including not generating or sharing deceptive AI content.",
@@ -428,63 +366,30 @@
       "fix": null
     },
     {
-      "n": 37,
-      "where": "Why it matters",
-      "type": "behaviour",
-      "claim": "Authors cannot remove the watermark from an AI video after the policy is enabled.",
-      "status": "unsupported",
-      "source": null,
-      "quote": "Searched: Microsoft 365 AI watermark cannot remove reads data watermark authors; watermark remove Clipchamp AI; Include a watermark customize remove. Opened learn.microsoft.com/copilot/manage/watermarks; it prohibits customising wording and placement, not removing a mark from content.",
-      "severity": "major",
-      "fix": "Replace 'once enabled, every AI video carries a mark that authors cannot remove or reword' with 'once enabled, AI-generated video carries a watermark whose placement and wording cannot be customised'."
-    },
-    {
-      "n": 38,
-      "where": "Risk assessment: Data exposure",
-      "type": "behaviour",
-      "claim": "The watermark reads no new data.",
-      "status": "unsupported",
-      "source": null,
-      "quote": "Searched: watermarks reads data Microsoft 365; Cloud Policy watermarks data collection. Opened learn.microsoft.com/copilot/manage/watermarks and /microsoft-365-apps/admin-center/overview-cloud-policy; neither describes watermark processing or states that it reads no new data.",
-      "severity": "major",
-      "fix": "Replace 'No change from the watermark itself: it adds a label and reads no new data.' with 'The watermark adds a visible or spoken disclosure to AI-generated or altered content.'"
-    },
-    {
-      "n": 39,
-      "where": "controls[0].note; Risk assessment: Security & identity; Scope; Governance guidance: Before rollout",
+      "n": 32,
+      "where": "Risk assessment; Scope",
       "type": "role",
-      "claim": "Office Apps Administrator is Microsoft's recommended role for managing Cloud Policy.",
+      "claim": "Office Apps Administrator, Security Administrator and Global Administrator can access and manage Cloud Policy.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365-apps/admin-center/overview-cloud-policy",
-      "quote": "Office Apps Administrator (Recommended) | This role can manage Office apps cloud services, including policy and settings management",
+      "quote": "You can use the following built-in Microsoft Entra roles for accessing and managing the feature: ... Office Apps Administrator (Recommended) ... Security Administrator ... Global Administrator",
       "severity": null,
       "fix": null
     },
     {
-      "n": 40,
-      "where": "Risk assessment: Security & identity; Scope",
+      "n": 33,
+      "where": "controls[0].note; Risk assessment; Scope; Governance guidance",
       "type": "role",
-      "claim": "Security Administrator can manage Cloud Policy.",
+      "claim": "Microsoft recommends Office Apps Administrator for Cloud Policy management.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365-apps/admin-center/overview-cloud-policy",
-      "quote": "You can use the following built-in Microsoft Entra roles for accessing and managing the feature: ... Security Administrator",
+      "quote": "Office Apps Administrator (Recommended)",
       "severity": null,
       "fix": null
     },
     {
-      "n": 41,
-      "where": "Risk assessment: Security & identity; Scope",
-      "type": "role",
-      "claim": "Global Administrator can manage Cloud Policy.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365-apps/admin-center/overview-cloud-policy",
-      "quote": "Global Administrator | This role can manage all aspects of Microsoft Entra ID and Microsoft services that use Microsoft Entra identities.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 42,
-      "where": "controls[0].note; Risk assessment: Change & support; Scope; Open questions",
+      "n": 34,
+      "where": "controls[0].note; Risk assessment; Scope; Open questions",
       "type": "availability",
       "claim": "The watermark policy is unavailable to GCC, GCC High and DoD customers.",
       "status": "supported",
@@ -494,10 +399,10 @@
       "fix": null
     },
     {
-      "n": 43,
-      "where": "front matter: licensing.model, licensing.notes; Cost and licensing",
+      "n": 35,
+      "where": "front matter: licensing.model",
       "type": "licensing",
-      "claim": "The watermark control uses Cloud Policy's existing entitlement, which supports most Microsoft 365 subscription plans that include Microsoft 365 Apps.",
+      "claim": "The watermark setting uses the included licensing model of Cloud Policy within supported Microsoft 365 Apps subscriptions.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365-apps/admin-center/overview-cloud-policy",
       "quote": "Cloud Policy supports most Microsoft 365 subscription plans that include Microsoft 365 Apps. Check your licensing documentation for specific requirements.",
@@ -505,76 +410,87 @@
       "fix": null
     },
     {
-      "n": 44,
+      "n": 36,
+      "where": "front matter: licensing.notes; Cost and licensing",
+      "type": "licensing",
+      "claim": "Cloud Policy supports most Microsoft 365 subscription plans that include Microsoft 365 Apps.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/admin-center/overview-cloud-policy",
+      "quote": "Cloud Policy supports most Microsoft 365 subscription plans that include Microsoft 365 Apps.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 37,
       "where": "front matter: licensing.notes; Cost and licensing",
       "type": "availability",
       "claim": "Cloud Policy does not support Microsoft 365 operated by 21Vianet.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365-apps/admin-center/overview-cloud-policy",
-      "quote": "The following plans are not supported: Microsoft 365 operated by 21Vianet",
+      "quote": "The following plans are not supported:\n- Microsoft 365 operated by 21Vianet",
       "severity": null,
       "fix": null
     },
     {
-      "n": 45,
+      "n": 38,
       "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
       "type": "absence",
       "claim": "The watermarks page names no separate watermark licence.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Microsoft 365 watermarks AI generated content licensing price meter licence. Opened learn.microsoft.com/copilot/manage/watermarks in full and the Cloud Policy licensing requirements; the watermarks page names no separate licence.",
+      "quote": "Searched: watermark Microsoft 365 licensing charge. Read the complete watermarks page and the Cloud Policy licensing requirements; the watermarks page specifies a policy but no separate licence.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 46,
-      "where": "front matter: licensing.notes; Cost and licensing: Meter; rationale: cost",
+      "n": 39,
+      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
       "type": "absence",
       "claim": "The watermarks page publishes no watermark meter or charge.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Microsoft 365 watermarks AI generated content licensing price meter licence. Opened learn.microsoft.com/copilot/manage/watermarks in full; it gives no price, meter or charge for watermarking.",
+      "quote": "Searched: watermark Microsoft 365 licensing charge. Read the complete watermarks page and Cloud Policy overview; neither publishes a watermark-specific meter or charge.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 47,
-      "where": "Cost and licensing: Licence",
+      "n": 40,
+      "where": "Cost and licensing",
       "type": "licensing",
-      "claim": "Clipchamp has its own licensing, separate from the watermark policy.",
+      "claim": "Clipchamp has its own licensing.",
       "status": "supported",
       "source": "https://learn.microsoft.com/office365/servicedescriptions/windows-365-service-description/microsoft-clipchamp-service-description",
-      "quote": "Clipchamp Standard is included for users subscribed to the following licenses: Microsoft 365 E3, Microsoft 365 E5 ... Both standard and premium are also available as stand-alone subscriptions.",
-      "severity": "minor",
-      "fix": "Add https://learn.microsoft.com/office365/servicedescriptions/windows-365-service-description/microsoft-clipchamp-service-description to sources for the statement that Clipchamp carries its own licensing."
+      "quote": "Clipchamp Standard is included for users subscribed to the following licenses: Microsoft 365 E3, Microsoft 365 E5, Microsoft 365 Business Premium, Microsoft 365 Business Standard",
+      "severity": null,
+      "fix": null
     },
     {
-      "n": 48,
-      "where": "Cost and licensing: Licence",
+      "n": 41,
+      "where": "Cost and licensing",
       "type": "licensing",
-      "claim": "The Copilot functionality used to create audio overviews carries its own product licensing.",
+      "claim": "The Copilot product providing audio overviews has its own licensing.",
       "status": "supported",
       "source": "https://learn.microsoft.com/office365/servicedescriptions/office-365-platform-service-description/microsoft-365-copilot",
       "quote": "Microsoft 365 Copilot is an add-on plan with specific licensing prerequisites.",
-      "severity": "minor",
-      "fix": "Cite https://learn.microsoft.com/office365/servicedescriptions/office-365-platform-service-description/microsoft-365-copilot for the general Copilot licensing statement; do not imply the watermark licence provides content-generation entitlement."
+      "severity": null,
+      "fix": null
     },
     {
-      "n": 49,
-      "where": "Cost and licensing: Licence",
+      "n": 42,
+      "where": "Cost and licensing",
       "type": "licensing",
-      "claim": "Designer-based image generation is subject to its own licensing conditions.",
+      "claim": "Designer-based image generation has licensing conditions of its own.",
       "status": "supported",
       "source": "https://learn.microsoft.com/plugins/image-generator",
-      "quote": "Image generator uses the existing Designer functionality ... The availability of the image generator capability depends on the user's license and tenant configuration.",
-      "severity": "minor",
-      "fix": "Add https://learn.microsoft.com/plugins/image-generator to sources for the general statement about Designer-based image generation having its own licensing conditions."
+      "quote": "The availability of the image generator capability depends on the user's license and tenant configuration.",
+      "severity": null,
+      "fix": null
     },
     {
-      "n": 50,
-      "where": "controls[0].scope; controls[1].scope; Scope; Governance guidance",
+      "n": 43,
+      "where": "Scope; Governance guidance",
       "type": "applicability",
-      "claim": "Cloud Policy configurations can target all users, specific Microsoft Entra groups or anonymous Office for the web users.",
+      "claim": "A Cloud Policy configuration can target all users.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365-apps/admin-center/overview-cloud-policy",
       "quote": "On the Choose the scope page, determine whether the policy configuration applies to all users, specific groups, or to users who anonymously access documents using Office for the web.",
@@ -582,41 +498,195 @@
       "fix": null
     },
     {
-      "n": 51,
-      "where": "Scope: Who it applies to",
-      "type": "licensing",
-      "claim": "Cloud Policy applies to user objects present in Microsoft Entra ID with a supported licence.",
+      "n": 44,
+      "where": "controls[0].scope; controls[1].scope; Scope; Governance guidance",
+      "type": "applicability",
+      "claim": "A Cloud Policy configuration can target specific Microsoft Entra groups.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365-apps/admin-center/overview-cloud-policy",
-      "quote": "Policies only apply to user objects. User objects must be present in Microsoft Entra ID and have a supported license assigned.",
+      "quote": "If the policy configuration applies to specific groups, you can now add multiple groups to a single policy configuration for more flexible targeting.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 45,
+      "where": "Scope",
+      "type": "applicability",
+      "claim": "Cloud Policy supports configurations for anonymous users accessing documents in Office for the web.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/admin-center/overview-cloud-policy",
+      "quote": "On the Choose the scope page, determine whether the policy configuration applies to all users, specific groups, or to users who anonymously access documents using Office for the web.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 46,
+      "where": "Scope",
+      "type": "applicability",
+      "claim": "Cloud Policy group targeting applies only to user objects.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/admin-center/overview-cloud-policy",
+      "quote": "Policies only apply to user objects.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 47,
+      "where": "Scope",
+      "type": "licensing",
+      "claim": "Targeted user objects need a supported licence.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/admin-center/overview-cloud-policy",
+      "quote": "User objects must be present in Microsoft Entra ID and have a supported license assigned.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 48,
+      "where": "controls[0].ui; Governance controls table",
+      "type": "admin-path",
+      "claim": "The watermark policy is reached in Microsoft 365 Apps admin center through Customization, Policy Management, a policy configuration, Choose the scope and Configure Settings.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/admin-center/overview-cloud-policy",
+      "quote": "Under Customization, select Policy Management. ... On the Policy configurations page, select Create. ... On the Choose the scope page ... On the Configure Settings page, select the policies",
+      "severity": "minor",
+      "fix": "Spell out the creation route in controls[0].ui.path and the rendered table: 'Customization > Policy Management > Policy configurations > Create > Choose the scope > Configure Settings > Include a watermark when content from Microsoft 365 is generated or altered by AI'. The Cloud Policy overview documents the navigation and the existing watermarks docs link documents the setting; both are already cited."
+    },
+    {
+      "n": 49,
+      "where": "controls[0].api; Governance controls",
+      "type": "absence",
+      "claim": "Microsoft Learn documents no API for the watermark policy at the time of writing.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: watermark AI Cloud Policy API PowerShell; \"watermark\" \"Cloud Policy\" \"API\". Opened watermarks, Cloud Policy overview, copilotPolicySetting and its Update reference; the supported settings exclude the watermark policy.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 50,
+      "where": "controls[1].ui; Governance controls table",
+      "type": "admin-path",
+      "claim": "The Designer Image Generation control is reached in Microsoft 365 Apps admin center through Customization, Policy Management, a policy configuration, Choose the scope and Configure Settings.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/admin-center/overview-cloud-policy",
+      "quote": "Under Customization, select Policy Management. ... On the Policy configurations page, select Create. ... On the Choose the scope page ... On the Configure Settings page, select the policies",
+      "severity": "minor",
+      "fix": "Spell out the creation route in controls[1].ui.path and the rendered table: 'Customization > Policy Management > Policy configurations > Create > Choose the scope > Configure Settings > Control access to Designer Image Generation'. The Cloud Policy overview documents the navigation and the existing watermarks docs link documents the setting; both are already cited."
+    },
+    {
+      "n": 51,
+      "where": "controls[1].note; Why it matters; Governance guidance; Governance controls",
+      "type": "behaviour",
+      "claim": "Enabled for Control access to Designer Image Generation blocks Designer image generation rather than adding labels.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/manage/watermarks",
+      "quote": "If you don't want your users to be able to generate images by using AI in Microsoft 365, you can set the \"Control access to Designer Image Generation\" policy to Enabled in Cloud Policy.",
       "severity": null,
       "fix": null
     },
     {
       "n": 52,
-      "where": "Governance guidance: At rollout",
-      "type": "behaviour",
-      "claim": "When group policy configurations conflict, the highest-priority configuration determines the applied setting.",
+      "where": "controls[1].note; Governance controls",
+      "type": "applicability",
+      "claim": "The Designer blocking policy covers Microsoft Designer and Designer-based capabilities in apps such as Word and PowerPoint.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365-apps/admin-center/overview-cloud-policy",
-      "quote": "If the user is a member of multiple Microsoft Entra groups with conflicting policy settings, priority is used to determine which policy setting is applied. The highest priority is applied, with \"0\" being the highest priority that you can assign.",
+      "source": "https://learn.microsoft.com/copilot/manage/watermarks",
+      "quote": "This policy affects Microsoft Designer and image generation capabilities in Microsoft 365 apps, such as Word and PowerPoint, that make use of Designer's capabilities.",
       "severity": null,
       "fix": null
     },
     {
       "n": 53,
-      "where": "Governance guidance: After rollout; Governance controls: prose",
-      "type": "behaviour",
-      "claim": "Cloud Policy configuration changes are recorded for Microsoft Purview auditing when auditing is enabled.",
+      "where": "controls[1].api; controls[1].note; Governance controls",
+      "type": "absence",
+      "claim": "No group-scoped API is documented for Designer Image Generation configurations.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365-apps/admin-center/overview-cloud-policy",
-      "quote": "When auditing is enabled, events such as the creation, deletion, modification of policy configurations, changes to configured policy settings, and adjustments to priority order are tracked.",
+      "source": null,
+      "quote": "Searched: \"Designer Image Generation\" \"group\" \"API\"; Control access to Designer Image Generation API. Read copilotPolicySetting and Update; tenant-level policies only, with group-scoped updates returning 422.",
       "severity": null,
       "fix": null
     },
     {
       "n": 54,
-      "where": "Governance controls: prose",
+      "where": "controls[1].note; Governance controls",
+      "type": "applicability",
+      "claim": "The documented Copilot policy API supports tenant-level policies only.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/resources/copilotpolicysetting",
+      "quote": "The API addresses settings individually by their identifier, and only tenant-level policies are supported. User-level and group-level policies aren't supported.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 55,
+      "where": "controls[1].note; Governance controls",
+      "type": "availability",
+      "claim": "The Copilot policy settings API is in preview.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/resources/copilotpolicysetting",
+      "quote": "This API is currently in preview.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 56,
+      "where": "Governance controls",
+      "type": "command",
+      "claim": "PATCH /beta/copilot/admin/policySettings/microsoft.copilot.imagegeneration updates the Designer Image Generation policy setting.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/copilotpolicysetting-update",
+      "quote": "PATCH https://graph.microsoft.com/beta/copilot/admin/policySettings/{id}\n... The friendly identifier of the Copilot setting. For the list of supported values, see Supported settings.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 57,
+      "where": "Governance controls",
+      "type": "command",
+      "claim": "The policy update request uses the value body property to set the setting.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/copilotpolicysetting-update",
+      "quote": "value | String | The new value to set for the setting. The format is setting-specific and might be a digit, URL, XML string, or JSON string. Required.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 58,
+      "where": "Governance controls",
+      "type": "availability",
+      "claim": "Production use of this beta API is not supported.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/copilotpolicysetting-update",
+      "quote": "APIs under the /beta version are subject to change. Use of these APIs in production applications is not supported.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 59,
+      "where": "controls[2].ui; controls[2].api; Why it matters; Governance controls; Open questions",
+      "type": "absence",
+      "claim": "Microsoft documents no organisation-wide admin UI or API enforcing AI-generated image watermarks.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: watermark AI Cloud Policy API PowerShell image watermark enforce tenant; \"watermarks\" \"images\" \"enforce\" \"Microsoft 365\". Read watermarks, Cloud Policy overview and Copilot policy API references; found user settings and Designer blocking only.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 60,
+      "where": "Governance controls",
+      "type": "availability",
+      "claim": "Microsoft says the video and audio watermark policy is available only through Cloud Policy.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/manage/watermarks",
+      "quote": "This policy is available only in Cloud Policy service for Microsoft 365.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 61,
+      "where": "Governance controls",
       "type": "behaviour",
       "claim": "Cloud Policy settings take precedence over Group Policy settings on Windows Server.",
       "status": "supported",
@@ -626,10 +696,21 @@
       "fix": null
     },
     {
-      "n": 55,
-      "where": "Open questions: Office app restart",
+      "n": 62,
+      "where": "Governance controls",
       "type": "behaviour",
-      "claim": "Cloud Policy generally applies settings when an Office app restarts, with some privacy settings excepted.",
+      "claim": "When auditing is enabled, changes to Cloud Policy configurations are tracked by Microsoft Purview auditing.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/admin-center/overview-cloud-policy",
+      "quote": "When auditing is enabled, events such as the creation, deletion, modification of policy configurations, changes to configured policy settings, and adjustments to priority order are tracked.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 63,
+      "where": "Open questions",
+      "type": "behaviour",
+      "claim": "Cloud Policy generally applies settings when Office apps restart, with some privacy settings excepted.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365-apps/admin-center/overview-cloud-policy",
       "quote": "Policies from Cloud Policy are applied only when the Office app is restarted. ... Some policies related to privacy controls will apply without restarting any Office apps.",
@@ -637,109 +718,21 @@
       "fix": null
     },
     {
-      "n": 56,
-      "where": "controls[0].ui; Governance controls table: watermark row",
+      "n": 64,
+      "where": "Risk assessment; Open questions",
       "type": "admin-path",
-      "claim": "The watermark setting is reached in the Microsoft 365 Apps admin center through Customization > Policy Management > policy configuration > Choose the scope > Configure Settings > Include a watermark when content from Microsoft 365 is generated or altered by AI.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365-apps/admin-center/overview-cloud-policy",
-      "quote": "Under Customization, select Policy Management. ... Open the configuration details of the policy configuration you want to change by selecting it. ... On the Choose the scope page ... On the Configure Settings page, select the policies",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 57,
-      "where": "controls[1].ui; Governance controls table: Designer row",
-      "type": "admin-path",
-      "claim": "The Designer setting is reached through Customization > Policy Management > policy configuration > Choose the scope > Configure Settings > Control access to Designer Image Generation in the Microsoft 365 Apps admin center.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/copilot/manage/watermarks",
-      "quote": "you can set the \"Control access to Designer Image Generation\" policy to Enabled in Cloud Policy.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 58,
-      "where": "controls[0].api; Governance controls table: watermark row",
-      "type": "absence",
-      "claim": "No documented API or PowerShell operation sets the video and audio watermark policy.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Cloud Policy watermark PowerShell API; Cloud Policy service Microsoft 365 policy configurations API PowerShell create update. Opened the watermark and Cloud Policy pages and copilotPolicySetting supported-settings reference; its supported identifiers do not include watermarking.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 59,
-      "where": "controls[1].api; Governance controls table: Designer row",
-      "type": "absence",
-      "claim": "No documented API sets a group-scoped Designer image-generation policy.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Control access to Designer Image Generation API PowerShell. Opened copilotPolicySetting and its Update reference under /microsoft-365/copilot/extensibility/api/admin-settings; they support the Designer setting but explicitly exclude group-level policies.",
-      "severity": "minor",
-      "fix": "Keep the group-scoped API side null, but add to this row's note: 'No group-scoped API is documented; a preview Graph API supports this setting only at tenant level.' Cite https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/resources/copilotpolicysetting."
-    },
-    {
-      "n": 60,
-      "where": "controls[2].ui and controls[2].api; Why it matters; Governance controls: prose; Open questions",
-      "type": "absence",
-      "claim": "No organisation-wide admin control enforcing AI-generated image watermarks is documented.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: watermarks images enforce Microsoft 365 admin. Opened learn.microsoft.com/copilot/manage/watermarks and copilotPolicySetting supported settings; the former documents user-controlled image watermarks and a generation block, and neither documents administrative image-watermark enforcement.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 61,
-      "where": "Governance controls: prose",
-      "type": "absence",
-      "claim": "Microsoft Learn documents no API or PowerShell for setting Cloud Policy configurations as of December 2026.",
-      "status": "contradicted",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/copilotpolicysetting-update",
-      "quote": "Update the value of a Copilot policy setting. The API resolves the correct underlying policy service and applies the update. ... PATCH https://graph.microsoft.com/beta/copilot/admin/policySettings/{id}",
-      "severity": "blocker",
-      "fix": "Replace the blanket absence sentence with: 'No API for the watermark policy or group-scoped Designer configurations was found at the time of writing (December 2026). Microsoft documents a preview, tenant-only Designer setting API: PATCH /beta/copilot/admin/policySettings/microsoft.copilot.imagegeneration; the request body sets value. The beta API is not supported for production use.' Cite https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/copilotpolicysetting-update and https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/resources/copilotpolicysetting."
-    },
-    {
-      "n": 62,
-      "where": "Governance guidance; Governance controls table",
-      "type": "consistency",
-      "claim": "The checklist names controls that have no corresponding controls-table row.",
-      "status": "contradicted",
-      "source": "page",
-      "quote": "Checklist: 'Check policy configuration priority'; 'Tell users how to turn on watermarks'; 'Review the Microsoft Purview audit log'. Table: video/audio watermark policy, Designer generation block, and absent tenant-wide image-watermark enforcement only.",
-      "severity": "minor",
-      "fix": "Remove the checklist bullet about checking policy configuration priority, remove 'Tell users how to turn on watermarks for AI-generated images in My Account if your labelling rule covers images, and' from the Designer bullet, and remove the checklist bullet about reviewing the Purview audit log. The existing explanatory prose may remain; do not add control rows."
-    },
-    {
-      "n": 63,
-      "where": "Risk assessment: Change & support; Open questions",
-      "type": "admin-path",
-      "claim": "The release notes give the alternative user image-watermark route Settings & Privacy > Privacy > Data options in My Account.",
+      "claim": "The release notes describe Settings & Privacy > Privacy > Data options for the image setting, unlike the watermarks page's My Account > Data and Privacy route.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/release-notes#july-01,-2026",
-      "quote": "your users will be able to turn on watermarks for images by going to Settings & Privacy > Privacy > Data options at `https://myaccount.microsoft.com`.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 64,
-      "where": "controls[1].note; Why it matters; Governance guidance: At rollout; Governance controls",
-      "type": "applicability",
-      "claim": "Enabling Control access to Designer Image Generation blocks image generation in Designer and Designer-based capabilities in Word and PowerPoint rather than watermarking their output.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/copilot/manage/watermarks",
-      "quote": "If you don't want your users to be able to generate images ... set the \"Control access to Designer Image Generation\" policy to Enabled ... This policy affects Microsoft Designer and image generation capabilities in Microsoft 365 apps, such as Word and PowerPoint",
+      "quote": "your users will be able to turn on watermarks for images by going to Settings & Privacy > Privacy > Data options at https://myaccount.microsoft.com.",
       "severity": null,
       "fix": null
     }
   ],
   "precheck": {
-    "at": "2026-12-04T09:44:53.167Z",
+    "at": "2026-12-04T14:10:10.335Z",
     "summary": {
-      "links": 4,
+      "links": 9,
       "unreachable": 0,
       "uiPaths": 2,
       "uiPathsWithMissingWords": 2,
@@ -760,6 +753,31 @@
       },
       {
         "url": "https://learn.microsoft.com/microsoft-365/copilot/release-notes",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/copilotpolicysetting-update",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/resources/copilotpolicysetting",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/office365/servicedescriptions/windows-365-service-description/microsoft-clipchamp-service-description",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/office365/servicedescriptions/office-365-platform-service-description/microsoft-365-copilot",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/plugins/image-generator",
         "ok": true,
         "status": 200
       },
@@ -817,5 +835,12 @@
     ],
     "roadmapDrift": []
   },
-  "history": []
+  "history": [
+    {
+      "date": "2026-12-04",
+      "status": "held",
+      "version": 1,
+      "model": "gpt-6.1-sol"
+    }
+  ]
 }

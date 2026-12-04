@@ -34,6 +34,9 @@ sources:
   - title: "Data, Privacy, and Security for Microsoft Copilot"
     url: "https://learn.microsoft.com/copilot/plan/microsoft-365-copilot-privacy"
     kind: "learn"
+  - title: "Data protection and auditing for Microsoft Copilot"
+    url: "https://learn.microsoft.com/copilot/plan/architecture-data-protection-auditing"
+    kind: "learn"
   - title: "Learn about retention for Copilot & AI apps"
     url: "https://learn.microsoft.com/purview/retention-policies-copilot"
     kind: "learn"
@@ -74,19 +77,23 @@ changes:
     note: "New briefing: infinite scroll in the Copilot Chat history list on the web, launched and listed in the June 16, 2026 release notes; no admin setting documented."
   - date: "2026-12-04"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 2 of 46 statements contradicted, 2 unconfirmed; taken offline until corrected"
-version: 1
+  - date: "2026-12-04"
+    note: "Corrected the hold condition for Copilot retention (another retention policy for the same location) and the storage and autonomy wording; removed the My Account checklist step."
+  - date: "2026-12-04"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 0 of 46 statements contradicted, 2 unconfirmed; taken offline until corrected"
+version: 2
 verification:
   status: "held"
   date: "2026-12-04"
-  version: 1
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
   claims: 46
-  confirmed: 42
+  confirmed: 44
   unconfirmed: 2
-  contradicted: 2
-  attempts: 1
-  hash: "4eba35e30a9921623768acd1384c3728"
+  contradicted: 0
+  attempts: 2
+  hash: "222ba58ade2b4f364b03dbcf4b24c5f5"
 ---
 
 ## What's changing
@@ -106,13 +113,13 @@ The one practical consequence is that older conversations are easier to reach. H
 ## Risk assessment
 
 **Data exposure**
-- No change: the list shows the user's own Copilot activity history, which Microsoft stores with the organisation's other Microsoft 365 content. Infinite scroll makes older entries quicker to reach but exposes nothing the user could not already open.
+- No change: the list shows the user's own Copilot activity history, which Microsoft 365 services store. Infinite scroll makes older entries quicker to reach but exposes nothing the user could not already open.
 
 **Security & identity**
 - No change: Microsoft describes no new sign-in, permission or identity behaviour for this feature.
 
 **Autonomy & actions**
-- No change: the feature loads list entries; it takes no action on the user's behalf.
+- Microsoft describes this feature as loading older chat conversations automatically as users scroll.
 
 **Change & support**
 - Users who used a click to load older chats will find it gone. Microsoft Learn documents no setting to restore the old behaviour at the time of writing (December 2026), so the helpdesk answer is that this is the product's current design.
@@ -139,7 +146,6 @@ The one practical consequence is that older conversations are easier to reach. H
 
 ### At rollout
 - Add one line to Copilot Chat adoption material saying older chats now load as users scroll in the history list on the web.
-- Point users who want older chats removed to the My Account portal, where Microsoft says users can delete their Copilot activity history.
 
 ### After rollout
 - Tell compliance staff that the history list is not the compliance record; Microsoft Purview's retention page directs them to verify retention and deletion with eDiscovery tools.
@@ -159,7 +165,7 @@ The one practical consequence is that older conversations are easier to reach. H
 
 Microsoft Learn documents no tenant or user setting for infinite scroll at the time of writing (December 2026): it is not among the Copilot settings in the Microsoft 365 admin center, nor among the setting identifiers the Microsoft Graph copilotPolicySetting API accepts.
 
-The retention row does not govern how the list loads. It governs how long Microsoft 365 Copilot prompts and responses are kept, and so how far back the history goes. Microsoft Purview says deletion is relayed to the Copilot app with possible delays, and that permanent deletion is suspended where another retention policy, Litigation Hold, delay hold or an eDiscovery hold applies to the mailbox. For the role needed to create retention policies, the Purview page links to the data lifecycle management permissions.
+The retention row does not govern how the list loads. It governs how long Microsoft 365 Copilot prompts and responses are kept, and so how far back the history goes. Microsoft Purview says deletion is relayed to the Copilot app with possible delays, and that permanent deletion is suspended where another retention policy for the same location, Litigation Hold, delay hold or an eDiscovery hold applies to the mailbox. For the role needed to create retention policies, the Purview page links to the data lifecycle management permissions.
 
 ## Open questions
 
@@ -168,7 +174,7 @@ The retention row does not govern how the list loads. It governs how long Micros
 - Does the history list show a sign when older conversations have been removed by a retention policy? Watch the Purview retention documentation for Copilot.
 
 <!-- rationale
-risk: Low. The change only alters how the history list loads the user's own past chats; it reads no new data and grants no new access.
+risk: Low. The change only alters how the history list loads the user's own past chats; Microsoft describes the change as automatically loading older conversations while users scroll.
 cost: Low. Microsoft publishes no licence or meter for this change; Copilot Chat itself is included with eligible Microsoft 365 licences, so the only cost is a line in user communications.
 impact: High. It changes default behaviour for every Copilot Chat user on the web: older chats appear as they scroll, with no click to load them, although the effect on each user is small.
 -->
@@ -176,12 +182,8 @@ impact: High. It changes default behaviour for every Copilot Chat user on the we
 <!-- verifier-findings (2026-12-04, held; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, major] Risk assessment: Autonomy & actions / behaviour: The feature takes no action on the user's behalf. | Found: Searched: '"infinite scroll" "Copilot" permissions data actions'; read the feature release note and privacy page. The entry documents history loading, but does not state the broader guarantee that no action is taken on the user's behalf. | Fix: Replace 'No change: the feature loads list entries; it takes no action on the user's behalf' with 'Microsoft describes this feature as loading older chat conversations automatically as users scroll'.
-- [contradicted, blocker] Governance controls / behaviour: Permanent deletion is suspended whenever another retention policy, Litigation Hold, delay hold or eDiscovery hold applies to the mailbox. | Found: permanent deletion from the SubstrateHolds folder is always suspended if the mailbox is affected by another retention policy for the same location, Litigation Hold, delay hold, or if an eDiscovery hold is applied to the mailbox for legal or investigative reasons. | Fix: In the Governance controls paragraph, replace 'another retention policy, Litigation Hold, delay hold or an eDiscovery hold' with 'another retention policy for the same location, Litigation Hold, delay hold or an eDiscovery hold'. A retention policy for a different location is not the suspension condition Microsoft documents. | Source: https://learn.microsoft.com/purview/retention-policies-copilot
+- [unsupported, blocker] summary; Why it matters; Governance guidance: Before rollout / absence: There is no setting to change or prepare for infinite scroll. | Found: Searched: Copilot "infinite scroll" "settings"; "Copilot" "infinite scroll" "Graph". Read configure-copilot-admin-center, copilotPolicySetting and release-notes. These establish no documented switch, not that no switch exists. | Fix: In the summary replace 'there is no setting to change' with 'no setting is documented'. In Why it matters replace 'with no governance surface of its own' with 'with no feature-specific governance setting documented'. In Before rollout replace 'there is no setting to prepare' with 'no feature-specific setting is documented to prepare'.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Risk assessment: Data exposure / behaviour: Microsoft stores Copilot interaction history with the organisation's Microsoft 365 content. | Found: Microsoft 365 services store Copilot interaction data. You can audit, discover, and retain this data by using Microsoft Purview. | Fix: Replace 'which Microsoft stores with the organisation's other Microsoft 365 content' with 'which Microsoft 365 services store', and cite https://learn.microsoft.com/copilot/plan/architecture-data-protection-auditing. The cited privacy page describes alignment of contractual commitments, not physical co-location. | Source: https://learn.microsoft.com/copilot/plan/architecture-data-protection-auditing
-- [unsupported, minor] rationale: risk / behaviour: Infinite scroll reads no new data. | Found: Searched: '"infinite scroll" "Copilot" permissions data actions' and '"infinite scroll" "Copilot" "access"'; read the release-note entry and privacy page. They describe browsing existing sessions but do not state a guarantee about additional data reads. | Fix: Replace 'it reads no new data and grants no new access' with 'Microsoft describes the change as automatically loading older conversations while users scroll'.
-- [supported, minor] controls[1].ui; Governance controls table / admin-path: The printed Purview route reaches the static Microsoft Copilot experiences retention configuration. | Found: For the Assign admin units page, keep the default of Full directory. Currently, admin units aren't supported for this policy. | Fix: The printed steps occur in order, but omit pass-through wizard pages. Use 'Solutions > Data Lifecycle Management > Policies > Retention policies > New retention policy > Assign admin units > Full directory > Choose the type of retention policy to create > Static > Choose locations to apply the policy > Microsoft Copilot experiences > Decide if you want to retain content, delete it, or both'. | Source: https://learn.microsoft.com/purview/create-retention-policies
-- [supported, minor] controls[1].api; Governance controls table / command: The configuration guide documents Set-AppRetentionCompliancePolicy -Identity "<policy name>" -Applications "User:M365Copilot". | Found: To add Microsoft 365 Copilot interactions to an existing retention policy for newer locations, such as Teams private channel messages and Viva Engage: Set-AppRetentionCompliancePolicy -Identity “<policy name>” -Applications "User:M365Copilot" | Fix: Add to the row note: 'The configuration guide shows User:M365Copilot alone, but the cmdlet reference marks Microsoft Copilot experiences as preview and requires the combined value User:M365Copilot,CopilotForSecurity,CopilotinFabricPowerBI,CopilotStudio,CopilotinBusinessApplicationplatformsSales,SQLCopilot. These Microsoft pages disagree.' Cite https://learn.microsoft.com/powershell/module/exchangepowershell/set-appretentioncompliancepolicy in sources. Do not silently substitute one page's requirements for the other. | Source: https://learn.microsoft.com/purview/create-retention-policies
-- [contradicted, minor] Governance guidance: At rollout; controls / consistency: Every control named in the governance checklist is represented in the controls table. | Found: At rollout: 'Point users who want older chats removed to the My Account portal'. The controls table lists only the infinite-scroll switch and tenant retention policy. | Fix: The At rollout step names user deletion of Copilot activity history in My Account, which has no control row. This is a checklist/table coverage gap; do not add a new row as part of this correction.
+- [supported, minor] controls[1].api; controls[1].note; Governance controls table / command: Set-AppRetentionCompliancePolicy -Identity "<policy name>" -Applications "User:M365Copilot" adds Copilot interactions to an existing policy for newer locations, using that policy's retention settings. | Found: To add Microsoft 365 Copilot interactions to an existing retention policy for newer locations, such as Teams private channel messages and Viva Engage: Set-AppRetentionCompliancePolicy -Identity “<policy name>” -Applications "User:M365Copilot" | Fix: Keep the call as supported by its cited configuration guide, but append to the row note: 'Microsoft documentation differs: the cmdlet reference marks Microsoft Copilot experiences as Preview and requires all application values together, rather than only User:M365Copilot.' Cite https://learn.microsoft.com/powershell/module/exchangepowershell/set-appretentioncompliancepolicy#-applications, which requires "User:M365Copilot,CopilotForSecurity,CopilotinFabricPowerBI,CopilotStudio,CopilotinBusinessApplicationplatformsSales,SQLCopilot". | Source: https://learn.microsoft.com/purview/create-retention-policies
+- [unsupported, minor] rationale: impact / availability: The change affects every Copilot Chat user on the web. | Found: Searched: "Copilot" "infinite scroll" "all users"; "Copilot" "infinite scroll" "without" license. Read release-notes, copilot-overview and licensing search results; none confirms every web user's entitlement across licences. | Fix: Replace the impact rationale with: 'High. It changes default chat-history behaviour in Copilot Chat on the web: older chats appear as users scroll, with no click to load them, although the effect on each user is small.' Retain the existing open question about users without a Microsoft 365 Copilot licence.
 -->

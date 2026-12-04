@@ -2,33 +2,50 @@
   "slug": "dynamics-365-sales-an-agentic-home-for-all-sales-ai",
   "roadmapId": 579978,
   "title": "Dynamics 365 Sales: Sales agent as the agentic home for sellers",
-  "status": "verified-with-gaps",
-  "date": "2026-11-26",
+  "status": "held",
+  "date": "2026-12-04",
   "version": 3,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
-  "attempts": 0,
+  "attempts": 1,
   "standard": "8d9ea11d6387",
   "writerStandard": "09a7e0bf2292",
-  "verifierVerdict": "pass",
+  "verifierVerdict": "hold",
   "notes": [],
-  "hold": null,
-  "counts": {
-    "claims": 63,
-    "confirmed": 63,
-    "unconfirmed": 0,
-    "contradicted": 0,
-    "blocker": 0,
-    "major": 0,
-    "minor": 2
+  "hold": {
+    "reason": "failed",
+    "since": "2026-12-04",
+    "reasons": [
+      "3 blocking findings (claims 19, 22, 62)"
+    ]
   },
-  "summary": "The briefing distinguishes the planned home from the existing Sales agent experience and accurately reports the roadmap targets, licensing and access requirements. The cited Learn pages opened successfully; two paths should be extended to reach the final setting.",
+  "counts": {
+    "claims": 62,
+    "confirmed": 59,
+    "unconfirmed": 0,
+    "contradicted": 3,
+    "blocker": 3,
+    "major": 0,
+    "minor": 1
+  },
+  "summary": "Hold: the cited Learn pages now document Sales agent Home, its configuration requirements and available actions. They no longer say meeting preparation is inaccessible in Dynamics 365; the briefing must distinguish the documented Home tab from the roadmap's still-planned change to the Dynamics 365 opening experience.",
   "claims": [
     {
       "n": 1,
-      "where": "title; summary; What's changing",
+      "where": "front matter: roadmapId; title; What's changing",
       "type": "record",
-      "claim": "Microsoft plans a Sales agent home that sellers can land in when opening Dynamics 365 Sales instead of a dashboard.",
+      "claim": "Roadmap item 579978 concerns an agentic home for sales AI in Dynamics 365 Sales.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"id\": 579978, \"title\": \"Dynamics 365 Sales: An agentic home for all sales AI\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 2,
+      "where": "summary; What's changing; Why it matters",
+      "type": "record",
+      "claim": "Microsoft plans to let sellers land in Sales agent instead of a traditional dashboard when opening Dynamics 365 Sales.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "When sellers open Dynamics 365 Sales, they can land in Sales agent: an agentic home for all sales AI instead of a traditional dashboard.",
@@ -36,7 +53,7 @@
       "fix": null
     },
     {
-      "n": 2,
+      "n": 3,
       "where": "What's changing",
       "type": "record",
       "claim": "The planned home brings agent recommendations and customer-engagement preparation together through structured workflows.",
@@ -47,10 +64,10 @@
       "fix": null
     },
     {
-      "n": 3,
-      "where": "What's changing; Risk assessment: Autonomy & actions",
+      "n": 4,
+      "where": "What's changing; rationale: risk",
       "type": "record",
-      "claim": "Sellers can review prioritised recommendations and next steps from their agents in the planned home.",
+      "claim": "The planned home lets sellers review prioritized recommendations from their agents.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "From this home, sellers can review prioritized recommendations and next steps from their agents",
@@ -58,10 +75,21 @@
       "fix": null
     },
     {
-      "n": 4,
+      "n": 5,
+      "where": "What's changing; Risk assessment / Autonomy & actions",
+      "type": "record",
+      "claim": "The roadmap includes reviewing next steps from agents.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "sellers can review prioritized recommendations and next steps from their agents",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 6,
       "where": "What's changing; rationale: risk",
       "type": "record",
-      "claim": "The roadmap plans preparation for upcoming customer meetings.",
+      "claim": "The roadmap includes preparation for upcoming customer meetings.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "prepare for upcoming customer meetings",
@@ -69,21 +97,21 @@
       "fix": null
     },
     {
-      "n": 5,
+      "n": 7,
       "where": "What's changing",
       "type": "record",
-      "claim": "Sellers can review past meetings from the planned home when the required meeting information is available.",
+      "claim": "The roadmap includes reviewing past meetings when the required meeting information is available.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "review past meetings when the required meeting information is available.",
+      "quote": "review past meetings when the required meeting information is available",
       "severity": null,
       "fix": null
     },
     {
-      "n": 6,
-      "where": "Risk assessment: Autonomy & actions",
+      "n": 8,
+      "where": "Risk assessment / Autonomy & actions",
       "type": "record",
-      "claim": "The roadmap describes moving from an insight to the next action in the selling workflow.",
+      "claim": "The roadmap describes moving from insight to the next action in the selling workflow.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "Sellers can understand the context behind their work and move from an insight to the next action in their selling workflow.",
@@ -91,7 +119,7 @@
       "fix": null
     },
     {
-      "n": 7,
+      "n": 9,
       "where": "front matter: status; What's changing",
       "type": "record",
       "claim": "The roadmap status is In development.",
@@ -102,21 +130,10 @@
       "fix": null
     },
     {
-      "n": 8,
-      "where": "front matter: targetDate; What's changing",
+      "n": 10,
+      "where": "front matter: previewDate; What's changing; Governance guidance / Before rollout",
       "type": "record",
-      "claim": "General availability is targeted for January CY2027, not committed.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"targetDate\": \"January CY2027\", \"status\": \"In development\"",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 9,
-      "where": "front matter: previewDate; What's changing; Governance guidance",
-      "type": "record",
-      "claim": "Preview is targeted for December CY2026.",
+      "claim": "The roadmap preview target is December CY2026.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"previewDate\": \"December CY2026\"",
@@ -124,24 +141,13 @@
       "fix": null
     },
     {
-      "n": 10,
-      "where": "front matter: releasePhase; What's changing",
-      "type": "record",
-      "claim": "The record lists both General Availability and Preview release phases.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"releasePhase\": [\"General Availability\", \"Preview\"]",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 11,
-      "where": "What's changing",
+      "where": "front matter: targetDate; What's changing",
       "type": "record",
-      "claim": "The record does not assign individual features to particular release phases.",
+      "claim": "The roadmap general availability target is January CY2027, not a committed release date.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"releasePhase\": [\"General Availability\", \"Preview\"]",
+      "quote": "\"status\": \"In development\", \"targetDate\": \"January CY2027\", \"releasePhase\": [\"General Availability\", \"Preview\"]",
       "severity": null,
       "fix": null
     },
@@ -149,7 +155,7 @@
       "n": 12,
       "where": "front matter: clouds; What's changing; Scope",
       "type": "record",
-      "claim": "Worldwide (Standard Multi-Tenant) is the cloud listed on the record.",
+      "claim": "The roadmap lists Worldwide (Standard Multi-Tenant).",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\"]",
@@ -160,7 +166,7 @@
       "n": 13,
       "where": "front matter: platforms; What's changing; Scope",
       "type": "record",
-      "claim": "Web is the listed platform.",
+      "claim": "The roadmap lists Web as its platform.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"platforms\": [\"Web\"]",
@@ -169,9 +175,20 @@
     },
     {
       "n": 14,
+      "where": "front matter: releasePhase; What's changing",
+      "type": "record",
+      "claim": "The roadmap lists both General Availability and Preview release phases.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"releasePhase\": [\"General Availability\", \"Preview\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 15,
       "where": "front matter: products; Scope",
       "type": "record",
-      "claim": "The products are Microsoft Copilot (Microsoft 365) and Dynamics 365 Sales.",
+      "claim": "The roadmap products are Microsoft Copilot (Microsoft 365) and Dynamics 365 Sales.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"products\": [\"Microsoft Copilot (Microsoft 365)\", \"Dynamics 365 Sales\"]",
@@ -179,10 +196,10 @@
       "fix": null
     },
     {
-      "n": 15,
+      "n": 16,
       "where": "Scope",
       "type": "record",
-      "claim": "No US Government cloud is listed in the record.",
+      "claim": "The record does not list a US Government cloud.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\"]",
@@ -190,7 +207,18 @@
       "fix": null
     },
     {
-      "n": 16,
+      "n": 17,
+      "where": "What's changing",
+      "type": "record",
+      "claim": "The record does not allocate individual capabilities between preview and general availability.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"releasePhase\": [\"General Availability\", \"Preview\"], \"targetDate\": \"January CY2027\", \"previewDate\": \"December CY2026\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 18,
       "where": "front matter: roadmapModified",
       "type": "record",
       "claim": "The roadmap modification timestamp is 2026-11-17T18:36:41.",
@@ -201,54 +229,32 @@
       "fix": null
     },
     {
-      "n": 17,
-      "where": "What's changing",
-      "type": "absence",
-      "claim": "Learn has not yet documented the specific agentic home described by this roadmap item.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: \"Sales agent\" \"agentic home\"; Dynamics 365 Sales agent agentic home landing dashboard default enable licensing price Copilot Credits roadmap 579978. Opened use-sales-chat, set-up-sales-chat and use-sales-agent-microsoft365-copilot; these describe chat, not the planned landing home.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 18,
-      "where": "front matter: defaultState; summary; Why it matters; Open questions",
-      "type": "default",
-      "claim": "The default state of the new home is unknown.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: \"Sales agent\" \"home\" \"dashboard\" enable default licensing price. Read roadmap, access-settings-apps, install-sales-app and use-sales-chat; none states the home's default.",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 19,
-      "where": "controls[0]; summary; Governance controls; Open questions",
+      "where": "What's changing / second paragraph",
       "type": "absence",
-      "claim": "No dedicated UI or API switch for landing in Sales agent instead of the dashboard is documented.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: \"Sales agent\" \"agentic home\"; \"Sales agent\" \"home\" \"dashboard\" enable default licensing price; Sales agent access settings Sales Chat CRM entities table Dataverse Web API PowerShell Microsoft Graph configure access. Opened access-settings-apps and set-up-sales-chat; no home switch.",
-      "severity": null,
-      "fix": null
+      "claim": "Microsoft Learn does not yet describe the Sales agent home experience.",
+      "status": "contradicted",
+      "source": "https://learn.microsoft.com/microsoft-sales-copilot/use-sales-chat",
+      "quote": "For eligible Dynamics 365 Sales users, Sales agent opens to the Home tab. Home is available wherever you use Sales agent in Microsoft 365 Copilot, on the web and in the desktop apps.",
+      "severity": "blocker",
+      "fix": "Replace the first two sentences of the second paragraph with: 'Learn now documents a Home tab in Sales agent that combines recommended actions, upcoming meetings and chat. Home appears for Dynamics 365 Sales connections when recommended actions are enabled for the Sales Qualification Agent, the Sales Opportunity Agent, or both. This does not establish that the roadmap change to the Dynamics 365 opening screen has launched.' Cite https://learn.microsoft.com/microsoft-sales-copilot/use-sales-chat and https://learn.microsoft.com/microsoft-sales-copilot/set-up-sales-chat. Retain the roadmap status and target dates."
     },
     {
       "n": 20,
-      "where": "What's changing",
+      "where": "What's changing / second paragraph",
       "type": "availability",
-      "claim": "Learn identifies the existing embedded Sales agent capability in Dynamics 365 as preview.",
+      "claim": "The cited usage page describes access to Sales agent in Dynamics 365 as preview.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-sales-copilot/use-sales-chat",
-      "quote": "The following capabilities are in preview: ... Sales agent is also accessible in Microsoft 365 Copilot within Outlook, Word, PowerPoint, Excel, and Dynamics 365.",
+      "quote": "The following capabilities are in preview: Sales agent chat is also accessible in Microsoft 365 Copilot within Outlook, Word, PowerPoint, Excel, and Dynamics 365.",
       "severity": null,
       "fix": null
     },
     {
       "n": 21,
-      "where": "What's changing; Scope; Governance controls",
+      "where": "What's changing; Scope; controls[2].note; Governance guidance / Before rollout",
       "type": "applicability",
-      "claim": "Accessing the existing Sales agent in Dynamics 365 requires an administrator to enable Microsoft 365 Copilot in model-driven apps.",
+      "claim": "Access to Sales agent within Dynamics 365 requires Microsoft 365 Copilot to be enabled in model-driven apps.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-sales-copilot/use-sales-chat",
       "quote": "Sales agent is accessible in Dynamics 365 only if your administrator has enabled Microsoft 365 Copilot in model-driven apps.",
@@ -257,20 +263,53 @@
     },
     {
       "n": 22,
-      "where": "What's changing; Governance guidance; Open questions",
-      "type": "behaviour",
-      "claim": "The current embedded experience in Dynamics 365 does not expose meeting preparation features.",
-      "status": "supported",
+      "where": "What's changing; Governance guidance / After rollout; Open questions / meeting preparation",
+      "type": "availability",
+      "claim": "The current Learn usage page says meeting preparation is not accessible in Dynamics 365.",
+      "status": "contradicted",
       "source": "https://learn.microsoft.com/microsoft-sales-copilot/use-sales-chat",
-      "quote": "only conversational chat capabilities are available in these embedded experiences. Meeting preparation features aren't accessible in these locations.",
+      "quote": "The Meetings tab is available only in the full-screen Sales agent experience. You can also open upcoming meeting preparation from Home when it's available to you.",
+      "severity": "blocker",
+      "fix": "Replace the claim of a Dynamics 365-wide exclusion with: 'Learn limits the Meetings tab to the full-screen Sales agent experience and says upcoming meeting preparation can also open from Home when available to the user.' Cite https://learn.microsoft.com/microsoft-sales-copilot/use-sales-chat. Remove the sentence claiming that the roadmap and Learn differ because meeting preparation is inaccessible in Dynamics 365. In After rollout, use 'Ask pilot sellers whether meeting preparation and past-meeting review appear in the planned Dynamics 365 landing experience.' Replace the corresponding open question with 'How will meeting preparation and past-meeting review appear in the planned Dynamics 365 landing experience?'"
+    },
+    {
+      "n": 23,
+      "where": "front matter: defaultState; summary; Why it matters; Open questions; rationale: risk",
+      "type": "default",
+      "claim": "Microsoft has not stated whether the planned Dynamics 365 opening-screen replacement happens automatically.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Sales agent agentic home Dynamics 365 landing dashboard default enable disable; Sales agent home dashboard default. Read roadmap, use-sales-chat and set-up-sales-chat: Home-tab eligibility is documented, but automatic replacement of the Dynamics 365 opening dashboard is not.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 23,
-      "where": "Why it matters; Risk assessment: Data exposure",
+      "n": 24,
+      "where": "controls[0]; summary; Governance controls; Open questions / dashboard switch",
+      "type": "absence",
+      "claim": "No dedicated UI or API control is documented for choosing Sales agent instead of the Dynamics 365 opening dashboard.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Sales agent agentic home Dynamics 365 landing dashboard default enable disable; Dynamics 365 Sales landing home dashboard agent. Read set-up-sales-chat and configure-recommended-actions: they configure Home-tab eligibility, not replacement of the app's opening dashboard.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 25,
+      "where": "controls[1].note; controls[2].note; Why it matters; Governance controls",
+      "type": "absence",
+      "claim": "Microsoft has not explicitly tied existing Sales agent controls to replacement of the Dynamics 365 opening dashboard.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Sales agent agentic home Dynamics 365 landing dashboard default enable disable. Read access-settings-apps, add-microsoft-365-copilot, set-up-sales-chat and use-sales-chat; these cover Sales agent and Home, not the planned opening-dashboard replacement.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 26,
+      "where": "Why it matters; Risk assessment / Data exposure; controls[3].governs",
       "type": "behaviour",
-      "claim": "Sales agent reads CRM information based on the tables configured in its administrator settings.",
+      "claim": "Sales agent accesses CRM tables configured in its administrator settings.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-sales-copilot/set-up-sales-chat",
       "quote": "The Sales agent accesses CRM information based on the CRM entities configured in Sales agent admin settings. In Dynamics 365, these entities are tables.",
@@ -278,10 +317,10 @@
       "fix": null
     },
     {
-      "n": 24,
-      "where": "Risk assessment: Data exposure; Governance guidance",
+      "n": 27,
+      "where": "Risk assessment / Data exposure; Governance guidance / Before rollout",
       "type": "behaviour",
-      "claim": "Adding an entity gives Sales agent access to all its columns, subject to the user's security privileges.",
+      "claim": "Adding an entity makes all its columns available to Sales agent.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-sales-copilot/set-up-sales-chat",
       "quote": "Sales agent will have access to all columns in the added entities (tables in Dynamics 365 or objects in Salesforce).",
@@ -289,21 +328,32 @@
       "fix": null
     },
     {
-      "n": 25,
-      "where": "Why it matters; Risk assessment: Data exposure; Cost and licensing",
+      "n": 28,
+      "where": "Why it matters; Risk assessment / Data exposure; Cost and licensing",
       "type": "behaviour",
-      "claim": "Microsoft Graph grounding supplies email and meeting context to Sales agent.",
+      "claim": "Sales agent can use Microsoft Graph grounding including email and meeting information.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-sales-copilot/use-sales-chat",
+      "source": "https://learn.microsoft.com/microsoft-sales-copilot/set-up-sales-chat",
       "quote": "Microsoft 365 Graph grounded data includes Outlook emails, Teams meetings, Teams messages, and people information stored in Microsoft Graph.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 26,
-      "where": "Risk assessment: Data exposure",
+      "n": 29,
+      "where": "licensing.notes; Risk assessment / Data exposure; Cost and licensing; Open questions",
+      "type": "licensing",
+      "claim": "Sales agent requires a Microsoft 365 Copilot license to access Microsoft Graph-grounded data.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-sales-copilot/set-up-sales-chat",
+      "quote": "A Microsoft 365 Copilot license is required for Sales agent to access this data.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 30,
+      "where": "Risk assessment / Data exposure",
       "type": "behaviour",
-      "claim": "Sales agent only surfaces information that the user has permission to access.",
+      "claim": "Sales agent only surfaces information the user has permission to access.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-sales-copilot/use-sales-chat",
       "quote": "Sales agent only surfaces information you have permission to access. Results depend on the data available in your Microsoft 365 environment.",
@@ -311,10 +361,21 @@
       "fix": null
     },
     {
-      "n": 27,
-      "where": "Risk assessment: Security & identity; Why it matters",
+      "n": 31,
+      "where": "Risk assessment / Security & identity",
+      "type": "behaviour",
+      "claim": "Tenant access settings do not grant access to CRM data.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-sales-copilot/access-settings-apps",
+      "quote": "These settings control access only. They don't install apps, assign licenses, connect to a CRM environment, or grant access to CRM data.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 32,
+      "where": "Risk assessment / Security & identity",
       "type": "applicability",
-      "claim": "Tenant access settings do not grant CRM data access or override licensing, environment or security requirements.",
+      "claim": "Tenant access settings do not override licensing, environment or security requirements.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-sales-copilot/access-settings-apps",
       "quote": "Tenant access settings don't grant access to CRM data and don't override licensing, environment, or security requirements.",
@@ -322,10 +383,10 @@
       "fix": null
     },
     {
-      "n": 28,
-      "where": "Risk assessment: Security & identity; Why it matters",
+      "n": 33,
+      "where": "Why it matters; Risk assessment / Security & identity",
       "type": "applicability",
-      "claim": "Assigned CRM security roles and privileges bound access to environments, records, tables and fields.",
+      "claim": "Assigned CRM security roles and privileges bound the CRM data a seller can access through Sales agent.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-sales-copilot/access-settings-apps",
       "quote": "Users can access only the CRM environments, records, tables, and fields permitted by their assigned security roles and privileges.",
@@ -333,21 +394,43 @@
       "fix": null
     },
     {
-      "n": 29,
-      "where": "Risk assessment: Security & identity",
+      "n": 34,
+      "where": "Risk assessment / Security & identity / automatic installation",
       "type": "default",
-      "claim": "Auto-installed users are blocked by default in Microsoft 365 Copilot, the Sales pane in Outlook and Teams.",
+      "claim": "The default access table blocks auto-installed users in Microsoft 365 Copilot.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-sales-copilot/access-settings-apps",
-      "quote": "Microsoft 365 Copilot | Auto-installed users are blocked. Other eligible users have access. ... Sales pane in Outlook | Auto-installed users are blocked. ... Teams | Auto-installed users are blocked.",
+      "quote": "Microsoft 365 Copilot | Auto-installed users are blocked. Other eligible users have access.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 30,
-      "where": "Risk assessment: Security & identity; Governance controls",
+      "n": 35,
+      "where": "Risk assessment / Security & identity / automatic installation",
       "type": "default",
-      "claim": "The Dynamics 365 access setting defaults to all eligible users having access, with Microsoft 365 Copilot in Dynamics 365 also needing enablement.",
+      "claim": "The default access table blocks auto-installed users in the Outlook Sales pane.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-sales-copilot/access-settings-apps",
+      "quote": "Sales pane in Outlook | Auto-installed users are blocked. Other eligible users have access.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 36,
+      "where": "Risk assessment / Security & identity / automatic installation",
+      "type": "default",
+      "claim": "The default access table blocks auto-installed users in Teams.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-sales-copilot/access-settings-apps",
+      "quote": "Teams | Auto-installed users are blocked. Other eligible users have access.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 37,
+      "where": "Risk assessment / Security & identity; Governance controls / default access",
+      "type": "default",
+      "claim": "Dynamics 365 defaults to access for all eligible users, subject to Microsoft 365 Copilot in Dynamics 365 being enabled.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-sales-copilot/access-settings-apps",
       "quote": "Dynamics 365 | All eligible users have access. Microsoft 365 Copilot in Dynamics 365 must also be turned on.",
@@ -355,10 +438,10 @@
       "fix": null
     },
     {
-      "n": 31,
-      "where": "Risk assessment: Change & support",
+      "n": 38,
+      "where": "Risk assessment / Change & support",
       "type": "behaviour",
-      "claim": "Blocked users in Dynamics 365 see an administrator-disabled message in the enabled Sales agent experience.",
+      "claim": "Disabled access produces an administrator-disabled message in Dynamics 365 when the agent is enabled there.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-sales-copilot/access-settings-apps",
       "quote": "Dynamics 365 | Sales agent remains available in Microsoft Copilot in Dynamics 365, if enabled, but displays an administrator-disabled message.",
@@ -366,30 +449,19 @@
       "fix": null
     },
     {
-      "n": 32,
-      "where": "Risk assessment: Change & support; Scope",
+      "n": 39,
+      "where": "Risk assessment / Change & support; Scope",
       "type": "applicability",
-      "claim": "The existing Sales agent in Dynamics 365 requires Copilot enablement for both the environment and app module.",
+      "claim": "Automatic installation alone does not provide Dynamics 365 access; the environment and app module must have Microsoft 365 Copilot enabled.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-sales-copilot/install-sales-app",
-      "quote": "The Sales agent is available in Dynamics 365 only when Microsoft 365 Copilot is enabled for the environment and app module.",
+      "quote": "The Sales agent is available in Dynamics 365 only when Microsoft 365 Copilot is enabled for the environment and app module. Automatic installation alone doesn't make the Sales agent available in Dynamics 365.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 33,
-      "where": "Scope",
-      "type": "behaviour",
-      "claim": "Automatic installation alone does not make Sales agent available in Dynamics 365.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-sales-copilot/install-sales-app",
-      "quote": "Automatic installation alone doesn't make the Sales agent available in Dynamics 365.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 34,
-      "where": "Cost and licensing",
+      "n": 40,
+      "where": "Cost and licensing / storage",
       "type": "behaviour",
       "claim": "Sales agent uses Dataverse search to query Dynamics 365 CRM data.",
       "status": "supported",
@@ -399,10 +471,10 @@
       "fix": null
     },
     {
-      "n": 35,
-      "where": "Cost and licensing; Risk assessment: Change & support; rationale: cost",
+      "n": 41,
+      "where": "Risk assessment / Change & support; Cost and licensing; rationale: cost",
       "type": "cost",
-      "claim": "Enabling Dataverse search can increase storage usage because searchable tables are indexed.",
+      "claim": "Enabling Dataverse search can increase storage usage through searchable-table indexes.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-sales-copilot/set-up-sales-chat",
       "quote": "Enabling Dataverse search can increase storage usage because indexes are created for searchable tables.",
@@ -410,21 +482,10 @@
       "fix": null
     },
     {
-      "n": 36,
-      "where": "front matter: licensing.model",
+      "n": 42,
+      "where": "licensing.notes; Cost and licensing; Governance guidance / Before rollout",
       "type": "licensing",
-      "claim": "The licensing model is mixed: basic Sales agent features are included in specified Sales licences, while premium features require Microsoft 365 Copilot.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/dynamics365/sales/buy-dynamics-365-sales",
-      "quote": "Sales Enterprise, Sales Premium, and Microsoft Relationship Sales licenses include the basic features of Sales agent. To use the premium features, you must buy the Microsoft 365 Copilot license.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 37,
-      "where": "front matter: licensing.notes; Cost and licensing; Governance guidance",
-      "type": "licensing",
-      "claim": "Sales Enterprise, Sales Premium and Microsoft Relationship Sales include basic Sales agent features.",
+      "claim": "Sales Enterprise, Sales Premium and Microsoft Relationship Sales include the basic features of Sales agent.",
       "status": "supported",
       "source": "https://learn.microsoft.com/dynamics365/sales/buy-dynamics-365-sales",
       "quote": "Sales Enterprise, Sales Premium, and Microsoft Relationship Sales licenses include the basic features of Sales agent.",
@@ -432,10 +493,10 @@
       "fix": null
     },
     {
-      "n": 38,
-      "where": "front matter: licensing.notes; Cost and licensing; Governance guidance",
+      "n": 43,
+      "where": "licensing.notes; Cost and licensing; Governance guidance / Before rollout",
       "type": "licensing",
-      "claim": "Premium Sales agent features require a Microsoft 365 Copilot licence.",
+      "claim": "Premium Sales agent features require a Microsoft 365 Copilot license.",
       "status": "supported",
       "source": "https://learn.microsoft.com/dynamics365/sales/buy-dynamics-365-sales",
       "quote": "To use the premium features, you must buy the Microsoft 365 Copilot license.",
@@ -443,32 +504,54 @@
       "fix": null
     },
     {
-      "n": 39,
-      "where": "front matter: licensing.notes; Cost and licensing; Open questions",
+      "n": 44,
+      "where": "licensing.notes; Cost and licensing; Open questions",
       "type": "licensing",
-      "claim": "Dynamics 365 Sales Enterprise or Premium access permits CRM-only Sales agent use without Microsoft 365 Copilot.",
+      "claim": "Dynamics 365 Sales Enterprise or Premium access without Microsoft 365 Copilot supports CRM-only Sales agent use.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-sales-copilot/use-sales-chat",
+      "source": "https://learn.microsoft.com/microsoft-sales-copilot/set-up-sales-chat",
       "quote": "Dynamics 365 Sales Enterprise or Premium access, without a Microsoft 365 Copilot license | CRM data only",
       "severity": null,
       "fix": null
     },
     {
-      "n": 40,
-      "where": "front matter: licensing.notes; Why it matters; Cost and licensing; Governance guidance",
+      "n": 45,
+      "where": "front matter: licensing.model",
       "type": "licensing",
-      "claim": "Sales agent needs a Microsoft 365 Copilot licence to access Graph-grounded data.",
+      "claim": "The licensing model is mixed, combining included basic Sales agent features with licensed premium features.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-sales-copilot/set-up-sales-chat",
-      "quote": "A Microsoft 365 Copilot license is required for Sales agent to access this data.",
+      "source": "https://learn.microsoft.com/dynamics365/sales/buy-dynamics-365-sales",
+      "quote": "Sales Enterprise, Sales Premium, and Microsoft Relationship Sales licenses include the basic features of Sales agent. To use the premium features, you must buy the Microsoft 365 Copilot license.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 41,
-      "where": "Cost and licensing",
+      "n": 46,
+      "where": "licensing.notes; Cost and licensing; rationale: cost; Open questions",
+      "type": "absence",
+      "claim": "No separate licensing requirement specific to the planned agentic landing home is published.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Sales agent agentic home Dynamics 365 landing dashboard default enable disable licensing price Copilot Credits; Sales agent Home licensing credits. Read buy-dynamics-365-sales, set-up-sales-chat, use-sales-chat and use-recommended-actions; no separate landing-home license found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 47,
+      "where": "Cost and licensing; front matter: cost; rationale: cost",
+      "type": "absence",
+      "claim": "No separate price, meter or Copilot Credits rate is published for the agentic home itself.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Sales agent agentic home Dynamics 365 landing dashboard default enable disable licensing price Copilot Credits; Sales agent Home licensing credits. Read roadmap, buy-dynamics-365-sales, set-up-sales-chat and use-recommended-actions; no home-specific charge found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 48,
+      "where": "Cost and licensing / first paragraph",
       "type": "licensing",
-      "claim": "The meeting preparation section says specific licensing requirements apply and refers readers to Microsoft Product Terms.",
+      "claim": "The meeting preparation section states that specific licensing requirements apply and links to Microsoft Product Terms.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-sales-copilot/use-sales-chat",
       "quote": "Specific licensing requirements apply when you use meeting preparation card Microsoft 365 Copilot. Learn more in Microsoft Product Terms.",
@@ -476,10 +559,10 @@
       "fix": null
     },
     {
-      "n": 42,
-      "where": "Scope",
+      "n": 49,
+      "where": "Scope / second paragraph",
       "type": "licensing",
-      "claim": "Sales Enterprise or Premium access can confer eligibility for Sales agent and automatic distribution, with extra Microsoft 365 entitlements potentially needed for grounded features.",
+      "claim": "Sales Enterprise or Premium access can make users eligible for automatic distribution, with additional entitlements potentially required for Microsoft 365-grounded features.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-sales-copilot/access-settings-apps",
       "quote": "Access to either Dynamics 365 Sales Enterprise or Dynamics 365 Sales Premium can make a user eligible for Sales agent and automatic distribution. Additional Microsoft 365 licenses or entitlements might be required to access Microsoft 365-grounded features and data.",
@@ -487,32 +570,10 @@
       "fix": null
     },
     {
-      "n": 43,
-      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
-      "type": "absence",
-      "claim": "No licensing requirement specific to the planned home is published.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: \"Sales agent\" \"home\" \"dashboard\" enable default licensing price. Opened buy-dynamics-365-sales, use-sales-chat and set-up-sales-chat; only existing product rules found.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 44,
-      "where": "Cost and licensing",
-      "type": "absence",
-      "claim": "No price, meter or Copilot Credits rate specific to the agentic home is published or named in the record.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Dynamics 365 Sales agent agentic home landing dashboard default enable licensing price Copilot Credits roadmap 579978. Read roadmap, buy-dynamics-365-sales and licensing search results; no home-specific price or meter found.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 45,
-      "where": "controls[1].ui; Governance controls",
+      "n": 50,
+      "where": "controls[1].ui; Governance controls / tenant access row",
       "type": "admin-path",
-      "claim": "The Dynamics 365 Sales agent access control is reached in Teams through Sales > Settings > Tenant > Access settings > Allow access to Sales agent > Dynamics 365.",
+      "claim": "The tenant access control is at Microsoft Teams > Sales > Settings > Tenant > Access settings > Allow access to Sales agent > Dynamics 365.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-sales-copilot/access-settings-apps",
       "quote": "Under Tenant, select Access settings. ... Select Allow access to Sales agent. ... Dynamics 365: Allows access to the Sales agent in Microsoft 365 Copilot in Dynamics 365.",
@@ -520,30 +581,8 @@
       "fix": null
     },
     {
-      "n": 46,
-      "where": "controls[2].ui; Governance controls",
-      "type": "admin-path",
-      "claim": "Environment Copilot availability is managed through Power Platform admin center > Copilot > Settings > Power Apps > Chat Agent > Microsoft Copilot > environment > Edit Setting.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/power-apps/maker/model-driven-apps/add-microsoft-365-copilot",
-      "quote": "go to Copilot > Settings. Under Power Apps, expand Chat Agent and choose Microsoft Copilot. ... Select an environment group or an environment name, then select Edit Setting. ... Select On",
-      "severity": "minor",
-      "fix": "Extend controls[2].ui.path and the matching rendered path to 'Copilot > Settings > Power Apps > Chat Agent > Microsoft Copilot > environment > Edit Setting > On', as documented at https://learn.microsoft.com/power-apps/maker/model-driven-apps/add-microsoft-365-copilot."
-    },
-    {
-      "n": 47,
-      "where": "controls[3].ui; Governance controls",
-      "type": "admin-path",
-      "claim": "CRM tables are added through Microsoft Teams > Sales > Settings > Features > Sales Chat > Add.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-sales-copilot/set-up-sales-chat",
-      "quote": "Open the Sales agent administrator settings. ... Under Features, select Sales Chat. ... Select Add.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 48,
-      "where": "controls[1].note; Governance controls",
+      "n": 51,
+      "where": "controls[1].note; Governance controls / tenant roles",
       "type": "role",
       "claim": "Tenant access settings require Global Administrator, Exchange Administrator or Power Platform Administrator.",
       "status": "supported",
@@ -553,32 +592,87 @@
       "fix": null
     },
     {
-      "n": 49,
-      "where": "controls[3].note; Governance guidance; Governance controls",
-      "type": "role",
-      "claim": "Dynamics 365 administrator settings require System Administrator or System Customizer, with additional privileges potentially needed for custom security roles.",
+      "n": 52,
+      "where": "controls[1].api; Governance controls / automation absence",
+      "type": "absence",
+      "claim": "No API or PowerShell operation is documented for the tenant Sales agent application access settings.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-sales-copilot/administrator-settings-sales-app",
-      "quote": "Dynamics 365: You must have the System Administrator or System Customizer role. If you're using a custom security role, you might need more privileges to use the Sales agent.",
+      "source": null,
+      "quote": "Searched: Sales agent Access settings API PowerShell Microsoft Graph restrict auto-installed Dynamics 365; site:learn.microsoft.com/graph Sales agent access settings. Read access-settings-apps and access-settings; no operation setting these application-access controls found.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 50,
-      "where": "Governance guidance: Before rollout",
+      "n": 53,
+      "where": "controls[2].ui; Governance controls / environment Copilot row",
       "type": "admin-path",
-      "claim": "Power Platform admin center > Copilot > Settings is the starting page for checking environment Copilot enablement.",
+      "claim": "The environment Copilot control is under Power Platform admin center > Copilot > Settings > Power Apps > Chat Agent > Microsoft Copilot > environment > Edit Setting.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-apps/maker/model-driven-apps/add-microsoft-365-copilot",
-      "quote": "In the navigation pane, go to Copilot > Settings. Under Power Apps, expand Chat Agent and choose Microsoft Copilot.",
+      "quote": "go to Copilot > Settings. Under Power Apps, expand Chat Agent and choose Microsoft Copilot. ... Select an environment group or an environment name, then select Edit Setting. ... Select On",
       "severity": "minor",
-      "fix": "Replace the parenthetical path with 'Power Platform admin center > Copilot > Settings > Power Apps > Chat Agent > Microsoft Copilot > environment > Edit Setting', which reaches the setting to inspect."
+      "fix": "Extend controls[2].ui.path and the matching rendered path to 'Copilot > Settings > Power Apps > Chat Agent > Microsoft Copilot > environment > Edit Setting > On', as documented at https://learn.microsoft.com/power-apps/maker/model-driven-apps/add-microsoft-365-copilot."
     },
     {
-      "n": 51,
-      "where": "Governance guidance: At rollout",
+      "n": 54,
+      "where": "controls[2].api",
+      "type": "absence",
+      "claim": "No automation operation is documented for the environment-level Microsoft Copilot availability control shown in this row.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Microsoft Copilot model-driven apps environment enable PowerShell Power Platform API pac admin setting; site:learn.microsoft.com/power-platform/admin/powerapps-powershell Microsoft Copilot model-driven. Read add-microsoft-365-copilot; no matching environment-control call found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 55,
+      "where": "controls[3].ui; Governance controls / CRM table row",
       "type": "admin-path",
-      "claim": "An administrator can restrict Dynamics 365 access to pilot security groups by expanding the app, selecting Who can use this feature? > Set access restrictions and adding groups under Allow access.",
+      "claim": "CRM entities can be added through Microsoft Teams > Sales > Settings > Features > Sales Chat > Add.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-sales-copilot/set-up-sales-chat",
+      "quote": "Open the Sales agent administrator settings. ... Under Features, select Sales Chat. ... Select Add.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 56,
+      "where": "controls[3].note; Governance guidance / Before rollout; Governance controls / roles",
+      "type": "role",
+      "claim": "Dynamics 365 administrator settings are accessible with System Administrator or System Customizer.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-sales-copilot/administrator-settings-sales-app",
+      "quote": "Dynamics 365: You must have the System Administrator or System Customizer role.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 57,
+      "where": "controls[3].note; Governance guidance / Before rollout; Governance controls / roles",
+      "type": "role",
+      "claim": "Custom security roles might need additional Sales agent privileges.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-sales-copilot/administrator-settings-sales-app",
+      "quote": "If you're using a custom security role, you might need more privileges to use the Sales agent.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 58,
+      "where": "controls[3].api; Governance controls / automation absence",
+      "type": "absence",
+      "claim": "No API or PowerShell operation is documented for changing the Sales Chat CRM table list.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Sales agent Sales Chat entities configuration Dataverse table entity reference Web API; Sales Chat configuration PowerShell. Read set-up-sales-chat; checked msdyn_salesagentconfiguration messages and msdyn_salesagentconfigurationv2 columns; no operation tied to this list found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 59,
+      "where": "Governance guidance / At rollout / pilot security group",
+      "type": "admin-path",
+      "claim": "A pilot group can be allowed by expanding Dynamics 365, choosing Set access restrictions under Who can use this feature, and adding a security group under Allow access.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-sales-copilot/access-settings-apps",
       "quote": "expand the application and, under Who can use this feature? ... Set access restrictions: Use Microsoft Entra security groups to control access. ... Allow access: Search for and add security groups whose members can use Sales agent.",
@@ -586,8 +680,8 @@
       "fix": null
     },
     {
-      "n": 52,
-      "where": "Governance guidance: At rollout",
+      "n": 60,
+      "where": "Governance guidance / At rollout / propagation",
       "type": "behaviour",
       "claim": "Access setting changes can take up to 15 minutes to take effect.",
       "status": "supported",
@@ -597,10 +691,10 @@
       "fix": null
     },
     {
-      "n": 53,
-      "where": "Governance guidance: At rollout",
+      "n": 61,
+      "where": "Governance guidance / At rollout / propagation",
       "type": "behaviour",
-      "claim": "Microsoft Entra security group membership changes can take up to one hour to appear in access evaluations.",
+      "claim": "Microsoft Entra security group membership changes can take up to one hour to affect access evaluations.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-sales-copilot/access-settings-apps",
       "quote": "Microsoft Entra security group membership changes can take up to one hour to appear in access evaluations.",
@@ -608,123 +702,24 @@
       "fix": null
     },
     {
-      "n": 54,
-      "where": "controls[1].api; Governance controls",
-      "type": "absence",
-      "claim": "No API or PowerShell cmdlet for the Sales agent tenant access settings is documented.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: \"Sales agent\" \"access settings\" \"PowerShell\"; \"Sales agent\" \"access\" \"site:learn.microsoft.com/graph\". Opened access-settings-apps; no equivalent setting operation found.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 55,
-      "where": "controls[2].api",
-      "type": "absence",
-      "claim": "No automation operation for the documented environment-level Microsoft Copilot availability setting is published.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Microsoft Copilot model-driven apps enable environment setting Power Platform API pac admin PowerShell Enable Microsoft Copilot setting definition; \"Microsoft Copilot\" \"pac admin\" settings. Opened add-microsoft-365-copilot; no matching operation found.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 56,
-      "where": "controls[3].api; Governance controls",
-      "type": "absence",
-      "claim": "No API or PowerShell cmdlet for changing the Sales Chat CRM table list is documented.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: \"Sales Chat\" \"entity reference\" \"API\"; \"Sales Chat\" \"tables\" \"Web API\" settings; \"Sales Chat\" \"settings\" \"table\" \"reference\". Opened set-up-sales-chat; results describe UI or unrelated chat tables, not an operation that changes this list.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 57,
-      "where": "controls[1].note; Why it matters; Governance controls; Open questions",
-      "type": "absence",
-      "claim": "Microsoft has not confirmed that the existing Dynamics 365 Sales agent access setting governs the planned home.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: \"Sales agent\" \"agentic home\"; \"Sales agent\" \"home\" \"dashboard\" enable default licensing price. Opened access-settings-apps and use-sales-chat: reach is Sales agent in Microsoft 365 Copilot in Dynamics 365; no mapping to the new landing home is given.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 58,
-      "where": "controls[2].note; Governance controls",
-      "type": "absence",
-      "claim": "Microsoft has not confirmed that the environment model-driven app Copilot setting governs the planned home.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: \"Sales agent\" \"agentic home\"; \"Sales agent\" \"home\" \"dashboard\" enable default licensing price. Opened add-microsoft-365-copilot, set-up-sales-chat and use-sales-chat; these tie the setting to embedded chat, not the roadmap landing home.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 59,
-      "where": "controls[3].note; Why it matters",
-      "type": "absence",
-      "claim": "The Sales Chat table list is a general Sales agent control, not a confirmed description of the new home's data configuration.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: \"Sales agent\" \"agentic home\"; Sales agent access settings Sales Chat CRM entities table Dataverse Web API PowerShell Microsoft Graph configure access. Opened set-up-sales-chat and use-sales-chat; neither describes the planned home's data configuration.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 60,
-      "where": "Risk assessment: Security & identity",
-      "type": "absence",
-      "claim": "Microsoft has not documented how the existing tenant access and CRM security requirements are presented or enforced in the planned home.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: \"Sales agent\" \"agentic home\"; Dynamics 365 Sales agent agentic home landing dashboard default enable licensing price Copilot Credits roadmap 579978. Opened access-settings-apps and use-sales-chat; existing security requirements are stated, but no home implementation is described.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 61,
-      "where": "Risk assessment: Autonomy & actions",
-      "type": "absence",
-      "claim": "Microsoft has not specified the actions available from the planned home or whether those home actions write to CRM.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: \"Sales agent\" \"agentic home\"; Dynamics 365 Sales agent agentic home landing dashboard default enable licensing price Copilot Credits roadmap 579978. Read roadmap and use-sales-chat: the latter documents confirmed CRM updates in chat, not the new home's action design.",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 62,
-      "where": "Scope; rationale: impact; Open questions",
+      "where": "Risk assessment / Autonomy & actions",
       "type": "absence",
-      "claim": "The home's rollout mechanics, including whether it replaces every seller's dashboard, are not published.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: \"Sales agent\" \"agentic home\"; \"Sales agent\" \"home\" \"dashboard\" enable default licensing price. Read roadmap, install-sales-app and use-sales-chat; the roadmap says sellers can land in the home, and installation documentation does not describe that rollout.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 63,
-      "where": "controls[3].scope; Governance controls",
-      "type": "applicability",
-      "claim": "The Sales Chat administrator table configuration applies to the signed-in CRM environment.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-sales-copilot/administrator-settings-sales-app",
-      "quote": "The settings apply to the CRM environment that you sign in to. To customize the Sales agent for a different environment, switch to that environment.",
-      "severity": null,
-      "fix": null
+      "claim": "Microsoft has not said which actions can be taken from Home or whether any can write to CRM.",
+      "status": "contradicted",
+      "source": "https://learn.microsoft.com/microsoft-sales-copilot/use-sales-chat",
+      "quote": "On the Home tab, select a lead or opportunity recommendation to review the agent's reasoning and supporting research. Complete the underlying sales task in Dynamics 365 Sales. ... Confirmation is required before any update is saved to your CRM.",
+      "severity": "blocker",
+      "fix": "Replace the second sentence of Autonomy & actions with: 'Learn now documents reviewing recommendations and supporting research on Home, with underlying recommended sales tasks completed in Dynamics 365 Sales. Sales agent chat can add notes and update opportunities, and confirmation is required before a CRM update is saved. Confirm how these capabilities appear in the planned Dynamics 365 landing experience.' Cite https://learn.microsoft.com/microsoft-sales-copilot/use-sales-chat; do not imply that the roadmap opening-screen replacement has launched."
     }
   ],
   "precheck": {
-    "at": "2026-11-26T05:27:22.503Z",
+    "at": "2026-12-04T14:10:24.388Z",
     "summary": {
       "links": 8,
-      "unreachable": 7,
+      "unreachable": 0,
       "uiPaths": 3,
-      "uiPathsWithMissingWords": 3,
+      "uiPathsWithMissingWords": 0,
       "apiCalls": 0,
       "apiCallsNotOnPage": 0,
       "roadmapDrift": 0
@@ -737,38 +732,38 @@
       },
       {
         "url": "https://learn.microsoft.com/microsoft-sales-copilot/access-settings-apps",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/microsoft-sales-copilot/use-sales-chat",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/microsoft-sales-copilot/set-up-sales-chat",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/microsoft-sales-copilot/install-sales-app",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/microsoft-sales-copilot/administrator-settings-sales-app",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/dynamics365/sales/buy-dynamics-365-sales",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/power-apps/maker/model-driven-apps/add-microsoft-365-copilot",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       }
     ],
     "controlChecks": [
@@ -777,7 +772,7 @@
         "side": "ui",
         "governs": "Access to Sales agent in Microsoft 365 Copilot in Dynamics 365",
         "docs": "https://learn.microsoft.com/microsoft-sales-copilot/access-settings-apps",
-        "reachable": false,
+        "reachable": true,
         "segments": [
           "Sales",
           "Settings",
@@ -785,20 +780,14 @@
           "Allow access to Sales agent",
           "Dynamics 365"
         ],
-        "missing": [
-          "Sales",
-          "Settings",
-          "Access settings",
-          "Allow access to Sales agent",
-          "Dynamics 365"
-        ]
+        "missing": []
       },
       {
         "index": 2,
         "side": "ui",
         "governs": "Whether Microsoft Copilot is available in an environment's model-driven apps",
         "docs": "https://learn.microsoft.com/power-apps/maker/model-driven-apps/add-microsoft-365-copilot",
-        "reachable": false,
+        "reachable": true,
         "segments": [
           "Copilot",
           "Settings",
@@ -807,21 +796,14 @@
           "Microsoft Copilot",
           "Edit Setting"
         ],
-        "missing": [
-          "Copilot",
-          "Settings",
-          "Power Apps",
-          "Chat Agent",
-          "Microsoft Copilot",
-          "Edit Setting"
-        ]
+        "missing": []
       },
       {
         "index": 3,
         "side": "ui",
         "governs": "Which CRM tables Sales agent can read",
         "docs": "https://learn.microsoft.com/microsoft-sales-copilot/set-up-sales-chat",
-        "reachable": false,
+        "reachable": true,
         "segments": [
           "Sales",
           "Settings",
@@ -829,13 +811,7 @@
           "Sales Chat",
           "Add"
         ],
-        "missing": [
-          "Sales",
-          "Settings",
-          "Features",
-          "Sales Chat",
-          "Add"
-        ]
+        "missing": []
       }
     ],
     "roadmapDrift": []
@@ -862,6 +838,12 @@
     {
       "date": "2026-11-19",
       "status": "verified",
+      "version": 3,
+      "model": "gpt-6.1-sol"
+    },
+    {
+      "date": "2026-11-26",
+      "status": "verified-with-gaps",
       "version": 3,
       "model": "gpt-6.1-sol"
     }

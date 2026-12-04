@@ -1,0 +1,677 @@
+{
+  "slug": "m365-copilot-voice-chat-in-m365-copilot",
+  "roadmapId": 481138,
+  "title": "Microsoft 365 Copilot: voice chat with spoken answers on desktop, web and mobile",
+  "status": "held",
+  "date": "2026-12-04",
+  "version": 1,
+  "model": "gpt-6.1-sol",
+  "engine": "copilot",
+  "attempts": 1,
+  "standard": "8d9ea11d6387",
+  "writerStandard": "09a7e0bf2292",
+  "verifierVerdict": "hold",
+  "notes": [],
+  "hold": {
+    "reason": "failed",
+    "since": "2026-12-04",
+    "reasons": [
+      "2 blocking findings (claims 44, 45)"
+    ]
+  },
+  "counts": {
+    "claims": 51,
+    "confirmed": 49,
+    "unconfirmed": 0,
+    "contradicted": 2,
+    "blocker": 2,
+    "major": 0,
+    "minor": 2
+  },
+  "summary": "Hold: Microsoft's voice FAQ publishes a licence requirement, contrary to the briefing's claim that the required tier is unknown. The blanket assurance that no audio is stored also needs to acknowledge Microsoft's separate documentation of temporary audio storage for feedback.",
+  "claims": [
+    {
+      "n": 1,
+      "where": "front matter: status; summary; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap lists the feature as Launched.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"status\": \"Launched\", \"statusKey\": \"launched\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 2,
+      "where": "front matter: releasePhase; What's changing",
+      "type": "record",
+      "claim": "The roadmap release phase is General Availability.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"releasePhase\": [\"General Availability\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 3,
+      "where": "front matter: targetDate; What's changing",
+      "type": "record",
+      "claim": "The roadmap target is September CY2025.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"targetDate\": \"September CY2025\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 4,
+      "where": "front matter: previewDate",
+      "type": "record",
+      "claim": "The roadmap supplies no preview date.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"previewDate\": null",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 5,
+      "where": "front matter: clouds; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap lists Worldwide (Standard Multi-Tenant) only.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 6,
+      "where": "front matter: platforms; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap platforms are Android, Desktop, iOS and Web.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"platforms\": [\"Android\", \"Desktop\", \"iOS\", \"Web\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 7,
+      "where": "front matter: roadmapModified",
+      "type": "record",
+      "claim": "The roadmap record was modified on 2026-04-02T23:15:15.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"modified\": \"2026-04-02T23:15:15\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 8,
+      "where": "What's changing",
+      "type": "record",
+      "claim": "The roadmap describes a hands-free conversational experience on desktop and mobile.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Voice in Microsoft 365 Copilot brings a natural, hands-free conversational experience to your desktop and mobile devices",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 9,
+      "where": "What's changing",
+      "type": "record",
+      "claim": "The roadmap describes searching for information, catching up between meetings and brainstorming aloud.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Speak directly to M365 Copilot to search for information, catch up between meetings, brainstorm out loud",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 10,
+      "where": "What's changing",
+      "type": "record",
+      "claim": "The roadmap describes support for multiple languages.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "and do it all in multiple languages.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 11,
+      "where": "title; summary; What's changing",
+      "type": "behaviour",
+      "claim": "Users can speak to Copilot and receive real-time spoken responses.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/windows/client-management/manage-windows-copilot",
+      "quote": "With voice in Microsoft Copilot, users can have discussions with Copilot and receive real-time spoken responses",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 12,
+      "where": "summary; What's changing; Risk assessment; rationale: risk",
+      "type": "behaviour",
+      "claim": "Voice responses are grounded in work data through Microsoft Graph and the web.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/windows/client-management/manage-windows-copilot",
+      "quote": "grounded in their work data through Microsoft Graph and the web.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 13,
+      "where": "What's changing; Scope",
+      "type": "availability",
+      "claim": "Release notes describe voice in the app on mobile, desktop and web and across Microsoft 365 apps, starting with Outlook, Word and PowerPoint.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/previous-year-release-notes",
+      "quote": "Copilot now supports voice input, enabling natural, conversational interactions in the Microsoft 365 Copilot app on mobile, desktop and the web and across Microsoft 365 apps, starting with Outlook, Word and PowerPoint.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 14,
+      "where": "What's changing",
+      "type": "date",
+      "claim": "Release notes place the feature among updates released between November 12 and November 25, 2025.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/previous-year-release-notes#november-25,-2025",
+      "quote": "Updates released between November 12, 2025, and November 25, 2025.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 15,
+      "where": "What's changing; Scope",
+      "type": "date",
+      "claim": "The Windows page dates the start of voice chat to November 2025.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/windows/client-management/manage-windows-copilot",
+      "quote": "Starting November 2025, users will be able to start a new voice chat with Microsoft Copilot.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 16,
+      "where": "What's changing; Governance guidance",
+      "type": "behaviour",
+      "claim": "A short press of the Copilot key or Win+C followed by Start a new voice chat starts voice.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/windows/client-management/manage-windows-copilot",
+      "quote": "Short press the Copilot key (or Win+C) and select the Start a new voice chat icon on the lightweight prompt box.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 17,
+      "where": "What's changing; Risk assessment; Governance guidance",
+      "type": "behaviour",
+      "claim": "A long press of the Copilot key or Win+C opens a small voice controller that stays on screen.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/windows/client-management/manage-windows-copilot",
+      "quote": "Long press the Copilot key (or Win+C) to directly open the voice controller, a small window that stays on screen for multitasking with voice in Copilot.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 18,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "The Windows page calls Hey Copilot opt-in and says it would be available through Frontier at the end of 2025.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/windows/client-management/manage-windows-copilot",
+      "quote": "This opt-in feature makes it easy to start a conversation with Copilot voice whenever the feature is enabled and your PC is unlocked. Learn more about Hey Copilot. The feature will be available through the Frontier program at the end of 2025.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 19,
+      "where": "summary; What's changing; Why it matters; Governance guidance",
+      "type": "behaviour",
+      "claim": "Text transcripts are stored and managed like regular Copilot conversations.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/windows/client-management/manage-windows-copilot",
+      "quote": "Text transcripts from voice chats are stored and managed like regular Copilot conversations",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 20,
+      "where": "Why it matters; Risk assessment; rationale: risk",
+      "type": "applicability",
+      "claim": "Existing retention policies apply to voice transcript content.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/windows/client-management/manage-windows-copilot",
+      "quote": "so your existing retention, eDiscovery, and audit policies apply to the transcript content.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 21,
+      "where": "Why it matters; Risk assessment; Governance guidance",
+      "type": "applicability",
+      "claim": "Existing eDiscovery policies apply to voice transcript content.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/windows/client-management/manage-windows-copilot",
+      "quote": "so your existing retention, eDiscovery, and audit policies apply to the transcript content.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 22,
+      "where": "Why it matters; Risk assessment; rationale: risk",
+      "type": "applicability",
+      "claim": "Existing audit policies apply to voice transcript content.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/windows/client-management/manage-windows-copilot",
+      "quote": "so your existing retention, eDiscovery, and audit policies apply to the transcript content.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 23,
+      "where": "summary; What's changing; Why it matters; Risk assessment; Governance guidance; rationale: risk",
+      "type": "behaviour",
+      "claim": "Only a text transcript is kept and no user or Copilot audio is stored.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/windows/client-management/manage-windows-copilot",
+      "quote": "No user or Copilot audio is stored.",
+      "severity": "minor",
+      "fix": "Acknowledge the conflicting Microsoft documentation wherever the blanket assurance appears: 'The Windows management page says no audio is stored, but Microsoft's voice guidance documents temporary storage of user and Copilot audio for feedback, with deletion after 48 hours.' Cite https://support.microsoft.com/topic/9262968d-565e-470c-a04b-991eb8e0d1ea, whose work-or-school Copilot Voice section says audio is temporarily stored and accessed only if feedback is submitted. The FAQ at https://support.microsoft.com/topic/54f83fd3-ea7c-41f5-9502-07ed73fe4c64 also states the 48-hour feedback exception."
+    },
+    {
+      "n": 24,
+      "where": "Why it matters; Risk assessment: Security & identity",
+      "type": "behaviour",
+      "claim": "Voice follows the same enterprise security and privacy commitments as text Copilot.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/windows/client-management/manage-windows-copilot",
+      "quote": "Voice in Microsoft Copilot adheres to the same enterprise grade commitments to data security and privacy that Copilot takes with text interactions.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 25,
+      "where": "controls[0]; summary; Why it matters; Risk assessment; Governance controls",
+      "type": "absence",
+      "claim": "Microsoft documents no feature-specific admin UI or API toggle to disable voice chat.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: site:learn.microsoft.com \"voice chat\" \"toggle\" \"Copilot\"; site:learn.microsoft.com/graph \"voice\" \"Copilot\" \"settings\". Opened manage-windows-copilot, configure-copilot-admin-center, graph/utcm-copilot-resources and the linked voice FAQ; no voice-off toggle.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 26,
+      "where": "front matter: defaultState; Why it matters; rationale: impact",
+      "type": "default",
+      "claim": "Voice is available without an administrator enabling a voice-specific setting, represented as defaultState on.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/windows/client-management/manage-windows-copilot",
+      "quote": "Starting November 2025, users will be able to start a new voice chat with Microsoft Copilot. ... There is no feature-specific toggle for admins to disable voice chat today",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 27,
+      "where": "controls[1].ui",
+      "type": "admin-path",
+      "claim": "Group Policy exposes User Configuration > Administrative Templates > Windows Components > Windows Copilot > Set Copilot Hardware Key.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/windows/client-management/manage-windows-copilot",
+      "quote": "Group policy | User Configuration > Administrative Templates > Windows Components > Windows Copilot > Set Copilot Hardware Key",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 28,
+      "where": "controls[1].api",
+      "type": "command",
+      "claim": "The Copilot key policy has CSP path ./User/Vendor/MSFT/Policy/Config/WindowsAI/SetCopilotHardwareKey.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/windows/client-management/manage-windows-copilot",
+      "quote": "CSP | ./User/Vendor/MSFT/Policy/Config/WindowsAI/SetCopilotHardwareKey",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 29,
+      "where": "controls[1].note; Governance controls; Governance guidance",
+      "type": "applicability",
+      "claim": "The user-scoped Copilot key policy configures its target app rather than disabling voice inside Copilot.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/windows/client-management/manage-windows-copilot",
+      "quote": "Policies are available so admins can configure the target app of the Copilot hardware key.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 30,
+      "where": "Why it matters; Risk assessment; Governance controls",
+      "type": "applicability",
+      "claim": "Turning off optional connected experiences disables web grounding for voice.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/windows/client-management/manage-windows-copilot",
+      "quote": "web grounding can be disabled if optional connected experiences are turned off.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 31,
+      "where": "Why it matters; Risk assessment; Governance controls",
+      "type": "applicability",
+      "claim": "Turning off optional connected experiences also disables web grounding for typed Copilot.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/windows/client-management/manage-windows-copilot",
+      "quote": "turning off optional connected experiences will disable web grounding for not only voice, but other Copilot experiences (including text Copilot) as well.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 32,
+      "where": "Governance controls: Optional connected experiences",
+      "type": "admin-path",
+      "claim": "The Cloud Policy setting is Allow the use of additional optional connected experiences in Office.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/privacy/office-web-privacy-controls",
+      "quote": "You can use the Allow the use of additional optional connected experiences in Office policy setting to control whether your users have the choice to use optional connected experiences.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 33,
+      "where": "Risk assessment; Governance controls",
+      "type": "applicability",
+      "claim": "Screen and camera sharing manages Vision.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/implement/configure-copilot-admin-center",
+      "quote": "Screen and camera sharing | Manage Vision in Microsoft Copilot.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 34,
+      "where": "Governance controls: Screen and camera sharing",
+      "type": "admin-path",
+      "claim": "Screen and camera sharing is under Copilot > Settings > Copilot actions in the Microsoft 365 admin center.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/implement/configure-copilot-admin-center",
+      "quote": "Copilot > Settings > Copilot actions > Screen and camera sharing.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 35,
+      "where": "Risk assessment; Governance controls",
+      "type": "applicability",
+      "claim": "Turning off Screen and camera sharing does not turn off voice.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/implement/configure-copilot-admin-center",
+      "quote": "Turning off this setting doesn't turn off voice.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 36,
+      "where": "Scope: Roles",
+      "type": "role",
+      "claim": "Managing Copilot settings requires an appropriate admin role such as AI Administrator.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/implement/configure-copilot-admin-center",
+      "quote": "To manage Copilot settings in the Microsoft 365 admin center, use an appropriate admin role, such as AI Administrator.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 37,
+      "where": "Scope: Roles; Governance controls",
+      "type": "role",
+      "claim": "The cited Integrated Apps controls are available to Global Admins.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/admin/manage/teams-apps-work-on-outlook-and-m365",
+      "quote": "The following controls on the integrated apps portal in the Microsoft 365 Admin Center are only available to Global Admins.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 38,
+      "where": "Governance controls: Blocking the Copilot app",
+      "type": "admin-path",
+      "claim": "The block-app path is Settings > Integrated Apps > Available Apps > app > Block app.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/admin/manage/teams-apps-work-on-outlook-and-m365",
+      "quote": "Select Settings, and then select Integrated Apps. ... Select the Available Apps list. ... Select an app from the Available Apps list to open the overview pane. ... Select Block app.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 39,
+      "where": "Governance controls: Blocking the Copilot app",
+      "type": "applicability",
+      "claim": "Blocking an app restricts its use for all users in the Microsoft Copilot application and Outlook.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/admin/manage/teams-apps-work-on-outlook-and-m365",
+      "quote": "You can block an app for all users in your organization to restrict them from downloading and using the app on the Microsoft Copilot application and Outlook.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 40,
+      "where": "Governance controls: Blocking the Copilot app",
+      "type": "applicability",
+      "claim": "Integrated Apps CoPilot settings apply to both Microsoft Copilot and Copilot Chat apps.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/admin/manage/teams-apps-work-on-outlook-and-m365",
+      "quote": "On the Integrated Apps page, the CoPilot app settings apply to both Microsoft Copilot and the Copilot Chat apps. Any changes made to this app from the integrated apps portal apply to both.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 41,
+      "where": "Why it matters; Risk assessment; Governance controls",
+      "type": "applicability",
+      "claim": "Blocking the Copilot app is broader than disabling voice and also removes typed access on the documented hosts.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/admin/manage/teams-apps-work-on-outlook-and-m365",
+      "quote": "Blocking an app overrides any previous admin deployment or user installation in Microsoft 365 and Outlook so that no one in your organization can use the app.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 42,
+      "where": "front matter: licensing.notes; Cost and licensing",
+      "type": "licensing",
+      "claim": "The web scope of Copilot Chat is available at no additional cost to customers signed in with a Microsoft Entra account.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/windows/client-management/manage-windows-copilot",
+      "quote": "The web scope of Microsoft Copilot Chat is available at no additional cost to customers signed in with a Microsoft Entra account.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 43,
+      "where": "front matter: licensing.notes; Cost and licensing",
+      "type": "licensing",
+      "claim": "The work toggle gives access to work-scoped chat under the paid Microsoft 365 Copilot licence.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/windows/client-management/manage-windows-copilot",
+      "quote": "The work toggle option enables access to the work-scoped chat capabilities of the paid Microsoft 365 Copilot license.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 44,
+      "where": "front matter: licensing.notes; Cost and licensing; Scope: Users; Open questions; rationale: cost",
+      "type": "absence",
+      "claim": "Microsoft has not published which licensing tier voice needs or whether users without a Copilot licence can use it.",
+      "status": "contradicted",
+      "source": "https://support.microsoft.com/topic/54f83fd3-ea7c-41f5-9502-07ed73fe4c64",
+      "quote": "Voice features aren't currently available for users without a Microsoft Copilot license; however, it will be available to those users soon.",
+      "severity": "blocker",
+      "fix": "Replace the unpublished-tier statements with: 'Microsoft's voice FAQ says voice features currently require a Microsoft Copilot licence and are not yet available to users without one; Microsoft says that access is coming soon.' Cite https://support.microsoft.com/topic/54f83fd3-ea7c-41f5-9502-07ed73fe4c64. Qualify Scope: Users with that requirement, remove the corresponding unanswered eligibility question, and replace the cost rationale's claim of unpublished licensing with this published requirement. Keep the narrower absence of a voice-specific price or meter."
+    },
+    {
+      "n": 45,
+      "where": "front matter: licensing.model",
+      "type": "licensing",
+      "claim": "Voice entitlement has a mixed licensing model encompassing the free and paid chat tiers.",
+      "status": "contradicted",
+      "source": "https://support.microsoft.com/topic/54f83fd3-ea7c-41f5-9502-07ed73fe4c64",
+      "quote": "Users with Microsoft Copilot license can access voice in Copilot.",
+      "severity": "blocker",
+      "fix": "Set licensing.model to 'included' and state in licensing.notes: 'Microsoft's voice FAQ says users with a Microsoft Copilot licence can access voice; voice is not currently available to users without that licence.' Cite https://support.microsoft.com/topic/54f83fd3-ea7c-41f5-9502-07ed73fe4c64. The mixed free-web/paid-work description is general chat background, not the published entitlement for voice."
+    },
+    {
+      "n": 46,
+      "where": "Cost and licensing; rationale: cost",
+      "type": "absence",
+      "claim": "Microsoft publishes no separate price specific to voice chat.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"voice\" \"Copilot\" \"meter\" pricing; site:learn.microsoft.com \"voice\" \"Microsoft 365 Copilot\" \"license\" pricing. Opened copilot-license-options, pay-as-you-go-meters, the voice FAQ and Get started with Copilot Voice; no separate voice-chat price.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 47,
+      "where": "Cost and licensing; rationale: cost",
+      "type": "absence",
+      "claim": "No voice-chat meter is documented at the time of writing.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"voice\" \"Copilot\" \"meter\" pricing. Opened copilot/plan/pay-as-you-go-meters and voice FAQ. Meters cover agents, not this voice-chat feature; FAQ describes service-capacity limits, not a voice meter.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 48,
+      "where": "Cost and licensing",
+      "type": "absence",
+      "claim": "The cited licence-options page lists prerequisite plans but does not mention voice.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"voice\" \"Copilot\" \"license\" \"chat\". Read https://learn.microsoft.com/copilot/plan/copilot-license-options in full: 'The following plans are eligible prerequisite licenses for Microsoft Copilot.' No voice entry appears.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 49,
+      "where": "Scope: Users",
+      "type": "behaviour",
+      "claim": "The Microsoft Copilot app was formerly called the Microsoft 365 Copilot app.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/plan/copilot-app-overview",
+      "quote": "The Microsoft 365 Copilot app is now called Microsoft Copilot.",
+      "severity": "minor",
+      "fix": "Add https://learn.microsoft.com/copilot/plan/copilot-app-overview to sources for the app-renaming statement."
+    },
+    {
+      "n": 50,
+      "where": "Risk assessment: Data exposure",
+      "type": "absence",
+      "claim": "Microsoft documents no setting governing the physical location in which users speak to Copilot.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Copilot\" \"where\" \"voice\" \"policy\" location; \"Microsoft 365 Copilot\" \"voice chat\" \"where\" \"policy\". Opened Windows management, Copilot admin settings, voice FAQ and Use your voice to chat; found no physical-location voice setting.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 51,
+      "where": "Scope: Platforms",
+      "type": "availability",
+      "claim": "The release notes list Android, Windows, iOS, Mac and Web for this feature.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/previous-year-release-notes",
+      "quote": "Talk to Copilot with voice for faster hands-free work [Android, Windows, iOS, Mac, Web]",
+      "severity": null,
+      "fix": null
+    }
+  ],
+  "precheck": {
+    "at": "2026-12-04T14:10:17.429Z",
+    "summary": {
+      "links": 8,
+      "unreachable": 0,
+      "uiPaths": 1,
+      "uiPathsWithMissingWords": 0,
+      "apiCalls": 1,
+      "apiCallsNotOnPage": 0,
+      "roadmapDrift": 0
+    },
+    "linkChecks": [
+      {
+        "url": "https://www.microsoft.com/microsoft-365/roadmap?id=481138",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/windows/client-management/manage-windows-copilot",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoft-365/copilot/previous-year-release-notes",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/copilot/implement/configure-copilot-admin-center",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoft-365/admin/manage/teams-apps-work-on-outlook-and-m365",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoft-365-apps/privacy/office-web-privacy-controls",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/copilot/plan/copilot-license-options",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/graph/utcm-copilot-resources",
+        "ok": true,
+        "status": 200
+      }
+    ],
+    "controlChecks": [
+      {
+        "index": 1,
+        "side": "ui",
+        "governs": "Which app the Windows Copilot key opens, one of the documented ways into voice chat",
+        "docs": "https://learn.microsoft.com/windows/client-management/manage-windows-copilot",
+        "reachable": true,
+        "segments": [
+          "User Configuration",
+          "Administrative Templates",
+          "Windows Components",
+          "Windows Copilot",
+          "Set Copilot Hardware Key"
+        ],
+        "missing": []
+      },
+      {
+        "index": 1,
+        "side": "api",
+        "governs": "Which app the Windows Copilot key opens, one of the documented ways into voice chat",
+        "docs": "https://learn.microsoft.com/windows/client-management/manage-windows-copilot",
+        "reachable": true,
+        "token": "CSP ./User/Vendor/MSFT/Policy/Config/WindowsAI/SetCopilotHardwareKey",
+        "found": true
+      }
+    ],
+    "roadmapDrift": []
+  },
+  "history": []
+}

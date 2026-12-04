@@ -74,19 +74,9 @@ changes:
     note: "New briefing: roadmap item 516569 (voice in Copilot Chat for Word and PowerPoint desktop, Launched); no voice-specific admin switch or licence tier is documented."
   - date: "2026-12-04"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 2 of 46 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 1
-verification:
-  status: "held"
-  date: "2026-12-04"
-  version: 1
-  model: "gpt-6.1-sol"
-  engine: "copilot"
-  claims: 46
-  confirmed: 44
-  unconfirmed: 0
-  contradicted: 2
-  attempts: 1
-  hash: "b8c84bddbf858cd519555a01a800c1a8"
+  - date: "2026-12-04"
+    note: "Corrected: Microsoft's Copilot privacy page covers stored prompts and responses for Word and PowerPoint, with Purview retention; only audio handling stays open. Removed the after-rollout retention, eDiscovery and audit check."
+version: 2
 ---
 
 ## What's changing
@@ -107,7 +97,8 @@ The practical problem is control granularity. Microsoft Learn documents no voice
 
 **Data exposure**
 - The roadmap says voice understands "documents, work and web context", so spoken prompts can be answered from the open file, work data and the web, as typed prompts are. Spoken prompts and answers can be overheard in shared spaces, which is a matter for user guidance.
-- For voice in Microsoft Copilot (the Copilot app and Windows experience), Microsoft states that "Text transcripts from voice chats are stored and managed like regular Copilot conversations" and that "No user or Copilot audio is stored." Microsoft does not say that the same holds for voice in Word and PowerPoint; confirm before relying on it.
+- Microsoft's general Copilot privacy documentation covers interactions in Word and PowerPoint: prompts and responses are stored as Copilot activity history, and admins can use Microsoft Purview to set retention policies for chat interactions ([Data, Privacy, and Security for Microsoft Copilot](https://learn.microsoft.com/copilot/plan/microsoft-365-copilot-privacy#data-stored-about-user-interactions-with-microsoft-copilot)).
+- For voice in Microsoft Copilot (the Copilot app and Windows experience), Microsoft states that "Text transcripts from voice chats are stored and managed like regular Copilot conversations" and that "No user or Copilot audio is stored." Microsoft does not say whether audio from voice in Word and PowerPoint is handled the same way; confirm before relying on it.
 
 **Security & identity**
 - Microsoft states that users signing in with a Microsoft Entra work or school account to Microsoft Copilot Chat are covered by the enterprise data protection commitment.
@@ -147,7 +138,6 @@ The known indirect cost is admin and help desk time.
 - Brief the help desk on microphone permissions and on the fact that no voice-only admin switch is documented.
 
 ### After rollout
-- Confirm that transcripts of voice sessions in Word and PowerPoint appear in your existing retention, eDiscovery and audit processes, and record any gap.
 - Revisit the open questions when Microsoft publishes a Learn page for this feature.
 
 ## Governance controls
@@ -169,7 +159,7 @@ The Copilot settings page in the Microsoft 365 admin center lists no voice setti
 ## Open questions
 
 - Is voice in Word and PowerPoint available to Microsoft 365 Copilot (Basic) users, or only to add-on licence holders? Watch the Copilot overview page.
-- Are transcripts of voice sessions in Word and PowerPoint stored like typed Copilot conversations, and is any audio kept, as Microsoft states for voice in Microsoft Copilot?
+- Is any audio from voice sessions in Word and PowerPoint kept, or is none stored, as Microsoft states for voice in Microsoft Copilot?
 - Will Microsoft add a setting that turns off voice in Word and PowerPoint without turning off Copilot? Watch Message center and the Copilot settings page.
 - Is voice on by default for existing users of Copilot in Word and PowerPoint, and does it reach Word and PowerPoint for the web or Mac, which the record does not list?
 
@@ -177,13 +167,4 @@ The Copilot settings page in the Microsoft 365 admin center lists no voice setti
 risk: Medium. Voice reaches the same document, work and web context as typed chat, and Microsoft Learn documents no voice-specific switch for Word or PowerPoint, so the documented way to stop it, the connected-experiences policy, also removes Copilot features in those apps.
 cost: Low. No voice-specific licence, price or meter is published; the known cost is admin and communications time. Copilot in Word and PowerPoint already depends on the user's Copilot licence tier.
 impact: Medium. Users of Copilot Chat in Word and PowerPoint on desktop notice a new way to talk to Copilot; others see no change.
--->
-
-<!-- verifier-findings (2026-12-04, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] Risk assessment: Data exposure; Open questions / absence: Microsoft has not established that the stored text of voice interactions in Word and PowerPoint is governed like other Copilot interactions. | Found: When a user interacts with Microsoft Copilot (using apps such as Word, PowerPoint, Excel, OneNote, Loop, or Whiteboard), we store data about these interactions. The stored data includes the user's prompt and Copilot's response | Fix: Replace the transcript part of the uncertainty with: 'Microsoft's general Copilot privacy documentation covers interactions in Word and PowerPoint: prompts and responses are stored as Copilot activity history, and admins can use Microsoft Purview to set retention policies for chat interactions.' Cite https://learn.microsoft.com/copilot/plan/microsoft-365-copilot-privacy#data-stored-about-user-interactions-with-microsoft-copilot. Remove the open question about whether those text interactions are covered; retain only the narrower question about Word/PowerPoint-specific audio handling. | Source: https://learn.microsoft.com/copilot/plan/microsoft-365-copilot-privacy
-These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Risk assessment: Data exposure; Governance guidance: At rollout; Open questions / behaviour: The cited Windows voice guidance says no user or Copilot audio is stored. | Found: No user or Copilot audio is stored. | Fix: After quoting the Windows guidance, add: 'Microsoft's voice FAQ qualifies this: if feedback is turned on, conversation audio is temporarily stored and deleted after 48 hours.' Cite https://support.microsoft.com/topic/54f83fd3-ea7c-41f5-9502-07ed73fe4c64, which states that qualification. Make the same qualification in the pilot comparison. | Source: https://learn.microsoft.com/windows/client-management/manage-windows-copilot
-- [contradicted, minor] Governance guidance: After rollout / consistency: The checklist asks administrators to check retention, eDiscovery and audit processes, but these controls have no corresponding controls-table row. | Found: Confirm that transcripts of voice sessions in Word and PowerPoint appear in your existing retention, eDiscovery and audit processes, and record any gap. The controls table contains only the connected-experiences policy and the absent voice-only switch. | Fix: Remove the checklist bullet beginning 'Confirm that transcripts of voice sessions' rather than adding unverified retention, eDiscovery or audit control rows.
 -->

@@ -118,18 +118,20 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 79 statements confirmed"
   - date: "2026-11-26"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 86 statements not yet confirmed"
+  - date: "2026-12-04"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 85 statements contradicted, 2 unconfirmed; taken offline until corrected"
 version: 3
 verification:
-  status: "verified-with-gaps"
-  date: "2026-11-26"
+  status: "held"
+  date: "2026-12-04"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 86
-  confirmed: 86
-  unconfirmed: 0
-  contradicted: 0
-  attempts: 0
+  claims: 85
+  confirmed: 82
+  unconfirmed: 2
+  contradicted: 1
+  attempts: 1
   hash: "782804ce0e801659c2556245b2d693fb"
 ---
 
@@ -231,9 +233,14 @@ cost: Variable. Microsoft publishes Copilot Credits consumption billing for the 
 impact: Low. Sellers and prospects of the sales teams that use a Sales Development agent notice it; the preview page lets admins choose which users or groups can create instances.
 -->
 
-<!-- verifier-findings (2026-11-26, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-04, held; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [contradicted, blocker] front matter: licensing.notes; Cost and licensing; rationale: cost / date: Copilot Credits billing for the Sales Development agent public preview begins December 1, 2026. | Found: | Public Preview availability³ | November 30, 2026 | December 3, 2026 | December 3, 2026 | Consumption billing begins when each product becomes available. | Fix: Replace 'December 1, 2026' with 'December 3, 2026' in licensing.notes, Cost and licensing, and the cost rationale. The Resources for Agents table gives December 3 for Sales Development Agent and says consumption billing begins when each product becomes available. | Source: https://learn.microsoft.com/office365/servicedescriptions/office-365-platform-service-description/microsoft-365-resources-for-agents
+- [unsupported, blocker] Cost and licensing / licensing: The preview activation page instructs administrators to purchase a $0 Agent 365 SKU when enabling the public preview. | Found: Searched: "Sales Development agent" "$0" "25"; Sales Development agent consumption billing general availability licensing. Read current Activate Sales Development agent, Frontier enrollment and Resources for Agents. No current passage instructs this $0 SKU purchase. | Fix: Remove 'It also says to purchase the $0 Agent 365 SKU, which includes a licence for 25 agent instances, when enabling the Agent 365 public preview.' The current activation page gives no such purchase instruction.
+- [unsupported, blocker] Cost and licensing / licensing: That $0 Agent 365 SKU includes a licence for 25 agent instances. | Found: Searched: "Sales Development agent" "$0" "25". Read activation, Resources for Agents and Frontier. Frontier mentions 25 Microsoft 365 Frontier for AI Teammates licenses, but does not identify the claimed $0 Agent 365 SKU; public-preview blueprints instead use Resources for Agents. | Fix: Remove the sentence claiming a $0 Agent 365 SKU includes 25 instance licences. Do not substitute the separate Frontier license allocation as the Sales Development public-preview entitlement.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] front matter: licensing.notes; Cost and licensing / licensing: The preview activation prerequisites list Microsoft 365 Copilot licenses. | Found: You have the required subscriptions and licenses for Microsoft 365, Microsoft 365 Copilot, and Microsoft Teams. | Fix: After the preview prerequisites paragraph, add: 'Microsoft's preview enrollment pages differ: the Agent 365 Frontier page requires at least one Microsoft E7 license, while Microsoft 365 Resources for Agents permits at least one Microsoft 365 Copilot or E7 license.' Cite https://learn.microsoft.com/microsoft-agent-365/frontier and the existing Resources for Agents source. | Source: https://learn.microsoft.com/dynamics365/sales/sales-dev-agent/activate-agent
-- [supported, minor] controls[0].api / command: POST /beta/copilot/admin/catalog/packages/{id}/activate activates an onboarded template for its manager audience. | Found: Activate an already-onboarded agent template for the users or groups allowed to create instances from it, and apply the selected policy template. POST https://graph.microsoft.com/beta/copilot/admin/catalog/packages/{id}/activate | Fix: Append to controls[0].note and its rendered table note: 'The request body sets agentManagerScope for users or groups allowed to create instances and policyTemplateId for the saved policy template.' These properties are already correctly explained in the prose. | Source: https://learn.microsoft.com/microsoft-365-copilot/extensibility/api/admin-settings/package/copilotpackageactivationresult-activate
+- [supported, minor] front matter: licensing.notes; Cost and licensing / licensing: The preview activation page lists Microsoft 365 Copilot licences as a prerequisite. | Found: You have the required subscriptions and licenses for Microsoft 365, Microsoft 365 Copilot, and Microsoft Teams. | Fix: After the preview prerequisites paragraph, add: 'Microsoft's enrollment pages give different prerequisites: the Agent 365 Frontier page requires at least one Microsoft E7 license, while Microsoft 365 Resources for Agents permits at least one Microsoft 365 Copilot or E7 license.' Cite https://learn.microsoft.com/microsoft-agent-365/frontier and the existing Resources for Agents source. | Source: https://learn.microsoft.com/dynamics365/sales/sales-dev-agent/activate-agent
+- [supported, minor] Scope / availability: The preview overview says the agent is available to customers opting into Microsoft 365 Targeted release. | Found: The Sales Development agent is available to customers who opt into the Microsoft 365 Targeted release program. | Fix: After that sentence, add: 'The Agent 365 use page instead describes availability for customers who opt in to the Microsoft 365 Frontier Public program.' Cite the already-listed https://learn.microsoft.com/microsoft-agent-365/use so readers see both published availability statements. | Source: https://learn.microsoft.com/dynamics365/sales/sales-dev-agent/sales-development-agent-overview
+- [supported, minor] controls[0].api; Governance controls table and prose / command: POST /beta/copilot/admin/catalog/packages/{id}/activate activates an onboarded template for the permitted manager audience. | Found: Activate an already-onboarded agent template for the users or groups allowed to create instances from it, and apply the selected policy template. POST https://graph.microsoft.com/beta/copilot/admin/catalog/packages/{id}/activate | Fix: Append to controls[0].note and the rendered table note: 'The request body sets agentManagerScope for users or groups allowed to create instances and policyTemplateId for the saved policy template.' The prose already correctly explains these properties. | Source: https://learn.microsoft.com/microsoft-365-copilot/extensibility/api/admin-settings/package/copilotpackageactivationresult-activate
 -->

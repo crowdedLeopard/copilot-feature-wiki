@@ -2,48 +2,74 @@
   "slug": "outlook-rule-to-display-desktop-alert-496141",
   "roadmapId": 496141,
   "title": "Outlook: Display a Desktop Alert action in inbox rules for new Outlook for Windows and Outlook on the web (Worldwide)",
-  "status": "held",
+  "status": "verified-with-gaps",
   "date": "2026-12-04",
-  "version": 1,
+  "version": 2,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
-  "attempts": 1,
+  "attempts": 0,
   "standard": "8d9ea11d6387",
   "writerStandard": "09a7e0bf2292",
-  "verifierVerdict": "hold",
+  "verifierVerdict": "pass",
   "notes": [],
-  "hold": {
-    "reason": "failed",
-    "since": "2026-12-04",
-    "reasons": [
-      "2 blocking findings (claims 35, 44)",
-      "7 major findings"
-    ]
-  },
+  "hold": null,
   "counts": {
-    "claims": 48,
-    "confirmed": 39,
-    "unconfirmed": 7,
-    "contradicted": 2,
-    "blocker": 2,
-    "major": 7,
-    "minor": 3
+    "claims": 42,
+    "confirmed": 41,
+    "unconfirmed": 0,
+    "contradicted": 1,
+    "blocker": 0,
+    "major": 0,
+    "minor": 2
   },
-  "summary": "Hold: the briefing makes unsupported assurances about data access, identity and permissions that the published description does not establish. It also treats web availability as undocumented despite reporting the roadmap's Web platform, and its user instructions omit opening the rule for editing.",
+  "summary": "The briefing passes: its roadmap facts, licensing and Inbox Rules controls are supported. Minor corrections would restore omitted headings in the admin route and resolve the checklist's reference to a user control missing from the table.",
   "claims": [
     {
       "n": 1,
-      "where": "title; summary; What's changing; rationale: risk",
+      "where": "summary; What's changing; Why it matters; Risk assessment; rationale: risk",
       "type": "record",
-      "claim": "Users can add a Display a Desktop Alert action when creating or editing inbox rules to alert on matching incoming emails.",
+      "claim": "Inbox rules can trigger a desktop alert when matching incoming email arrives.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "Create rules that trigger a desktop alert when specific emails arrive. This makes it easier to stay on top of important messages without missing a beat. Look for the new \"Display a Desktop Alert\" action when setting up or editing your rules.",
+      "quote": "Create rules that trigger a desktop alert when specific emails arrive.",
       "severity": null,
       "fix": null
     },
     {
       "n": 2,
+      "where": "title; summary; What's changing",
+      "type": "record",
+      "claim": "The new rule action is named Display a Desktop Alert and is available when setting up or editing rules.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Look for the new \"Display a Desktop Alert\" action when setting up or editing your rules.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 3,
+      "where": "title; What's changing; Scope",
+      "type": "record",
+      "claim": "The record identifies new Outlook for Windows.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "#newoutlookforwindows",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 4,
+      "where": "front matter: platforms; title; summary; What's changing; Scope; Risk assessment",
+      "type": "record",
+      "claim": "The feature covers Desktop and Web, described as new Outlook for Windows and Outlook on the web.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"products\": [\"Outlook\"], \"platforms\": [\"Desktop\", \"Web\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 5,
       "where": "front matter: status; What's changing; Scope",
       "type": "record",
       "claim": "The roadmap status is Launched.",
@@ -54,18 +80,18 @@
       "fix": null
     },
     {
-      "n": 3,
+      "n": 6,
       "where": "front matter: releasePhase; What's changing; Scope",
       "type": "record",
       "claim": "The release phase is General Availability.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"releasePhase\": [\n    \"General Availability\"\n  ]",
+      "quote": "\"releasePhase\": [\"General Availability\"]",
       "severity": null,
       "fix": null
     },
     {
-      "n": 4,
+      "n": 7,
       "where": "front matter: targetDate; What's changing; Scope",
       "type": "record",
       "claim": "The roadmap target is January CY2026.",
@@ -76,43 +102,21 @@
       "fix": null
     },
     {
-      "n": 5,
-      "where": "title; summary; front matter: clouds; What's changing; Scope",
-      "type": "record",
-      "claim": "This roadmap item covers Worldwide (Standard Multi-Tenant).",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"clouds\": [\n    \"Worldwide (Standard Multi-Tenant)\"\n  ]",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 6,
-      "where": "title; summary; front matter: platforms; What's changing; Scope",
-      "type": "record",
-      "claim": "The roadmap lists Desktop and Web platforms.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"platforms\": [\n    \"Desktop\",\n    \"Web\"\n  ]",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 7,
-      "where": "What's changing; Scope",
-      "type": "record",
-      "claim": "The description tags the change for new Outlook for Windows.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "#newoutlookforwindows",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 8,
+      "where": "front matter: clouds; title; summary; What's changing; Scope",
+      "type": "record",
+      "claim": "This roadmap item lists Worldwide (Standard Multi-Tenant).",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 9,
       "where": "front matter: previewDate",
       "type": "record",
-      "claim": "The record has no preview date.",
+      "claim": "The record supplies no preview date.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"previewDate\": null",
@@ -120,43 +124,43 @@
       "fix": null
     },
     {
-      "n": 9,
-      "where": "What's changing; Scope: Clouds",
-      "type": "record",
-      "claim": "Roadmap item 496142 covers the same desktop-alert rule action in GCC, GCC High and DoD.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"id\": 496142; \"title\": \"Outlook: Rule to display desktop alert\"; \"clouds\": [\"GCC\", \"GCC High\", \"DoD\"]",
-      "severity": "minor",
-      "fix": "Add https://www.microsoft.com/microsoft-365/roadmap?id=496142 to sources for the government-cloud comparison."
-    },
-    {
       "n": 10,
-      "where": "What's changing: government-cloud comparison",
+      "where": "What's changing; Scope",
       "type": "record",
-      "claim": "Roadmap item 496142 also has Launched status.",
+      "claim": "Roadmap item 496142 describes the same alert action for GCC, GCC High and DoD.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "Record 496142: \"status\": \"Launched\"",
+      "quote": "496142: \"title\": \"Outlook: Rule to display desktop alert\", \"clouds\": [\"GCC\", \"GCC High\", \"DoD\"]",
       "severity": null,
       "fix": null
     },
     {
       "n": 11,
-      "where": "What's changing: government-cloud comparison",
+      "where": "What's changing",
       "type": "record",
-      "claim": "Roadmap item 496142 has the same January CY2026 target.",
+      "claim": "Roadmap item 496142 is also Launched.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "Record 496142: \"targetDate\": \"January CY2026\"",
+      "quote": "496142: \"status\": \"Launched\"",
       "severity": null,
       "fix": null
     },
     {
       "n": 12,
-      "where": "What's changing: rule construction",
+      "where": "What's changing",
+      "type": "record",
+      "claim": "Roadmap item 496142 also targets January CY2026.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "496142: \"targetDate\": \"January CY2026\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 13,
+      "where": "What's changing",
       "type": "behaviour",
-      "claim": "Rules use a name, a condition and an action in new Outlook and Outlook on the web.",
+      "claim": "Rules in new Outlook and Outlook on the web use a name, a condition and an action.",
       "status": "supported",
       "source": "https://support.microsoft.com/office/manage-email-messages-by-using-rules-in-outlook-c24f5dea-9465-4df4-ad17-a50704d66c59",
       "quote": "Every rule needs at least three things: a name, a condition, and an action.",
@@ -164,10 +168,10 @@
       "fix": null
     },
     {
-      "n": 13,
-      "where": "What's changing: rule construction",
-      "type": "behaviour",
-      "claim": "Users add actions with Add an action.",
+      "n": 14,
+      "where": "What's changing; Governance guidance: At rollout",
+      "type": "admin-path",
+      "claim": "Users can add rule actions by choosing Add an action.",
       "status": "supported",
       "source": "https://support.microsoft.com/office/manage-email-messages-by-using-rules-in-outlook-c24f5dea-9465-4df4-ad17-a50704d66c59",
       "quote": "You can add multiple conditions, actions, and exceptions at each step by choosing Add a condition, Add an action, and Add an exception.",
@@ -175,10 +179,10 @@
       "fix": null
     },
     {
-      "n": 14,
-      "where": "What's changing; Scope: Users; Why it matters",
+      "n": 15,
+      "where": "What's changing; Scope; Why it matters",
       "type": "behaviour",
-      "claim": "The new Outlook support article says work or school accounts can enable notifications when rules move email to another folder.",
+      "claim": "Work or school accounts can enable notifications when rules move email to another folder.",
       "status": "supported",
       "source": "https://support.microsoft.com/office/manage-email-messages-by-using-rules-in-outlook-c24f5dea-9465-4df4-ad17-a50704d66c59",
       "quote": "With a work or school account, you can also enable notifications for when an email is moved to a different folder using rules.",
@@ -186,21 +190,21 @@
       "fix": null
     },
     {
-      "n": 15,
-      "where": "What's changing: documentation coverage",
+      "n": 16,
+      "where": "What's changing",
       "type": "absence",
-      "claim": "Beyond the support article's notification tip, Learn does not describe this new rule action's detailed behaviour.",
+      "claim": "Beyond the support article's notification tip, Learn does not yet describe the new action's behaviour.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: \"Display a Desktop Alert\" \"new Outlook\" rules notifications licensing admin policy; \"Display a Desktop Alert\" \"new Outlook\" \"closed\". Read the rules support article and returned Learn excerpts; no detailed new-action mechanism found.",
+      "quote": "Searched: \"new Outlook\" \"Display a Desktop Alert\" admin policy RulesEnabled client closed licensing; opened the rules support article, policy-management page and classic Outlook rule references; no feature-specific Learn behaviour description found.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 16,
-      "where": "What's changing; Risk assessment: Change & support; Governance guidance",
+      "n": 17,
+      "where": "What's changing; Why it matters; Risk assessment; Governance guidance: Before rollout",
       "type": "behaviour",
-      "claim": "Display a Desktop Alert is an action that makes a classic Outlook rule client-only.",
+      "claim": "Display a Desktop Alert is a classic Outlook action that makes a rule client-only.",
       "status": "supported",
       "source": "https://learn.microsoft.com/troubleshoot/outlook/email-management/create-modify-client-only-rule-with-error",
       "quote": "This issue occurs if the rule's action causes the rule to become a client-only rule. For example, any of the following rules can make this change: ... Display a Desktop Alert",
@@ -208,21 +212,21 @@
       "fix": null
     },
     {
-      "n": 17,
-      "where": "What's changing: definition of client-only",
+      "n": 18,
+      "where": "What's changing",
       "type": "behaviour",
-      "claim": "A client-only rule executes in the Outlook client while that client is running.",
+      "claim": "A client-only rule executes in the Outlook client and requires that client to be running.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/office/client-developer/outlook/pia/how-to-create-a-rule-to-file-mail-items-from-a-manager-and-flag-them-for-follow-up#example",
+      "source": "https://learn.microsoft.com/office/client-developer/outlook/pia/how-to-create-a-rule-to-file-mail-items-from-a-manager-and-flag-them-for-follow-up",
       "quote": "The IsLocalRule property of the Rule object returns true to indicate that the rule executes on a client, and Outlook must be running for the rule to execute.",
-      "severity": "minor",
-      "fix": "Cite https://learn.microsoft.com/office/client-developer/outlook/pia/how-to-create-a-rule-to-file-mail-items-from-a-manager-and-flag-them-for-follow-up for the explanation that client-only rules require the Outlook client to be running."
+      "severity": null,
+      "fix": null
     },
     {
-      "n": 18,
-      "where": "What's changing; Why it matters; Risk assessment: Change & support",
+      "n": 19,
+      "where": "What's changing; Why it matters; Risk assessment",
       "type": "behaviour",
-      "claim": "Some classic Outlook rules cannot be processed by new Outlook because they are client-side.",
+      "claim": "New Outlook cannot process some classic Outlook client-side rules.",
       "status": "supported",
       "source": "https://support.microsoft.com/office/manage-email-messages-by-using-rules-in-outlook-c24f5dea-9465-4df4-ad17-a50704d66c59",
       "quote": "Some rules created in classic Outlook can't be processed by new Outlook because they are client-side rules.",
@@ -230,10 +234,10 @@
       "fix": null
     },
     {
-      "n": 19,
-      "where": "Why it matters; Governance guidance: helpdesk advice",
+      "n": 20,
+      "where": "Why it matters; Risk assessment; Governance guidance",
       "type": "behaviour",
-      "claim": "Recreating a migrated rule is Microsoft's documented remedy for a rule new Outlook cannot process.",
+      "claim": "Recreating a migrated classic Outlook rule is Microsoft's documented remedy for a rule new Outlook cannot process.",
       "status": "supported",
       "source": "https://support.microsoft.com/office/manage-email-messages-by-using-rules-in-outlook-c24f5dea-9465-4df4-ad17-a50704d66c59",
       "quote": "To fix a rule that was migrated from classic Outlook, create a new rule to replace it.",
@@ -241,32 +245,21 @@
       "fix": null
     },
     {
-      "n": 20,
-      "where": "Scope: Users",
-      "type": "availability",
-      "claim": "New Outlook currently does not support rules for third-party accounts such as Gmail, Yahoo and iCloud.",
-      "status": "supported",
-      "source": "https://support.microsoft.com/office/manage-email-messages-by-using-rules-in-outlook-c24f5dea-9465-4df4-ad17-a50704d66c59",
-      "quote": "Currently, new Outlook does not support rules for managing third-party accounts like Gmail, Yahoo, and iCloud.",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 21,
-      "where": "front matter: defaultState; summary; Why it matters; rationales",
+      "where": "front matter: defaultState; summary; Why it matters; rationale: risk and impact",
       "type": "default",
-      "claim": "The new action is user-opt-in: users choose it when creating or editing a rule.",
+      "claim": "The action is user-opt-in: the user chooses it when creating or editing a rule.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "Look for the new \"Display a Desktop Alert\" action when setting up or editing your rules. Searched: \"new Outlook\" \"Display a Desktop Alert\" \"admin\" \"disable\"; read mailbox-policy features and Set-OwaMailboxPolicy; no action-specific enabling switch found.",
+      "quote": "Create rules that trigger a desktop alert when specific emails arrive. ... Look for the new \"Display a Desktop Alert\" action when setting up or editing your rules.",
       "severity": null,
       "fix": null
     },
     {
       "n": 22,
-      "where": "front matter: licensing.model; licensing.notes",
+      "where": "front matter: licensing.model; Cost and licensing; rationale: cost",
       "type": "licensing",
-      "claim": "The entitlement model is included in Outlook's existing product licensing.",
+      "claim": "The licensing model is included in Outlook's existing product entitlement.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365-apps/outlook/get-started/licensing-options",
       "quote": "For example, a Business Standard or Business Premium plan provides access to a Microsoft 365 email address and the desktop versions of Outlook and other Microsoft 365 apps.",
@@ -275,20 +268,20 @@
     },
     {
       "n": 23,
-      "where": "front matter: licensing.notes; Cost and licensing: Licence",
+      "where": "front matter: licensing.notes; Cost and licensing",
       "type": "licensing",
-      "claim": "Using new Outlook for Windows with a Microsoft 365 organizational email address requires a plan with desktop Microsoft 365 apps.",
+      "claim": "In the single-account case, organisational use of the Outlook desktop app requires a plan with desktop Microsoft 365 apps.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365-apps/outlook/get-started/licensing-options",
       "quote": "To use the Outlook for Windows desktop app (either the classic or new version) with a Microsoft 365 organizational email address, you need to purchase a plan that includes the desktop versions of the Microsoft 365 apps.",
-      "severity": "minor",
-      "fix": "Add the qualification: 'Once an account with a qualifying desktop-app licence is added, secondary accounts such as Business Basic or E1 can also be added.' The same licensing page documents this multiple-account case."
+      "severity": null,
+      "fix": null
     },
     {
       "n": 24,
-      "where": "front matter: licensing.notes; Cost and licensing: Licence",
+      "where": "front matter: licensing.notes; Cost and licensing",
       "type": "licensing",
-      "claim": "Business Basic provides web and mobile versions of Outlook.",
+      "claim": "Business Basic provides web and mobile Outlook access.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365-apps/outlook/get-started/licensing-options",
       "quote": "The Business Basic plan provides access to productivity tools through the web and mobile versions of Outlook and Microsoft 365.",
@@ -297,42 +290,64 @@
     },
     {
       "n": 25,
-      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
-      "type": "absence",
-      "claim": "Microsoft publishes no licence specific to this rule action as of December 2026.",
+      "where": "front matter: licensing.notes; Cost and licensing",
+      "type": "licensing",
+      "claim": "After adding an account with a qualifying desktop licence, users can add secondary Business Basic or E1 accounts.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: \"new Outlook\" \"desktop alert\" \"license\"; \"Display a Desktop Alert\" \"new Outlook\" rules notifications licensing admin policy. Read Understand licensing in new Outlook for Windows and the rules support article; no action-specific licence found.",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/outlook/get-started/licensing-options",
+      "quote": "Once you add an account with a qualifying license to Outlook, you can add secondary accounts with licenses for products that don't include the desktop apps such as Business Basic or E1.",
       "severity": null,
       "fix": null
     },
     {
       "n": 26,
-      "where": "Cost and licensing: Meter; rationale: cost",
+      "where": "Cost and licensing; rationale: cost",
       "type": "absence",
-      "claim": "Microsoft publishes no separate meter for this rule action.",
+      "claim": "Microsoft publishes no licence specific to this rule action at the time of writing.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: \"new Outlook\" \"Display a Desktop Alert\" \"meter\" and \"new Outlook\" \"desktop alert\" \"license\". Read licensing-options and the rules support article; no action-specific meter or rate found.",
+      "quote": "Searched: \"Display a Desktop Alert\" \"new Outlook\" \"license\" \"meter\"; opened Understand licensing in new Outlook for Windows and the rules support article; neither names a separate licence for this action.",
       "severity": null,
       "fix": null
     },
     {
       "n": 27,
-      "where": "controls[0].ui; Governance controls table",
-      "type": "admin-path",
-      "claim": "Inbox Rules is reached in the Exchange admin center through Roles > Outlook web app policies > policy > Manage features > Information management > Inbox Rules.",
+      "where": "Cost and licensing; rationale: cost",
+      "type": "absence",
+      "claim": "Microsoft publishes no meter specific to this rule action.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-on-the-web/configure-outlook-web-app-mailbox-policy-properties",
-      "quote": "In the EAC, go to Roles > Outlook web app policies. ... select the policy ... Features: Select Manage features. ... Information management",
+      "source": null,
+      "quote": "Searched: \"Display a Desktop Alert\" \"new Outlook\" \"license\" \"meter\"; opened the Outlook licensing page and rules support article; no action-specific meter or billing rate found.",
       "severity": null,
       "fix": null
     },
     {
       "n": 28,
+      "where": "Scope",
+      "type": "availability",
+      "claim": "New Outlook does not support rules for third-party accounts such as Gmail, Yahoo and iCloud.",
+      "status": "supported",
+      "source": "https://support.microsoft.com/office/manage-email-messages-by-using-rules-in-outlook-c24f5dea-9465-4df4-ad17-a50704d66c59",
+      "quote": "Currently, new Outlook does not support rules for managing third-party accounts like Gmail, Yahoo, and iCloud.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 29,
+      "where": "controls[0].ui; Governance controls table",
+      "type": "admin-path",
+      "claim": "The Exchange admin center route is Roles > Outlook web app policies > policy > Manage features > Information management > Inbox Rules.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-on-the-web/configure-outlook-web-app-mailbox-policy-properties",
+      "quote": "In the EAC, go to Roles > Outlook web app policies. ... Features: Select Manage features. In the Edit features flyout ... Information management",
+      "severity": "minor",
+      "fix": "Include the omitted headings: 'Roles > Outlook web app policies > policy > Details > Features > Manage features > Edit features > Information management > Inbox Rules'. The cited create-outlook-web-app-mailbox-policy page supplies Inbox Rules under Information management."
+    },
+    {
+      "n": 30,
       "where": "controls[0].api; Governance controls table",
       "type": "command",
-      "claim": "Exchange PowerShell supports Set-OwaMailboxPolicy -Identity <policy name> -RulesEnabled $false to disable users' server-side rule management.",
+      "claim": "Exchange PowerShell supports Set-OwaMailboxPolicy -Identity <policy name> -RulesEnabled $false to disable users' rules-management access.",
       "status": "supported",
       "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/set-owamailboxpolicy?view=exchange-ps",
       "quote": "The Identity parameter specifies the Outlook on the web mailbox policy that you want to modify. ... $false: Users can't view, create, or modify server-side rules in Outlook on the web.",
@@ -340,8 +355,19 @@
       "fix": null
     },
     {
-      "n": 29,
-      "where": "controls[0].note; Scope: Admin control; Governance controls",
+      "n": 31,
+      "where": "controls[0].note; Governance controls table",
+      "type": "applicability",
+      "claim": "The policy controls the mailboxes to which it is assigned.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-on-the-web/outlook-web-app-mailbox-policies",
+      "quote": "A mailbox can only have one Outlook on the web mailbox policy applied to it. You can create different policies for different types of users in your Exchange Online organization.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 32,
+      "where": "controls[0].note; Scope; Governance controls",
       "type": "applicability",
       "claim": "Outlook on the web mailbox policies also affect new Outlook for Windows.",
       "status": "supported",
@@ -351,21 +377,21 @@
       "fix": null
     },
     {
-      "n": 30,
-      "where": "controls[0].scope; controls[0].note",
+      "n": 33,
+      "where": "controls[0].governs; controls[0].note; Risk assessment; Scope; Governance guidance; Governance controls",
       "type": "applicability",
-      "claim": "The policy controls features for the mailboxes to which it is assigned.",
+      "claim": "Inbox Rules controls creation and editing of custom rules in both clients, rather than selecting individual actions.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-on-the-web/outlook-web-app-mailbox-policies",
-      "quote": "A mailbox can only have one Outlook on the web mailbox policy applied to it. You can create different policies for different types of users in your Exchange Online organization.",
+      "source": "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-on-the-web/create-outlook-web-app-mailbox-policy",
+      "quote": "Inbox Rules: If set to Enabled, a user can create and edit custom rules in Outlook on the web and the new Outlook for Windows.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 31,
-      "where": "controls[0].note: Default; Governance controls table",
+      "n": 34,
+      "where": "controls[0].note; Governance controls table",
       "type": "default",
-      "claim": "RulesEnabled is enabled by default.",
+      "claim": "RulesEnabled defaults to enabled.",
       "status": "supported",
       "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/set-owamailboxpolicy?view=exchange-ps",
       "quote": "$true: Users can view, create, or modify server-side rules in Outlook on the web. This value is the default.",
@@ -373,32 +399,21 @@
       "fix": null
     },
     {
-      "n": 32,
-      "where": "controls[0].governs; controls[0].note; Risk assessment; Governance guidance",
-      "type": "applicability",
-      "claim": "The Inbox Rules feature under Information management governs creating and editing rules as a whole in both clients, including rules with the new action.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-on-the-web/create-outlook-web-app-mailbox-policy",
-      "quote": "Information management: ... Inbox Rules: If set to Enabled, a user can create and edit custom rules in Outlook on the web and the new Outlook for Windows.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 33,
-      "where": "controls[1].ui; controls[1].api; controls[1].note; Governance controls",
+      "n": 35,
+      "where": "controls[1]; Governance controls; summary",
       "type": "absence",
-      "claim": "No admin UI or automation switch is documented for allowing or blocking the Display a Desktop Alert rule action on its own.",
+      "claim": "No dedicated admin UI or automation switch for this individual action is documented in December 2026.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: \"new Outlook\" \"Display a Desktop Alert\" \"admin\" \"disable\". Read policy-management, create/configure mailbox-policy pages, and Set-OwaMailboxPolicy, searching RulesEnabled, DesktopAlert, desktop alert and notifications; no action-specific switch found.",
+      "quote": "Searched: \"Display a Desktop Alert\" \"Set-OwaMailboxPolicy\" \"policy\"; \"new Outlook\" \"desktop alert\" \"admin\" \"disable\" \"rule\". Opened policy-management, create/modify OWA policy and Set-OwaMailboxPolicy; no action-specific switch found.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 34,
-      "where": "Governance controls: final paragraph",
+      "n": 36,
+      "where": "Governance controls",
       "type": "behaviour",
-      "claim": "Changes to Outlook on the web mailbox policies might take up to 60 minutes to take effect.",
+      "claim": "Mailbox-policy changes might take up to 60 minutes to take effect.",
       "status": "supported",
       "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/set-owamailboxpolicy?view=exchange-ps",
       "quote": "Changes to Outlook on the web mailbox policies might take up to 60 minutes to take effect.",
@@ -406,164 +421,76 @@
       "fix": null
     },
     {
-      "n": 35,
-      "where": "Governance guidance: At rollout",
-      "type": "admin-path",
-      "claim": "Users can reach Add an action by going to Settings > Mail > Rules and then selecting Add an action in the rule.",
-      "status": "contradicted",
-      "source": "https://support.microsoft.com/office/manage-email-messages-by-using-rules-in-outlook-c24f5dea-9465-4df4-ad17-a50704d66c59",
-      "quote": "Select Mail > Rules. ... In the rule you want to edit, select More actions (...) > Edit rule.",
-      "severity": "blocker",
-      "fix": "Replace the instruction with: 'To add the action to an existing rule in new Outlook, go to Settings > Mail > Rules > rule > More actions > Edit rule, then select Add an action.'"
-    },
-    {
-      "n": 36,
-      "where": "Why it matters; rationale: risk",
-      "type": "behaviour",
-      "claim": "The action reads no new data.",
-      "status": "unsupported",
-      "source": null,
-      "quote": "Searched: new Outlook inbox desktop alert rule data permissions sign-in connection security. Read the roadmap, rules support article and security-compliance search excerpts; none states the new action's data-access boundaries.",
-      "severity": "major",
-      "fix": "Remove 'It reads ... nothing new' and any assertion that Microsoft has established unchanged data-access boundaries for this action."
-    },
-    {
       "n": 37,
-      "where": "Why it matters; rationale: risk",
-      "type": "behaviour",
-      "claim": "The action moves no data.",
-      "status": "unsupported",
+      "where": "Risk assessment; Open questions",
+      "type": "absence",
+      "claim": "Whether this action fires while the new Outlook or web client is closed is not yet documented.",
+      "status": "supported",
       "source": null,
-      "quote": "Searched: new Outlook inbox desktop alert rule data permissions sign-in connection security. Read the roadmap and rules support article; they describe an alert action but do not state that no data is moved.",
-      "severity": "major",
-      "fix": "Remove the categorical claims 'moves nothing new' and 'it moves ... nothing'; keep the sourced description that the action triggers a desktop alert."
+      "quote": "Searched: \"Display a Desktop Alert\" \"new Outlook\" \"closed\". Opened the rules support article and classic Outlook client/server rule reference; no statement about closed-client behaviour of this new action found.",
+      "severity": null,
+      "fix": null
     },
     {
       "n": 38,
-      "where": "Risk assessment: Data exposure; rationale: risk",
-      "type": "behaviour",
-      "claim": "The action sends or shares nothing elsewhere.",
-      "status": "unsupported",
-      "source": null,
-      "quote": "Searched: new Outlook inbox desktop alert rule data permissions sign-in connection security. Read the roadmap, rules support article and security-compliance search excerpts; no passage establishes where alert data is processed or sent.",
-      "severity": "major",
-      "fix": "Remove 'sends nothing elsewhere' and 'shares nothing'; replace the Data exposure bullet with 'The roadmap describes a desktop alert for matching incoming email; it does not describe the alert's data-processing details.'"
+      "where": "Governance guidance: At rollout",
+      "type": "admin-path",
+      "claim": "New Outlook users edit a rule through Settings > Mail > Rules > rule > More actions > Edit rule.",
+      "status": "supported",
+      "source": "https://support.microsoft.com/office/manage-email-messages-by-using-rules-in-outlook-c24f5dea-9465-4df4-ad17-a50704d66c59",
+      "quote": "At the top of the page, select Settings. ... Select Mail > Rules. ... In the rule you want to edit, select More actions (⋯) > Edit rule.",
+      "severity": null,
+      "fix": null
     },
     {
       "n": 39,
-      "where": "Risk assessment: Security & identity",
-      "type": "behaviour",
-      "claim": "The new action runs under the user's own mailbox identity.",
-      "status": "unsupported",
-      "source": null,
-      "quote": "Searched: new Outlook inbox desktop alert rule data permissions sign-in connection security. Read the roadmap and rules support article; New-InboxRule search text describes rules in mailboxes but does not state this action's execution identity.",
-      "severity": "major",
-      "fix": "Remove 'rules run under the user's own mailbox' as an execution-identity assurance; the roadmap does not identify the execution identity."
+      "where": "Risk assessment: Data exposure",
+      "type": "record",
+      "claim": "The roadmap does not describe the alert's data-processing details.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Create rules that trigger a desktop alert when specific emails arrive. ... Look for the new \"Display a Desktop Alert\" action when setting up or editing your rules.",
+      "severity": null,
+      "fix": null
     },
     {
       "n": 40,
       "where": "Risk assessment: Security & identity",
-      "type": "behaviour",
-      "claim": "The action adds no new sign-in.",
-      "status": "unsupported",
-      "source": null,
-      "quote": "Searched: new Outlook inbox desktop alert rule data permissions sign-in connection security. Read the roadmap, rules support article and security-compliance excerpts; none states whether the new action adds sign-in requirements.",
-      "severity": "major",
-      "fix": "Remove 'no new sign-in'; do not turn the absence of a published authentication description into a guarantee."
+      "type": "record",
+      "claim": "The roadmap does not describe the action's authentication, permission or connection details.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Create rules that trigger a desktop alert when specific emails arrive. ... Look for the new \"Display a Desktop Alert\" action when setting up or editing your rules.",
+      "severity": null,
+      "fix": null
     },
     {
       "n": 41,
-      "where": "Risk assessment: Security & identity",
-      "type": "behaviour",
-      "claim": "The action adds no new permission.",
-      "status": "unsupported",
+      "where": "rationale: impact; Open questions",
+      "type": "absence",
+      "claim": "Microsoft does not describe this feature changing existing rules or default notifications, or converting classic alert rules.",
+      "status": "supported",
       "source": null,
-      "quote": "Searched: new Outlook inbox desktop alert rule data permissions sign-in connection security. Read the roadmap, rules support article and security-compliance excerpts; none states the new action's permission requirements.",
-      "severity": "major",
-      "fix": "Remove 'no new ... permission'; no source read establishes that assurance."
+      "quote": "Searched: \"new Outlook\" \"desktop alert\" \"existing rules\" \"automatically\". Read roadmap descriptions and rules support article; the latter advises replacing incompatible migrated rules but does not state this action converts them or changes notification defaults.",
+      "severity": null,
+      "fix": null
     },
     {
       "n": 42,
-      "where": "Risk assessment: Security & identity",
-      "type": "behaviour",
-      "claim": "The action adds no new connection.",
-      "status": "unsupported",
-      "source": null,
-      "quote": "Searched: new Outlook inbox desktop alert rule data permissions sign-in connection security. Read the roadmap, rules support article and security-compliance excerpts; none describes the new action's connections.",
-      "severity": "major",
-      "fix": "Remove 'no new ... connection'. Replace the Security & identity bullet with 'The roadmap does not describe the action's authentication, permission or connection details.'"
-    },
-    {
-      "n": 43,
-      "where": "Risk assessment: Autonomy & actions",
-      "type": "record",
-      "claim": "A user-created rule triggers the alert automatically when matching email arrives.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "Create rules that trigger a desktop alert when specific emails arrive.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 44,
-      "where": "Risk assessment: Change & support",
-      "type": "absence",
-      "claim": "Microsoft has not described whether the alert appears in Outlook on the web as well as new Outlook for Windows.",
+      "where": "Governance guidance: At rollout; controls",
+      "type": "consistency",
+      "claim": "The checklist's instruction to edit a user rule and add an action has no corresponding controls-table row.",
       "status": "contradicted",
-      "source": "roadmap record",
-      "quote": "\"platforms\": [\"Desktop\", \"Web\"]; \"description\": \"Create rules that trigger a desktop alert when specific emails arrive.\"",
-      "severity": "blocker",
-      "fix": "Replace that bullet with 'The roadmap lists Desktop and Web. Whether the alert fires when the client is closed is not yet documented.' This also resolves its conflict with the title, summary and Scope."
-    },
-    {
-      "n": 45,
-      "where": "Risk assessment: Change & support; Open questions",
-      "type": "absence",
-      "claim": "Whether this new alert fires when the client is closed is not documented.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: \"Display a Desktop Alert\" \"new Outlook\" \"closed\". Read the rules support article and returned Learn excerpts; classic Outlook references do not establish closed-client behaviour for the new action.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 46,
-      "where": "rationale: impact",
-      "type": "absence",
-      "claim": "Microsoft does not describe this change as modifying existing rules or default notifications.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: \"Display a Desktop Alert\" \"new Outlook\" rules notifications licensing admin policy; \"new Outlook\" \"RulesEnabled\" \"existing rules\". Read the roadmap and rules support article; neither describes automatic conversion or changes to default notifications.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 47,
-      "where": "front matter: cost; Cost and licensing; rationale: cost",
-      "type": "cost",
-      "claim": "The low cost rating reflects indirect support effort, with no separate action-specific licence or meter published.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365-apps/outlook/get-started/licensing-options",
-      "quote": "For example, a Business Standard or Business Premium plan provides access to a Microsoft 365 email address and the desktop versions of Outlook and other Microsoft 365 apps.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 48,
-      "where": "front matter: roadmapModified",
-      "type": "record",
-      "claim": "The roadmap record was modified on November 25, 2026 at 00:10:31.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"modified\": \"2026-11-25T00:10:31\"",
-      "severity": null,
-      "fix": null
+      "source": "page",
+      "quote": "Tell users moving to new Outlook how to add the action to an existing rule ... Add an action. | Controls rows cover Inbox Rules policy access and an absent action-specific admin switch.",
+      "severity": "minor",
+      "fix": "The At rollout step for editing a user rule and adding an action has no corresponding row; the two existing rows describe administrative policy controls, not this user setting."
     }
   ],
   "precheck": {
-    "at": "2026-12-04T09:44:57.029Z",
+    "at": "2026-12-04T14:10:15.883Z",
     "summary": {
-      "links": 8,
+      "links": 10,
       "unreachable": 0,
       "uiPaths": 1,
       "uiPathsWithMissingWords": 0,
@@ -574,6 +501,11 @@
     "linkChecks": [
       {
         "url": "https://www.microsoft.com/microsoft-365/roadmap?id=496141",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://www.microsoft.com/microsoft-365/roadmap?id=496142",
         "ok": true,
         "status": 200
       },
@@ -599,6 +531,11 @@
       },
       {
         "url": "https://learn.microsoft.com/troubleshoot/outlook/email-management/create-modify-client-only-rule-with-error",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/office/client-developer/outlook/pia/how-to-create-a-rule-to-file-mail-items-from-a-manager-and-flag-them-for-follow-up",
         "ok": true,
         "status": 200
       },
@@ -641,5 +578,12 @@
     ],
     "roadmapDrift": []
   },
-  "history": []
+  "history": [
+    {
+      "date": "2026-12-04",
+      "status": "held",
+      "version": 1,
+      "model": "gpt-6.1-sol"
+    }
+  ]
 }
