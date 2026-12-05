@@ -96,18 +96,20 @@ changes:
     note: "Corrected two statements: Autonomy & actions now gives only the roadmap's description, and Scope now says Microsoft has not documented which role groups can read AI interaction messages for anonymised users."
   - date: "2026-11-27"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 47 statements confirmed"
+  - date: "2026-12-05"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 62 statements contradicted, 0 unconfirmed; taken offline until corrected"
 version: 2
 verification:
-  status: "verified"
-  date: "2026-11-27"
+  status: "held"
+  date: "2026-12-05"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 47
-  confirmed: 47
+  claims: 62
+  confirmed: 61
   unconfirmed: 0
-  contradicted: 0
-  attempts: 0
+  contradicted: 1
+  attempts: 1
   hash: "64c8d30efc9f51e74066c09111475be1"
 ---
 
@@ -197,4 +199,10 @@ Microsoft Learn documents no setting that hides AI prompt and response text from
 risk: Medium. Pseudonymised investigations now show the full text of users' AI prompts and responses, which can identify the person; membership of the Insider Risk Management role groups is the documented control over who investigates alerts.
 cost: Low. Insider Risk Management is included in the licences the Microsoft Purview service description lists; no separate charge for this capability is published, so the cost is admin time on role reviews and privacy sign-off.
 impact: Low. Only Insider Risk Management analysts and investigators see the change; end users notice nothing.
+-->
+
+<!-- verifier-findings (2026-12-05, held; checked by gpt-6.1-sol)
+The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [contradicted, blocker] What's changing: anonymisation paragraph / behaviour: With Show anonymized versions of usernames selected, the user appears under a pseudonym throughout Insider Risk Management. | Found: If you're using the Triage Agent for Insider Risk Management, user names in prioritized alerts aren't anonymized in the Triage Agent dashboard if Show anonymized versions of usernames is enabled. | Fix: Replace 'throughout Insider Risk Management' with 'in Insider Risk Management, subject to documented exceptions', and add: 'If you use the Triage Agent for Insider Risk Management, usernames in prioritized alerts on its dashboard are not anonymised even with this setting enabled.' Cite https://learn.microsoft.com/purview/insider-risk-management-settings-privacy. Keep the existing metadata and file-content exceptions. | Source: https://learn.microsoft.com/purview/insider-risk-management-settings-privacy
 -->

@@ -61,7 +61,7 @@ controls:
       kind: "powershell"
       call: "New-DLPComplianceRule -Name \"Copilot Rule\" -Policy \"Copilot Policy\" -AdvancedRule $advrule -RestrictAccess @(@{setting=\"ExcludeContentProcessing\";value=\"Block\"})"
       docs: "https://learn.microsoft.com/powershell/module/exchangepowershell/new-dlpcompliancepolicy?view=exchange-ps"
-    note: "Enable this location, then configure Content contains > Sensitivity labels with the Prevent Copilot and Cowork from processing content action. Applies to Microsoft 365 Copilot, Copilot Chat and Cowork; stored and actively open files."
+    note: "This path reaches the policy location. Enable it, then configure a rule with Content contains > Sensitivity labels and the Prevent Copilot and Cowork from processing content action. For Microsoft 365 Copilot, Copilot Chat and Cowork."
 confidence: "medium"
 created: "2026-12-05"
 updated: "2026-12-05"
@@ -75,19 +75,9 @@ changes:
     note: "Corrected: licensing now cites the Copilot in OneDrive FAQ (Copilot licence, bundled with Microsoft Copilot); named the Microsoft Copilot for SharePoint service plan switch; stated that the Copilot DLP label rule covers Copilot Chat and open files."
   - date: "2026-12-05"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 48 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 2
-verification:
-  status: "held"
-  date: "2026-12-05"
-  version: 2
-  model: "gpt-6.1-sol"
-  engine: "copilot"
-  claims: 48
-  confirmed: 47
-  unconfirmed: 0
-  contradicted: 1
-  attempts: 2
-  hash: "467c68894b87cf33a5663a8323eef81f"
+  - date: "2026-12-05"
+    note: "Corrected: removed the incomplete admin-centre route for the Microsoft Copilot for SharePoint service plan; noted that the OneDrive FAQ still lists SharePoint Q&A as coming; the Purview path note now says it ends at the policy location."
+version: 3
 ---
 
 ## What's changing
@@ -95,6 +85,8 @@ verification:
 When a user previews a file in OneDrive on the web, a Copilot button now sits at the bottom-right corner of the previewer instead of in the command bar. The roadmap item describes it as an entry point that surfaces contextual prompts tailored to the file type and opens Copilot chat without leaving the preview.
 
 Microsoft's Microsoft 365 Copilot release notes for July 29, 2026 describe the change as shipped: "The file previewer in OneDrive and SharePoint now shows a floating Copilot button at the bottom right corner instead of the command bar." The same entry says the button offers prompts tailored to the file type and quick access to Copilot chat. The release notes for May 19, 2026 describe a related change: suggested Copilot prompts, such as summarising documents or generating FAQs, shown next to the Copilot button when a file is previewed.
+
+The Copilot in OneDrive FAQ still says Q&A is available from OneDrive Web only and that SharePoint support is coming; this differs from the July 29, 2026 release notes ([FAQ](https://support.microsoft.com/en-us/office/frequently-asked-questions-about-copilot-in-onedrive-1bd55d10-7c46-417c-ab3d-e9c7be346947); [release notes](https://learn.microsoft.com/microsoft-365/copilot/release-notes)).
 
 The roadmap item is Launched, as General Availability, for Worldwide (Standard Multi-Tenant) on the Web, with a target date of November CY2025 and a preview date of January CY2026. The roadmap title names OneDrive only; the release notes name both the OneDrive and SharePoint previewers, and the record lists SharePoint among its products.
 
@@ -155,11 +147,11 @@ For the service owner, the decision is less about the button than about what Cop
 <thead><tr><th>Control</th><th>Admin UI</th><th>API and automation</th></tr></thead>
 <tbody>
 <tr><td data-label="Control"><strong>Separate switch for the floating button, independent of Copilot in OneDrive access</strong><br><small>Tenant</small><br><small class="controls__note">No separate previewer-button switch is documented. Microsoft documents disabling Copilot in OneDrive and SharePoint through the Microsoft Copilot for SharePoint service plan.</small></td><td data-label="Admin UI"><em class="controls__gap">Not yet documented</em></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
-<tr><td data-label="Control"><strong>Whether Copilot processes files that carry chosen sensitivity labels</strong><br><small>Tenant</small><br><small class="controls__note">Enable this location, then configure Content contains &gt; Sensitivity labels with the Prevent Copilot and Cowork from processing content action. Applies to Microsoft 365 Copilot, Copilot Chat and Cowork; stored and actively open files.</small></td><td data-label="Admin UI"><strong>Microsoft Purview portal</strong><br>Data Loss Prevention › Policies › + Create policy › Custom › Custom policy › Locations › Microsoft Copilot, Copilot Chat, and Copilot Cowork <a href="https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>New-DLPComplianceRule -Name &quot;Copilot Rule&quot; -Policy &quot;Copilot Policy&quot; -AdvancedRule $advrule -RestrictAccess @(@{setting=&quot;ExcludeContentProcessing&quot;;value=&quot;Block&quot;})</code> <a href="https://learn.microsoft.com/powershell/module/exchangepowershell/new-dlpcompliancepolicy?view=exchange-ps" rel="noopener" class="controls__docs">Learn</a></td></tr>
+<tr><td data-label="Control"><strong>Whether Copilot processes files that carry chosen sensitivity labels</strong><br><small>Tenant</small><br><small class="controls__note">This path reaches the policy location. Enable it, then configure a rule with Content contains &gt; Sensitivity labels and the Prevent Copilot and Cowork from processing content action. For Microsoft 365 Copilot, Copilot Chat and Cowork.</small></td><td data-label="Admin UI"><strong>Microsoft Purview portal</strong><br>Data Loss Prevention › Policies › + Create policy › Custom › Custom policy › Locations › Microsoft Copilot, Copilot Chat, and Copilot Cowork <a href="https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>New-DLPComplianceRule -Name &quot;Copilot Rule&quot; -Policy &quot;Copilot Policy&quot; -AdvancedRule $advrule -RestrictAccess @(@{setting=&quot;ExcludeContentProcessing&quot;;value=&quot;Block&quot;})</code> <a href="https://learn.microsoft.com/powershell/module/exchangepowershell/new-dlpcompliancepolicy?view=exchange-ps" rel="noopener" class="controls__docs">Learn</a></td></tr>
 </tbody>
 </table>
 
-No separate previewer-button switch is documented at the time of writing (December 2026). Microsoft documents disabling Copilot in OneDrive and SharePoint through the Microsoft Copilot for SharePoint service plan: an administrator unchecks **Microsoft Copilot for SharePoint** in the Microsoft 365 admin center > **Turn apps and services on or off**, which disables Copilot in both OneDrive and SharePoint ([FAQ](https://support.microsoft.com/en-us/office/frequently-asked-questions-about-copilot-in-onedrive-1bd55d10-7c46-417c-ab3d-e9c7be346947)). The Copilot settings page in the Microsoft 365 admin center lists no OneDrive or SharePoint previewer setting.
+No separate previewer-button switch is documented at the time of writing (December 2026). Microsoft documents disabling Copilot in OneDrive and SharePoint by unchecking the Microsoft Copilot for SharePoint service plan in the Microsoft 365 admin center ([FAQ](https://support.microsoft.com/en-us/office/frequently-asked-questions-about-copilot-in-onedrive-1bd55d10-7c46-417c-ab3d-e9c7be346947)). The Copilot settings page in the Microsoft 365 admin center lists no OneDrive or SharePoint previewer setting.
 
 Blocking the Copilot app through Integrated Apps is described on [Manage Copilot Chat](https://learn.microsoft.com/copilot/manage/manage-copilot-chat) as blocking Copilot in the Microsoft Copilot app, Teams, Outlook and Copilot Chat on the web. That page does not name OneDrive or the file previewer, so test it before relying on it here.
 
@@ -174,13 +166,4 @@ The DLP rule acts on content, not on the button: Microsoft says excluded items c
 risk: Low. The button is a new way into Copilot chat about a file the user is already previewing, and Microsoft states that Copilot prompts run in the security context of the user who starts them.
 cost: Low. The only cost the sources show is admin time and user communication; Copilot in OneDrive is bundled as part of Microsoft Copilot.
 impact: Medium. People who preview files in OneDrive or SharePoint on the web see the Copilot entry point move from the command bar to a floating button.
--->
-
-<!-- verifier-findings (2026-12-05, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] Governance controls: service-plan disablement path / admin-path: Microsoft 365 admin center > Turn apps and services on or off is a complete route to uncheck Microsoft Copilot for SharePoint. | Found: In the admin center, go to the Billing > Licenses page. Select a product. On the product details page, select Assign licenses. ... Select Turn apps and services on or off to assign or remove access to specific items. | Fix: Remove the incomplete route rather than adding a licensing procedure. Replace the service-plan sentence with 'Microsoft documents disabling Copilot in OneDrive and SharePoint by unchecking the Microsoft Copilot for SharePoint service plan in the Microsoft 365 admin center.' Keep the existing FAQ citation. | Source: https://learn.microsoft.com/microsoft-365/admin/manage/assign-licenses-to-users
-These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] title; summary; What's changing; Scope; Governance guidance; rationale: impact / availability: The floating Copilot button is now present in both OneDrive and SharePoint file previewers. | Found: The file previewer in OneDrive and SharePoint now shows a floating Copilot button at the bottom right corner instead of the command bar. | Fix: Add after the July release-note paragraph: 'The Copilot in OneDrive FAQ still says Q&A is available from OneDrive Web only and that SharePoint support is coming; this differs from the July 29, 2026 release notes.' Cite https://support.microsoft.com/en-us/office/frequently-asked-questions-about-copilot-in-onedrive-1bd55d10-7c46-417c-ab3d-e9c7be346947 alongside the release notes. | Source: https://learn.microsoft.com/microsoft-365/copilot/release-notes
-- [supported, minor] controls[1].ui; Governance controls table / admin-path: The printed Microsoft Purview path reaches the Copilot policy location used to configure label-based content processing restrictions. | Found: Go to Data Loss Prevention > Policies and select + Create policy. Select the Custom template, then Custom policy. On the Locations page, set the Microsoft Copilot, Copilot Chat, and Copilot Cowork location to on. | Fix: The path stops at the policy location rather than the label rule. Replace the first sentence of controls[1].note with 'This path reaches the policy location. Enable it, then configure a rule with Content contains > Sensitivity labels and the Prevent Copilot and Cowork from processing content action.' Keep its existing applicability qualification. | Source: https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about
 -->

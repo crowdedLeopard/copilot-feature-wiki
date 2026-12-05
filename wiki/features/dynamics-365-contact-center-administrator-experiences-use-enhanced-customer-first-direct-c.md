@@ -114,15 +114,17 @@ changes:
     note: "Correction: onboarding path now includes the Copilot AI agent for callback management step; the queue Callback profile row links to the customer-first callback page; the Contact Center admin-center role requirement is added."
   - date: "2026-11-26"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 72 statements confirmed"
+  - date: "2026-12-05"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 76 statements confirmed"
 version: 4
 verification:
   status: "verified"
-  date: "2026-11-26"
+  date: "2026-12-05"
   version: 4
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 72
-  confirmed: 72
+  claims: 76
+  confirmed: 76
   unconfirmed: 0
   contradicted: 0
   attempts: 0

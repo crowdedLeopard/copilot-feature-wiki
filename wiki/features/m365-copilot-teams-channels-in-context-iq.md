@@ -40,6 +40,9 @@ sources:
   - title: "Data, Privacy, and Security for Microsoft Copilot"
     url: "https://learn.microsoft.com/copilot/plan/microsoft-365-copilot-privacy"
     kind: "learn"
+  - title: "Overview of teams and channels in Microsoft Teams"
+    url: "https://learn.microsoft.com/microsoftteams/teams-channels-overview"
+    kind: "learn"
   - title: "Configure Microsoft Copilot settings in the Microsoft 365 admin center"
     url: "https://learn.microsoft.com/copilot/implement/configure-copilot-admin-center"
     kind: "learn"
@@ -83,19 +86,23 @@ changes:
     note: "New briefing: Teams channels in the Context IQ menu of Copilot Chat, with Microsoft Copilot licence gating and no documented admin switch."
   - date: "2026-12-05"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 2 of 42 statements contradicted, 1 unconfirmed; taken offline until corrected"
-version: 1
+  - date: "2026-12-05"
+    note: "Corrected: the owner reminder now covers only members with a Microsoft Copilot licence and Work IQ turned on and no longer promises whole-channel summaries; the licence is no longer called the only lever."
+  - date: "2026-12-05"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 39 statements not yet confirmed"
+version: 2
 verification:
-  status: "held"
+  status: "verified-with-gaps"
   date: "2026-12-05"
-  version: 1
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 42
-  confirmed: 39
+  claims: 39
+  confirmed: 38
   unconfirmed: 1
-  contradicted: 2
-  attempts: 1
-  hash: "c7a0631e4772d6bbe2ba1ee3e5d488d8"
+  contradicted: 0
+  attempts: 0
+  hash: "00fae8c05cea75704c77ab766ded3d39"
 ---
 
 ## What's changing
@@ -148,7 +155,7 @@ Microsoft documents no admin setting for channel references, so licensed users o
 
 ### Before rollout
 - Check which users hold a Microsoft Copilot licence in the Microsoft 365 admin center (Users > Active users), since only they see the **Channels** tab.
-- Remind team and channel owners that any member can now summarise a whole channel, private and shared channels included, in one Copilot prompt.
+- Remind team and channel owners that members with a Microsoft Copilot licence and Work IQ turned on can ask questions grounded in a selected channel, including private and shared channels.
 
 ### At rollout
 - Tell licensed users to type **/** in Copilot Chat on the web and pick a channel from the **Channels** tab to scope a question to it.
@@ -170,7 +177,7 @@ Microsoft documents no admin setting for channel references, so licensed users o
 </tbody>
 </table>
 
-The licence is the only documented lever, and it governs the whole Microsoft Copilot licence, not channel references alone. Microsoft Learn documents no setting that turns off channel references while leaving other references on, in Copilot > Settings, in the Microsoft Graph Copilot admin settings or in the Teams AI policy, at the time of writing (December 2026). What a user can reference follows their channel membership: Microsoft's privacy page says Copilot uses the same underlying controls for data access used in other Microsoft 365 services. The **Work IQ** button that limits references to files is one the support article tells users to turn on or off themselves in chat, not an admin setting.
+The licence gates access to channel references and governs the whole Microsoft Copilot licence, not channel references alone. Microsoft Learn documents no setting that turns off channel references while leaving other references on, in Copilot > Settings, in the Microsoft Graph Copilot admin settings or in the Teams AI policy, at the time of writing (December 2026). What a user can reference follows their channel membership: Microsoft's privacy page says Copilot uses the same underlying controls for data access used in other Microsoft 365 services. The **Work IQ** button that limits references to files is one the support article tells users to turn on or off themselves in chat, not an admin setting.
 
 ## Open questions
 
@@ -184,12 +191,8 @@ cost: Low. Comes with the Microsoft Copilot licence; Microsoft publishes no sepa
 impact: Medium. Microsoft Copilot licence holders using Copilot Chat on the web notice a Channels tab; unlicensed Copilot Chat users see no change and can still reference only files.
 -->
 
-<!-- verifier-findings (2026-12-05, held; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-05, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] Governance guidance: Before rollout, second bullet / licensing: Any channel member can now summarise a channel in one Copilot prompt. | Found: Only files are available to reference for users without a Microsoft Copilot license. Only files are available to reference when you've turned off Work IQ in chat. | Fix: Replace the second Before rollout bullet with: 'Remind team and channel owners that members with a Microsoft Copilot licence and Work IQ turned on can ask questions grounded in a selected channel, including private and shared channels.' | Source: https://support.microsoft.com/en-us/topic/using-context-iq-to-refer-to-specific-files-people-and-more-in-microsoft-365-copilot-and-copilot-chat-272ac2c1-c5f7-49c9-8a42-2a8a87846fa0
-- [unsupported, major] Governance guidance: Before rollout, second bullet / behaviour: A single Copilot prompt can summarise a whole channel. | Found: Searched: Copilot Chat Context IQ Teams channels history limit entire channel summarize; Teams channel references Context IQ Copilot Chat history summarize entire channel limitations. Read the release entry and references support article; neither promises whole-history coverage. | Fix: Replace the second Before rollout bullet with: 'Remind team and channel owners that members with a Microsoft Copilot licence and Work IQ turned on can ask questions grounded in a selected channel, including private and shared channels.' Do not promise whole-channel coverage.
-- [contradicted, blocker] Governance controls, opening sentence / applicability: The Microsoft Copilot licence is the only documented lever for governing access to channel references. | Found: Blocking Copilot through Integrated Apps is a tenant-wide control that you can scope to specific users or groups, including licensed users. This setting blocks Copilot in the Microsoft Copilot app, Teams, Outlook, and Copilot Chat on the web for all users. | Fix: Replace 'The licence is the only documented lever, and it governs the whole Microsoft Copilot licence, not channel references alone.' with 'The licence gates access to channel references and governs the whole Microsoft Copilot licence, not channel references alone.' Keep the separately verified absence of a channel-specific switch. | Source: https://learn.microsoft.com/copilot/manage/manage-copilot-chat
-These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Why it matters; Risk assessment: Data exposure; Governance controls; rationale: risk / applicability: Channel membership supplies the existing data-access boundary for channel conversations, including private and shared channels. | Found: Channels can be open to all team members (standard channels), selected team members (private channels), or selected people both inside and outside the team (shared channels). | Fix: Add https://learn.microsoft.com/microsoftteams/teams-channels-overview to sources alongside the existing Copilot privacy citation to support the channel-membership premise. | Source: https://learn.microsoft.com/microsoftteams/teams-channels-overview
+- [unsupported, major] Why it matters / behaviour: Channel selection makes it easier to summarise a long channel history in a single prompt, including private and shared channels. | Found: Searched: "Copilot Chat" "channel" "entire history" summarize Context IQ; "Microsoft 365 Copilot" "Context IQ" "channel" "summarize". Read Context IQ support and March 10 release notes; they document channel-grounded questions, not long-history summarisation in one prompt. | Fix: Replace 'What does change is how easy it becomes to summarise a long channel history, private and shared channels included, in a single prompt.' with 'What does change is how easy it becomes to ask questions grounded in a selected channel, private and shared channels included.'
 -->

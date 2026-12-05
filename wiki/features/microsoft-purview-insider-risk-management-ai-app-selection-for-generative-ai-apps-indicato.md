@@ -100,15 +100,17 @@ changes:
     note: "Corrected: narrowed the coverage, data exposure and actions statements to what the policy indicators page documents, reworded the cost and impact rationales, and marked the Usage center as preview."
   - date: "2026-11-27"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 50 statements not yet confirmed"
+  - date: "2026-12-05"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 48 statements not yet confirmed"
 version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-11-27"
+  date: "2026-12-05"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 50
-  confirmed: 49
+  claims: 48
+  confirmed: 47
   unconfirmed: 1
   contradicted: 0
   attempts: 0
@@ -208,10 +210,11 @@ cost: Low. Plan for admin time to review app selection; deselecting apps can red
 impact: Low. Expect the operational impact to fall mainly on administrators reviewing app selection and analysts interpreting monitoring coverage.
 -->
 
-<!-- verifier-findings (2026-11-27, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-05, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, major] What's changing: first sentence / behaviour: Before this change, the indicators monitored every available app rather than allowing app selection. | Found: Searched: "Insider Risk Management" "previously" "apps" "monitor"; opened the policy indicators, getting-started and policy templates pages. They describe current selection and defaults, not the earlier monitoring behaviour. | Fix: Remove ', instead of monitoring every available app' from the first sentence of What's changing; retain the documented statement that administrators can choose individual apps.
+- [unsupported, major] What's changing: first sentence / behaviour: Before this change the indicators monitored every available app instead of allowing app selection. | Found: Searched: Insider Risk Management AI app selection previously all apps monitored default; opened policy indicators and getting-started pages and read policy-template search excerpts. These describe current selection and defaults, not the previous design. | Fix: Remove ', instead of monitoring every available app' from the first sentence of What's changing.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] What's changing; Risk assessment: Security & identity; Scope; Governance controls / applicability: Insider Risk Management settings are tenant-wide and apply across policies regardless of template. | Found: Insider Risk Management settings apply to all Insider Risk Management policies, regardless of the template you choose when creating a policy. | Fix: Add https://learn.microsoft.com/purview/insider-risk-management-settings to sources as 'Learn about Insider Risk Management settings'; it directly supports the cross-policy scope statement. | Source: https://learn.microsoft.com/purview/insider-risk-management-settings
+- [supported, minor] controls[0].ui; Governance controls: first table row / admin-path: App selection is at Microsoft Purview portal > Insider Risk Management > Settings > Policy indicators > Generative AI apps indicators > Choose apps to monitor. | Found: Expand Generative AI apps indicators. ... For Microsoft Copilot experiences and Enterprise AI apps, select Choose apps to monitor. ... From the side panel, you can select or clear the checkbox for each app to include or exclude it from monitoring. | Fix: Use 'Insider Risk Management > Settings > Policy indicators > Generative AI apps indicators > Microsoft Copilot experiences or Enterprise AI apps > Choose apps to monitor > app checkbox' on the Microsoft Purview portal UI side, as documented at https://learn.microsoft.com/purview/insider-risk-management-settings-policy-indicators. | Source: https://learn.microsoft.com/purview/insider-risk-management-settings-policy-indicators
+- [supported, minor] controls[1].ui; Governance guidance: Before rollout / admin-path: Generative AI indicator enablement is under Microsoft Purview portal > Insider Risk Management > Settings > Policy indicators > Generative AI apps indicators. | Found: Select Settings, then select Policy indicators. ... Select one or more policy indicators. ... In the Microsoft Purview portal, go to Insider Risk Management > Settings > Policy indicators. ... Expand Generative AI apps indicators. | Fix: Append '> indicator' to controls[1].ui.path and the matching rendered path, indicating the generative AI indicator the administrator selects on this page: https://learn.microsoft.com/purview/insider-risk-management-settings-policy-indicators. | Source: https://learn.microsoft.com/purview/insider-risk-management-settings-policy-indicators
 -->

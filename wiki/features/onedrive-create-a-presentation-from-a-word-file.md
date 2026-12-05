@@ -81,15 +81,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 43 statements confirmed"
   - date: "2026-12-01"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 43 statements confirmed"
+  - date: "2026-12-05"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 41 statements not yet confirmed"
 version: 3
 verification:
-  status: "verified"
-  date: "2026-12-01"
+  status: "verified-with-gaps"
+  date: "2026-12-05"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 43
-  confirmed: 43
+  claims: 41
+  confirmed: 41
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -181,4 +183,11 @@ The licence is the only documented route to who can use this feature, and it gov
 risk: Low. The roadmap describes a one-click draft built from a Word file, limited to users with a Copilot licence; it describes no new data source or automatic action.
 cost: Medium. The roadmap item says the feature requires a Copilot licence, which Microsoft sells with Microsoft 365 E7 or as an add-on; no separate charge for this feature is published.
 impact: Medium. Copilot-licensed users who work in OneDrive on the web would notice it; unlicensed users are outside the roadmap's stated scope.
+-->
+
+<!-- verifier-findings (2026-12-05, verified-with-gaps; checked by gpt-6.1-sol)
+The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
+- [supported, minor] Cost and licensing: Licence / licensing: The cited License options page lists eligible prerequisite plans, including Microsoft 365 E3 and E5. | Found: The following plans are eligible prerequisite licenses for Microsoft Copilot. ... Microsoft 365 E5Microsoft 365 E3 | Fix: The indexed excerpt supports the old wording, but the live page, updated 4 December 2026, no longer has this list and says Copilot can also be purchased without a qualifying subscription. Replace ', and lists the eligible prerequisite plans (for example Microsoft 365 E3 and E5)' with '. The page also says Microsoft 365 Copilot can be purchased without a qualifying Microsoft 365 subscription; users need licences for the Microsoft 365 apps and services where they plan to use Copilot'. Rename the source title and linked title to 'What you need to use Microsoft Copilot'. Keep https://learn.microsoft.com/copilot/plan/copilot-license-options. | Source: https://learn.microsoft.com/copilot/plan/copilot-license-options#microsoft-copilot-licenses
+- [supported, minor] Cost and licensing: Licence / licensing: Microsoft Copilot Business is described as an add-on for organisations with eligible Microsoft 365 Business licences. | Found: Microsoft Copilot Business is an add-on for organizations with up to 300 users that have eligible Microsoft 365 Business licenses. | Fix: The Learn search excerpt supports this statement, but it is absent from the current live version of the cited page. Remove the sentence 'The same page describes Microsoft Copilot Business as an add-on for organisations with up to 300 users that have eligible Microsoft 365 Business licences.' Retain the narrower open question about whether the roadmap licence includes Copilot Business. | Source: https://learn.microsoft.com/copilot/plan/copilot-license-options#microsoft-copilot-licenses
 -->

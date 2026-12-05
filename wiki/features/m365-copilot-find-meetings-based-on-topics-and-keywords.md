@@ -103,10 +103,12 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 57 statements not yet confirmed"
   - date: "2026-12-02"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 55 statements not yet confirmed"
+  - date: "2026-12-05"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 55 statements not yet confirmed"
 version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-02"
+  date: "2026-12-05"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
@@ -204,9 +206,9 @@ cost: Low. The feature is listed in the Microsoft 365 Copilot release notes with
 impact: Medium. Copilot users notice that meeting searches now match chat and transcript text; administrators and other users see no change.
 -->
 
-<!-- verifier-findings (2026-12-02, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-05, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Governance guidance: Before rollout, transcription checklist / admin-path: The transcription checklist directs administrators to Teams admin center > Meetings > Meeting policies. | Found: Select the policy that you want to edit or create a new one. | Fix: Complete the checklist parenthetical as 'Teams admin center > Meetings > Meeting policies > policy > Transcription', matching controls[1].ui and https://learn.microsoft.com/microsoftteams/meeting-transcription-captions. | Source: https://learn.microsoft.com/microsoftteams/meeting-transcription-captions
-- [supported, minor] Governance guidance: Before rollout, licence checklist / admin-path: The licence-inspection checklist directs administrators to Microsoft 365 admin center > Billing > Licenses. | Found: On the **Licenses** page, assignments are displayed based on how the license was applied: | Fix: Complete the checklist parenthetical as 'Microsoft 365 admin center > Billing > Licenses > product', reaching that product's assignments as documented at https://learn.microsoft.com/microsoft-365/admin/manage/assign-licenses-to-users. | Source: https://learn.microsoft.com/microsoft-365/admin/manage/assign-licenses-to-users
+- [supported, minor] Governance guidance: Before rollout, transcription checklist / admin-path: The transcription checklist directs administrators to Teams admin center > Meetings > Meeting policies. | Found: Select the policy that you want to edit or create a new one. Toggle **Transcription** **On** or **Off**. | Fix: Complete the checklist parenthetical as 'Teams admin center > Meetings > Meeting policies > policy > Transcription', matching controls[1].ui and https://learn.microsoft.com/microsoftteams/meeting-transcription-captions. | Source: https://learn.microsoft.com/microsoftteams/meeting-transcription-captions
+- [supported, minor] Governance guidance: Before rollout, licence checklist / admin-path: The licence-inspection checklist directs administrators to Microsoft 365 admin center > Billing > Licenses. | Found: Select a product. On the **Licenses** page, assignments are displayed based on how the license was applied: | Fix: Complete the checklist parenthetical as 'Microsoft 365 admin center > Billing > Licenses > product', reaching that product's assignments as documented at https://learn.microsoft.com/microsoft-365/admin/manage/assign-licenses-to-users. | Source: https://learn.microsoft.com/microsoft-365/admin/manage/assign-licenses-to-users
 -->

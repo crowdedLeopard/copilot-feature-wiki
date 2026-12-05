@@ -4,10 +4,10 @@
   "title": "OneDrive and SharePoint: Copilot context menu and AI actions for reviewing PDFs on the web",
   "status": "held",
   "date": "2026-12-05",
-  "version": 1,
+  "version": 2,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
-  "attempts": 1,
+  "attempts": 2,
   "standard": "8d9ea11d6387",
   "writerStandard": "09a7e0bf2292",
   "verifierVerdict": "hold",
@@ -16,25 +16,58 @@
     "reason": "failed",
     "since": "2026-12-05",
     "reasons": [
-      "1 blocking finding (claim 28)"
+      "2 blocking findings (claims 13, 14)"
     ]
   },
   "counts": {
-    "claims": 40,
+    "claims": 41,
     "confirmed": 39,
-    "unconfirmed": 1,
-    "contradicted": 0,
-    "blocker": 1,
+    "unconfirmed": 0,
+    "contradicted": 2,
+    "blocker": 2,
     "major": 0,
     "minor": 2
   },
-  "summary": "Hold: the briefing promises access from any PDF a user opens, but Microsoft has not documented that unrestricted availability. The roadmap facts and licence-assignment controls check out; the licensing field should also acknowledge the published product-level entitlement while retaining the narrower uncertainty about these new actions.",
+  "summary": "Hold: Microsoft documents the licence requirement and default for Copilot in OneDrive, including PDF context-menu actions. The briefing incorrectly treats both as unpublished; its roadmap facts and licence-assignment controls are supported.",
   "claims": [
     {
       "n": 1,
-      "where": "front matter: status; summary; What's changing; Scope",
+      "where": "What's changing; title; summary",
       "type": "record",
-      "claim": "Microsoft has launched this PDF-review capability.",
+      "claim": "This item introduces PDF review using a Copilot context menu and AI actions.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Microsoft Copilot (Microsoft M365): Review PDFs using Copilot context menu and AI actions",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 2,
+      "where": "What's changing; summary; Why it matters; Risk assessment; rationale: risk",
+      "type": "record",
+      "claim": "Copilot explains selected PDF text in plain language.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "It explains selected text in plain language",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 3,
+      "where": "What's changing; Risk assessment: Autonomy & actions",
+      "type": "record",
+      "claim": "Users can customise the prompt for tailored results.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "lets you customize the prompt for tailored results",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 4,
+      "where": "front matter: status; summary; What's changing; Why it matters; Scope",
+      "type": "record",
+      "claim": "The roadmap status is Launched.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"status\": \"Launched\", \"statusKey\": \"launched\"",
@@ -42,7 +75,7 @@
       "fix": null
     },
     {
-      "n": 2,
+      "n": 5,
       "where": "front matter: releasePhase; What's changing; Scope",
       "type": "record",
       "claim": "The release phase is General Availability.",
@@ -53,7 +86,7 @@
       "fix": null
     },
     {
-      "n": 3,
+      "n": 6,
       "where": "front matter: targetDate; What's changing; Scope",
       "type": "record",
       "claim": "The roadmap target is January CY2026.",
@@ -64,21 +97,10 @@
       "fix": null
     },
     {
-      "n": 4,
-      "where": "front matter: previewDate",
+      "n": 7,
+      "where": "front matter: products; title; What's changing; Scope",
       "type": "record",
-      "claim": "The record supplies no preview date.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"previewDate\": null",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 5,
-      "where": "title; front matter: products; What's changing",
-      "type": "record",
-      "claim": "The feature is associated with OneDrive, SharePoint and Microsoft Copilot (Microsoft 365).",
+      "claim": "The listed products are OneDrive, SharePoint and Microsoft Copilot (Microsoft 365).",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"products\": [\"OneDrive\", \"SharePoint\", \"Microsoft Copilot (Microsoft 365)\"]",
@@ -86,10 +108,10 @@
       "fix": null
     },
     {
-      "n": 6,
-      "where": "title; front matter: platforms; summary; What's changing; Scope",
+      "n": 8,
+      "where": "front matter: platforms; title; summary; What's changing; Scope",
       "type": "record",
-      "claim": "The listed platform is Web.",
+      "claim": "The platform listed for the feature is Web.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"platforms\": [\"Web\"]",
@@ -97,7 +119,7 @@
       "fix": null
     },
     {
-      "n": 7,
+      "n": 9,
       "where": "front matter: clouds; What's changing; Scope",
       "type": "record",
       "claim": "The roadmap lists Worldwide (Standard Multi-Tenant), GCC, GCC High and DoD.",
@@ -108,10 +130,21 @@
       "fix": null
     },
     {
-      "n": 8,
+      "n": 10,
+      "where": "front matter: previewDate",
+      "type": "record",
+      "claim": "No preview date is supplied in the roadmap record.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"previewDate\": null",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 11,
       "where": "front matter: roadmapModified",
       "type": "record",
-      "claim": "The roadmap record was modified on February 25, 2026 at 00:15:23.",
+      "claim": "The roadmap modification timestamp is 2026-02-25T00:15:23.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"modified\": \"2026-02-25T00:15:23\"",
@@ -119,128 +152,40 @@
       "fix": null
     },
     {
-      "n": 9,
-      "where": "summary; What's changing; Risk assessment; rationale: risk",
-      "type": "record",
-      "claim": "Copilot explains selected PDF text in plain language.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "It explains selected text in plain language",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 10,
-      "where": "What's changing; Risk assessment: Autonomy & actions",
-      "type": "record",
-      "claim": "The roadmap describes customizing the prompt for tailored results.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "lets you customize the prompt for tailored results",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 11,
-      "where": "title; What's changing; Risk assessment: Change & support; rationale: impact",
-      "type": "record",
-      "claim": "The feature introduces a Copilot context menu and AI actions for PDF review.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "Microsoft Copilot (Microsoft M365): Review PDFs using Copilot context menu and AI actions",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 12,
       "where": "What's changing; Scope: Rollout",
       "type": "absence",
-      "claim": "No Message center post was supplied for this check.",
+      "claim": "No Message center post was supplied for this item.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: supplied pre-check and roadmap record for Message Center posts. The supplied pre-check contains control rows, automatic checks and the roadmap record, with no Message Center post section or message_center_post content.",
+      "quote": "Searched: Read the supplied pre-check and roadmap record in full; neither supplies a Message Center post or an act-by date.",
       "severity": null,
       "fix": null
     },
     {
       "n": 13,
-      "where": "What's changing; front matter: changes",
-      "type": "absence",
-      "claim": "Microsoft Learn has no documentation specifically describing this PDF context-menu feature.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: OneDrive SharePoint PDF Copilot context menu explain selected text 536574 license default rollout; \"PDF\" \"context menu\" \"Copilot\" \"OneDrive\"; \"536574\". Opened release notes and searched their text; no matching feature entry.",
-      "severity": null,
-      "fix": null
+      "where": "front matter: defaultState; summary; What's changing; Why it matters",
+      "type": "default",
+      "claim": "The default is unknown because Microsoft has not stated what happens on arrival.",
+      "status": "contradicted",
+      "source": "https://support.microsoft.com/en-us/office/frequently-asked-questions-about-copilot-in-onedrive-1bd55d10-7c46-417c-ab3d-e9c7be346947",
+      "quote": "Copilot in OneDrive is bundled as a part of Microsoft Copilot and is always on for licensed users.",
+      "severity": "blocker",
+      "fix": "Set defaultState to \"on\". Replace statements that the default is unpublished with: \"Microsoft's Copilot in OneDrive FAQ says it is always on for licensed users; not all features are available to all users in all markets.\" Cite https://support.microsoft.com/en-us/office/frequently-asked-questions-about-copilot-in-onedrive-1bd55d10-7c46-417c-ab3d-e9c7be346947. The getting-started page explicitly includes PDF context-menu actions in Copilot in OneDrive."
     },
     {
       "n": 14,
-      "where": "front matter: defaultState; summary; What's changing; Why it matters",
-      "type": "default",
-      "claim": "Microsoft has not stated the default on arrival for this particular new PDF context menu.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: OneDrive SharePoint PDF Copilot context menu explain selected text 536574 license default rollout; \"PDF\" \"context menu\" Copilot default license admin switch. Read requirements, release notes and OneDrive FAQ; general Copilot defaults do not name this menu.",
-      "severity": null,
-      "fix": null
+      "where": "front matter: licensing; summary; What's changing; Cost and licensing; Scope; rationale: cost",
+      "type": "licensing",
+      "claim": "The licensing model and whether Copilot Chat users can use these PDF actions are not yet published.",
+      "status": "contradicted",
+      "source": "https://support.microsoft.com/office/get-started-with-copilot-in-onedrive-7fc81e10-e0cf-4da8-af2e-9876a2770e5d",
+      "quote": "You need a Microsoft 365 Copilot license to use Copilot in OneDrive and SharePoint. ... Review PDFs from the context menu: Use Copilot actions on a PDF directly from the OneDrive context menu.",
+      "severity": "blocker",
+      "fix": "Set licensing.model to \"included\" and licensing.notes to \"PDF context-menu actions are part of Copilot in OneDrive. Microsoft says users need a Microsoft 365 Copilot licence to use Copilot in OneDrive and SharePoint.\" Cite https://support.microsoft.com/office/get-started-with-copilot-in-onedrive-7fc81e10-e0cf-4da8-af2e-9876a2770e5d. Replace repeated claims that the licence or licensed audience is unpublished with that sentence, including the cost rationale and the licence-assignment row's note. Remove the open question about Copilot Chat eligibility."
     },
     {
       "n": 15,
-      "where": "front matter: licensing.model; licensing.notes; Cost and licensing; rationale: cost",
-      "type": "licensing",
-      "claim": "Licensing is unknown because Microsoft has not published an entitlement specific to the PDF context menu.",
-      "status": "supported",
-      "source": "https://support.microsoft.com/office/1bd55d10-7c46-417c-ab3d-e9c7be346947",
-      "quote": "Copilot in OneDrive is bundled as a part of Microsoft Copilot and is always on for licensed users.",
-      "severity": "minor",
-      "fix": "Set licensing.model to included. Replace its notes with: 'Copilot in OneDrive is bundled as part of Microsoft Copilot; work or school users need a Copilot licence. Microsoft has not published an entitlement specific to these new PDF context-menu actions.' Cite https://support.microsoft.com/office/1bd55d10-7c46-417c-ab3d-e9c7be346947. In the cost rationale, replace 'Licensing for this feature is not yet published' with 'An entitlement specific to these new PDF actions is not yet published'."
-    },
-    {
-      "n": 16,
-      "where": "What's changing; Cost and licensing; Scope: Users; controls[1].note; rationale: impact",
-      "type": "absence",
-      "claim": "Microsoft has not specifically said whether unlicensed Copilot Chat users see this new PDF context menu.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Copilot OneDrive PDF review explain selected text license pricing limits Copilot Chat; \"Copilot in OneDrive\" \"license\" PDF. Read requirements, licence options, service description and OneDrive FAQ; none names Chat eligibility for this menu.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 17,
-      "where": "Cost and licensing: Not yet published",
-      "type": "absence",
-      "claim": "Microsoft has not published a charge specific to these new PDF actions.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Copilot OneDrive PDF review explain selected text license pricing limits Copilot Chat. Read requirements, licence options, service description, OneDrive FAQ and Copilot in SharePoint prerequisites; no separate price for this menu.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 18,
-      "where": "Cost and licensing: Not yet published",
-      "type": "absence",
-      "claim": "Microsoft has not published a limit specific to these new PDF context-menu actions.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Copilot OneDrive PDF review explain selected text license pricing limits Copilot Chat. Read OneDrive FAQ and Copilot in SharePoint usage limits; general limits are published, but neither identifies this menu's specific limits.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 19,
-      "where": "controls[0]; summary; Risk assessment; Governance controls; rationale: risk",
-      "type": "absence",
-      "claim": "No tenant-wide or site-level switch specifically for these PDF actions alone is documented on either surface.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: OneDrive SharePoint PDF Copilot AI actions disable tenant site admin setting Set-SPOTenant Microsoft Graph. Read Copilot settings, Set-SPOTenant, SharePoint getting-started and OneDrive FAQ; controls found govern broader Copilot experiences, not this menu alone.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 20,
       "where": "front matter: licensing.notes; Cost and licensing",
       "type": "licensing",
       "claim": "Microsoft Copilot users need a Microsoft Copilot licence.",
@@ -251,10 +196,10 @@
       "fix": null
     },
     {
-      "n": 21,
+      "n": 16,
       "where": "front matter: licensing.notes; Cost and licensing",
       "type": "licensing",
-      "claim": "Copilot Chat does not require a Microsoft Copilot licence.",
+      "claim": "A Microsoft Copilot licence is not required for Copilot Chat.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/plan/microsoft-copilot-requirements",
       "quote": "A Microsoft Copilot license isn't required for Copilot Chat.",
@@ -262,21 +207,43 @@
       "fix": null
     },
     {
-      "n": 22,
+      "n": 17,
       "where": "Cost and licensing",
       "type": "licensing",
-      "claim": "Microsoft Copilot is available with Microsoft 365 E7 or as an add-on for eligible commercial, US Government and education plans.",
+      "claim": "Microsoft Copilot is available with Microsoft 365 E7.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/plan/copilot-license-options",
-      "quote": "Microsoft Copilot is available with Microsoft 365 E7 or as an add-on for eligible commercial, US Government, and education Microsoft 365 subscription plans.",
+      "quote": "Microsoft Copilot is available with Microsoft 365 E7",
       "severity": null,
       "fix": null
     },
     {
-      "n": 23,
+      "n": 18,
+      "where": "Cost and licensing",
+      "type": "licensing",
+      "claim": "Microsoft Copilot is available as an add-on for eligible commercial, US Government and education Microsoft 365 subscription plans.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/plan/copilot-license-options",
+      "quote": "or as an add-on for eligible commercial, US Government, and education Microsoft 365 subscription plans.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 19,
+      "where": "What's changing; front matter: changes",
+      "type": "absence",
+      "claim": "Microsoft Learn does not yet describe this specific PDF context-menu feature.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"536574\"; \"PDF\" \"context menu\" \"Copilot\" OneDrive SharePoint. Read Learn release notes and requirements; no matching Learn description. Microsoft's OneDrive support page does list PDF context-menu actions.",
+      "severity": "minor",
+      "fix": "Replace the roadmap-only framing with: \"Microsoft's Copilot in OneDrive getting-started page lists PDF context-menu actions and states the licence requirement; the roadmap supplies the description of selected-text explanations and custom prompts.\" Add https://support.microsoft.com/office/get-started-with-copilot-in-onedrive-7fc81e10-e0cf-4da8-af2e-9876a2770e5d to sources."
+    },
+    {
+      "n": 20,
       "where": "What's changing; Risk assessment: Change & support; Governance guidance",
       "type": "behaviour",
-      "claim": "The July 29, 2026 release notes describe a floating Copilot button in the OneDrive and SharePoint file previewer.",
+      "claim": "The OneDrive and SharePoint file previewer has a floating Copilot button.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/release-notes",
       "quote": "The file previewer in OneDrive and SharePoint now shows a floating Copilot button at the bottom right corner instead of the command bar.",
@@ -284,120 +251,98 @@
       "fix": null
     },
     {
-      "n": 24,
+      "n": 21,
       "where": "What's changing",
       "type": "behaviour",
-      "claim": "The floating Copilot button offers prompts tailored to the file type.",
+      "claim": "The floating button offers prompts tailored to the file type.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/release-notes",
-      "quote": "This button offers prompts tailored to the file type and quick access to Copilot chat.",
+      "quote": "This button offers prompts tailored to the file type",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 22,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "The floating button offers quick access to Copilot chat.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/release-notes",
+      "quote": "and quick access to Copilot chat.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 23,
+      "where": "What's changing",
+      "type": "date",
+      "claim": "The July 29, 2026 release notes describe the floating Copilot button.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/release-notes#july-29,-2026",
+      "quote": "July 29, 2026 ... Floating Copilot icon in File Previewer for OneDrive ... Roadmap ID: 513432",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 24,
+      "where": "What's changing; Governance guidance: At rollout",
+      "type": "behaviour",
+      "claim": "Summarize and Explain in the Microsoft Edge PDF reader are a separate feature with roadmap ID 498641.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/release-notes",
+      "quote": "Summarize and explain PDFs with Copilot in Microsoft Edge ... Roadmap ID: 498641",
       "severity": null,
       "fix": null
     },
     {
       "n": 25,
       "where": "What's changing",
-      "type": "behaviour",
-      "claim": "The floating Copilot button offers quick access to Copilot chat.",
+      "type": "applicability",
+      "claim": "The release notes say the Edge PDF actions follow existing Copilot in Edge enterprise controls, not that those Edge controls govern this OneDrive feature.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/release-notes",
-      "quote": "This button offers prompts tailored to the file type and quick access to Copilot chat.",
+      "quote": "The existing Ask Copilot experience in the Microsoft Edge PDF reader now includes two additional actions-Summarize and Explain ... These actions follow the same enterprise controls and policies already applied to Copilot in Edge.",
       "severity": null,
       "fix": null
     },
     {
       "n": 26,
-      "where": "What's changing; Governance guidance: At rollout",
-      "type": "behaviour",
-      "claim": "Summarize and Explain in the Microsoft Edge PDF reader are associated with the separate roadmap item 498641.",
+      "where": "controls[0]; summary; Risk assessment; Governance controls; rationale: risk",
+      "type": "absence",
+      "claim": "No dedicated tenant-wide or site-level switch for these PDF actions alone is documented.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/release-notes",
-      "quote": "Roadmap ID: 498641. The existing Ask Copilot experience in the Microsoft Edge PDF reader now includes two additional actions-Summarize and Explain",
+      "source": null,
+      "quote": "Searched: OneDrive SharePoint PDF selected text Copilot disable tenant site switch Set-SPOTenant Microsoft Graph; Copilot PDF context menu SharePoint OneDrive PowerShell Graph disable setting. Read admin settings, Set-SPOTenant, SharePoint setup and OneDrive FAQ; no PDF-only switch.",
       "severity": null,
       "fix": null
     },
     {
       "n": 27,
-      "where": "What's changing",
-      "type": "applicability",
-      "claim": "The release notes' statement about existing enterprise controls concerns Copilot in Edge, not the OneDrive and SharePoint PDF context menu.",
+      "where": "controls[1].ui; Governance guidance; rendered controls table",
+      "type": "admin-path",
+      "claim": "Direct licence assignment is under Microsoft 365 admin center > Users > Active users > user > Licenses and Apps > Licenses.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/release-notes",
-      "quote": "These actions follow the same enterprise controls and policies already applied to Copilot in Edge.",
+      "source": "https://learn.microsoft.com/microsoft-365/admin/manage/assign-licenses-to-users",
+      "quote": "go to the Users > Active users page. ... Select the row of the user ... select Licenses and Apps. ... Expand the Licenses section, select the boxes for the licenses that you want to assign",
       "severity": null,
       "fix": null
     },
     {
       "n": 28,
-      "where": "Why it matters",
-      "type": "availability",
-      "claim": "The feature is one selection away from any PDF a user opens in OneDrive or SharePoint on the web.",
-      "status": "unsupported",
-      "source": null,
-      "quote": "Searched: OneDrive SharePoint PDF Copilot context menu explain selected text 536574 license default rollout; Copilot OneDrive PDF review explain selected text license pricing limits Copilot Chat. Read roadmap, release notes and OneDrive FAQ; none supports access from any open PDF.",
-      "severity": "blocker",
-      "fix": "Replace the sentence with: 'The roadmap describes a new way to ask Copilot to explain selected PDF text in OneDrive and SharePoint on the web.' Do not promise access from any PDF: neither the record nor a Microsoft page establishes unrestricted file or user eligibility for this menu."
+      "where": "controls[1].api; rendered controls table",
+      "type": "command",
+      "claim": "Set-MgUserLicense -UserId $userUPN -AddLicenses @{SkuId = \"<SkuId>\"} -RemoveLicenses @() directly assigns the selected SKU to the user.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/enterprise/assign-licenses-to-user-accounts-with-microsoft-365-powershell",
+      "quote": "To assign a license to a user, use the following command in PowerShell. ... Set-MgUserLicense -UserId $userUPN -AddLicenses @{SkuId = \"<SkuId>\"} -RemoveLicenses @()",
+      "severity": null,
+      "fix": null
     },
     {
       "n": 29,
-      "where": "Risk assessment: Security & identity",
-      "type": "absence",
-      "claim": "Microsoft has not described a new identity, permission or consent model specifically for these PDF actions.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Copilot OneDrive SharePoint PDF context menu sensitivity labels Purview audit permissions identity. Read requirements, OneDrive FAQ and architecture-data-protection-auditing; existing permission protections are documented, but no new model for this menu.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 30,
-      "where": "Risk assessment: Autonomy & actions",
-      "type": "record",
-      "claim": "The roadmap does not describe editing, saving or sharing the PDF.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "Copilot makes PDF reviews faster and easier. It explains selected text in plain language and lets you customize the prompt for tailored results—so you spend less time switching between apps.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 31,
-      "where": "controls[1].ui; Governance guidance; Governance controls table",
-      "type": "admin-path",
-      "claim": "Direct licence assignment is reached in Microsoft 365 admin center through Users > Active users > user > Licenses and Apps > Licenses.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/admin/manage/assign-licenses-to-users",
-      "quote": "In the admin center, go to the Users > Active users page. Select the row of the user that you want to assign a license to. In the right pane, select Licenses and Apps. Expand the Licenses section",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 32,
-      "where": "controls[1].api; Governance controls table",
-      "type": "command",
-      "claim": "Set-MgUserLicense -UserId $userUPN -AddLicenses @{SkuId = \"<SkuId>\"} -RemoveLicenses @() directly assigns the selected licence.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/enterprise/assign-licenses-to-user-accounts-with-microsoft-365-powershell",
-      "quote": "To assign a license to a user, use the following command in PowerShell. Set-MgUserLicense -UserId $userUPN -AddLicenses @{SkuId = \"<SkuId>\"} -RemoveLicenses @()",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 33,
-      "where": "controls[1].note; Scope: Roles; Governance controls",
-      "type": "role",
-      "claim": "Assigning licences requires at least the License Administrator or User Administrator role.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/admin/manage/assign-licenses-to-users",
-      "quote": "You must be at least a License or User Administrator to assign licenses.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 34,
       "where": "Scope: Roles",
       "type": "role",
-      "claim": "AI Administrator gives access to Copilot and AI administration without requiring Global Administrator.",
+      "claim": "The AI Administrator role provides Copilot and AI administration access without requiring Global Administrator permissions.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/plan/microsoft-copilot-requirements",
       "quote": "The AI Administrator role provides access to Copilot and AI administration capabilities without requiring Global Administrator permissions.",
@@ -405,32 +350,43 @@
       "fix": null
     },
     {
-      "n": 35,
-      "where": "controls[0].note; Governance controls",
-      "type": "absence",
-      "claim": "The cited Microsoft 365 admin center Copilot settings page lists no OneDrive or SharePoint PDF setting.",
+      "n": 30,
+      "where": "controls[1].note; Scope: Roles; Governance controls",
+      "type": "role",
+      "claim": "Assigning licences requires at least a License Administrator or User Administrator.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: \"PDF\" \"context menu\" Copilot default license admin switch. Read configure-copilot-admin-center in full, including User access, Data access, Copilot actions and Other settings; no OneDrive or SharePoint PDF switch is listed.",
+      "source": "https://learn.microsoft.com/microsoft-365/admin/manage/assign-licenses-to-users",
+      "quote": "You must be at least a License or User Administrator to assign licenses.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 36,
+      "n": 31,
       "where": "controls[0].note; Governance controls",
       "type": "absence",
-      "claim": "The Set-SPOTenant reference lists no parameter specifically for Copilot in the file viewer.",
+      "claim": "The cited Microsoft 365 admin center Copilot settings page lists no OneDrive or SharePoint PDF-specific setting.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: OneDrive SharePoint PDF Copilot AI actions disable tenant site admin setting Set-SPOTenant Microsoft Graph. Searched the fetched Set-SPOTenant reference for Copilot, PDF and KnowledgeAgentScope; no file-viewer Copilot parameter appears.",
+      "quote": "Searched: Read Configure Microsoft Copilot settings in the Microsoft 365 admin center in full, including User access, Data access, Copilot actions and Other settings; no OneDrive or SharePoint PDF-specific setting is listed.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 37,
+      "n": 32,
+      "where": "controls[0].note; Governance controls",
+      "type": "absence",
+      "claim": "The Set-SPOTenant reference has no parameter for Copilot in the file viewer.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Copilot, KnowledgeAgent, PDF and file-viewer names in the fetched Set-SPOTenant reference. Copilot-related matches were KnowledgeAgent parameters; the PDF parameter concerns sensitivity labels, not PDF Copilot actions.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 33,
       "where": "Governance controls",
       "type": "behaviour",
-      "claim": "KnowledgeAgentScope controls which SharePoint sites the Knowledge Agent feature is available on, rather than being a PDF context-menu parameter.",
+      "claim": "The Set-SPOTenant reference describes KnowledgeAgentScope as controlling which SharePoint sites have the Knowledge Agent feature.",
       "status": "supported",
       "source": "https://learn.microsoft.com/powershell/module/microsoft.online.sharepoint.powershell/set-spotenant?view=sharepoint-ps",
       "quote": "This parameter allows administrators to control which SharePoint sites the Knowledge Agent feature is available on.",
@@ -438,43 +394,98 @@
       "fix": null
     },
     {
-      "n": 38,
-      "where": "Scope: Rollout",
+      "n": 34,
+      "where": "Governance controls",
+      "type": "behaviour",
+      "claim": "Knowledge Agent is a different feature from these PDF context-menu actions.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/copilot-in-sharepoint-get-started",
+      "quote": "Copilot in SharePoint brings agentic capabilities into SharePoint so teams can ask questions, run workflows, and create sites, pages, interactive reports, and Office files ... parameter names ... keep the preview naming for compatibility.",
+      "severity": "minor",
+      "fix": "Add https://learn.microsoft.com/sharepoint/copilot-in-sharepoint-get-started to sources for the distinction between the broader SharePoint agentic experience and PDF context-menu actions."
+    },
+    {
+      "n": 35,
+      "where": "Risk assessment: Security & identity",
       "type": "absence",
-      "claim": "Microsoft has not described rollout mechanics specifically for this roadmap item.",
+      "claim": "Microsoft has not described a new identity, permission or consent model specific to these PDF actions.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: OneDrive SharePoint PDF Copilot context menu explain selected text 536574 license default rollout; \"536574\". Read roadmap and searched release notes for the ID and PDF context menu; no item-specific deployment instructions were found.",
+      "quote": "Searched: OneDrive SharePoint PDF Copilot context menu sensitivity labels Purview audit identity permissions. Read Copilot requirements, data protection and OneDrive getting-started and FAQ pages; they describe existing accounts and file permissions, not a new model for these actions.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 36,
+      "where": "Risk assessment: Autonomy & actions",
+      "type": "record",
+      "claim": "The roadmap description does not describe editing, saving or sharing the PDF.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Copilot makes PDF reviews faster and easier. It explains selected text in plain language and lets you customize the prompt for tailored results—so you spend less time switching between apps.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 37,
+      "where": "Cost and licensing: Not yet published",
+      "type": "absence",
+      "claim": "No charge specific to PDF context-menu actions is published.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: OneDrive SharePoint PDF Copilot context menu licensing price limits Copilot Chat. Read Copilot requirements, licence options, service description, OneDrive prerequisites and FAQ; they give product entitlement but no separate price or meter for these actions.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 38,
+      "where": "Cost and licensing: Not yet published",
+      "type": "absence",
+      "claim": "No limit specific to these PDF context-menu actions is published.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: OneDrive SharePoint PDF Copilot context menu licensing price limits Copilot Chat. Read OneDrive FAQ and SharePoint setup usage limits; these document general file and service limits, not a limit specific to the PDF context-menu actions.",
       "severity": null,
       "fix": null
     },
     {
       "n": 39,
-      "where": "Open questions: Purview Audit",
-      "type": "behaviour",
-      "claim": "Other Copilot use is recorded as interactions in Microsoft Purview Audit.",
+      "where": "Scope: Rollout",
+      "type": "absence",
+      "claim": "Microsoft has not described item-specific rollout mechanics for this roadmap item.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/copilot/plan/architecture-data-protection-auditing",
-      "quote": "Microsoft Purview Audit automatically logs Copilot interactions.",
-      "severity": "minor",
-      "fix": "Cite https://learn.microsoft.com/copilot/plan/architecture-data-protection-auditing for the general Copilot auditing premise. Retain the question about this new menu; do not imply that audit records contain prompt or response text."
+      "source": null,
+      "quote": "Searched: OneDrive SharePoint PDF Copilot context menu AI actions 536574 license default rollout; OneDrive SharePoint PDF context menu AI actions default enabled rollout permissions. Read release notes and OneDrive support pages; no item-specific schedule.",
+      "severity": null,
+      "fix": null
     },
     {
       "n": 40,
-      "where": "Why it matters",
-      "type": "absence",
-      "claim": "No source found for this item says existing behaviour changes on arrival.",
+      "where": "Open questions: auditing; writer evidence",
+      "type": "behaviour",
+      "claim": "Microsoft Purview Audit logs Copilot interactions generally.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: OneDrive SharePoint PDF Copilot context menu explain selected text 536574 license default rollout; \"PDF\" \"context menu\" \"Copilot\" \"OneDrive\". Read roadmap, requirements and release notes; no item-specific statement replacing or changing existing behaviour.",
+      "source": "https://learn.microsoft.com/copilot/plan/architecture-data-protection-auditing",
+      "quote": "Microsoft Purview Audit automatically logs Copilot interactions. ... Audit records don't contain the text of prompts or responses.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 41,
+      "where": "Risk assessment: Data exposure; Open questions: sensitivity labels",
+      "type": "applicability",
+      "claim": "Sensitivity labels and Microsoft Purview protections exist for Copilot, the premise behind advice to check protection of labelled PDFs.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/plan/architecture-data-protection-auditing",
+      "quote": "Copilot honors Microsoft Purview sensitivity labels and encryption when it grounds responses and generates content. ... When content is encrypted ... the user must have both the VIEW and EXTRACT usage rights",
       "severity": null,
       "fix": null
     }
   ],
   "precheck": {
-    "at": "2026-12-05T20:12:02.612Z",
+    "at": "2026-12-05T21:51:55.631Z",
     "summary": {
-      "links": 8,
+      "links": 9,
       "unreachable": 0,
       "uiPaths": 1,
       "uiPathsWithMissingWords": 0,
@@ -510,6 +521,11 @@
       },
       {
         "url": "https://learn.microsoft.com/powershell/module/microsoft.online.sharepoint.powershell/set-spotenant?view=sharepoint-ps",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/copilot/plan/architecture-data-protection-auditing",
         "ok": true,
         "status": 200
       },
@@ -551,5 +567,12 @@
     ],
     "roadmapDrift": []
   },
-  "history": []
+  "history": [
+    {
+      "date": "2026-12-05",
+      "status": "held",
+      "version": 1,
+      "model": "gpt-6.1-sol"
+    }
+  ]
 }

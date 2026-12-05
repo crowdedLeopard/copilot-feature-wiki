@@ -31,6 +31,9 @@ sources:
   - title: "Configure Microsoft Copilot settings in the Microsoft 365 admin center"
     url: "https://learn.microsoft.com/copilot/implement/configure-copilot-admin-center"
     kind: "learn"
+  - title: "Get started with Create in the Microsoft Copilot app"
+    url: "https://support.microsoft.com/Microsoft-365-Copilot/get-started-with-create-in-the-microsoft-365-copilot-app"
+    kind: "docs"
   - title: "Which users hold a Microsoft 365 Copilot licence, which the AI-powered features in Create require (Microsoft 365 admin center)"
     url: "https://learn.microsoft.com/microsoft-365/admin/manage/assign-licenses-to-users"
     kind: "learn"
@@ -65,26 +68,30 @@ changes:
     note: "New briefing: Create module with Office templates in the Microsoft Copilot app for GCC High, launched; no per-feature admin switch documented."
   - date: "2026-12-05"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 30 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 1
+  - date: "2026-12-05"
+    note: "Corrected: removed the claim that nothing is produced in Create until a user picks a template, since Create also starts from a text description; spelled out the full Billing > Licenses paths for checking, assigning and removing licences."
+  - date: "2026-12-05"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 32 statements contradicted, 0 unconfirmed; taken offline until corrected"
+version: 2
 verification:
   status: "held"
   date: "2026-12-05"
-  version: 1
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 30
-  confirmed: 29
+  claims: 32
+  confirmed: 31
   unconfirmed: 0
   contradicted: 1
-  attempts: 1
-  hash: "dac6e43eb392cb082a33f7420f596cf8"
+  attempts: 2
+  hash: "584073ee6f7d1a5353a67859dfb1af88"
 ---
 
 ## What's changing
 
 The Microsoft Copilot app gains a Create module from which users open Word, Excel and PowerPoint templates. The roadmap item describes it as a "New Create module within M365 Copilot App to access Word, Excel and PPT templates" and lists it for GCC High, on the web.
 
-Microsoft Learn documents the Create module at the level of the app rather than the templates. The Microsoft Copilot service description lists Create as available in GCC High (and as not currently available in DoD), and says AI-powered features in the Search and Create modules are only available with a Microsoft 365 Copilot license. Microsoft's admin guidance for the app says built-in Create features aren't configured individually, so the module is there for app users to open when they choose; nothing is produced until a user picks a template. Microsoft Learn does not describe the template gallery itself, so what it offers is known only from the roadmap description.
+Microsoft Learn documents the Create module at the level of the app rather than the templates. The Microsoft Copilot service description lists Create as available in GCC High (and as not currently available in DoD), and says AI-powered features in the Search and Create modules are only available with a Microsoft 365 Copilot license. Microsoft's admin guidance for the app says built-in Create features aren't configured individually, so the module is there for app users to open when they choose. Microsoft Learn does not describe the template gallery itself, so what it offers is known only from the roadmap description.
 
 The roadmap item's status is Launched, with a target of November CY2025 and a release phase of General Availability.
 
@@ -126,13 +133,13 @@ There is no per-feature switch to plan around: Microsoft says built-in Create fe
 ## Governance guidance
 
 ### Before rollout
-- Confirm which users hold a Microsoft 365 Copilot licence in Microsoft 365 admin center > Billing > Licenses, since only they get the AI-powered features in Create.
+- Confirm which users hold a Microsoft 365 Copilot licence in Microsoft 365 admin center > Billing > Licenses > product, since only they get the AI-powered features in Create.
 - Decide what to tell users about where to save documents started from Create templates.
 - Brief the help desk that Create has no admin switch of its own and that AI options in it depend on the Microsoft 365 Copilot licence.
 
 ### At rollout
 - Tell Copilot app users in GCC High that Create is the place to start Word, Excel and PowerPoint files from templates, and which features need a Microsoft 365 Copilot licence.
-- Assign or remove Microsoft 365 Copilot licences through Billing > Licenses or Set-MgUserLicense where the AI features in Create should reach different users.
+- Assign Microsoft 365 Copilot licences through Microsoft 365 admin center > Billing > Licenses > product > Assign licenses, remove them through Microsoft 365 admin center > Billing > Licenses > product > users or groups > Unassign licenses, or use Set-MgUserLicense, where the AI features in Create should reach different users.
 
 ### After rollout
 - Track help-desk tickets about Create to see whether unlicensed users expect AI features there.
@@ -168,10 +175,8 @@ impact: Medium. Users of the Microsoft Copilot app on the web in GCC High see a 
 <!-- verifier-findings (2026-12-05, held; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] What's changing: second paragraph / behaviour: Nothing is produced in Create until a user picks a template. | Found: Enter a description of what you want to create or select a template to start. | Fix: Remove the clause '; nothing is produced until a user picks a template'. Microsoft documents a text-description route as well, and does not establish this claimed template-only condition. | Source: https://support.microsoft.com/Microsoft-365-Copilot/get-started-with-create-in-the-microsoft-365-copilot-app
+- [contradicted, blocker] controls[1].note; Cost and licensing: Not yet published; Open questions / absence: Microsoft has not said whether users without a Microsoft 365 Copilot licence can access templates in Create. | Found: Work or school accounts without a Microsoft Copilot license can still use Create, but quality and performance might vary with service availability. ... | Create from a template | Yes | Yes | | Fix: Replace the broad absence in the control note, licensing paragraph and open question with: 'Microsoft's Create support page says work or school accounts without a Microsoft Copilot license can still use Create and lists Create from a template as available. It does not separately describe entitlement for the GCC High Word, Excel and PowerPoint template gallery.' Cite https://support.microsoft.com/Microsoft-365-Copilot/get-started-with-create-in-the-microsoft-365-copilot-app. Keep the unresolved question limited to that specific gallery rather than all template access. | Source: https://support.microsoft.com/Microsoft-365-Copilot/get-started-with-create-in-the-microsoft-365-copilot-app
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] summary; licensing.notes; What's changing; controls[1].note; Risk assessment; Cost and licensing; Scope / licensing: The service description says AI-powered features in Search and Create require a Microsoft 365 Copilot licence. | Found: AI-powered features in the Search and Create modules are only available with a Microsoft 365 Copilot license. | Fix: Keep the service-description attribution, but add: 'Microsoft's Create support page also says work or school accounts without a Microsoft Copilot licence can still use Create, with quality and performance varying by service availability; it does not specify GCC High exceptions.' Cite https://support.microsoft.com/Microsoft-365-Copilot/get-started-with-create-in-the-microsoft-365-copilot-app. Qualify the repeated claims that licence assignment controls all AI features with this documented disagreement. | Source: https://learn.microsoft.com/office365/servicedescriptions/office-365-platform-service-description/microsoft-365-copilot
-- [supported, minor] front matter: defaultState; What's changing; Risk assessment: Change & support / default: Create is available for app users to choose to use, rather than a capability requiring a separate admin enablement. | Found: Access the Create section of Copilot using one of the following methods: ... Open the Copilot app, select the Apps and more icon in the top left of the window, and then select the Create icon. | Fix: Keep defaultState as user-opt-in and cite https://support.microsoft.com/Microsoft-365-Copilot/get-started-with-create-in-the-microsoft-365-copilot-app for the user-selected Create experience; retain the admin-guidance citation for the lack of individual configuration. | Source: https://support.microsoft.com/Microsoft-365-Copilot/get-started-with-create-in-the-microsoft-365-copilot-app
-- [supported, minor] Governance guidance: Before rollout and At rollout / admin-path: Billing > Licenses is the page for checking, assigning or removing product licences. | Found: In the admin center, go to the Billing > Licenses page. Select a product. Select the check boxes of the users or groups for whom you want to unassign licenses. Select Unassign licenses. | Fix: For checking licence holders, expand the route to 'Microsoft 365 admin center > Billing > Licenses > product'; for assignment use the full controls[1].ui route. For removal, write 'Microsoft 365 admin center > Billing > Licenses > product > users or groups > Unassign licenses'. The cited page notes that group assignments list the group rather than every member. | Source: https://learn.microsoft.com/microsoft-365/admin/manage/assign-licenses-to-users
-- [supported, minor] Risk assessment: Security & identity / behaviour: Create sits inside the Copilot app's signed-in experience. | Found: If prompted, sign in with an account that has a valid Microsoft Copilot subscription to access the Create section. | Fix: Cite https://support.microsoft.com/Microsoft-365-Copilot/get-started-with-create-in-the-microsoft-365-copilot-app for the sign-in statement. | Source: https://support.microsoft.com/Microsoft-365-Copilot/get-started-with-create-in-the-microsoft-365-copilot-app
+- [supported, minor] summary; licensing.notes; What's changing; Cost and licensing; controls[1].note; rationale: risk / licensing: The service description says AI-powered features in Search and Create are only available with a Microsoft 365 Copilot licence. | Found: AI-powered features in the Search and Create modules are only available with a Microsoft 365 Copilot license. | Fix: Keep this explicitly attributed to the service description and add: 'Microsoft's Create support page also says work or school accounts without a Microsoft Copilot license can still use Create, although quality and performance may vary with service availability. The two pages give different licensing guidance.' Cite https://support.microsoft.com/Microsoft-365-Copilot/get-started-with-create-in-the-microsoft-365-copilot-app. Qualify the repeated claims that licence assignment alone determines access to all AI options with this documented disagreement; do not infer a GCC High exception. | Source: https://learn.microsoft.com/office365/servicedescriptions/office-365-platform-service-description/microsoft-365-copilot
+- [supported, minor] Governance guidance: Before rollout / admin-path: Administrators can confirm which users hold a product licence through Billing > Licenses > product. | Found: Group-based assignments If a license is assigned to a group, the group name appears in the list instead of individual users. To see which users are receiving the license through that group, go to the Teams & groups > Active teams & groups page to view its members. | Fix: Replace the checklist sentence with: 'Confirm direct user and group licence assignments in Microsoft 365 admin center > Billing > Licenses > product. For a group assignment, view its members in Microsoft 365 admin center > Teams & groups > Active teams & groups.' The existing licence-assignment row remains; the cited page explains that group assignments do not list their individual users. | Source: https://learn.microsoft.com/microsoft-365/admin/manage/assign-licenses-to-users
 -->

@@ -81,15 +81,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 38 statements not yet confirmed"
   - date: "2026-12-02"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 38 statements not yet confirmed"
+  - date: "2026-12-05"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 40 statements not yet confirmed"
 version: 1
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-02"
+  date: "2026-12-05"
   version: 1
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 38
-  confirmed: 38
+  claims: 40
+  confirmed: 40
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -182,9 +184,9 @@ cost: Low. Copilot in Teams chats sits under the Microsoft Copilot licence, and 
 impact: Medium. Users who hold a Microsoft Copilot licence and work in busy Teams chats will see summaries appear without asking for them.
 -->
 
-<!-- verifier-findings (2026-12-02, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-05, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Why it matters / comparison with existing behaviour / behaviour: The existing chat-summary experience is something the user asks Copilot for. | Found: Summarize chats and channel conversations | Type a prompt or select a prompt from **More prompts** in Copilot compose box in a chat or channel and submit. | Fix: Add https://learn.microsoft.com/microsoft-365/admin/activity-reports/microsoft-365-copilot-usage to sources to support the comparison with the existing prompt-driven chat-summary experience. | Source: https://learn.microsoft.com/microsoft-365/admin/activity-reports/microsoft-365-copilot-usage
-- [supported, minor] front matter: licensing.model; licensing.notes; Cost and licensing / licensing: Microsoft 365 Copilot (Premium) is the add-on licensed experience. | Found: Microsoft 365 Copilot (Premium) is the full add-on licensed experience | Fix: Keep the cited add-on description, but append to licensing.notes and Cost and licensing: 'Microsoft's licence-options page also says Microsoft Copilot is available with Microsoft 365 E7.' Add https://learn.microsoft.com/copilot/plan/copilot-license-options to sources; it states 'Microsoft Copilot is available with Microsoft 365 E7 or as an add-on'. | Source: https://learn.microsoft.com/copilot/plan/copilot-overview
+- [supported, minor] Why it matters / comparison with existing behaviour / behaviour: The existing chat-summary experience is something the user asks Copilot for. | Found: Summarize chats and channel conversations | Type a prompt or select a prompt from **More prompts** in Copilot compose box in a chat or channel and submit. | Fix: Add https://learn.microsoft.com/microsoft-365/admin/activity-reports/microsoft-365-copilot-usage to sources to support the comparison with the existing prompt-driven chat-summary experience. | Source: https://learn.microsoft.com/microsoft-365/admin/activity-reports/microsoft-365-copilot-usage?view=o365-worldwide#interpret-the-microsoft-copilot-usage-report
+- [supported, minor] front matter: licensing.model; licensing.notes; Cost and licensing / licensing: Microsoft 365 Copilot (Premium) is the add-on licensed experience. | Found: Microsoft 365 Copilot (Premium) is the full add-on licensed experience | Fix: Keep the cited add-on description, but append to licensing.notes and Cost and licensing: "Microsoft's licence-options page also says Microsoft Copilot is available with Microsoft 365 E7 or as an add-on, and can be purchased without a qualifying Microsoft 365 subscription; users still need licences for the apps and services where they use it." Add https://learn.microsoft.com/copilot/plan/copilot-license-options to sources. | Source: https://learn.microsoft.com/copilot/plan/copilot-overview
 -->

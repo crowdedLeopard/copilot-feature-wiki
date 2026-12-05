@@ -14,7 +14,7 @@ previewDate: null
 risk: "low"
 cost: "low"
 impact: "low"
-defaultState: "unknown"
+defaultState: "user-opt-in"
 action: "review"
 licensing:
   model: "included"
@@ -46,14 +46,14 @@ sources:
   - title: "New-InboxRule"
     url: "https://learn.microsoft.com/powershell/module/exchangepowershell/new-inboxrule?view=exchange-ps"
     kind: "learn"
+  - title: "Release notes for Outlook for Windows (new) Targeted Release"
+    url: "https://learn.microsoft.com/officeupdates/release-notes-outlook-new-targeted"
+    kind: "learn"
   - title: "Whether users can create and edit inbox rules in Outlook on the web and new Outlook for Windows (Exchange admin center)"
     url: "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-on-the-web/configure-outlook-web-app-mailbox-policy-properties"
     kind: "learn"
   - title: "Whether users can create and edit inbox rules in Outlook on the web and new Outlook for Windows (PowerShell)"
     url: "https://learn.microsoft.com/powershell/module/exchangepowershell/set-owamailboxpolicy?view=exchange-ps"
-    kind: "learn"
-  - title: "Release notes for Outlook for Windows (new) Targeted Release"
-    url: "https://learn.microsoft.com/officeupdates/release-notes-outlook-new-targeted"
     kind: "learn"
 videos: []
 related: ["outlook-reply-with-a-template-in-rules","outlook-instantly-find-rules-quick-steps-and-more-by-name"]
@@ -78,7 +78,7 @@ controls:
     scope: "user"
     ui:
       surface: "Exchange admin center"
-      path: "Roles > Outlook web app policies > policy > Features > Manage features > Information management > Inbox Rules"
+      path: "Roles > Outlook web app policies > policy > Details > Features > Manage features > Edit features > Information management > Inbox Rules"
       docs: "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-on-the-web/configure-outlook-web-app-mailbox-policy-properties"
     api:
       kind: "powershell"
@@ -92,7 +92,7 @@ controls:
     note: "No per-condition setting is documented; the Inbox Rules setting above covers rules as a whole."
 confidence: "medium"
 created: "2026-11-29"
-updated: "2026-11-29"
+updated: "2026-12-05"
 roadmapModified: "2026-07-15T22:55:27"
 changes:
   - date: "2026-11-29"
@@ -109,19 +109,23 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 45 statements not yet confirmed"
   - date: "2026-12-05"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 48 statements contradicted, 1 unconfirmed; taken offline until corrected"
-version: 3
+  - date: "2026-12-05"
+    note: "Corrected after the independent check: default state now user-opt-in, citing the new Outlook release notes on automatic rollout; allow-list rule outcome reworded as something to test; inbox rules policy path gains the Details and Edit features steps."
+  - date: "2026-12-05"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 37 statements confirmed"
+version: 4
 verification:
-  status: "held"
+  status: "verified"
   date: "2026-12-05"
-  version: 3
+  version: 4
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 48
-  confirmed: 46
-  unconfirmed: 1
-  contradicted: 1
-  attempts: 1
-  hash: "cf54edcbb01cb45f0306fdb272ceaa85"
+  claims: 37
+  confirmed: 37
+  unconfirmed: 0
+  contradicted: 0
+  attempts: 0
+  hash: "5a071eb3e073d73aed412cf4162da81b"
 ---
 
 ## What's changing
@@ -130,13 +134,13 @@ Outlook inbox rules gain a new condition: whether a message carries the External
 
 Microsoft Learn's new Outlook Targeted Release notes describe support for conditions for messages that mention you or come from outside your organisation; the roadmap supplies the detail that this condition uses the External tag. The External tag itself is documented: the `Set-ExternalInOutlook` reference describes external sender identification as available in Outlook, Outlook for Mac, Outlook on the web and Outlook for iOS and Android, with an exception list of senders and domains whose messages don't receive the External icon.
 
-Microsoft has not stated what happens on arrival; no source says existing mailbox behaviour changes. The roadmap item's status is Launched, with a target of June CY2026, for general availability. It lists the Android, Desktop, iOS, Mac and Web platforms, while the description names only new Outlook for Windows, Outlook on the web and Outlook for Mac for creating and modifying these rules.
+The new Outlook Targeted Release notes say features in these notes roll out to all versions automatically and list the outside-organisation inbox rule condition as supported. No source says existing mailbox behaviour changes. The roadmap item's status is Launched, with a target of June CY2026, for general availability. It lists the Android, Desktop, iOS, Mac and Web platforms, while the description names only new Outlook for Windows, Outlook on the web and Outlook for Mac for creating and modifying these rules.
 
 ## Why it matters
 
-This gives users a reliable way to separate outside mail without the subject-line prefixes many organisations add with mail flow rules. The condition rests on the native External tag, so it is only as useful as the tenant's external sender identification: Microsoft documents that the feature can be enabled or disabled for the organisation, and that allow-listed senders and domains don't receive the External icon. Expect users to ask why a rule on External misses mail from a partner domain that is on that list.
+This gives users a reliable way to separate outside mail without the subject-line prefixes many organisations add with mail flow rules. The condition rests on the native External tag, so it is only as useful as the tenant's external sender identification: Microsoft documents that the feature can be enabled or disabled for the organisation, and that allow-listed senders and domains don't receive the External icon. Test whether a rule on External matches mail from an allow-listed partner domain before explaining that behaviour to users.
 
-Microsoft has not stated what happens on arrival; no source says existing mailbox behaviour changes. The real decision is whether external tagging is on and its allow list is current, because users will now build mail handling on top of it. Organisations that still tag external mail by subject text should note that Microsoft advises disabling those mail flow rules before enabling the native feature, to avoid duplication.
+The new Outlook Targeted Release notes say features in these notes roll out to all versions automatically and list the outside-organisation inbox rule condition as supported. No source says existing mailbox behaviour changes. The real decision is whether external tagging is on and its allow list is current, because users will now build mail handling on top of it. Organisations that still tag external mail by subject text should note that Microsoft advises disabling those mail flow rules before enabling the native feature, to avoid duplication.
 
 ## Risk assessment
 
@@ -190,7 +194,7 @@ Indirect cost is admin time: checking the external sender identification setting
 <tbody>
 <tr><td data-label="Control"><strong>Whether Outlook marks messages from external senders with the External tag the rule condition uses</strong><br><small>Tenant</small><br><small class="controls__note">Exchange Online only. Existing control over the tag, not over the rule condition.</small></td><td data-label="Admin UI"><em class="controls__gap">Not yet documented</em></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-ExternalInOutlook -Enabled $true</code> <a href="https://learn.microsoft.com/powershell/module/exchangepowershell/set-externalinoutlook?view=exchange-ps" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Which senders and domains never receive the External tag</strong><br><small>Tenant</small><br><small class="controls__note">Messages from these senders don't receive the External icon.</small></td><td data-label="Admin UI"><em class="controls__gap">Not yet documented</em></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-ExternalInOutlook -AllowList &lt;sender addresses or domains&gt;</code> <a href="https://learn.microsoft.com/powershell/module/exchangepowershell/set-externalinoutlook?view=exchange-ps" rel="noopener" class="controls__docs">Learn</a></td></tr>
-<tr><td data-label="Control"><strong>Whether users can create and edit inbox rules in Outlook on the web and new Outlook for Windows</strong><br><small>User</small><br><small class="controls__note">Applies to all inbox rules, not only the External condition. Policy changes might take up to 60 minutes.</small></td><td data-label="Admin UI"><strong>Exchange admin center</strong><br>Roles › Outlook web app policies › policy › Features › Manage features › Information management › Inbox Rules <a href="https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-on-the-web/configure-outlook-web-app-mailbox-policy-properties" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-OwaMailboxPolicy -Identity &lt;policy name&gt; -RulesEnabled $false</code> <a href="https://learn.microsoft.com/powershell/module/exchangepowershell/set-owamailboxpolicy?view=exchange-ps" rel="noopener" class="controls__docs">Learn</a></td></tr>
+<tr><td data-label="Control"><strong>Whether users can create and edit inbox rules in Outlook on the web and new Outlook for Windows</strong><br><small>User</small><br><small class="controls__note">Applies to all inbox rules, not only the External condition. Policy changes might take up to 60 minutes.</small></td><td data-label="Admin UI"><strong>Exchange admin center</strong><br>Roles › Outlook web app policies › policy › Details › Features › Manage features › Edit features › Information management › Inbox Rules <a href="https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-on-the-web/configure-outlook-web-app-mailbox-policy-properties" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-OwaMailboxPolicy -Identity &lt;policy name&gt; -RulesEnabled $false</code> <a href="https://learn.microsoft.com/powershell/module/exchangepowershell/set-owamailboxpolicy?view=exchange-ps" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Whether the External condition alone is offered in inbox rules</strong><br><small>Tenant</small><br><small class="controls__note">No per-condition setting is documented; the Inbox Rules setting above covers rules as a whole.</small></td><td data-label="Admin UI"><em class="controls__gap">Not yet documented</em></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
 </tbody>
 </table>
@@ -208,13 +212,4 @@ Microsoft Learn documents no setting that offers or withholds the External condi
 risk: Low. The roadmap describes a new condition using the existing External tag.
 cost: Low. Inbox rules are listed among Exchange Online features in the service description; the only cost shown is admin time to check external tagging and brief users.
 impact: Low. Users who build a rule on the External condition notice it; the roadmap describes a new rule condition, not a change to existing rules.
--->
-
-<!-- verifier-findings (2026-12-05, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] front matter: defaultState; What's changing; Why it matters / default: The feature's arrival state is unknown and Microsoft has not stated what happens on arrival. | Found: Features in these notes roll out to all versions automatically. ... Inbox rules now support conditions for messages that mention you or come from outside your organization. | Fix: Set defaultState to 'user-opt-in', consistent with the schema for an available condition users choose to use after a search finds no separate admin switch. Replace both 'Microsoft has not stated what happens on arrival' sentences with 'The new Outlook Targeted Release notes say features in these notes roll out to all versions automatically and list the outside-organisation inbox rule condition as supported.' Retain the narrower statement that no source says existing mailbox behaviour changes. | Source: https://learn.microsoft.com/officeupdates/release-notes-outlook-new-targeted
-- [unsupported, major] Why it matters: partner-domain rule outcome / behaviour: A rule on External misses mail from a partner domain on the external identification allow list. | Found: Searched: Outlook External tag inbox rules ExternalInOutlook allowlist rule matching default automatically admin disable condition. Read roadmap, release notes, ExternalInOutlook and New-InboxRule; icon suppression is stated, matching outcome is not. | Fix: Replace 'Expect users to ask why a rule on External misses mail from a partner domain that is on that list.' with 'Test whether a rule on External matches mail from an allow-listed partner domain before explaining that behaviour to users.'
-These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[2].ui; Governance controls table / admin-path: The EAC path is Roles > Outlook web app policies > policy > Features > Manage features > Information management > Inbox Rules. | Found: In the Details flyout that opens ... Features: Select Manage features. In the Edit features flyout that opens ... Information management. Create-policy page: Inbox Rules: If set to Enabled, a user can create and edit custom rules. | Fix: Use 'Roles > Outlook web app policies > policy > Details > Features > Manage features > Edit features > Information management > Inbox Rules' in controls[2].ui.path and the rendered table. The already-cited create-outlook-web-app-mailbox-policy page supplies the Inbox Rules setting under Information management. | Source: https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-on-the-web/configure-outlook-web-app-mailbox-policy-properties
 -->

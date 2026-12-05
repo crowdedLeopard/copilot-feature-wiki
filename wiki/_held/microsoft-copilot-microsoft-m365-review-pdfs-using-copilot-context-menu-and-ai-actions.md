@@ -40,6 +40,9 @@ sources:
   - title: "Set-SPOTenant"
     url: "https://learn.microsoft.com/powershell/module/microsoft.online.sharepoint.powershell/set-spotenant?view=sharepoint-ps"
     kind: "learn"
+  - title: "Data protection and auditing for Microsoft Copilot"
+    url: "https://learn.microsoft.com/copilot/plan/architecture-data-protection-auditing"
+    kind: "learn"
   - title: "Which users hold a Microsoft Copilot licence (direct assignment) (Microsoft 365 admin center)"
     url: "https://learn.microsoft.com/microsoft-365/admin/manage/assign-licenses-to-users"
     kind: "learn"
@@ -74,19 +77,23 @@ changes:
     note: "First briefing for this roadmap item: launched, with no Microsoft Learn page for the feature and no published licence, default or switch."
   - date: "2026-12-05"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 0 of 40 statements contradicted, 1 unconfirmed; taken offline until corrected"
-version: 1
+  - date: "2026-12-05"
+    note: "Corrected Why it matters: replaced the claim that Copilot is one selection away from any PDF with the roadmap's own description; added the Copilot auditing page as a source."
+  - date: "2026-12-05"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 2 of 41 statements contradicted, 0 unconfirmed; taken offline until corrected"
+version: 2
 verification:
   status: "held"
   date: "2026-12-05"
-  version: 1
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 40
+  claims: 41
   confirmed: 39
-  unconfirmed: 1
-  contradicted: 0
-  attempts: 1
-  hash: "8dfb5b366786f2a118f6526ba17fa661"
+  unconfirmed: 0
+  contradicted: 2
+  attempts: 2
+  hash: "f3e952660ed9f1f0742d06d182c60e48"
 ---
 
 ## What's changing
@@ -99,7 +106,7 @@ The roadmap record shows the status as Launched, with release phase General Avai
 
 ## Why it matters
 
-The feature puts Copilot one selection away from any PDF a user opens in OneDrive or SharePoint on the web. Expect contracts, policies and technical documents to be put to Copilot more often, and expect users to act on the plain-language explanation rather than the original wording. For a service owner the open points are who gets it, whether it rides on the Microsoft Copilot licence or on Copilot Chat, and whether it can be switched off on its own.
+The roadmap describes a new way to ask Copilot to explain selected PDF text in OneDrive and SharePoint on the web. Expect contracts, policies and technical documents to be put to Copilot more often, and expect users to act on the plain-language explanation rather than the original wording. For a service owner the open points are who gets it, whether it rides on the Microsoft Copilot licence or on Copilot Chat, and whether it can be switched off on its own.
 
 Microsoft has not stated what happens on arrival, and no source says existing behaviour changes. Because the record already shows Launched, check in your own tenant whether users with and without the Microsoft Copilot licence see the menu, and decide what to tell them.
 
@@ -184,8 +191,9 @@ impact: Medium. People who review PDFs in OneDrive and SharePoint on the web not
 <!-- verifier-findings (2026-12-05, held; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, blocker] Why it matters / availability: The feature is one selection away from any PDF a user opens in OneDrive or SharePoint on the web. | Found: Searched: OneDrive SharePoint PDF Copilot context menu explain selected text 536574 license default rollout; Copilot OneDrive PDF review explain selected text license pricing limits Copilot Chat. Read roadmap, release notes and OneDrive FAQ; none supports access from any open PDF. | Fix: Replace the sentence with: 'The roadmap describes a new way to ask Copilot to explain selected PDF text in OneDrive and SharePoint on the web.' Do not promise access from any PDF: neither the record nor a Microsoft page establishes unrestricted file or user eligibility for this menu.
+- [contradicted, blocker] front matter: defaultState; summary; What's changing; Why it matters / default: The default is unknown because Microsoft has not stated what happens on arrival. | Found: Copilot in OneDrive is bundled as a part of Microsoft Copilot and is always on for licensed users. | Fix: Set defaultState to "on". Replace statements that the default is unpublished with: "Microsoft's Copilot in OneDrive FAQ says it is always on for licensed users; not all features are available to all users in all markets." Cite https://support.microsoft.com/en-us/office/frequently-asked-questions-about-copilot-in-onedrive-1bd55d10-7c46-417c-ab3d-e9c7be346947. The getting-started page explicitly includes PDF context-menu actions in Copilot in OneDrive. | Source: https://support.microsoft.com/en-us/office/frequently-asked-questions-about-copilot-in-onedrive-1bd55d10-7c46-417c-ab3d-e9c7be346947
+- [contradicted, blocker] front matter: licensing; summary; What's changing; Cost and licensing; Scope; rationale: cost / licensing: The licensing model and whether Copilot Chat users can use these PDF actions are not yet published. | Found: You need a Microsoft 365 Copilot license to use Copilot in OneDrive and SharePoint. ... Review PDFs from the context menu: Use Copilot actions on a PDF directly from the OneDrive context menu. | Fix: Set licensing.model to "included" and licensing.notes to "PDF context-menu actions are part of Copilot in OneDrive. Microsoft says users need a Microsoft 365 Copilot licence to use Copilot in OneDrive and SharePoint." Cite https://support.microsoft.com/office/get-started-with-copilot-in-onedrive-7fc81e10-e0cf-4da8-af2e-9876a2770e5d. Replace repeated claims that the licence or licensed audience is unpublished with that sentence, including the cost rationale and the licence-assignment row's note. Remove the open question about Copilot Chat eligibility. | Source: https://support.microsoft.com/office/get-started-with-copilot-in-onedrive-7fc81e10-e0cf-4da8-af2e-9876a2770e5d
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] front matter: licensing.model; licensing.notes; Cost and licensing; rationale: cost / licensing: Licensing is unknown because Microsoft has not published an entitlement specific to the PDF context menu. | Found: Copilot in OneDrive is bundled as a part of Microsoft Copilot and is always on for licensed users. | Fix: Set licensing.model to included. Replace its notes with: 'Copilot in OneDrive is bundled as part of Microsoft Copilot; work or school users need a Copilot licence. Microsoft has not published an entitlement specific to these new PDF context-menu actions.' Cite https://support.microsoft.com/office/1bd55d10-7c46-417c-ab3d-e9c7be346947. In the cost rationale, replace 'Licensing for this feature is not yet published' with 'An entitlement specific to these new PDF actions is not yet published'. | Source: https://support.microsoft.com/office/1bd55d10-7c46-417c-ab3d-e9c7be346947
-- [supported, minor] Open questions: Purview Audit / behaviour: Other Copilot use is recorded as interactions in Microsoft Purview Audit. | Found: Microsoft Purview Audit automatically logs Copilot interactions. | Fix: Cite https://learn.microsoft.com/copilot/plan/architecture-data-protection-auditing for the general Copilot auditing premise. Retain the question about this new menu; do not imply that audit records contain prompt or response text. | Source: https://learn.microsoft.com/copilot/plan/architecture-data-protection-auditing
+- [supported, minor] What's changing; front matter: changes / absence: Microsoft Learn does not yet describe this specific PDF context-menu feature. | Found: Searched: "536574"; "PDF" "context menu" "Copilot" OneDrive SharePoint. Read Learn release notes and requirements; no matching Learn description. Microsoft's OneDrive support page does list PDF context-menu actions. | Fix: Replace the roadmap-only framing with: "Microsoft's Copilot in OneDrive getting-started page lists PDF context-menu actions and states the licence requirement; the roadmap supplies the description of selected-text explanations and custom prompts." Add https://support.microsoft.com/office/get-started-with-copilot-in-onedrive-7fc81e10-e0cf-4da8-af2e-9876a2770e5d to sources.
+- [supported, minor] Governance controls / behaviour: Knowledge Agent is a different feature from these PDF context-menu actions. | Found: Copilot in SharePoint brings agentic capabilities into SharePoint so teams can ask questions, run workflows, and create sites, pages, interactive reports, and Office files ... parameter names ... keep the preview naming for compatibility. | Fix: Add https://learn.microsoft.com/sharepoint/copilot-in-sharepoint-get-started to sources for the distinction between the broader SharePoint agentic experience and PDF context-menu actions. | Source: https://learn.microsoft.com/sharepoint/copilot-in-sharepoint-get-started
 -->

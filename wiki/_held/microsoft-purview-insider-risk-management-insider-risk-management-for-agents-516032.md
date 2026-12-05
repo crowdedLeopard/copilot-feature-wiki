@@ -108,18 +108,20 @@ changes:
     note: "Corrected the licensing note to cite the Purview service description: agent capabilities on Microsoft Foundry and Entra-connected AI apps will be supported by Microsoft 365 E7 and Agent365 SKUs. Added the audit default exceptions and the Edit policy step."
   - date: "2026-11-26"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 76 statements not yet confirmed"
+  - date: "2026-12-05"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 72 statements contradicted, 0 unconfirmed; taken offline until corrected"
 version: 3
 verification:
-  status: "verified-with-gaps"
-  date: "2026-11-26"
+  status: "held"
+  date: "2026-12-05"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 76
-  confirmed: 76
+  claims: 72
+  confirmed: 71
   unconfirmed: 0
-  contradicted: 0
-  attempts: 0
+  contradicted: 1
+  attempts: 1
   hash: "eb59d7723884f7903d7c4ac0fb014f64"
 ---
 
@@ -219,8 +221,10 @@ cost: Low. The cost Microsoft's pages show is the Insider Risk Management subscr
 impact: Low. Insider risk analysts, compliance administrators and the owners of monitored agents notice it; the sources describe no change for people who use the agents.
 -->
 
-<!-- verifier-findings (2026-11-26, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-05, held; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [contradicted, blocker] Open questions: policy indicators / absence: Whether agent detections depend on policy indicators an administrator must select in Insider Risk Management settings is left undocumented. | Found: All global indicators are disabled by default; you must select one or more indicators to configure an Insider Risk Management policy. ... Risky Agents indicators (preview) ... These policy indicators cover agent interactions with users and sensitive or risky resources. | Fix: Remove the question 'Do any agent detections depend on policy indicators an administrator must select in Insider Risk Management settings?' The setup guide requires insider risk settings for all policies regardless of template, and Microsoft explicitly documents Risky Agents indicators: https://learn.microsoft.com/purview/insider-risk-management-configure#step-5-required-configure-insider-risk-settings and https://learn.microsoft.com/purview/insider-risk-management-settings-policy-indicators. | Source: https://learn.microsoft.com/purview/insider-risk-management-settings-policy-indicators
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[0].ui; Governance controls table; Governance guidance: At rollout / admin-path: Microsoft Purview portal > Insider Risk Management > Policies > Agent policy > policy reaches an agent policy's details. | Found: Go to the Insider Risk Management solution. Select Policies in the left navigation. ... Your policies are separated into two categories: User policy and Agent policy. Switch between the two to locate relevant policy details. | Fix: For the custom-policy update route, print 'Insider Risk Management > Policies > Agent policy > policy > Edit policy', documented at https://learn.microsoft.com/purview/insider-risk-management-policies. Retain the note that the agent monitoring page does not confirm the default Risky Agents policy is editable. | Source: https://learn.microsoft.com/purview/insider-risk-management-policies
+- [supported, minor] controls[0].ui; Governance controls table; Governance guidance: At rollout / admin-path: Microsoft Purview portal > Insider Risk Management > Policies > Agent policy > policy reaches the agent policy details. | Found: Go to the Insider Risk Management solution. ... Select Policies in the left navigation. ... Switch between the two to locate relevant policy details. ... On the policy details page, select Edit policy. | Fix: For custom-policy updates, complete controls[0].ui.path as 'Insider Risk Management > Policies > Agent policy > policy > Edit policy' at https://learn.microsoft.com/purview/insider-risk-management-policies. Retain the caveat that default Risky Agents policy editability is not confirmed. | Source: https://learn.microsoft.com/purview/insider-risk-management-policies
 -->

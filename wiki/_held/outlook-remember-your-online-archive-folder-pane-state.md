@@ -85,18 +85,20 @@ changes:
     note: "Corrected the licensing notes: Exchange Online Plan 1, Microsoft 365 Business Basic and Standard and Office 365 E1 include a 50 GB archive mailbox, per the Exchange Online limits page."
   - date: "2026-11-27"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 63 statements not yet confirmed"
+  - date: "2026-12-05"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 0 of 64 statements contradicted, 1 unconfirmed; taken offline until corrected"
 version: 3
 verification:
-  status: "verified-with-gaps"
-  date: "2026-11-27"
+  status: "held"
+  date: "2026-12-05"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 63
+  claims: 64
   confirmed: 63
-  unconfirmed: 0
+  unconfirmed: 1
   contradicted: 0
-  attempts: 0
+  attempts: 1
   hash: "3c20a06ecbc062bf0aa549372d9cefb1"
 ---
 
@@ -188,8 +190,10 @@ cost: Low. Microsoft publishes no licence or meter for this change; the online a
 impact: Low. Only users who have an online archive and use Outlook on the web or the new Outlook for Windows will notice, and only as the archive staying expanded or collapsed between visits.
 -->
 
-<!-- verifier-findings (2026-11-27, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-05, held; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [unsupported, blocker] summary; Why it matters: second paragraph / absence: There is nothing for administrators to configure for this change. | Found: Searched: Outlook remember online archive folder pane state 579188 expanded collapsed default administrator policy settings; Exchange PowerShell Set-OwaMailboxPolicy Set-MailboxMessageConfiguration online archive folder pane expanded collapsed. No source states there is no configuration or admin act | Fix: Replace 'there is nothing for administrators to configure' in the summary with 'no administrator setting for remembering the archive display state is documented'. Replace 'so there is nothing to configure ahead of the target date' in Why it matters with 'and no administrator setting for remembering the archive display state is documented'.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Governance guidance: After rollout, final bullet / admin-path: Administrators can start checking users' archive enablement under Exchange admin center > Recipients > Mailboxes. | Found: navigate to Recipients > Mailboxes. [...] select the user [...] select Others, and under Mailbox archive, select Manage mailbox archive | Fix: Replace the final checklist bullet with: 'Check in the Exchange admin center under Recipients > Mailboxes > mailbox > Others > Mailbox archive > Manage mailbox archive that Mailbox archive is enabled for users reporting archive problems.' The full route is documented at https://learn.microsoft.com/purview/enable-archive-mailboxes. | Source: https://learn.microsoft.com/purview/enable-archive-mailboxes
+- [supported, minor] Governance guidance: After rollout, final bullet / admin-path: Administrators can check archive enablement starting under Exchange admin center > Recipients > Mailboxes. | Found: navigate to Recipients > Mailboxes. [...] select the user [...] select Others, and under Mailbox archive, select Manage mailbox archive | Fix: Replace the final checklist bullet with: 'Check in the Exchange admin center under Recipients > Mailboxes > mailbox > Others > Mailbox archive > Manage mailbox archive that Mailbox archive is enabled for users reporting archive problems.' The full route is documented at https://learn.microsoft.com/purview/enable-archive-mailboxes. | Source: https://learn.microsoft.com/purview/enable-archive-mailboxes
 -->

@@ -80,15 +80,17 @@ changes:
     note: "Narrowed the Security & identity gap: the /mention page does not describe how its record suggestions implement the access requirements it states."
   - date: "2026-11-26"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 53 statements confirmed"
+  - date: "2026-12-05"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 61 statements confirmed"
 version: 5
 verification:
   status: "verified"
-  date: "2026-11-26"
+  date: "2026-12-05"
   version: 5
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 53
-  confirmed: 53
+  claims: 61
+  confirmed: 61
   unconfirmed: 0
   contradicted: 0
   attempts: 0

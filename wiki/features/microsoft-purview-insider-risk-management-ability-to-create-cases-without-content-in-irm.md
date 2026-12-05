@@ -101,15 +101,17 @@ changes:
     note: "New briefing: per-case content download choice in Insider Risk Management, with the roadmap's 2,000 active case limit and the Learn limits page that still shows 100."
   - date: "2026-11-27"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 48 statements confirmed"
+  - date: "2026-12-05"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 51 statements not yet confirmed"
 version: 1
 verification:
-  status: "verified"
-  date: "2026-11-27"
+  status: "verified-with-gaps"
+  date: "2026-12-05"
   version: 1
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 48
-  confirmed: 48
+  claims: 51
+  confirmed: 51
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -206,4 +208,10 @@ Content download is an investigator's per-case choice in the Microsoft Purview p
 risk: Low. The change lets investigators copy less content into cases; it stays inside the existing Insider Risk Management role groups and adds no new data access.
 cost: Low. It sits inside Insider Risk Management's existing licensing, and Microsoft publishes no separate charge for cases or content download; the cost is investigator and admin time.
 impact: Low. Only members of the Insider Risk Management and Insider Risk Management Investigators role groups, who create cases, see the new option.
+-->
+
+<!-- verifier-findings (2026-12-05, verified-with-gaps; checked by gpt-6.1-sol)
+The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
+- [supported, minor] front matter: licensing.model; Cost and licensing; rationale: cost / licensing: Creating cases without content is an included option inside the product's existing Insider Risk Management licensing. | Found: | Feature | Microsoft 365 E5/A5/G5, Microsoft Purview Suite/EDU/GOV/FLW and Microsoft Defender + Purview Suite FLW, and Microsoft 365 E5/A5/F5/G5 Insider Risk Management | | Insider Risk Management | Included | | Fix: Keep model included. Add 'Supported plans include Microsoft 365 E5/A5/G5.' to licensing.notes and the Licence paragraph, and cite https://learn.microsoft.com/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description. The standard asks included licensing notes to name a licence; the current notes name none. | Source: https://learn.microsoft.com/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description
 -->

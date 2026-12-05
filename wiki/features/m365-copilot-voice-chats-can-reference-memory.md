@@ -34,6 +34,9 @@ sources:
   - title: "Update enhancedPersonalizationSetting"
     url: "https://learn.microsoft.com/graph/api/enhancedpersonalizationsetting-update?view=graph-rest-beta"
     kind: "learn"
+  - title: "enhancedPersonalizationSetting resource type"
+    url: "https://learn.microsoft.com/graph/api/resources/enhancedpersonalizationsetting?view=graph-rest-beta"
+    kind: "learn"
   - title: "Updated Windows and Microsoft Copilot Chat experience"
     url: "https://learn.microsoft.com/windows/client-management/manage-windows-copilot"
     kind: "learn"
@@ -50,7 +53,7 @@ controls:
       kind: "graph"
       call: "PATCH /beta/copilot/settings/people/enhancedpersonalization"
       docs: "https://learn.microsoft.com/graph/api/enhancedpersonalizationsetting-update?view=graph-rest-beta"
-    note: "Request body sets isEnabledInOrganization; disabledForGroup turns it off for a Microsoft Entra group. On by default. People Administrator is the least privileged role. Beta API."
+    note: "Request body sets isEnabledInOrganization; disabledForGroup turns it off for a Microsoft Entra group. On by default. For delegated access using work or school accounts, People Administrator is the least privileged supported role. Beta API."
   - governs: "Admin switch for voice chat in Copilot"
     scope: "tenant"
     ui: null
@@ -75,19 +78,23 @@ changes:
     note: "New briefing: voice chat uses existing Copilot memories; covers the Enhanced personalization Graph control and memory's retention and audit gaps."
   - date: "2026-12-05"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 3 of 57 statements contradicted, 2 unconfirmed; taken offline until corrected"
-version: 1
+  - date: "2026-12-05"
+    note: "Corrected: the People Administrator role is now qualified to delegated access; removed the claims that memory was confined to typed chats, that no spending control applies and that Enhanced personalization is the only lever; dropped the eDiscovery checklist step."
+  - date: "2026-12-05"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 57 statements not yet confirmed"
+version: 2
 verification:
-  status: "held"
+  status: "verified-with-gaps"
   date: "2026-12-05"
-  version: 1
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
   claims: 57
-  confirmed: 52
-  unconfirmed: 2
-  contradicted: 3
-  attempts: 1
-  hash: "a0a30e2688d9b61ee9c60626be348491"
+  confirmed: 56
+  unconfirmed: 1
+  contradicted: 0
+  attempts: 0
+  hash: "6b58fecbf52619fc29f72134424f260f"
 ---
 
 ## What's changing
@@ -100,7 +107,7 @@ The roadmap item lists the change as Rolling out, with a preview date of Novembe
 
 ## Why it matters
 
-Memory is no longer confined to typed chats. In a tenant that has left Enhanced personalization at its default, users who start a voice chat get spoken answers shaped by what Copilot remembers about them, with no admin action. Expect questions from users who hear a personal detail read back aloud, possibly within earshot of others, and from privacy teams asking how that memory is kept and deleted.
+The roadmap plans to let voice chats use existing Copilot memories. In a tenant that has left Enhanced personalization at its default, users who start a voice chat get spoken answers shaped by what Copilot remembers about them, with no admin action. Expect questions from users who hear a personal detail read back aloud, possibly within earshot of others, and from privacy teams asking how that memory is kept and deleted.
 
 The governance gaps are those of Copilot memory generally, and voice extends their reach: Microsoft documents that Purview retention policies do not apply to memory, that memory actions are not audited in Purview, and that admins cannot restrict what goes into memory. The decision for a service owner is whether memory should stay on at all, for everyone or for a group, because that one control decides whether voice chat can use it.
 
@@ -118,20 +125,20 @@ The governance gaps are those of Copilot memory generally, and voice extends the
 
 **Change & support**
 - Purview retention policies and retention labels do not apply to Copilot memory, and memory and personalisation actions generate no Purview audit entries. Voice chat transcripts are different: Microsoft says they are stored like regular Copilot conversations, so existing retention, eDiscovery and audit policies apply to them, and no audio is stored.
-- Microsoft documents no admin toggle to disable voice chat itself, so the only tenant lever over memory in voice is Enhanced personalization, which turns memory off in every Copilot chat, not only voice.
+- Microsoft documents no feature-specific admin toggle to disable voice chat itself. Enhanced personalization disables Copilot memory across chats, not only voice.
 
 ## Cost and licensing
 
 Microsoft's memory page states that Copilot memory is available to Copilot Chat users with and without a Microsoft Copilot licence ([Manage Copilot personalization and memory](https://learn.microsoft.com/copilot/manage/copilot-personalization-memory)). A licence, price or meter specific to using memory in voice chat is not yet published.
 
-No spending control applies, because no charge for this feature is documented. The indirect cost is communication: telling voice chat users what Copilot remembers and how to remove it in Settings > Personalization, and answering privacy queries about memory.
+The indirect cost is communication: telling voice chat users what Copilot remembers and how to remove it in Settings > Personalization, and answering privacy queries about memory.
 
 ## Scope
 
 - **Users:** people who use Microsoft 365 Copilot voice chat and have Copilot memory turned on. Memory is available to Copilot Chat users with and without a Microsoft Copilot licence.
 - **Clouds:** Worldwide (Standard Multi-Tenant), as the roadmap record lists.
 - **Platforms:** Android, Desktop, iOS, Mac and Web, per the record.
-- **Configuration role:** People Administrator is the least privileged role supported for the Graph update of Enhanced personalization.
+- **Configuration role:** For delegated access using work or school accounts, People Administrator is the least privileged supported role for the Graph update of Enhanced personalization.
 - **Prerequisite:** Enhanced personalization turned on for the user, which is the default. Users who have it turned off see Custom instructions, Saved memories and Chat history turned off in Settings > Personalization and cannot turn them on.
 - **Out of scope, per the roadmap item:** editing or adding memories from voice chat.
 
@@ -143,11 +150,10 @@ No spending control applies, because no charge for this feature is documented. T
 - Identify roles whose voice chats may happen in shared spaces (front desk, open-plan, shared devices) and decide whether to place them in an excluded Microsoft Entra group.
 
 ### At rollout
-- Set Enhanced personalization with PATCH /beta/copilot/settings/people/enhancedpersonalization if memory should be off for the tenant or for a group; the update needs the People Administrator role at least.
+- Set Enhanced personalization with PATCH /beta/copilot/settings/people/enhancedpersonalization if memory should be off for the tenant or for a group; for delegated access using work or school accounts, People Administrator is the least privileged supported role.
 - Tell voice chat users that Copilot may use their saved memories and chat history details when it answers aloud, and that they review and delete them in Settings > Personalization.
 
 ### After rollout
-- Route data subject requests about memory to eDiscovery, using the item class search that Microsoft's memory page describes.
 - Track user reports of unexpected remembered details in spoken answers, since Purview audit records no memory actions.
 - Watch the memory page for a change to its preview status or for admin controls over memory retention.
 
@@ -158,7 +164,7 @@ No spending control applies, because no charge for this feature is documented. T
 <table class="controls">
 <thead><tr><th>Control</th><th>Admin UI</th><th>API and automation</th></tr></thead>
 <tbody>
-<tr><td data-label="Control"><strong>Whether users can use Copilot memory, for the tenant or a group, including in voice chat</strong><br><small>Tenant</small><br><small class="controls__note">Request body sets isEnabledInOrganization; disabledForGroup turns it off for a Microsoft Entra group. On by default. People Administrator is the least privileged role. Beta API.</small></td><td data-label="Admin UI"><em class="controls__gap">Not yet documented</em></td><td data-label="API and automation"><strong>Microsoft Graph</strong><br><code>PATCH /beta/copilot/settings/people/enhancedpersonalization</code> <a href="https://learn.microsoft.com/graph/api/enhancedpersonalizationsetting-update?view=graph-rest-beta" rel="noopener" class="controls__docs">Learn</a></td></tr>
+<tr><td data-label="Control"><strong>Whether users can use Copilot memory, for the tenant or a group, including in voice chat</strong><br><small>Tenant</small><br><small class="controls__note">Request body sets isEnabledInOrganization; disabledForGroup turns it off for a Microsoft Entra group. On by default. For delegated access using work or school accounts, People Administrator is the least privileged supported role. Beta API.</small></td><td data-label="Admin UI"><em class="controls__gap">Not yet documented</em></td><td data-label="API and automation"><strong>Microsoft Graph</strong><br><code>PATCH /beta/copilot/settings/people/enhancedpersonalization</code> <a href="https://learn.microsoft.com/graph/api/enhancedpersonalizationsetting-update?view=graph-rest-beta" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Admin switch for voice chat in Copilot</strong><br><small>Tenant</small><br><small class="controls__note">Microsoft states there is no feature-specific toggle for admins to disable voice chat today.</small></td><td data-label="Admin UI"><em class="controls__gap">Not yet documented</em></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
 <tr><td data-label="Control"><strong>Retention rules for Copilot memory</strong><br><small>Tenant</small><br><small class="controls__note">Purview retention policies and labels do not apply to memory. Saved memories stay until the user deletes them in Settings &gt; Personalization.</small></td><td data-label="Admin UI"><em class="controls__gap">Not yet documented</em></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
 <tr><td data-label="Control"><strong>Which kinds of information are added to Copilot memory</strong><br><small>Tenant</small><br><small class="controls__note">Microsoft's memory page states admins can't restrict what type of information is added to Copilot memory.</small></td><td data-label="Admin UI"><em class="controls__gap">Not yet documented</em></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
@@ -182,14 +188,8 @@ cost: Low. Microsoft says Copilot memory is available to Copilot Chat users with
 impact: Medium. People who use Copilot voice chat notice spoken answers that reflect their saved memories and chat history details; admins and other users see no change.
 -->
 
-<!-- verifier-findings (2026-12-05, held; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-05, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] controls[0].note; Scope: Configuration role; Governance guidance: At rollout / role: The Graph update needs at least the People Administrator role, without qualifying the authentication mode. | Found: Application | PeopleSettings.ReadWrite.All | Not available. For delegated access using work or school accounts, the admin must be assigned a supported Microsoft Entra role. People Administrator is the least privileged role supported for this operation. | Fix: Replace the role statements with 'For delegated access using work or school accounts, People Administrator is the least privileged supported role.' In the rollout bullet replace 'the update needs the People Administrator role at least' with that sentence. Keep the existing reference URL. | Source: https://learn.microsoft.com/graph/api/enhancedpersonalizationsetting-update?view=graph-rest-beta
-- [unsupported, major] Why it matters / behaviour: Memory was previously confined to typed chats. | Found: Searched: Copilot memory voice chat existing memories personalization previously typed chat memory; "Copilot" "memory" "voice" "edit". Opened memory management and Windows Copilot voice documentation; neither establishes that memory previously worked only in typed chats. | Fix: Replace 'Memory is no longer confined to typed chats.' with 'The roadmap plans to let voice chats use existing Copilot memories.'
-- [unsupported, blocker] Cost and licensing / applicability: No spending control applies because no charge for this feature is documented. | Found: Searched: Copilot voice chat memory licensing price meter spending budget control. Opened Copilot overview and memory management; read Copilot controls and usage-based billing excerpts. None states that no spending control applies to memory in voice chat. | Fix: Remove 'No spending control applies, because no charge for this feature is documented.' The preceding statement that a feature-specific price or meter is not yet published already expresses the verified gap.
-- [contradicted, blocker] Risk assessment: Change & support / applicability: Enhanced personalization is the only tenant lever over memory in voice. | Found: In the admin center, use the Copilot controls to manage Copilot Chat experiences ... Remove user access to Copilot Chat entirely, including for Copilot Chat (Basic) users. | Fix: Replace the last Change & support bullet with 'Microsoft documents no feature-specific admin toggle to disable voice chat itself. Enhanced personalization disables Copilot memory across chats, not only voice.' | Source: https://learn.microsoft.com/copilot/plan/copilot-overview
-These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Governance guidance: Before rollout / behaviour: Administrators can read the current Enhanced personalization setting through Microsoft Graph. | Found: Get | enhancedPersonalizationSetting | Read the properties and relationships of an enhancedPersonalizationSetting object. | Fix: Cite https://learn.microsoft.com/graph/api/resources/enhancedpersonalizationsetting?view=graph-rest-beta for the instruction to read the current setting. | Source: https://learn.microsoft.com/graph/api/resources/enhancedpersonalizationsetting?view=graph-rest-beta
-- [contradicted, minor] Governance guidance: After rollout; controls table / consistency: The checklist directs readers to use eDiscovery for memory requests but the controls table has no memory-search row. | Found: Route data subject requests about memory to eDiscovery, using the item class search that Microsoft's memory page describes. The table lists memory availability, voice availability, retention and information-type restrictions, but not eDiscovery search. | Fix: Remove the checklist bullet 'Route data subject requests about memory to eDiscovery, using the item class search that Microsoft's memory page describes.' Keep the existing eDiscovery explanation in Governance controls.
+- [unsupported, major] Risk assessment: Autonomy & actions / behaviour: A voice chat reads memory but does not change it. | Found: Searched: Microsoft 365 Copilot voice chat automatically save update memories read only existing memory. Read roadmap record, Learn memory management and Windows voice pages; user editing is restricted, but no passage rules out automatic memory changes. | Fix: Remove the clause ', so a voice chat reads memory but does not change it'. Keep 'The roadmap item states users cannot modify or edit memories from voice chat yet.' The record limits user editing, not all automatic memory processing.
 -->

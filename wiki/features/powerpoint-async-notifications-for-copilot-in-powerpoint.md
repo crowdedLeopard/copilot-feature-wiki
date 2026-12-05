@@ -18,7 +18,7 @@ defaultState: "unknown"
 action: "review"
 licensing:
   model: "mixed"
-  notes: "The Microsoft Copilot overview says users without the Microsoft 365 Copilot add-on can use Copilot in PowerPoint (Basic), and add-on holders get the full experience (Premium). Which tier gets notifications is not yet published."
+  notes: "The Microsoft Copilot overview says Microsoft 365 Copilot (Basic) users can use Copilot in PowerPoint without the Microsoft 365 Copilot add-on, and add-on holders get the full experience (Premium). Which tier gets notifications is not yet published."
 audiences: ["m365-admin","service-owner","change-adoption"]
 tags: ["powerpoint","m365-copilot","macos","notifications","cloud-policy","microsoft-365-apps"]
 sources:
@@ -53,7 +53,7 @@ controls:
       kind: "other"
       call: "Preference domain com.microsoft.office, key OfficeExperiencesAnalyzingContentPreference, value FALSE"
       docs: "https://learn.microsoft.com/microsoft-365-apps/privacy/mac-privacy-preferences"
-    note: "Turns off Copilot in Excel, OneNote, Outlook, PowerPoint and Word together, not notifications alone. Cloud Policy role: Office Apps Administrator (recommended)."
+    note: "Turns off Copilot in Excel, OneNote, Outlook, PowerPoint and Word together, not notifications alone. Microsoft documents this effect for the most current version of these apps. Cloud Policy role: Office Apps Administrator (recommended)."
   - governs: "Whether Copilot notifications in PowerPoint can be turned on or off, or limited to users"
     scope: "tenant"
     ui: null
@@ -68,19 +68,23 @@ changes:
     note: "New briefing: roadmap-only description of Copilot notifications in PowerPoint for Mac; no Learn page, admin setting or price for it yet."
   - date: "2026-12-05"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 54 statements contradicted, 2 unconfirmed; taken offline until corrected"
-version: 1
+  - date: "2026-12-05"
+    note: "Corrected the licensing tiers to Microsoft 365 Copilot (Basic) users, removed unsupported claims about data reach and Copilot pausing for attention, and qualified the connected-experiences control to current app versions."
+  - date: "2026-12-05"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 56 statements confirmed"
+version: 2
 verification:
-  status: "held"
+  status: "verified"
   date: "2026-12-05"
-  version: 1
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 54
-  confirmed: 51
-  unconfirmed: 2
-  contradicted: 1
-  attempts: 1
-  hash: "6de696bf86107ed66ae1edb3158fe56a"
+  claims: 56
+  confirmed: 56
+  unconfirmed: 0
+  contradicted: 0
+  attempts: 0
+  hash: "c4ab3245119dfced76d393e51f54286b"
 ---
 
 ## What's changing
@@ -93,7 +97,7 @@ The roadmap record lists the status as In development, a target of October CY202
 
 ## Why it matters
 
-For a service owner this changes how people work with Copilot in PowerPoint rather than what it can reach: the roadmap implies that Copilot work carries on after the user leaves the app, and users will rely on a notification to come back. Once users expect to be told, a missed or delayed notification becomes a service desk question, so the support team needs to know where notifications appear before users ask.
+For a service owner this is a planned change to how people work with Copilot in PowerPoint: the roadmap implies that Copilot work carries on after the user leaves the app, and users will rely on a notification to come back. Once users expect to be told, a missed or delayed notification becomes a service desk question, so the support team needs to know where notifications appear before users ask.
 
 Microsoft has not stated what happens on arrival or whether an admin switch for notifications exists. No source says existing behaviour changes, so treat this as a change to communicate and test rather than one to configure. The control that exists today governs Copilot in PowerPoint on Mac as a whole, not notifications.
 
@@ -106,14 +110,14 @@ Microsoft has not stated what happens on arrival or whether an admin switch for 
 - Microsoft has not described which account or devices receive the notification. Confirm this before telling users they can switch devices and still be notified.
 
 **Autonomy & actions**
-- The roadmap implies Copilot keeps working while the user is away, and that it may stop and wait when work "requires attention". It does not say what Copilot may do unattended; confirm this before relying on it for shared or sensitive decks.
+- The roadmap implies Copilot keeps working while the user is away, and says users will be notified when work "requires attention". It does not say what Copilot may do unattended; confirm this before relying on it for shared or sensitive decks.
 
 **Change & support**
 - Expect "I never got the notification" calls. No admin or user setting for notifications is documented at the time of writing (December 2026), so the service desk has nothing to check yet beyond whether Copilot itself is available.
 
 ## Cost and licensing
 
-The Microsoft Copilot overview says users who don't have the Microsoft 365 Copilot add-on licence can still use Copilot in Word, Excel, PowerPoint and OneNote (the Microsoft 365 Copilot (Basic) experience), and that add-on holders get the full experience of Copilot in those apps (Premium). Some features in both are subject to fair use limits. Notifications belong to Copilot in PowerPoint, but Microsoft has not published which of these tiers includes them.
+The Microsoft Copilot overview says Microsoft 365 Copilot (Basic) users can use Copilot in Word, Excel, PowerPoint and OneNote without the Microsoft 365 Copilot add-on licence, and that add-on holders get the full experience of Copilot in those apps (Premium). Some features in both are subject to fair use limits. Notifications belong to Copilot in PowerPoint, but Microsoft has not published which of these tiers includes them.
 
 A licence, charge or meter specific to notifications is not yet published, and the roadmap item names none. The cost the sources show is admin time: piloting the feature and telling Mac users what to expect.
 
@@ -122,7 +126,7 @@ A licence, charge or meter specific to notifications is not yet published, and t
 - **Platforms and clouds:** the roadmap lists Mac only, the Worldwide (Standard Multi-Tenant) cloud and the General Availability phase.
 - **Users:** people who use Copilot in PowerPoint on Mac. Which licence tier receives notifications is not yet published.
 - **Versions and rollout:** Microsoft has not said which PowerPoint for Mac version or update channel will carry it.
-- **Prerequisite in practice:** Copilot features must be available in PowerPoint on the Mac. The Copilot privacy page says that turning off connected experiences that analyze content removes Copilot features from PowerPoint, including on Mac.
+- **Prerequisite in practice:** Copilot features must be available in PowerPoint on the Mac. The Copilot privacy page says that turning off connected experiences that analyze content removes Copilot features from PowerPoint, including on Mac when running the most current version of the app.
 
 ## Governance guidance
 
@@ -146,7 +150,7 @@ A licence, charge or meter specific to notifications is not yet published, and t
 <table class="controls">
 <thead><tr><th>Control</th><th>Admin UI</th><th>API and automation</th></tr></thead>
 <tbody>
-<tr><td data-label="Control"><strong>Whether Copilot features, Copilot in PowerPoint included, are available in Office apps on Mac</strong><br><small>Group</small><br><small class="controls__note">Turns off Copilot in Excel, OneNote, Outlook, PowerPoint and Word together, not notifications alone. Cloud Policy role: Office Apps Administrator (recommended).</small></td><td data-label="Admin UI"><strong>Microsoft 365 Apps admin center</strong><br>Customization › Policy Management › Policy configurations › Create › Start with the basics › Choose the scope › Configure Settings › Allow the use of connected experiences in Office that analyze content <a href="https://learn.microsoft.com/microsoft-365-apps/privacy/mac-privacy-preferences" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>API</strong><br><code>Preference domain com.microsoft.office, key OfficeExperiencesAnalyzingContentPreference, value FALSE</code> <a href="https://learn.microsoft.com/microsoft-365-apps/privacy/mac-privacy-preferences" rel="noopener" class="controls__docs">Learn</a></td></tr>
+<tr><td data-label="Control"><strong>Whether Copilot features, Copilot in PowerPoint included, are available in Office apps on Mac</strong><br><small>Group</small><br><small class="controls__note">Turns off Copilot in Excel, OneNote, Outlook, PowerPoint and Word together, not notifications alone. Microsoft documents this effect for the most current version of these apps. Cloud Policy role: Office Apps Administrator (recommended).</small></td><td data-label="Admin UI"><strong>Microsoft 365 Apps admin center</strong><br>Customization › Policy Management › Policy configurations › Create › Start with the basics › Choose the scope › Configure Settings › Allow the use of connected experiences in Office that analyze content <a href="https://learn.microsoft.com/microsoft-365-apps/privacy/mac-privacy-preferences" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>API</strong><br><code>Preference domain com.microsoft.office, key OfficeExperiencesAnalyzingContentPreference, value FALSE</code> <a href="https://learn.microsoft.com/microsoft-365-apps/privacy/mac-privacy-preferences" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Whether Copilot notifications in PowerPoint can be turned on or off, or limited to users</strong><br><small>Tenant</small><br><small class="controls__note">No admin centre, policy or API setting for this feature is documented at the time of writing (December 2026).</small></td><td data-label="Admin UI"><em class="controls__gap">Not yet documented</em></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
 </tbody>
 </table>
@@ -164,17 +168,7 @@ Cloud Policy configurations are managed in the Microsoft 365 Apps admin center; 
 - When will it ship, given the October CY2026 target has passed with the item still In development?
 
 <!-- rationale
-risk: Low. The roadmap describes notifications only, with no new data access or action; the default state and what a notification contains are not stated, so the rating rests on today's Copilot in PowerPoint behaviour continuing.
+risk: Low. The roadmap describes notifications only, without describing its data access or unattended actions; the default state and what a notification contains are not stated, so the rating rests on today's Copilot in PowerPoint behaviour continuing.
 cost: Low. Copilot in PowerPoint comes with the Microsoft 365 Copilot (Basic) and (Premium) experiences; a licence tier, charge or meter specific to notifications is not yet published, so the known cost is pilot checks and user communication.
 impact: Low. Only people who use Copilot in PowerPoint on Mac are in scope, and the roadmap lists Mac as the only platform for this item.
--->
-
-<!-- verifier-findings (2026-12-05, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] front matter: licensing.notes; Cost and licensing / licensing: Users without the Microsoft 365 Copilot add-on licence can still use Copilot in Word, Excel, PowerPoint and OneNote. | Found: Copilot Chat (Basic) license: You don't have the Microsoft 365 Copilot add-on license and don't have access to Copilot in Word, Excel, PowerPoint, and OneNote. | Fix: Replace the opening clause in Cost and licensing with 'Microsoft 365 Copilot (Basic) users can use Copilot in Word, Excel, PowerPoint and OneNote without the Microsoft 365 Copilot add-on licence'. In licensing.notes, replace 'users without the Microsoft 365 Copilot add-on can use Copilot in PowerPoint (Basic)' with 'Microsoft 365 Copilot (Basic) users can use Copilot in PowerPoint without the Microsoft 365 Copilot add-on'. The overview distinguishes these users from Copilot Chat (Basic) users, who lack in-app access: https://learn.microsoft.com/copilot/plan/copilot-overview. | Source: https://learn.microsoft.com/copilot/plan/copilot-overview
-- [unsupported, major] Why it matters; rationale: risk / behaviour: The change does not change what Copilot can reach or introduce new data access or actions. | Found: Searched: 'PowerPoint Copilot asynchronous notifications unattended tasks pause requires attention data access'; read the roadmap, Copilot release notes and Copilot privacy page. None states unchanged data access or action boundaries for this notification capability. | Fix: Replace 'this changes how people work with Copilot in PowerPoint rather than what it can reach' with 'this is a planned change to how people work with Copilot in PowerPoint'. In rationale: risk, replace 'with no new data access or action' with 'without describing its data access or unattended actions'.
-- [unsupported, major] Risk assessment: Autonomy & actions / behaviour: Copilot may stop and wait when work requires attention. | Found: Searched: 'PowerPoint Copilot asynchronous notifications unattended tasks pause requires attention data access'; read the roadmap and Copilot release notes. The record promises an attention notification, not that execution stops or waits. | Fix: Replace 'and that it may stop and wait when work "requires attention"' with 'and says users will be notified when work "requires attention"'.
-These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[0].note; Scope: Prerequisite in practice; Governance guidance; Governance controls / applicability: The connected-experiences control affects Copilot in PowerPoint on Mac. | Found: This applies to when you're running the most current version of these apps on Windows, Mac, iOS, or Android devices. | Fix: Add 'Microsoft documents this effect for the most current version of these apps' to controls[0].note and qualify the Scope sentence as 'including on Mac when running the most current version of the app'. Source: https://learn.microsoft.com/copilot/plan/microsoft-365-copilot-privacy. | Source: https://learn.microsoft.com/copilot/plan/microsoft-365-copilot-privacy
 -->

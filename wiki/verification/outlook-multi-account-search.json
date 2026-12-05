@@ -1,0 +1,718 @@
+{
+  "slug": "outlook-multi-account-search",
+  "roadmapId": 570441,
+  "title": "Outlook: search results from several mailboxes in one ranked list",
+  "status": "held",
+  "date": "2026-12-05",
+  "version": 1,
+  "model": "gpt-6.1-sol",
+  "engine": "copilot",
+  "attempts": 1,
+  "standard": "8d9ea11d6387",
+  "writerStandard": "09a7e0bf2292",
+  "verifierVerdict": "hold",
+  "notes": [],
+  "hold": {
+    "reason": "failed",
+    "since": "2026-12-05",
+    "reasons": [
+      "5 blocking findings (claims 15, 16, 17, 31, 32)"
+    ]
+  },
+  "counts": {
+    "claims": 52,
+    "confirmed": 47,
+    "unconfirmed": 1,
+    "contradicted": 4,
+    "blocker": 5,
+    "major": 0,
+    "minor": 2
+  },
+  "summary": "Hold: Microsoft already documents multi-mailbox search in the November 20 Targeted Release notes for new Outlook for Windows, so the briefing incorrectly treats it as an undocumented future capability. The existing administration paths and commands check out, but the rollout information and the assertion that mailbox-access controls determine this search's reach need correction.",
+  "claims": [
+    {
+      "n": 1,
+      "where": "title; summary; What's changing",
+      "type": "record",
+      "claim": "Microsoft plans Outlook search across multiple mailboxes.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Outlook: Multi Account Search. Users will be able to see results from multiple mailboxes interweaved in a single ranked list",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 2,
+      "where": "title; summary; What's changing; Why it matters; rationale: risk",
+      "type": "record",
+      "claim": "The planned results are interweaved in a single ranked list.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Users will be able to see results from multiple mailboxes interweaved in a single ranked list",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 3,
+      "where": "summary; What's changing; Risk assessment: Autonomy & actions",
+      "type": "record",
+      "claim": "Users will be able to perform standard mail actions on the combined results.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "and will be able to do standard mail actions.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 4,
+      "where": "front matter: status; What's changing; Scope; Open questions",
+      "type": "record",
+      "claim": "The roadmap status is In development.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"status\": \"In development\", \"statusKey\": \"in-development\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 5,
+      "where": "front matter: targetDate; What's changing; Scope; Open questions",
+      "type": "record",
+      "claim": "The roadmap target is October CY2026.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"targetDate\": \"October CY2026\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 6,
+      "where": "front matter: previewDate",
+      "type": "record",
+      "claim": "The roadmap supplies no preview date.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"previewDate\": null",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 7,
+      "where": "front matter: clouds; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap lists Worldwide (Standard Multi-Tenant).",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 8,
+      "where": "front matter: platforms; summary; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap platform is Web.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"platforms\": [\"Web\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 9,
+      "where": "front matter: releasePhase; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap release phase is General Availability.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"releasePhase\": [\"General Availability\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 10,
+      "where": "What's changing; Scope: Users",
+      "type": "record",
+      "claim": "The roadmap does not identify eligible mailbox types, users or licences.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Users will be able to see results from multiple mailboxes interweaved in a single ranked list and will be able to do standard mail actions.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 11,
+      "where": "What's changing",
+      "type": "record",
+      "claim": "The roadmap does not identify a specific Outlook client beyond the Web platform.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"products\": [\"Outlook\"], \"platforms\": [\"Web\"], \"moreInfoLink\": null",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 12,
+      "where": "What's changing",
+      "type": "record",
+      "claim": "The roadmap does not specify whether combined results are the default search scope or a user choice.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Users will be able to see results from multiple mailboxes interweaved in a single ranked list and will be able to do standard mail actions.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 13,
+      "where": "What's changing; Open questions",
+      "type": "record",
+      "claim": "The October CY2026 target month has passed on the December 5, 2026 run date while the roadmap still says In development.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"status\": \"In development\", \"targetDate\": \"October CY2026\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 14,
+      "where": "What's changing",
+      "type": "absence",
+      "claim": "No Message center post for this item was supplied with this verification task.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Read the supplied pre-check, roadmap record and writer output; none supplies a Message Center post or an act-by date.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 15,
+      "where": "What's changing; front matter: changes; confidence",
+      "type": "absence",
+      "claim": "Microsoft Learn does not describe this feature yet, so its behaviour is known only from the roadmap.",
+      "status": "contradicted",
+      "source": "https://learn.microsoft.com/officeupdates/release-notes-outlook-new-targeted",
+      "quote": "These release notes are for audiences in the Targeted Release ring. November 20, 2026: You can now search across multiple mailboxes at once.",
+      "severity": "blocker",
+      "fix": "Replace the documentation-gap sentence with: 'Microsoft's November 20, 2026 Targeted Release notes for new Outlook for Windows say users can now search across multiple mailboxes at once. The roadmap still lists In development, an October CY2026 target and the Web platform.' Cite https://learn.microsoft.com/officeupdates/release-notes-outlook-new-targeted. Remove 'with no Learn page yet' from the change note and set confidence to medium; the detailed ranking and mail-action description still rests on the roadmap."
+    },
+    {
+      "n": 16,
+      "where": "front matter: defaultState; summary; What's changing; Why it matters",
+      "type": "default",
+      "claim": "Microsoft has not stated how this capability arrives, so defaultState is unknown.",
+      "status": "contradicted",
+      "source": "https://learn.microsoft.com/officeupdates/release-notes-outlook-new-targeted",
+      "quote": "Features in these notes roll out to all versions automatically. November 20, 2026: You can now search across multiple mailboxes at once.",
+      "severity": "blocker",
+      "fix": "Set defaultState to on for the documented Targeted Release delivery. Replace the broad arrival/default gap with: 'The Targeted Release notes describe automatic feature delivery in new Outlook for Windows; whether the combined list is the default search scope remains unstated.' Cite https://learn.microsoft.com/officeupdates/release-notes-outlook-new-targeted. Do not extend that delivery statement to Outlook on the web or Standard Release."
+    },
+    {
+      "n": 17,
+      "where": "Scope: Platforms; Cost and licensing: conditional Windows heading; Open questions",
+      "type": "availability",
+      "claim": "Which Outlook clients receive multi-account search is not stated, and new Outlook for Windows is only a possible future destination.",
+      "status": "contradicted",
+      "source": "https://learn.microsoft.com/officeupdates/release-notes-outlook-new-targeted",
+      "quote": "Release notes for Outlook for Windows (new) Targeted Release. November 20, 2026: You can now search across multiple mailboxes at once.",
+      "severity": "blocker",
+      "fix": "Replace 'Which Outlook clients that covers is not stated' with: 'The November 20, 2026 Targeted Release notes document multi-mailbox search in new Outlook for Windows; the roadmap still lists Web.' Change the conditional licensing heading to 'New Outlook for Windows'. Narrow the first open question to 'Is multi-account search available in Standard Release or Outlook on the web?' Cite https://learn.microsoft.com/officeupdates/release-notes-outlook-new-targeted."
+    },
+    {
+      "n": 18,
+      "where": "controls[1].note; Risk assessment: Data exposure; Governance controls; Open questions",
+      "type": "absence",
+      "claim": "Microsoft has not documented which mailbox types combined search includes, including mailboxes opened through Full Access.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Outlook multi account search multiple mailboxes ranked list default admin policy shared delegated mailboxes'; read recipient permissions, supported accounts and both release-note pages. Targeted notes name multi-mailbox search but not eligible mailbox types.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 19,
+      "where": "Scope: Roles",
+      "type": "absence",
+      "claim": "No role for configuring multi-account search itself is documented.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Outlook multi account search licensing price meter prerequisites roles' and 'Outlook multi account search disable Cloud Policy Set-OwaMailboxPolicy switch default'; read policy management, Set-OwaMailboxPolicy and Targeted Release notes. No feature-specific configuration role is stated.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 20,
+      "where": "Scope: Prerequisites",
+      "type": "absence",
+      "claim": "Prerequisites specific to multi-account search are not stated.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Outlook search all accounts interleaved ranked results mailbox indicator prerequisites default rollout'; read Targeted Release notes, licensing and supported-account pages. No multi-account-search prerequisites are stated; All Accounts prerequisites describe a different view.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 21,
+      "where": "controls[0]; summary; Governance controls; Governance guidance: After rollout",
+      "type": "absence",
+      "claim": "Microsoft Learn documents no tenant-wide admin UI or automation switch for multi-account search as of December 2026.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Outlook multi account search disable Cloud Policy Set-OwaMailboxPolicy switch default'; inspected Set-OwaMailboxPolicy search parameters, policy management, All Accounts controls and both release-note pages. No switch for combined search is documented.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 22,
+      "where": "Risk assessment: Autonomy & actions; Open questions",
+      "type": "absence",
+      "claim": "Microsoft has not described how a combined search result identifies its originating mailbox.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Outlook search all accounts interleaved ranked results mailbox indicator prerequisites default rollout'; read both release-note pages and All Accounts documentation. Targeted notes state multi-mailbox search exists but do not describe result mailbox indicators.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 23,
+      "where": "licensing.notes; Cost and licensing; rationale: cost",
+      "type": "absence",
+      "claim": "A licence specific to multi-account search has not been published.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Outlook multi account search licensing price meter prerequisites roles'; read Exchange Online service description, new Outlook licensing and Targeted Release notes. Product licence requirements are published, but no separate multi-account-search licence is named.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 24,
+      "where": "Cost and licensing: Meter",
+      "type": "absence",
+      "claim": "No meter is documented for multi-account search.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Outlook multi account search licensing price meter prerequisites roles'; read Exchange Online service description, new Outlook licensing and both release-note pages. No multi-account-search consumption meter is named.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 25,
+      "where": "licensing.notes; Cost and licensing: Not yet published",
+      "type": "absence",
+      "claim": "A charge specific to multi-account search has not been published.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Outlook multi account search licensing price meter prerequisites roles'; read Exchange Online service description, new Outlook licensing and Targeted Release notes. No separate price or charge for multi-account search is stated.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 26,
+      "where": "front matter: licensing.model",
+      "type": "licensing",
+      "claim": "The licensing model is included, based on Outlook's existing product entitlement rather than a published feature-specific licence.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/office365/servicedescriptions/exchange-online-service-description/exchange-online-service-description",
+      "quote": "Outlook on the web ... | Yes | Yes | Yes | Yes | Yes | Yes | Yes | Yes",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 27,
+      "where": "licensing.notes; Cost and licensing: Licence; rationale: cost",
+      "type": "licensing",
+      "claim": "Outlook on the web is listed in all named Business, Enterprise, F3 and standalone Exchange Online plans, including Kiosk.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/office365/servicedescriptions/exchange-online-service-description/exchange-online-service-description",
+      "quote": "Outlook on the web^1,^^10^, Outlook for iOS and Android^1,^^10^, Exchange ActiveSync and SMTP^10^ | Yes | Yes | Yes | Yes | Yes | Yes | Yes | Yes",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 28,
+      "where": "licensing.notes; Cost and licensing: Licence",
+      "type": "licensing",
+      "claim": "The Exchange Online service description says user subscriptions are not required for shared mailboxes.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/office365/servicedescriptions/exchange-online-service-description/exchange-online-service-description",
+      "quote": "User subscriptions are not required for conference rooms and shared mailboxes.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 29,
+      "where": "Cost and licensing: Licence",
+      "type": "licensing",
+      "claim": "Licensed users with the appropriate permissions access shared mailboxes through delegation.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/office365/servicedescriptions/exchange-online-service-description/exchange-online-service-description",
+      "quote": "These special mailbox types do not have login credentials, instead, licensed users with the appropriate permissions manage and access them via delegation.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 30,
+      "where": "Cost and licensing: new Outlook for Windows",
+      "type": "licensing",
+      "claim": "After adding an account with a qualifying desktop-app licence in new Outlook, users can add secondary Business Basic or E1 accounts.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/outlook/get-started/licensing-options",
+      "quote": "Once you add an account with a qualifying license to Outlook, you can add secondary accounts with licenses for products that don't include the desktop apps such as Business Basic or E1.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 31,
+      "where": "Why it matters: second paragraph",
+      "type": "applicability",
+      "claim": "The feature's reach will depend on mailboxes a user can already open, so Full Access grants and additional-account policies determine that reach.",
+      "status": "unsupported",
+      "source": null,
+      "quote": "Searched: 'Outlook multi account search multiple mailboxes ranked list default admin policy shared delegated mailboxes'; read recipient permissions, supported accounts, policy management and Targeted Release notes. None ties these controls to the new search's mailbox eligibility.",
+      "severity": "blocker",
+      "fix": "Replace the first sentence of the second paragraph with: 'Existing controls govern mailbox access and additional accounts in new Outlook for Windows; Microsoft has not documented which mailboxes multi-account search includes.' Preserve the control rows' distinction between existing access controls and the new search."
+    },
+    {
+      "n": 32,
+      "where": "controls[1].governs and note; Why it matters; Risk assessment: Data exposure",
+      "type": "behaviour",
+      "claim": "Holding Full Access lets a delegate open a mailbox without qualification.",
+      "status": "contradicted",
+      "source": "https://learn.microsoft.com/exchange/recipients-in-exchange-online/manage-permissions-for-recipients",
+      "quote": "If you assign the Full Access permission to a mailbox that is hidden from address lists, the delegate won't be able to open the mailbox.",
+      "severity": "blocker",
+      "fix": "Append to the Full Access row note and the Data exposure statement: 'Full Access does not let the delegate open a mailbox hidden from address lists.' Replace the row's governs text with 'Which delegates hold Full Access on a mailbox'. Source: https://learn.microsoft.com/exchange/recipients-in-exchange-online/manage-permissions-for-recipients."
+    },
+    {
+      "n": 33,
+      "where": "Risk assessment: Data exposure",
+      "type": "behaviour",
+      "claim": "Full Access allows a delegate to view, add and remove mailbox contents.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/exchange/recipients-in-exchange-online/manage-permissions-for-recipients",
+      "quote": "Allows the delegate to open the mailbox, and view, add and remove the contents of the mailbox. Doesn't allow the delegate to send messages from the mailbox.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 34,
+      "where": "controls[1].ui; Governance guidance: Before rollout",
+      "type": "admin-path",
+      "claim": "Full Access grants are reached in Exchange admin center through Recipients > Mailboxes > mailbox > Mailbox Delegation > Read and manage (Full Access) > Edit > Add members.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/exchange/recipients-in-exchange-online/manage-permissions-for-recipients",
+      "quote": "In the EAC, click Recipients ... Mailboxes ... select the mailbox ... Click Mailbox Delegation ... Read and manage (Full Access) ... click Edit under the appropriate permission, and then click ... Add members.",
+      "severity": "minor",
+      "fix": "Keep controls[1].ui unchanged. Complete the abbreviated route in Before rollout to 'Exchange admin center > Recipients > Mailboxes > mailbox > Mailbox Delegation > Read and manage (Full Access)'; the cited page says to select the delegate there and use Delete > Confirm to remove a permission."
+    },
+    {
+      "n": 35,
+      "where": "controls[1].api",
+      "type": "command",
+      "claim": "Exchange Online PowerShell grants Full Access with Add-MailboxPermission -Identity <MailboxIdentity> -User <DelegateIdentity> -AccessRights FullAccess -InheritanceType All.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/exchange/recipients-in-exchange-online/manage-permissions-for-recipients",
+      "quote": "Add-MailboxPermission -Identity <MailboxIdentity> -User <DelegateIdentity> -AccessRights FullAccess -InheritanceType All [-AutoMapping $false]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 36,
+      "where": "controls[2].api and note; Risk assessment: Data exposure; Governance guidance",
+      "type": "command",
+      "claim": "Set-OwaMailboxPolicy -Identity <policy name> -PersonalAccountsEnabled $false blocks adding personal accounts in Outlook, formerly new Outlook for Windows.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/set-owamailboxpolicy",
+      "quote": "Use the Set-OwaMailboxPolicy cmdlet to configure existing Outlook on the web mailbox policies. ... -PersonalAccountsEnabled ... $false: Users can't add their personal accounts in Outlook.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 37,
+      "where": "controls[2].note; Risk assessment: Data exposure",
+      "type": "default",
+      "claim": "PersonalAccountsEnabled defaults to $true, allowing users to add personal accounts.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/set-owamailboxpolicy",
+      "quote": "$true: Users can add their personal accounts in Outlook. This value is the default.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 38,
+      "where": "controls[2].ui",
+      "type": "absence",
+      "claim": "No admin UI equivalent of the PersonalAccountsEnabled control is documented.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'PersonalAccountsEnabled AllowedOrganizationAccountDomains Exchange admin center UI configure'; read policy management, supported accounts and EAC mailbox-policy properties. PersonalAccountsEnabled is documented as PowerShell; the primary-account UI policy is a distinct control.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 39,
+      "where": "controls[3].api; Governance guidance: Before rollout",
+      "type": "command",
+      "claim": "Set-OwaMailboxPolicy -Identity <policy name> -AllowedOrganizationAccountDomains <domain1>,<domain2> restricts added work or school accounts to the specified domains.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/set-owamailboxpolicy",
+      "quote": "Set-OwaMailboxPolicy -Identity \"Default-OwaMailboxPolicy\" -AllowedOrganizationAccountDomains \"fabrikam.com\",\"contoso.com\" ... allowing users to add accounts from those domains to Outlook, blocking all other domains.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 40,
+      "where": "controls[3].note",
+      "type": "default",
+      "claim": "AllowedOrganizationAccountDomains defaults to blank ($null), allowing work or school accounts from any domain.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/set-owamailboxpolicy",
+      "quote": "The default value is blank ($null), which allows work or school accounts from any domain.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 41,
+      "where": "controls[3].note",
+      "type": "behaviour",
+      "claim": "An empty AllowedOrganizationAccountDomains list prevents adding any work or school accounts.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/set-owamailboxpolicy",
+      "quote": "Setting this parameter to an empty list ([]) prevents any work or school accounts from being added.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 42,
+      "where": "controls[3].ui",
+      "type": "absence",
+      "claim": "No admin UI equivalent of AllowedOrganizationAccountDomains is documented.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'PersonalAccountsEnabled AllowedOrganizationAccountDomains Exchange admin center UI configure'; read policy management, Set-OwaMailboxPolicy and EAC mailbox-policy properties. The domain restriction is documented through PowerShell, with no equivalent UI setting named.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 43,
+      "where": "Governance controls: second paragraph",
+      "type": "applicability",
+      "claim": "All mailbox policies set for Outlook on the web also affect new Outlook for Windows.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-on-the-web/outlook-on-the-web",
+      "quote": "All mailbox policies set for Outlook on the web will also affect new Outlook for Windows.",
+      "severity": "minor",
+      "fix": "Narrow the opening clause to 'PersonalAccountsEnabled and AllowedOrganizationAccountDomains are configured with Set-OwaMailboxPolicy for new Outlook for Windows'. The cited policy-management page instead says 'Most of the mailbox policies apply to both Outlook on the web and new Outlook for Windows': https://learn.microsoft.com/microsoft-365-apps/outlook/manage/policy-management."
+    },
+    {
+      "n": 44,
+      "where": "Governance controls: second paragraph",
+      "type": "behaviour",
+      "claim": "Every Exchange Online organisation has a default mailbox policy named OwaMailboxPolicy-Default.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-on-the-web/outlook-on-the-web",
+      "quote": "Every Exchange Online organization has a default Outlook on the web mailbox policy named OwaMailboxPolicy-Default",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 45,
+      "where": "Governance controls: second paragraph",
+      "type": "default",
+      "claim": "The default Outlook on the web policy is applied to all user mailboxes.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-on-the-web/outlook-on-the-web",
+      "quote": "Every Exchange Online organization has a default Outlook on the web mailbox policy named OwaMailboxPolicy-Default that's applied to all user mailboxes. You can use this policy or create additional policies as necessary",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 46,
+      "where": "Governance controls: second paragraph",
+      "type": "behaviour",
+      "claim": "Previously added personal accounts are disabled when the blocking policy is detected.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/outlook/get-started/supported-account-types",
+      "quote": "If the user already added their personal accounts before this policy was enabled, the personal accounts are disabled when this policy is detected.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 47,
+      "where": "Governance controls: first paragraph",
+      "type": "behaviour",
+      "claim": "SearchFoldersEnabled is the reference's only search-named setting and controls Search Folders rather than multi-account search.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/set-owamailboxpolicy",
+      "quote": "[-SearchFoldersEnabled <Boolean>] ... The SearchFoldersEnabled parameter specifies whether Search Folders are available in Outlook on the web.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 48,
+      "where": "Scope: Roles",
+      "type": "role",
+      "claim": "The recipient-permissions procedure points to the Mailbox settings entry in Feature permissions in Exchange Online for required permissions.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/exchange/recipients-in-exchange-online/manage-permissions-for-recipients",
+      "quote": "To see what permissions you need, see the \"Mailbox settings\" entry in the Feature permissions in Exchange Online article.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 49,
+      "where": "Why it matters: All Accounts view",
+      "type": "behaviour",
+      "claim": "All Accounts view brings email from connected accounts into one view in new Outlook for Windows.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/outlook/manage/manage-all-accounts-view",
+      "quote": "Applies to: new Outlook for Windows ... All Accounts brings email from connected accounts into one view; the individual mailboxes remain separate.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 50,
+      "where": "Risk assessment: Security & identity; Data exposure; rationale: risk",
+      "type": "record",
+      "claim": "The roadmap description names combined results and mail actions, but no new sign-in, permission, identity, data source or sharing mechanism.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Users will be able to see results from multiple mailboxes interweaved in a single ranked list and will be able to do standard mail actions.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 51,
+      "where": "Why it matters: first paragraph",
+      "type": "absence",
+      "claim": "No source says existing search behaviour changes, in the context of whether combined results replace the existing default search scope.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Outlook search all accounts interleaved ranked results mailbox indicator prerequisites default rollout'; read roadmap and both release-note pages. Targeted notes establish availability and automatic delivery, but do not state that the existing default search scope is replaced.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 52,
+      "where": "controls[2].note; controls[3].governs; Governance controls",
+      "type": "applicability",
+      "claim": "The personal-account and domain policies govern accounts users add in new Outlook for Windows, rather than being documented multi-account-search switches.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/outlook/manage/policy-management",
+      "quote": "Admins should use the following parameters on the Set-OwaMailboxPolicy cmdlet to allow only corporate mailboxes to be added to the new Outlook: ... AllowedOrganizationAccountDomains ... PersonalAccountsEnabled",
+      "severity": null,
+      "fix": null
+    }
+  ],
+  "precheck": {
+    "at": "2026-12-05T21:51:51.688Z",
+    "summary": {
+      "links": 10,
+      "unreachable": 0,
+      "uiPaths": 1,
+      "uiPathsWithMissingWords": 0,
+      "apiCalls": 3,
+      "apiCallsNotOnPage": 0,
+      "roadmapDrift": 0
+    },
+    "linkChecks": [
+      {
+        "url": "https://www.microsoft.com/microsoft-365/roadmap?id=570441",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/office365/servicedescriptions/exchange-online-service-description/exchange-online-service-description",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoft-365-apps/outlook/get-started/licensing-options",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoft-365-apps/outlook/get-started/supported-account-types",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoft-365-apps/outlook/manage/policy-management",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-on-the-web/outlook-on-the-web",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoft-365-apps/outlook/manage/manage-all-accounts-view",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/officeupdates/release-notes-outlook-new",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/exchange/recipients-in-exchange-online/manage-permissions-for-recipients",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/powershell/module/exchangepowershell/set-owamailboxpolicy",
+        "ok": true,
+        "status": 200
+      }
+    ],
+    "controlChecks": [
+      {
+        "index": 1,
+        "side": "ui",
+        "governs": "Which delegates hold Full Access on a mailbox, and so can open it",
+        "docs": "https://learn.microsoft.com/exchange/recipients-in-exchange-online/manage-permissions-for-recipients",
+        "reachable": true,
+        "segments": [
+          "Recipients",
+          "Mailboxes",
+          "mailbox",
+          "Mailbox Delegation",
+          "Read and manage",
+          "Edit",
+          "Add members"
+        ],
+        "missing": []
+      },
+      {
+        "index": 1,
+        "side": "api",
+        "governs": "Which delegates hold Full Access on a mailbox, and so can open it",
+        "docs": "https://learn.microsoft.com/exchange/recipients-in-exchange-online/manage-permissions-for-recipients",
+        "reachable": true,
+        "token": "Add-MailboxPermission",
+        "found": true
+      },
+      {
+        "index": 2,
+        "side": "api",
+        "governs": "Whether users can add personal accounts in Outlook (formerly the new Outlook for Windows)",
+        "docs": "https://learn.microsoft.com/powershell/module/exchangepowershell/set-owamailboxpolicy",
+        "reachable": true,
+        "token": "Set-OwaMailboxPolicy",
+        "found": true
+      },
+      {
+        "index": 3,
+        "side": "api",
+        "governs": "Which domains' work or school accounts users can add in Outlook (formerly the new Outlook for Windows)",
+        "docs": "https://learn.microsoft.com/powershell/module/exchangepowershell/set-owamailboxpolicy",
+        "reachable": true,
+        "token": "Set-OwaMailboxPolicy",
+        "found": true
+      }
+    ],
+    "roadmapDrift": []
+  },
+  "history": []
+}

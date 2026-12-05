@@ -119,16 +119,18 @@ changes:
     note: "Corrected the per-agent credit limit row: no API is documented for it, and limits are not applied instantly. Added the Add an environment step to the data policy path and noted which harness the evaluation API covers."
   - date: "2026-11-27"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 78 statements not yet confirmed"
+  - date: "2026-12-05"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 79 statements not yet confirmed"
 verification:
   status: "verified-with-gaps"
-  date: "2026-11-27"
+  date: "2026-12-05"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 78
+  claims: 79
   confirmed: 78
   unconfirmed: 0
-  contradicted: 0
+  contradicted: 1
   attempts: 0
   hash: "ec73b63da201b622b910d27c7fa9c191"
 ---
@@ -207,8 +209,9 @@ These credit controls govern all Copilot Studio usage in the environment or agen
 - Which of the two Microsoft pages is right about blocking the **Microsoft Copilot Studio** connector with a data policy?
 - Will Microsoft add an environment or tenant setting that turns agent evaluation off?
 
-<!-- verifier-findings (2026-11-27, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-05, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] What it is: definition / behaviour: Evaluation can be performed before and after an agent is published. | Found: Evaluations: validate quality with test sets and a shared grader library before and after you publish. | Fix: Add https://learn.microsoft.com/microsoft-copilot-studio/fundamentals-what-is-copilot-studio to sources for the statement that evaluation works before and after publication. | Source: https://learn.microsoft.com/microsoft-copilot-studio/fundamentals-what-is-copilot-studio
+- [supported, minor] What it is: definition / behaviour: Evaluation works before and after publication. | Found: **Evaluations**: validate quality with test sets and a shared grader library before and after you publish. | Fix: Add https://learn.microsoft.com/microsoft-copilot-studio/fundamentals-what-is-copilot-studio to sources for the existing statement that evaluations work before and after publication. | Source: https://learn.microsoft.com/microsoft-copilot-studio/fundamentals-what-is-copilot-studio
+- [contradicted, minor] What to check: Identify agents set to Authenticate manually / consistency: The checklist asks readers to take stock of an authentication setting that has no corresponding control row. | Found: Identify agents set to **Authenticate manually**, which evaluation does not support. | The table lists connector blocking, environment credits, agent limits, evaluation runs and an evaluation-off switch, but no authentication setting. | Fix: Remove the final What to check bullet, 'Identify agents set to **Authenticate manually**, which evaluation does not support.' Keep the supported authentication limitation in Risks and limits; do not add a control row.
 -->

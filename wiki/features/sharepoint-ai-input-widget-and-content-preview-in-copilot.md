@@ -76,19 +76,23 @@ changes:
     note: "New briefing: preview area beside chat and HTML form input in Copilot in SharePoint, with the site and licence controls that apply."
   - date: "2026-12-05"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 49 statements contradicted, 2 unconfirmed; taken offline until corrected"
-version: 1
+  - date: "2026-12-05"
+    note: "Corrected: removed the claim that admins need not switch the feature on and the sentence equating Copilot's HTML with HTML pages; reworded the general-availability date; dropped the Site AI checklist step."
+  - date: "2026-12-05"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 51 statements not yet confirmed"
+version: 2
 verification:
-  status: "held"
+  status: "verified-with-gaps"
   date: "2026-12-05"
-  version: 1
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 49
-  confirmed: 46
-  unconfirmed: 2
-  contradicted: 1
-  attempts: 1
-  hash: "132465cbde54e1335a4f7b3656f14a5d"
+  claims: 51
+  confirmed: 50
+  unconfirmed: 1
+  contradicted: 0
+  attempts: 0
+  hash: "80846f4222d799d333f3df5d1caccb36"
 ---
 
 ## What's changing
@@ -97,13 +101,13 @@ Copilot in SharePoint is getting a preview area beside the chat and a way for us
 
 Microsoft Learn does not describe this feature yet, so what follows about its behaviour is the roadmap's description. The roadmap does not say which content types the preview shows, where unsaved preview content is held, or what a form response contains once it is sent to chat. The surrounding product is documented: Microsoft lists creating HTML, Word, Excel or PowerPoint files among the everyday Copilot in SharePoint capabilities included with the Microsoft 365 Copilot licence.
 
-The roadmap record lists the item as In development, targeted for November CY2026, for general availability on the web in the Worldwide (Standard Multi-Tenant) cloud. That target month has passed while the status still reads In development, so treat the date as a target that has slipped until Microsoft updates the record. The Copilot in SharePoint Learn page says general availability of the product began rolling out on September 30, 2026.
+The roadmap record lists the item as In development, targeted for November CY2026, for general availability on the web in the Worldwide (Standard Multi-Tenant) cloud. That target month has passed while the status still reads In development, so treat the date as a target that has slipped until Microsoft updates the record. The Copilot in SharePoint Learn page still labels the product public preview, while saying general availability begins rolling out on September 30, 2026 and capabilities may appear later as rollout progresses.
 
 ## Why it matters
 
-This changes what users see in a tool many licensed users already have, rather than adding something an admin has to switch on. Microsoft has not stated whether the preview and forms arrive on by default. If they reach Copilot in SharePoint users without notice, expect questions about why a draft appears beside the chat before it is saved, and whether answering a form saves or sends anything beyond the chat.
+The roadmap describes a change to what Copilot in SharePoint users see in chat; Microsoft has not stated what happens on arrival if administrators take no action. Microsoft has not stated whether the preview and forms arrive on by default. If they reach Copilot in SharePoint users without notice, expect questions about why a draft appears beside the chat before it is saved, and whether answering a form saves or sends anything beyond the chat.
 
-The forms matter most for support. A form that Copilot generates and a user then fills in looks like a business form, but the roadmap describes its responses as going to the chat, not to a list or library. Plan to tell users that, and to check it once the feature lands, before anyone builds a process around these forms. The HTML that Copilot creates is the same material as [HTML pages in SharePoint](/features/sharepoint-html-pages/), so the governance questions raised there carry over.
+The forms matter most for support. A form that Copilot generates and a user then fills in looks like a business form, but the roadmap describes its responses as going to the chat, not to a list or library. Plan to tell users that, and to check it once the feature lands, before anyone builds a process around these forms.
 
 ## Risk assessment
 
@@ -146,7 +150,6 @@ The forms matter most for support. A form that Copilot generates and a user then
 
 ### At rollout
 - Test the preview and a Copilot-generated HTML form on a test site, and record where unsaved previews and form responses end up.
-- Tell site owners that Site AI settings (Settings > Site AI on the site) let them hide the Copilot button from site visitors.
 - Watch Message center for a post on this roadmap item giving the rollout window and default.
 
 ### After rollout
@@ -184,12 +187,10 @@ cost: Low. Copilot in SharePoint needs a Microsoft 365 Copilot licence, and crea
 impact: Medium. Users with a Microsoft 365 Copilot licence who use Copilot in SharePoint on the web notice a changed chat layout and new form input; other users and admins see nothing new.
 -->
 
-<!-- verifier-findings (2026-12-05, held; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-05, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, blocker] Why it matters: first paragraph / default: This new experience is not something an administrator has to switch on. | Found: Searched: SharePoint Copilot AI input widget saved unsaved content preview side by side chat HTML forms default rollout enable disable; "Copilot in SharePoint" "preview" "default". Read roadmap and Get started; neither establishes this feature's arrival or enablement conditions. | Fix: Replace the first sentence of Why it matters with: "The roadmap describes a change to what Copilot in SharePoint users see in chat; Microsoft has not stated what happens on arrival if administrators take no action." Keep defaultState as unknown.
-- [unsupported, major] Why it matters: final sentence / behaviour: The HTML generated for this experience is the same material as the separately linked HTML pages in SharePoint. | Found: Searched: SharePoint Copilot generated HTML files HTML pages interactive forms governance; "SharePoint" "HTML" "Copilot" "pages" HTML files. Read Get started and returned page-model and structured-document-generation excerpts; none equates this feature's forms with the linked HTML-page feature. | Fix: Remove the final sentence of Why it matters: "The HTML that Copilot creates is the same material as [HTML pages in SharePoint](/features/sharepoint-html-pages/), so the governance questions raised there carry over."
+- [unsupported, major] Risk assessment: Data exposure / behaviour: The preview displays content that Copilot has produced. | Found: Searched: Copilot in SharePoint saved unsaved content preview generated content forms confirm responses send chat. Read the roadmap and Get started with Copilot in SharePoint; neither identifies the preview content as produced by Copilot. | Fix: Replace 'the roadmap covers displaying content Copilot has produced and taking form input inside the chat' with 'the roadmap covers displaying saved and unsaved preview content beside chat and sending confirmed HTML form responses to chat'.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] What's changing / date: The Copilot in SharePoint Learn page gives September 30, 2026 as the start of product general-availability rollout. | Found: Copilot in SharePoint is currently in public preview. General availability begins rolling out on September 30, 2026. Capabilities might appear in your tenant after that date as the rollout progresses. | Fix: Replace the final sentence of What's changing with: "The Copilot in SharePoint Learn page still labels the product public preview, while saying general availability begins rolling out on September 30, 2026 and capabilities may appear later as rollout progresses." | Source: https://learn.microsoft.com/sharepoint/copilot-in-sharepoint-get-started
-- [contradicted, minor] Governance guidance: At rollout; controls / consistency: The checklist recommends the Site AI visitor-button control, but that control has no row in the table. | Found: Tell site owners that Site AI settings (Settings > Site AI on the site) let them hide the Copilot button from site visitors. | The table contains only Restricted Content Discovery, licence assignment, and an absent feature-specific tenant switch. | Fix: Remove the At rollout checklist bullet that tells site owners to use Site AI settings. The existing explanatory Site AI text in Governance controls can remain; no new control row is required by this correction.
+- [supported, minor] Governance guidance: Before rollout, licence-check bullet / admin-path: Microsoft 365 admin center > Users > Active users is the route given for checking which users hold a Microsoft 365 Copilot licence. | Found: go to the Users > Active users page. Select the row of the user that you want to assign a license to. In the right pane, select Licenses and Apps. Expand the Licenses section | Fix: In the Before rollout licence-check bullet, replace the parenthetical path with 'Microsoft 365 admin center > Users > Active users > user > Licenses and Apps > Licenses', matching controls[1].ui. | Source: https://learn.microsoft.com/microsoft-365/admin/manage/assign-licenses-to-users
 -->

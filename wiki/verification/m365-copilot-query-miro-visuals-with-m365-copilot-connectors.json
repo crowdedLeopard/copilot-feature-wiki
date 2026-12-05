@@ -1,0 +1,955 @@
+{
+  "slug": "m365-copilot-query-miro-visuals-with-m365-copilot-connectors",
+  "roadmapId": 515166,
+  "title": "Microsoft 365 Copilot connectors: index Miro boards for Copilot and Microsoft Search",
+  "status": "held",
+  "date": "2026-12-05",
+  "version": 1,
+  "model": "gpt-6.1-sol",
+  "engine": "copilot",
+  "attempts": 1,
+  "standard": "8d9ea11d6387",
+  "writerStandard": "09a7e0bf2292",
+  "verifierVerdict": "hold",
+  "notes": [],
+  "hold": {
+    "reason": "failed",
+    "since": "2026-12-05",
+    "reasons": [
+      "1 blocking finding (claim 67)"
+    ]
+  },
+  "counts": {
+    "claims": 71,
+    "confirmed": 69,
+    "unconfirmed": 0,
+    "contradicted": 2,
+    "blocker": 1,
+    "major": 0,
+    "minor": 1
+  },
+  "summary": "Hold: the crawl-failure email instructions omit the required Microsoft 365 suite service selection, so following them does not ensure connector alerts. The roadmap facts, connector settings, licensing and delete operation are supported; the governance checklist also names controls missing from its table.",
+  "claims": [
+    {
+      "n": 1,
+      "where": "front matter: status; What's changing",
+      "type": "record",
+      "claim": "The roadmap item is Launched.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"status\": \"Launched\", \"statusKey\": \"launched\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 2,
+      "where": "front matter: targetDate; What's changing",
+      "type": "record",
+      "claim": "The roadmap target is January CY2026.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"targetDate\": \"January CY2026\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 3,
+      "where": "front matter: previewDate",
+      "type": "record",
+      "claim": "The roadmap record supplies no preview date.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"previewDate\": null",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 4,
+      "where": "front matter: releasePhase; What's changing",
+      "type": "record",
+      "claim": "The release phase is General Availability.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"releasePhase\": [\"General Availability\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 5,
+      "where": "front matter: clouds; What's changing; Scope; Open questions",
+      "type": "record",
+      "claim": "The roadmap lists Worldwide (Standard Multi-Tenant), not Government clouds.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 6,
+      "where": "front matter: platforms; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap platform is Web.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"platforms\": [\"Web\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 7,
+      "where": "front matter: products",
+      "type": "record",
+      "claim": "The roadmap product is Microsoft Copilot (Microsoft 365).",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"products\": [\"Microsoft Copilot (Microsoft 365)\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 8,
+      "where": "What's changing; Open questions",
+      "type": "record",
+      "claim": "The roadmap describes connecting Copilot to Miro to query visual boards and diagrams.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Customers can now connect Microsoft 365 Copilot to Miro with Copilot connectors to query visual boards and diagrams.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 9,
+      "where": "title; summary; What's changing",
+      "type": "behaviour",
+      "claim": "The Miro Copilot connector indexes Miro boards for Microsoft 365 experiences.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/miro-overview",
+      "quote": "The Miro Microsoft 365 Copilot connector allows your organization to index Miro boards so users can discover, access, and use Miro content directly within Microsoft 365 experiences.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 10,
+      "where": "title; summary; What's changing; Why it matters",
+      "type": "behaviour",
+      "claim": "Indexed Miro content can appear in Microsoft 365 Copilot responses and Microsoft Search results.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/miro-overview",
+      "quote": "Surface Miro content in Microsoft 365 Copilot responses and Microsoft Search.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 11,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "Developers can use the connector in declarative agents built with Copilot Studio, Agent Builder or the Microsoft 365 Agents Toolkit.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/miro-overview",
+      "quote": "Developers can use this connector as a knowledge source in declarative agents they build with Copilot Studio, Agent Builder in Microsoft 365 Copilot, or the Microsoft 365 Agents Toolkit.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 12,
+      "where": "What's changing; Risk assessment; Governance guidance; Open questions",
+      "type": "behaviour",
+      "claim": "Only content within sticky notes, shapes, frames, text and embedded documents is indexed.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/miro-overview",
+      "quote": "Only content within sticky notes, shapes, frames, text, and embedded documents on a board is indexed.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 13,
+      "where": "What's changing; Risk assessment; Scope; Governance guidance",
+      "type": "behaviour",
+      "claim": "Comments and replies are not indexed.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/miro-overview",
+      "quote": "Comments and replies aren't indexed.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 14,
+      "where": "Scope: Out of scope",
+      "type": "behaviour",
+      "claim": "Objects outside supported item types are excluded.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/miro-overview",
+      "quote": "Objects outside supported item types aren't included.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 15,
+      "where": "What's changing; Risk assessment; Open questions",
+      "type": "behaviour",
+      "claim": "The connector refreshes its index through full crawls only, rather than live queries.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/miro-deployment",
+      "quote": "The sync interval determines how often your data syncs between the Miro data source and the index. The connector supports only full crawl refresh intervals.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 16,
+      "where": "What's changing; Risk assessment",
+      "type": "default",
+      "claim": "The default full crawl frequency is every day.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/miro-deployment",
+      "quote": "Sync | Full crawl frequency: Every day",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 17,
+      "where": "front matter: defaultState; summary; Why it matters; rationale: impact",
+      "type": "default",
+      "claim": "The connector is admin-opt-in: indexing and user access require an administrator to deploy a connection.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/miro-deployment",
+      "quote": "Prerequisites: You're a Microsoft 365 admin. ... Choose Create to deploy the connection. The Miro Copilot connector starts indexing content right away.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 18,
+      "where": "What's changing; Governance guidance: At rollout",
+      "type": "behaviour",
+      "claim": "Choosing Create deploys the connection and starts indexing immediately.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/miro-deployment",
+      "quote": "Choose Create to deploy the connection. The Miro Copilot connector starts indexing content right away.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 19,
+      "where": "controls[0].ui; Governance controls table; What's changing; Governance guidance",
+      "type": "admin-path",
+      "claim": "Access permissions are reached in Microsoft 365 admin center through Copilot > Connectors > Gallery > Miro > Custom setup > Customize user settings > Access permissions.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/miro-deployment",
+      "quote": "Select Copilot > Connectors. Select the Gallery tab. ... select Miro. ... select Custom setup. ... Customize user settings ... Access permissions",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 20,
+      "where": "controls[0].api; Governance controls table",
+      "type": "absence",
+      "claim": "Automation for the Miro connection's access-permission setup setting is not documented.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Miro Copilot connector access permissions Everyone Microsoft Graph API configure connection. Read miro-deployment, manage-access-permissions and beta externalConnection properties; results describe custom-connector item ACLs, not this setup setting.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 21,
+      "where": "controls[0].note; What's changing; Why it matters; Risk assessment; Governance guidance",
+      "type": "default",
+      "claim": "The default access setting allows only people with access to content in the data source.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/miro-deployment",
+      "quote": "The following table lists the default values that are set. ... Access permissions: Only people with access to the content in the data source",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 22,
+      "where": "controls[0].note; Why it matters; Risk assessment; Scope; rationale: risk",
+      "type": "applicability",
+      "claim": "Choosing Everyone makes indexed content visible to all users, rather than respecting source permissions.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/miro-deployment",
+      "quote": "If you choose Everyone, indexed data appears in the search results for all users. If you choose Only people with access to this data source, indexed data appears in the search results for users who have access to it.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 23,
+      "where": "summary; controls[0].note; controls[3].note; Why it matters; Governance guidance; rationale: risk",
+      "type": "behaviour",
+      "claim": "Access permissions cannot be updated after creation; the documented remedy is deleting and recreating through Custom setup.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-access-permissions",
+      "quote": "Updating access permissions after you create the connection isn't currently supported. ... Recreate the connection using the Custom setup flow and explicitly configure access permissions.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 24,
+      "where": "Why it matters; Risk assessment; Scope",
+      "type": "applicability",
+      "claim": "Only people with access to this data source respects Miro's board permissions.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/miro-overview",
+      "quote": "The connector preserves Miro’s permission model. Only users who have access to a board in Miro can see that board in Microsoft 365 Copilot and Microsoft Search.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 25,
+      "where": "controls[1].ui; Governance controls table; Governance guidance",
+      "type": "admin-path",
+      "claim": "Identity mapping is reached in Microsoft 365 admin center through Copilot > Connectors > Gallery > Miro > Custom setup > Customize user settings > Map identities.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/miro-deployment",
+      "quote": "Select Copilot > Connectors. Select the Gallery tab. ... select Miro. ... select Custom setup. ... Customize user settings ... Map identities",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 26,
+      "where": "controls[1].api; Governance controls table",
+      "type": "absence",
+      "claim": "Automation for configuring the Miro connection's identity-mapping formula is not documented.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Miro Copilot connector Map identities mapping formula Microsoft Graph API PowerShell. Read miro-deployment, map-non-entra-id search excerpts and beta externalConnection properties; no operation setting this mapping was found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 27,
+      "where": "controls[1].note; What's changing; Risk assessment; Governance guidance",
+      "type": "default",
+      "claim": "Default identity mapping matches a Miro user's email to their Microsoft Entra UPN or email.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/miro-deployment",
+      "quote": "The default identity mapping verifies that the email ID of Miro users matches the Microsoft Entra user principal name (UPN) or email.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 28,
+      "where": "controls[1].note; Risk assessment; Governance guidance",
+      "type": "behaviour",
+      "claim": "A custom mapping formula with Non-Microsoft Entra ID is available when Miro email differs from the user's Entra UPN and email.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/miro-deployment",
+      "quote": "If the default mapping doesn't work for your organization, you can provide a custom mapping formula. ... Choose the Non-Microsoft Entra ID option if the email ID of Miro users is different from the users' UPN and email in Microsoft Entra ID.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 29,
+      "where": "controls[2].ui; Governance controls table",
+      "type": "admin-path",
+      "claim": "Staged rollout is edited through Copilot > Connectors > Your Connections > connector > Staged Rollout > Edit in Microsoft 365 admin center.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/staged-rollout",
+      "quote": "Go to Copilot > Connectors > Your Connections. Find the connector that you want to modify. In the Staged Rollout column, next to Staged, choose Edit.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 30,
+      "where": "controls[2].api; Governance controls table",
+      "type": "absence",
+      "claim": "An automation operation setting the staged rollout audience is not documented.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Copilot connectors staged rollout audience Microsoft Graph API PowerShell. Read staged-rollout and beta externalConnection methods/properties; results document the admin-center toggle and audience, not an API setting that audience.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 31,
+      "where": "controls[2].note; Scope; Governance controls",
+      "type": "role",
+      "claim": "Staged rollout requires the AI administrator role.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/staged-rollout",
+      "quote": "You must be an AI administrator to access this feature.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 32,
+      "where": "controls[2].note; Scope",
+      "type": "behaviour",
+      "claim": "Staged rollout permits up to 100 users.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/staged-rollout",
+      "quote": "You can add up to 100 users and 15 Microsoft 365 groups.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 33,
+      "where": "controls[2].note; Scope",
+      "type": "behaviour",
+      "claim": "Staged rollout permits up to 15 Microsoft 365 groups.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/staged-rollout",
+      "quote": "You can add up to 100 users and 15 Microsoft 365 groups.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 34,
+      "where": "controls[2].note; Governance controls; rationale: impact",
+      "type": "applicability",
+      "claim": "Staged rollout limits connector results across Search and Copilot experiences to the selected audience, subject to permissions.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/staged-rollout",
+      "quote": "Staged rollout settings are applicable to all Search and Copilot experiences. ... When the rollout finishes, only the users and groups you specified see connector data in results, depending on their permissions.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 35,
+      "where": "Governance guidance: At rollout",
+      "type": "admin-path",
+      "claim": "The Miro creation flow offers Rollout to limited audience with users and groups.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/miro-deployment",
+      "quote": "To roll out to a limited audience, choose the toggle next to Rollout to limited audience and specify the users and groups.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 36,
+      "where": "Governance guidance: After rollout; Governance controls",
+      "type": "behaviour",
+      "claim": "End Staging removes the staged audience restriction and shows results to all users who have access.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/staged-rollout",
+      "quote": "Choose End Staging, and when prompted, choose Remove. ... When you remove staged rollout, the connection results start appearing to all users in the organization who have access.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 37,
+      "where": "controls[3].ui; Governance controls table; Governance guidance",
+      "type": "admin-path",
+      "claim": "A connection is deleted through Copilot > Connectors > Your Connections > connector > Delete in Microsoft 365 admin center.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-access-permissions",
+      "quote": "Go to Copilot > Connectors > Your Connections. Select the connector you want to review to open the details pane. ... In the connector pane, choose Delete to delete the existing connection.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 38,
+      "where": "controls[3].api; Governance controls table",
+      "type": "command",
+      "claim": "DELETE /v1.0/external/connections/{connectionsId} deletes an external connection through Microsoft Graph.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/api/externalconnectors-externalconnection-delete",
+      "quote": "Deletes an externalConnection object. ... DELETE /external/connections/{connectionsId} ... DELETE https://graph.microsoft.com/v1.0/external/connections/contosohr",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 39,
+      "where": "Governance controls",
+      "type": "role",
+      "claim": "The Graph delete call uses ExternalConnection.ReadWrite.OwnedBy as least privileged, or ExternalConnection.ReadWrite.All.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/api/externalconnectors-externalconnection-delete",
+      "quote": "Delegated (work or school account) | ExternalConnection.ReadWrite.OwnedBy | ExternalConnection.ReadWrite.All ... Application | ExternalConnection.ReadWrite.OwnedBy | ExternalConnection.ReadWrite.All",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 40,
+      "where": "Risk assessment: Security & identity",
+      "type": "behaviour",
+      "claim": "The connector authenticates to Miro using OAuth 2.0.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/miro-deployment",
+      "quote": "The connector uses OAuth 2.0 authentication.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 41,
+      "where": "Risk assessment; Governance guidance: Before rollout",
+      "type": "behaviour",
+      "claim": "Miro app client ID and client secret are required for connector authentication.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/miro-deployment",
+      "quote": "The following authentication values from your Miro app are required: Client ID; Client secret. Add these values and choose Authorize.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 42,
+      "where": "Risk assessment: Change & support",
+      "type": "behaviour",
+      "claim": "One connection associates with one Miro Company ID; multiple Company IDs require separate connections.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/miro-deployment",
+      "quote": "You can only associate the connection with one Company ID. If your Miro workspace includes more than one Company ID, create a separate connection for each.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 43,
+      "where": "What's changing; Why it matters; Scope; Cost and licensing",
+      "type": "role",
+      "claim": "Miro admins create the Developer team and app, while Miro company admins grant Content Admin and install the app before deployment.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/miro-admin-setup",
+      "quote": "Create a Developer team for your Miro account | Miro admin; Create app in Miro | Miro admin; Grant Content Admin role | Miro company admin; Install your app at company level | Miro company admin",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 44,
+      "where": "Risk assessment; Scope; Governance guidance",
+      "type": "role",
+      "claim": "Configuring and authorizing Miro ingestion requires a Miro company admin with Content admin privileges.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/miro-admin-setup",
+      "quote": "Your account must be a Miro company admin with Content admin privileges to configure and authorize ingestion.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 45,
+      "where": "Scope: Miro roles",
+      "type": "behaviour",
+      "claim": "Miro Enterprise plan organizations use Enterprise Developer teams.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/miro-admin-setup",
+      "quote": "If your organization uses the Miro Enterprise plan, use Enterprise Developer teams.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 46,
+      "where": "Risk assessment; Why it matters; Governance guidance",
+      "type": "behaviour",
+      "claim": "The Miro app is granted read scopes including boards:read, team:read and organizations:read.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/miro-admin-setup",
+      "quote": "Add the following permissions to the app: boards: read; identity: read; team: read; organizations: read; organizations:teams: read; projects: read. These scopes let the connector read boards, team membership, identities, and metadata required for indexing.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 47,
+      "where": "What's changing; Why it matters; Risk assessment; Governance guidance",
+      "type": "behaviour",
+      "claim": "The Miro app is installed at company level with All teams and approval of requested permissions.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/miro-admin-setup",
+      "quote": "Install your app at the company level ... Open the Miro admin console. Go to Apps and integrations. Select Add apps ... Choose All teams and approve requested permissions.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 48,
+      "where": "Scope: Clouds; Open questions",
+      "type": "availability",
+      "claim": "The Miro setup page supplies an OAuth redirect URL for Microsoft 365 Government.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/miro-admin-setup",
+      "quote": "For Microsoft 365 Government: https://gcsgcc.office.com/v1.0/admin/oauth/callback",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 49,
+      "where": "Scope: Microsoft 365 roles",
+      "type": "role",
+      "claim": "The Miro deployment guide lists being a Microsoft 365 admin as a prerequisite.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/miro-deployment",
+      "quote": "Before you deploy the connector, make sure that you meet the following prerequisites: You're a Microsoft 365 admin.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 50,
+      "where": "Scope: Microsoft 365 roles",
+      "type": "role",
+      "claim": "The general prerequisites require an AI administrator to configure and deploy Copilot connectors.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/prerequisites",
+      "quote": "To configure and deploy Copilot connectors, you must be an AI administrator in the Microsoft 365 admin center.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 51,
+      "where": "front matter: licensing.model and licensing.notes",
+      "type": "licensing",
+      "claim": "The Miro synced connector is included under the named Microsoft 365 licenses, with surface eligibility dependent on licensing.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/prerequisites",
+      "quote": "Indexing of synced connector data incurs no extra cost for tenants with Microsoft 365 licenses. ... If your organization has Microsoft 365 Copilot licenses, connector grounding in Copilot is included, and no extra charges apply.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 52,
+      "where": "front matter: licensing.notes; Cost and licensing",
+      "type": "licensing",
+      "claim": "Any Microsoft 365 plan supports synced-connector Microsoft Search, but not Copilot grounding or agents by itself.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/prerequisites",
+      "quote": "Microsoft 365 (any plan) | Synced connectors - Microsoft Search: ✅ | Synced connectors - Copilot grounding and agents: ❌",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 53,
+      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
+      "type": "licensing",
+      "claim": "Microsoft 365 plus the Microsoft 365 Copilot add-on supports Search, Copilot grounding and agents.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/prerequisites",
+      "quote": "Microsoft 365 + Microsoft 365 Copilot add-on | Synced connectors - Microsoft Search: ✅ | Synced connectors - Copilot grounding and agents: ✅",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 54,
+      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
+      "type": "licensing",
+      "claim": "Microsoft 365 E7 supports synced-connector Search, Copilot grounding and agents.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/prerequisites",
+      "quote": "Microsoft 365 E7 | Synced connectors - Microsoft Search: ✅ | Synced connectors - Copilot grounding and agents: ✅",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 55,
+      "where": "Cost and licensing",
+      "type": "licensing",
+      "claim": "Microsoft 365 plus a Copilot Studio license supports synced-connector Search and agents, without Copilot grounding.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/prerequisites",
+      "quote": "Microsoft 365 + Copilot Studio license | ✅ | Agents only (no Copilot grounding)",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 56,
+      "where": "Cost and licensing",
+      "type": "licensing",
+      "claim": "Microsoft 365 Copilot pay-as-you-go supports synced-connector Search and agents, without Copilot grounding.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/prerequisites",
+      "quote": "Microsoft 365 Copilot pay-as-you-go | ✅ | Agents only (no Copilot grounding)",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 57,
+      "where": "Cost and licensing; rationale: cost",
+      "type": "cost",
+      "claim": "Indexing synced connector data incurs no extra cost for tenants with Microsoft 365 licenses.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/prerequisites",
+      "quote": "Indexing of synced connector data incurs no extra cost for tenants with Microsoft 365 licenses.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 58,
+      "where": "Cost and licensing",
+      "type": "cost",
+      "claim": "Copilot connector grounding is included with Microsoft 365 Copilot licenses without extra charges.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/prerequisites",
+      "quote": "If your organization has Microsoft 365 Copilot licenses, connector grounding in Copilot is included, and no extra charges apply.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 59,
+      "where": "Cost and licensing",
+      "type": "licensing",
+      "claim": "Semantic search requires at least one Microsoft 365 Copilot license in the tenant.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/prerequisites",
+      "quote": "Advanced features such as semantic search require at least one Microsoft 365 Copilot license in the tenant.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 60,
+      "where": "front matter: licensing.notes; Cost and licensing",
+      "type": "absence",
+      "claim": "Microsoft has not published a price or meter specific to the Miro connector.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Miro Microsoft 365 Copilot connector pricing meter cost. Read Miro overview/deployment/setup and connector prerequisites; billing-rate and pay-as-you-go search excerpts cover general agent/API consumption, not a Miro-specific meter.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 61,
+      "where": "Risk assessment: Autonomy & actions",
+      "type": "behaviour",
+      "claim": "Learn describes the Miro connector as fetching board metadata and textual content for indexing.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/miro-overview",
+      "quote": "Fetch board metadata and textual content. ... The connector indexes Miro board content and metadata, including textual elements, shapes, sticky notes, and frames.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 62,
+      "where": "Risk assessment: Autonomy & actions",
+      "type": "absence",
+      "claim": "Learn documents no write actions back to Miro for this indexed-board connector.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Miro Microsoft 365 Copilot connector write actions update boards Copilot Visibility Microsoft built. Read Miro overview/deployment/setup; write-action results concern federated connectors, not this synced Miro connector.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 63,
+      "where": "Governance controls",
+      "type": "behaviour",
+      "claim": "Pausing a connection stops crawls until it is manually resumed.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-connector",
+      "quote": "Paused - The crawls are paused by the admin via the Pause button on the connector page. The next crawl runs when it's manually resumed.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 64,
+      "where": "Governance controls",
+      "type": "behaviour",
+      "claim": "Data from a paused connection remains searchable.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-connector",
+      "quote": "However, the data from this connection continues to be searchable.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 65,
+      "where": "controls[3].governs; Governance controls",
+      "type": "behaviour",
+      "claim": "Deletion is the documented operation for permanently removing a connection and its indexed content.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-connector",
+      "quote": "Delete failed ... the data might still be indexed, item quota might still be consumed, and crawls might still run for the connection. ... You can permanently delete one or more connections as needed.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 66,
+      "where": "Governance guidance: After rollout",
+      "type": "admin-path",
+      "claim": "The Your Connections tab shows deployed connector state.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-connector",
+      "quote": "You can view the connection state for your deployed connectors on the Your Connections tab in the admin center. The state shows in the Connection state column.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 67,
+      "where": "Governance guidance: After rollout, service health email",
+      "type": "applicability",
+      "claim": "Subscribing to Issues in your environment that require action is sufficient to receive connector crawl-failure emails.",
+      "status": "contradicted",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-connector",
+      "quote": "In Include these services, select Microsoft 365 suite. This selection ensures that admins receive all notifications for the Microsoft 365 suite, including Copilot connector notifications, when they subscribe to service health notifications.",
+      "severity": "blocker",
+      "fix": "Replace the After rollout bullet with: \"Check the connection state on Your Connections. For crawl-failure emails, open the email tab in service health's customize section, check Issues in your environment that require action, select Microsoft 365 suite under Include these services, and save.\" This is the procedure at https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-connector#email-notifications-subscription."
+    },
+    {
+      "n": 68,
+      "where": "Open questions: Copilot Visibility",
+      "type": "applicability",
+      "claim": "Learn documents a Copilot Visibility toggle for partner connectors; the briefing asks, rather than asserts, whether Miro has it.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-connector",
+      "quote": "Manage visibility of partner data sources in Copilot ... Admins can control the visibility of partner connectors in Copilot and Copilot Search via a simple toggle.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 69,
+      "where": "Risk assessment: Security & identity; Governance controls",
+      "type": "applicability",
+      "claim": "Miro app read permissions and company-level team installation govern the source access used for ingestion.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/miro-admin-setup",
+      "quote": "These scopes let the connector read boards, team membership, identities, and metadata required for indexing. ... Choose All teams and approve requested permissions.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 70,
+      "where": "front matter: cost; Cost and licensing; rationale: cost",
+      "type": "cost",
+      "claim": "For tenants already licensed for the relevant surface, the connector's known additional cost is setup time rather than extra indexing or grounding charges.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/prerequisites",
+      "quote": "Indexing of synced connector data incurs no extra cost for tenants with Microsoft 365 licenses. ... If your organization has Microsoft 365 Copilot licenses, connector grounding in Copilot is included, and no extra charges apply.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 71,
+      "where": "Governance guidance: Before rollout and After rollout; Governance controls table",
+      "type": "consistency",
+      "claim": "The governance checklist asks readers to check app scopes and installation, connection state and service health email, but the controls table has no corresponding rows.",
+      "status": "contradicted",
+      "source": "page",
+      "quote": "Checklist: \"confirm the Miro app's scopes and its company-level installation\"; \"Check the connection state ... subscribe to service health email\". Table: access permissions, identity mapping, staged rollout, deletion only.",
+      "severity": "minor",
+      "fix": "The Before rollout step for Miro app scopes/company-level installation and the After rollout steps for connection-state monitoring and service-health email have no corresponding controls-table rows. No additional row is requested by this correction."
+    }
+  ],
+  "precheck": {
+    "at": "2026-12-05T21:51:52.199Z",
+    "summary": {
+      "links": 10,
+      "unreachable": 0,
+      "uiPaths": 4,
+      "uiPathsWithMissingWords": 0,
+      "apiCalls": 1,
+      "apiCallsNotOnPage": 0,
+      "roadmapDrift": 0
+    },
+    "linkChecks": [
+      {
+        "url": "https://www.microsoft.com/microsoft-365/roadmap?id=515166",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoft-365/copilot/connectors/miro-overview",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoft-365/copilot/connectors/miro-deployment",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoft-365/copilot/connectors/miro-admin-setup",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoft-365/copilot/connectors/prerequisites",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-connector",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-access-permissions",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoft-365/copilot/connectors/staged-rollout",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/graph/api/externalconnectors-externalconnection-delete",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/graph/api/resources/externalconnectors-externalconnection?view=graph-rest-beta",
+        "ok": true,
+        "status": 200
+      }
+    ],
+    "controlChecks": [
+      {
+        "index": 0,
+        "side": "ui",
+        "governs": "Who can see indexed Miro boards (set once, when the connection is created)",
+        "docs": "https://learn.microsoft.com/microsoft-365/copilot/connectors/miro-deployment",
+        "reachable": true,
+        "segments": [
+          "Copilot",
+          "Connectors",
+          "Gallery",
+          "Miro",
+          "Custom setup",
+          "Customize user settings",
+          "Access permissions"
+        ],
+        "missing": []
+      },
+      {
+        "index": 1,
+        "side": "ui",
+        "governs": "How Miro users are matched to Microsoft Entra identities for permission trimming",
+        "docs": "https://learn.microsoft.com/microsoft-365/copilot/connectors/miro-deployment",
+        "reachable": true,
+        "segments": [
+          "Copilot",
+          "Connectors",
+          "Gallery",
+          "Miro",
+          "Custom setup",
+          "Customize user settings",
+          "Map identities"
+        ],
+        "missing": []
+      },
+      {
+        "index": 2,
+        "side": "ui",
+        "governs": "Which users and groups see Miro connector results during a staged rollout",
+        "docs": "https://learn.microsoft.com/microsoft-365/copilot/connectors/staged-rollout",
+        "reachable": true,
+        "segments": [
+          "Copilot",
+          "Connectors",
+          "Your Connections",
+          "Staged Rollout",
+          "Edit"
+        ],
+        "missing": []
+      },
+      {
+        "index": 3,
+        "side": "ui",
+        "governs": "Whether the Miro connection exists and its indexed data is kept (delete)",
+        "docs": "https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-access-permissions",
+        "reachable": true,
+        "segments": [
+          "Copilot",
+          "Connectors",
+          "Your Connections",
+          "Delete"
+        ],
+        "missing": []
+      },
+      {
+        "index": 3,
+        "side": "api",
+        "governs": "Whether the Miro connection exists and its indexed data is kept (delete)",
+        "docs": "https://learn.microsoft.com/graph/api/externalconnectors-externalconnection-delete",
+        "reachable": true,
+        "token": "/v1.0/external/connections",
+        "found": true
+      }
+    ],
+    "roadmapDrift": []
+  },
+  "history": []
+}

@@ -79,18 +79,20 @@ changes:
     note: "New briefing: Facilitator PowerPoint deck creation, in preview on Learn and targeted for general availability in January CY2027."
   - date: "2026-11-27"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 53 statements not yet confirmed"
+  - date: "2026-12-05"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 2 of 68 statements contradicted, 1 unconfirmed; taken offline until corrected"
 version: 1
 verification:
-  status: "verified-with-gaps"
-  date: "2026-11-27"
+  status: "held"
+  date: "2026-12-05"
   version: 1
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 53
-  confirmed: 51
+  claims: 68
+  confirmed: 65
   unconfirmed: 1
-  contradicted: 1
-  attempts: 0
+  contradicted: 2
+  attempts: 1
   hash: "a1609a9fc1a837e67d30714cba3cad44"
 ---
 
@@ -188,12 +190,13 @@ cost: Low. Facilitator is included with a Microsoft Copilot licence, so users wh
 impact: Medium. Copilot-licensed users who run Facilitator in meetings get the new skill, and everyone in those meetings sees Facilitator's responses in the meeting conversation.
 -->
 
-<!-- verifier-findings (2026-11-27, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-05, held; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, major] Risk assessment: Autonomy & actions / behaviour: Facilitator creates decks only when asked and does not act on its own. | Found: Searched: '"Facilitator" "PowerPoint" autonomous automatically prompt'; opened facilitator-teams. The roadmap says users can ask for decks and Learn gives a prompt example; neither states the absolute exclusion of other initiation mechanisms. | Fix: Replace 'Facilitator creates the deck only when a user asks for it. It does not act on its own, but one participant’s request produces a file from everyone’s contributions.' with 'A user can ask Facilitator to create a deck from meeting discussions, chats and shared files.'
+- [unsupported, major] Risk assessment: Autonomy & actions / behaviour: Facilitator creates decks only on a user's request and does not act on its own. | Found: Searched: 'Facilitator PowerPoint deck creation disable setting PowerShell admin switch automatic user prompt'; '"Facilitator" "PowerPoint" "automatically"'. Read facilitator-teams and the roadmap: they give a prompt example, not an exclusive initiation rule. | Fix: Replace 'Facilitator creates the deck only when a user asks for it. It does not act on its own, but one participant's request produces a file from everyone's contributions.' with 'A user can ask Facilitator to create a deck from meeting discussions, chats and shared files.'
+- [contradicted, blocker] controls[1].api; Governance controls table / command: Update-M365TeamsApp -Id <app id> -IsBlocked $true is the automation shown for blocking Facilitator. | Found: Update-M365TeamsApp -Id 4c4ec2e8-4a2c-4bce-8d8f-00fc664a4e5b -IsBlocked $true ... Unblocks Bookings app (App ID 4c4ec2e8-4a2c-4bce-8d8f-00fc664a4e5b). | Fix: Set controls[1].api to null and remove its rendered call. Add to that row's note: 'The Update-M365TeamsApp reference describes -IsBlocked $true as unblocking an app and also describes $false as unblocking; it does not reliably establish the value for blocking. Use the documented admin UI.' Do not infer a replacement Boolean value. | Source: https://learn.microsoft.com/powershell/module/microsoftteams/update-m365teamsapp
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[0].api; controls[0].note; Governance controls table / command: Update-M365TeamsApp -Id <app id> -AppAssignmentType UsersAndGroups sets app availability, using -OperationType and -Users or -Groups for assignments. | Found: This cmdlet allows administrators to modify app state, availability and installation status by adding or removing users and groups or changing assignment type or installation status. | Fix: Add https://learn.microsoft.com/microsoftteams/app-centric-management to sources. It links Update-M365TeamsApp for app availability and describes app-centric access for apps and Copilot agents; the Facilitator setup page expressly directs admins to app-centric management. | Source: https://learn.microsoft.com/powershell/module/microsoftteams/update-m365teamsapp
-- [contradicted, minor] Governance guidance: After rollout; Governance controls table / consistency: The checklist directs readers to review Purview Audit and DSPM for AI, but the controls table has no monitoring row. | Found: Review Facilitator activity in Microsoft Purview Audit and DSPM for AI, and check whether deck creation appears there. The table contains only agent availability, app blocking and the separate deck-switch gap. | Fix: The After rollout step 'Review Facilitator activity in Microsoft Purview Audit and DSPM for AI, and check whether deck creation appears there' has no corresponding controls-table row. Remove this checklist step; do not add a row as part of this correction.
-- [supported, minor] Governance guidance: Before rollout / admin-path: Teams admin center > Teams apps > Built-in Teams agents > Edit availability reaches the availability control. | Found: To change who can use an agent, select one or more agents and choose Edit availability. | Fix: Replace the checklist path with 'Teams admin center > Teams apps > Built-in Teams agents > agent > Edit availability', matching controls[0].ui and making the agent-selection step explicit. | Source: https://learn.microsoft.com/microsoftteams/manage-apps
+- [supported, minor] controls[0].ui; Governance controls table; Governance guidance: Before rollout / admin-path: Teams admin center > Teams apps > Built-in Teams agents > agent > Edit availability controls who can use Facilitator. | Found: Sign in to the Teams admin center and go to Teams apps > Built-in Teams agents. To change who can use an agent, select one or more agents and choose Edit availability. | Fix: In the Before rollout checklist, replace the shortened path with 'Teams admin center > Teams apps > Built-in Teams agents > agent > Edit availability', matching controls[0].ui. | Source: https://learn.microsoft.com/microsoftteams/manage-apps
+- [supported, minor] controls[0].api; controls[0].note; Governance controls table / command: Update-M365TeamsApp -Id <app id> -AppAssignmentType UsersAndGroups changes app availability, with -OperationType and -Users or -Groups setting assignments. | Found: This cmdlet allows administrators to modify app state, availability and installation status by adding or removing users and groups or changing assignment type or installation status. | Fix: Add https://learn.microsoft.com/microsoftteams/app-centric-management to sources: the Facilitator setup page directs administrators there, and it documents access management for apps and Copilot agents and links Update-M365TeamsApp for availability. | Source: https://learn.microsoft.com/powershell/module/microsoftteams/update-m365teamsapp
+- [contradicted, minor] Governance guidance: After rollout; Governance controls table / consistency: The checklist asks readers to review Audit and DSPM for AI without a corresponding monitoring row in the controls table. | Found: Review Facilitator activity in Microsoft Purview Audit and DSPM for AI, and check whether deck creation appears there. The controls table has only agent availability, app blocking and a separate deck-creation switch gap. | Fix: Remove the After rollout checklist step 'Review Facilitator activity in Microsoft Purview Audit and DSPM for AI, and check whether deck creation appears there.' It has no corresponding controls-table row; do not add a row in this correction.
 -->
