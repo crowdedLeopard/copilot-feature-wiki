@@ -2,41 +2,44 @@
   "slug": "m365-microsoft-copilot-copilot-chat-loop-notebooks-in-contextiq",
   "roadmapId": 473447,
   "title": "Copilot Chat: scope prompts to Loop Notebooks content with Context IQ in the Files tab",
-  "status": "held",
+  "status": "verified-with-gaps",
   "date": "2026-12-05",
-  "version": 1,
+  "version": 2,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
-  "attempts": 1,
+  "attempts": 0,
   "standard": "8d9ea11d6387",
   "writerStandard": "09a7e0bf2292",
-  "verifierVerdict": "hold",
-  "notes": [
-    "claim 38: severity blocker on a rationale: impact rating lowered to minor; ratings are judgements and cannot hold a page"
-  ],
-  "hold": {
-    "reason": "failed",
-    "since": "2026-12-05",
-    "reasons": [
-      "1 blocking finding (claim 31)"
-    ]
-  },
+  "verifierVerdict": "pass",
+  "notes": [],
+  "hold": null,
   "counts": {
-    "claims": 42,
-    "confirmed": 38,
-    "unconfirmed": 3,
-    "contradicted": 1,
-    "blocker": 1,
-    "major": 2,
-    "minor": 3
+    "claims": 46,
+    "confirmed": 46,
+    "unconfirmed": 0,
+    "contradicted": 0,
+    "blocker": 0,
+    "major": 0,
+    "minor": 1
   },
-  "summary": "Hold: the Cloud Policy availability statement omits Microsoft's exception for users whose OneDrive creation is disabled. The roadmap facts and navigation path are accurate, but the assurances about notebook ownership and unchanged data access go beyond the evidence.",
+  "summary": "The briefing passes: its roadmap facts, Cloud Policy path and qualified licensing statements are supported. Clarify that the automation gap is for group-scoped policies; Microsoft documents preview automation for tenant-level policies.",
   "claims": [
     {
       "n": 1,
-      "where": "title; summary; What's changing; Scope; Governance guidance; changes",
+      "where": "front matter: products; title",
       "type": "record",
-      "claim": "Context IQ lets Copilot Chat users scope prompts to their Loop Notebooks content in the Files tab.",
+      "claim": "This roadmap item concerns Microsoft Copilot (Microsoft 365) and Copilot Chat Loop Notebooks in ContextIQ.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Microsoft 365 (Microsoft Copilot): Copilot Chat - Loop Notebooks in ContextIQ",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 2,
+      "where": "summary; What's changing; Scope; Governance guidance; rationale: risk and impact",
+      "type": "record",
+      "claim": "Users can use Context IQ to scope Copilot Chat prompts to their Loop Notebooks content in the Files tab.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "When grounding your prompts in Copilot Chat, you will be able to use ContextIQ to scope to your Loop Notebooks content in the Files tab.",
@@ -44,7 +47,7 @@
       "fix": null
     },
     {
-      "n": 2,
+      "n": 3,
       "where": "front matter: status; summary; What's changing; Scope",
       "type": "record",
       "claim": "The roadmap status is Launched.",
@@ -55,10 +58,10 @@
       "fix": null
     },
     {
-      "n": 3,
+      "n": 4,
       "where": "front matter: releasePhase; What's changing; Scope",
       "type": "record",
-      "claim": "The roadmap release phase is General Availability.",
+      "claim": "The release phase is General Availability.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"releasePhase\": [\"General Availability\"]",
@@ -66,24 +69,13 @@
       "fix": null
     },
     {
-      "n": 4,
+      "n": 5,
       "where": "front matter: targetDate; What's changing; Scope",
       "type": "record",
       "claim": "The roadmap target is December CY2025.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"targetDate\": \"December CY2025\"",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 5,
-      "where": "front matter: previewDate",
-      "type": "record",
-      "claim": "The record supplies no preview date.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"previewDate\": null",
       "severity": null,
       "fix": null
     },
@@ -111,325 +103,17 @@
     },
     {
       "n": 8,
-      "where": "front matter: products",
+      "where": "front matter: previewDate",
       "type": "record",
-      "claim": "The record assigns the feature to Microsoft Copilot (Microsoft 365).",
+      "claim": "The roadmap gives no preview date.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"products\": [\"Microsoft Copilot (Microsoft 365)\"]",
+      "quote": "\"previewDate\": null",
       "severity": null,
       "fix": null
     },
     {
       "n": 9,
-      "where": "What's changing",
-      "type": "behaviour",
-      "claim": "The archived release notes describe Context IQ suggestions as a way to include relevant documents in chats.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/release-notes-archive",
-      "quote": "Easily include relevant documents in your chats with Context IQ suggestions.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 10,
-      "where": "summary; What's changing",
-      "type": "absence",
-      "claim": "Microsoft Learn does not yet describe this specific Loop Notebooks Context IQ feature.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: \"Loop Notebooks\" \"ContextIQ\"; \"Loop Notebooks\" \"Files\" Copilot release notes. Read archived release notes and search excerpts from 2025/current release notes and Copilot Pages/Notebooks admin documentation; no description of this specific feature found.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 11,
-      "where": "What's changing; Risk assessment: Data exposure",
-      "type": "record",
-      "claim": "The roadmap does not specify whether the picker includes owned notebooks, shared notebooks, or both.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "When grounding your prompts in Copilot Chat, you will be able to use ContextIQ to scope to your Loop Notebooks content in the Files tab.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 12,
-      "where": "What's changing; Risk assessment: Change & support",
-      "type": "absence",
-      "claim": "Microsoft Learn does not use the name Loop Notebooks at the time of writing.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: \"Loop Notebooks\" \"ContextIQ\"; \"Loop Notebooks\" \"Files\" Copilot release notes; \"Loop Notebooks\" licensing price meter prerequisites shared Context IQ. Read notebook admin/requirements and release-note results; no Learn use of the term found.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 13,
-      "where": "What's changing",
-      "type": "behaviour",
-      "claim": "Copilot Notebooks share a user-owned SharePoint Embedded container with Loop My workspace.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/loop/cpcn-admin-configuration",
-      "quote": "Copilot Pages (`.page` files) and Copilot Notebooks are stored in the same user-owned SharePoint Embedded container used by Loop My workspace.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 14,
-      "where": "What's changing; Open questions",
-      "type": "absence",
-      "claim": "Microsoft has not established whether this roadmap's Loop Notebooks means Copilot Notebooks.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: \"Loop Notebooks\" Context IQ Copilot Chat Files tab licensing shared notebooks admin settings; \"Loop Notebooks\" \"ContextIQ\". Read Copilot Pages/Notebooks admin page, requirements excerpts and release-note results; no identification of the roadmap term found.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 15,
-      "where": "Why it matters; rationale: risk",
-      "type": "behaviour",
-      "claim": "The roadmap describes grounding in notebooks the user owns.",
-      "status": "unsupported",
-      "source": null,
-      "quote": "Searched: \"Loop Notebooks\" Context IQ Copilot Chat Files tab licensing shared notebooks admin settings; \"Loop Notebooks\" licensing price meter prerequisites shared Context IQ. Read roadmap and relevant Learn results; \"your\" is not an ownership restriction.",
-      "severity": "major",
-      "fix": "Replace 'their own notebook content' with 'their Loop Notebooks content' in Why it matters, and replace 'their own Loop Notebooks content' with 'their Loop Notebooks content' in the risk rationale."
-    },
-    {
-      "n": 16,
-      "where": "Why it matters",
-      "type": "behaviour",
-      "claim": "This feature is not a new data path.",
-      "status": "unsupported",
-      "source": null,
-      "quote": "Searched: Copilot Chat Context IQ Loop Notebooks reference source disable admin switch license price meter; \"Loop Notebooks\" \"ContextIQ\". Read roadmap, archived release notes and privacy-and-protections search excerpt; none establishes unchanged data access for this feature.",
-      "severity": "major",
-      "fix": "Replace 'This is a convenience for users rather than a new data path: the roadmap describes users narrowing a prompt to their own notebook content.' with 'This is a convenience for users: the roadmap describes scoping a prompt to their Loop Notebooks content.'"
-    },
-    {
-      "n": 17,
-      "where": "Risk assessment: Security & identity; rationale: risk",
-      "type": "record",
-      "claim": "The roadmap describes no new sign-in, permission, connector or sharing route.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "When grounding your prompts in Copilot Chat, you will be able to use ContextIQ to scope to your Loop Notebooks content in the Files tab.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 18,
-      "where": "Risk assessment: Autonomy & actions; rationale: risk",
-      "type": "record",
-      "claim": "The roadmap describes selecting grounding content, not an action performed on that content.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "When grounding your prompts in Copilot Chat, you will be able to use ContextIQ to scope to your Loop Notebooks content in the Files tab.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 19,
-      "where": "front matter: defaultState; Why it matters; rationale: impact",
-      "type": "default",
-      "claim": "The capability is user-opt-in: users choose whether to scope a prompt to notebook content.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "When grounding your prompts in Copilot Chat, you will be able to use ContextIQ to scope to your Loop Notebooks content in the Files tab.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 20,
-      "where": "summary; Why it matters",
-      "type": "absence",
-      "claim": "No feature-specific administrative enablement action is documented.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Copilot Chat Context IQ Loop Notebooks reference source disable admin switch license price meter. Read roadmap, Copilot overview and Copilot Pages/Notebooks admin page; no dedicated enablement step found for this user-selected scope.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 21,
-      "where": "front matter: licensing.model",
-      "type": "licensing",
-      "claim": "The included licensing model reflects the general Copilot Chat entitlement in eligible Microsoft 365 licenses.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/copilot/plan/copilot-overview",
-      "quote": "Copilot Chat (Basic) is the standalone baseline experience included with eligible Microsoft 365 licenses.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 22,
-      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
-      "type": "licensing",
-      "claim": "The Copilot requirements page says Copilot Chat is available with an eligible Microsoft 365 subscription.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/copilot/plan/copilot-overview",
-      "quote": "Copilot Chat (Basic) is the standalone baseline experience included with eligible Microsoft 365 licenses.",
-      "severity": "minor",
-      "fix": "Replace the attribution in licensing.notes and Cost and licensing with: 'The Microsoft Copilot overview says Copilot Chat (Basic) is included with eligible Microsoft 365 licenses.' Cite https://learn.microsoft.com/copilot/plan/copilot-overview, which is already in sources; the requirements page now states that a Microsoft Copilot license is not required for Copilot Chat."
-    },
-    {
-      "n": 23,
-      "where": "front matter: licensing.notes; Cost and licensing; Open questions",
-      "type": "absence",
-      "claim": "A license requirement specific to scoping Copilot Chat to the roadmap's Loop Notebooks is not published.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: \"Context IQ\" \"Notebooks\" Copilot Chat licensing billing; \"Loop Notebooks\" licensing price meter prerequisites shared Context IQ. Read Copilot requirements, license options, overview and notebook requirements excerpts; none identifies licensing for this roadmap feature.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 24,
-      "where": "Cost and licensing; rationale: cost",
-      "type": "absence",
-      "claim": "No price, charge or meter specific to this Context IQ notebook scope is published.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: \"Context IQ\" \"Notebooks\" Copilot Chat licensing billing; \"Loop Notebooks\" licensing price meter prerequisites shared Context IQ. Read Copilot license options, overview and pay-as-you-go overview; no feature-specific price or meter found.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 25,
-      "where": "Scope: Prerequisites",
-      "type": "absence",
-      "claim": "Prerequisites specific to this feature are not stated beyond its Copilot Chat context.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: \"Loop Notebooks\" licensing price meter prerequisites shared Context IQ. Read roadmap, Copilot requirements and Copilot Pages/Notebooks requirements excerpts; none gives prerequisites for this specific Context IQ scope.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 26,
-      "where": "controls[0].ui; Governance controls table",
-      "type": "admin-path",
-      "claim": "The group Cloud Policy path is Microsoft 365 Apps admin center > Customization > Policy Management > policy configuration > Choose the scope > Configure Settings > Create and view Copilot Pages and Copilot Notebooks.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/loop/cpcn-admin-configuration",
-      "quote": "In Configure Settings, choose one of the following settings: For Create and view Copilot Pages and Copilot Notebooks",
-      "severity": "minor",
-      "fix": "Keep the path. Add https://learn.microsoft.com/deployoffice/admincenter/overview-cloud-policy to sources; it confirms the Microsoft 365 Apps admin center surface and the route to policy configurations, while the existing cited article documents the setting and remaining steps."
-    },
-    {
-      "n": 27,
-      "where": "controls[0].api; Governance controls table",
-      "type": "absence",
-      "claim": "No automation for the group-scoped Copilot Pages and Copilot Notebooks Cloud Policy control is documented.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Cloud Policy group scoped policies API Graph PowerShell Copilot Pages Notebooks; Microsoft 365 Apps Cloud Policy \"Create and view Copilot Pages and Copilot Notebooks\" Graph API PowerShell configure. Read Cloud Policy overview and TCM Copilot resources; TCM is tenant-only.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 28,
-      "where": "controls[1]; Governance controls; Why it matters",
-      "type": "absence",
-      "claim": "No tenant or user UI switch or API specifically controls this Loop Notebooks Context IQ scope.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Copilot Chat Context IQ Loop Notebooks reference source disable admin switch license price meter. Read Copilot overview, notebook admin configuration, TCM Copilot resources and results for \"Loop Notebooks\" \"ContextIQ\"; no dedicated UI switch or API found.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 29,
-      "where": "controls[0].governs; controls[0].note; Governance guidance; Governance controls",
-      "type": "applicability",
-      "claim": "The Cloud Policy setting governs Copilot Pages and Copilot Notebooks creation and integration for the selected users or groups.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/loop/cpcn-admin-configuration",
-      "quote": "Disabled: Copilot Pages and Copilot Notebooks creation and integration aren't available to the users.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 30,
-      "where": "controls[0].note; Governance controls",
-      "type": "absence",
-      "claim": "The cited Cloud Policy article does not mention Loop Notebooks or Context IQ.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: \"Loop Notebooks\" and \"Context IQ\" in the full fetched Admin policies for Copilot Pages and Copilot Notebooks article at https://learn.microsoft.com/microsoft-365/loop/cpcn-admin-configuration; neither term appears.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 31,
-      "where": "controls[0].note; Governance controls table; Governance guidance: Before rollout",
-      "type": "default",
-      "claim": "Not configured means Copilot Pages and Copilot Notebooks are available, without qualification.",
-      "status": "contradicted",
-      "source": "https://learn.microsoft.com/microsoft-365/loop/cpcn-admin-configuration",
-      "quote": "If your organization disabled the creation of OneDrive, regardless of the setting noted here, these people in your organization can't create Copilot Pages or Copilot Notebooks.",
-      "severity": "blocker",
-      "fix": "Replace 'Not configured means available.' in the row note and rendered table with 'Not configured makes creation and integration available, except users whose OneDrive creation is disabled cannot create Copilot Pages or Copilot Notebooks.' In Before rollout, replace 'so you know who can create notebooks at all' with 'to understand the policy restriction on notebook creation'. Source: https://learn.microsoft.com/microsoft-365/loop/cpcn-admin-configuration."
-    },
-    {
-      "n": 32,
-      "where": "Governance controls",
-      "type": "date",
-      "claim": "A Cloud Policy change takes up to 90 minutes to be reflected when policy configurations already existed.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/loop/cpcn-admin-configuration",
-      "quote": "If there were existing policy configurations before the change, the change takes up to 90 minutes to be reflected.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 33,
-      "where": "Governance controls",
-      "type": "date",
-      "claim": "A Cloud Policy change takes up to 24 hours to be reflected when there were no policy configurations.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/loop/cpcn-admin-configuration",
-      "quote": "If there were no policy configurations before the change, the change takes up to 24 hours to be reflected.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 34,
-      "where": "Governance controls",
-      "type": "behaviour",
-      "claim": "Disabling the setting does not delete existing Copilot Notebooks.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/loop/cpcn-admin-configuration",
-      "quote": "Existing Copilot Pages and Notebooks aren't deleted.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 35,
-      "where": "Governance controls",
-      "type": "behaviour",
-      "claim": "The Copilot overview lists a control for pinning Copilot Chat.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/copilot/plan/copilot-overview",
-      "quote": "Control whether Copilot Chat is pinned across experiences, such as in the Microsoft 365 app and other Copilot surfaces, based on licensing.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 36,
-      "where": "Governance controls; Why it matters; Open questions",
-      "type": "absence",
-      "claim": "Whether the Cloud Policy hides the roadmap's Loop Notebooks content in this Context IQ picker is not documented.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Copilot Chat Context IQ Loop Notebooks reference source disable admin switch license price meter; \"Loop Notebooks\" \"ContextIQ\". Read notebook admin article and TCM copilotpagesnotebooks documentation; neither identifies this picker or equates the notebook names.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 37,
       "where": "front matter: roadmapModified",
       "type": "record",
       "claim": "The roadmap record was modified at 2026-02-27T23:15:13.",
@@ -440,21 +124,296 @@
       "fix": null
     },
     {
-      "n": 38,
-      "where": "rationale: impact",
-      "type": "default",
-      "claim": "Nothing changes for anyone who does not keep Loop Notebooks content and choose to scope a prompt to it.",
-      "status": "unsupported",
+      "n": 10,
+      "where": "summary; Why it matters",
+      "type": "absence",
+      "claim": "No feature-specific administrator action is documented as necessary to make this optional scope available.",
+      "status": "supported",
       "source": null,
-      "quote": "Searched: \"Loop Notebooks\" \"Files\" Copilot release notes; \"Loop Notebooks\" \"ContextIQ\". Read roadmap and relevant Learn results; they establish the scoping capability, not an assurance that all other users' experience is unchanged.",
-      "severity": "minor",
-      "fix": "Remove '; nothing changes for anyone else' from the impact rationale. Keep the low impact judgement without this absolute assertion about other users."
+      "quote": "Searched: Copilot Chat Context IQ Loop Notebooks Files tab licensing admin switch; ContextIQ policy notebooks. Read Copilot overview, cpcn-admin-configuration and Microsoft's reference-menu support page; no feature-specific enablement requirement found.",
+      "severity": null,
+      "fix": null
     },
     {
-      "n": 39,
-      "where": "Governance controls",
+      "n": 11,
+      "where": "summary; What's changing",
+      "type": "absence",
+      "claim": "Microsoft Learn does not yet describe this particular Loop Notebooks Context IQ feature.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Loop Notebooks\" \"ContextIQ\"; \"ContextIQ\" \"Loop\" \"Files\"; \"Loop Notebooks\" site:learn.microsoft.com/microsoft-365/copilot. Read release-note excerpts, Copilot overview and notebook admin documentation; no description of this feature found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 12,
+      "where": "front matter: defaultState; Why it matters",
+      "type": "default",
+      "claim": "The feature is user-opt-in: users choose to use this scope, with no documented dedicated administrator switch.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "When grounding your prompts in Copilot Chat, you will be able to use ContextIQ to scope to your Loop Notebooks content in the Files tab. Searched: Copilot Chat Context IQ Loop Notebooks Files tab licensing admin switch; read Copilot overview and notebook admin policies.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 13,
+      "where": "front matter: licensing.model",
+      "type": "licensing",
+      "claim": "Included is the licensing model for this new option inside Copilot Chat, qualified by the absence of feature-specific licensing documentation.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/plan/copilot-overview",
+      "quote": "Copilot Chat (Basic) is the standalone baseline experience included with eligible Microsoft 365 licenses.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 14,
+      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
+      "type": "licensing",
+      "claim": "Copilot Chat (Basic) is included with eligible Microsoft 365 licenses.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/plan/copilot-overview",
+      "quote": "Copilot Chat (Basic) is the standalone baseline experience included with eligible Microsoft 365 licenses.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 15,
+      "where": "front matter: licensing.notes; Cost and licensing; Open questions",
+      "type": "absence",
+      "claim": "Whether this particular Loop Notebooks scope requires a Microsoft 365 Copilot licence is not published.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Loop Notebooks\" \"Copilot\" \"license\"; \"Context IQ\" \"notebooks\" \"licensing\". Read Copilot overview, notebook requirements excerpts and Microsoft's reference-menu support page; none identifies or licenses the roadmap's Loop Notebooks scope.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 16,
+      "where": "Cost and licensing: Meter; rationale: cost",
+      "type": "absence",
+      "claim": "No meter or charge specific to this feature is published.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Loop Notebooks\" \"meter\"; Copilot Chat Context IQ notebook sources admin disable licensing pricing prerequisites. Read Copilot overview and notebook requirements excerpts; no charge or meter for this particular scope found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 17,
+      "where": "controls[0].ui; Governance controls table",
+      "type": "admin-path",
+      "claim": "The Microsoft 365 Apps admin center path is Customization > Policy Management > policy configuration > Choose the scope > Configure Settings > Create and view Copilot Pages and Copilot Notebooks.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/loop/cpcn-admin-configuration",
+      "quote": "Select Customization from the left pane. Select Policy Management. Create a new policy configuration or edit an existing one. From the Choose the scope dropdown list, choose either All users or select the group for which you want to apply the policy.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 18,
+      "where": "controls[0].scope; Governance guidance: Before rollout",
+      "type": "applicability",
+      "claim": "The Copilot Pages and Copilot Notebooks Cloud Policy can be scoped to a group.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/loop/cpcn-admin-configuration",
+      "quote": "From the Choose the scope dropdown list, choose either All users or select the group for which you want to apply the policy.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 19,
+      "where": "controls[0].api; Governance controls table",
+      "type": "absence",
+      "claim": "Automation is not documented for the group-scoped Copilot Pages and Copilot Notebooks policy shown in this row.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Create and view Copilot Pages and Copilot Notebooks\" Graph PowerShell API Cloud Policy; \"Copilot Pages\" \"Notebooks\" \"group-level\" API Cloud Policy. Read learn.microsoft.com/graph/utcm-copilot-resources: TCM supports tenant-level policies only and fails for group-level settings.",
+      "severity": "minor",
+      "fix": "Keep controls[0].api null for its group scope, but append to its note: 'No group-scoped automation is documented. Microsoft Graph Tenant Configuration Management supports this setting in preview only in tenant-level policies; it fails if the setting is configured in any group-level policy.' Cite https://learn.microsoft.com/graph/utcm-copilot-resources#prerequisites-and-permissions."
+    },
+    {
+      "n": 20,
+      "where": "controls[1].ui and controls[1].api; Why it matters; Governance controls",
+      "type": "absence",
+      "claim": "No dedicated tenant or user switch is documented for scoping Copilot Chat prompts to Loop Notebooks content.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Copilot Chat Context IQ Loop Notebooks Files tab licensing admin switch; \"ContextIQ\" \"policy\" \"notebooks\"; \"Loop Notebooks\" \"PowerShell\" \"Graph\" \"switch\". Read Copilot overview, notebook admin policies and TCM Copilot resources; no dedicated scope switch found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 21,
+      "where": "controls[0].note; Governance controls",
+      "type": "absence",
+      "claim": "The cited Copilot Pages and Copilot Notebooks admin-policy page does not mention Loop Notebooks or Context IQ.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Loop Notebooks\" \"ContextIQ\". Opened and read all of learn.microsoft.com/microsoft-365/loop/cpcn-admin-configuration; neither Loop Notebooks nor Context IQ appears.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 22,
+      "where": "controls[0].note; Governance controls table",
+      "type": "default",
+      "claim": "Not configured makes Copilot Pages and Copilot Notebooks creation and integration available.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/loop/cpcn-admin-configuration",
+      "quote": "Not configured: Copilot Pages and Copilot Notebooks creation and integration are available to the users.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 23,
+      "where": "controls[0].note; Governance controls table",
       "type": "behaviour",
-      "claim": "The Copilot overview lists configuration of Copilot actions as a Copilot Chat control.",
+      "claim": "Users whose OneDrive creation is disabled cannot create Copilot Pages or Copilot Notebooks regardless of this policy setting.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/loop/cpcn-admin-configuration",
+      "quote": "If your organization disabled the creation of OneDrive, regardless of the setting noted here, these people in your organization can't create Copilot Pages or Copilot Notebooks.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 24,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "Microsoft's release notes describe Context IQ in Copilot Chat as letting users include relevant documents in chats through suggestions.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/release-notes-archive",
+      "quote": "Access cloud files via Context IQ in Microsoft 365 Copilot Chat [Web] Easily include relevant documents in your chats with Context IQ suggestions.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 25,
+      "where": "What's changing",
+      "type": "record",
+      "claim": "The roadmap does not specify whether the picker includes owned notebooks, shared notebooks or both.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "When grounding your prompts in Copilot Chat, you will be able to use ContextIQ to scope to your Loop Notebooks content in the Files tab.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 26,
+      "where": "What's changing; Risk assessment: Change & support",
+      "type": "absence",
+      "claim": "Microsoft Learn does not use the name Loop Notebooks at the time of writing.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Loop Notebooks\"; \"Loop Notebooks\" \"ContextIQ\"; \"Loop Notebooks\" site:learn.microsoft.com/microsoft-365/copilot. Read relevant release-note and notebook-policy results; none uses that name.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 27,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "Copilot Notebooks are stored in the same user-owned SharePoint Embedded container as Loop My workspace.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/loop/cpcn-admin-configuration",
+      "quote": "Copilot Pages (.page files) and Copilot Notebooks are stored in the same user-owned SharePoint Embedded container used by Loop My workspace.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 28,
+      "where": "What's changing; Open questions",
+      "type": "absence",
+      "claim": "Microsoft has not identified the roadmap's Loop Notebooks as the Copilot Notebooks documented on Learn.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Loop Notebooks\" \"ContextIQ\"; \"ContextIQ\" \"Loop\" \"Files\". Read notebook admin policies, requirements excerpts and Microsoft's reference-menu support page; no statement equating these names found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 29,
+      "where": "Risk assessment: Data exposure; Open questions",
+      "type": "absence",
+      "claim": "Microsoft has not described whether shared Loop Notebooks appear in this picker.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Loop Notebooks\" \"shared\"; \"Loop Notebooks\" \"ContextIQ\". Read Microsoft's reference-menu support page and notebook admin documentation; neither describes ownership or sharing eligibility for this particular notebook scope.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 30,
+      "where": "Risk assessment: Security & identity",
+      "type": "record",
+      "claim": "The roadmap describes no new sign-in.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "When grounding your prompts in Copilot Chat, you will be able to use ContextIQ to scope to your Loop Notebooks content in the Files tab.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 31,
+      "where": "Risk assessment: Security & identity",
+      "type": "record",
+      "claim": "The roadmap describes no new permission.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "When grounding your prompts in Copilot Chat, you will be able to use ContextIQ to scope to your Loop Notebooks content in the Files tab.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 32,
+      "where": "Risk assessment: Security & identity; rationale: risk",
+      "type": "record",
+      "claim": "The roadmap describes no new connector.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "When grounding your prompts in Copilot Chat, you will be able to use ContextIQ to scope to your Loop Notebooks content in the Files tab.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 33,
+      "where": "Risk assessment: Autonomy & actions; rationale: risk",
+      "type": "record",
+      "claim": "The roadmap describes content selection for grounding, not an action performed on that content.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "When grounding your prompts in Copilot Chat, you will be able to use ContextIQ to scope to your Loop Notebooks content in the Files tab.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 34,
+      "where": "Risk assessment: Change & support",
+      "type": "behaviour",
+      "claim": "Microsoft Learn documents Copilot Notebooks.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/loop/cpcn-admin-configuration",
+      "quote": "Block Copilot Pages/Notebooks but allow Loop: Disable Create and view Copilot Pages and Copilot Notebooks; leave Loop policies enabled. The same user-owned container can still be created by Loop My workspace.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 35,
+      "where": "Governance controls",
+      "type": "applicability",
+      "claim": "The Copilot overview lists pinning among Copilot Chat controls.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/plan/copilot-overview",
+      "quote": "Control whether Copilot Chat is pinned across experiences, such as in the Microsoft 365 app and other Copilot surfaces, based on licensing.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 36,
+      "where": "Governance controls",
+      "type": "applicability",
+      "claim": "The Copilot overview lists Copilot actions among Copilot Chat controls.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/plan/copilot-overview",
       "quote": "Manage whether users can generate images in Copilot Chat by configuring Copilot actions.",
@@ -462,21 +421,21 @@
       "fix": null
     },
     {
-      "n": 40,
+      "n": 37,
       "where": "Governance controls",
-      "type": "behaviour",
-      "claim": "The Copilot overview lists controls for creating and using agents.",
+      "type": "applicability",
+      "claim": "The Copilot overview lists creating and using agents among Copilot Chat controls.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/plan/copilot-overview",
-      "quote": "Control how users can create and use agents.",
+      "quote": "Control how users can create and use agents. Agents might have expanded capabilities and integration options for Microsoft 365 Copilot (Premium) users.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 41,
+      "n": 38,
       "where": "Governance controls",
-      "type": "behaviour",
-      "claim": "The Copilot overview lists a web search control for Copilot Chat.",
+      "type": "applicability",
+      "claim": "The Copilot overview lists web search among Copilot Chat controls.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/plan/copilot-overview",
       "quote": "Manage web search grounding by using the Allow web search in Copilot policy. This policy applies to Copilot Chat experiences across all licenses.",
@@ -484,19 +443,96 @@
       "fix": null
     },
     {
-      "n": 42,
+      "n": 39,
       "where": "Governance controls",
-      "type": "behaviour",
-      "claim": "The Copilot overview lists removing user access to Copilot Chat as a control.",
+      "type": "applicability",
+      "claim": "The Copilot overview lists removing user access entirely among Copilot Chat controls.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/plan/copilot-overview",
       "quote": "Remove user access to Copilot Chat entirely, including for Copilot Chat (Basic) users.",
       "severity": null,
       "fix": null
+    },
+    {
+      "n": 40,
+      "where": "Governance controls; Open questions",
+      "type": "absence",
+      "claim": "Whether the Copilot Pages and Copilot Notebooks Cloud Policy hides Loop Notebooks content in this Context IQ picker is not documented.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"ContextIQ\" \"policy\" \"notebooks\"; \"ContextIQ\" \"Loop\" \"Files\". Read cpcn-admin-configuration and TCM copilotpagesnotebooks documentation; they describe notebook and shared-file restrictions, not this named picker scope.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 41,
+      "where": "Governance controls",
+      "type": "behaviour",
+      "claim": "A Cloud Policy change takes up to 90 minutes to be reflected when policy configurations already existed.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/loop/cpcn-admin-configuration",
+      "quote": "If there were existing policy configurations before the change, the change takes up to 90 minutes to be reflected.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 42,
+      "where": "Governance controls",
+      "type": "behaviour",
+      "claim": "A Cloud Policy change takes up to 24 hours to be reflected when no policy configurations existed.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/loop/cpcn-admin-configuration",
+      "quote": "If there were no policy configurations before the change, the change takes up to 24 hours to be reflected.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 43,
+      "where": "Governance controls",
+      "type": "behaviour",
+      "claim": "Disabling the Copilot Pages and Copilot Notebooks creation policy does not delete existing notebooks.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/loop/cpcn-admin-configuration",
+      "quote": "Existing Copilot Pages and Notebooks aren't deleted. Users can still view and edit existing items if they have permission.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 44,
+      "where": "Scope: Prerequisites",
+      "type": "absence",
+      "claim": "Prerequisites specific to this Loop Notebooks scope are not stated beyond access to Copilot Chat.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Copilot Chat Context IQ notebook sources admin disable licensing pricing prerequisites; \"Loop Notebooks\" \"Copilot\" \"license\". Read roadmap record, Copilot requirements excerpts and reference-menu support page; no prerequisite specific to this scope found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 45,
+      "where": "rationale: risk",
+      "type": "record",
+      "claim": "The roadmap describes no new sharing route.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "When grounding your prompts in Copilot Chat, you will be able to use ContextIQ to scope to your Loop Notebooks content in the Files tab.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 46,
+      "where": "Risk assessment: Change & support",
+      "type": "behaviour",
+      "claim": "Microsoft Learn documents Loop workspaces.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/loop/cpcn-admin-configuration",
+      "quote": "The shared container is created when either the Copilot Pages and Copilot Notebooks policy or the Loop Create Loop workspaces in Loop policy allows creation for the user.",
+      "severity": null,
+      "fix": null
     }
   ],
   "precheck": {
-    "at": "2026-12-05T14:08:37.285Z",
+    "at": "2026-12-05T20:12:02.148Z",
     "summary": {
       "links": 5,
       "unreachable": 0,
@@ -513,12 +549,12 @@
         "status": 200
       },
       {
-        "url": "https://learn.microsoft.com/copilot/plan/microsoft-copilot-requirements",
+        "url": "https://learn.microsoft.com/copilot/plan/copilot-overview",
         "ok": true,
         "status": 200
       },
       {
-        "url": "https://learn.microsoft.com/copilot/plan/copilot-overview",
+        "url": "https://learn.microsoft.com/microsoft-365-apps/admin-center/overview-cloud-policy",
         "ok": true,
         "status": 200
       },
@@ -553,5 +589,12 @@
     ],
     "roadmapDrift": []
   },
-  "history": []
+  "history": [
+    {
+      "date": "2026-12-05",
+      "status": "held",
+      "version": 1,
+      "model": "gpt-6.1-sol"
+    }
+  ]
 }

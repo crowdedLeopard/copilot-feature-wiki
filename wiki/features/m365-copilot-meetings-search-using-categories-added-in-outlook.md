@@ -4,7 +4,7 @@ slug: "m365-copilot-meetings-search-using-categories-added-in-outlook"
 roadmapId: 413720
 topic: "m365-copilot"
 products: ["Microsoft Copilot (Microsoft 365)"]
-summary: "Copilot users can search for meetings by naming the Outlook categories they gave them. The item is listed as launched; Microsoft documents no admin switch for it, so the only lever is who holds a Microsoft 365 Copilot licence."
+summary: "Copilot users can find meetings using Outlook categories. The item is listed as launched; Microsoft documents no switch specific to this search. Microsoft 365 Copilot licence assignment governs Premium entitlement."
 status: "launched"
 releasePhase: ["General Availability","Targeted Release"]
 clouds: ["Worldwide (Standard Multi-Tenant)"]
@@ -43,6 +43,12 @@ sources:
   - title: "2025 Microsoft 365 Copilot release notes"
     url: "https://learn.microsoft.com/microsoft-365/copilot/previous-year-release-notes"
     kind: "learn"
+  - title: "Manage Copilot Chat"
+    url: "https://learn.microsoft.com/copilot/manage/manage-copilot-chat"
+    kind: "learn"
+  - title: "Get and set categories"
+    url: "https://learn.microsoft.com/office/dev/add-ins/outlook/categories"
+    kind: "learn"
   - title: "Which users hold a Microsoft 365 Copilot licence, which brings meeting and calendar grounding (Microsoft 365 admin center)"
     url: "https://learn.microsoft.com/microsoft-365/admin/manage/assign-licenses-to-users"
     kind: "learn"
@@ -77,19 +83,23 @@ changes:
     note: "First briefing: meeting search by Outlook category, launched; no admin switch documented, gated by the Microsoft 365 Copilot licence."
   - date: "2026-12-05"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 34 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 1
+  - date: "2026-12-05"
+    note: "Corrected the summary: it no longer calls licence assignment the only lever, since Integrated Apps can also block Copilot; added sources for Copilot Chat blocking and Outlook categories."
+  - date: "2026-12-05"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 36 statements not yet confirmed"
+version: 2
 verification:
-  status: "held"
+  status: "verified-with-gaps"
   date: "2026-12-05"
-  version: 1
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 34
-  confirmed: 33
+  claims: 36
+  confirmed: 36
   unconfirmed: 0
-  contradicted: 1
-  attempts: 1
-  hash: "d7383b130cec6c0621ba671d8d78225f"
+  contradicted: 0
+  attempts: 0
+  hash: "b8f8419e2bcfeca6687d84f4ef1af425"
 ---
 
 ## What's changing
@@ -181,10 +191,8 @@ cost: Low. Microsoft publishes no separate charge for this search; meeting and c
 impact: Low. Only Copilot-licensed users who already sort meetings with Outlook categories notice, and only when they ask Copilot for meetings by category.
 -->
 
-<!-- verifier-findings (2026-12-05, held; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-05, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] summary / applicability: Who holds a Microsoft 365 Copilot licence is the only lever for controlling access to this search. | Found: Blocking Copilot through Integrated Apps is a tenant-wide control that you can scope to specific users or groups, including licensed users. This setting blocks Copilot in the Microsoft Copilot app, Teams, Outlook, and Copilot Chat on the web for all users. | Fix: Replace the summary with: 'Copilot users can find meetings using Outlook categories. The item is listed as launched; Microsoft documents no switch specific to this search. Microsoft 365 Copilot licence assignment governs Premium entitlement.' Do not describe licence assignment as the only access control; https://learn.microsoft.com/copilot/manage/manage-copilot-chat documents broader app blocking, including for licensed users. | Source: https://learn.microsoft.com/copilot/manage/manage-copilot-chat
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] What's changing; Risk assessment: Change & support; Governance guidance: At rollout / behaviour: Outlook categories have user-defined names and colours and are applied by users to meetings, rather than being a central category list. | Found: The user defines the master list of color-coded categories for their mailbox, and can then apply one or more of those categories to any message or appointment item. | Fix: Add https://learn.microsoft.com/office/dev/add-ins/outlook/categories ('Get and set categories') to sources to support the statements about user-defined category names, colours and mailbox category lists. | Source: https://learn.microsoft.com/office/dev/add-ins/outlook/categories
+- [supported, minor] What's changing / absence: The current Microsoft 365 Copilot release notes do not list meeting search by Outlook category. | Found: Searched: 'categor' and '413720' across the fetched https://learn.microsoft.com/microsoft-365/copilot/release-notes. Matches describe email categorization and unrelated features, not meeting-category search. | Fix: Add https://learn.microsoft.com/microsoft-365/copilot/release-notes to sources, titled 'Microsoft 365 Copilot release notes', because the statement also relies on the current release notes.
 -->

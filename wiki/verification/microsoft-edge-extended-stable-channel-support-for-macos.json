@@ -2,39 +2,33 @@
   "slug": "microsoft-edge-extended-stable-channel-support-for-macos",
   "roadmapId": 577861,
   "title": "Microsoft Edge: Extended Stable channel for macOS devices",
-  "status": "held",
+  "status": "verified",
   "date": "2026-12-05",
-  "version": 2,
+  "version": 3,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
-  "attempts": 2,
+  "attempts": 0,
   "standard": "8d9ea11d6387",
   "writerStandard": "09a7e0bf2292",
-  "verifierVerdict": "hold",
+  "verifierVerdict": "pass",
   "notes": [],
-  "hold": {
-    "reason": "failed",
-    "since": "2026-12-05",
-    "reasons": [
-      "2 blocking findings (claims 14, 19)"
-    ]
-  },
+  "hold": null,
   "counts": {
-    "claims": 43,
-    "confirmed": 41,
-    "unconfirmed": 2,
+    "claims": 48,
+    "confirmed": 48,
+    "unconfirmed": 0,
     "contradicted": 0,
-    "blocker": 2,
+    "blocker": 0,
     "major": 0,
-    "minor": 2
+    "minor": 0
   },
-  "summary": "The release cadence, macOS opt-in policy and roadmap target are supported. However, both automation rows present policy descriptions as executable calls; administrators cannot script either setting from the operations printed. The Intune routes also omit intermediate wizard steps.",
+  "summary": "The briefing passes: the roadmap facts, macOS channel policy, Intune paths and Microsoft Graph update calls are supported. It correctly distinguishes the January target from the existing documentation and leaves channel-specific licensing and charges unpublished.",
   "claims": [
     {
       "n": 1,
-      "where": "title; summary; What's changing; Scope: Devices",
+      "where": "title; summary; What's changing; Scope",
       "type": "record",
-      "claim": "Microsoft plans Extended Stable channel selection for organisations managing Microsoft Edge on macOS devices.",
+      "claim": "Microsoft plans Extended Stable channel selection for organisations managing macOS devices.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "Organizations managing macOS devices will be able to select the Microsoft Edge Extended Stable channel",
@@ -43,9 +37,9 @@
     },
     {
       "n": 2,
-      "where": "summary; What's changing; Why it matters; Governance guidance; rationale: risk and impact",
+      "where": "summary; What's changing; rationale: risk",
       "type": "record",
-      "claim": "Extended Stable has an approximately eight-week major feature-release cycle.",
+      "claim": "The roadmap describes an eight-week major release cycle for Extended Stable.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "providing a slower 8-week major release cycle",
@@ -56,7 +50,7 @@
       "n": 3,
       "where": "summary; What's changing; Why it matters",
       "type": "record",
-      "claim": "The Stable major-release cycle used for comparison is two weeks.",
+      "claim": "The roadmap describes a two-week major release cycle for Stable.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "compared to the two-week major release cycle for Stable.",
@@ -65,7 +59,7 @@
     },
     {
       "n": 4,
-      "where": "front matter: status; What's changing; Scope: Status",
+      "where": "front matter: status; What's changing; Scope",
       "type": "record",
       "claim": "The roadmap status is In development.",
       "status": "supported",
@@ -76,18 +70,18 @@
     },
     {
       "n": 5,
-      "where": "front matter: releasePhase; What's changing; Scope: Status",
+      "where": "front matter: targetDate; What's changing; Scope; Open questions",
       "type": "record",
-      "claim": "The roadmap release phase is General Availability.",
+      "claim": "The roadmap target is January CY2027.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"releasePhase\": [\"General Availability\"]",
+      "quote": "\"targetDate\": \"January CY2027\"",
       "severity": null,
       "fix": null
     },
     {
       "n": 6,
-      "where": "front matter: clouds; What's changing; Scope: Cloud",
+      "where": "front matter: clouds; What's changing; Scope",
       "type": "record",
       "claim": "The roadmap lists Worldwide (Standard Multi-Tenant).",
       "status": "supported",
@@ -98,9 +92,20 @@
     },
     {
       "n": 7,
+      "where": "front matter: releasePhase; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap release phase is General Availability.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"releasePhase\": [\"General Availability\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 8,
       "where": "front matter: platforms",
       "type": "record",
-      "claim": "The roadmap platform field is Web.",
+      "claim": "The roadmap platform field lists Web.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"platforms\": [\"Web\"]",
@@ -108,21 +113,10 @@
       "fix": null
     },
     {
-      "n": 8,
-      "where": "front matter: targetDate; What's changing; Scope: Status; Open questions",
-      "type": "record",
-      "claim": "The roadmap target is January CY2027, rather than a committed rollout date.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"targetDate\": \"January CY2027\"",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 9,
       "where": "front matter: previewDate",
       "type": "record",
-      "claim": "The roadmap gives no preview date.",
+      "claim": "The roadmap supplies no preview date.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"previewDate\": null",
@@ -131,196 +125,31 @@
     },
     {
       "n": 10,
-      "where": "front matter: defaultState; summary; Why it matters; rationale: risk and impact",
-      "type": "default",
-      "claim": "Moving Macs to Extended Stable is an administrator opt-in rather than an automatic change of channel.",
+      "where": "What's changing; front matter: licensing.notes",
+      "type": "behaviour",
+      "claim": "Extended Stable is an enterprise release option for the Microsoft Edge Stable application.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-edgeupdater-policies-mac",
-      "quote": "If you disable or don't configure this policy, Microsoft Edge will update to the latest version available for the stable channel.",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-channels",
+      "quote": "It’s an enterprise release option for the Microsoft Edge Stable application that provides a longer 8-week major release cycle",
       "severity": null,
       "fix": null
     },
     {
       "n": 11,
-      "where": "front matter: licensing.model and notes; Cost and licensing: Licence",
-      "type": "absence",
-      "claim": "Microsoft has not published licensing specific to Extended Stable.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Microsoft Edge Extended Stable macOS licensing licence price meter charge; Microsoft Edge for Business browser free licensing requirements Extended Stable. Read channel overview, EdgeUpdater reference, and Edge for Business and lifecycle excerpts; no channel entitlement was stated.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 12,
-      "where": "front matter: licensing.notes; Cost and licensing: Licence; rationale: cost",
-      "type": "absence",
-      "claim": "The channel overview itself names no licence, plan or charge for Extended Stable.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Microsoft Edge Extended Stable macOS licensing licence price meter charge. Read the complete Overview of the Microsoft Edge channels, including Extended Stable and macOS opt-in sections; no licence, plan or charge is named for this channel.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 13,
-      "where": "controls[0].ui",
-      "type": "admin-path",
-      "claim": "The printed Intune route reaches the Property list file control for deploying the channel policy.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/intune/device-configuration/templates/configure-preference-file-macos",
-      "quote": "Select Devices > Manage devices > Configuration > Create > New policy. ... Profile type: Select Templates > Preference file. ... Select Create. ... In Basics ... In Configuration settings ... Property list file",
-      "severity": "minor",
-      "fix": "Use 'Devices > Manage devices > Configuration > Create > New policy > macOS > Templates > Preference file > Create > Basics > Configuration settings > Property list file'. The omitted Create and Basics steps are documented at https://learn.microsoft.com/intune/device-configuration/templates/configure-preference-file-macos; names entered and Next buttons may remain omitted."
-    },
-    {
-      "n": 14,
-      "where": "controls[0].api",
-      "type": "command",
-      "claim": "'EdgeUpdater policy TargetChannel (Target Channel overrides), enabled and set to Extended Stable' is an automation call that sets the channel.",
-      "status": "unsupported",
-      "source": null,
-      "quote": "Searched: EdgeUpdater macOS TargetChannel UpdateDefault defaults write plist updatePolicies command Extended Stable; Microsoft Graph Intune macOS custom configuration preference file. Read EdgeUpdater reference and configuration example; neither documents this text as an executable call.",
-      "severity": "blocker",
-      "fix": "Replace the policy description with kind 'graph', call 'PATCH /beta/deviceManagement/deviceConfigurations/{deviceConfigurationId}', and docs 'https://learn.microsoft.com/graph/api/intune-deviceconfig-macoscustomappconfiguration-update?view=graph-rest-beta'. Keep TargetChannel and its documented Extended Stable choice in the note. Add: 'Updates an existing assigned macOS preference-file profile; the request body's configurationXml contains the policy XML and bundleId targets com.microsoft.EdgeUpdater. This is a beta Intune API and requires an active Intune licence.' The profile-to-entity mapping is documented at https://learn.microsoft.com/intune/device-configuration/overview#handle-custom-and-imported-device-profile-settings. Do not invent the TargetChannel plist encoding."
-    },
-    {
-      "n": 15,
-      "where": "controls[0].note; controls[1].note; Scope; Governance guidance; Governance controls",
-      "type": "applicability",
-      "claim": "EdgeUpdater policies are deployed through the com.microsoft.EdgeUpdater preference domain.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/deployedge/edge-learnmore-edgeupdater-for-macos",
-      "quote": "Target com.microsoft.EdgeUpdater as the preference domain name and upload your plist.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 16,
-      "where": "controls[0].note; What's changing; Why it matters; Governance guidance: After rollout",
-      "type": "default",
-      "claim": "Disabling or leaving TargetChannel unconfigured selects the latest available Stable channel version.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-edgeupdater-policies-mac",
-      "quote": "If you disable or don't configure this policy, Microsoft Edge will update to the latest version available for the stable channel.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 17,
-      "where": "controls[0].note; What's changing; Scope: Devices; Governance guidance: Before rollout",
-      "type": "availability",
-      "claim": "The TargetChannel policy reference documents Extended Stable from EdgeUpdater 155.0.4271.0 and later.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-edgeupdater-policies-mac",
-      "quote": "TargetChannel ... Target Channel overrides ... EdgeUpdater 155.0.4271.0 and later ... Extended Stable: Updated to the latest extended stable version",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 18,
-      "where": "controls[1].ui",
-      "type": "admin-path",
-      "claim": "The printed Intune route reaches the Property list file control for deploying the default update policy.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/intune/device-configuration/templates/configure-preference-file-macos",
-      "quote": "Select Devices > Manage devices > Configuration > Create > New policy. ... Profile type: Select Templates > Preference file. ... Select Create. ... In Basics ... In Configuration settings ... Property list file",
-      "severity": "minor",
-      "fix": "Use 'Devices > Manage devices > Configuration > Create > New policy > macOS > Templates > Preference file > Create > Basics > Configuration settings > Property list file'. The omitted Create and Basics steps are documented at https://learn.microsoft.com/intune/device-configuration/templates/configure-preference-file-macos; names entered and Next buttons may remain omitted."
-    },
-    {
-      "n": 19,
-      "where": "controls[1].api",
-      "type": "command",
-      "claim": "'EdgeUpdater policy UpdateDefault (Update policy override default) set to 0, 1, 2 or 3' is an automation call that configures update behaviour.",
-      "status": "unsupported",
-      "source": null,
-      "quote": "Searched: EdgeUpdater macOS TargetChannel UpdateDefault defaults write plist updatePolicies command Extended Stable; Microsoft Graph Intune macOS custom configuration preference file. Read EdgeUpdater reference and configuration example; neither documents this text as an executable call.",
-      "severity": "blocker",
-      "fix": "Replace the policy description with kind 'graph', call 'PATCH /beta/deviceManagement/deviceConfigurations/{deviceConfigurationId}', and docs 'https://learn.microsoft.com/graph/api/intune-deviceconfig-macoscustomappconfiguration-update?view=graph-rest-beta'. Retain the UpdateDefault values and per-channel override qualification in the note. Add: 'Updates an existing assigned macOS preference-file profile; the request body's configurationXml contains the policy XML and bundleId targets com.microsoft.EdgeUpdater. This is a beta Intune API and requires an active Intune licence.' The UpdateDefault XML nesting is updatePolicies > global > UpdateDefault, as shown at https://learn.microsoft.com/deployedge/edge-learnmore-edgeupdater-for-macos#update-configuration-example. The profile-to-entity mapping is at https://learn.microsoft.com/intune/device-configuration/overview#handle-custom-and-imported-device-profile-settings."
-    },
-    {
-      "n": 20,
-      "where": "controls[1].note",
-      "type": "behaviour",
-      "claim": "UpdateDefault value 0 always allows updates found by periodic or manual update checks.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-edgeupdater-policies-mac",
-      "quote": "Always allow updates: Updates are always applied when found, either by periodic update check or by a manual update check. ... 0 // Always allow updates",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 21,
-      "where": "controls[1].note",
-      "type": "behaviour",
-      "claim": "UpdateDefault value 1 permits automatic silent updates only.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-edgeupdater-policies-mac",
-      "quote": "Automatic silent updates only: Updates are applied only when they're found by the periodic update check. ... 1 // Automatic silent updates only",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 22,
-      "where": "controls[1].note",
-      "type": "behaviour",
-      "claim": "UpdateDefault value 2 permits manual updates only.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-edgeupdater-policies-mac",
-      "quote": "Manual updates only: Updates are applied only when the user runs a manual update check. ... 2 // Manual updates only",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 23,
-      "where": "controls[1].note; Risk assessment: Security & identity; Governance guidance: Before rollout",
-      "type": "behaviour",
-      "claim": "UpdateDefault value 3 disables applying updates under that policy.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-edgeupdater-policies-mac",
-      "quote": "Updates disabled: Updates are never applied. ... 3 // Updates disabled",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 24,
-      "where": "controls[1].note; Risk assessment: Security & identity; Governance controls",
-      "type": "behaviour",
-      "claim": "Individual channels can override UpdateDefault through the Update policy override policy.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-edgeupdater-policies-mac",
-      "quote": "Can be overridden for individual channels by specifying the 'Update policy override' policy for those specific channels.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 25,
-      "where": "What's changing; front matter: licensing.notes; Cost and licensing",
-      "type": "behaviour",
-      "claim": "Extended Stable is an enterprise release option for the Microsoft Edge Stable application.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-channels",
-      "quote": "It's an enterprise release option for the Microsoft Edge Stable application that provides a longer 8-week major release cycle",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 26,
       "where": "What's changing",
       "type": "behaviour",
       "claim": "Extended Stable is not a separate browser application.",
       "status": "supported",
       "source": "https://learn.microsoft.com/deployedge/microsoft-edge-channels",
-      "quote": "Unlike our preview channels (Canary, Dev, and Beta), Microsoft Edge Extended Stable isn't a separate browser application.",
+      "quote": "Unlike our preview channels (Canary, Dev, and Beta), Microsoft Edge Extended Stable isn’t a separate browser application.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 27,
+      "n": 12,
       "where": "What's changing; Why it matters; rationale: impact",
       "type": "behaviour",
-      "claim": "Extended Stable delivers feature updates every fourth Stable release.",
+      "claim": "Extended Stable feature updates arrive every fourth Stable release.",
       "status": "supported",
       "source": "https://learn.microsoft.com/deployedge/microsoft-edge-channels",
       "quote": "With the eight-week Extended Stable option, feature updates are delivered every fourth Stable release.",
@@ -328,7 +157,7 @@
       "fix": null
     },
     {
-      "n": 28,
+      "n": 13,
       "where": "What's changing",
       "type": "behaviour",
       "claim": "Extended Stable devices remain on the same major version between feature releases.",
@@ -339,18 +168,18 @@
       "fix": null
     },
     {
-      "n": 29,
+      "n": 14,
       "where": "What's changing; Risk assessment: Security & identity; rationale: risk",
       "type": "behaviour",
-      "claim": "Extended Stable receives security updates and critical fixes as needed between feature releases.",
+      "claim": "Security updates and critical fixes arrive as needed independently of the feature-release cadence.",
       "status": "supported",
       "source": "https://learn.microsoft.com/deployedge/microsoft-edge-channels",
-      "quote": "Organizations on Extended Stable remain on the same major version and receive security and critical fixes as needed between feature releases.",
+      "quote": "Security updates and critical fixes are delivered as needed, independent of the feature-release cadence, to help maintain browser security.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 30,
+      "n": 15,
       "where": "What's changing",
       "type": "behaviour",
       "claim": "Opting into Extended Stable takes effect with the next Extended Stable release.",
@@ -361,65 +190,87 @@
       "fix": null
     },
     {
-      "n": 31,
-      "where": "What's changing; Risk assessment: Data exposure and Autonomy & actions; Governance guidance",
+      "n": 16,
+      "where": "What's changing; controls[0].note; Governance guidance",
       "type": "applicability",
-      "claim": "On macOS, enabling TargetChannel and choosing Extended Stable selects the Edge update channel.",
+      "claim": "macOS administrators opt into Extended Stable by enabling TargetChannel and setting it to Extended Stable.",
       "status": "supported",
       "source": "https://learn.microsoft.com/deployedge/microsoft-edge-channels",
-      "quote": "Opting in to Extended Stable on macOS ... Enable the Target Channel policy and set it to 'Extended Stable'.",
+      "quote": "Opting in to Extended Stable on macOS\n\nEnable the Target Channel policy and set it to 'Extended Stable'.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 32,
+      "n": 17,
+      "where": "What's changing; Scope; controls[0].note; Governance guidance",
+      "type": "availability",
+      "claim": "The macOS TargetChannel reference lists Extended Stable from EdgeUpdater 155.0.4271.0 and later.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-edgeupdater-policies-mac",
+      "quote": "TargetChannel\n\nTarget Channel overrides\n\nEdgeUpdater 155.0.4271.0 and later",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 18,
+      "where": "What's changing; Why it matters; controls[0].note; Governance guidance: After rollout",
+      "type": "default",
+      "claim": "Without a configured TargetChannel policy, Microsoft Edge follows the stable channel.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-edgeupdater-policies-mac",
+      "quote": "If you disable or don't configure this policy, Microsoft Edge will update to the latest version available for the stable channel.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 19,
+      "where": "front matter: defaultState; summary; rationale: risk; rationale: impact",
+      "type": "default",
+      "claim": "Extended Stable for the managed Mac fleet is administrator opt-in rather than an automatic channel change.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-edgeupdater-policies-mac",
+      "quote": "If you enable this policy, Microsoft Edge will be updated to the channel you configure:\n\nStable: Updated to the latest stable version.\nBeta: Updated to the latest beta version.\nExtended Stable: Updated to the latest extended stable version",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 20,
       "where": "What's changing; Open questions",
       "type": "availability",
       "claim": "Microsoft Learn already documents the macOS opt-in despite the roadmap's In development status.",
       "status": "supported",
       "source": "https://learn.microsoft.com/deployedge/microsoft-edge-channels",
-      "quote": "Opting in to Extended Stable on macOS ... Enable the Target Channel policy and set it to 'Extended Stable'.",
+      "quote": "Opting in to Extended Stable on macOS\n\nEnable the Target Channel policy and set it to 'Extended Stable'.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 33,
+      "n": 21,
       "where": "What's changing; Open questions",
       "type": "absence",
-      "claim": "Microsoft has not explicitly stated whether Extended Stable builds reach Macs before the roadmap's January target.",
+      "claim": "Whether Extended Stable builds reach Macs before the January roadmap target is not stated.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Microsoft Edge Extended Stable macOS TargetChannel January 2027 availability release; Microsoft Edge Extended Stable macOS before January 2027 launch availability. Read channel and policy pages, release schedule and release-note excerpts; none assigns an earlier rollout date to Macs.",
+      "quote": "Searched: Microsoft Edge macOS Extended Stable TargetChannel available rollout release January 2027; read channels and EdgeUpdater references, release-schedule and release-notes excerpts. No macOS-specific pre-target rollout date stated.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 34,
+      "n": 22,
       "where": "Why it matters; Scope: Windows",
-      "type": "applicability",
-      "claim": "Windows already has Extended Stable selection through Microsoft Edge Update's separate Target Channel override policy.",
+      "type": "availability",
+      "claim": "Windows fleets already have an Extended Stable option using Microsoft Edge Update's Target Channel override policy.",
       "status": "supported",
       "source": "https://learn.microsoft.com/deployedge/microsoft-edge-channels",
-      "quote": "Computer Configuration>Administrative Templates>Microsoft Edge Update>Applications>Microsoft Edge> ... Select Target Channel override and then select Enabled. ... pick \"Extended Stable\"",
+      "quote": "Opting in to Extended Stable on Windows with Automatic Updates (recommended)\n\nSelect Target Channel override and then select Enabled.\nUnder Options, pick \"Extended Stable\" from the Policy dropdown list.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 35,
+      "n": 23,
       "where": "Risk assessment: Security & identity",
       "type": "behaviour",
-      "claim": "Extended Stable security updates and critical fixes are delivered independently of the feature-release cadence.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-channels",
-      "quote": "Security updates and critical fixes are delivered as needed, independent of the feature-release cadence, to help maintain browser security.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 36,
-      "where": "Risk assessment: Security & identity",
-      "type": "behaviour",
-      "claim": "Microsoft Edge Extended Stable follows Chromium Extended Stable's security patching model.",
+      "claim": "Edge Extended Stable follows Chromium Extended Stable security patching.",
       "status": "supported",
       "source": "https://learn.microsoft.com/deployedge/microsoft-edge-channels",
       "quote": "Extended Stable follows the same Chromium security patching model; when a security fix is addressed in Chromium Extended Stable channel, it's also addressed in Microsoft Edge Extended Stable.",
@@ -427,32 +278,120 @@
       "fix": null
     },
     {
-      "n": 37,
-      "where": "controls[1].governs; Risk assessment: Security & identity and Autonomy & actions; Governance controls",
-      "type": "applicability",
-      "claim": "UpdateDefault controls the default handling of available Microsoft Edge updates, separately from TargetChannel's channel selection.",
+      "n": 24,
+      "where": "controls[0].note; Risk assessment: Data exposure; Governance controls",
+      "type": "behaviour",
+      "claim": "TargetChannel selects the update channel rather than setting update-application behaviour.",
       "status": "supported",
       "source": "https://learn.microsoft.com/deployedge/microsoft-edge-edgeupdater-policies-mac",
-      "quote": "Lets you specify the default behavior for all channels concerning the way EdgeUpdater handles available updates for Microsoft Edge. ... TargetChannel ... Specifies which Microsoft Edge update channel to use.",
+      "quote": "Specifies which Microsoft Edge update channel to use.\n\nThis policy controls which update channel Microsoft Edge will follow.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 38,
+      "n": 25,
+      "where": "controls[1].note; Risk assessment; Governance controls",
+      "type": "applicability",
+      "claim": "UpdateDefault sets the default behaviour for how EdgeUpdater handles available Edge updates across channels.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-edgeupdater-policies-mac",
+      "quote": "Lets you specify the default behavior for all channels concerning the way EdgeUpdater handles available updates for Microsoft Edge.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 26,
+      "where": "controls[1].note",
+      "type": "behaviour",
+      "claim": "UpdateDefault value 0 means Always allow updates.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-edgeupdater-policies-mac",
+      "quote": "0 // Always allow updates",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 27,
+      "where": "controls[1].note",
+      "type": "behaviour",
+      "claim": "UpdateDefault value 1 means Automatic silent updates only.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-edgeupdater-policies-mac",
+      "quote": "1 // Automatic silent updates only",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 28,
+      "where": "controls[1].note",
+      "type": "behaviour",
+      "claim": "UpdateDefault value 2 means Manual updates only.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-edgeupdater-policies-mac",
+      "quote": "2 // Manual updates only",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 29,
+      "where": "controls[1].note; Risk assessment; Governance guidance: Before rollout",
+      "type": "behaviour",
+      "claim": "UpdateDefault value 3 disables applying updates under that policy.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-edgeupdater-policies-mac",
+      "quote": "Updates disabled: Updates are never applied.\n\n3 // Updates disabled",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 30,
+      "where": "controls[1].note; Risk assessment; Governance controls",
+      "type": "behaviour",
+      "claim": "Individual channels can override UpdateDefault through the Update policy override policy.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-edgeupdater-policies-mac",
+      "quote": "Can be overridden for individual channels by specifying the 'Update policy override' policy for those specific channels.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 31,
+      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
+      "type": "absence",
+      "claim": "The channel overview names no licence, plan or charge for Extended Stable.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Microsoft Edge Extended Stable license licensing enterprise free price subscription meter; opened the full channel overview and read licensing search excerpts. The overview describes the channel but names no licence, plan or charge.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 32,
+      "where": "front matter: licensing.model; Cost and licensing",
+      "type": "absence",
+      "claim": "Licensing specific to Extended Stable is not published, so the model is unknown.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Microsoft Edge for Business licensing requirements free browser macOS Extended Stable; Microsoft Edge Extended Stable license licensing enterprise free price subscription meter. Read channels, policy references, FAQ and Edge for Business excerpts; no channel licence requirement found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 33,
       "where": "Cost and licensing: Meter; rationale: cost",
       "type": "absence",
       "claim": "No meter or charge is documented for the Extended Stable channel.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Microsoft Edge Extended Stable macOS licensing licence price meter charge; Microsoft Edge Extended Stable channel usage billing meter price cost. Read full channel overview and EdgeUpdater pages and relevant product/lifecycle excerpts; no channel meter or charge was stated.",
+      "quote": "Searched: Microsoft Edge Extended Stable channel pricing billing meter charge license requirements. Opened channels and macOS policy pages; read FAQ, lifecycle and licensing search excerpts. No channel meter or charge found; Intune API licensing is separately stated.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 39,
-      "where": "Cost and licensing: Indirect costs; Scope: Who configures it; Governance guidance; Governance controls",
+      "n": 34,
+      "where": "Scope; Governance guidance; Governance controls; controls notes",
       "type": "applicability",
-      "claim": "Administrators can deploy EdgeUpdater property lists using an Intune macOS Preference file configuration profile.",
+      "claim": "EdgeUpdater property lists can be deployed through an Intune macOS Preference file profile targeting com.microsoft.EdgeUpdater.",
       "status": "supported",
       "source": "https://learn.microsoft.com/deployedge/edge-learnmore-edgeupdater-for-macos",
       "quote": "Using Microsoft Intune, create a new device configuration profile targeting the macOS platform and select the Preference file profile type. Target com.microsoft.EdgeUpdater as the preference domain name and upload your plist.",
@@ -460,10 +399,10 @@
       "fix": null
     },
     {
-      "n": 40,
-      "where": "Scope: Who configures it; Governance guidance: At rollout; Governance controls",
+      "n": 35,
+      "where": "Scope; Governance guidance; Governance controls",
       "type": "applicability",
-      "claim": "Jamf deployment uses a Custom Settings payload containing the EdgeUpdater property list.",
+      "claim": "Jamf can deploy the EdgeUpdater plist as a Custom Settings payload.",
       "status": "supported",
       "source": "https://learn.microsoft.com/deployedge/edge-learnmore-edgeupdater-for-macos",
       "quote": "For Jamf, upload the .plist file as a Custom Settings payload.",
@@ -471,10 +410,10 @@
       "fix": null
     },
     {
-      "n": 41,
+      "n": 36,
       "where": "Governance controls",
-      "type": "applicability",
-      "claim": "Edge browser policies use com.microsoft.Edge, a different preference domain from EdgeUpdater policies.",
+      "type": "behaviour",
+      "claim": "Edge browser policies use the different com.microsoft.Edge preference domain.",
       "status": "supported",
       "source": "https://learn.microsoft.com/deployedge/configure-microsoft-edge-on-mac",
       "quote": "After you create the contents of your plist, name the plist using the Microsoft Edge preference domain, which is \"com.microsoft.Edge\".",
@@ -482,8 +421,118 @@
       "fix": null
     },
     {
+      "n": 37,
+      "where": "controls[0].ui",
+      "type": "admin-path",
+      "claim": "The Intune channel-profile path is Devices > Manage devices > Configuration > Create > New policy > macOS > Templates > Preference file > Create > Basics > Configuration settings > Property list file.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/intune/device-configuration/templates/configure-preference-file-macos",
+      "quote": "Select Devices > Manage devices > Configuration > Create > New policy.\nPlatform: Select macOS\nProfile type: Select Templates > Preference file.\nSelect Create.\nIn Basics, enter the following properties:\nIn Configuration settings, configure your settings:\nProperty list file",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 38,
+      "where": "controls[0].api",
+      "type": "command",
+      "claim": "PATCH /beta/deviceManagement/deviceConfigurations/{deviceConfigurationId} updates the existing macOS preference profile used for channel selection.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/api/intune-deviceconfig-macoscustomappconfiguration-update?view=graph-rest-beta",
+      "quote": "Update the properties of a macOSCustomAppConfiguration object.\nPATCH https://graph.microsoft.com/beta/deviceManagement/deviceConfigurations/{deviceConfigurationId}\nconfigurationXml | Binary | Configuration xml. (UTF8 encoded byte array)",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 39,
+      "where": "controls[1].ui",
+      "type": "admin-path",
+      "claim": "The Intune update-behaviour profile path is Devices > Manage devices > Configuration > Create > New policy > macOS > Templates > Preference file > Create > Basics > Configuration settings > Property list file.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/intune/device-configuration/templates/configure-preference-file-macos",
+      "quote": "Select Devices > Manage devices > Configuration > Create > New policy.\nPlatform: Select macOS\nProfile type: Select Templates > Preference file.\nSelect Create.\nIn Basics, enter the following properties:\nIn Configuration settings, configure your settings:\nProperty list file",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 40,
+      "where": "controls[1].api",
+      "type": "command",
+      "claim": "PATCH /beta/deviceManagement/deviceConfigurations/{deviceConfigurationId} updates the existing macOS preference profile used for UpdateDefault.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/api/intune-deviceconfig-macoscustomappconfiguration-update?view=graph-rest-beta",
+      "quote": "Update the properties of a macOSCustomAppConfiguration object.\nPATCH https://graph.microsoft.com/beta/deviceManagement/deviceConfigurations/{deviceConfigurationId}\nconfigurationXml | Binary | Configuration xml. (UTF8 encoded byte array)",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 41,
+      "where": "controls notes; Governance controls",
+      "type": "behaviour",
+      "claim": "The Graph request body's configurationXml carries the preference profile's configuration XML.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/api/intune-deviceconfig-macoscustomappconfiguration-update?view=graph-rest-beta",
+      "quote": "In the request body, supply a JSON representation for the macOSCustomAppConfiguration object.\nconfigurationXml | Binary | Configuration xml. (UTF8 encoded byte array)",
+      "severity": null,
+      "fix": null
+    },
+    {
       "n": 42,
-      "where": "Open questions: edge://settings/help",
+      "where": "controls notes; Governance controls",
+      "type": "behaviour",
+      "claim": "bundleId targets the app preference domain, which is com.microsoft.EdgeUpdater for these update policies.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/api/intune-deviceconfig-macoscustomappconfiguration-update?view=graph-rest-beta",
+      "quote": "bundleId | String | Bundle id for targeting.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 43,
+      "where": "Governance controls",
+      "type": "behaviour",
+      "claim": "Intune's macOS preference file profile is represented by the macOSCustomAppConfiguration Graph entity.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/intune/device-configuration/overview",
+      "quote": "macOS preference file | macOSCustomAppConfiguration | configurationXml | password",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 44,
+      "where": "controls notes; Governance controls",
+      "type": "behaviour",
+      "claim": "Microsoft supports the Intune beta API used here.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/api/intune-deviceconfig-macoscustomappconfiguration-update?view=graph-rest-beta",
+      "quote": "Microsoft supports Intune /beta APIs, but they are subject to more frequent change.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 45,
+      "where": "Governance controls",
+      "type": "licensing",
+      "claim": "The Microsoft Graph API for Intune requires an active Intune licence for the tenant.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/api/intune-deviceconfig-macoscustomappconfiguration-update?view=graph-rest-beta",
+      "quote": "The Microsoft Graph API for Intune requires an active Intune license for the tenant.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 46,
+      "where": "Governance guidance: At rollout",
+      "type": "behaviour",
+      "claim": "The Intune preference profile can be assigned to selected groups.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/intune/device-configuration/templates/configure-preference-file-macos",
+      "quote": "In Assignments, select the users or groups that will receive your profile.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 47,
+      "where": "Open questions",
       "type": "behaviour",
       "claim": "On Windows, edge://settings/help shows Extended Stable as the channel name when EdgeUpdate applies the update.",
       "status": "supported",
@@ -493,26 +542,26 @@
       "fix": null
     },
     {
-      "n": 43,
-      "where": "front matter: roadmapModified",
-      "type": "record",
-      "claim": "The roadmap record was modified at 2026-10-23T21:59:27.",
+      "n": 48,
+      "where": "Governance controls",
+      "type": "behaviour",
+      "claim": "The Intune beta API is subject to more frequent change.",
       "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"modified\": \"2026-10-23T21:59:27\"",
+      "source": "https://learn.microsoft.com/graph/api/intune-deviceconfig-macoscustomappconfiguration-update?view=graph-rest-beta",
+      "quote": "Microsoft supports Intune /beta APIs, but they are subject to more frequent change.",
       "severity": null,
       "fix": null
     }
   ],
   "precheck": {
-    "at": "2026-12-05T14:08:31.253Z",
+    "at": "2026-12-05T20:11:57.227Z",
     "summary": {
-      "links": 6,
+      "links": 8,
       "unreachable": 0,
       "uiPaths": 2,
       "uiPathsWithMissingWords": 0,
       "apiCalls": 2,
-      "apiCallsNotOnPage": 2,
+      "apiCallsNotOnPage": 0,
       "roadmapDrift": 0
     },
     "linkChecks": [
@@ -545,6 +594,16 @@
         "url": "https://learn.microsoft.com/intune/device-configuration/templates/configure-preference-file-macos",
         "ok": true,
         "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/graph/api/intune-deviceconfig-macoscustomappconfiguration-update?view=graph-rest-beta",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/intune/device-configuration/overview",
+        "ok": true,
+        "status": 200
       }
     ],
     "controlChecks": [
@@ -563,6 +622,8 @@
           "macOS",
           "Templates",
           "Preference file",
+          "Create",
+          "Basics",
           "Configuration settings",
           "Property list file"
         ],
@@ -572,10 +633,10 @@
         "index": 0,
         "side": "api",
         "governs": "Which Edge update channel Macs follow, including Extended Stable",
-        "docs": "https://learn.microsoft.com/deployedge/microsoft-edge-edgeupdater-policies-mac",
+        "docs": "https://learn.microsoft.com/graph/api/intune-deviceconfig-macoscustomappconfiguration-update?view=graph-rest-beta",
         "reachable": true,
-        "token": "EdgeUpdater policy",
-        "found": false
+        "token": "/beta/deviceManagement/deviceConfigurations",
+        "found": true
       },
       {
         "index": 1,
@@ -592,6 +653,8 @@
           "macOS",
           "Templates",
           "Preference file",
+          "Create",
+          "Basics",
           "Configuration settings",
           "Property list file"
         ],
@@ -601,10 +664,10 @@
         "index": 1,
         "side": "api",
         "governs": "Default update behaviour for EdgeUpdater on Macs",
-        "docs": "https://learn.microsoft.com/deployedge/microsoft-edge-edgeupdater-policies-mac",
+        "docs": "https://learn.microsoft.com/graph/api/intune-deviceconfig-macoscustomappconfiguration-update?view=graph-rest-beta",
         "reachable": true,
-        "token": "EdgeUpdater policy",
-        "found": false
+        "token": "/beta/deviceManagement/deviceConfigurations",
+        "found": true
       }
     ],
     "roadmapDrift": []
@@ -614,6 +677,12 @@
       "date": "2026-12-05",
       "status": "held",
       "version": 1,
+      "model": "gpt-6.1-sol"
+    },
+    {
+      "date": "2026-12-05",
+      "status": "held",
+      "version": 2,
       "model": "gpt-6.1-sol"
     }
   ]

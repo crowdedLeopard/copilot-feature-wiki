@@ -96,15 +96,17 @@ changes:
     note: "Corrected licensing: added the Purview service description's future Microsoft 365 E7 and Agent365 support for agent workloads, called the Usage center a preview, and removed two checklist items that had no control row."
   - date: "2026-11-28"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 70 statements not yet confirmed"
+  - date: "2026-12-05"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 71 statements not yet confirmed"
 version: 3
 verification:
   status: "verified-with-gaps"
-  date: "2026-11-28"
+  date: "2026-12-05"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 70
-  confirmed: 70
+  claims: 71
+  confirmed: 71
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -199,8 +201,8 @@ cost: Low. Budget admin and analyst time; the service description also names fut
 impact: Low. Insider risk analysts, compliance administrators and the owners of monitored agents notice it; ordinary users and agent users see no change that the sources describe.
 -->
 
-<!-- verifier-findings (2026-11-28, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-05, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[0].ui / admin-path: Microsoft Purview portal > Insider Risk Management > Policies > Agent policy reaches the agent-policy dashboard. | Found: Go to the Insider Risk Management solution. Select Policies in the left navigation. ... Your policies are separated into two categories: User policy and Agent policy. Switch between the two to locate relevant policy details. | Fix: Extend controls[0].ui.path to 'Insider Risk Management > Policies > Agent policy > policy' to reach policy details, as documented at https://learn.microsoft.com/purview/insider-risk-management-policies. Keep the note that the administrator selects the policy to see its details. | Source: https://learn.microsoft.com/purview/insider-risk-management-policies
+- [supported, minor] controls[0].ui; Governance guidance; Governance controls table / admin-path: Microsoft Purview portal > Insider Risk Management > Policies > Agent policy reaches the agent-policy dashboard. | Found: Go to the Insider Risk Management solution. ... Select Policies in the left navigation. ... Your policies are separated into two categories: User policy and Agent policy. Switch between the two to locate relevant policy details. | Fix: Extend controls[0].ui.path and its rendered table path to 'Insider Risk Management > Policies > Agent policy > policy' to reach policy details, as documented at https://learn.microsoft.com/purview/insider-risk-management-policies. Keep the existing note about selecting a policy. | Source: https://learn.microsoft.com/purview/insider-risk-management-policies
 -->

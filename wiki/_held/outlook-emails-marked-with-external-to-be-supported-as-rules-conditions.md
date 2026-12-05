@@ -107,18 +107,20 @@ changes:
     note: "Corrected after the independent check: What's changing now cites the new Outlook Targeted Release notes, which describe inbox rule conditions for mail from outside the organisation, in place of saying Learn does not describe the condition."
   - date: "2026-11-29"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 45 statements not yet confirmed"
+  - date: "2026-12-05"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 48 statements contradicted, 1 unconfirmed; taken offline until corrected"
 version: 3
 verification:
-  status: "verified-with-gaps"
-  date: "2026-11-29"
+  status: "held"
+  date: "2026-12-05"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 45
-  confirmed: 44
+  claims: 48
+  confirmed: 46
   unconfirmed: 1
-  contradicted: 0
-  attempts: 0
+  contradicted: 1
+  attempts: 1
   hash: "cf54edcbb01cb45f0306fdb272ceaa85"
 ---
 
@@ -208,10 +210,11 @@ cost: Low. Inbox rules are listed among Exchange Online features in the service 
 impact: Low. Users who build a rule on the External condition notice it; the roadmap describes a new rule condition, not a change to existing rules.
 -->
 
-<!-- verifier-findings (2026-11-29, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-05, held; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, major] Why it matters / behaviour: A rule on External misses mail from a partner domain on the external identification allow list. | Found: Searched: Outlook External tag inbox rules ExternalInOutlook condition; Outlook External inbox rules condition default enabled admin disable ExternalInOutlook admin center allowlist. Read roadmap, release notes and ExternalInOutlook references; icon suppression is stated, rule matching is not. | Fix: Replace 'Expect users to ask why a rule on External misses mail from a partner domain that is on that list.' with 'Test whether a rule on External matches mail from an allow-listed partner domain before explaining that behaviour to users.' Keep the existing Open questions entry because Microsoft documents icon suppression, not this matching outcome.
+- [contradicted, blocker] front matter: defaultState; What's changing; Why it matters / default: The feature's arrival state is unknown and Microsoft has not stated what happens on arrival. | Found: Features in these notes roll out to all versions automatically. ... Inbox rules now support conditions for messages that mention you or come from outside your organization. | Fix: Set defaultState to 'user-opt-in', consistent with the schema for an available condition users choose to use after a search finds no separate admin switch. Replace both 'Microsoft has not stated what happens on arrival' sentences with 'The new Outlook Targeted Release notes say features in these notes roll out to all versions automatically and list the outside-organisation inbox rule condition as supported.' Retain the narrower statement that no source says existing mailbox behaviour changes. | Source: https://learn.microsoft.com/officeupdates/release-notes-outlook-new-targeted
+- [unsupported, major] Why it matters: partner-domain rule outcome / behaviour: A rule on External misses mail from a partner domain on the external identification allow list. | Found: Searched: Outlook External tag inbox rules ExternalInOutlook allowlist rule matching default automatically admin disable condition. Read roadmap, release notes, ExternalInOutlook and New-InboxRule; icon suppression is stated, matching outcome is not. | Fix: Replace 'Expect users to ask why a rule on External misses mail from a partner domain that is on that list.' with 'Test whether a rule on External matches mail from an allow-listed partner domain before explaining that behaviour to users.'
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[2].ui; Governance controls table / admin-path: Inbox Rules is reached in the Exchange admin center through Roles > Outlook web app policies > policy > Features > Manage features > Information management > Inbox Rules. | Found: In the Details flyout that opens ... Features: Select Manage features. In the Edit features flyout that opens ... Information management. [Create-policy page:] Inbox Rules: If set to Enabled, a user can create and edit custom rules in Outlook on the web and the new Outlook for Windows. | Fix: Include the flyout headings in controls[2].ui.path and the rendered table: 'Roles > Outlook web app policies > policy > Details > Features > Manage features > Edit features > Information management > Inbox Rules'. The configure-policy page documents the route; the already-cited create-policy page documents Inbox Rules under Information management. | Source: https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-on-the-web/configure-outlook-web-app-mailbox-policy-properties
+- [supported, minor] controls[2].ui; Governance controls table / admin-path: The EAC path is Roles > Outlook web app policies > policy > Features > Manage features > Information management > Inbox Rules. | Found: In the Details flyout that opens ... Features: Select Manage features. In the Edit features flyout that opens ... Information management. Create-policy page: Inbox Rules: If set to Enabled, a user can create and edit custom rules. | Fix: Use 'Roles > Outlook web app policies > policy > Details > Features > Manage features > Edit features > Information management > Inbox Rules' in controls[2].ui.path and the rendered table. The already-cited create-outlook-web-app-mailbox-policy page supplies the Inbox Rules setting under Information management. | Source: https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-on-the-web/configure-outlook-web-app-mailbox-policy-properties
 -->

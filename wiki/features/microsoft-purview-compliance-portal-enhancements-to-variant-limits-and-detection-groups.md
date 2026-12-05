@@ -117,15 +117,17 @@ changes:
     note: "Corrected after review: the role group sentence no longer says configuration is limited to two role groups; the At rollout step now gives the full documented domain detection group path."
   - date: "2026-11-28"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 62 statements not yet confirmed"
+  - date: "2026-12-05"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 60 statements not yet confirmed"
 version: 4
 verification:
   status: "verified-with-gaps"
-  date: "2026-11-28"
+  date: "2026-12-05"
   version: 4
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 62
-  confirmed: 62
+  claims: 60
+  confirmed: 60
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -219,9 +221,9 @@ cost: Low. Insider Risk Management comes with the Microsoft 365 subscriptions th
 impact: Low. The higher limits concern administrator configuration of indicator variants and detection groups.
 -->
 
-<!-- verifier-findings (2026-11-28, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-05, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[2].ui; Governance controls table / admin-path: Policy indicator selection is reached at Microsoft Purview portal > Insider Risk Management > Policies > policy > Edit policy > Indicators. | Found: Go to the specific policy on the Policies page, select Edit policy, go to the Indicators page, and then select more indicators. | Fix: Extend controls[2].ui.path and the rendered path to 'Insider Risk Management > Policies > policy > Edit policy > Indicators > built-in indicator > variant list > variant checkboxes'. These last steps are documented at https://learn.microsoft.com/purview/insider-risk-management-settings-policy-indicators; retain the existing note. | Source: https://learn.microsoft.com/purview/insider-risk-management-best-practices-alert-tuning
-- [supported, minor] controls[3].ui; Governance controls table / admin-path: Role membership is reached at Microsoft Purview portal > Settings > Roles and groups > Roles groups > Insider Risk Management > Edit > Choose users. | Found: Select Settings in the upper-right corner of the page, select Roles and groups, then select Roles groups in the left navigation pane. Select the Insider Risk Management role group, then select Edit. Select Choose users | Fix: Keep the cited path, but append to controls[3].note: 'Microsoft documentation differs: the general Purview permissions page instead gives Settings > Roles and scopes > Role groups > Insider Risk Management > Edit > Choose users.' Cite https://learn.microsoft.com/purview/purview-permissions in sources and link that sentence to it. | Source: https://learn.microsoft.com/purview/insider-risk-management-permissions
+- [supported, minor] controls[2].ui; Governance controls table / admin-path: Policy indicator selection is reached at Microsoft Purview portal > Insider Risk Management > Policies > policy > Edit policy > Indicators. | Found: Go to the specific policy on the Policies page, select Edit policy, go to the Indicators page, and then select more indicators. | Fix: Extend controls[2].ui.path and the rendered path to 'Insider Risk Management > Policies > policy > Edit policy > Indicators > built-in indicator > variant list > variant checkboxes'. The final steps are documented at https://learn.microsoft.com/purview/insider-risk-management-settings-policy-indicators; retain the existing note. | Source: https://learn.microsoft.com/purview/insider-risk-management-best-practices-alert-tuning
+- [supported, minor] controls[3].ui; Governance controls table / admin-path: The cited permissions page gives Settings > Roles and groups > Roles groups > Insider Risk Management > Edit > Choose users in the Microsoft Purview portal. | Found: Select Settings in the upper-right corner of the page, select Roles and groups, then select Roles groups in the left navigation pane. Select the Insider Risk Management role group, then select Edit. Select Choose users | Fix: Append to controls[3].note: 'Microsoft documentation differs: the general Purview permissions page instead gives Settings > Roles and scopes > Role groups > Insider Risk Management > Edit > Choose users.' Cite https://learn.microsoft.com/purview/purview-permissions in sources and link the added sentence to it; keep the cited path. | Source: https://learn.microsoft.com/purview/insider-risk-management-permissions
 -->

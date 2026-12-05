@@ -105,15 +105,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 55 statements not yet confirmed"
   - date: "2026-12-01"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 58 statements not yet confirmed"
+  - date: "2026-12-05"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 61 statements not yet confirmed"
 version: 3
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-01"
+  date: "2026-12-05"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 58
-  confirmed: 58
+  claims: 61
+  confirmed: 61
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -210,10 +212,12 @@ cost: Low. Microsoft's notice scopes the option to users assigned a Microsoft Co
 impact: Medium. Users of PowerPoint for Windows who hold a Microsoft Copilot licence see a new option on PowerPoint Home.
 -->
 
-<!-- verifier-findings (2026-12-01, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-05, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] What's changing; Scope / record: Microsoft lists the equivalent PowerPoint Home feature for Mac under roadmap item 560536. | Found: Item 560536: "description": "You can now create a presentation with Copilot in PowerPoint straight from the PowerPoint Home in file menu."; "platforms": ["Mac"] | Fix: Add https://www.microsoft.com/microsoft-365/roadmap?id=560536 to sources for the existing Mac comparison.
-- [supported, minor] What's changing; Scope / record: Microsoft lists the web-app entry point under separate roadmap item 560537. | Found: Item 560537: "description": "You can now create a presentation with Copilot in PowerPoint just as you open the PowerPoint web app."; "platforms": ["Web"] | Fix: Add https://www.microsoft.com/microsoft-365/roadmap?id=560537 to sources for the existing web comparison.
+- [supported, minor] What's changing; Scope: Platform / record: Microsoft lists the PowerPoint Home feature for Mac under separate roadmap item 560536. | Found: Item 560536: "description": "You can now create a presentation with Copilot in PowerPoint straight from the PowerPoint Home in file menu."; "platforms": ["Mac"] | Fix: Add https://www.microsoft.com/microsoft-365/roadmap?id=560536 to sources for the existing Mac comparison.
+- [supported, minor] What's changing; Scope: Platform / record: Microsoft lists the web-app entry point under separate roadmap item 560537. | Found: Item 560537: "description": "You can now create a presentation with Copilot in PowerPoint just as you open the PowerPoint web app."; "platforms": ["Web"] | Fix: Add https://www.microsoft.com/microsoft-365/roadmap?id=560537 to sources for the existing web comparison.
 - [supported, minor] Risk assessment: Autonomy & actions / behaviour: Copilot generates a presentation draft for the user to review and refine. | Found: A well-structured first draft is a starting point, not a finished product. In this unit, you'll move from draft to delivery-ready by refining your text, stress-testing your narrative | Fix: Cite https://learn.microsoft.com/training/modules/present-copilot-microsoft-powerpoint/3-refine-enhance-presentation for the existing draft-and-review sentence. | Source: https://learn.microsoft.com/training/modules/present-copilot-microsoft-powerpoint/3-refine-enhance-presentation
+- [supported, minor] Scope: Prerequisite / applicability: The documented connected-experiences restriction applies to PowerPoint on Windows, Mac, iOS and Android. | Found: This applies to when you're running the most current version of these apps on Windows, Mac, iOS, or Android devices. | Fix: Replace the prerequisite sentence with: "Microsoft's privacy page says that if connected experiences that analyze content are turned off, Copilot features are not available in the most current version of PowerPoint on Windows, Mac, iOS or Android." | Source: https://learn.microsoft.com/copilot/microsoft-365/microsoft-365-copilot-privacy
+- [supported, minor] controls[0].ui; Governance controls table / admin-path: The connected-experiences setting can be configured through the stated Microsoft 365 Apps admin center Create route. | Found: Under Customization, select Policy Management. ... On the Policy configurations page, select Create. ... On the Choose the scope page ... On the Configure Settings page, select the policies that you want to include | Fix: Expand the existing UI path to "Customization > Policy Management > Policy configurations > Create > Start with the basics > Choose the scope > Configure Settings > Allow the use of connected experiences in Office that analyze content". Keep its current docs link; the cited Cloud Policy overview already supplies the route. | Source: https://learn.microsoft.com/microsoft-365-apps/admin-center/overview-cloud-policy
 -->

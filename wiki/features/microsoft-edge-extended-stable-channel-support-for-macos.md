@@ -40,6 +40,12 @@ sources:
   - title: "Add a property list file to macOS devices using Microsoft Intune"
     url: "https://learn.microsoft.com/intune/device-configuration/templates/configure-preference-file-macos"
     kind: "learn"
+  - title: "Update macOSCustomAppConfiguration"
+    url: "https://learn.microsoft.com/graph/api/intune-deviceconfig-macoscustomappconfiguration-update?view=graph-rest-beta"
+    kind: "learn"
+  - title: "Apply features and settings on your devices using device profiles in Microsoft Intune"
+    url: "https://learn.microsoft.com/intune/device-configuration/overview"
+    kind: "learn"
 videos: []
 related: ["microsoft-edge-smarter-and-faster-update-application","microsoft-edge-security-update-alerts-in-the-edge-management-service","microsoft-edge-cross-platform-policies-in-the-edge-management-service"]
 controls:
@@ -47,24 +53,24 @@ controls:
     scope: "other"
     ui:
       surface: "Microsoft Intune admin center"
-      path: "Devices > Manage devices > Configuration > Create > New policy > macOS > Templates > Preference file > Configuration settings > Property list file"
+      path: "Devices > Manage devices > Configuration > Create > New policy > macOS > Templates > Preference file > Create > Basics > Configuration settings > Property list file"
       docs: "https://learn.microsoft.com/intune/device-configuration/templates/configure-preference-file-macos"
     api:
-      kind: "other"
-      call: "EdgeUpdater policy TargetChannel (Target Channel overrides), enabled and set to Extended Stable"
-      docs: "https://learn.microsoft.com/deployedge/microsoft-edge-edgeupdater-policies-mac"
-    note: "Preference domain com.microsoft.EdgeUpdater. Not configured means the stable channel. Extended Stable is listed from EdgeUpdater 155.0.4271.0 and later."
+      kind: "graph"
+      call: "PATCH /beta/deviceManagement/deviceConfigurations/{deviceConfigurationId}"
+      docs: "https://learn.microsoft.com/graph/api/intune-deviceconfig-macoscustomappconfiguration-update?view=graph-rest-beta"
+    note: "TargetChannel, set to Extended Stable (listed from EdgeUpdater 155.0.4271.0; not configured means stable), goes in the request body's configurationXml; bundleId com.microsoft.EdgeUpdater. Beta Intune API."
   - governs: "Default update behaviour for EdgeUpdater on Macs"
     scope: "other"
     ui:
       surface: "Microsoft Intune admin center"
-      path: "Devices > Manage devices > Configuration > Create > New policy > macOS > Templates > Preference file > Configuration settings > Property list file"
+      path: "Devices > Manage devices > Configuration > Create > New policy > macOS > Templates > Preference file > Create > Basics > Configuration settings > Property list file"
       docs: "https://learn.microsoft.com/intune/device-configuration/templates/configure-preference-file-macos"
     api:
-      kind: "other"
-      call: "EdgeUpdater policy UpdateDefault (Update policy override default) set to 0, 1, 2 or 3"
-      docs: "https://learn.microsoft.com/deployedge/microsoft-edge-edgeupdater-policies-mac"
-    note: "0 Always allow updates, 1 Automatic silent updates only, 2 Manual updates only, 3 Updates disabled. Preference domain com.microsoft.EdgeUpdater. Individual channels can override this default through the Update policy override policy."
+      kind: "graph"
+      call: "PATCH /beta/deviceManagement/deviceConfigurations/{deviceConfigurationId}"
+      docs: "https://learn.microsoft.com/graph/api/intune-deviceconfig-macoscustomappconfiguration-update?view=graph-rest-beta"
+    note: "UpdateDefault: 0 Always allow updates, 1 Automatic silent updates only, 2 Manual updates only, 3 Updates disabled; channels can override it. Set in configurationXml; bundleId com.microsoft.EdgeUpdater. Beta API."
 confidence: "medium"
 created: "2026-12-05"
 updated: "2026-12-05"
@@ -78,19 +84,23 @@ changes:
     note: "Corrected: removed Windows-only no-downgrade and version-wait statements from the macOS text, noted that the per-channel Update policy override can override UpdateDefault, and narrowed the risk bullets to what Learn states."
   - date: "2026-12-05"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 0 of 43 statements contradicted, 2 unconfirmed; taken offline until corrected"
-version: 2
+  - date: "2026-12-05"
+    note: "Corrected: the API side of both controls is now the Microsoft Graph beta PATCH that updates the macOS preference file profile, and the Intune path now includes the Create and Basics steps."
+  - date: "2026-12-05"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 48 statements confirmed"
+version: 3
 verification:
-  status: "held"
+  status: "verified"
   date: "2026-12-05"
-  version: 2
+  version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 43
-  confirmed: 41
-  unconfirmed: 2
+  claims: 48
+  confirmed: 48
+  unconfirmed: 0
   contradicted: 0
-  attempts: 2
-  hash: "b5bdda599e78c25ffed9913992b59479"
+  attempts: 0
+  hash: "13efc8d2dedb0cd8ab43d817019aa3d6"
 ---
 
 ## What's changing
@@ -160,14 +170,16 @@ If nobody acts, Macs stay on Stable: the TargetChannel policy, when not configur
 <table class="controls">
 <thead><tr><th>Control</th><th>Admin UI</th><th>API and automation</th></tr></thead>
 <tbody>
-<tr><td data-label="Control"><strong>Which Edge update channel Macs follow, including Extended Stable</strong><br><small class="controls__note">Preference domain com.microsoft.EdgeUpdater. Not configured means the stable channel. Extended Stable is listed from EdgeUpdater 155.0.4271.0 and later.</small></td><td data-label="Admin UI"><strong>Microsoft Intune admin center</strong><br>Devices › Manage devices › Configuration › Create › New policy › macOS › Templates › Preference file › Configuration settings › Property list file <a href="https://learn.microsoft.com/intune/device-configuration/templates/configure-preference-file-macos" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>API</strong><br><code>EdgeUpdater policy TargetChannel (Target Channel overrides), enabled and set to Extended Stable</code> <a href="https://learn.microsoft.com/deployedge/microsoft-edge-edgeupdater-policies-mac" rel="noopener" class="controls__docs">Learn</a></td></tr>
-<tr><td data-label="Control"><strong>Default update behaviour for EdgeUpdater on Macs</strong><br><small class="controls__note">0 Always allow updates, 1 Automatic silent updates only, 2 Manual updates only, 3 Updates disabled. Preference domain com.microsoft.EdgeUpdater. Individual channels can override this default through the Update policy override policy.</small></td><td data-label="Admin UI"><strong>Microsoft Intune admin center</strong><br>Devices › Manage devices › Configuration › Create › New policy › macOS › Templates › Preference file › Configuration settings › Property list file <a href="https://learn.microsoft.com/intune/device-configuration/templates/configure-preference-file-macos" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>API</strong><br><code>EdgeUpdater policy UpdateDefault (Update policy override default) set to 0, 1, 2 or 3</code> <a href="https://learn.microsoft.com/deployedge/microsoft-edge-edgeupdater-policies-mac" rel="noopener" class="controls__docs">Learn</a></td></tr>
+<tr><td data-label="Control"><strong>Which Edge update channel Macs follow, including Extended Stable</strong><br><small class="controls__note">TargetChannel, set to Extended Stable (listed from EdgeUpdater 155.0.4271.0; not configured means stable), goes in the request body's configurationXml; bundleId com.microsoft.EdgeUpdater. Beta Intune API.</small></td><td data-label="Admin UI"><strong>Microsoft Intune admin center</strong><br>Devices › Manage devices › Configuration › Create › New policy › macOS › Templates › Preference file › Create › Basics › Configuration settings › Property list file <a href="https://learn.microsoft.com/intune/device-configuration/templates/configure-preference-file-macos" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>Microsoft Graph</strong><br><code>PATCH /beta/deviceManagement/deviceConfigurations/{deviceConfigurationId}</code> <a href="https://learn.microsoft.com/graph/api/intune-deviceconfig-macoscustomappconfiguration-update?view=graph-rest-beta" rel="noopener" class="controls__docs">Learn</a></td></tr>
+<tr><td data-label="Control"><strong>Default update behaviour for EdgeUpdater on Macs</strong><br><small class="controls__note">UpdateDefault: 0 Always allow updates, 1 Automatic silent updates only, 2 Manual updates only, 3 Updates disabled; channels can override it. Set in configurationXml; bundleId com.microsoft.EdgeUpdater. Beta API.</small></td><td data-label="Admin UI"><strong>Microsoft Intune admin center</strong><br>Devices › Manage devices › Configuration › Create › New policy › macOS › Templates › Preference file › Create › Basics › Configuration settings › Property list file <a href="https://learn.microsoft.com/intune/device-configuration/templates/configure-preference-file-macos" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>Microsoft Graph</strong><br><code>PATCH /beta/deviceManagement/deviceConfigurations/{deviceConfigurationId}</code> <a href="https://learn.microsoft.com/graph/api/intune-deviceconfig-macoscustomappconfiguration-update?view=graph-rest-beta" rel="noopener" class="controls__docs">Learn</a></td></tr>
 </tbody>
 </table>
 
 Both rows are delivered the same way: a property list in the **com.microsoft.EdgeUpdater** preference domain. Edge browser policies are deployed in a different preference domain, **com.microsoft.Edge**, so check that the update policies go into the EdgeUpdater profile.
 
 TargetChannel picks the channel; UpdateDefault sets the default for whether and how EdgeUpdater applies the updates it finds. Individual channels can override this default through the Update policy override policy. Jamf customers upload the same plist as a Custom Settings payload.
+
+The API side of both rows updates an existing macOS preference file profile, which Microsoft Graph holds as the macOSCustomAppConfiguration entity: the request body's configurationXml contains the policy XML and bundleId targets com.microsoft.EdgeUpdater. This is a beta Intune API, which Microsoft supports but says is subject to more frequent change, and the Microsoft Graph API for Intune requires an active Intune license for the tenant.
 
 ## Open questions
 
@@ -180,14 +192,4 @@ TargetChannel picks the channel; UpdateDefault sets the default for whether and 
 risk: Low. Extended Stable is opt-in, and Microsoft states it still receives security updates and critical fixes as needed between its eight-week feature releases.
 cost: Low. The cost shown by Microsoft's pages is admin time to deploy the policy and test each release; Microsoft Learn names no licence or charge for Extended Stable.
 impact: Low. Only Macs whose administrators set the policy change channel; users on those Macs get new Edge features less often.
--->
-
-<!-- verifier-findings (2026-12-05, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, blocker] controls[0].api / command: 'EdgeUpdater policy TargetChannel (Target Channel overrides), enabled and set to Extended Stable' is an automation call that sets the channel. | Found: Searched: EdgeUpdater macOS TargetChannel UpdateDefault defaults write plist updatePolicies command Extended Stable; Microsoft Graph Intune macOS custom configuration preference file. Read EdgeUpdater reference and configuration example; neither documents this text as an executable call. | Fix: Replace the policy description with kind 'graph', call 'PATCH /beta/deviceManagement/deviceConfigurations/{deviceConfigurationId}', and docs 'https://learn.microsoft.com/graph/api/intune-deviceconfig-macoscustomappconfiguration-update?view=graph-rest-beta'. Keep TargetChannel and its documented Extended Stable choice in the note. Add: 'Updates an existing assigned macOS preference-file profile; the request body's configurationXml contains the policy XML and bundleId targets com.microsoft.EdgeUpdater. This is a beta Intune API and requires an active Intune licence.' The profile-to-entity mapping is documented at https://learn.microsoft.com/intune/device-configuration/overview#handle-custom-and-imported-device-profile-settings. Do not invent the TargetChannel plist encoding.
-- [unsupported, blocker] controls[1].api / command: 'EdgeUpdater policy UpdateDefault (Update policy override default) set to 0, 1, 2 or 3' is an automation call that configures update behaviour. | Found: Searched: EdgeUpdater macOS TargetChannel UpdateDefault defaults write plist updatePolicies command Extended Stable; Microsoft Graph Intune macOS custom configuration preference file. Read EdgeUpdater reference and configuration example; neither documents this text as an executable call. | Fix: Replace the policy description with kind 'graph', call 'PATCH /beta/deviceManagement/deviceConfigurations/{deviceConfigurationId}', and docs 'https://learn.microsoft.com/graph/api/intune-deviceconfig-macoscustomappconfiguration-update?view=graph-rest-beta'. Retain the UpdateDefault values and per-channel override qualification in the note. Add: 'Updates an existing assigned macOS preference-file profile; the request body's configurationXml contains the policy XML and bundleId targets com.microsoft.EdgeUpdater. This is a beta Intune API and requires an active Intune licence.' The UpdateDefault XML nesting is updatePolicies > global > UpdateDefault, as shown at https://learn.microsoft.com/deployedge/edge-learnmore-edgeupdater-for-macos#update-configuration-example. The profile-to-entity mapping is at https://learn.microsoft.com/intune/device-configuration/overview#handle-custom-and-imported-device-profile-settings.
-These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[0].ui / admin-path: The printed Intune route reaches the Property list file control for deploying the channel policy. | Found: Select Devices > Manage devices > Configuration > Create > New policy. ... Profile type: Select Templates > Preference file. ... Select Create. ... In Basics ... In Configuration settings ... Property list file | Fix: Use 'Devices > Manage devices > Configuration > Create > New policy > macOS > Templates > Preference file > Create > Basics > Configuration settings > Property list file'. The omitted Create and Basics steps are documented at https://learn.microsoft.com/intune/device-configuration/templates/configure-preference-file-macos; names entered and Next buttons may remain omitted. | Source: https://learn.microsoft.com/intune/device-configuration/templates/configure-preference-file-macos
-- [supported, minor] controls[1].ui / admin-path: The printed Intune route reaches the Property list file control for deploying the default update policy. | Found: Select Devices > Manage devices > Configuration > Create > New policy. ... Profile type: Select Templates > Preference file. ... Select Create. ... In Basics ... In Configuration settings ... Property list file | Fix: Use 'Devices > Manage devices > Configuration > Create > New policy > macOS > Templates > Preference file > Create > Basics > Configuration settings > Property list file'. The omitted Create and Basics steps are documented at https://learn.microsoft.com/intune/device-configuration/templates/configure-preference-file-macos; names entered and Next buttons may remain omitted. | Source: https://learn.microsoft.com/intune/device-configuration/templates/configure-preference-file-macos
 -->

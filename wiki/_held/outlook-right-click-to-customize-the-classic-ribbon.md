@@ -63,18 +63,20 @@ changes:
     note: "New briefing: right-click ribbon customisation for the Home and View tabs, rolling out per MC1485120, with no documented admin control."
   - date: "2026-11-28"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 30 statements not yet confirmed"
+  - date: "2026-12-05"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 39 statements contradicted, 1 unconfirmed; taken offline until corrected"
 version: 1
 verification:
-  status: "verified-with-gaps"
-  date: "2026-11-28"
+  status: "held"
+  date: "2026-12-05"
   version: 1
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 30
-  confirmed: 29
+  claims: 39
+  confirmed: 37
   unconfirmed: 1
-  contradicted: 0
-  attempts: 0
+  contradicted: 1
+  attempts: 1
   hash: "90b78139df64cd106b7e5417b825efbc"
 ---
 
@@ -164,8 +166,9 @@ cost: Low. It comes with the Outlook clients users already have; the only cost t
 impact: Low. The ribbon only changes for users who choose to customise it; the helpdesk notices when someone hides a command and cannot find it again.
 -->
 
-<!-- verifier-findings (2026-11-28, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-05, held; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, major] Risk assessment: Autonomy & actions / behaviour: The feature takes no action on mail. | Found: Searched: '"new Outlook" "ribbon" "customization" "mail" data access'. Read the roadmap, MC1485120 and new Outlook release notes; search results describe VSTO ribbon actions, not this feature. No text explicitly states this no-action guarantee. | Fix: Replace 'No change: the feature rearranges commands and takes no action on mail.' with 'The roadmap item and MC1485120 describe choosing and rearranging the commands and groups displayed on the Home and View tabs.'
+- [contradicted, blocker] What's changing / absence: Microsoft Learn does not describe this feature yet. | Found: ## December 4, 2026 - Outlook now shows a status bar when classic Outlook styling is enabled. - You can now customize the ribbon. | Fix: Replace 'Microsoft Learn does not describe this feature yet, so what follows about its behaviour is the roadmap's and the notice's description.' with 'Microsoft Learn's 4 December 2026 release notes say, "You can now customize the ribbon." The detailed behaviour below follows the roadmap and MC1485120.' | Source: https://learn.microsoft.com/officeupdates/release-notes-outlook-new
+- [unsupported, major] Risk assessment: Autonomy & actions / behaviour: The feature takes no action on mail. | Found: Searched: 'new Outlook ribbon customize mail actions data access reset add-ins sync'; read roadmap, MC1485120 and new Outlook release notes. The sources describe display customisation, but none explicitly guarantees that it takes no action on mail; results about VSTO/add-ins do not establish that. | Fix: Replace 'No change: the feature rearranges commands and takes no action on mail.' with 'The roadmap item and MC1485120 describe choosing and rearranging the commands and groups displayed on the Home and View tabs.'
 -->

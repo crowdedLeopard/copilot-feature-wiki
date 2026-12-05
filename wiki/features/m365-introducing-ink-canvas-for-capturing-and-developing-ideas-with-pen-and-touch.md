@@ -55,7 +55,7 @@ sources:
   - title: "Inventory of Ink Canvas canvases and the containers that hold them (PowerShell)"
     url: "https://learn.microsoft.com/powershell/module/inkcanvasadmin/get-inkcanvas"
     kind: "learn"
-  - title: "Permanent deletion of a user's canvases for an erasure request (PowerShell)"
+  - title: "Deletion of a user's canvases for an erasure request (PowerShell)"
     url: "https://learn.microsoft.com/powershell/module/inkcanvasadmin/remove-inkcanvas"
     kind: "learn"
   - title: "Export of a user's canvases as HTML for an access request (PowerShell)"
@@ -83,14 +83,17 @@ controls:
       call: "Get-InkCanvas -All"
       docs: "https://learn.microsoft.com/powershell/module/inkcanvasadmin/get-inkcanvas"
     note: "The admin center page lists the tenant's active SharePoint Embedded containers (filter by Application name; SharePoint Embedded Administrator role). The cmdlet lists canvases; Global Administrator or SharePoint Administrator."
-  - governs: "Permanent deletion of a user's canvases for an erasure request"
+  - governs: "Deletion of a user's canvases for an erasure request"
     scope: "user"
-    ui: null
+    ui:
+      surface: "Ink Canvas (user)"
+      path: "App gallery > canvas > Delete canvas"
+      docs: "https://learn.microsoft.com/compliance/regulatory/gdpr-dsr-office365"
     api:
       kind: "powershell"
       call: "Remove-InkCanvas -UserId <user object GUID> -All"
       docs: "https://learn.microsoft.com/powershell/module/inkcanvasadmin/remove-inkcanvas"
-    note: "Deletion cannot be undone; -DryRun previews it. -CanvasId deletes one canvas. The SharePoint admin center deletes whole containers, not single canvases."
+    note: "Remove-InkCanvas deletion cannot be undone; -DryRun previews it. -CanvasId deletes one canvas. The UI deletes a canvas; Microsoft does not state here that UI deletion is permanently irreversible."
   - governs: "Export of a user's canvases as HTML for an access request"
     scope: "user"
     ui:
@@ -127,19 +130,23 @@ changes:
     note: "Corrected: cites Microsoft's data subject request guide for Ink Canvas's in-app export and deletion tools, adds the user-side Export canvas path to the export row, narrows the licensing gap and drops the app-registration checklist step."
   - date: "2026-12-05"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 74 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 3
+  - date: "2026-12-05"
+    note: "Corrected: the erasure row now gives Ink Canvas's in-app Delete canvas button as the user-side control, from Microsoft's data subject request guide, and limits 'cannot be undone' to Remove-InkCanvas."
+  - date: "2026-12-05"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 78 statements not yet confirmed"
+version: 4
 verification:
-  status: "held"
+  status: "verified-with-gaps"
   date: "2026-12-05"
-  version: 3
+  version: 4
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 74
-  confirmed: 73
+  claims: 78
+  confirmed: 78
   unconfirmed: 0
-  contradicted: 1
-  attempts: 3
-  hash: "d509198b71900327263e0502e852ce37"
+  contradicted: 0
+  attempts: 0
+  hash: "16f7d39baf552fc42afe2499b7b16619"
 ---
 
 ## What's changing
@@ -216,7 +223,7 @@ Microsoft has not stated what happens on arrival: whether Ink Canvas appears for
 <tbody>
 <tr><td data-label="Control"><strong>Whether Ink Canvas is available in the tenant or to chosen users</strong><br><small>Tenant</small><br><small class="controls__note">Microsoft Learn documents no availability setting for Ink Canvas at the time of writing (December 2026).</small></td><td data-label="Admin UI"><em class="controls__gap">Not yet documented</em></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
 <tr><td data-label="Control"><strong>Inventory of Ink Canvas canvases and the containers that hold them</strong><br><small>Tenant</small><br><small class="controls__note">The admin center page lists the tenant's active SharePoint Embedded containers (filter by Application name; SharePoint Embedded Administrator role). The cmdlet lists canvases; Global Administrator or SharePoint Administrator.</small></td><td data-label="Admin UI"><strong>SharePoint admin center</strong><br>SharePoint Embedded › Active containers <a href="https://learn.microsoft.com/sharepoint/dev/embedded/admin/manage-containers-sharepoint-admin-center" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Get-InkCanvas -All</code> <a href="https://learn.microsoft.com/powershell/module/inkcanvasadmin/get-inkcanvas" rel="noopener" class="controls__docs">Learn</a></td></tr>
-<tr><td data-label="Control"><strong>Permanent deletion of a user's canvases for an erasure request</strong><br><small>User</small><br><small class="controls__note">Deletion cannot be undone; -DryRun previews it. -CanvasId deletes one canvas. The SharePoint admin center deletes whole containers, not single canvases.</small></td><td data-label="Admin UI"><em class="controls__gap">Not yet documented</em></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Remove-InkCanvas -UserId &lt;user object GUID&gt; -All</code> <a href="https://learn.microsoft.com/powershell/module/inkcanvasadmin/remove-inkcanvas" rel="noopener" class="controls__docs">Learn</a></td></tr>
+<tr><td data-label="Control"><strong>Deletion of a user's canvases for an erasure request</strong><br><small>User</small><br><small class="controls__note">Remove-InkCanvas deletion cannot be undone; -DryRun previews it. -CanvasId deletes one canvas. The UI deletes a canvas; Microsoft does not state here that UI deletion is permanently irreversible.</small></td><td data-label="Admin UI"><strong>Ink Canvas (user)</strong><br>App gallery › canvas › Delete canvas <a href="https://learn.microsoft.com/compliance/regulatory/gdpr-dsr-office365" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Remove-InkCanvas -UserId &lt;user object GUID&gt; -All</code> <a href="https://learn.microsoft.com/powershell/module/inkcanvasadmin/remove-inkcanvas" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Export of a user's canvases as HTML for an access request</strong><br><small>User</small><br><small class="controls__note">-All with -OutputPath exports every user's canvases; -CheckpointPath lets a bulk export resume. The UI is user-side and exports a canvas; the PowerShell call exports the specified user's canvases.</small></td><td data-label="Admin UI"><strong>Ink Canvas (user)</strong><br>App gallery › Export canvas <a href="https://learn.microsoft.com/compliance/regulatory/gdpr-dsr-office365" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Export-InkCanvas -UserId &lt;user object GUID&gt; -OutputPath &lt;directory&gt;</code> <a href="https://learn.microsoft.com/powershell/module/inkcanvasadmin/export-inkcanvas" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Reassignment of a leaver's canvases to another user</strong><br><small>User</small><br><small class="controls__note">Copies each canvas to the target's container, then deletes it from the source. The target must have opened Ink Canvas once. Set-InkCanvasOwner moves a single canvas.</small></td><td data-label="Admin UI"><em class="controls__gap">Not yet documented</em></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Invoke-TransferAllInkCanvases -FromUserId &lt;source user object GUID&gt; -ToUserId &lt;target user object GUID&gt;</code> <a href="https://learn.microsoft.com/powershell/module/inkcanvasadmin/invoke-transferallinkcanvases" rel="noopener" class="controls__docs">Learn</a></td></tr>
 </tbody>
@@ -243,10 +250,8 @@ cost: Variable. SharePoint Embedded publishes storage, archived storage, API tra
 impact: Medium. The roadmap targets desktop and web, and the people who notice are those who take notes with a pen or touch screen; Microsoft has not stated whether it appears for them by default.
 -->
 
-<!-- verifier-findings (2026-12-05, held; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-05, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] controls[2].ui; Governance controls: deletion row / absence: No UI control for deleting a user's canvases for an erasure request is documented. | Found: The user can use the lasso or select tool to select a specific region to delete in the app. The user can also delete the entire canvas using the Delete canvas button. | Fix: Change controls[2].governs to 'Deletion of a user's canvases for an erasure request'. Replace controls[2].ui with surface 'Ink Canvas (user)', path 'App gallery > canvas > Delete canvas', docs 'https://learn.microsoft.com/compliance/regulatory/gdpr-dsr-office365'. Replace 'Deletion cannot be undone' in the note with 'Remove-InkCanvas deletion cannot be undone'. Append: 'The UI deletes a canvas; Microsoft does not state here that UI deletion is permanently irreversible.' | Source: https://learn.microsoft.com/compliance/regulatory/gdpr-dsr-office365
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[4].note; What's changing / behaviour: Set-InkCanvasOwner moves a single canvas rather than merely adding an owner. | Found: Transfers ownership of a single Ink Canvas canvas from a source user to a target user. The canvas is copied to the target user's SharePoint Embedded container and then deleted from the source user's container. | Fix: Keep the transfer description, but append: 'The data subject request guide describes Set-InkCanvasOwner as adding an owner, whereas its cmdlet reference describes copying the canvas to the target and deleting it from the source.' Both pages are already cited: https://learn.microsoft.com/compliance/regulatory/gdpr-dsr-office365 and https://learn.microsoft.com/powershell/module/inkcanvasadmin/set-inkcanvasowner. | Source: https://learn.microsoft.com/powershell/module/inkcanvasadmin/set-inkcanvasowner
+- [supported, minor] What's changing; controls[4].note / behaviour: Set-InkCanvasOwner transfers a single canvas by copying it to the target container. | Found: Transfers ownership of a single Ink Canvas canvas from a source user to a target user. The canvas is copied to the target user's SharePoint Embedded container and then deleted from the source user's container. | Fix: After the transfer description, add: 'The data subject request guide describes adding an owner with Set-InkCanvasOwner, whereas the cmdlet reference describes copying the canvas and deleting the source.' Both pages are already cited: https://learn.microsoft.com/compliance/regulatory/gdpr-dsr-office365 and https://learn.microsoft.com/powershell/module/inkcanvasadmin/set-inkcanvasowner. | Source: https://learn.microsoft.com/powershell/module/inkcanvasadmin/set-inkcanvasowner
 -->

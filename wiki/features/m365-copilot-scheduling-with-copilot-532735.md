@@ -17,13 +17,16 @@ impact: "medium"
 defaultState: "on"
 action: "act-now"
 licensing:
-  model: "add-on"
-  notes: "The roadmap item makes scheduling available to users with a Microsoft 365 Copilot licence. Microsoft's service description says Microsoft 365 Copilot is an add-on plan with specific licensing prerequisites. No separate charge for scheduling is published."
+  model: "mixed"
+  notes: "The roadmap item makes scheduling available to users with a Microsoft 365 Copilot licence. Microsoft's service description says Microsoft 365 Copilot is an add-on plan; its licensing guidance says Microsoft Copilot is available with Microsoft 365 E7 or as an add-on. No separate charge for scheduling is published."
 audiences: ["m365-admin","service-owner","change-adoption"]
 tags: ["m365-copilot","copilot-chat","outlook","exchange","licensing","microsoft-places","admin-controls"]
 sources:
   - title: "Microsoft 365 Roadmap item 532735"
     url: "https://www.microsoft.com/microsoft-365/roadmap?id=532735"
+    kind: "roadmap"
+  - title: "Microsoft 365 Roadmap item 573220"
+    url: "https://www.microsoft.com/microsoft-365/roadmap?id=573220"
     kind: "roadmap"
   - title: "Configure Automatic Room Rebooking with Copilot"
     url: "https://learn.microsoft.com/microsoft-365-apps/outlook/calendaring/configure-copilot-room-rebook"
@@ -34,16 +37,25 @@ sources:
   - title: "Microsoft Copilot (service description)"
     url: "https://learn.microsoft.com/office365/servicedescriptions/office-365-platform-service-description/microsoft-365-copilot"
     kind: "learn"
+  - title: "What you need to use Microsoft Copilot"
+    url: "https://learn.microsoft.com/copilot/plan/copilot-license-options"
+    kind: "learn"
+  - title: "Microsoft Copilot overview"
+    url: "https://learn.microsoft.com/copilot/plan/copilot-overview"
+    kind: "learn"
   - title: "Configure Microsoft Copilot settings in the Microsoft 365 admin center"
     url: "https://learn.microsoft.com/copilot/implement/configure-copilot-admin-center"
     kind: "learn"
   - title: "Manage resource mailboxes in Exchange Online"
     url: "https://learn.microsoft.com/exchange/recipients-in-exchange-online/manage-resource-mailboxes"
     kind: "learn"
-  - title: "Which users hold the Microsoft 365 Copilot licence that scheduling requires (Microsoft 365 admin center)"
+  - title: "Set-CalendarProcessing"
+    url: "https://learn.microsoft.com/powershell/module/exchangepowershell/set-calendarprocessing"
+    kind: "learn"
+  - title: "Which users hold a Microsoft 365 Copilot licence (Microsoft 365 admin center)"
     url: "https://learn.microsoft.com/microsoft-365/admin/manage/assign-licenses-to-users"
     kind: "learn"
-  - title: "Which users hold the Microsoft 365 Copilot licence that scheduling requires (PowerShell)"
+  - title: "Which users hold a Microsoft 365 Copilot licence (PowerShell)"
     url: "https://learn.microsoft.com/microsoft-365/enterprise/assign-licenses-to-user-accounts-with-microsoft-365-powershell"
     kind: "learn"
 videos: []
@@ -54,7 +66,7 @@ controls:
     ui: null
     api: null
     note: "Not listed among the Copilot actions settings in the Microsoft 365 admin center at the time of writing (November 2026)."
-  - governs: "Which users hold the Microsoft 365 Copilot licence that scheduling requires"
+  - governs: "Which users hold a Microsoft 365 Copilot licence"
     scope: "user"
     ui:
       surface: "Microsoft 365 admin center"
@@ -64,7 +76,7 @@ controls:
       kind: "powershell"
       call: "Set-MgUserLicense -UserId $userUPN -AddLicenses @{SkuId = \"<SkuId>\"} -RemoveLicenses @()"
       docs: "https://learn.microsoft.com/microsoft-365/enterprise/assign-licenses-to-user-accounts-with-microsoft-365-powershell"
-    note: "Governs all Microsoft 365 Copilot features for the user, not scheduling alone."
+    note: "Governs access to licensed Microsoft 365 Copilot capabilities, not scheduling alone."
   - governs: "Whether a room's booking requests go to delegates for approval instead of being accepted automatically"
     scope: "other"
     ui:
@@ -73,7 +85,7 @@ controls:
       docs: "https://learn.microsoft.com/exchange/recipients-in-exchange-online/manage-resource-mailboxes"
     api:
       kind: "powershell"
-      call: "Set-CalendarProcessing -Identity <room mailbox> -AllBookInPolicy $false -AllRequestInPolicy $true -ResourceDelegates <users or groups>"
+      call: "Set-CalendarProcessing -Identity <room mailbox> -AllBookInPolicy $false -AllRequestInPolicy $true -ResourceDelegates <users>"
       docs: "https://learn.microsoft.com/exchange/recipients-in-exchange-online/manage-resource-mailboxes"
     note: "Per room mailbox. Rooms that require approval are not considered as Copilot rebooking substitutes."
   - governs: "Organisation-wide switch for Copilot room rebooking of declined rooms"
@@ -83,7 +95,7 @@ controls:
     note: "Microsoft states admins can't enable or disable it at tenant or user level. Organisers can turn off Rebook declined rooms per meeting."
 confidence: "medium"
 created: "2026-11-29"
-updated: "2026-11-29"
+updated: "2026-12-05"
 roadmapModified: "2026-02-13T23:15:55"
 changes:
   - date: "2026-11-29"
@@ -94,19 +106,23 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 55 statements not yet confirmed"
   - date: "2026-12-05"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 64 statements contradicted, 1 unconfirmed; taken offline until corrected"
-version: 1
+  - date: "2026-12-05"
+    note: "Corrected the cost rationale and licensing model (Microsoft Copilot is also available with Microsoft 365 E7), the agenda check advice, the licence control's label and note, and the Set-CalendarProcessing delegate placeholder."
+  - date: "2026-12-05"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 64 statements confirmed"
+version: 2
 verification:
-  status: "held"
+  status: "verified"
   date: "2026-12-05"
-  version: 1
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
   claims: 64
-  confirmed: 62
-  unconfirmed: 1
-  contradicted: 1
-  attempts: 1
-  hash: "edb6a0002ed4818bbd64d69f0bc0b2a0"
+  confirmed: 64
+  unconfirmed: 0
+  contradicted: 0
+  attempts: 0
+  hash: "96b33ad713cbe9ba9a83dcc4e76e8352"
 ---
 
 ## What's changing
@@ -141,7 +157,7 @@ Rooms that are reserved for particular teams only by convention are the weak poi
 
 ## Cost and licensing
 
-The roadmap item makes scheduling available to users with a Microsoft 365 Copilot licence. The [Microsoft Copilot service description](https://learn.microsoft.com/office365/servicedescriptions/office-365-platform-service-description/microsoft-365-copilot) says Microsoft 365 Copilot "is an add-on plan with specific licensing prerequisites". The [room rebooking page](https://learn.microsoft.com/microsoft-365-apps/outlook/calendaring/configure-copilot-room-rebook) likewise requires the organiser to have a Microsoft 365 Copilot licence.
+The roadmap item makes scheduling available to users with a Microsoft 365 Copilot licence. The [Microsoft Copilot service description](https://learn.microsoft.com/office365/servicedescriptions/office-365-platform-service-description/microsoft-365-copilot) says Microsoft 365 Copilot "is an add-on plan with specific licensing prerequisites". The [room rebooking page](https://learn.microsoft.com/microsoft-365-apps/outlook/calendaring/configure-copilot-room-rebook) likewise requires the organiser to have a Microsoft 365 Copilot licence. Microsoft's [licensing guidance](https://learn.microsoft.com/copilot/plan/copilot-license-options) says Microsoft Copilot "is available with Microsoft 365 E7 or as an add-on for eligible commercial, US Government, and education Microsoft 365 subscription plans".
 
 No separate price or meter for scheduling is published, and the service description lists none. Indirect costs are admin time to review room booking policies and to brief organisers and room owners.
 
@@ -161,7 +177,7 @@ No separate price or meter for scheduling is published, and the service descript
 - Decide which rooms should accept requests automatically and which need a delegate, using the booking scenarios in the Exchange Online resource mailbox guidance.
 
 ### At rollout
-- Tell organisers that Copilot in chat can find times, book rooms, draft agendas and send invites, and ask them to check any agenda and attendee list Copilot drafts.
+- Tell organisers that Copilot in chat can find times, book rooms, draft agendas and send invites, and ask them to check the agenda and attendee list before sending an invite.
 - Tell organisers in Outlook on the web, new Outlook and the Teams Calendar that **Rebook declined rooms** is on by default and can be turned off per meeting from the event form, Places finder or Room Finder.
 - Brief facilities teams and room delegates that a declined room may be replaced automatically and that attendees then receive a meeting update.
 
@@ -177,8 +193,8 @@ No separate price or meter for scheduling is published, and the service descript
 <thead><tr><th>Control</th><th>Admin UI</th><th>API and automation</th></tr></thead>
 <tbody>
 <tr><td data-label="Control"><strong>Tenant or user switch for scheduling with Copilot on its own</strong><br><small>Tenant</small><br><small class="controls__note">Not listed among the Copilot actions settings in the Microsoft 365 admin center at the time of writing (November 2026).</small></td><td data-label="Admin UI"><em class="controls__gap">Not yet documented</em></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
-<tr><td data-label="Control"><strong>Which users hold the Microsoft 365 Copilot licence that scheduling requires</strong><br><small>User</small><br><small class="controls__note">Governs all Microsoft 365 Copilot features for the user, not scheduling alone.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Users › Active users › user › Licenses and Apps › Licenses <a href="https://learn.microsoft.com/microsoft-365/admin/manage/assign-licenses-to-users" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-MgUserLicense -UserId $userUPN -AddLicenses @{SkuId = &quot;&lt;SkuId&gt;&quot;} -RemoveLicenses @()</code> <a href="https://learn.microsoft.com/microsoft-365/enterprise/assign-licenses-to-user-accounts-with-microsoft-365-powershell" rel="noopener" class="controls__docs">Learn</a></td></tr>
-<tr><td data-label="Control"><strong>Whether a room's booking requests go to delegates for approval instead of being accepted automatically</strong><br><small class="controls__note">Per room mailbox. Rooms that require approval are not considered as Copilot rebooking substitutes.</small></td><td data-label="Admin UI"><strong>Exchange admin center</strong><br>Recipients › Resources › room mailbox › Booking › Booking delegate settings › Manage delegate settings › Select delegates who can accept or decline booking requests <a href="https://learn.microsoft.com/exchange/recipients-in-exchange-online/manage-resource-mailboxes" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-CalendarProcessing -Identity &lt;room mailbox&gt; -AllBookInPolicy $false -AllRequestInPolicy $true -ResourceDelegates &lt;users or groups&gt;</code> <a href="https://learn.microsoft.com/exchange/recipients-in-exchange-online/manage-resource-mailboxes" rel="noopener" class="controls__docs">Learn</a></td></tr>
+<tr><td data-label="Control"><strong>Which users hold a Microsoft 365 Copilot licence</strong><br><small>User</small><br><small class="controls__note">Governs access to licensed Microsoft 365 Copilot capabilities, not scheduling alone.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Users › Active users › user › Licenses and Apps › Licenses <a href="https://learn.microsoft.com/microsoft-365/admin/manage/assign-licenses-to-users" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-MgUserLicense -UserId $userUPN -AddLicenses @{SkuId = &quot;&lt;SkuId&gt;&quot;} -RemoveLicenses @()</code> <a href="https://learn.microsoft.com/microsoft-365/enterprise/assign-licenses-to-user-accounts-with-microsoft-365-powershell" rel="noopener" class="controls__docs">Learn</a></td></tr>
+<tr><td data-label="Control"><strong>Whether a room's booking requests go to delegates for approval instead of being accepted automatically</strong><br><small class="controls__note">Per room mailbox. Rooms that require approval are not considered as Copilot rebooking substitutes.</small></td><td data-label="Admin UI"><strong>Exchange admin center</strong><br>Recipients › Resources › room mailbox › Booking › Booking delegate settings › Manage delegate settings › Select delegates who can accept or decline booking requests <a href="https://learn.microsoft.com/exchange/recipients-in-exchange-online/manage-resource-mailboxes" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-CalendarProcessing -Identity &lt;room mailbox&gt; -AllBookInPolicy $false -AllRequestInPolicy $true -ResourceDelegates &lt;users&gt;</code> <a href="https://learn.microsoft.com/exchange/recipients-in-exchange-online/manage-resource-mailboxes" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Organisation-wide switch for Copilot room rebooking of declined rooms</strong><br><small>Tenant</small><br><small class="controls__note">Microsoft states admins can't enable or disable it at tenant or user level. Organisers can turn off Rebook declined rooms per meeting.</small></td><td data-label="Admin UI"><em class="controls__gap">Not yet documented</em></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
 </tbody>
 </table>
@@ -196,19 +212,6 @@ The [rebooking page](https://learn.microsoft.com/microsoft-365-apps/outlook/cale
 
 <!-- rationale
 risk: Medium. Copilot books rooms and sends invites from chat, and Microsoft documents no setting to exclude a room from Copilot room rebooking, so room booking policies are the control that matters.
-cost: Medium. The roadmap ties scheduling to the Microsoft 365 Copilot licence, which Microsoft describes as an add-on plan; reaching more users means buying that add-on. No separate meter is published.
+cost: Medium. The roadmap ties scheduling to the Microsoft 365 Copilot licence, which Microsoft describes as an add-on plan; extending access to users whose plans do not include Copilot can require buying the add-on. No separate meter is published.
 impact: Medium. Microsoft 365 Copilot licence holders get it, and their colleagues and room owners see the invites and bookings it produces.
--->
-
-<!-- verifier-findings (2026-12-05, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, major] Governance guidance: At rollout, first bullet / behaviour: This chat scheduling feature drafts an attendee list. | Found: Searched: "Copilot" "scheduling" "attendee list" "chat". Read roadmap, Outlook chat support, current and 2025 release-note excerpts. Attendee-list generation is described for scheduling from email, not established for this chat item. | Fix: Replace 'ask them to check any agenda and attendee list Copilot drafts' with 'ask them to check the agenda and attendee list before sending an invite'.
-- [contradicted, blocker] rationale: cost / cost: Reaching more users means buying the Microsoft 365 Copilot add-on. | Found: Microsoft Copilot is available with Microsoft 365 E7 or as an add-on for eligible commercial, US Government, and education Microsoft 365 subscription plans. | Fix: Replace 'reaching more users means buying that add-on' with 'Extending access to users whose plans do not include Copilot can require buying the add-on.' Cite https://learn.microsoft.com/copilot/plan/copilot-license-options. | Source: https://learn.microsoft.com/copilot/plan/copilot-license-options
-These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] licensing.notes; controls[1].governs; summary; Cost and licensing; Scope / licensing: The roadmap makes scheduling available to Microsoft 365 Copilot licence holders, labelled as the licence scheduling requires. | Found: generally available in Copilot chat across all endpoints for users with a Microsoft 365 Copilot license | Fix: Retain the roadmap-attributed audience, but change controls[1].governs and the rendered label to 'Which users hold a Microsoft 365 Copilot licence'. Add 'Microsoft also documents scheduling a meeting with your manager in Outlook Chat without the Copilot add-on licence.' Cite https://support.microsoft.com/Outlook/copilot-outlook/chat-with-copilot-in-outlook, which lists 'Schedule a meeting with my manager' under 'Copilot Chat in Outlook without an add-on license'.
-- [supported, minor] What's changing; Scope; front matter: changes / record: The corresponding government-cloud scheduling item is 573220. | Found: "id": 573220, "title": "Microsoft Copilot (Microsoft 365): Scheduling with Copilot" | Fix: Add https://www.microsoft.com/microsoft-365/roadmap?id=573220 to sources with title 'Microsoft 365 Roadmap item 573220' and kind 'roadmap'. Its record supports the cross-item facts; the linked wiki briefing is not evidence.
-- [supported, minor] front matter: licensing.model and notes; Cost and licensing / licensing: The service description describes Microsoft 365 Copilot as an add-on plan with specific licensing prerequisites. | Found: Microsoft 365 Copilot is an add-on plan with specific licensing prerequisites. | Fix: Retain the service-description attribution, but add 'The current licensing guidance also says Microsoft Copilot is available with Microsoft 365 E7 or as an add-on, and Microsoft 365 Copilot can be purchased without a qualifying Microsoft 365 subscription; available experiences depend on apps and services licences.' Cite https://learn.microsoft.com/copilot/plan/copilot-license-options. Set licensing.model to 'mixed' to reflect the included and add-on routes. | Source: https://learn.microsoft.com/office365/servicedescriptions/office-365-platform-service-description/microsoft-365-copilot
-- [supported, minor] controls[1].note; Why it matters; Governance controls / applicability: Copilot licence assignment governs suite-wide capabilities rather than scheduling alone. | Found: You **have** the Microsoft 365 Copilot add-on license with access to the full experience of Copilot in Word, Excel, PowerPoint, and OneNote. | Fix: Replace controls[1].note and the rendered note with 'Governs access to licensed Microsoft 365 Copilot capabilities, not scheduling alone.' Cite https://learn.microsoft.com/copilot/plan/copilot-overview. Avoid implying removal disables every Copilot capability: https://support.microsoft.com/Outlook/copilot-outlook/chat-with-copilot-in-outlook documents scheduling with a manager without the add-on. | Source: https://learn.microsoft.com/copilot/plan/copilot-overview#compare-microsoft-365-copilot-licenses
-- [supported, minor] controls[2].api; Governance controls table; Governance guidance / command: Set-CalendarProcessing with AllBookInPolicy false, AllRequestInPolicy true and ResourceDelegates users or groups configures delegate approval. | Found: **Delegate Approval**: Users can request meetings, but a delegate needs to approve the requests. ... *AllBookInPolicy*: False ... *AllRequestInPolicy*: True ... ResourceDelegates: {users or groups} | Fix: The cited management article supports the printed call, but https://learn.microsoft.com/powershell/module/exchangepowershell/set-calendarprocessing says ResourceDelegates specifies users. Replace the call in both copies with 'Set-CalendarProcessing -Identity <room mailbox> -AllBookInPolicy $false -AllRequestInPolicy $true -ResourceDelegates <users>' and cite the cmdlet reference alongside the management article. | Source: https://learn.microsoft.com/exchange/recipients-in-exchange-online/manage-resource-mailboxes
 -->

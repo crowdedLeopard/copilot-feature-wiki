@@ -1,0 +1,781 @@
+{
+  "slug": "microsoft-edge-ask-copilot-from-the-address-bar",
+  "roadmapId": 493287,
+  "title": "Microsoft Edge: Ask Copilot from the address bar",
+  "status": "held",
+  "date": "2026-12-05",
+  "version": 1,
+  "model": "gpt-6.1-sol",
+  "engine": "copilot",
+  "attempts": 1,
+  "standard": "8d9ea11d6387",
+  "writerStandard": "09a7e0bf2292",
+  "verifierVerdict": "hold",
+  "notes": [
+    "claim 44: fix was 1267 characters, cut to 1200"
+  ],
+  "hold": {
+    "reason": "failed",
+    "since": "2026-12-05",
+    "reasons": [
+      "2 blocking findings (claims 43, 44)"
+    ]
+  },
+  "counts": {
+    "claims": 57,
+    "confirmed": 54,
+    "unconfirmed": 1,
+    "contradicted": 2,
+    "blocker": 2,
+    "major": 0,
+    "minor": 4
+  },
+  "summary": "Hold: Microsoft documents preview automation for the web search policy, so the blanket statement that automation is not documented needs narrowing or replacing. The web search control also links to a generic policy-creation page rather than the page documenting that setting.",
+  "claims": [
+    {
+      "n": 1,
+      "where": "title; front matter: products",
+      "type": "record",
+      "claim": "The item is Microsoft Edge: Ask Copilot from the address bar, for Microsoft Copilot (Microsoft 365) and Microsoft Edge.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"title\": \"Microsoft Edge: Ask Copilot from the address bar\"; \"products\": [\"Microsoft Copilot (Microsoft 365)\", \"Microsoft Edge\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 2,
+      "where": "front matter: status; What's changing",
+      "type": "record",
+      "claim": "The roadmap item is Launched.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"status\": \"Launched\", \"statusKey\": \"launched\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 3,
+      "where": "front matter: targetDate; What's changing",
+      "type": "record",
+      "claim": "The roadmap target is January CY2026.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"targetDate\": \"January CY2026\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 4,
+      "where": "front matter: previewDate; What's changing",
+      "type": "record",
+      "claim": "The roadmap preview date is May CY2025.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"previewDate\": \"May CY2025\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 5,
+      "where": "front matter: releasePhase",
+      "type": "record",
+      "claim": "The roadmap lists General Availability and Preview release phases.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"releasePhase\": [\"General Availability\", \"Preview\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 6,
+      "where": "front matter: clouds; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap lists Worldwide (Standard Multi-Tenant).",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 7,
+      "where": "front matter: platforms; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap lists Web as the platform.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"platforms\": [\"Web\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 8,
+      "where": "summary; What's changing; Risk assessment: Data exposure; Governance guidance",
+      "type": "behaviour",
+      "claim": "A user can send their typed address-bar search query directly to Copilot for a synthesised answer instead of a standard search.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/release-notes",
+      "quote": "Microsoft Edge lets users send a search query from the address bar directly to Copilot to receive a synthesized, more targeted answer.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 9,
+      "where": "What's changing; Governance guidance: At rollout",
+      "type": "behaviour",
+      "claim": "Users type a question or topic and select Ask Copilot.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/release-notes",
+      "quote": "Type a question or topic in the Edge address bar and select Ask Copilot.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 10,
+      "where": "What's changing; Scope: Users",
+      "type": "record",
+      "claim": "The roadmap describes web-grounded answers and work-content answers for premium users.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "a synthesized, more targeted answer pulling from across the web (and their work content, for premium users).",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 11,
+      "where": "controls[0].governs; What's changing; rationale: risk",
+      "type": "applicability",
+      "claim": "CopilotAddressBarSuggestionsEnabled controls whether Copilot chat suggestions appear in the Edge address bar.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/copilotaddressbarsuggestionsenabled",
+      "quote": "This policy controls whether Copilot chat suggestions appear in the address bar of Microsoft Edge.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 12,
+      "where": "front matter: defaultState; What's changing; Why it matters; rationale: impact",
+      "type": "default",
+      "claim": "Copilot address-bar suggestions appear when the policy is enabled or not configured, supporting defaultState on.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/copilotaddressbarsuggestionsenabled",
+      "quote": "If you enable this policy or don't configure it, Copilot chat suggestions appear in the address bar.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 13,
+      "where": "What's changing; Governance guidance: Before rollout",
+      "type": "behaviour",
+      "claim": "Disabling CopilotAddressBarSuggestionsEnabled removes Copilot chat suggestions from the address bar.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/copilotaddressbarsuggestionsenabled",
+      "quote": "If you disable this policy, Copilot chat suggestions don't appear in the address bar.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 14,
+      "where": "controls[0].note; What's changing; Scope; Governance guidance",
+      "type": "availability",
+      "claim": "The address-bar suggestions policy supports Windows from Edge 149.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/copilotaddressbarsuggestionsenabled",
+      "quote": "Windows: ≥ 149",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 15,
+      "where": "controls[0].note; What's changing; Scope",
+      "type": "availability",
+      "claim": "The address-bar suggestions policy supports macOS from Edge 149.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/copilotaddressbarsuggestionsenabled",
+      "quote": "macOS: ≥ 149",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 16,
+      "where": "Scope: Platforms",
+      "type": "availability",
+      "claim": "The address-bar suggestions policy is not supported on Android.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/copilotaddressbarsuggestionsenabled",
+      "quote": "Android: Not supported",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 17,
+      "where": "Scope: Platforms",
+      "type": "availability",
+      "claim": "The address-bar suggestions policy is not supported on iOS.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/copilotaddressbarsuggestionsenabled",
+      "quote": "iOS: Not supported",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 18,
+      "where": "controls[0].note; Risk assessment: Security & identity; Governance controls; Open questions",
+      "type": "applicability",
+      "claim": "The address-bar suggestions policy does not apply to profiles signed in with a personal Microsoft account.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/copilotaddressbarsuggestionsenabled",
+      "quote": "Applies to a profile that is signed in with a Microsoft account: No",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 19,
+      "where": "Governance controls",
+      "type": "behaviour",
+      "claim": "CopilotAddressBarSuggestionsEnabled can be mandatory.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/copilotaddressbarsuggestionsenabled",
+      "quote": "Can be mandatory: Yes",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 20,
+      "where": "Governance controls",
+      "type": "behaviour",
+      "claim": "CopilotAddressBarSuggestionsEnabled cannot be recommended.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/copilotaddressbarsuggestionsenabled",
+      "quote": "Can be recommended: No",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 21,
+      "where": "Governance controls",
+      "type": "behaviour",
+      "claim": "CopilotAddressBarSuggestionsEnabled supports dynamic policy refresh.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/copilotaddressbarsuggestionsenabled",
+      "quote": "Dynamic Policy Refresh: Yes",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 22,
+      "where": "controls[0].scope; Governance controls",
+      "type": "applicability",
+      "claim": "CopilotAddressBarSuggestionsEnabled applies per profile.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/copilotaddressbarsuggestionsenabled",
+      "quote": "Per Profile: Yes",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 23,
+      "where": "controls[0].note; What's changing",
+      "type": "admin-path",
+      "claim": "The policy's Group Policy name is Enable Copilot address bar suggestions.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/copilotaddressbarsuggestionsenabled",
+      "quote": "GP name: Enable Copilot address bar suggestions",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 24,
+      "where": "Governance controls",
+      "type": "admin-path",
+      "claim": "The policy's mandatory Group Policy path is Administrative Templates/Microsoft Edge.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/copilotaddressbarsuggestionsenabled",
+      "quote": "GP path (Mandatory): Administrative Templates/Microsoft Edge",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 25,
+      "where": "Governance controls",
+      "type": "behaviour",
+      "claim": "The policy is in MSEdge.admx.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/copilotaddressbarsuggestionsenabled",
+      "quote": "GP ADMX file name: MSEdge.admx",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 26,
+      "where": "controls[0].api; Governance controls table",
+      "type": "command",
+      "claim": "Windows registry configuration uses the REG_DWORD value CopilotAddressBarSuggestionsEnabled under SOFTWARE\\Policies\\Microsoft\\Edge.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/copilotaddressbarsuggestionsenabled",
+      "quote": "Path (Mandatory): SOFTWARE\\Policies\\Microsoft\\Edge\nValue name: CopilotAddressBarSuggestionsEnabled\nValue type: REG_DWORD",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 27,
+      "where": "controls[0].ui; Governance controls table",
+      "type": "admin-path",
+      "claim": "The Intune route is Devices > Manage devices > Configuration > Create > New policy > Settings catalog > Add settings > Microsoft Edge.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/intune/device-configuration/settings-catalog/configure-edge",
+      "quote": "Select Devices > Manage devices > Configuration > Create > New policy.\nProfile type: Select Settings catalog.\nIn Configuration settings, select Add settings, and search for Edge:\nSelect the Microsoft Edge category.",
+      "severity": "minor",
+      "fix": "Use 'Devices > Manage devices > Configuration > Create > New policy > Settings catalog > Basics > Configuration settings > Add settings > Microsoft Edge'. Retain the note to search for Enable Copilot address bar suggestions; the route ends at the correct picker. The omitted wizard headings are on https://learn.microsoft.com/intune/device-configuration/settings-catalog/configure-edge."
+    },
+    {
+      "n": 28,
+      "where": "controls[0].note; Scope: Roles",
+      "type": "role",
+      "claim": "Configuring an Intune settings catalog policy requires at least the Policy and Profile Manager role.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/intune/device-configuration/settings-catalog/configure-edge",
+      "quote": "To configure the settings catalog policy, at a minimum, sign in to the Intune admin center with the Policy and Profile Manager role.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 29,
+      "where": "What's changing; Risk assessment: Change & support; Governance guidance",
+      "type": "behaviour",
+      "claim": "Before Edge 149, Copilot address-bar suggestions were tied to extension policy settings.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-relnote-archive-stable-channel",
+      "quote": "Copilot address bar suggestions were also tied to extension policy settings. Starting in Microsoft Edge version 149, admins can use the CopilotAddressBarSuggestionsEnabled policy to manage this behavior.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 30,
+      "where": "summary; Risk assessment: Change & support",
+      "type": "applicability",
+      "claim": "From Edge 149, administrators managing these suggestions must use the new policy rather than relying on extension blocking.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-relnote-archive-stable-channel",
+      "quote": "Extension and sidebar policies no longer affect the appearance or functionality of Copilot Chat. Copilot address bar suggestions were also tied to extension policy settings.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 31,
+      "where": "What's changing; Governance controls; Open questions",
+      "type": "absence",
+      "claim": "The CopilotAddressBarSuggestionsEnabled reference describes chat suggestions but does not name Ask Copilot itself.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'CopilotAddressBarSuggestionsEnabled' 'Ask Copilot' policy Intune. Opened the complete CopilotAddressBarSuggestionsEnabled reference and the Copilot release notes; the policy reference contains no Ask Copilot label.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 32,
+      "where": "front matter: licensing.model and notes; Cost and licensing; rationale: cost",
+      "type": "licensing",
+      "claim": "Copilot Chat (Basic) is included with eligible Microsoft 365 licences, supporting the included licensing model.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/plan/copilot-overview",
+      "quote": "Copilot Chat (Basic) is the standalone baseline experience included with eligible Microsoft 365 licenses.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 33,
+      "where": "front matter: licensing.notes; Cost and licensing",
+      "type": "licensing",
+      "claim": "Microsoft 365 Copilot (Premium), described as the full add-on licensed experience, supplies work-grounded answers.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/plan/copilot-overview",
+      "quote": "Microsoft 365 Copilot (Premium) is the full add-on licensed experience",
+      "severity": "minor",
+      "fix": "Replace the statement that work-content answers need an add-on with 'Work-content answers require the premium Copilot experience. Microsoft lists Microsoft Copilot as available with Microsoft 365 E7 or as an add-on, and also permits purchase without a qualifying Microsoft 365 subscription.' Cite https://learn.microsoft.com/copilot/plan/copilot-license-options, which gives those additional licensing routes, alongside the existing overview."
+    },
+    {
+      "n": 34,
+      "where": "front matter: licensing.notes; Why it matters; Cost and licensing; Scope",
+      "type": "behaviour",
+      "claim": "Copilot Chat (Basic) responses are grounded in public web data.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/plan/copilot-overview",
+      "quote": "Copilot Chat (Basic) and Microsoft 365 Copilot (Basic) responses are grounded in data from the public web.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 35,
+      "where": "Why it matters",
+      "type": "behaviour",
+      "claim": "Copilot Chat (Basic) cannot use organisational data via Microsoft Graph when interacting with Copilot Chat.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/plan/copilot-overview",
+      "quote": "Copilot Chat (Basic) and Microsoft 365 Copilot (Basic) can't use organizational data via Microsoft Graph when interacting with Copilot Chat.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 36,
+      "where": "Why it matters; Risk assessment: Data exposure",
+      "type": "behaviour",
+      "claim": "Microsoft 365 Copilot (Premium) can automatically draw on web and organisational data via Microsoft Graph.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/plan/copilot-overview",
+      "quote": "Microsoft 365 Copilot (Premium) uses both web and organizational data via Microsoft Graph and pulls information automatically.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 37,
+      "where": "Risk assessment: Data exposure",
+      "type": "behaviour",
+      "claim": "Microsoft 365 Copilot (Premium) can ground responses in organisational data through Work IQ.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/plan/copilot-overview",
+      "quote": "Grounding responses in organizational data (emails, files, meetings, calendars, teams, or organizational relationships) through Microsoft Graph, Work IQ, Copilot Search, and semantic indexing.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 38,
+      "where": "Why it matters; Risk assessment: Data exposure and Security & identity",
+      "type": "applicability",
+      "claim": "Copilot Chat is protected by Enterprise Data Protection when users sign in with Microsoft Entra accounts.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/plan/copilot-overview",
+      "quote": "Copilot Chat (Basic), Microsoft 365 Copilot (Basic), and Microsoft 365 Copilot (Premium) are protected by Enterprise Data Protection (EDP) when you sign in with Microsoft Entra accounts.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 39,
+      "where": "Why it matters; Risk assessment: Security & identity",
+      "type": "availability",
+      "claim": "The Copilot overview lists Copilot Chat in Edge as an entry point for personal Microsoft accounts.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/plan/copilot-overview",
+      "quote": "Entry points for users signed in with a personal account (MSA):\nMicrosoft Copilot app (web, desktop, mobile)\nCopilot Chat in Edge",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 40,
+      "where": "Risk assessment: Data exposure",
+      "type": "behaviour",
+      "claim": "When web search is allowed, Copilot can retrieve information from Bing.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/plan/microsoft-copilot-requirements",
+      "quote": "When web search is allowed and information from the web can improve a response, Copilot can retrieve information from the Bing search service.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 41,
+      "where": "controls[1].governs and note; Risk assessment; Governance controls; rationale: risk",
+      "type": "applicability",
+      "claim": "Allow web search in Copilot controls web search for users or user groups in both Microsoft Copilot and Microsoft Copilot Chat.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/plan/manage-public-web-access",
+      "quote": "This policy allows IT admins to either turn on or turn off web search for users or user groups across the tenant they manage\nThis policy applies to both Microsoft Copilot and Microsoft Copilot Chat.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 42,
+      "where": "controls[1].note; Governance guidance",
+      "type": "availability",
+      "claim": "The web search policy is available in Cloud Policy service for Microsoft 365.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/plan/manage-public-web-access",
+      "quote": "The primary way that IT admins can control access to web search is by using the Allow web search in Copilot policy, which is available only in Cloud Policy service for Microsoft 365.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 43,
+      "where": "controls[1].ui; Governance controls table",
+      "type": "admin-path",
+      "claim": "The linked Cloud Policy overview documents the control-specific route ending at Allow web search in Copilot.",
+      "status": "unsupported",
+      "source": null,
+      "quote": "Searched: 'Allow web search in Copilot' Cloud Policy Microsoft Graph API PowerShell automate. Opened overview-cloud-policy and manage-public-web-access. The overview gives Configure Settings and policy-name search, but never names Allow web search in Copilot.",
+      "severity": "blocker",
+      "fix": "Set controls[1].ui.docs to https://learn.microsoft.com/copilot/plan/manage-public-web-access#controls-available-to-manage-web-search, which documents the setting itself and links to the Cloud Policy overview. Keep the existing path and keep https://learn.microsoft.com/microsoft-365-apps/admin-center/overview-cloud-policy in sources for the route to Configure Settings."
+    },
+    {
+      "n": 44,
+      "where": "controls[1].api; Governance controls table",
+      "type": "absence",
+      "claim": "Microsoft has not documented API or automation for the Allow web search in Copilot control.",
+      "status": "contradicted",
+      "source": "https://learn.microsoft.com/graph/utcm-remediation-applyonce-resources",
+      "quote": "TCM drift remediation and applyOnce monitors change workload configuration on behalf of the signed-in administrator. These capabilities are available in preview through Microsoft Graph beta.\nmicrosoft.copilot.allowwebsearch | CopilotPolicySettings.ReadWrite | AI Administrator",
+      "severity": "blocker",
+      "fix": "Replace the blanket absence with the documented, qualified automation: controls[1].api.kind 'graph', call 'POST /beta/admin/configurationManagement/configurationMonitors', docs https://learn.microsoft.com/graph/api/configurationmanagement-post-configurationmonitors?view=graph-rest-beta. Set this row's scope to tenant and note: 'UI can target users or groups. Preview TCM automation is tenant-level only and fails if this setting is configured in any group-level policy. Request body mode is applyOnce; baseline.resources contains resourceType microsoft.copilot.allowwebsearch, resourceVersion 1 and properties.value: string 0 enables both experiences, 1 disables both, 2 disables Work mode only. AI Administrator is required for the signed-in user; the TCM service principal needs delegated CopilotPolicySettings.ReadWrite and the calling app needs delegated ConfigurationMonitoring.ReadWrite.All. Graph beta is not supported for production applications.' Cite https://learn.microsoft.com/graph/utcm-copilot-resources#allowwebsearch-resource-type and https://learn.microsoft.com/graph/utcm-remediation-applyonce-resources for the resource and tenant-level restriction. Preserve the existing Office…"
+    },
+    {
+      "n": 45,
+      "where": "controls[1].note; Scope: Roles",
+      "type": "role",
+      "claim": "Office Apps Administrator is the recommended role for Cloud Policy.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/admin-center/overview-cloud-policy",
+      "quote": "Office Apps Administrator (Recommended)",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 46,
+      "where": "Governance controls",
+      "type": "default",
+      "claim": "For the commercial scope here, web search is available when its policy is unconfigured unless the admin disables additional optional connected experiences.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/plan/manage-public-web-access",
+      "quote": "If the IT admin doesn't configure the Allow web search in Copilot policy, web search will be available to users in both Microsoft Copilot and Microsoft Copilot Chat, unless the IT admin has set the Allow the use of additional optional connected experiences in Office policy to Disabled.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 47,
+      "where": "Cost and licensing",
+      "type": "licensing",
+      "claim": "Some Copilot features are subject to fair use limits.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/plan/copilot-overview",
+      "quote": "Some features are subject to fair use limits.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 48,
+      "where": "Cost and licensing: Meter",
+      "type": "cost",
+      "claim": "The Copilot overview names usage-based billing for Cowork, Copilot Code and Autopilot.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/plan/copilot-overview",
+      "quote": "You must set up usage-based billing to use Copilot Cowork, Copilot Code (Frontier) and Autopilot (Frontier) capabilities.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 49,
+      "where": "Cost and licensing: Meter; rationale: cost",
+      "type": "absence",
+      "claim": "Microsoft documents no meter specific to asking Copilot from the address bar.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Ask Copilot' 'address bar' licensing Copilot Chat pricing consumption; 'Ask Copilot' 'address bar' licence billing meter Edge version rollout. Opened overview, requirements, license-options and release notes; results describe agent meters, not an address-bar meter.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 50,
+      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
+      "type": "absence",
+      "claim": "Microsoft publishes no licence specific to this address-bar option as of December 2026.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Ask Copilot' 'address bar' licensing Copilot Chat pricing consumption; 'Ask Copilot' 'address bar' licence billing meter Edge version rollout. Read Copilot overview, requirements, license-options and feature release notes; only product-level entitlements were documented.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 51,
+      "where": "Scope: Prerequisites; Open questions",
+      "type": "absence",
+      "claim": "Microsoft has not published the Edge version that first shipped the Ask Copilot address-bar option.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Ask Copilot' 'address bar' 'version' Microsoft Edge. Searched the fetched Edge Stable archive for address bar and the policy name; read the Copilot release-notes feature entry. Edge 149 documents the policy, not the option's first shipping version.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 52,
+      "where": "Governance guidance: After rollout; Open questions",
+      "type": "behaviour",
+      "claim": "The Copilot Chat usage report's Edge row describes sidebar use.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/admin/activity-reports/microsoft-copilot-usage",
+      "quote": "Edge | Microsoft Copilot Chat was used from the sidebar in the Microsoft Edge browser.\nThe report currently supports only users without a Microsoft Copilot license",
+      "severity": "minor",
+      "fix": "Qualify the report reference with 'This report currently covers only users without a Microsoft Copilot licence; its Edge row describes sidebar use and does not establish whether address-bar queries are counted.' The scope qualification is on https://learn.microsoft.com/microsoft-365/admin/activity-reports/microsoft-copilot-usage."
+    },
+    {
+      "n": 53,
+      "where": "Governance guidance: After rollout",
+      "type": "consistency",
+      "claim": "The checklist asks readers to compare the Copilot Chat usage report, but the controls table has no reporting row.",
+      "status": "contradicted",
+      "source": "page",
+      "quote": "Compare the Copilot Chat usage report's Edge figures before and after the option reached users\nControls rows: Whether Copilot chat suggestions appear in the Edge address bar; Whether Copilot may use web search for users or groups",
+      "severity": "minor",
+      "fix": "Remove the After rollout checklist bullet that asks readers to compare the usage report. Retain the existing Open questions item about whether the report counts address-bar queries; do not add a control row."
+    },
+    {
+      "n": 54,
+      "where": "Governance controls",
+      "type": "applicability",
+      "claim": "Microsoft365CopilotChatIconEnabled applies only to accessing Copilot in the sidepane, not the address bar.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-browser-policies/microsoft365copilotchaticonenabled",
+      "quote": "This policy only applies when users are accessing Copilot in the sidepane.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 55,
+      "where": "Risk assessment: Autonomy & actions",
+      "type": "absence",
+      "claim": "Microsoft's description of this feature describes answering a typed query, not actions taken on the user's behalf.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Ask Copilot' 'address bar' autonomous actions. Read the roadmap description and the complete feature entry in Copilot release notes; they describe selecting Ask Copilot for a response, not delegated actions. Search results about other agents are not this feature.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 56,
+      "where": "Governance guidance: At rollout",
+      "type": "behaviour",
+      "claim": "Microsoft advises signing in with a Microsoft Entra account before accessing Copilot Chat in Edge for work.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/plan/copilot-overview",
+      "quote": "To ensure your users access Copilot Chat for work and education, instruct them to sign in with their Microsoft Entra account before accessing Copilot via the Microsoft Copilot app, copilot.cloud.microsoft, Copilot Chat in Edge, or productivity apps.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 57,
+      "where": "front matter: roadmapModified",
+      "type": "record",
+      "claim": "The roadmap record was modified at 2026-02-13T23:15:55.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"modified\": \"2026-02-13T23:15:55\"",
+      "severity": null,
+      "fix": null
+    }
+  ],
+  "precheck": {
+    "at": "2026-12-05T20:12:02.937Z",
+    "summary": {
+      "links": 11,
+      "unreachable": 0,
+      "uiPaths": 2,
+      "uiPathsWithMissingWords": 1,
+      "apiCalls": 1,
+      "apiCallsNotOnPage": 0,
+      "roadmapDrift": 0
+    },
+    "linkChecks": [
+      {
+        "url": "https://www.microsoft.com/microsoft-365/roadmap?id=493287",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoft-365/copilot/release-notes",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/copilotaddressbarsuggestionsenabled",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/deployedge/microsoft-edge-relnote-archive-stable-channel",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/intune/device-configuration/settings-catalog/configure-edge",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/deployedge/microsoft-edge-browser-policies/microsoft365copilotchaticonenabled",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/copilot/plan/manage-public-web-access",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoft-365-apps/admin-center/overview-cloud-policy",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/copilot/plan/microsoft-copilot-requirements",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/copilot/plan/copilot-overview",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoft-365/admin/activity-reports/microsoft-copilot-usage",
+        "ok": true,
+        "status": 200
+      }
+    ],
+    "controlChecks": [
+      {
+        "index": 0,
+        "side": "ui",
+        "governs": "Whether Copilot chat suggestions appear in the Edge address bar",
+        "docs": "https://learn.microsoft.com/intune/device-configuration/settings-catalog/configure-edge",
+        "reachable": true,
+        "segments": [
+          "Devices",
+          "Manage devices",
+          "Configuration",
+          "Create",
+          "New policy",
+          "Settings catalog",
+          "Add settings",
+          "Microsoft Edge"
+        ],
+        "missing": []
+      },
+      {
+        "index": 0,
+        "side": "api",
+        "governs": "Whether Copilot chat suggestions appear in the Edge address bar",
+        "docs": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/copilotaddressbarsuggestionsenabled",
+        "reachable": true,
+        "token": "Registry value",
+        "found": true
+      },
+      {
+        "index": 1,
+        "side": "ui",
+        "governs": "Whether Copilot may use web search for users or groups",
+        "docs": "https://learn.microsoft.com/microsoft-365-apps/admin-center/overview-cloud-policy",
+        "reachable": true,
+        "segments": [
+          "Customization",
+          "Policy Management",
+          "Create",
+          "Choose the scope",
+          "Configure Settings",
+          "Allow web search in Copilot"
+        ],
+        "missing": [
+          "Allow web search in Copilot"
+        ]
+      }
+    ],
+    "roadmapDrift": []
+  },
+  "history": []
+}

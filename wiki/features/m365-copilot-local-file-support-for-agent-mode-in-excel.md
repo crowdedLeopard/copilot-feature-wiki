@@ -96,7 +96,7 @@ controls:
     note: "No setting specific to this feature is documented at the time of writing (November 2026)."
 confidence: "medium"
 created: "2026-11-22"
-updated: "2026-11-29"
+updated: "2026-12-05"
 roadmapModified: "2026-02-20T00:00:24"
 changes:
   - date: "2026-11-22"
@@ -119,19 +119,23 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 57 statements confirmed"
   - date: "2026-12-05"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 63 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 3
+  - date: "2026-12-05"
+    note: "Corrected the licensing requirement: Microsoft's requirements page says a Microsoft Copilot licence can be bought without a qualifying Microsoft 365 subscription, though users still need licences for the apps where they use Copilot."
+  - date: "2026-12-05"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 56 statements not yet confirmed"
+version: 4
 verification:
-  status: "held"
+  status: "verified-with-gaps"
   date: "2026-12-05"
-  version: 3
+  version: 4
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 63
-  confirmed: 62
+  claims: 56
+  confirmed: 56
   unconfirmed: 0
-  contradicted: 1
-  attempts: 1
-  hash: "c35e29c9f592f81114abfd8accc8dade"
+  contradicted: 0
+  attempts: 0
+  hash: "47c1215452aa2e1542c6640af68b5609"
 ---
 
 ## What's changing
@@ -167,7 +171,7 @@ The existing controls decide the outcome. The privacy control for connected expe
 
 ## Cost and licensing
 
-Microsoft's service description page states that Microsoft 365 Copilot is an add-on plan with specific licensing prerequisites. Microsoft's licence-options page also says Microsoft Copilot is included with Microsoft 365 E7. The requirements page says users need a Microsoft Copilot licence and a qualifying prerequisite licence. Microsoft also describes a Microsoft 365 Copilot (Basic) experience for users without the add-on licence, with Copilot capabilities inside apps such as Word or Excel, and says chat experiences in Word, Excel and PowerPoint vary with the user's licence and tenant configuration.
+Microsoft's service description page states that Microsoft 365 Copilot is an add-on plan with specific licensing prerequisites. Microsoft's licence-options page also says Microsoft Copilot is included with Microsoft 365 E7. The current requirements page says users need a Microsoft Copilot licence, which can be purchased without a qualifying Microsoft 365 subscription; users still need licences for the Microsoft 365 apps and services where they plan to use Copilot. Microsoft also describes a Microsoft 365 Copilot (Basic) experience for users without the add-on licence, with Copilot capabilities inside apps such as Word or Excel, and says chat experiences in Word, Excel and PowerPoint vary with the user's licence and tenant configuration.
 
 Microsoft's service description lists Edit with Copilot in Excel as a Microsoft 365 Copilot (Premium) feature requiring a Microsoft 365 Copilot licence; no local-file-specific licensing terms are published, and no rate or meter specific to this feature is published. The indirect costs are admin time to check licence assignment and policy, and user communication.
 
@@ -222,8 +226,8 @@ cost: Low. No separate licence, meter or price for this feature is published; Mi
 impact: Medium. Aimed at Excel users on Desktop and Mac who keep workbooks on their device and use Copilot; no admin setting is documented for it and admins are not asked to act.
 -->
 
-<!-- verifier-findings (2026-12-05, held; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-05, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] Cost and licensing / licensing: The requirements page says users need a Microsoft Copilot licence and a qualifying prerequisite licence. | Found: Users need a Microsoft Copilot license. You can purchase Microsoft Copilot without a qualifying Microsoft 365 subscription. Users need licenses for the Microsoft 365 apps and services where they plan to use Copilot. | Fix: Replace the requirements sentence with: "The current requirements page says users need a Microsoft Copilot licence, which can be purchased without a qualifying Microsoft 365 subscription; users still need licences for the Microsoft 365 apps and services where they plan to use Copilot." This reports the current requirements alongside the preceding service-description statement. Source: https://learn.microsoft.com/copilot/plan/microsoft-copilot-requirements. | Source: https://learn.microsoft.com/copilot/plan/microsoft-copilot-requirements
+These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
+- [supported, minor] front matter: licensing.notes; controls[1].note; Cost and licensing / licensing: The service description lists Edit with Copilot in Excel as a Premium feature requiring a Microsoft 365 Copilot licence. | Found: Edit with Copilot in Word, Excel, PowerPoint, and OneNote [footnote 2] Microsoft 365 Copilot (Premium) features: A Microsoft 365 Copilot license is required to access this feature. | Fix: Keep the service-description attribution, but append to licensing.notes, controls[1].note and the licensing paragraph: 'Microsoft's current Excel FAQ also says M365 Copilot (Basic) users without the add-on have standard access to Copilot in Excel; these pages disagree on the entitlement, so confirm the experience available in your tenant.' Add https://support.microsoft.com/en-us/excel/copilot/frequently-asked-questions-about-copilot-in-excel to sources. Its licensing section says 'M365 Copilot (Basic) indicates that a user does not have the Microsoft Copilot add-on license but does have standard access to Copilot in Excel.' | Source: https://learn.microsoft.com/office365/servicedescriptions/office-365-platform-service-description/microsoft-365-copilot
 -->

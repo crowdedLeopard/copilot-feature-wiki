@@ -108,15 +108,17 @@ changes:
     note: "Corrected: the DLP trigger path now includes the Content to prioritize step of the policy workflow; removed the checklist step on user-scope overlap, which had no control row."
   - date: "2026-11-28"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 64 statements not yet confirmed"
+  - date: "2026-12-05"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 60 statements not yet confirmed"
 version: 3
 verification:
   status: "verified-with-gaps"
-  date: "2026-11-28"
+  date: "2026-12-05"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 64
-  confirmed: 64
+  claims: 60
+  confirmed: 60
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -214,8 +216,8 @@ cost: Low. Insider Risk Management is listed as included in Microsoft 365 E5/A5/
 impact: Low. Insider Risk Management admins and analysts notice it; more users may be scored once more DLP policies feed a policy.
 -->
 
-<!-- verifier-findings (2026-11-28, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-05, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[0].ui / admin-path: The printed Insider Risk Management creation route reaches the Triggers for this policy page via the Data leaks template and the no-priority-content option. | Found: I don't want to specify priority content right now. Select this option to skip the priority content detail pages in the workflow. If you select the Data leaks or Data leaks by priority users templates, you see options on the Triggers for this policy page | Fix: Extend controls[0].ui.path and its rendered table entry to 'Insider Risk Management > Policies > Create policy > Policy template > category > Data leaks > Content to prioritize > I don't want to specify priority content right now > Triggers for this policy > User matches a data loss prevention (DLP) policy triggering event > DLP policy dropdown list', as documented at https://learn.microsoft.com/purview/insider-risk-management-configure. The omitted name fields and user/admin-unit scope choices are not blocking navigation errors. | Source: https://learn.microsoft.com/purview/insider-risk-management-configure
+- [supported, minor] controls[0].ui; rendered governance controls table / admin-path: The printed Data leaks creation route reaches Triggers for this policy through the no-priority-content option. | Found: I don't want to specify priority content right now. Select this option to skip the priority content detail pages in the workflow. ... If you select the Data leaks or Data leaks by priority users templates, you see options on the Triggers for this policy page | Fix: Extend controls[0].ui.path and its rendered table entry to 'Insider Risk Management > Policies > Create policy > Policy template > category > Data leaks > Content to prioritize > I don't want to specify priority content right now > Triggers for this policy > User matches a data loss prevention (DLP) policy triggering event > DLP policy dropdown list', as documented at https://learn.microsoft.com/purview/insider-risk-management-configure. The omitted naming fields and user/admin-unit scope selections are nonblocking omissions. | Source: https://learn.microsoft.com/purview/insider-risk-management-configure
 -->

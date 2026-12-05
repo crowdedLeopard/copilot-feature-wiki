@@ -1,0 +1,435 @@
+{
+  "slug": "m365-copilot-new-create-module-with-word-excel-and-ppt-templates",
+  "roadmapId": 506847,
+  "title": "Microsoft Copilot app: Create module with Word, Excel and PowerPoint templates in GCC High",
+  "status": "held",
+  "date": "2026-12-05",
+  "version": 1,
+  "model": "gpt-6.1-sol",
+  "engine": "copilot",
+  "attempts": 1,
+  "standard": "8d9ea11d6387",
+  "writerStandard": "09a7e0bf2292",
+  "verifierVerdict": "hold",
+  "notes": [],
+  "hold": {
+    "reason": "failed",
+    "since": "2026-12-05",
+    "reasons": [
+      "1 blocking finding (claim 19)"
+    ]
+  },
+  "counts": {
+    "claims": 30,
+    "confirmed": 29,
+    "unconfirmed": 0,
+    "contradicted": 1,
+    "blocker": 1,
+    "major": 0,
+    "minor": 4
+  },
+  "summary": "Hold: the briefing incorrectly says nothing can be produced until a user picks a template; Microsoft also documents creation from a text description. The roadmap details and licence-assignment controls check out, but the briefing should acknowledge Microsoft's differing statements about licensed and unlicensed access to Create.",
+  "claims": [
+    {
+      "n": 1,
+      "where": "title; summary; What's changing; Scope; rationale: impact",
+      "type": "record",
+      "claim": "This change adds a Create module in the Microsoft 365 Copilot app for accessing Word, Excel and PowerPoint templates.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "New Create module within M365 Copilot App to access Word, Excel and PPT templates.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 2,
+      "where": "front matter: products; What's changing",
+      "type": "record",
+      "claim": "The roadmap product is Microsoft Copilot (Microsoft 365).",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"products\": [\"Microsoft Copilot (Microsoft 365)\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 3,
+      "where": "front matter: status; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap status is Launched.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"status\": \"Launched\", \"statusKey\": \"launched\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 4,
+      "where": "front matter: targetDate; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap target is November CY2025.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"targetDate\": \"November CY2025\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 5,
+      "where": "front matter: previewDate",
+      "type": "record",
+      "claim": "The record gives no preview date.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"previewDate\": null",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 6,
+      "where": "front matter: releasePhase; What's changing; Scope",
+      "type": "record",
+      "claim": "The release phase is General Availability.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"releasePhase\": [\"General Availability\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 7,
+      "where": "front matter: clouds; title; summary; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap record lists GCC High.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"clouds\": [\"GCC High\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 8,
+      "where": "front matter: platforms; summary; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap platform is Web.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"platforms\": [\"Web\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 9,
+      "where": "Scope: Clouds",
+      "type": "availability",
+      "claim": "The service description lists Create as available in Commercial/Worldwide.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/office365/servicedescriptions/office-365-platform-service-description/microsoft-365-copilot",
+      "quote": "| Feature | Commercial/Worldwide | GCC | GCCH | DoD | ... | Create | Yes | Yes | Yes | Not currently available |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 10,
+      "where": "Scope: Clouds",
+      "type": "availability",
+      "claim": "The service description lists Create as available in GCC.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/office365/servicedescriptions/office-365-platform-service-description/microsoft-365-copilot",
+      "quote": "| Feature | Commercial/Worldwide | GCC | GCCH | DoD | ... | Create | Yes | Yes | Yes | Not currently available |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 11,
+      "where": "What's changing; Scope: Clouds",
+      "type": "availability",
+      "claim": "The service description lists Create as available in GCCH.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/office365/servicedescriptions/office-365-platform-service-description/microsoft-365-copilot",
+      "quote": "| Feature | Commercial/Worldwide | GCC | GCCH | DoD | ... | Create | Yes | Yes | Yes | Not currently available |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 12,
+      "where": "What's changing; Scope: Clouds",
+      "type": "availability",
+      "claim": "The service description lists Create as not currently available in DoD.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/office365/servicedescriptions/office-365-platform-service-description/microsoft-365-copilot",
+      "quote": "| Feature | Commercial/Worldwide | GCC | GCCH | DoD | ... | Create | Yes | Yes | Yes | Not currently available |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 13,
+      "where": "summary; licensing.notes; What's changing; controls[1].note; Risk assessment; Cost and licensing; Scope",
+      "type": "licensing",
+      "claim": "The service description says AI-powered features in Search and Create require a Microsoft 365 Copilot licence.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/office365/servicedescriptions/office-365-platform-service-description/microsoft-365-copilot",
+      "quote": "AI-powered features in the Search and Create modules are only available with a Microsoft 365 Copilot license.",
+      "severity": "minor",
+      "fix": "Keep the service-description attribution, but add: 'Microsoft's Create support page also says work or school accounts without a Microsoft Copilot licence can still use Create, with quality and performance varying by service availability; it does not specify GCC High exceptions.' Cite https://support.microsoft.com/Microsoft-365-Copilot/get-started-with-create-in-the-microsoft-365-copilot-app. Qualify the repeated claims that licence assignment controls all AI features with this documented disagreement."
+    },
+    {
+      "n": 14,
+      "where": "front matter: licensing.model; licensing.notes; Cost and licensing; rationale: cost",
+      "type": "licensing",
+      "claim": "Microsoft 365 Copilot is an add-on plan with specific licensing prerequisites, supporting the add-on model for the licensed AI capabilities described here.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/office365/servicedescriptions/office-365-platform-service-description/microsoft-365-copilot",
+      "quote": "Microsoft 365 Copilot is an add-on plan with specific licensing prerequisites.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 15,
+      "where": "Scope: Platforms",
+      "type": "availability",
+      "claim": "The Microsoft Copilot app is not available as a Mac desktop app for GCC, GCCH or DoD environments.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/office365/servicedescriptions/office-365-platform-service-description/microsoft-365-copilot",
+      "quote": "The Microsoft Copilot app isn't available as a Mac desktop app for GCC/GCCH/DoD cloud environments.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 16,
+      "where": "controls[0].note; What's changing; Why it matters; Scope; Governance controls; rationale: impact",
+      "type": "behaviour",
+      "claim": "Microsoft's app administration guidance says built-in Create features are not configured individually.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/implement/configure-copilot-admin-center",
+      "quote": "Built-in Create features aren't configured individually.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 17,
+      "where": "controls[0].ui and controls[0].api; summary; Risk assessment; Governance guidance",
+      "type": "absence",
+      "claim": "Microsoft documents no separate UI or automation switch to hide or enable the Create module for a tenant or selected users.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Microsoft 365 Copilot Create module disable hide admin switch Microsoft Graph PowerShell settings; \"Create\" \"Copilot\" \"Graph\" \"disable\" module settings; \"Create\" \"Copilot\" \"hide\" admin module. Read configure-copilot-admin-center and Graph settings search excerpts; no Create switch.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 18,
+      "where": "front matter: defaultState; What's changing; Risk assessment: Change & support",
+      "type": "default",
+      "claim": "Create is available for app users to choose to use, rather than a capability requiring a separate admin enablement.",
+      "status": "supported",
+      "source": "https://support.microsoft.com/Microsoft-365-Copilot/get-started-with-create-in-the-microsoft-365-copilot-app",
+      "quote": "Access the Create section of Copilot using one of the following methods: ... Open the Copilot app, select the Apps and more icon in the top left of the window, and then select the Create icon.",
+      "severity": "minor",
+      "fix": "Keep defaultState as user-opt-in and cite https://support.microsoft.com/Microsoft-365-Copilot/get-started-with-create-in-the-microsoft-365-copilot-app for the user-selected Create experience; retain the admin-guidance citation for the lack of individual configuration."
+    },
+    {
+      "n": 19,
+      "where": "What's changing: second paragraph",
+      "type": "behaviour",
+      "claim": "Nothing is produced in Create until a user picks a template.",
+      "status": "contradicted",
+      "source": "https://support.microsoft.com/Microsoft-365-Copilot/get-started-with-create-in-the-microsoft-365-copilot-app",
+      "quote": "Enter a description of what you want to create or select a template to start.",
+      "severity": "blocker",
+      "fix": "Remove the clause '; nothing is produced until a user picks a template'. Microsoft documents a text-description route as well, and does not establish this claimed template-only condition."
+    },
+    {
+      "n": 20,
+      "where": "What's changing: second paragraph; Open questions: template gallery",
+      "type": "absence",
+      "claim": "Microsoft Learn does not describe the particular Word, Excel and PowerPoint template gallery in this roadmap change.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Microsoft 365 Copilot app Create Word Excel PowerPoint templates gallery save OneDrive non AI license; \"506847\" templates. Read service description, app settings and Create support page; the support page describes general templates, not this Office template gallery.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 21,
+      "where": "Risk assessment: Data exposure; Open questions: file storage",
+      "type": "absence",
+      "claim": "Microsoft Learn does not state where Office files started from the Create templates in this change are saved.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Create\" \"templates\" \"Copilot\" \"saved\" gallery Word Excel; Microsoft 365 Copilot app Create Word Excel PowerPoint templates gallery save OneDrive non AI license. Read Create support and release-note excerpts; OneDrive text concerns agent creation, not this template module.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 22,
+      "where": "licensing.notes; controls[1].note; Cost and licensing: Licence",
+      "type": "absence",
+      "claim": "The service description does not say which licence covers opening a Word, Excel or PowerPoint template in Create without AI.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Microsoft 365 Copilot Create templates licensing without Copilot license pricing meter. Read the full Microsoft Copilot service description: its Create licensing footnote concerns AI-powered features, not opening Office templates without AI.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 23,
+      "where": "Cost and licensing: Not yet published; Open questions: template licensing",
+      "type": "absence",
+      "claim": "A licence requirement specific to non-AI Office template access beyond the user's entitlement to the app is not published.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Microsoft 365 Copilot Create templates licensing without Copilot license pricing meter. Read service description, What you need to use Microsoft Copilot, and Create support page; the latter requires an eligible Microsoft 365 subscription, not an Office-template-specific add-on.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 24,
+      "where": "Cost and licensing: Meter",
+      "type": "absence",
+      "claim": "The Microsoft Copilot service description names no meter for Create.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Microsoft 365 Copilot Create templates licensing without Copilot license pricing meter. Read the full Microsoft Copilot service description and its Create footnote; neither names a Create meter.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 25,
+      "where": "controls[1].ui; rendered Governance controls table",
+      "type": "admin-path",
+      "claim": "Licences can be assigned in Microsoft 365 admin center through Billing > Licenses > product > Assign licenses.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/admin/manage/assign-licenses-to-users",
+      "quote": "In the admin center, go to the Billing > Licenses page. Select a product. On the product details page, select Assign licenses.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 26,
+      "where": "controls[1].api; rendered Governance controls table",
+      "type": "command",
+      "claim": "Set-MgUserLicense -UserId $userUPN -AddLicenses @{SkuId = \"<SkuId>\"} -RemoveLicenses @() assigns the selected licence to a user.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/enterprise/assign-licenses-to-user-accounts-with-microsoft-365-powershell",
+      "quote": "To assign a license to a user, use the following command in PowerShell. Set-MgUserLicense -UserId $userUPN -AddLicenses @{SkuId = \"<SkuId>\"} -RemoveLicenses @()",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 27,
+      "where": "Governance guidance: Before rollout and At rollout",
+      "type": "admin-path",
+      "claim": "Billing > Licenses is the page for checking, assigning or removing product licences.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/admin/manage/assign-licenses-to-users",
+      "quote": "In the admin center, go to the Billing > Licenses page. Select a product. Select the check boxes of the users or groups for whom you want to unassign licenses. Select Unassign licenses.",
+      "severity": "minor",
+      "fix": "For checking licence holders, expand the route to 'Microsoft 365 admin center > Billing > Licenses > product'; for assignment use the full controls[1].ui route. For removal, write 'Microsoft 365 admin center > Billing > Licenses > product > users or groups > Unassign licenses'. The cited page notes that group assignments list the group rather than every member."
+    },
+    {
+      "n": 28,
+      "where": "Governance guidance: At rollout",
+      "type": "command",
+      "claim": "Set-MgUserLicense can also remove a user's licence.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/enterprise/assign-licenses-to-user-accounts-with-microsoft-365-powershell",
+      "quote": "# Unassign E3\nSet-MgUserLicense -UserId \"belindan@litwareinc.com\" -AddLicenses @{} -RemoveLicenses @($e3Sku.SkuId)",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 29,
+      "where": "Risk assessment: Security & identity",
+      "type": "behaviour",
+      "claim": "Create sits inside the Copilot app's signed-in experience.",
+      "status": "supported",
+      "source": "https://support.microsoft.com/Microsoft-365-Copilot/get-started-with-create-in-the-microsoft-365-copilot-app",
+      "quote": "If prompted, sign in with an account that has a valid Microsoft Copilot subscription to access the Create section.",
+      "severity": "minor",
+      "fix": "Cite https://support.microsoft.com/Microsoft-365-Copilot/get-started-with-create-in-the-microsoft-365-copilot-app for the sign-in statement."
+    },
+    {
+      "n": 30,
+      "where": "Governance controls: notes",
+      "type": "applicability",
+      "claim": "Microsoft's admin guidance says an applicable Cloud Policy is used to make organisation brand kits available in Create.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/implement/configure-copilot-admin-center",
+      "quote": "To make organization brand kits available in Create, set up the applicable Cloud Policy. See Configure brand kit governance and organizational assets.",
+      "severity": null,
+      "fix": null
+    }
+  ],
+  "precheck": {
+    "at": "2026-12-05T20:11:59.095Z",
+    "summary": {
+      "links": 6,
+      "unreachable": 0,
+      "uiPaths": 1,
+      "uiPathsWithMissingWords": 0,
+      "apiCalls": 1,
+      "apiCallsNotOnPage": 0,
+      "roadmapDrift": 0
+    },
+    "linkChecks": [
+      {
+        "url": "https://www.microsoft.com/microsoft-365/roadmap?id=506847",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/office365/servicedescriptions/office-365-platform-service-description/microsoft-365-copilot",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/copilot/implement/configure-copilot-admin-center",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoft-365/admin/manage/assign-licenses-to-users",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoft-365/enterprise/assign-licenses-to-user-accounts-with-microsoft-365-powershell",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/copilot/implement/configure-brand-kit-governance-organizational-assets",
+        "ok": true,
+        "status": 200
+      }
+    ],
+    "controlChecks": [
+      {
+        "index": 1,
+        "side": "ui",
+        "governs": "Which users hold a Microsoft 365 Copilot licence, which the AI-powered features in Create require",
+        "docs": "https://learn.microsoft.com/microsoft-365/admin/manage/assign-licenses-to-users",
+        "reachable": true,
+        "segments": [
+          "Billing",
+          "Licenses",
+          "product",
+          "Assign licenses"
+        ],
+        "missing": []
+      },
+      {
+        "index": 1,
+        "side": "api",
+        "governs": "Which users hold a Microsoft 365 Copilot licence, which the AI-powered features in Create require",
+        "docs": "https://learn.microsoft.com/microsoft-365/enterprise/assign-licenses-to-user-accounts-with-microsoft-365-powershell",
+        "reachable": true,
+        "token": "Set-MgUserLicense",
+        "found": true
+      }
+    ],
+    "roadmapDrift": []
+  },
+  "history": []
+}

@@ -1,0 +1,1159 @@
+{
+  "slug": "m365-copilot-m365-copilot-query-bitbucket-pull-requests-with-copilot-connectors",
+  "roadmapId": 515163,
+  "title": "Microsoft 365 Copilot connectors: index Bitbucket pull requests and repository documentation",
+  "status": "verified-with-gaps",
+  "date": "2026-12-05",
+  "version": 1,
+  "model": "gpt-6.1-sol",
+  "engine": "copilot",
+  "attempts": 0,
+  "standard": "8d9ea11d6387",
+  "writerStandard": "09a7e0bf2292",
+  "verifierVerdict": "pass",
+  "notes": [],
+  "hold": null,
+  "counts": {
+    "claims": 90,
+    "confirmed": 89,
+    "unconfirmed": 0,
+    "contradicted": 1,
+    "blocker": 0,
+    "major": 0,
+    "minor": 7
+  },
+  "summary": "The briefing passes: the roadmap facts, indexing behaviour, licensing and documented controls are supported. Minor corrections should complete shortened setup instructions and reconcile checklist controls with the table; the caveat about Bitbucket's Copilot Visibility support remains appropriate.",
+  "claims": [
+    {
+      "n": 1,
+      "where": "front matter: status; What's changing",
+      "type": "record",
+      "claim": "The roadmap status is Launched.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"status\": \"Launched\", \"statusKey\": \"launched\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 2,
+      "where": "front matter: releasePhase; What's changing",
+      "type": "record",
+      "claim": "The release phase is General Availability.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"releasePhase\": [\"General Availability\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 3,
+      "where": "front matter: targetDate; What's changing",
+      "type": "record",
+      "claim": "The roadmap target is January CY2026.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"targetDate\": \"January CY2026\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 4,
+      "where": "front matter: previewDate",
+      "type": "record",
+      "claim": "The record supplies no preview date.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"previewDate\": null",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 5,
+      "where": "front matter: clouds; What's changing; Scope; Open questions",
+      "type": "record",
+      "claim": "The record lists Worldwide (Standard Multi-Tenant), without listing Government clouds.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 6,
+      "where": "front matter: platforms; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap platform is Web.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"platforms\": [\"Web\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 7,
+      "where": "What's changing: roadmap description",
+      "type": "record",
+      "claim": "The roadmap describes connecting Copilot to Bitbucket to query knowledge base content and pull requests.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Customers can now connect Microsoft 365 Copilot to Bitbucket with Copilot connectors to query knowledge base content and pull requests.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 8,
+      "where": "title; summary; What's changing; Risk assessment; rationale: risk",
+      "type": "behaviour",
+      "claim": "The Bitbucket Pull Request connector indexes pull request titles, descriptions, discussions and metadata.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/bitbucket-pull-request-overview",
+      "quote": "get answers grounded in pull request titles, descriptions, discussions, and metadata, with reference links back to the source.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 9,
+      "where": "summary; What's changing; Why it matters; rationale: impact",
+      "type": "behaviour",
+      "claim": "Copilot, Copilot Search and Microsoft Search can retrieve pull requests and provide grounded summaries with source links.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/bitbucket-pull-request-overview",
+      "quote": "Enables Copilot, Copilot Search, and Microsoft Search to find and use pull request content. Users can ask natural-language questions and receive grounded answers with reference links back to the source PR.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 10,
+      "where": "What's changing; Scope: Out of scope",
+      "type": "behaviour",
+      "claim": "The Pull Request connector does not index source code files, wikis or documentation files.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/bitbucket-pull-request-overview",
+      "quote": "This connector indexes pull requests only and doesn't index other Bitbucket content types (for example, source code files, wikis, or documentation files).",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 11,
+      "where": "What's changing: Pull Request limitations",
+      "type": "behaviour",
+      "claim": "CI/CD pipeline indexing extends no further than status.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/bitbucket-pull-request-overview",
+      "quote": "Doesn’t support indexing Bitbucket CI/CD pipelines beyond status indexing.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 12,
+      "where": "title; summary; What's changing; Risk assessment; rationale: risk",
+      "type": "behaviour",
+      "claim": "Bitbucket Knowledge indexes Markdown and text repository documentation such as runbooks, onboarding guides and architecture notes.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/bitbucket-knowledge-overview",
+      "quote": "users can discover and retrieve Markdown (.md) and text (.txt) knowledge files directly through Copilot, Copilot Search, and Microsoft Search. This indexing helps teams access engineering runbooks, onboarding guides, architecture notes, and operational documentation",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 13,
+      "where": "summary; What's changing; Why it matters; rationale: impact",
+      "type": "behaviour",
+      "claim": "Bitbucket Knowledge documentation can be retrieved and summarised through Copilot, Copilot Search and Microsoft Search.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/bitbucket-knowledge-overview",
+      "quote": "users can discover and retrieve Markdown (.md) and text (.txt) knowledge files directly through Copilot, Copilot Search, and Microsoft Search.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 14,
+      "where": "What's changing; Scope: Out of scope",
+      "type": "behaviour",
+      "claim": "The Knowledge connector indexes only .md and .txt files.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/bitbucket-knowledge-overview",
+      "quote": "Only .md and .txt files are indexed; other file types aren't included.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 15,
+      "where": "What's changing; Risk assessment; controls[2].note; Governance guidance",
+      "type": "behaviour",
+      "claim": "The Knowledge connector's query string can restrict indexing to repositories or folders such as /docs and /runbooks.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/bitbucket-knowledge-deployment",
+      "quote": "You can configure the default query string to scope which repositories or folders are indexed. Narrowing folder paths is useful for teams that only want to index specific documentation directories such as /docs, /runbooks, or /onboarding.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 16,
+      "where": "What's changing; Risk assessment; rationale: risk",
+      "type": "behaviour",
+      "claim": "These indexing connectors copy external content into the Microsoft 365 index on a recurring schedule.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/prerequisites",
+      "quote": "Synced connectors index content from an external data source into the Microsoft 365 substrate on a recurring schedule.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 17,
+      "where": "What's changing: crawl defaults",
+      "type": "behaviour",
+      "claim": "The Pull Request connector's default incremental crawl interval is 15 minutes.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/bitbucket-pull-request-deployment",
+      "quote": "Incremental crawl runs every 15 minutes by default.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 18,
+      "where": "What's changing: crawl defaults",
+      "type": "behaviour",
+      "claim": "The Pull Request connector's default full crawl is daily.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/bitbucket-pull-request-deployment",
+      "quote": "Full crawl runs daily to ensure up-to-date indexing.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 19,
+      "where": "What's changing: crawl defaults",
+      "type": "behaviour",
+      "claim": "The Knowledge connector's default incremental crawl interval is 15 minutes.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/bitbucket-knowledge-deployment",
+      "quote": "Incremental crawl: The default value is every 15 minutes.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 20,
+      "where": "What's changing: crawl defaults",
+      "type": "behaviour",
+      "claim": "The Knowledge connector's default full crawl is daily.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/bitbucket-knowledge-deployment",
+      "quote": "Full crawl: The default value is daily.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 21,
+      "where": "What's changing; Why it matters",
+      "type": "behaviour",
+      "claim": "Choosing Create deploys the Pull Request connection and starts indexing immediately.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/bitbucket-pull-request-deployment",
+      "quote": "Choose Create to deploy the connection. The Bitbucket Pull Request Copilot connector starts indexing content right away.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 22,
+      "where": "What's changing; Why it matters",
+      "type": "behaviour",
+      "claim": "Choosing Create deploys the Knowledge connection and starts indexing immediately.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/bitbucket-knowledge-deployment",
+      "quote": "Choose Create to deploy the connection. The Bitbucket Knowledge connector starts indexing content immediately.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 23,
+      "where": "front matter: defaultState; summary; Why it matters",
+      "type": "default",
+      "claim": "The feature is admin-opt-in: indexing requires an administrator to configure, authorise and create a connection.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/bitbucket-pull-request-deployment",
+      "quote": "You're a Microsoft 365 admin. ... Choose Authorize to sign in and grant access. ... Choose Create to deploy the connection. The Bitbucket Pull Request Copilot connector starts indexing content right away.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 24,
+      "where": "What's changing; Scope; Open questions",
+      "type": "availability",
+      "claim": "The Pull Request connector does not support on-premises or self-hosted Bitbucket.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/bitbucket-pull-request-overview",
+      "quote": "On-premises/self-hosted Bitbucket instances aren’t currently supported.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 25,
+      "where": "What's changing; Scope; Open questions",
+      "type": "availability",
+      "claim": "The Knowledge connector supports cloud-based Bitbucket, not on-premises instances.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/bitbucket-knowledge-overview",
+      "quote": "Only cloud-based Bitbucket instances are supported; on-premises instances aren't supported.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 26,
+      "where": "What's changing; Governance guidance: After rollout",
+      "type": "behaviour",
+      "claim": "Developers can use the Pull Request connector in declarative agents built with Copilot Studio, Agent Builder or the Microsoft 365 Agents Toolkit.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/bitbucket-pull-request-overview",
+      "quote": "Developers can use this connector as a knowledge source in declarative agents they build with Microsoft Copilot Studio, Agent Builder in Microsoft 365 Copilot, or the Microsoft 365 Agents Toolkit.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 27,
+      "where": "What's changing; Governance guidance: After rollout",
+      "type": "behaviour",
+      "claim": "Developers can use the Knowledge connector in declarative agents built with Copilot Studio, Agent Builder or the Microsoft 365 Agents Toolkit.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/bitbucket-knowledge-overview",
+      "quote": "Developers can use this connector as a knowledge source in declarative agents they build with Copilot Studio, Agent Builder in Microsoft 365 Copilot, or the Microsoft 365 Agents Toolkit.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 28,
+      "where": "controls[0].note; Why it matters; Risk assessment; rationale: risk",
+      "type": "default",
+      "claim": "The Pull Request connector defaults to Only people with access to this data source.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/bitbucket-pull-request-deployment",
+      "quote": "Only people with access to this data source (default): Indexed data appears only for users who have access to it.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 29,
+      "where": "controls[1].note; Why it matters; Risk assessment; rationale: risk",
+      "type": "default",
+      "claim": "The Knowledge connector defaults to Only people with access to this data source.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/bitbucket-knowledge-deployment",
+      "quote": "Only people with access to this data source (default): Content appears only to users who have access in Bitbucket.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 30,
+      "where": "controls[0].note; Why it matters; Risk assessment",
+      "type": "behaviour",
+      "claim": "The Pull Request connector's Everyone option shows indexed content to all users.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/bitbucket-pull-request-deployment",
+      "quote": "Everyone: Indexed data appears in search results for all users.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 31,
+      "where": "controls[1].governs; Why it matters; Risk assessment",
+      "type": "behaviour",
+      "claim": "The Knowledge connector's Everyone option shows indexed content to all users.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/bitbucket-knowledge-deployment",
+      "quote": "Everyone: Indexed content is visible to all users.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 32,
+      "where": "Why it matters; Risk assessment; Scope; Governance guidance; Governance controls",
+      "type": "behaviour",
+      "claim": "Pull Request permission enforcement maps Bitbucket users to Microsoft Entra ID using full name, public name or regex.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/bitbucket-pull-request-overview",
+      "quote": "To enforce permissions, the connector maps Bitbucket user identities to Microsoft 365 (Microsoft Entra ID) identities. ... Full name mapping ... Public name mapping ... Regex transformation",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 33,
+      "where": "Why it matters; Risk assessment; Scope; Governance guidance; Governance controls",
+      "type": "behaviour",
+      "claim": "Knowledge permission enforcement maps Bitbucket users to Microsoft Entra ID using full name, public name or regex.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/bitbucket-knowledge-overview",
+      "quote": "To enforce permissions accurately, the connector maps Bitbucket user identities to Microsoft Entra ID identities. Admins can configure identity mapping based on: ... Full name mapping ... Public name mapping ... Regex transformations",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 34,
+      "where": "Why it matters: identity mapping",
+      "type": "behaviour",
+      "claim": "Bitbucket API limitations can require non-email attributes for identity mapping.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/bitbucket-pull-request-overview",
+      "quote": "Due to Bitbucket API limitations, identity mapping might rely on non-email attributes",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 35,
+      "where": "Why it matters; Risk assessment: Security & identity and Change & support",
+      "type": "behaviour",
+      "claim": "Users can miss expected results when Bitbucket and Microsoft Entra ID identities do not align.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/bitbucket-pull-request-overview",
+      "quote": "If identities don’t align, users might not see expected PR results.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 36,
+      "where": "Risk assessment: Data exposure; Governance guidance: Before rollout",
+      "type": "behaviour",
+      "claim": "The Pull Request OAuth account must have access to the repositories and pull requests to be indexed.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/bitbucket-pull-request-deployment",
+      "quote": "The user account used for authentication has access to the repositories, pull requests, and knowledge files to be indexed.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 37,
+      "where": "Risk assessment: Data exposure; Governance guidance: Before rollout",
+      "type": "behaviour",
+      "claim": "The Knowledge OAuth account must have access to the repositories and documentation to be indexed.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/bitbucket-knowledge-deployment",
+      "quote": "The user account used for authentication has access to the repositories and documentation files to be indexed.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 38,
+      "where": "Why it matters; Risk assessment: Security & identity; Cost and licensing",
+      "type": "behaviour",
+      "claim": "The connections authenticate with a Bitbucket OAuth consumer key and secret and an Authorize flow.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/bitbucket-knowledge-deployment",
+      "quote": "Enter your client ID (OAuth consumer key). ... Enter your client secret (OAuth consumer secret). ... Choose Authorize to sign in and grant access.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 39,
+      "where": "Risk assessment: Security & identity; Governance guidance: Before rollout",
+      "type": "behaviour",
+      "claim": "The OAuth consumer requires Account, Repositories and Pull requests permissions.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/bitbucket-knowledge-deployment",
+      "quote": "Allow the key to have these permissions: ... Account ... Repositories ... Pull requests (required by Bitbucket API to access repo metadata)",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 40,
+      "where": "Risk assessment: Security & identity; Cost and licensing; Governance guidance",
+      "type": "behaviour",
+      "claim": "Microsoft recommends a separate OAuth user account per connection.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/bitbucket-pull-request-deployment",
+      "quote": "We recommend that you use separate user accounts for OAuth authentication with each connection, as Bitbucket's rate limit is calculated individually per user.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 41,
+      "where": "Risk assessment: Security & identity; Cost and licensing",
+      "type": "behaviour",
+      "claim": "Bitbucket rate limits are calculated per user.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/bitbucket-pull-request-deployment",
+      "quote": "Bitbucket's rate limit is calculated individually per user.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 42,
+      "where": "Risk assessment: Change & support",
+      "type": "behaviour",
+      "claim": "Pull Request LastModifiedBy can remain blank until Git changes are mapped to a Bitbucket account.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/bitbucket-pull-request-overview",
+      "quote": "If Git changes aren't mapped to a Bitbucket user account before an incremental crawl, the LastModifiedBy field might remain empty until mapping is completed and content is recrawled.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 43,
+      "where": "Risk assessment: Change & support",
+      "type": "behaviour",
+      "claim": "Knowledge LastModifiedBy can be blank if Git changes were not mapped at crawl time.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/bitbucket-knowledge-overview",
+      "quote": "The LastModifiedBy field might be blank in some cases if Git changes weren't mapped at crawl time.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 44,
+      "where": "Risk assessment: Autonomy & actions",
+      "type": "absence",
+      "claim": "The Bitbucket connector Learn pages document indexing and retrieval, not an action writing back to Bitbucket.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Bitbucket Pull Request Knowledge Copilot connectors licensing billing price rate write back actions. Read both Bitbucket overview and deployment pages; no write-back action is documented for these connectors.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 45,
+      "where": "Cost and licensing: Licence; rationale: cost",
+      "type": "cost",
+      "claim": "Indexing synced connector data incurs no extra cost for tenants with Microsoft 365 licences.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/prerequisites",
+      "quote": "Indexing of synced connector data incurs no extra cost for tenants with Microsoft 365 licenses.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 46,
+      "where": "Cost and licensing: Licence; rationale: cost",
+      "type": "cost",
+      "claim": "Connector grounding in Copilot is included without extra charges when the organisation has Microsoft 365 Copilot licences.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/prerequisites",
+      "quote": "If your organization has Microsoft 365 Copilot licenses, connector grounding in Copilot is included, and no extra charges apply.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 47,
+      "where": "front matter: licensing.notes; Cost and licensing",
+      "type": "licensing",
+      "claim": "Any Microsoft 365 plan supports Microsoft Search over synced connectors.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/prerequisites",
+      "quote": "License | Synced connectors - Microsoft Search | Synced connectors - Copilot grounding and agents | Federated connectors ... Microsoft 365 (any plan) | ✅ | ❌ | ❌",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 48,
+      "where": "front matter: licensing.notes; Cost and licensing; Scope",
+      "type": "licensing",
+      "claim": "Microsoft 365 with the Microsoft 365 Copilot add-on supports synced connector grounding and agents.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/prerequisites",
+      "quote": "License | Synced connectors - Microsoft Search | Synced connectors - Copilot grounding and agents | Federated connectors ... Microsoft 365 + Microsoft 365 Copilot add-on | ✅ | ✅ | ✅",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 49,
+      "where": "front matter: licensing.notes; Cost and licensing; Scope",
+      "type": "licensing",
+      "claim": "Microsoft 365 E7 supports synced connector grounding and agents.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/prerequisites",
+      "quote": "License | Synced connectors - Microsoft Search | Synced connectors - Copilot grounding and agents | Federated connectors ... Microsoft 365 E7 | ✅ | ✅ | ✅",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 50,
+      "where": "front matter: licensing.notes; Cost and licensing",
+      "type": "licensing",
+      "claim": "The Copilot Studio licence route supports synced connector agents but not Copilot grounding.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/prerequisites",
+      "quote": "Microsoft 365 + Copilot Studio license | ✅ | Agents only (no Copilot grounding) | ❌",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 51,
+      "where": "front matter: licensing.notes; Cost and licensing",
+      "type": "licensing",
+      "claim": "Microsoft 365 Copilot pay-as-you-go supports synced connector agents but not Copilot grounding.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/prerequisites",
+      "quote": "Microsoft 365 Copilot pay-as-you-go | ✅ | Agents only (no Copilot grounding) | ❌",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 52,
+      "where": "front matter: licensing.model",
+      "type": "licensing",
+      "claim": "The connector entitlement is included in the licences named for the respective supported surfaces.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/prerequisites",
+      "quote": "Indexing of synced connector data incurs no extra cost for tenants with Microsoft 365 licenses. ... If your organization has Microsoft 365 Copilot licenses, connector grounding in Copilot is included, and no extra charges apply.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 53,
+      "where": "Cost and licensing: Licence",
+      "type": "absence",
+      "claim": "The Bitbucket-specific pages publish no further licensing requirement.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Bitbucket Pull Request Knowledge Copilot connectors licensing billing price rate write back actions. Opened both Bitbucket overview and deployment pages and Prerequisites for deploying connectors; the Bitbucket pages add no licensing requirement.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 54,
+      "where": "Cost and licensing: Meter",
+      "type": "behaviour",
+      "claim": "The prerequisites page points to Copilot Studio's Billing rates and management for usage billing rates.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/prerequisites",
+      "quote": "For information about usage billing rates, see Billing rates and management.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 55,
+      "where": "Cost and licensing: Meter",
+      "type": "absence",
+      "claim": "A rate specific to these Bitbucket connectors is not published.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Bitbucket Pull Request Knowledge Copilot connectors licensing billing price rate write back actions. Opened Bitbucket overview/deployment, prerequisites and Billing rates and management; generic agent rates are published, but no Bitbucket-specific rate.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 56,
+      "where": "Scope: Who configures it; Governance controls",
+      "type": "role",
+      "claim": "Configuring and deploying Copilot connectors requires the AI administrator role.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/prerequisites",
+      "quote": "To configure and deploy Copilot connectors, you must be an AI administrator in the Microsoft 365 admin center.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 57,
+      "where": "Governance controls: management role",
+      "type": "role",
+      "claim": "The management documentation requires the AI administrator role to manage connections.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-connector",
+      "quote": "To access and manage your Microsoft 365 Copilot connectors, you must be an AI administrator for your organization.",
+      "severity": "minor",
+      "fix": "Add: 'Manage connector connections requires the AI administrator role; the Graph connection-management page also says a search admin can view and manage all tenant connections.' Cite https://learn.microsoft.com/graph/connecting-external-content-manage-connections for the latter statement."
+    },
+    {
+      "n": 58,
+      "where": "controls[3].note; Scope; Governance controls",
+      "type": "role",
+      "claim": "Staged rollout requires the AI administrator role.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/staged-rollout",
+      "quote": "You must be an AI administrator to access this feature.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 59,
+      "where": "Scope: Who configures it",
+      "type": "role",
+      "claim": "The Bitbucket deployment prerequisites describe the administrator as a Microsoft 365 admin.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/bitbucket-pull-request-deployment",
+      "quote": "You're a Microsoft 365 admin.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 60,
+      "where": "Scope: Workspace settings; Governance guidance: OAuth consumer",
+      "type": "admin-path",
+      "claim": "The Bitbucket OAuth consumer is created from the workspace's Workspace settings.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/bitbucket-knowledge-deployment",
+      "quote": "Go to your workspace page on Bitbucket. ... select Workspace settings. ... Under Workflows, select OAuth consumers. ... Choose Add consumer",
+      "severity": "minor",
+      "fix": "Complete the Scope sentence as: 'On the Bitbucket side, create an OAuth consumer through the workspace page > Workspace settings > Workflows > OAuth consumers > Add consumer.' Source: https://learn.microsoft.com/microsoft-365/copilot/connectors/bitbucket-knowledge-deployment."
+    },
+    {
+      "n": 61,
+      "where": "Scope: Clouds; Open questions",
+      "type": "availability",
+      "claim": "The deployment pages supply a Microsoft 365 Government OAuth redirect URL without the roadmap listing Government clouds.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/bitbucket-knowledge-deployment",
+      "quote": "Microsoft 365 Government: https://gcsgcc.office.com/v1.0/admin/oauth/callback",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 62,
+      "where": "controls[0].ui; Governance controls table",
+      "type": "admin-path",
+      "claim": "Pull Request access permissions are reached through Microsoft 365 admin center > Copilot > Connectors > Gallery > Bitbucket Pull Request > Custom setup > Access permissions.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/bitbucket-pull-request-deployment",
+      "quote": "choose Copilot > Connectors. ... Choose the Gallery tab. ... choose Bitbucket Pull Request. ... choose Custom setup. ... Customize user settings ... Access permissions",
+      "severity": "minor",
+      "fix": "Set controls[0].ui.path and its rendered path to 'Copilot > Connectors > Gallery > Bitbucket Pull Request > Custom setup > Customize user settings > Access permissions'; the existing path omits the section heading. Keep the existing docs URL."
+    },
+    {
+      "n": 63,
+      "where": "controls[1].ui; Governance controls table",
+      "type": "admin-path",
+      "claim": "Knowledge access permissions are reached through Microsoft 365 admin center > Copilot > Connectors > Gallery > Bitbucket Knowledge > Custom setup > Access permissions.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/bitbucket-knowledge-deployment",
+      "quote": "choose Copilot > Connectors. ... Choose the Gallery tab. ... choose Bitbucket Knowledge. ... choose Custom setup. ... Customize user settings ... Access permissions",
+      "severity": "minor",
+      "fix": "Set controls[1].ui.path and its rendered path to 'Copilot > Connectors > Gallery > Bitbucket Knowledge > Custom setup > Customize user settings > Access permissions'; the existing path omits the section heading. Keep the existing docs URL."
+    },
+    {
+      "n": 64,
+      "where": "controls[2].ui; Governance controls table",
+      "type": "admin-path",
+      "claim": "Knowledge repository and folder filtering is reached through Microsoft 365 admin center > Copilot > Connectors > Gallery > Bitbucket Knowledge > Custom setup > Query string.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/bitbucket-knowledge-deployment",
+      "quote": "choose Copilot > Connectors. ... Choose the Gallery tab. ... choose Bitbucket Knowledge. ... choose Custom setup. ... Customize content settings ... Query string",
+      "severity": "minor",
+      "fix": "Set controls[2].ui.path and its rendered path to 'Copilot > Connectors > Gallery > Bitbucket Knowledge > Custom setup > Customize content settings > Query string'; the existing path omits the section heading. Keep the existing docs URL."
+    },
+    {
+      "n": 65,
+      "where": "controls[3].ui; Governance controls table",
+      "type": "admin-path",
+      "claim": "Existing staged rollout is edited through Microsoft 365 admin center > Copilot > Connectors > Your Connections > connector > Staged Rollout > Edit.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/staged-rollout",
+      "quote": "go to Copilot > Connectors > Your Connections. ... Find the connector that you want to modify. ... In the Staged Rollout column, next to Staged, choose Edit.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 66,
+      "where": "controls[4].ui; Governance controls table",
+      "type": "admin-path",
+      "claim": "The documented partner connection visibility control is Microsoft 365 admin center > Copilot > Connectors > Your Connections > connection > Copilot Visibility.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-connector",
+      "quote": "Go to Copilot > Connectors > Your Connections. ... Select the connection that you want to modify. ... Under Copilot Visibility, select the toggle to turn the connector on or off, and choose Save.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 67,
+      "where": "controls[0].api; Governance controls: Graph absence",
+      "type": "absence",
+      "claim": "No automation for the prebuilt Pull Request connector's access permissions option is documented.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Bitbucket Pull Request Bitbucket Knowledge connector access permissions Everyone Microsoft Graph API PowerShell configuration; Bitbucket Copilot PowerShell permissions. Read deployment, externalConnection beta, Update connection and configuration; no setting for this option.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 68,
+      "where": "controls[1].api; Governance controls: Graph absence",
+      "type": "absence",
+      "claim": "No automation for the prebuilt Knowledge connector's access permissions option is documented.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Bitbucket Pull Request Bitbucket Knowledge connector access permissions Everyone Microsoft Graph API PowerShell configuration; Bitbucket Copilot PowerShell permissions. Read deployment, externalConnection beta, Update connection and configuration; no setting for this option.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 69,
+      "where": "controls[2].api; Governance controls: Graph absence",
+      "type": "absence",
+      "claim": "No automation for the Knowledge connector's repository or folder query string is documented.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Bitbucket Knowledge connector query string repositories folders Microsoft Graph API configuration. Read Knowledge deployment, externalConnection beta, Update connection, configuration and searchSettings; no repository/folder query-string setting.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 70,
+      "where": "controls[3].api; Governance controls: Graph absence",
+      "type": "absence",
+      "claim": "No automation for connector staged rollout audiences is documented.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Copilot connectors staged rollout audience Microsoft Graph API externalConnection settings; externalConnection staged rollout. Read staged-rollout, externalConnection beta, Update connection and configuration; no staged-audience property or operation.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 71,
+      "where": "controls[4].api; Governance controls: Graph absence",
+      "type": "absence",
+      "claim": "No automation equivalent to the documented Copilot Visibility toggle is established.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Copilot Visibility connector Microsoft Graph API enabledContentExperiences partner Bitbucket; externalConnection visibility enabledContentExperiences. Read manage-connector, externalConnection beta, Update connection and Graph connection settings; no equivalent toggle documented.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 72,
+      "where": "controls[3].note; Governance guidance: At rollout",
+      "type": "behaviour",
+      "claim": "Staged rollout supports up to 100 users.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/staged-rollout",
+      "quote": "You can only add up to 100 users and 15 Microsoft 365 groups to the staged rollout list.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 73,
+      "where": "controls[3].note; Governance guidance: At rollout",
+      "type": "behaviour",
+      "claim": "Staged rollout supports up to 15 Microsoft 365 groups.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/staged-rollout",
+      "quote": "You can only add up to 100 users and 15 Microsoft 365 groups to the staged rollout list.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 74,
+      "where": "controls[3].governs; Scope; Governance controls",
+      "type": "applicability",
+      "claim": "Staged rollout restricts a connection's results across Search and Copilot experiences, subject to source permissions.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/staged-rollout",
+      "quote": "Staged rollout settings are applicable to all Search and Copilot experiences. ... When the rollout finishes, only the users and groups you specified see connector data in results, depending on their permissions.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 75,
+      "where": "Governance controls: ending staged rollout",
+      "type": "behaviour",
+      "claim": "Ending staging makes connection results appear to all organisation users who have access.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/staged-rollout",
+      "quote": "When you remove staged rollout, the connection results start appearing to all users in the organization who have access.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 76,
+      "where": "Governance guidance: At rollout",
+      "type": "admin-path",
+      "claim": "The connector creation flow offers the Rollout to limited audience toggle for selecting pilot users and groups.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/bitbucket-knowledge-deployment",
+      "quote": "To roll out to a limited audience, choose the toggle next to Rollout to limited audience, and specify the users and groups.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 77,
+      "where": "controls[4].note; Risk assessment; Governance controls",
+      "type": "behaviour",
+      "claim": "Turning off Copilot Visibility does not stop connection crawling.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-connector",
+      "quote": "If the connection is off, it can still crawl the data source, but the data isn't used for search results.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 78,
+      "where": "controls[4].governs; Risk assessment; Governance guidance; Governance controls",
+      "type": "behaviour",
+      "claim": "Turning off Copilot Visibility excludes a connection from Copilot Search results.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-connector",
+      "quote": "When the visibility is off, the connector is excluded from all Copilot Search and Copilot Chat results and responses.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 79,
+      "where": "controls[4].governs; Risk assessment; Governance guidance; Governance controls",
+      "type": "behaviour",
+      "claim": "Turning off Copilot Visibility excludes a connection from Copilot Chat responses.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-connector",
+      "quote": "When the visibility is off, the connector is excluded from all Copilot Search and Copilot Chat results and responses.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 80,
+      "where": "controls[4].note; Risk assessment; Governance guidance; Governance controls",
+      "type": "behaviour",
+      "claim": "Copilot Visibility changes do not affect declarative agents and their data.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-connector",
+      "quote": "The default behavior is visible by default, with changes syncing automatically with search, without affecting declarative agents and their data.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 81,
+      "where": "controls[4].note; Governance controls",
+      "type": "behaviour",
+      "claim": "Copilot Visibility changes can take up to 30 minutes to propagate.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-connector",
+      "quote": "After you update the visibility settings at the connection level, allow up to 30 minutes for the changes to propagate across all Copilot experiences.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 82,
+      "where": "controls[4].note; Governance controls; Open questions",
+      "type": "absence",
+      "claim": "Copilot Visibility is documented for partner connectors, while the Bitbucket pages do not establish its availability on these connections.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Copilot Visibility connector Microsoft Graph API enabledContentExperiences partner Bitbucket. Read Manage connector connections (partner-connector visibility section) and both Bitbucket deployment/overview pages; no explicit Bitbucket visibility applicability.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 83,
+      "where": "Risk assessment: Change & support",
+      "type": "behaviour",
+      "claim": "Permanent crawl failures mark the connection Failed and send service health notifications.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-connector",
+      "quote": "If a permanent failure occurs, the connection is marked as Failed, and notifications are sent to the service health dashboard under the Issues section for your organization to act on.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 84,
+      "where": "Governance guidance: After rollout",
+      "type": "admin-path",
+      "claim": "The Your Connections tab shows deployed connector connection states.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-connector",
+      "quote": "You can view the connection state for your deployed connectors on the Your Connections tab in the admin center. The state shows in the Connection state column.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 85,
+      "where": "Governance guidance: After rollout, service health email",
+      "type": "admin-path",
+      "claim": "Service health email subscription uses Issues in your environment that require action for connector failures.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-connector",
+      "quote": "Check the box for Issues in your environment that require action. ... In Include these services, select Microsoft 365 suite. This selection ensures that admins receive all notifications for the Microsoft 365 suite, including Copilot connector notifications",
+      "severity": "minor",
+      "fix": "Complete the checklist instruction as: 'Subscribe to service health email by opening the service health customize section > email tab, checking Issues in your environment that require action, and selecting Microsoft 365 suite under Include these services.' Source: https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-connector."
+    },
+    {
+      "n": 86,
+      "where": "Governance controls: stopping unwanted indexing",
+      "type": "behaviour",
+      "claim": "Microsoft advises deleting and recreating a connection with an exclusion filter to stop indexing unwanted items.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-connector",
+      "quote": "To update this connection, first delete the existing connection and create a new one with a data source exclusion filter that excludes the items you no longer want to index.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 87,
+      "where": "Governance guidance versus Governance controls table",
+      "type": "consistency",
+      "claim": "The checklist directs readers to configure or check identity mapping, OAuth consumer permissions, connection state and service health email without corresponding controls rows.",
+      "status": "contradicted",
+      "source": "page",
+      "quote": "Choose the identity mapping ... create the OAuth consumer with Account, Repositories and Pull requests permissions ... Monitor the connection state ... subscribe to service health email. The table contains only access permissions, query string, staged rollout and Copilot Visibility.",
+      "severity": "minor",
+      "fix": "Remove the checklist's control-setting/checking directives for identity mapping, OAuth consumer permissions, connection-state monitoring and service-health email subscription, which have no table rows. Their verified explanatory statements elsewhere can remain; do not add controls rows as part of this correction."
+    },
+    {
+      "n": 88,
+      "where": "controls[2].note; Governance controls table",
+      "type": "absence",
+      "claim": "The Pull Request deployment page does not list a query string setting.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Bitbucket Pull Request connector query string repositories folders indexing filter. Read Pull Request deployment and overview; the deployment page lists no query string. The overview's metadata search filters are not an indexing query-string setting.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 89,
+      "where": "front matter: roadmapModified",
+      "type": "record",
+      "claim": "The roadmap modification timestamp is 2026-02-11T00:15:04.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"modified\": \"2026-02-11T00:15:04\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 90,
+      "where": "front matter: products",
+      "type": "record",
+      "claim": "The roadmap product is Microsoft Copilot (Microsoft 365).",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"products\": [\"Microsoft Copilot (Microsoft 365)\"]",
+      "severity": null,
+      "fix": null
+    }
+  ],
+  "precheck": {
+    "at": "2026-12-05T20:11:57.788Z",
+    "summary": {
+      "links": 9,
+      "unreachable": 0,
+      "uiPaths": 5,
+      "uiPathsWithMissingWords": 0,
+      "apiCalls": 0,
+      "apiCallsNotOnPage": 0,
+      "roadmapDrift": 0
+    },
+    "linkChecks": [
+      {
+        "url": "https://www.microsoft.com/microsoft-365/roadmap?id=515163",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoft-365/copilot/connectors/bitbucket-pull-request-overview",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoft-365/copilot/connectors/bitbucket-pull-request-deployment",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoft-365/copilot/connectors/bitbucket-knowledge-overview",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoft-365/copilot/connectors/bitbucket-knowledge-deployment",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoft-365/copilot/connectors/prerequisites",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-connector",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoft-365/copilot/connectors/staged-rollout",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/graph/api/resources/externalconnectors-externalconnection?view=graph-rest-beta",
+        "ok": true,
+        "status": 200
+      }
+    ],
+    "controlChecks": [
+      {
+        "index": 0,
+        "side": "ui",
+        "governs": "Whether indexed pull requests show only to people with Bitbucket access or to everyone",
+        "docs": "https://learn.microsoft.com/microsoft-365/copilot/connectors/bitbucket-pull-request-deployment",
+        "reachable": true,
+        "segments": [
+          "Copilot",
+          "Connectors",
+          "Gallery",
+          "Bitbucket Pull Request",
+          "Custom setup",
+          "Access permissions"
+        ],
+        "missing": []
+      },
+      {
+        "index": 1,
+        "side": "ui",
+        "governs": "Whether indexed Bitbucket documentation files show only to people with Bitbucket access or to everyone",
+        "docs": "https://learn.microsoft.com/microsoft-365/copilot/connectors/bitbucket-knowledge-deployment",
+        "reachable": true,
+        "segments": [
+          "Copilot",
+          "Connectors",
+          "Gallery",
+          "Bitbucket Knowledge",
+          "Custom setup",
+          "Access permissions"
+        ],
+        "missing": []
+      },
+      {
+        "index": 2,
+        "side": "ui",
+        "governs": "Which repositories or folders the Bitbucket Knowledge connector indexes",
+        "docs": "https://learn.microsoft.com/microsoft-365/copilot/connectors/bitbucket-knowledge-deployment",
+        "reachable": true,
+        "segments": [
+          "Copilot",
+          "Connectors",
+          "Gallery",
+          "Bitbucket Knowledge",
+          "Custom setup",
+          "Query string"
+        ],
+        "missing": []
+      },
+      {
+        "index": 3,
+        "side": "ui",
+        "governs": "Which users and groups see the connection's results during staged rollout",
+        "docs": "https://learn.microsoft.com/microsoft-365/copilot/connectors/staged-rollout",
+        "reachable": true,
+        "segments": [
+          "Copilot",
+          "Connectors",
+          "Your Connections",
+          "Staged Rollout",
+          "Edit"
+        ],
+        "missing": []
+      },
+      {
+        "index": 4,
+        "side": "ui",
+        "governs": "Whether a connection's data appears in Copilot Search and Copilot Chat",
+        "docs": "https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-connector",
+        "reachable": true,
+        "segments": [
+          "Copilot",
+          "Connectors",
+          "Your Connections",
+          "connection",
+          "Copilot Visibility"
+        ],
+        "missing": []
+      }
+    ],
+    "roadmapDrift": []
+  },
+  "history": []
+}

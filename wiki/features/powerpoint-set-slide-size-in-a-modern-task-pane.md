@@ -18,7 +18,7 @@ defaultState: "unknown"
 action: "prepare"
 licensing:
   model: "included"
-  notes: "PowerPoint for Mac needs a Microsoft 365 (or Office 365) subscription to activate, and some plans, such as Office 365 E1 and Microsoft 365 Business Basic, do not include the downloadable apps. Nothing licence-specific to the slide size task pane is published."
+  notes: "PowerPoint downloaded from the Mac App Store requires a Microsoft 365 or Office 365 subscription to activate; some plans, such as Office 365 E1 and Microsoft 365 Business Basic, do not include the downloadable apps. Other Office for Mac installations can also use volume licensing. Entitlement to this new pane in Office LTSC for Mac is not yet published."
 audiences: ["m365-admin","change-adoption"]
 tags: ["powerpoint","macos","microsoft-365-apps","microsoft-autoupdate"]
 sources:
@@ -33,6 +33,9 @@ sources:
     kind: "learn"
   - title: "Configuring Preferences for Microsoft AutoUpdate (MAU) in Microsoft 365 Enterprise"
     url: "https://learn.microsoft.com/microsoft-365-apps/mac/mau-preferences"
+    kind: "learn"
+  - title: "Configuring Microsoft AutoUpdate (MAU) for Organization Specific Updates"
+    url: "https://learn.microsoft.com/microsoft-365-apps/mac/mau-configure-organization-specific-updates"
     kind: "learn"
   - title: "Compare Microsoft 365 Insider channels"
     url: "https://learn.microsoft.com/microsoft-365-apps/insider/compare-channels"
@@ -58,13 +61,13 @@ controls:
   - governs: "Which update channel Office for Mac apps, PowerPoint included, receive builds from"
     scope: "user"
     ui:
-      surface: "Microsoft AutoUpdate (user's Mac)"
+      surface: "PowerPoint for Mac"
       path: "Help > Check for Updates > Advanced... > Current Channel (Preview)"
       docs: "https://learn.microsoft.com/microsoft-365-apps/insider/deploy/microsoft-autoupdate"
     api:
       kind: "other"
-      call: "com.microsoft.autoupdate2 ChannelName = Preview"
-      docs: "https://learn.microsoft.com/microsoft-365-apps/mac/mau-preferences"
+      call: "defaults write com.microsoft.autoupdate2 ChannelName -string Preview"
+      docs: "https://learn.microsoft.com/microsoft-365-apps/mac/mau-configure-organization-specific-updates"
     note: "Default Current. Accepted values include Current, Preview and Beta; Beta isn't supported. Decides when builds arrive, not whether this feature shows. Mac App Store installs use Current Channel only."
   - governs: "Whether the slide size task pane is available in PowerPoint for Mac"
     scope: "tenant"
@@ -80,24 +83,28 @@ changes:
     note: "First briefing for this roadmap item: a PowerPoint for Mac slide size task pane, with the Mac update channel controls that decide when early builds arrive."
   - date: "2026-12-05"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 4 of 47 statements contradicted, 3 unconfirmed; taken offline until corrected"
-version: 1
+  - date: "2026-12-05"
+    note: "Corrected the licensing statement (Mac App Store installs need a subscription; other installs can use volume licensing), the update channel row's starting app and terminal command, and update routes; removed unsupported placement and cross-platform claims."
+  - date: "2026-12-05"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 44 statements confirmed"
+version: 2
 verification:
-  status: "held"
+  status: "verified"
   date: "2026-12-05"
-  version: 1
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 47
-  confirmed: 40
-  unconfirmed: 3
-  contradicted: 4
-  attempts: 1
-  hash: "1ce54e6401199f78229e1e6716ac749c"
+  claims: 44
+  confirmed: 44
+  unconfirmed: 0
+  contradicted: 0
+  attempts: 0
+  hash: "411b7f1453b983844e95d807b23332e3"
 ---
 
 ## What's changing
 
-Microsoft plans to let PowerPoint for Mac users change slide size from a task pane at the side of the window, with the slides updating as the size changes. The roadmap item states that users will be able to choose common slide sizes, including new social media presets, or enter custom dimensions.
+Microsoft plans to let PowerPoint for Mac users change slide size from a task pane, with the slides updating as the size changes. The roadmap item states that users will be able to choose common slide sizes, including new social media presets, or enter custom dimensions.
 
 Microsoft Learn does not describe this feature yet, so what follows about its behaviour is the roadmap's description. Microsoft has not said whether the task pane replaces the existing way of changing slide size, which presets it offers, or what happens to content on slides that are resized. The Office for Mac release notes do not list the feature at the time of writing (December 2026).
 
@@ -121,12 +128,12 @@ Microsoft has not stated whether the task pane appears for everyone on arrival. 
 - No change: resizing is started by the user. Microsoft has not said whether picking a new size rescales existing slide content or asks first, so template owners should check that before resized branded decks circulate.
 
 **Change & support**
-- The slide size steps differ between Mac and other platforms once this lands, because the roadmap item lists only Mac. Expect questions from mixed Mac and Windows teams.
+- The roadmap item lists only Mac; check whether help desk instructions need separate Mac and Windows steps when the pane arrives. Expect questions from mixed Mac and Windows teams.
 - No admin setting to keep the previous experience is documented (see the controls table). The way to stage it is the Mac update channel: the Microsoft AutoUpdate (MAU) ChannelName preference defaults to Current, and Preview provides a preview of official releases.
 
 ## Cost and licensing
 
-- **Licence:** the Deploy Office for Mac from the Mac App Store page states that Word, Excel, PowerPoint and Outlook require a Microsoft 365 (or Office 365) subscription to activate, and that some subscriptions, such as Office 365 E1 and Microsoft 365 Business Basic, don't include the downloadable Office apps. The Overview of activation for Office for Mac page says a user who has not been assigned a licence can't activate and use Office on their Mac. The task pane is a feature of PowerPoint for Mac, so it falls under that requirement.
+- **Licence:** the Deploy Office for Mac from the Mac App Store page states that Word, Excel, PowerPoint and Outlook downloaded from the Mac App Store require a Microsoft 365 (or Office 365) subscription to activate, and that some subscriptions, such as Office 365 E1 and Microsoft 365 Business Basic, don't include the downloadable Office apps. Other Office for Mac installations can also use volume licensing: the Overview of activation for Office for Mac page says that how Office for Mac is activated depends on whether the organisation has a Microsoft 365 plan or a volume licence agreement. Entitlement to this new pane in Office LTSC for Mac is not yet published.
 - **Meter:** none is documented for this feature.
 - **Specific to this feature:** Microsoft publishes no separate licence, add-on or price for the slide size task pane at the time of writing (December 2026).
 - **Indirect costs:** updating help desk scripts and Mac training material, and any time spent checking resized branded templates.
@@ -137,7 +144,7 @@ Microsoft has not stated whether the task pane appears for everyone on arrival. 
 - **Cloud:** Worldwide (Standard Multi-Tenant), as the record lists it.
 - **Release phases:** Preview and General Availability, per the record.
 - **Users:** PowerPoint for Mac users on a Microsoft 365 or Office 365 subscription that includes the desktop apps.
-- **Rollout mechanics:** Office for Mac updates arrive through Microsoft AutoUpdate. The Microsoft 365 Insider channels, Current Channel (Preview) and Beta Channel, give early access to features; Beta Channel isn't supported. Installations from the Mac App Store can use only Current Channel.
+- **Rollout mechanics:** Office for Mac apps installed from Microsoft's CDN receive updates through Microsoft AutoUpdate; apps installed from the Mac App Store are updated by the App Store. The Microsoft 365 Insider channels, Current Channel (Preview) and Beta Channel, give early access to features; Beta Channel isn't supported. Installations from the Mac App Store can use only Current Channel.
 - **Roles:** no admin role is named for this feature, because no admin setting is documented for it.
 
 ## Governance guidance
@@ -162,7 +169,7 @@ Microsoft has not stated whether the task pane appears for everyone on arrival. 
 <table class="controls">
 <thead><tr><th>Control</th><th>Admin UI</th><th>API and automation</th></tr></thead>
 <tbody>
-<tr><td data-label="Control"><strong>Which update channel Office for Mac apps, PowerPoint included, receive builds from</strong><br><small>User</small><br><small class="controls__note">Default Current. Accepted values include Current, Preview and Beta; Beta isn't supported. Decides when builds arrive, not whether this feature shows. Mac App Store installs use Current Channel only.</small></td><td data-label="Admin UI"><strong>Microsoft AutoUpdate (user's Mac)</strong><br>Help › Check for Updates › Advanced... › Current Channel (Preview) <a href="https://learn.microsoft.com/microsoft-365-apps/insider/deploy/microsoft-autoupdate" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>API</strong><br><code>com.microsoft.autoupdate2 ChannelName = Preview</code> <a href="https://learn.microsoft.com/microsoft-365-apps/mac/mau-preferences" rel="noopener" class="controls__docs">Learn</a></td></tr>
+<tr><td data-label="Control"><strong>Which update channel Office for Mac apps, PowerPoint included, receive builds from</strong><br><small>User</small><br><small class="controls__note">Default Current. Accepted values include Current, Preview and Beta; Beta isn't supported. Decides when builds arrive, not whether this feature shows. Mac App Store installs use Current Channel only.</small></td><td data-label="Admin UI"><strong>PowerPoint for Mac</strong><br>Help › Check for Updates › Advanced... › Current Channel (Preview) <a href="https://learn.microsoft.com/microsoft-365-apps/insider/deploy/microsoft-autoupdate" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>API</strong><br><code>defaults write com.microsoft.autoupdate2 ChannelName -string Preview</code> <a href="https://learn.microsoft.com/microsoft-365-apps/mac/mau-configure-organization-specific-updates" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Whether the slide size task pane is available in PowerPoint for Mac</strong><br><small>Tenant</small><br><small class="controls__note">No admin centre setting, Cloud Policy setting or Mac preference for this feature is documented at the time of writing (December 2026).</small></td><td data-label="Admin UI"><em class="controls__gap">Not yet documented</em></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
 </tbody>
 </table>
@@ -179,19 +186,6 @@ No setting in Microsoft Learn turns the slide size task pane on or off at the ti
 
 <!-- rationale
 risk: Low. The roadmap item describes a new way to change an existing presentation setting in PowerPoint for Mac, and describes no new data access, sharing or automated action.
-cost: Low. Microsoft publishes no separate licence or meter for the task pane; PowerPoint for Mac already needs a Microsoft 365 or Office 365 subscription with the desktop apps. The cost is help desk and guidance time.
-impact: Low. Only PowerPoint for Mac users who change slide size will meet the task pane; the roadmap item lists Mac as its only platform.
--->
-
-<!-- verifier-findings (2026-12-05, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, major] What's changing / behaviour: This task pane is located at the side of the window. | Found: Searched: PowerPoint Mac slide size modern task pane social media presets default resizing rollout; "PowerPoint" "slide size" "task pane". Read roadmap and Mac release notes; search describes add-in panes, not this feature's placement. | Fix: Remove 'at the side of the window' from the opening sentence; the roadmap documents a task pane without specifying its placement.
-- [contradicted, blocker] front matter: licensing.notes; Cost and licensing; rationale: cost / licensing: PowerPoint for Mac requires a Microsoft 365 or Office 365 subscription to activate, regardless of installation source. | Found: How you activate Office for Mac depends on whether your organization has a Microsoft 365 plan or has a volume license agreement. | Fix: Replace the blanket requirement in licensing notes, Cost and licensing and the cost rationale with: 'PowerPoint downloaded from the Mac App Store requires a Microsoft 365 or Office 365 subscription to activate. Other Office for Mac installations can also use volume licensing. Entitlement to this new pane in Office LTSC for Mac is not yet published.' Cite https://learn.microsoft.com/microsoft-365-apps/mac/deploy-mac-app-store and https://learn.microsoft.com/microsoft-365-apps/mac/overview-of-activation-for-office-for-mac. | Source: https://learn.microsoft.com/microsoft-365-apps/mac/overview-of-activation-for-office-for-mac
-- [contradicted, blocker] controls[0].ui; Governance controls table / admin-path: In Microsoft AutoUpdate, follow Help > Check for Updates > Advanced... > Current Channel (Preview). | Found: Open any app, such as Word, and then select Check for Updates on the Help menu. In the Microsoft AutoUpdate dialog that appears, select Advanced... | Fix: Set controls[0].ui.surface to 'PowerPoint for Mac' and retain path 'Help > Check for Updates > Advanced... > Current Channel (Preview)'. This route starts in an Office app and then opens Microsoft AutoUpdate, not in Microsoft AutoUpdate's own Help menu. Keep the existing docs URL and update the rendered table. | Source: https://learn.microsoft.com/microsoft-365-apps/insider/deploy/microsoft-autoupdate
-- [contradicted, blocker] controls[0].api; Governance controls table / command: The automation call to select Preview is com.microsoft.autoupdate2 ChannelName = Preview. | Found: You can also use the following terminal commands to achieve the same goal on a single device: defaults write com.microsoft.autoupdate2 ChannelName -string Custom | Fix: Replace controls[0].api.call with 'defaults write com.microsoft.autoupdate2 ChannelName -string Preview' and controls[0].api.docs with 'https://learn.microsoft.com/microsoft-365-apps/mac/mau-configure-organization-specific-updates'. Add that page to sources. The command syntax is documented there; Preview is an accepted ChannelName value on the already cited MAU preferences page. Update the rendered table. | Source: https://learn.microsoft.com/microsoft-365-apps/mac/mau-configure-organization-specific-updates
-- [contradicted, blocker] Scope: Rollout mechanics / behaviour: Office for Mac updates arrive through Microsoft AutoUpdate without an installation-source exception. | Found: When Office apps are deployed through the Mac App Store, it's the sole responsibility of the App Store to keep those apps up to date. Conversely, apps deployed from Microsoft's CDN are updated through the Microsoft AutoUpdate (MAU) tool. | Fix: Replace 'Office for Mac updates arrive through Microsoft AutoUpdate' with 'Office for Mac apps installed from Microsoft's CDN receive updates through Microsoft AutoUpdate; apps installed from the Mac App Store are updated by the App Store.' Cite https://learn.microsoft.com/microsoft-365-apps/mac/deploy-mac-app-store. | Source: https://learn.microsoft.com/microsoft-365-apps/mac/deploy-mac-app-store
-- [unsupported, major] Risk assessment: Change & support / behaviour: Slide size steps will differ between Mac and other platforms once this feature lands. | Found: Searched: PowerPoint Mac slide size modern task pane social media presets default resizing rollout; "PowerPoint" "slide size" "task pane". Read roadmap and Mac release notes; Mac listing states scope, not that other platforms retain different steps. | Fix: Replace 'The slide size steps differ between Mac and other platforms once this lands, because the roadmap item lists only Mac' with 'The roadmap item lists only Mac; check whether help desk instructions need separate Mac and Windows steps when the pane arrives.'
-These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [unsupported, minor] rationale: impact / behaviour: Only Mac users who change slide size will encounter the pane. | Found: Searched: PowerPoint Mac slide size modern task pane social media presets default resizing rollout; "PowerPoint" "slide size" "task pane". Read roadmap and Mac release notes; neither specifies when the pane appears or excludes other users from seeing it. | Fix: Replace the impact rationale with 'Low. The change concerns slide sizing for PowerPoint for Mac users; the roadmap lists Mac as its only platform. Microsoft has not stated when the pane appears.'
+cost: Low. Microsoft publishes no separate licence or meter for the task pane. PowerPoint downloaded from the Mac App Store requires a Microsoft 365 or Office 365 subscription to activate; other Office for Mac installations can also use volume licensing. The cost is help desk and guidance time.
+impact: Low. The change concerns slide sizing for PowerPoint for Mac users; the roadmap lists Mac as its only platform. Microsoft has not stated when the pane appears.
 -->

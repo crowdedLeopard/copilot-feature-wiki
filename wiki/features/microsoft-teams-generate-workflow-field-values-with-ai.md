@@ -37,14 +37,17 @@ sources:
   - title: "Manage flows in Microsoft Teams"
     url: "https://learn.microsoft.com/power-automate/teams/teams-app-home"
     kind: "learn"
-  - title: "Use app centric management to manage access to apps"
-    url: "https://learn.microsoft.com/microsoftteams/app-centric-management"
+  - title: "Manage add-ins in the Microsoft 365 admin center"
+    url: "https://learn.microsoft.com/microsoft-365/admin/manage/manage-addins-in-the-admin-center?view=o365-worldwide"
     kind: "learn"
   - title: "Whether the Workflows app is allowed or blocked for the organisation (Teams admin center)"
     url: "https://learn.microsoft.com/microsoftteams/manage-apps"
     kind: "learn"
   - title: "Whether the Workflows app is allowed or blocked for the organisation (PowerShell)"
     url: "https://learn.microsoft.com/powershell/module/microsoftteams/update-m365teamsapp?view=teams-ps"
+    kind: "learn"
+  - title: "Which users and groups can use the Workflows app (Everyone, Specific users or groups, No one) (Teams admin center)"
+    url: "https://learn.microsoft.com/microsoftteams/app-centric-management"
     kind: "learn"
 videos: []
 related: ["m365-ai-workflows-in-teams-workflows-app-and-sharepoint-document-libraries","app-management"]
@@ -93,19 +96,23 @@ changes:
     note: "Added that the Users and groups availability route requires app-centric management, and how non-migrated and migrated tenants allow the Workflows app."
   - date: "2026-12-05"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 50 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 3
+  - date: "2026-12-05"
+    note: "Corrected the Microsoft 365 admin center route to Integrated apps (Show all > Settings > Integrated apps) and cited the page that gives it."
+  - date: "2026-12-05"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 49 statements confirmed"
+version: 4
 verification:
-  status: "held"
+  status: "verified"
   date: "2026-12-05"
-  version: 3
+  version: 4
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 50
+  claims: 49
   confirmed: 49
   unconfirmed: 0
-  contradicted: 1
-  attempts: 3
-  hash: "0ba213296db77a3416375aef0ffe5eae"
+  contradicted: 0
+  attempts: 0
+  hash: "37cbd549cb5fbb2f4038a5ab1e292881"
 ---
 
 ## What's changing
@@ -185,7 +192,7 @@ Microsoft has not stated whether the option appears for all workflow builders on
 
 Microsoft Learn documents no setting that turns AI-generated field values on or off separately (December 2026). The documented app controls act on the whole Workflows app in Teams: Learn states the app must be enabled for flow creation in Teams to work, so blocking it removes more than the AI option. Microsoft recommends the Teams Administrator role for managing apps in the Teams admin center; some administrators with higher-privilege roles can also manage apps. App availability changes take up to 24 hours to take effect; in rare cases, changes can take up to six days to reflect in the client.
 
-To allow the Workflows app, tenants not migrated to unified app management must allow it in both the Teams admin center and Microsoft 365 admin center > Integrated apps; migrated tenants can allow it in either admin centre.
+To allow the Workflows app, tenants not migrated to unified app management must allow it in both the Teams admin center and Microsoft 365 admin center > Show all > Settings > Integrated apps; migrated tenants can allow it in either admin centre.
 
 ## Open questions
 
@@ -199,10 +206,4 @@ To allow the Workflows app, tenants not migrated to unified app management must 
 risk: Medium. The roadmap plans AI-generated values at run time; confirm review behaviour before using them in unattended workflows. Microsoft documents no switch for this option; the documented app-access controls below act on the whole Workflows app, not this option separately.
 cost: Low. Learn says Power Automate with Teams needs no additional licence; whether AI-generated values consume credits is not yet published, so the known cost is admin and support time.
 impact: Medium. People who build workflows in the Teams Workflows app notice it, with potential effects on recipients depending on which fields Microsoft supports.
--->
-
-<!-- verifier-findings (2026-12-05, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] Governance controls: final paragraph / admin-path: Microsoft 365 admin center > Integrated apps is the navigation route to the Integrated apps page. | Found: From the left navigation bar, select ... Show all, and then select Settings to expand it. Under Settings, select Integrated apps. | Fix: Replace 'Microsoft 365 admin center > Integrated apps' with 'Microsoft 365 admin center > Show all > Settings > Integrated apps'. Add https://learn.microsoft.com/microsoft-365/admin/manage/manage-addins-in-the-admin-center?view=o365-worldwide to sources for this navigation route; retain the existing unified-app-management qualification. | Source: https://learn.microsoft.com/microsoft-365/admin/manage/manage-addins-in-the-admin-center?view=o365-worldwide
 -->

@@ -107,15 +107,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 67 statements not yet confirmed"
   - date: "2026-12-01"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 58 statements not yet confirmed"
+  - date: "2026-12-05"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 62 statements not yet confirmed"
 version: 4
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-01"
+  date: "2026-12-05"
   version: 4
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 58
-  confirmed: 56
+  claims: 62
+  confirmed: 60
   unconfirmed: 1
   contradicted: 1
   attempts: 0
@@ -214,10 +216,10 @@ cost: Variable. The Customer Intent Agent page lists a pay-as-you-go plan as a p
 impact: Low. Representatives in the experience profiles an administrator selects see the actions; other users and customers do not.
 -->
 
-<!-- verifier-findings (2026-12-01, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-05, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[0].ui; Governance controls: rendered row 1; Governance guidance: At rollout / admin-path: The printed Copilot Service admin center path reaches Actions and the page where experience profiles are selected. | Found: Select Productivity in Support experience. ... Select Manage for Intent-based suggestions. ... In the Turn on intent-based suggestions section ... Actions ... In Enable in experience profiles, select Select experience profiles. | Fix: Extend controls[0].ui.path and the rendered path to 'Support experience > Productivity > Intent-based suggestions > Manage > Turn on intent-based suggestions > Actions > Enable in experience profiles > Select experience profiles'. The existing path reaches enablement but stops before the row's profile-selection control. | Source: https://learn.microsoft.com/dynamics365/contact-center/administer/enable-intent-for-service-reps
-- [unsupported, minor] rationale: impact / behaviour: Customers do not see the actions. | Found: Searched: "next best actions" customers representatives experience profiles visibility. Read use-intent-suggestions, enable-intent-for-service-reps, configure-copilot-features, cs-contact-center-copilot-setup and the tool reference; none explicitly states customer exclusion. | Fix: Replace the impact rationale with 'Low. Representatives in the experience profiles an administrator selects see the actions.' Remove the unsupported customer exclusion.
-- [contradicted, minor] Governance guidance: Before rollout and After rollout; Governance controls / consistency: The checklist asks readers to check prerequisite, billing, security-role, data-movement and consumption controls without corresponding table rows. | Found: Confirm that Intent or knowledge management is configured and that Ask a question is enabled ... Watch Copilot Credits consumption and the quota alerts ... The controls table does not cover the prerequisite, billing, security-role and data-movement checks in the governance checklist. | Fix: Remove the four Before rollout checklist bullets and the After rollout bullet 'Watch Copilot Credits consumption and the quota alerts Dynamics 365 sends.' Retain the explanatory facts elsewhere; do not add control rows.
+- [supported, minor] controls[0].ui; Governance controls: row 1; Governance guidance: At rollout / admin-path: The printed Copilot Service admin center path reaches Actions and the page on which administrators select experience profiles. | Found: Select Productivity in Support experience. ... Select Manage for Intent-based suggestions. ... In the Turn on intent-based suggestions section ... Actions ... In Enable in experience profiles, select Select experience profiles. | Fix: Extend controls[0].ui.path and the rendered row 1 path to 'Support experience > Productivity > Intent-based suggestions > Manage > Turn on intent-based suggestions > Actions > Enable in experience profiles > Select experience profiles'. The existing path reaches enablement but stops before profile selection. | Source: https://learn.microsoft.com/dynamics365/contact-center/administer/enable-intent-for-service-reps
+- [unsupported, minor] rationale: impact / behaviour: Customers do not see the actions. | Found: Searched: Dynamics 365 next best actions customers see actions experience profiles visibility. Read use-intent-suggestions, enable-intent-for-service-reps, configure-copilot-features, cs-contact-center-copilot-setup and suggest_next_action_for_case; none explicitly states customer exclusion. | Fix: Replace the impact rationale with 'Low. Representatives in the experience profiles an administrator selects see the actions.' Remove the unsupported customer exclusion without adding a claim about customer visibility.
+- [contradicted, minor] Governance guidance: Before rollout and After rollout; Governance controls / consistency: The governance checklist asks readers to check prerequisite, billing, security-role, data-movement and consumption controls that have no corresponding controls-table rows. | Found: Confirm that Intent or knowledge management is configured and that Ask a question is enabled ... Watch Copilot Credits consumption and the quota alerts ... The controls table does not cover the prerequisite, billing, security-role and data-movement checks in the governance checklist. | Fix: Remove the four Before rollout checklist bullets and the After rollout bullet 'Watch Copilot Credits consumption and the quota alerts Dynamics 365 sends.' Retain the explanatory facts elsewhere. Do not add control rows.
 -->

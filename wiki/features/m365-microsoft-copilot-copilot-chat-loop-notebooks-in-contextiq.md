@@ -18,18 +18,18 @@ defaultState: "user-opt-in"
 action: "review"
 licensing:
   model: "included"
-  notes: "Microsoft's Copilot requirements page says Copilot Chat is available to users with an eligible Microsoft 365 subscription. Nothing specific to this feature, such as whether it needs a Microsoft 365 Copilot licence, is published."
+  notes: "The Microsoft Copilot overview says Copilot Chat (Basic) is included with eligible Microsoft 365 licenses. Nothing specific to this feature, such as whether it needs a Microsoft 365 Copilot licence, is published."
 audiences: ["m365-admin","change-adoption","end-user"]
 tags: ["copilot-chat","context-iq","microsoft-loop","copilot-notebooks","cloud-policy","m365-copilot"]
 sources:
   - title: "Admin policies for Copilot Pages and Copilot Notebooks"
     url: "https://learn.microsoft.com/microsoft-365/loop/cpcn-admin-configuration"
     kind: "learn"
-  - title: "Microsoft Copilot requirements"
-    url: "https://learn.microsoft.com/copilot/plan/microsoft-copilot-requirements"
-    kind: "learn"
   - title: "Microsoft Copilot overview"
     url: "https://learn.microsoft.com/copilot/plan/copilot-overview"
+    kind: "learn"
+  - title: "Overview of Cloud Policy service for Microsoft 365"
+    url: "https://learn.microsoft.com/microsoft-365-apps/admin-center/overview-cloud-policy"
     kind: "learn"
   - title: "Archived Microsoft 365 Copilot release notes"
     url: "https://learn.microsoft.com/microsoft-365/copilot/release-notes-archive"
@@ -47,7 +47,7 @@ controls:
       path: "Customization > Policy Management > policy configuration > Choose the scope > Configure Settings > Create and view Copilot Pages and Copilot Notebooks"
       docs: "https://learn.microsoft.com/microsoft-365/loop/cpcn-admin-configuration"
     api: null
-    note: "Applies to Copilot Pages and Copilot Notebooks; the page does not mention Loop Notebooks or Context IQ. Not configured means available."
+    note: "The page does not mention Loop Notebooks or Context IQ. Not configured makes creation and integration available, except users whose OneDrive creation is disabled cannot create Copilot Pages or Copilot Notebooks."
   - governs: "Tenant or user switch for scoping Copilot Chat prompts to Loop Notebooks content"
     scope: "tenant"
     ui: null
@@ -62,19 +62,23 @@ changes:
     note: "New briefing: Context IQ in Copilot Chat can scope prompts to Loop Notebooks content; launched, with no dedicated admin control documented."
   - date: "2026-12-05"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 42 statements contradicted, 3 unconfirmed; taken offline until corrected"
-version: 1
+  - date: "2026-12-05"
+    note: "Corrected: the Cloud Policy default now notes that users with OneDrive creation disabled cannot create notebooks; removed wording about own notebooks and no new data path; licensing now cites the Copilot overview."
+  - date: "2026-12-05"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 46 statements not yet confirmed"
+version: 2
 verification:
-  status: "held"
+  status: "verified-with-gaps"
   date: "2026-12-05"
-  version: 1
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 42
-  confirmed: 38
-  unconfirmed: 3
-  contradicted: 1
-  attempts: 1
-  hash: "2873ae11cdb5eb87c0703297a9441d20"
+  claims: 46
+  confirmed: 46
+  unconfirmed: 0
+  contradicted: 0
+  attempts: 0
+  hash: "a66df9688b2d94cb5c4b73c53b0f8104"
 ---
 
 ## What's changing
@@ -87,7 +91,7 @@ The roadmap item lists the feature as **Launched**, General Availability, with a
 
 ## Why it matters
 
-This is a convenience for users rather than a new data path: the roadmap describes users narrowing a prompt to their own notebook content. The roadmap describes it as something each user chooses to do in the Files tab, and Microsoft documents no admin switch for it, so if nobody acts it is simply available to Copilot Chat users on the web.
+This is a convenience for users: the roadmap describes scoping a prompt to their Loop Notebooks content. The roadmap describes it as something each user chooses to do in the Files tab, and Microsoft documents no admin switch for it, so if nobody acts it is simply available to Copilot Chat users on the web.
 
 The service-owner work is small: be ready to answer questions about where "Loop Notebooks" content lives and why it appears in the Files tab, and, if your organisation has turned off Copilot Notebooks through Cloud Policy, confirm with Microsoft whether that setting also hides this content in Context IQ.
 
@@ -107,7 +111,7 @@ The service-owner work is small: be ready to answer questions about where "Loop 
 
 ## Cost and licensing
 
-- **Licence.** The Microsoft Copilot requirements page states that Microsoft Copilot Chat is available to users with an eligible Microsoft 365 subscription. Whether scoping to Loop Notebooks content needs a Microsoft 365 Copilot licence is not yet published.
+- **Licence.** The Microsoft Copilot overview says Copilot Chat (Basic) is included with eligible Microsoft 365 licenses. Whether scoping to Loop Notebooks content needs a Microsoft 365 Copilot licence is not yet published.
 - **Meter.** No meter or charge specific to this feature is published.
 - **Indirect costs.** User communication and help-desk briefing.
 
@@ -122,7 +126,7 @@ The service-owner work is small: be ready to answer questions about where "Loop 
 ## Governance guidance
 
 ### Before rollout
-- Confirm whether your tenant has set the **Create and view Copilot Pages and Copilot Notebooks** Cloud Policy setting, and for which groups, so you know who can create notebooks at all.
+- Confirm whether your tenant has set the **Create and view Copilot Pages and Copilot Notebooks** Cloud Policy setting, and for which groups, to understand the policy restriction on notebook creation.
 - Check with Microsoft (Message center or a support case) whether "Loop Notebooks" in this roadmap item means Copilot Notebooks, Loop workspaces or both.
 
 ### At rollout
@@ -140,7 +144,7 @@ The service-owner work is small: be ready to answer questions about where "Loop 
 <table class="controls">
 <thead><tr><th>Control</th><th>Admin UI</th><th>API and automation</th></tr></thead>
 <tbody>
-<tr><td data-label="Control"><strong>Whether users can create and view Copilot Pages and Copilot Notebooks</strong><br><small>Group</small><br><small class="controls__note">Applies to Copilot Pages and Copilot Notebooks; the page does not mention Loop Notebooks or Context IQ. Not configured means available.</small></td><td data-label="Admin UI"><strong>Microsoft 365 Apps admin center</strong><br>Customization › Policy Management › policy configuration › Choose the scope › Configure Settings › Create and view Copilot Pages and Copilot Notebooks <a href="https://learn.microsoft.com/microsoft-365/loop/cpcn-admin-configuration" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
+<tr><td data-label="Control"><strong>Whether users can create and view Copilot Pages and Copilot Notebooks</strong><br><small>Group</small><br><small class="controls__note">The page does not mention Loop Notebooks or Context IQ. Not configured makes creation and integration available, except users whose OneDrive creation is disabled cannot create Copilot Pages or Copilot Notebooks.</small></td><td data-label="Admin UI"><strong>Microsoft 365 Apps admin center</strong><br>Customization › Policy Management › policy configuration › Choose the scope › Configure Settings › Create and view Copilot Pages and Copilot Notebooks <a href="https://learn.microsoft.com/microsoft-365/loop/cpcn-admin-configuration" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
 <tr><td data-label="Control"><strong>Tenant or user switch for scoping Copilot Chat prompts to Loop Notebooks content</strong><br><small>Tenant</small><br><small class="controls__note">Microsoft documents no setting for this Context IQ scope at the time of writing (December 2026).</small></td><td data-label="Admin UI"><em class="controls__gap">Not yet documented</em></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
 </tbody>
 </table>
@@ -157,19 +161,13 @@ The Cloud Policy row governs Copilot Pages and Copilot Notebooks. Its page does 
 - Does scoping to Loop Notebooks content work for Copilot Chat users without a Microsoft 365 Copilot licence?
 
 <!-- rationale
-risk: Low. The roadmap describes a way for users to narrow grounding to their own Loop Notebooks content; the roadmap describes no new connector, action or sharing route.
-cost: Low. Copilot Chat is available to users with an eligible Microsoft 365 subscription; no price or meter specific to this feature is published, so the known cost is user communication.
-impact: Low. Only Copilot Chat users who keep Loop Notebooks content and choose to scope a prompt to it will notice; nothing changes for anyone else.
+risk: Low. The roadmap describes a way for users to narrow grounding to their Loop Notebooks content; the roadmap describes no new connector, action or sharing route.
+cost: Low. The Microsoft Copilot overview says Copilot Chat (Basic) is included with eligible Microsoft 365 licenses; no price or meter specific to this feature is published, so the known cost is user communication.
+impact: Low. Only Copilot Chat users who keep Loop Notebooks content and choose to scope a prompt to it will notice.
 -->
 
-<!-- verifier-findings (2026-12-05, held; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-05, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, major] Why it matters; rationale: risk / behaviour: The roadmap describes grounding in notebooks the user owns. | Found: Searched: "Loop Notebooks" Context IQ Copilot Chat Files tab licensing shared notebooks admin settings; "Loop Notebooks" licensing price meter prerequisites shared Context IQ. Read roadmap and relevant Learn results; "your" is not an ownership restriction. | Fix: Replace 'their own notebook content' with 'their Loop Notebooks content' in Why it matters, and replace 'their own Loop Notebooks content' with 'their Loop Notebooks content' in the risk rationale.
-- [unsupported, major] Why it matters / behaviour: This feature is not a new data path. | Found: Searched: Copilot Chat Context IQ Loop Notebooks reference source disable admin switch license price meter; "Loop Notebooks" "ContextIQ". Read roadmap, archived release notes and privacy-and-protections search excerpt; none establishes unchanged data access for this feature. | Fix: Replace 'This is a convenience for users rather than a new data path: the roadmap describes users narrowing a prompt to their own notebook content.' with 'This is a convenience for users: the roadmap describes scoping a prompt to their Loop Notebooks content.'
-- [contradicted, blocker] controls[0].note; Governance controls table; Governance guidance: Before rollout / default: Not configured means Copilot Pages and Copilot Notebooks are available, without qualification. | Found: If your organization disabled the creation of OneDrive, regardless of the setting noted here, these people in your organization can't create Copilot Pages or Copilot Notebooks. | Fix: Replace 'Not configured means available.' in the row note and rendered table with 'Not configured makes creation and integration available, except users whose OneDrive creation is disabled cannot create Copilot Pages or Copilot Notebooks.' In Before rollout, replace 'so you know who can create notebooks at all' with 'to understand the policy restriction on notebook creation'. Source: https://learn.microsoft.com/microsoft-365/loop/cpcn-admin-configuration. | Source: https://learn.microsoft.com/microsoft-365/loop/cpcn-admin-configuration
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] front matter: licensing.notes; Cost and licensing; rationale: cost / licensing: The Copilot requirements page says Copilot Chat is available with an eligible Microsoft 365 subscription. | Found: Copilot Chat (Basic) is the standalone baseline experience included with eligible Microsoft 365 licenses. | Fix: Replace the attribution in licensing.notes and Cost and licensing with: 'The Microsoft Copilot overview says Copilot Chat (Basic) is included with eligible Microsoft 365 licenses.' Cite https://learn.microsoft.com/copilot/plan/copilot-overview, which is already in sources; the requirements page now states that a Microsoft Copilot license is not required for Copilot Chat. | Source: https://learn.microsoft.com/copilot/plan/copilot-overview
-- [supported, minor] controls[0].ui; Governance controls table / admin-path: The group Cloud Policy path is Microsoft 365 Apps admin center > Customization > Policy Management > policy configuration > Choose the scope > Configure Settings > Create and view Copilot Pages and Copilot Notebooks. | Found: In Configure Settings, choose one of the following settings: For Create and view Copilot Pages and Copilot Notebooks | Fix: Keep the path. Add https://learn.microsoft.com/deployoffice/admincenter/overview-cloud-policy to sources; it confirms the Microsoft 365 Apps admin center surface and the route to policy configurations, while the existing cited article documents the setting and remaining steps. | Source: https://learn.microsoft.com/microsoft-365/loop/cpcn-admin-configuration
-- [unsupported, minor] rationale: impact / default: Nothing changes for anyone who does not keep Loop Notebooks content and choose to scope a prompt to it. | Found: Searched: "Loop Notebooks" "Files" Copilot release notes; "Loop Notebooks" "ContextIQ". Read roadmap and relevant Learn results; they establish the scoping capability, not an assurance that all other users' experience is unchanged. | Fix: Remove '; nothing changes for anyone else' from the impact rationale. Keep the low impact judgement without this absolute assertion about other users.
+- [supported, minor] controls[0].api; Governance controls table / absence: Automation is not documented for the group-scoped Copilot Pages and Copilot Notebooks policy shown in this row. | Found: Searched: "Create and view Copilot Pages and Copilot Notebooks" Graph PowerShell API Cloud Policy; "Copilot Pages" "Notebooks" "group-level" API Cloud Policy. Read learn.microsoft.com/graph/utcm-copilot-resources: TCM supports tenant-level policies only and fails for group-level settings. | Fix: Keep controls[0].api null for its group scope, but append to its note: 'No group-scoped automation is documented. Microsoft Graph Tenant Configuration Management supports this setting in preview only in tenant-level policies; it fails if the setting is configured in any group-level policy.' Cite https://learn.microsoft.com/graph/utcm-copilot-resources#prerequisites-and-permissions.
 -->
