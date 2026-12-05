@@ -71,7 +71,7 @@ sources:
     url: "https://learn.microsoft.com/partner-center/announcements/2026-june#work-iq-api-and-consumptive-pricing-update"
     kind: "learn"
 videos: []
-related: ["work-iq-a2a-and-mcp-long-running-tasks","work-iq","work-iq-granular-mcp-policies","spending-policies","copilot-credits"]
+related: ["work-iq","work-iq-granular-mcp-policies","spending-policies","copilot-credits"]
 controls:
   - governs: "Whether Work IQ MCP tool requests are governed by tenant policy"
     scope: "tenant"
@@ -110,7 +110,7 @@ controls:
     note: "Not documented at the time of writing (November 2026); the roadmap item describes the capability only."
 confidence: "medium"
 created: "2026-11-16"
-updated: "2026-12-04"
+updated: "2026-12-05"
 roadmapModified: "2026-12-04T00:17:04"
 changes:
   - date: "2026-11-16"
@@ -143,19 +143,23 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 97 statements confirmed"
   - date: "2026-12-05"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 97 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 6
+  - date: "2026-12-05"
+    note: "Corrected after verification: the spending-policy role sentence now says the Billing Administrator or Global Administrator requirement applies to delegated access, and that application calls must pass application-authorization checks."
+  - date: "2026-12-05"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 94 statements confirmed"
+version: 7
 verification:
-  status: "held"
+  status: "verified"
   date: "2026-12-05"
-  version: 6
+  version: 7
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 97
-  confirmed: 96
+  claims: 94
+  confirmed: 94
   unconfirmed: 0
-  contradicted: 1
-  attempts: 1
-  hash: "d1dc8be20abfd9c5cc30372290040271"
+  contradicted: 0
+  attempts: 0
+  hash: "360d63f53a339cd7c14312aec9d86592"
 ---
 
 ## What's changing
@@ -246,7 +250,7 @@ No setting documented at the time of writing (November 2026) turns elicitation o
 
 The Work IQ MCP policy page says the policy layer "can apply across Work IQ experiences" but documents it only for MCP tool requests; it does not say it covers A2A tasks or elicitation. Policy control is tenant-level: per-user, per-app and per-agent policy templates "aren't part of the initial policy control surface". That page names no endpoint for changing policy, so the first row has no automation entry.
 
-Spending policies limit who can consume credits and how much; they do not decide what a task may ask. The Graph spending-policy and usage-report APIs are in beta, and the Learn overview states their use in production applications is not supported. The overview also says creating a spending policy requires the Billing Administrator or Global Administrator directory role at runtime, and the serviceUsageRecords request shown above must select exactly one completed UTC day.
+Spending policies limit who can consume credits and how much; they do not decide what a task may ask. The Graph spending-policy and usage-report APIs are in beta, and the Learn overview states their use in production applications is not supported. For delegated access, the overview says creating a spending policy requires the signed-in user to have the Billing Administrator or Global Administrator directory role; application calls instead must pass application-authorization checks. The serviceUsageRecords request shown above must select exactly one completed UTC day.
 
 ## Open questions
 
@@ -260,13 +264,4 @@ Spending policies limit who can consume credits and how much; they do not decide
 risk: Medium. A task that can stop and ask for authorisation adds a new prompt path into agent runs, and Microsoft Learn documents no control specific to it; the existing Work IQ MCP tenant policy is documented for MCP tool requests, without specifying coverage of A2A tasks or elicitation.
 cost: Variable. Work IQ API usage consumes Copilot Credits under usage-based billing; no rate or charge specific to elicitation is published.
 impact: Low. The roadmap item is aimed at A2A and MCP callers, so those who notice are developers, agent owners and the users their agents prompt; administrators see nothing unless they govern Work IQ access.
--->
-
-<!-- verifier-findings (2026-12-05, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] Governance controls: final paragraph / role: Creating a spending policy requires the Billing Administrator or Global Administrator directory role at runtime. | Found: With delegated access, only Billing Administrators and Global Administrators can create spending policies. Application permissions also cover creating and updating spending policies and their service settings. | Fix: Replace the role sentence with: 'For delegated access, creating a spending policy requires the signed-in user to have the Billing Administrator or Global Administrator directory role; application calls instead must pass application-authorization checks.' The cited overview and https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/cost-management/spendingpolicy-create state this distinction. | Source: https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/cost-management/overview
-These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[1].ui; Governance controls table / admin-path: The spending-policy path is Copilot > Cost Management > Configuration > + Add spending policy > Identity > Select agents and services > Set limits and alerts > Select billing method. | Found: In the Microsoft 365 admin center, go to Copilot > Cost Management. Select the Configuration tab and then select + Add spending policy. Create and name the policy and then choose Identity as the scope. Select agents and services. Set limits and alerts. Select billing method. | Fix: The printed path reaches the correct billing page but stops before its override control. For changing the billing method, use 'Copilot > Cost Management > Configuration > + Add spending policy > Identity > Select agents and services > Set limits and alerts > Select billing method > Change'; the cited page limits the override to Global or Billing administrators. | Source: https://learn.microsoft.com/copilot/implement/usage-based-billing-manage-copilot-credits
-- [supported, minor] controls[1].api; controls[1].note; Governance controls table / command: PATCH https://graph.microsoft.com/beta/copilot/costManagement/spendingPolicies/{id} updates periodLimit, perUserLimit and billingMethods. | Found: PATCH /copilot/costManagement/spendingPolicies/{id} The following properties can be updated: `displayName`, `periodLimit`, `perUserLimit`, and `billingMethods`. | Fix: Keep the call unchanged. Add to its note: 'When changing stored non-pay-as-you-go funding to include payAsYouGo, also supply a complete billingInstrument with billingSubscriptionId, billingResourceGroup and billingRegion; billingRegion is a supported billing-geography key.' This conditional billing-setting property is now documented on the cited update reference. | Source: https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/cost-management/spendingpolicy-update
 -->

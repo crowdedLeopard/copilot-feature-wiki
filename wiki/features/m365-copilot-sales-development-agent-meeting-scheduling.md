@@ -131,15 +131,17 @@ changes:
     note: "Corrected after the independent check: the blocking guidance and notes now say Microsoft documents blocking agent access across the organisation, without claiming it turns off every instance; added the Frontier page as the source for the Global Administrator requirement."
   - date: "2026-12-04"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 75 statements confirmed"
+  - date: "2026-12-05"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 82 statements not yet confirmed"
 version: 5
 verification:
-  status: "verified"
-  date: "2026-12-04"
+  status: "verified-with-gaps"
+  date: "2026-12-05"
   version: 5
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 75
-  confirmed: 75
+  claims: 82
+  confirmed: 82
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -242,4 +244,12 @@ The Block action works on the agent as a whole. [The agent actions page document
 risk: Medium. The agent would act on its own, writing to a seller's calendar and sending invitations to an external prospect; Microsoft documents admin activation scoping and a Block action, but no switch for scheduling alone.
 cost: Variable. Microsoft publishes Copilot Credits consumption billing for the Sales Development agent public preview from December 7, 2026; general-availability pricing for meeting scheduling is not yet confirmed.
 impact: Low. Sellers and prospects of the sales teams that use a Sales Development agent notice it; the preview page lets admins choose which users or groups can create instances.
+-->
+
+<!-- verifier-findings (2026-12-05, verified-with-gaps; checked by gpt-6.1-sol)
+The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
+- [supported, minor] Cost and licensing / absence: Whether the Sales Development agent at general availability needs an Agent 365 licence or a Copilot licence is not yet published. | Found: Searched: "Sales Development" "general availability" licensing. Read activation, Resources for Agents, Agent 365 overview, Frontier, service description and licensing FAQs. Scheduling-specific GA entitlement remains unstated, but general Agent 365 premium licensing is published. | Fix: Replace this sentence with: "A licence requirement specific to meeting scheduling at general availability is not yet published." The general Agent 365 per-user licensing statement immediately before it can remain.
+- [supported, minor] controls[0].api; Governance controls / command: POST /beta/copilot/admin/catalog/packages/{id}/activate activates an onboarded template for the managers allowed to create instances. | Found: Activate an already-onboarded agent template for the users or groups allowed to create instances from it, and apply the selected policy template. POST https://graph.microsoft.com/beta/copilot/admin/catalog/packages/{id}/activate | Fix: Append to controls[0].note and the matching rendered note: "The request body uses agentManagerScope to select users or groups allowed to create instances and policyTemplateId to select the saved policy template." Keep the HTTP method and path unchanged. | Source: https://learn.microsoft.com/microsoft-365-copilot/extensibility/api/admin-settings/package/copilotpackageactivationresult-activate
+- [supported, minor] controls[1].note; Governance controls / applicability: The package block call is a general control, with Sales Development agent package applicability not confirmed. | Found: A package represents an agent or a tool, such as a plugin, MCP server, or skill, in the organization catalog. The Package Management API enables IT administrators to view and manage agents and tools across your organization. | Fix: Replace "General control: Microsoft has not confirmed the Sales Development agent is a package in this API" in controls[1].note and its rendered note with "General control for agents in the organisation catalog; the Sales Development agent's package identifier is not published." Narrow the matching prose caveat to the unpublished package identifier. | Source: https://learn.microsoft.com/microsoft-365-copilot/extensibility/api/admin-settings/package/overview
 -->

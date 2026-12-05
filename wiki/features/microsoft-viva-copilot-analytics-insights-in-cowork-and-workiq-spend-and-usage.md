@@ -18,7 +18,7 @@ defaultState: "on"
 action: "act-now"
 licensing:
   model: "included"
-  notes: "Viva Insights manager and advanced analysis experiences require applicable Viva Insights licensing; Microsoft Copilot plans include these experiences for employees assigned a Copilot licence. Microsoft has not published a separate licence specific to the Consumption Dashboard."
+  notes: "Viva Insights manager and advanced analysis experiences require applicable Viva Insights licensing; Copilot plans include them for employees with a Copilot licence. Advanced analysis needs at least 50 assigned Viva Insights licences, met by combining Copilot and Viva Insights licences. Microsoft has not published a separate licence for the Consumption Dashboard."
 audiences: ["m365-admin","finops","service-owner","change-adoption"]
 tags: ["viva-insights","copilot-credits","cowork","work-iq","usage-based-billing","spending-policies","cost-management","finops","analytics","viva-feature-access-management"]
 sources:
@@ -109,7 +109,7 @@ controls:
     note: "UI path activates the default policy (Global or Billing administrator). The request body sets periodLimit and perUserLimit. Beta API."
 confidence: "medium"
 created: "2026-11-27"
-updated: "2026-12-03"
+updated: "2026-12-05"
 roadmapModified: "2026-07-13T23:07:14"
 changes:
   - date: "2026-11-27"
@@ -130,19 +130,23 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 80 statements not yet confirmed"
   - date: "2026-12-05"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 95 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 3
+  - date: "2026-12-05"
+    note: "Corrected licensing: added that access to advanced analysis requires at least 50 assigned Viva Insights licences, which Copilot and Viva Insights licences can combine to meet."
+  - date: "2026-12-05"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 85 statements confirmed"
+version: 4
 verification:
-  status: "held"
+  status: "verified"
   date: "2026-12-05"
-  version: 3
+  version: 4
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 95
-  confirmed: 94
+  claims: 85
+  confirmed: 85
   unconfirmed: 0
-  contradicted: 1
-  attempts: 1
-  hash: "63b6ae5dba77b6f8a7e31613b5f27c50"
+  contradicted: 0
+  attempts: 0
+  hash: "f99e4a5316705fd5efcb87f2c38bea8c"
 ---
 
 ## What's changing
@@ -179,7 +183,7 @@ The figures are not the bill. Microsoft says the dashboard's credit information 
 
 ## Cost and licensing
 
-- **Licence to view:** Viva Insights manager and advanced analysis experiences require applicable Viva Insights licensing; Microsoft Copilot plans include these experiences for employees assigned a Copilot licence ([Environment requirements for Viva Insights](https://learn.microsoft.com/viva/insights/advanced/setup-maint/environment-requirements)). Microsoft has not published a separate licence specific to the Consumption Dashboard.
+- **Licence to view:** Viva Insights manager and advanced analysis experiences require applicable Viva Insights licensing; Microsoft Copilot plans include these experiences for employees assigned a Copilot licence ([Environment requirements for Viva Insights](https://learn.microsoft.com/viva/insights/advanced/setup-maint/environment-requirements)). Access to advanced analysis requires at least 50 assigned Viva Insights licences, which can be met by a combination of Microsoft Copilot licences containing the Viva Insights service plan and Viva Insights licences ([Environment requirements for Viva Insights](https://learn.microsoft.com/viva/insights/advanced/setup-maint/environment-requirements)). Microsoft has not published a separate licence specific to the Consumption Dashboard.
 - **Meter:** the dashboard reports Copilot Credits, the currency for usage-based billing. Cowork is listed as "Copilot license required" among the services managed by usage-based billing, alongside the Work IQ API for custom apps and agents. Cowork and Work IQ API usage is metered in Copilot Credits.
 - **Cap:** spending policies set in Cost Management limit credits per policy and per user each month (controls table, spending policy row). Microsoft says that when users hit a limited policy budget they lose access to agents and services until credits reset on the first of the month, and that a policy uses prepaid credits before pay-as-you-go.
 - **Indirect:** admin time to set manager access and the exclusion list, and to reconcile financial totals against the monthly billing record.
@@ -241,12 +245,4 @@ The figures are not the bill. Microsoft says the dashboard's credit information 
 risk: Medium. It is on by default for managers whose team meets the minimum team size, Insights Analysts with global partition access and Global Administrators, and shows team-level Copilot Credit spend; Manager settings and the exclusion list govern who sees what.
 cost: Low. Microsoft has not published a separate licence specific to the dashboard. Cowork and Work IQ API usage is billed in Copilot Credits. The cost the sources show for the dashboard is admin time deciding who sees the data.
 impact: Medium. Managers, Insights analysts and Global Administrators get a new dashboard; Microsoft's page says consumption insights are currently available only to those roles.
--->
-
-<!-- verifier-findings (2026-12-05, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] front matter: licensing.notes; Cost and licensing: Licence to view / licensing: Microsoft Copilot plans include manager and advanced analysis experiences for employees assigned a Copilot licence, without stating the tenant-level qualification for accessing advanced analysis. | Found: At least 50 assigned Viva Insights licenses are required to access advanced analysis and the Microsoft Copilot Dashboard. This minimum threshold can be achieved through a combination of licenses. | Fix: Keep the inclusion statement, but add to licensing.notes and the Licence to view bullet: 'Access to advanced analysis requires at least 50 assigned Viva Insights licences, which can be met by a combination of Microsoft Copilot licences containing the Viva Insights service plan and Viva Insights licences.' Cite https://learn.microsoft.com/viva/insights/advanced/setup-maint/environment-requirements. Do not extend this threshold to the Consumption Dashboard itself: the passage names advanced analysis and the Microsoft Copilot Dashboard. | Source: https://learn.microsoft.com/viva/insights/advanced/setup-maint/environment-requirements
-These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[2].note; Governance controls / role: The web-app settings page identifies AI Administrator as the role for managing access. | Found: Manage access to the Viva Insights web app for individual users and groups. Applies to: AI Administrator | Fix: Keep AI Administrator, but add to controls[2].note: 'The settings page names AI Administrator; the VFAM feature table lists Global admin for Viva Insights web app (https://learn.microsoft.com/viva/feature-access-management#viva-features-management).' Both pages were read and give different role descriptions. | Source: https://learn.microsoft.com/viva/insights/advanced/admin/manage-settings-copilot-dashboard
 -->

@@ -120,15 +120,17 @@ changes:
     note: "Corrected after verification: the controls notes no longer rank the three switches from broadest to narrowest; added that the feature settings page lists Work IQ as Off by default; removed the sharing-review and author-permission checklist lines that had no control row."
   - date: "2026-12-04"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 66 statements confirmed"
+  - date: "2026-12-05"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 62 statements confirmed"
 version: 3
 verification:
   status: "verified"
-  date: "2026-12-04"
+  date: "2026-12-05"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 66
-  confirmed: 66
+  claims: 62
+  confirmed: 62
   unconfirmed: 0
   contradicted: 0
   attempts: 0

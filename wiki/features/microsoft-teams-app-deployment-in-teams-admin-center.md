@@ -91,15 +91,17 @@ changes:
     note: "New briefing: per-app installation replacing Installed apps in app setup policies, with install and availability controls and the read-only legacy list."
   - date: "2026-12-03"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 50 statements not yet confirmed"
+  - date: "2026-12-05"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 60 statements not yet confirmed"
 version: 1
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-03"
+  date: "2026-12-05"
   version: 1
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 50
-  confirmed: 49
+  claims: 60
+  confirmed: 59
   unconfirmed: 0
   contradicted: 1
   attempts: 0
@@ -195,11 +197,11 @@ cost: Low. Teams Apps is listed in Teams Business and Enterprise plans; the only
 impact: Low. Teams administrators notice the new screens; users notice only when an administrator installs, or stops installing, an app for them.
 -->
 
-<!-- verifier-findings (2026-12-03, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-05, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Cost and licensing: Indirect costs / licensing: An individual Teams app may require its own publisher subscription or license, separately from this installation setting. | Found: Some Teams apps require purchasing a service subscription to use app functionality. These service subscriptions are called Software as a Service (SaaS) offers. | Fix: Cite https://learn.microsoft.com/microsoftteams/purchase-third-party-apps for the sentence about an individual app carrying its own license. | Source: https://learn.microsoft.com/microsoftteams/purchase-third-party-apps
-- [supported, minor] Governance controls / behaviour: Purview Audit (Standard) keeps records for 90 days. | Found: In Audit (Standard), records are retained for 90 days, which means you can search for activities that occurred within the past three months. | Fix: Replace the retention sentence with: 'The Teams app-audit page still states 90 days, but the Purview auditing overview states that Audit (Standard) logs generated on or after October 17, 2023 have a default retention of 180 days.' Cite https://learn.microsoft.com/purview/audit-solutions-overview#audit-standard as well as the existing Teams audit page. | Source: https://learn.microsoft.com/microsoftteams/audit-app-management-activities
-- [supported, minor] Risk assessment: Data exposure / applicability: An app granted consent can access the specified organizational resources for users for whom the app is allowed. | Found: The app now has access to the specified resources for all users in your organization for whom the app is allowed. | Fix: Cite https://learn.microsoft.com/microsoftteams/manage-consent-app-permissions for the data-exposure sentence's premise about consented access to organizational information. | Source: https://learn.microsoft.com/microsoftteams/manage-consent-app-permissions
-- [contradicted, minor] Governance guidance; Governance controls table / consistency: Every control that the governance checklist asks readers to check has a controls-table row. | Found: Checklist: 'check that each pinned app is also installed for the same users' and 'Search Microsoft Purview Audit'. Table: per-app installation, app availability, and legacy Installed apps only. | Fix: The pinned-app check and the Purview Audit search have no corresponding controls-table rows. To reconcile without adding rows, remove the 'Leave Pinned apps ...' checklist bullet and the 'Search Microsoft Purview Audit ...' checklist bullet; retain the independently supported explanatory prose.
+- [supported, minor] Risk assessment: Data exposure / applicability: An allowed app with granted consent can access the specified organisational resources for its allowed users. | Found: The app now has access to the specified resources for all users in your organization for whom the app is allowed. | Fix: Cite https://learn.microsoft.com/microsoftteams/manage-consent-app-permissions for the data-exposure sentence's premise about consented access to organisational resources. | Source: https://learn.microsoft.com/microsoftteams/manage-consent-app-permissions
+- [supported, minor] Cost and licensing: Indirect costs / licensing: An individual Teams app may require a publisher subscription or licence distinct from the installation setting. | Found: Some Teams apps require purchasing a service subscription to use app functionality. These service subscriptions are called Software as a Service (SaaS) offers. | Fix: Cite https://learn.microsoft.com/microsoftteams/purchase-third-party-apps for the sentence about an individual app carrying its own publisher licence. Its new purchasing-retirement notice does not change this licensing statement. | Source: https://learn.microsoft.com/microsoftteams/purchase-third-party-apps
+- [supported, minor] Governance controls / behaviour: Purview Audit (Standard) keeps records for 90 days. | Found: In Audit (Standard), records are retained for 90 days, which means you can search for activities that occurred within the past three months. | Fix: Replace the sentence with: 'The Teams app-audit page still states 90 days, but the Purview auditing overview states that Audit (Standard) logs generated on or after October 17, 2023 have a default retention of 180 days.' Cite https://learn.microsoft.com/purview/audit-solutions-overview#audit-standard alongside the Teams audit page. | Source: https://learn.microsoft.com/microsoftteams/audit-app-management-activities
+- [contradicted, minor] Governance guidance; Governance controls table / consistency: The checklist's pinned-app check and Purview Audit search have corresponding controls-table rows. | Found: Checklist: 'Leave Pinned apps in app setup policies, and check that each pinned app is also installed for the same users'; 'Search Microsoft Purview Audit'. Table: per-app installation, app availability, and legacy Installed apps only. | Fix: Remove the 'Leave Pinned apps in app setup policies, and check that each pinned app is also installed for the same users' and 'Search Microsoft Purview Audit' checklist bullets to reconcile the checklist without adding controls rows. Retain the independently supported explanatory prose.
 -->

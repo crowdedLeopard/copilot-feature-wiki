@@ -5,7 +5,7 @@ roadmapId: 576754
 topic: "m365-copilot"
 products: ["Microsoft Copilot (Microsoft 365)","Dynamics 365 Supply Chain Management"]
 summary: "Demand planning adds a calculation accuracy page with SMAPE per planning object, history beside each forecast and an AI-written explanation of its drivers. The roadmap says it reaches users automatically; Learn documents no switch for it."
-status: "in-development"
+status: "launched"
 releasePhase: ["General Availability","Preview"]
 clouds: ["Worldwide (Standard Multi-Tenant)"]
 platforms: ["Web"]
@@ -42,6 +42,9 @@ sources:
     kind: "learn"
   - title: "Manage Dynamics 365 apps"
     url: "https://learn.microsoft.com/power-platform/admin/manage-apps"
+    kind: "learn"
+  - title: "WorksheetFunction.Forecast_ETS_STAT method (Excel)"
+    url: "https://learn.microsoft.com/office/vba/api/excel.worksheetfunction.forecast_ets_stat#remarks"
     kind: "learn"
   - title: "Dynamics 365 Supply Chain Management: Copilot and AI innovation - Understand forecast accuracy with AI explanations"
     url: "https://www.microsoft.com/microsoft-365/roadmap?id=576754"
@@ -90,8 +93,8 @@ controls:
     note: "Required per user in production environments. Needs at least License Administrator or User Administrator."
 confidence: "medium"
 created: "2026-11-27"
-updated: "2026-11-27"
-roadmapModified: "2026-10-16T19:08:38"
+updated: "2026-12-05"
+roadmapModified: "2026-12-04T23:17:31"
 changes:
   - date: "2026-11-27"
     note: "New briefing: calculation accuracy page with SMAPE and AI forecast explanations in Demand planning version 1.4."
@@ -101,28 +104,32 @@ changes:
     note: "Corrected the row-level access statements to apply to Contributors without the Manager or System Administrator role, removed the row-level open question, and narrowed the version 1.4 gap to its rollout schedule."
   - date: "2026-11-27"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 69 statements not yet confirmed"
-version: 2
+  - date: "2026-12-05"
+    note: "Status moved to Launched; completed the Copilot for demand planning path (Objects, Setting environment value, Add existing value) and cited a source for the SMAPE definition."
+  - date: "2026-12-05"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 68 statements not yet confirmed"
+version: 3
 verification:
   status: "verified-with-gaps"
-  date: "2026-11-27"
-  version: 2
+  date: "2026-12-05"
+  version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 69
-  confirmed: 69
+  claims: 68
+  confirmed: 68
   unconfirmed: 0
   contradicted: 0
   attempts: 0
-  hash: "81a41c5139246aa754e355d0d15bfd08"
+  hash: "55a20390ee76d9a3dc400688cf2a80d6"
 ---
 
 ## What's changing
 
-Demand planning in Dynamics 365 Supply Chain Management gets a page that shows how accurate each forecast is and explains, in natural language, what drove it. Microsoft's what's-new list for Demand planning version 1.4 describes a new **calculation accuracy page** for forecast time series. For each planning object in the forecast, it shows which demand forecasting algorithm was used and the resulting symmetric mean absolute percentage error (SMAPE, a measure of how far forecasts were from actual demand). It adds a model distribution chart and an average SMAPE indicator that responds to filters, and Learn says it improves on the explainability display previously in the forecast profile job run history.
+Demand planning in Dynamics 365 Supply Chain Management gets a page that shows how accurate each forecast is and explains, in natural language, what drove it. Microsoft's what's-new list for Demand planning version 1.4 describes a new **calculation accuracy page** for forecast time series. For each planning object in the forecast, it shows which demand forecasting algorithm was used and the resulting symmetric mean absolute percentage error (SMAPE, an accuracy measure based on percentage errors). It adds a model distribution chart and an average SMAPE indicator that responds to filters, and Learn says it improves on the explainability display previously in the forecast profile job run history.
 
 From that page a planner can drill into one planning object, such as a product and store, to see historical data alongside the calculated forecast and get a natural-language explanation of the factors driving it. The same version adds *Best fit model - version 4*, which uses SMAPE to choose between forecast models, and a view that splits each forecast into baseline, signals impact and manual adjustments.
 
-The roadmap item states that the feature is enabled for end users automatically. Its status is In development, with preview targeted for July CY2026 and general availability for October CY2026, for Worldwide (Standard Multi-Tenant) on the web. Microsoft Learn already lists the capability under Demand planning version 1.4, so the roadmap status and Learn differ on whether it has shipped.
+The roadmap item states that the feature is enabled for end users automatically. Its status is Launched, with preview dated July CY2026 and general availability October CY2026, for Worldwide (Standard Multi-Tenant) on the web. Microsoft Learn lists the capability under Demand planning version 1.4.
 
 ## Why it matters
 
@@ -193,7 +200,7 @@ For the service owner the decision is less about switching it off, for which Mic
 
 The table has no row that turns the forecast explanations off: Microsoft Learn documents no setting for this feature at the time of writing (November 2026). Two broader settings exist, and Learn does not say whether either covers it:
 
-- The **Copilot for demand planning** environment setting (Power Apps maker portal, Solutions > Default Solution > Settings > Copilot for demand planning), which Learn documents as turning *Analyze demand plans with Copilot* on or off, on by default, changed by a system administrator of the environment.
+- The **Copilot for demand planning** environment setting (Power Apps maker portal, with the target environment selected: Solutions > Default Solution > Objects > Settings > Copilot for demand planning > Setting environment value > Add existing value, then Yes or No), which Learn documents as turning *Analyze demand plans with Copilot* on or off, on by default, changed by a system administrator of the environment.
 - The tenant-level **Publish bots with AI features** setting (Power Platform admin center, Settings), enabled by default. Learn says that if it is disabled you can't use Copilot features in finance and operations apps, so it reaches well beyond this feature.
 
 The security role and licence rows decide who reaches Demand planning at all, not this page alone. Inside Demand planning, a system admin account manages row-level access rules under **Configuration > Row level access**. Users with Demand Planning Contributor, but not Demand Planning Manager or System Administrator, can view and edit only data granted by row-level access rules and see no data by default.
@@ -202,7 +209,7 @@ The security role and licence rows decide who reaches Demand planning at all, no
 
 - Does the **Copilot for demand planning** setting, or any other setting, turn off the AI explanations on the calculation accuracy page? Watch the Analyze demand plans with Copilot page and the Demand planning what's-new page.
 - What forecast data does the explanation send to an AI model, and in which region is it processed? Watch for a Responsible AI FAQ for this feature.
-- When will version 1.4 be offered to each existing Demand planning environment, given that the roadmap still shows In development? Watch the what's-new page and Message center.
+- When will version 1.4 be offered to each existing Demand planning environment? Watch the what's-new page and Message center.
 
 <!-- rationale
 risk: Medium. The explanations reach planners automatically and Microsoft Learn documents no switch for them, so access rests on the Demand planning roles and licence that already gate the app.
@@ -210,9 +217,11 @@ cost: Low. The page sits inside Demand planning, which needs a Demand planning l
 impact: Medium. Demand planners and planning managers see a new calculation accuracy page and AI explanations in the tool they forecast with.
 -->
 
-<!-- verifier-findings (2026-11-27, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-05, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] What's changing: SMAPE parenthesis / behaviour: SMAPE measures forecast accuracy through errors relative to observed demand. | Found: **SMAPE** metric. Returns the symmetric mean absolute percentage error metric, an accuracy measure based on percentage errors. | Fix: Add https://learn.microsoft.com/office/vba/api/excel.worksheetfunction.forecast_ets_stat#remarks to sources for the plain-language SMAPE definition, or remove the parenthetical definition. | Source: https://learn.microsoft.com/office/vba/api/excel.worksheetfunction.forecast_ets_stat#remarks
-- [supported, minor] Governance controls: Copilot for demand planning path / admin-path: The Power Apps maker portal route is Solutions > Default Solution > Settings > Copilot for demand planning. | Found: In the Objects list, select Settings. In the Copilot for demand planning row, select the link in the Display name column. In the Edit Copilot for demand planning dialog box, in the Setting environment value section, select Add existing value. | Fix: Complete the background setting path as 'Solutions > Default Solution > Objects > Settings > Copilot for demand planning > Setting environment value > Add existing value > Yes/No', selecting the target environment first. Keep its applicability limited to Analyze demand plans with Copilot. | Source: https://learn.microsoft.com/dynamics365/supply-chain/demand-planning/demand-planning-copilot
+- [supported, minor] controls[1].ui; Governance controls table / admin-path: Power Platform admin center > Manage > Environments > environment > Settings > Users + permissions > Users > user > Manage security roles manages user role assignments. | Found: select Manage ... select Environments ... select an environment ... Select Settings ... Select Users + permissions ... Users ... select a user ... Manage security roles. ... The specified steps help you manage only direct role assignments for the user. | Fix: Keep the path, but add to controls[1].note: 'This route manages only direct user role assignments; roles inherited through group teams are not shown or managed here.' The cited assign-security-roles page states this qualification. | Source: https://learn.microsoft.com/power-platform/admin/assign-security-roles
+- [supported, minor] Governance controls: Publish bots with AI features / admin-path: The Publish bots with AI features setting is found through Settings in Power Platform admin center. | Found: On the navigation pane, select Settings. ... select the row where the Name field is set to Publish bots with AI features. ... In the Publish Copilots with AI features dialog box, set the option to Enabled or Disabled | Fix: Replace the abbreviated parenthetical with 'Power Platform admin center > Settings > Publish bots with AI features > Publish Copilots with AI features > Enabled or Disabled', as documented at https://learn.microsoft.com/dynamics365/fin-ops-core/dev-itpro/copilot/enable-copilot. | Source: https://learn.microsoft.com/dynamics365/fin-ops-core/dev-itpro/copilot/enable-copilot
+- [supported, minor] Governance controls: Configuration > Row level access / admin-path: Demand planning > Configuration > Row level access reaches the row-level access rules page. | Found: On the navigation pane, select Configuration > Row level access. ... To add a new row-level access rule, select New ... To edit an existing row-level access rule, select the rule in the list, and then select Edit | Fix: Clarify that 'Demand planning > Configuration > Row level access' opens the rules list. For editing, give 'Configuration > Row level access > rule > Edit > Conditions' and 'Configuration > Row level access > rule > Edit > Users', as documented at https://learn.microsoft.com/dynamics365/supply-chain/demand-planning/users-access. | Source: https://learn.microsoft.com/dynamics365/supply-chain/demand-planning/users-access
+- [supported, minor] Why it matters: AI-generated text can be wrong / behaviour: Generated Copilot explanations can be factually wrong. | Found: As with any generative AI, Copilot responses aren't 100% factual. ... you should still use your judgment and review the output before you send it to others. | Fix: Add https://learn.microsoft.com/power-platform/transparency-note-copilot-data-security-privacy to sources for the warning that generated answers can be wrong. | Source: https://learn.microsoft.com/power-platform/transparency-note-copilot-data-security-privacy
 -->

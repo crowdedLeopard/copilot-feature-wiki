@@ -61,15 +61,17 @@ changes:
     note: "Corrected: Microsoft's January 9, 2026 release notes document Month view arrow-key navigation and automatic rollout, so the default is now on; narrowed the help desk and CalendarEnabled statements."
   - date: "2026-12-04"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 35 statements not yet confirmed"
+  - date: "2026-12-05"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 39 statements not yet confirmed"
 version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-04"
+  date: "2026-12-05"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 35
-  confirmed: 35
+  claims: 39
+  confirmed: 39
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -161,8 +163,8 @@ cost: Low. Microsoft publishes no separate licence or meter for this feature. It
 impact: Low. Only people who move around the calendar with the keyboard in Month view will notice, chiefly users who rely on the keyboard for accessibility.
 -->
 
-<!-- verifier-findings (2026-12-04, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-05, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Open questions: first bullet / admin-path: The user's keyboard-shortcut setting is under Outlook on the web Settings > General > Accessibility. | Found: In Outlook.com and the new Outlook on the web, select Settings > General > Accessibility. Under Keyboard shortcuts, select the option you want, and then select Save. | Fix: In the first Open questions bullet, replace 'Settings > General > Accessibility' with 'Settings > General > Accessibility > Keyboard shortcuts'. The printed path reaches the correct page but omits the setting's heading. | Source: https://support.microsoft.com/office/keyboard-shortcuts-for-outlook-3cdeb221-7ae5-4c1d-8c1d-9e63216c1efd
+- [supported, minor] Open questions: first bullet / admin-path: The user's Outlook on the web keyboard-shortcut setting is reached through Settings > General > Accessibility. | Found: In Outlook.com and the new Outlook on the web, select Settings > General > Accessibility. Under Keyboard shortcuts, select the option you want, and then select Save. | Fix: In the first Open questions bullet, replace 'Settings > General > Accessibility' with 'Settings > General > Accessibility > Keyboard shortcuts'. The printed route reaches the correct page but omits the setting's heading. | Source: https://support.microsoft.com/office/keyboard-shortcuts-for-outlook-3cdeb221-7ae5-4c1d-8c1d-9e63216c1efd
 -->

@@ -81,17 +81,19 @@ changes:
     note: "Corrected: removed the claims that exported files go anywhere and that stopping export means limiting Copilot; added the DLP rule's coverage limits; licensing model set to included; dropped checklist items with no control row."
   - date: "2026-12-02"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 42 statements not yet confirmed"
+  - date: "2026-12-05"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 51 statements not yet confirmed"
 version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-02"
+  date: "2026-12-05"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 42
-  confirmed: 42
+  claims: 51
+  confirmed: 50
   unconfirmed: 0
-  contradicted: 0
+  contradicted: 1
   attempts: 0
   hash: "197b529b3cdadf76dd89f482ca962f4b"
 ---
@@ -185,8 +187,9 @@ cost: Low. The only cost the sources show is admin and support time; Microsoft h
 impact: Medium. Copilot chat users who export responses notice new formats and model-written files; administrators and compliance teams notice more Copilot-generated documents.
 -->
 
-<!-- verifier-findings (2026-12-02, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-05, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[1].ui / admin-path: The Purview path is Data Loss Prevention > Policies > Create policy > Custom > Custom policy > Locations > Microsoft Copilot, Copilot Chat, and Copilot Cowork. | Found: Go to Data Loss Prevention > Policies and select + Create policy. Select the Custom template, then Custom policy. On the Locations page, set the Microsoft Copilot, Copilot Chat, and Copilot Cowork location to on. | Fix: The path reaches the correct location but stops before configuring the rule. Keep the existing path and add to controls[1].note: 'Add a rule with Content contains > Sensitivity labels and the Prevent Copilot and Cowork from processing content action.' Apply the same note in the rendered table. | Source: https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about
+- [supported, minor] controls[1].ui; Governance controls: rendered table / admin-path: The Purview route is Data Loss Prevention > Policies > Create policy > Custom > Custom policy > Locations > Microsoft Copilot, Copilot Chat, and Copilot Cowork. | Found: Go to Data Loss Prevention > Policies and select + Create policy. Select the Custom template, then Custom policy. On the Locations page, set the Microsoft Copilot, Copilot Chat, and Copilot Cowork location to on. | Fix: Keep the path, which reaches the correct location. Add to controls[1].note and the rendered note: 'Add a rule with Content contains > Sensitivity labels and the Prevent Copilot and Cowork from processing content action.' | Source: https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about
+- [contradicted, minor] front matter: action / consistency: The act-now action rating fits the briefing's description of an optional user-chosen export capability. | Found: action: "act-now"; "this briefing treats it as a user choice". The assessment scale assigns review to an optional capability with no sourced change to existing behaviour. | Fix: Set action to 'review': this is a new optional capability, and neither the roadmap nor a supplied notice requires an administrator deadline or states that existing behaviour changes automatically.
 -->

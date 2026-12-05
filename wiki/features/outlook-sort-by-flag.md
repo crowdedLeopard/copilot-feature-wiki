@@ -67,16 +67,18 @@ changes:
     note: "Corrected the default state to Not stated: Microsoft has not said what happens to existing message-list views on arrival; added a source for what a follow-up flag is."
   - date: "2026-12-04"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 39 statements not yet confirmed"
+  - date: "2026-12-05"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 2 of 40 statements not yet confirmed"
 version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-04"
+  date: "2026-12-05"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 39
+  claims: 40
   confirmed: 38
-  unconfirmed: 1
+  unconfirmed: 2
   contradicted: 0
   attempts: 0
   hash: "06af607b062b00af291ab1c656ac7a50"
@@ -162,8 +164,9 @@ cost: Low. No licence or meter specific to this feature is published; it comes w
 impact: Low. The roadmap describes message-list sorting and does not state that existing views change; administrators have no setting to change.
 -->
 
-<!-- verifier-findings (2026-12-04, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-05, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, major] What's changing: first paragraph / behaviour: The new sort options let a user choose ordering that brings flagged mail or mail due soonest to the top of a folder's list. | Found: Searched: Outlook "flag due date" "sort"; Outlook "sort by flag" status due start date default existing view. Read roadmap, release notes, Flag and Setting Items for Follow-up; none states the new options' ordering or placement of unflagged messages. | Fix: Remove the clause beginning ', so these options let a user' from the first paragraph. Retain the roadmap's statement that the three sort options are being added, without asserting a particular resulting list order.
+- [unsupported, major] What's changing: first paragraph; Why it matters / behaviour: The new sort options can bring flagged mail to the top of a folder's list alongside other messages. | Found: Searched: Outlook "sort by flag"; "Outlook" "flag due date" "sort". Read roadmap, updated release notes, Flag and Setting Items for Follow-up; no product documentation states the new options' placement of flagged versus unflagged messages. | Fix: Remove the clause beginning ', so these options let a user' from the first paragraph of What's changing. In Why it matters, replace the sentence beginning 'People who manage follow-ups' with 'Tell users who manage follow-ups with flags about the new sort options once the pilot confirms their client offers them.'
+- [unsupported, major] What's changing: first paragraph; Why it matters / behaviour: The new sort options can bring mail due soonest to the top of a folder's list. | Found: Searched: Outlook "sort by flag"; "Outlook" "flag due date" "sort". Read roadmap, updated release notes, Flag and Setting Items for Follow-up; none states ascending order, earliest-due placement or the handling of messages without due dates for this change. | Fix: Remove the clause beginning ', so these options let a user' from the first paragraph of What's changing. In Why it matters, replace the sentence beginning 'People who manage follow-ups' with 'Tell users who manage follow-ups with flags about the new sort options once the pilot confirms their client offers them.'
 -->

@@ -1,0 +1,913 @@
+{
+  "slug": "microsoft-teams-explicit-consent-now-covers-copilot-for-phone-participants-pstn",
+  "roadmapId": 582700,
+  "title": "Microsoft Teams: explicit consent for phone (PSTN) participants extends to Copilot",
+  "status": "held",
+  "date": "2026-12-05",
+  "version": 1,
+  "model": "gpt-6.1-sol",
+  "engine": "copilot",
+  "attempts": 1,
+  "standard": "8d9ea11d6387",
+  "writerStandard": "09a7e0bf2292",
+  "verifierVerdict": "hold",
+  "notes": [],
+  "hold": {
+    "reason": "failed",
+    "since": "2026-12-05",
+    "reasons": [
+      "5 blocking findings (claims 20, 33, 40, 42, 47)",
+      "3 major findings"
+    ]
+  },
+  "counts": {
+    "claims": 65,
+    "confirmed": 56,
+    "unconfirmed": 4,
+    "contradicted": 5,
+    "blocker": 5,
+    "major": 3,
+    "minor": 3
+  },
+  "summary": "Hold: the meeting-policy reference already says that explicit consent covers Copilot, contrary to the briefing's claim that Learn documents no such coverage. The calling-policy navigation omits Edit, and the licensing guidance omits Audio Conferencing's inclusion in E5 plans.",
+  "claims": [
+    {
+      "n": 1,
+      "where": "title; front matter: products",
+      "type": "record",
+      "claim": "This is a Microsoft Teams explicit-consent change for phone participants.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Microsoft Teams: Explicit Consent now covers Copilot for phone participants (PSTN)",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 2,
+      "where": "front matter: status; What's changing; Scope",
+      "type": "record",
+      "claim": "The item is In development.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"status\": \"In development\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 3,
+      "where": "front matter: targetDate; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap target is January CY2027.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"targetDate\": \"January CY2027\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 4,
+      "where": "front matter: previewDate",
+      "type": "record",
+      "claim": "The record supplies no preview date.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"previewDate\": null",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 5,
+      "where": "front matter: releasePhase; What's changing; Scope",
+      "type": "record",
+      "claim": "The release phase is General Availability.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"releasePhase\": [\"General Availability\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 6,
+      "where": "front matter: clouds; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap lists Worldwide (Standard Multi-Tenant), GCC High and DoD.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\", \"GCC High\", \"DoD\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 7,
+      "where": "front matter: platforms; What's changing; Scope; Open questions",
+      "type": "record",
+      "claim": "Android and iOS are the platforms listed in the record.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"platforms\": [\"Android\", \"iOS\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 8,
+      "where": "summary; What's changing; Scope",
+      "type": "record",
+      "claim": "Microsoft plans explicit consent for Copilot for people joining meetings and one-on-one calls by phone.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "People who join Teams meetings and one-on-one calls by phone (PSTN) can now choose how their audio is used, including when Copilot is on.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 9,
+      "where": "What's changing; Governance guidance: At rollout",
+      "type": "record",
+      "claim": "When the policy is applied, one consent decision covers recording, transcription and Copilot.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Explicit Consent can now cover Copilot as well as recording and transcription. When the policy is applied, ne decision applies to all three",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 10,
+      "where": "What's changing",
+      "type": "record",
+      "claim": "Participants are not asked again if another covered activity starts later in the same meeting or call.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "participants aren't asked again if another one starts later in the same meeting or call.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 11,
+      "where": "What's changing; Risk assessment; Governance guidance: At rollout",
+      "type": "record",
+      "claim": "Phone participants press 1 to consent and speak.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "When prompted, phone participants press 1 to consent and speak",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 12,
+      "where": "What's changing; Risk assessment; Governance guidance: At rollout",
+      "type": "record",
+      "claim": "Phone participants press 2 to decline and stay muted.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "or press 2 to decline and stay muted.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 13,
+      "where": "front matter: defaultState",
+      "type": "default",
+      "claim": "The consent control is admin-opt-in.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/participant-agreement-recording-transcription",
+      "quote": "Off | Disabled | This setting is the default value. For organizers with this policy, participants aren't asked for consent to be recorded and transcribed.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 14,
+      "where": "summary; controls[0].note; What's changing; rationale: risk",
+      "type": "default",
+      "claim": "Meeting participant agreement defaults to Off (Disabled).",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/participant-agreement-recording-transcription",
+      "quote": "Off | Disabled | This setting is the default value.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 15,
+      "where": "summary; What's changing; rationale: risk",
+      "type": "behaviour",
+      "claim": "With meeting participant agreement off, participants are not asked for recording and transcription consent.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/participant-agreement-recording-transcription",
+      "quote": "For organizers with this policy, participants aren't asked for consent to be recorded and transcribed. All participants are included in recordings and transcripts from these organizers' meetings.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 16,
+      "where": "controls[1].note; What's changing",
+      "type": "default",
+      "claim": "Calling-policy ExplicitRecordingConsent defaults to Disabled.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamscallingpolicy",
+      "quote": "-ExplicitRecordingConsent: Default value: Disabled",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 17,
+      "where": "controls[0].ui; Governance controls: row 1",
+      "type": "admin-path",
+      "claim": "Meeting consent is at Teams admin center > Meetings > Meeting Policies > policy > Recording & Transcription > Require participant agreement for recording and transcription.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/participant-agreement-recording-transcription",
+      "quote": "Under Meetings, select Meeting Policies. ... Within your chosen policy, navigate to the Recording & Transcription section. ... Toggle the Require participant agreement for recording and transcription setting On or Off.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 18,
+      "where": "controls[0].api; Governance controls: row 1",
+      "type": "command",
+      "claim": "Set-CsTeamsMeetingPolicy -Identity <policy name> -ExplicitRecordingConsent Enabled requires meeting consent.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/meeting-recording",
+      "quote": "To require participants to give their explicit consent to be recorded or transcribed in any meeting that organizers with this policy create ... Set-CsTeamsMeetingPolicy -Identity <policy name> -ExplicitRecordingConsent Enabled",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 19,
+      "where": "controls[0].governs; controls[0].note; Scope; Governance controls",
+      "type": "applicability",
+      "claim": "The organiser's meeting-policy consent parameter also manages Audio Conferencing consent.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/participant-agreement-recording-transcription",
+      "quote": "You can use the Teams admin center or the -ExplicitRecordingConsent parameter ... to manage recording consent. This parameter also manages recording consent for Audio Conferencing.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 20,
+      "where": "controls[1].ui; Governance controls: row 2",
+      "type": "admin-path",
+      "claim": "Calling consent is at Teams admin center > Voice > Calling policies > policy > Require participant agreement for recording and transcription.",
+      "status": "contradicted",
+      "source": "https://learn.microsoft.com/microsoftteams/teams-calling-policy",
+      "quote": "In the left navigation of the Microsoft Teams admin center, select Voice > Calling policies. Select the policy or policies that you want to modify, and then select Edit.",
+      "severity": "blocker",
+      "fix": "Replace controls[1].ui.path and its rendered table path with 'Voice > Calling policies > policy > Edit > Require participant agreement for recording and transcription', as documented at https://learn.microsoft.com/microsoftteams/teams-calling-policy."
+    },
+    {
+      "n": 21,
+      "where": "controls[1].api; Governance controls: row 2",
+      "type": "command",
+      "claim": "Set-CsTeamsCallingPolicy -Identity <policy name> -ExplicitRecordingConsent Enabled sets calling consent, subject to the row's not-yet-released caveat.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamscallingpolicy",
+      "quote": "Set-CsTeamsCallingPolicy [-Identity] <string> ... [-ExplicitRecordingConsent <string>] ... Enabled: Requires users to give and obtain explicit consent before starting a call recording.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 22,
+      "where": "controls[1].governs; Scope; Governance controls",
+      "type": "applicability",
+      "claim": "Calling-policy consent covers Teams 1:1 VoIP and PSTN calls.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/call-recording-transcription-captions",
+      "quote": "This parameter manages recording consent for Teams 1:1 VoIP and PSTN calls. Audio conferencing and group calls are managed by Teams Meeting Policy.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 23,
+      "where": "controls[1].note; What's changing; Risk assessment; Governance controls",
+      "type": "behaviour",
+      "claim": "The calling-policy reference says ExplicitRecordingConsent has not been released and enabling or disabling it has no effect.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamscallingpolicy",
+      "quote": "This feature has not been released yet and will have no changes if it is enabled or disabled.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 24,
+      "where": "controls[2].ui; Governance controls: row 3",
+      "type": "admin-path",
+      "claim": "Meeting Copilot is at Teams admin center > Meetings > Meeting policies > policy > Recording & transcription > Copilot.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/copilot-teams-transcription",
+      "quote": "In the left navigation of the Teams admin center, go to Meetings > Meeting policies. Select an existing policy or create a new one. Go to the Recording & transcription section and find the Copilot setting.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 25,
+      "where": "controls[2].api; Governance controls: row 3",
+      "type": "command",
+      "claim": "Set-CsTeamsMeetingPolicy -Identity <policy name> -Copilot Disabled sets the organiser's default meeting Copilot option to Off.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/copilot-teams-transcription",
+      "quote": "To set the organizer's default Copilot option to Off and allow them to change it ... Set-CsTeamsMeetingPolicy -Identity <policy name> -Copilot Disabled",
+      "severity": "minor",
+      "fix": "Add to controls[2].note: 'Disabled sets the organiser default to Off but organisers can change it. The Set-CsTeamsMeetingPolicy reference lists only Enabled and EnabledWithTranscript, whereas the meeting Copilot article also documents Disabled.' Keep both existing cited sources."
+    },
+    {
+      "n": 26,
+      "where": "controls[2].note; Governance controls: row 3",
+      "type": "default",
+      "claim": "Meeting Copilot defaults to On with saved transcript required (EnabledWithTranscript).",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/copilot-teams-transcription",
+      "quote": "On with saved transcript required | EnabledWithTranscript | This is the default value. ... This option is enforced; organizers can't change this value.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 27,
+      "where": "controls[2].note; Governance controls: row 3",
+      "type": "behaviour",
+      "claim": "Enabled lets organisers use Only during the meeting.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/copilot-teams-transcription",
+      "quote": "On | Enabled | ... Copilot's default value in their meeting options is Only during the meeting. Organizers can change this value to During and after the meeting, and Off.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 28,
+      "where": "controls[3].ui; Governance controls: row 4",
+      "type": "admin-path",
+      "claim": "Call Copilot is at Teams admin center > Voice > Calling policies > policy > Copilot.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/copilot-teams-calling-transcription",
+      "quote": "Under Voice, select Calling policies. Either select an existing policy or create a new one. From the dropdown for the Copilot setting, select On, On with saved transcript required, or Off.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 29,
+      "where": "controls[3].api; Governance controls: row 4",
+      "type": "command",
+      "claim": "Set-CsTeamsCallingPolicy -Identity <policy name> -Copilot Disabled turns off Copilot for calls.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/copilot-teams-calling-transcription",
+      "quote": "To turn off Copilot for calls, use the following command: Set-CsTeamsCallingPolicy -Identity <policy name> -Copilot Disabled",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 30,
+      "where": "controls[3].note; Why it matters; Governance controls: row 4",
+      "type": "default",
+      "claim": "Call Copilot defaults to On (Enabled).",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/copilot-teams-calling-transcription",
+      "quote": "On | Enabled | This is the default value. Call participants can use Copilot with or without transcription during calls.",
+      "severity": "minor",
+      "fix": "Add to controls[3].note: 'The Teams settings and policies reference instead lists On with saved transcript required as the calling-policy default; check assigned policy values.' Cite https://learn.microsoft.com/microsoftteams/settings-policies-reference#voice in sources."
+    },
+    {
+      "n": 31,
+      "where": "controls[3].note; Why it matters; Governance controls",
+      "type": "behaviour",
+      "claim": "Enabled allows call Copilot with or without transcription.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/copilot-teams-calling-transcription",
+      "quote": "Call participants can use Copilot with or without transcription during calls.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 32,
+      "where": "controls[4].ui and controls[4].api; Governance controls",
+      "type": "absence",
+      "claim": "No separate Copilot-specific consent setting is documented.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Teams phone participant explicit consent Copilot separate consent switch Set-CsTeamsCallingPolicy Set-CsTeamsMeetingPolicy'; read both cmdlet references and both Copilot management pages. Meeting ExplicitRecordingConsent includes Copilot; no separate Copilot-consent switch was found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 33,
+      "where": "What's changing: Learn coverage; controls[0].note; controls[4].note",
+      "type": "absence",
+      "claim": "Learn does not describe Copilot as covered by explicit consent, so Copilot coverage is known only from the roadmap.",
+      "status": "contradicted",
+      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmeetingpolicy",
+      "quote": "-ExplicitRecordingConsent: Set participant agreement and notification for Recording, Transcript, Copilot in Teams meetings. ... Enabled: Explicit consent, requires participant agreement.",
+      "severity": "blocker",
+      "fix": "Replace the Learn-coverage sentence with: 'The Set-CsTeamsMeetingPolicy reference already describes ExplicitRecordingConsent as setting participant agreement and notification for Recording, Transcript and Copilot in Teams meetings; the January CY2027 roadmap plan specifically concerns phone participants.' Replace controls[0].note's 'Copilot coverage is per the roadmap only' with 'The meeting-policy reference also names Copilot; the PSTN extension is described by the roadmap.' Narrow controls[4].note to 'No separate Copilot-specific consent setting is documented; the existing meeting ExplicitRecordingConsent parameter names Copilot.' Use the same wording in the rendered rows."
+    },
+    {
+      "n": 34,
+      "where": "Why it matters: consent gap",
+      "type": "behaviour",
+      "claim": "Existing recording-and-transcription consent leaves phone participants' speech processed by Copilot without asking them.",
+      "status": "unsupported",
+      "source": null,
+      "quote": "Searched: 'Teams Copilot PSTN audio explicit consent speech processing recording transcription consent retention'; read meeting/calling Copilot and consent pages and both policy references. None states this existing PSTN mechanism; the meeting reference already names Copilot consent.",
+      "severity": "major",
+      "fix": "Replace the two sentences beginning 'A consent prompt tied only' and 'For organisations' with: 'The roadmap plans one consent decision covering Copilot, recording and transcription for phone participants; validate that experience against your consent requirements.'"
+    },
+    {
+      "n": 35,
+      "where": "Why it matters: Only during the meeting",
+      "type": "behaviour",
+      "claim": "Only during the meeting uses speech-to-text audio processing data not saved after the meeting.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/copilot-teams-transcription",
+      "quote": "This option relies on speech-to-text audio processing data that isn't saved after the meeting or event ends.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 36,
+      "where": "What's changing; Why it matters; rationale: impact",
+      "type": "record",
+      "claim": "The planned consent prompt applies where consent policy is enabled, not to tenants leaving it off.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "When the policy is applied, ne decision applies to all three",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 37,
+      "where": "Why it matters; Open questions: existing policies",
+      "type": "absence",
+      "claim": "Microsoft has not explicitly stated whether existing enabled policies acquire the new PSTN coverage without further action.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Teams PSTN Copilot explicit consent existing enabled policies automatically coverage rollout'; read roadmap, participant agreement, Audio Conferencing, Copilot pages and policy references. No instruction on migration of existing enabled PSTN policies was found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 38,
+      "where": "Risk assessment: Data exposure",
+      "type": "behaviour",
+      "claim": "Copilot can process speech in PSTN calls where Copilot is enabled.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/copilot-teams-calling-transcription",
+      "quote": "APPLIES TO: ... Public Switched Telephone Network (PSTN) calls ... This option relies on speech-to-text audio processing data that isn't saved after the call ends.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 39,
+      "where": "Risk assessment: Data exposure",
+      "type": "applicability",
+      "claim": "Purview retention policies can retain meeting Copilot prompts and responses even when recording and transcription are off.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/copilot-teams-transcription",
+      "quote": "Depending on your organization's Microsoft Purview retention policies, Copilot prompts and responses during meetings might be retained for compliance purposes, even if recording and transcription are turned off.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 40,
+      "where": "Risk assessment: Data exposure, retention bullet",
+      "type": "applicability",
+      "claim": "Consent does not alter retention of meeting Copilot prompts and responses.",
+      "status": "unsupported",
+      "source": null,
+      "quote": "Searched: 'Teams Copilot explicit consent new data access permissions actions retention policies consent change'; read meeting Copilot, participant agreement and policy reference. Retention is documented, but no passage states how this consent change affects it.",
+      "severity": "blocker",
+      "fix": "Remove '; consent does not alter that' from the retention bullet. Keep the documented statement about possible Purview retention."
+    },
+    {
+      "n": 41,
+      "where": "Risk assessment: Security & identity",
+      "type": "record",
+      "claim": "The roadmap describes a keypad consent prompt, not a sign-in, role or permissions change.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "When prompted, phone participants press 1 to consent and speak, or press 2 to decline and stay muted.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 42,
+      "where": "Risk assessment: Change & support; Governance guidance: At rollout",
+      "type": "behaviour",
+      "claim": "A caller who declined can press *6 and be prompted again before speaking, without a qualification.",
+      "status": "contradicted",
+      "source": "https://learn.microsoft.com/microsoftteams/conferencing-recording-consent",
+      "quote": "If the user previously declined consent ... they can press *6 to unmute. They are prompted to provide consent before they can speak. ... If you use a policy to mute all participants upon joining a meeting, participants must press *5 to raise hand before providing consent again.",
+      "severity": "blocker",
+      "fix": "Add after the *6 guidance in Risk assessment and Governance guidance: 'If a policy mutes all participants on joining, participants must press *5 to raise their hand before providing consent again.' Attribute this keypad guidance to Audio Conferencing recording/transcription consent; do not present *6 behaviour for the planned Copilot trigger as already documented."
+    },
+    {
+      "n": 43,
+      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
+      "type": "licensing",
+      "claim": "Copilot in Teams meetings requires an add-on Microsoft Copilot licence for intended users.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/copilot-teams-transcription",
+      "quote": "Prerequisites: An add-on Microsoft Copilot license for intended users.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 44,
+      "where": "front matter: licensing.notes; Cost and licensing",
+      "type": "licensing",
+      "claim": "Copilot in 1:1 Teams calls requires an add-on Microsoft Copilot licence for intended users.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/copilot-teams-calling-transcription",
+      "quote": "For 1:1 Teams calls, assign an add-on Microsoft Copilot license for your intended users.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 45,
+      "where": "front matter: licensing.notes; Cost and licensing",
+      "type": "licensing",
+      "claim": "Copilot for PSTN calls additionally requires Teams Phone licensing.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/copilot-teams-calling-transcription",
+      "quote": "For Public Switched Telephone Network (PSTN) calls, also assign a Teams Phone license",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 46,
+      "where": "front matter: licensing.notes; Cost and licensing",
+      "type": "licensing",
+      "claim": "The Copilot calling prerequisites also name a calling plan for PSTN users.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/copilot-teams-calling-transcription",
+      "quote": "For Public Switched Telephone Network (PSTN) calls, also assign a Teams Phone license and have a calling plan for your users.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 47,
+      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
+      "type": "licensing",
+      "claim": "Dial-in meetings require an Audio Conferencing add-on licence for every organiser, without stating included-plan coverage.",
+      "status": "contradicted",
+      "source": "https://learn.microsoft.com/microsoftteams/audio-conferencing-in-office-365",
+      "quote": "Audio Conferencing licenses are available as part of a Microsoft 365 or Office 365 E5 plan. Audio conferencing licenses are also available as an add-on service for a Microsoft 365 Business Standard, E1, or E3 subscription.",
+      "severity": "blocker",
+      "fix": "Replace the organiser Audio Conferencing licensing statement in licensing.notes, Cost and licensing and the cost rationale with: 'Audio Conferencing licensing is required for each organiser or host; it is included in Microsoft 365 or Office 365 E5 and is available as an add-on for Microsoft 365 Business Standard, E1 or E3.' Keep the attendee statement separately. Cite https://learn.microsoft.com/microsoftteams/audio-conferencing-in-office-365."
+    },
+    {
+      "n": 48,
+      "where": "front matter: licensing.notes; Cost and licensing",
+      "type": "licensing",
+      "claim": "Attendees who dial into meetings need no extra Audio Conferencing licence.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/audio-conferencing-in-office-365",
+      "quote": "Meeting attendees who dial in don't need any extra licenses assigned to them.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 49,
+      "where": "Cost and licensing: participant agreement page",
+      "type": "absence",
+      "claim": "The participant agreement page names no licence requirement for the consent setting.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Teams explicit recording consent licensing price charge Audio Conferencing participant agreement'; read the participant agreement page in full. It describes policy configuration, consent data and endpoints without naming a consent licence.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 50,
+      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
+      "type": "absence",
+      "claim": "Microsoft has published no separate licence specific to this consent change.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Teams explicit recording consent licensing price charge Audio Conferencing participant agreement' and 'Teams explicit recording consent Copilot separate toggle parameter consent Microsoft licence charge'; read consent, Copilot prerequisites and Audio Conferencing licensing pages.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 51,
+      "where": "Cost and licensing; rationale: cost",
+      "type": "absence",
+      "claim": "Microsoft has published no separate charge specific to this consent prompt.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Teams explicit recording consent licensing price charge Audio Conferencing participant agreement' and 'Teams explicit recording consent Copilot separate toggle parameter consent Microsoft licence charge'; read consent, Copilot and Audio Conferencing pricing/prerequisites.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 52,
+      "where": "front matter: licensing.model",
+      "type": "licensing",
+      "claim": "The licensing model for use of the underlying Copilot capability is add-on.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/copilot-teams-transcription",
+      "quote": "An add-on Microsoft Copilot license for intended users.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 53,
+      "where": "Scope: Not covered",
+      "type": "applicability",
+      "claim": "Explicit consent is not supported for call queue calls.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/call-recording-transcription-captions",
+      "quote": "Explicit consent is not supported for call queue calls.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 54,
+      "where": "Governance guidance: After rollout",
+      "type": "behaviour",
+      "claim": "Meeting consent data can be viewed with the Added information about meeting participants filter in Purview audit.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/participant-agreement-recording-transcription",
+      "quote": "The second is with the Added information about meeting participants filter in the Teams meeting audit logs in Purview.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 55,
+      "where": "Governance controls: closing paragraph",
+      "type": "behaviour",
+      "claim": "When organisers turn Copilot off for their meeting, recording and transcription are also turned off.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/copilot-teams-transcription",
+      "quote": "When organizers turn off Copilot for their meeting or event, recording and transcription are also turned off.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 56,
+      "where": "Risk assessment: Data exposure",
+      "type": "behaviour",
+      "claim": "The change introduces no new data access.",
+      "status": "unsupported",
+      "source": null,
+      "quote": "Searched: 'Teams Copilot explicit consent new data access permissions actions retention policies consent change'; read roadmap, consent pages, Copilot pages and policy references. The sources describe consent and audio processing, not a guarantee of unchanged data access.",
+      "severity": "major",
+      "fix": "Replace 'No new data access: the change adds a prompt' with 'The roadmap describes an added consent prompt, not a new data-access capability.'"
+    },
+    {
+      "n": 57,
+      "where": "Risk assessment: Autonomy & actions",
+      "type": "behaviour",
+      "claim": "Copilot gains no new action.",
+      "status": "unsupported",
+      "source": null,
+      "quote": "Searched: 'Teams Copilot explicit consent new data access permissions actions retention policies consent change'; read roadmap and Copilot management pages. They describe a consent extension but do not state that Copilot gains no new action.",
+      "severity": "major",
+      "fix": "Replace 'No change: Copilot gains no new action' with 'The roadmap describes a consent extension, not a new Copilot action.'"
+    },
+    {
+      "n": 58,
+      "where": "Governance guidance: After rollout; Governance controls",
+      "type": "consistency",
+      "claim": "The governance checklist names a Purview consent-audit control with no corresponding controls-table row.",
+      "status": "contradicted",
+      "source": "page",
+      "quote": "Review consent data in Purview audit with the Added information about meeting participants filter ... Controls table: meeting consent, calling consent, meeting Copilot, calling Copilot, separate Copilot consent setting.",
+      "severity": "minor",
+      "fix": "The After rollout consent-audit step has no controls-table row. Remove that checklist bullet to align the checklist with the existing table; retain no claim that Copilot-triggered audit logging has been documented."
+    },
+    {
+      "n": 59,
+      "where": "What's changing: existing keypad controls",
+      "type": "behaviour",
+      "claim": "The 1 and 2 keypad consent controls already exist for Audio Conferencing recording and transcription.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/conferencing-recording-consent",
+      "quote": "1 - Give consent to being recorded and transcribed in a call and un-mute their microphone. 2 - Deny recording and transcription, and remain muted.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 60,
+      "where": "What's changing: Audio Conferencing consent page",
+      "type": "behaviour",
+      "claim": "The Audio Conferencing page says all participants are muted when recording or transcription starts with the explicit consent policy enabled.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/conferencing-recording-consent",
+      "quote": "When the explicit recording and transcription policy is enabled, all participants are muted once the meeting recording or transcription starts.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 61,
+      "where": "What's changing; Risk assessment: Change & support; Open questions",
+      "type": "behaviour",
+      "claim": "Learn currently lists PSTN endpoints in 1:1 calls as auto-consented for recording and transcription.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/participant-agreement-recording-transcription",
+      "quote": "The following user types are auto consented for recording and transcription without any participant interaction. ... PSTN endpoints in 1:1 calls",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 62,
+      "where": "Governance controls: Audio Conferencing documentation disagreement",
+      "type": "behaviour",
+      "claim": "The Audio Conferencing page requires PowerShell configuration, whereas the participant agreement page documents a Teams admin center toggle.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/conferencing-recording-consent",
+      "quote": "You must use PowerShell to configure explicit recording and transcription consent for users or groups in your organization.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 63,
+      "where": "front matter: roadmapModified",
+      "type": "record",
+      "claim": "The roadmap record was modified on 2026-12-04T23:09:31.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"modified\": \"2026-12-04T23:09:31\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 64,
+      "where": "controls[].scope; Governance guidance: Before rollout",
+      "type": "applicability",
+      "claim": "Calling policies can be assigned to individual users or groups.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/copilot-teams-calling-transcription",
+      "quote": "You can apply your Copilot calling policies to groups or individual users.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 65,
+      "where": "controls[].scope; Governance guidance: Before rollout",
+      "type": "applicability",
+      "claim": "Meeting policies can be assigned to individual users or groups.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/copilot-teams-transcription",
+      "quote": "You can apply your Copilot meeting policies to groups or individual users.",
+      "severity": null,
+      "fix": null
+    }
+  ],
+  "precheck": {
+    "at": "2026-12-05T05:15:11.800Z",
+    "summary": {
+      "links": 11,
+      "unreachable": 0,
+      "uiPaths": 4,
+      "uiPathsWithMissingWords": 0,
+      "apiCalls": 4,
+      "apiCallsNotOnPage": 0,
+      "roadmapDrift": 0
+    },
+    "linkChecks": [
+      {
+        "url": "https://www.microsoft.com/microsoft-365/roadmap?id=582700",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoftteams/conferencing-recording-consent",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoftteams/participant-agreement-recording-transcription",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoftteams/call-recording-transcription-captions",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoftteams/copilot-teams-transcription",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoftteams/copilot-teams-calling-transcription",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoftteams/audio-conferencing-in-office-365",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmeetingpolicy",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoftteams/meeting-recording",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoftteams/teams-calling-policy",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamscallingpolicy",
+        "ok": true,
+        "status": 200
+      }
+    ],
+    "controlChecks": [
+      {
+        "index": 0,
+        "side": "ui",
+        "governs": "Whether meetings of organisers with this policy require participants, including dial-in callers, to consent",
+        "docs": "https://learn.microsoft.com/microsoftteams/participant-agreement-recording-transcription",
+        "reachable": true,
+        "segments": [
+          "Meetings",
+          "Meeting Policies",
+          "Recording & Transcription",
+          "Require participant agreement for recording and transcription"
+        ],
+        "missing": []
+      },
+      {
+        "index": 0,
+        "side": "api",
+        "governs": "Whether meetings of organisers with this policy require participants, including dial-in callers, to consent",
+        "docs": "https://learn.microsoft.com/microsoftteams/meeting-recording",
+        "reachable": true,
+        "token": "Set-CsTeamsMeetingPolicy",
+        "found": true
+      },
+      {
+        "index": 1,
+        "side": "ui",
+        "governs": "Whether 1:1 VoIP and PSTN calls require consent before recording",
+        "docs": "https://learn.microsoft.com/microsoftteams/teams-calling-policy",
+        "reachable": true,
+        "segments": [
+          "Voice",
+          "Calling policies",
+          "Require participant agreement for recording and transcription"
+        ],
+        "missing": []
+      },
+      {
+        "index": 1,
+        "side": "api",
+        "governs": "Whether 1:1 VoIP and PSTN calls require consent before recording",
+        "docs": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamscallingpolicy",
+        "reachable": true,
+        "token": "Set-CsTeamsCallingPolicy",
+        "found": true
+      },
+      {
+        "index": 2,
+        "side": "ui",
+        "governs": "Copilot in meetings and events, and whether it can run without a saved transcript",
+        "docs": "https://learn.microsoft.com/microsoftteams/copilot-teams-transcription",
+        "reachable": true,
+        "segments": [
+          "Meetings",
+          "Meeting policies",
+          "Recording & transcription",
+          "Copilot"
+        ],
+        "missing": []
+      },
+      {
+        "index": 2,
+        "side": "api",
+        "governs": "Copilot in meetings and events, and whether it can run without a saved transcript",
+        "docs": "https://learn.microsoft.com/microsoftteams/copilot-teams-transcription",
+        "reachable": true,
+        "token": "Set-CsTeamsMeetingPolicy",
+        "found": true
+      },
+      {
+        "index": 3,
+        "side": "ui",
+        "governs": "Copilot in 1:1 and PSTN calls, and whether it needs transcription",
+        "docs": "https://learn.microsoft.com/microsoftteams/copilot-teams-calling-transcription",
+        "reachable": true,
+        "segments": [
+          "Voice",
+          "Calling policies",
+          "Copilot"
+        ],
+        "missing": []
+      },
+      {
+        "index": 3,
+        "side": "api",
+        "governs": "Copilot in 1:1 and PSTN calls, and whether it needs transcription",
+        "docs": "https://learn.microsoft.com/microsoftteams/copilot-teams-calling-transcription",
+        "reachable": true,
+        "token": "Set-CsTeamsCallingPolicy",
+        "found": true
+      }
+    ],
+    "roadmapDrift": []
+  },
+  "history": []
+}

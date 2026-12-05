@@ -83,15 +83,17 @@ changes:
     note: "Target moved to December CY2026 and release phase to General Availability only; corrected the Exchange admin center path to include Access; noted the Exchange overview's wording on cross-client policies; added sources."
   - date: "2026-12-03"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 45 statements confirmed"
+  - date: "2026-12-05"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 44 statements confirmed"
 version: 2
 verification:
   status: "verified"
-  date: "2026-12-03"
+  date: "2026-12-05"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 45
-  confirmed: 45
+  claims: 44
+  confirmed: 44
   unconfirmed: 0
   contradicted: 0
   attempts: 0

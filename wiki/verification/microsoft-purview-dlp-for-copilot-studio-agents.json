@@ -1,0 +1,656 @@
+{
+  "slug": "microsoft-purview-dlp-for-copilot-studio-agents",
+  "roadmapId": 582697,
+  "title": "Microsoft Purview DLP: block sensitive data in Copilot Studio agent prompts, responses and tool calls",
+  "status": "held",
+  "date": "2026-12-05",
+  "version": 1,
+  "model": "gpt-6.1-sol",
+  "engine": "copilot",
+  "attempts": 1,
+  "standard": "8d9ea11d6387",
+  "writerStandard": "09a7e0bf2292",
+  "verifierVerdict": "hold",
+  "notes": [],
+  "hold": {
+    "reason": "failed",
+    "since": "2026-12-05",
+    "reasons": [
+      "1 blocking finding (claim 46)"
+    ]
+  },
+  "counts": {
+    "claims": 47,
+    "confirmed": 45,
+    "unconfirmed": 1,
+    "contradicted": 1,
+    "blocker": 1,
+    "major": 0,
+    "minor": 1
+  },
+  "summary": "Hold: the briefing tells administrators to choose sensitive information types for Agents-location policies, but Microsoft has not documented that configuration for this location. The roadmap details and existing DLP and audit controls are supported; the governance checklist also names monitoring controls absent from the table.",
+  "claims": [
+    {
+      "n": 1,
+      "where": "title; summary; What's changing",
+      "type": "record",
+      "claim": "Microsoft plans Purview DLP protection for agents built in Copilot Studio.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Admins can now use Microsoft Purview Data Loss Prevention (DLP) to protect sensitive data in interactions with agents built in Microsoft Copilot Studio.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 2,
+      "where": "What's changing; Scope; controls[0]",
+      "type": "record",
+      "claim": "The planned Agents-location DLP policy can be scoped to specific agents.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Create a DLP policy for the Agents location, scope it to specific agents",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 3,
+      "where": "title; summary; What's changing; Risk assessment",
+      "type": "record",
+      "claim": "The planned policy blocks sensitive information in user prompts.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "block sensitive information in user prompts",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 4,
+      "where": "title; summary; What's changing; Risk assessment",
+      "type": "record",
+      "claim": "The planned policy blocks sensitive information in agent responses.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "block sensitive information in user prompts, agent responses",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 5,
+      "where": "title; summary; What's changing; Risk assessment",
+      "type": "record",
+      "claim": "The planned policy blocks sensitive information in supported tool calls.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "supported tool calls and tool results",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 6,
+      "where": "What's changing; Why it matters",
+      "type": "record",
+      "claim": "The planned policy blocks sensitive information in supported tool results.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "supported tool calls and tool results",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 7,
+      "where": "What's changing; Governance guidance: After rollout",
+      "type": "record",
+      "claim": "Policy matches and actions are planned to appear in DLP alerts.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Policy matches and actions appear in DLP alerts and Activity Explorer so admins can investigate activity.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 8,
+      "where": "What's changing; Governance guidance: After rollout",
+      "type": "record",
+      "claim": "Policy matches and actions are planned to appear in Activity Explorer.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Policy matches and actions appear in DLP alerts and Activity Explorer so admins can investigate activity.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 9,
+      "where": "front matter: status; What's changing",
+      "type": "record",
+      "claim": "The item is In development.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"status\": \"In development\", \"statusKey\": \"in-development\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 10,
+      "where": "front matter: previewDate; summary; What's changing; Scope; controls[0]",
+      "type": "record",
+      "claim": "Preview is targeted for January CY2027.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"previewDate\": \"January CY2027\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 11,
+      "where": "front matter: targetDate; What's changing; Scope",
+      "type": "record",
+      "claim": "General availability is targeted for June CY2027.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"targetDate\": \"June CY2027\", \"releasePhase\": [\"General Availability\", \"Preview\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 12,
+      "where": "front matter: releasePhase",
+      "type": "record",
+      "claim": "The record lists General Availability and Preview release phases.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"releasePhase\": [\"General Availability\", \"Preview\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 13,
+      "where": "front matter: clouds; What's changing; Scope",
+      "type": "record",
+      "claim": "The listed cloud is Worldwide (Standard Multi-Tenant).",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 14,
+      "where": "front matter: platforms; What's changing; Scope",
+      "type": "record",
+      "claim": "The listed platform is Web.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"platforms\": [\"Web\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 15,
+      "where": "What's changing",
+      "type": "absence",
+      "claim": "Microsoft Learn does not yet describe the planned Agents-location feature.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Copilot Studio Agents location'; 'Microsoft Purview DLP Agents location Copilot Studio'. Opened Learn ai-copilot-studio, dlp-policy-reference and dlp-microsoft365-copilot-location-learn-about; results describe existing controls, not the planned location.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 16,
+      "where": "What's changing; controls[0].note",
+      "type": "absence",
+      "claim": "The DLP policy reference does not list an Agents location.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Agents', 'Copilot Studio' and 'Locations' in the fetched Learn dlp-policy-reference. Read its Locations table; it lists Microsoft Copilot and Chat (preview), managed and unmanaged cloud apps, and other workloads, but not Agents.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 17,
+      "where": "controls[0].ui; controls[0].api; Governance controls",
+      "type": "absence",
+      "claim": "No admin path or PowerShell configuration for per-agent Agents-location coverage is yet documented.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Purview DLP Copilot Studio Agents location policy admin portal PowerShell New-DlpCompliancePolicy agent scoping'. Opened dlp-policy-reference, ai-copilot-studio and New-DlpCompliancePolicy; searched the reference for Agents, Studio, Locations and EnforcementPlanes.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 18,
+      "where": "What's changing; Why it matters; Risk assessment; Open questions",
+      "type": "absence",
+      "claim": "Microsoft has not documented which tool calls and results the Agents location supports.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Purview DLP Copilot Studio Agents location default automatic enforcement roles supported tool calls results channels environments'. Opened ai-copilot-studio and the DLP location and policy references; no Agents tool-support list was returned.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 19,
+      "where": "What's changing; Risk assessment; Open questions",
+      "type": "absence",
+      "claim": "The user message for a block by an Agents-location policy is not documented.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Purview DLP Copilot Studio Agents location default automatic enforcement roles supported tool calls results channels environments'. Opened ai-copilot-studio and dlp-microsoft365-copilot-location-learn-about; the latter describes another location's block messages.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 20,
+      "where": "front matter: defaultState; Why it matters; rationale: risk; Open questions",
+      "type": "default",
+      "claim": "The Agents location's default enforcement state and effects on existing agents are not stated.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Purview DLP Copilot Studio Agents location default automatic enforcement roles supported tool calls results channels environments'. Re-read the roadmap description and opened ai-copilot-studio and the DLP references; none states an Agents-location default.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 21,
+      "where": "front matter: licensing.model; licensing.notes; Cost and licensing; rationale: cost",
+      "type": "licensing",
+      "claim": "Entitlement to the new Agents location is not yet published, so its licensing model is unknown.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Purview Agents location licensing DLP'; 'Microsoft Purview DLP Copilot Studio agents licensing Data Security Gen AI Applications billing rate'. Opened ai-copilot-studio, purview-billing-models and the Purview service description; none names entitlement to Agents.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 22,
+      "where": "Cost and licensing; Open questions",
+      "type": "absence",
+      "claim": "Microsoft has not stated whether Agents-location policies use the Data Security for Gen AI Applications meter.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Microsoft Purview DLP Copilot Studio agents licensing Data Security Gen AI Applications billing rate'. Opened purview-billing-models, ai-copilot-studio and ai-microsoft-purview; the general meter is documented, but no page identifies Agents-location billing.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 23,
+      "where": "Cost and licensing; rationale: cost",
+      "type": "absence",
+      "claim": "An Agents-location-specific billing rate is not yet published.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Microsoft Purview DLP Copilot Studio agents licensing Data Security Gen AI Applications billing rate'; 'Purview Data Security for Gen AI Applications price'. Read billing-models and Learn results; none states an Agents-location rate. Azure pricing fetch was denied.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 24,
+      "where": "Scope: Roles; Governance controls; Open questions",
+      "type": "absence",
+      "claim": "Roles for configuring the Agents location have not yet been published.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Purview DLP Copilot Studio Agents location default automatic enforcement roles supported tool calls results channels environments'. Read ai-copilot-studio and dlp-microsoft365-copilot-location-learn-about permissions; the latter names roles for its own location.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 25,
+      "where": "Scope: Who; Open questions",
+      "type": "absence",
+      "claim": "Channels covered by the Agents location are not yet documented.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Purview DLP Copilot Studio Agents location default automatic enforcement roles supported tool calls results channels environments'. Read ai-copilot-studio and the roadmap; the documented Teams, SharePoint and Copilot restrictions concern the existing location.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 26,
+      "where": "Scope: Who; Open questions",
+      "type": "absence",
+      "claim": "Environments covered by the Agents location are not yet documented.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Purview DLP Copilot Studio Agents location default automatic enforcement roles supported tool calls results channels environments'. Read ai-copilot-studio and dlp-policy-reference; no Agents-location environment coverage is stated.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 27,
+      "where": "Risk assessment: Security & identity",
+      "type": "absence",
+      "claim": "No identity change is documented for this DLP feature.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Copilot Studio Purview DLP identity'. Read the roadmap, ai-copilot-studio and security-and-governance; no identity change is attributed to the new DLP location. Agent 365 identity features are separate.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 28,
+      "where": "What's changing; Risk assessment; controls[1].note; rationale: risk",
+      "type": "applicability",
+      "claim": "With SharePoint knowledge, the existing Microsoft Copilot location can restrict Copilot Studio agents on Teams, SharePoint and Microsoft 365 Copilot by sensitivity label.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/ai-copilot-studio",
+      "quote": "When the knowledge source is SharePoint, a DLP policy scoped to the Microsoft 365 Copilot location can restrict agents built in Copilot Studio for Microsoft Teams, SharePoint, and Microsoft 365 Copilot from processing sensitive content based on a specified sensitivity label.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 29,
+      "where": "Risk assessment: Data exposure; Governance controls; rationale: risk",
+      "type": "behaviour",
+      "claim": "That documented SharePoint sensitivity-label restriction is not a sensitive-text prompt or tool-call blocking control for these agents.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/ai-copilot-studio",
+      "quote": "The following Endpoint DLP capability is supported only:\n- When the knowledge source is SharePoint, a DLP policy scoped to the Microsoft 365 Copilot location can restrict agents",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 30,
+      "where": "controls[1].ui",
+      "type": "admin-path",
+      "claim": "The Purview portal path is Data Loss Prevention > Policies > Create policy > Custom > Custom policy > Locations > Microsoft Copilot, Copilot Chat, and Copilot Cowork.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about",
+      "quote": "Go to Data Loss Prevention > Policies and select + Create policy.\nSelect the Custom template, then Custom policy.\nOn the Locations page, set the Microsoft Copilot, Copilot Chat, and Copilot Cowork location to on.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 31,
+      "where": "controls[1].api",
+      "type": "command",
+      "claim": "New-DLPCompliancePolicy -Name \"Copilot Policy\" -Locations $loc -EnforcementPlanes @(\"CopilotExperiences\") sets the existing Copilot policy location using the reference's $loc value.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/new-dlpcompliancepolicy",
+      "quote": "New-DLPCompliancePolicy -Name \"Copilot Policy\" -Locations $loc -EnforcementPlanes @(\"CopilotExperiences\")\nThe fourth command creates the DLP policy using the `$loc` variable for the value of the Locations parameter",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 32,
+      "where": "controls[1].scope",
+      "type": "applicability",
+      "claim": "The existing Copilot-location DLP policy is scoped to users.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about",
+      "quote": "DLP policy scoping for Microsoft 365 Copilot, Copilot Chat, and Cowork is based on the user who submits the prompt, not the owner of a file or email that the experience accesses.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 33,
+      "where": "Scope: Roles",
+      "type": "role",
+      "claim": "Purview Data Security AI Admin can create or edit a policy for the existing Copilot location.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about",
+      "quote": "Purview Data Security AI Admin - Role for editing Data Loss Prevention policies related to Copilot and viewing AI content in Data Security Posture Management.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 34,
+      "where": "Scope: Roles",
+      "type": "role",
+      "claim": "Purview Compliance Administrator can create or edit a policy for the existing Copilot location.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about",
+      "quote": "Accounts with one of the following roles or role groups can create or edit a DLP policy for the Microsoft Copilot, Copilot Chat, and Copilot Cowork location:\nPurview Compliance Administrator",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 35,
+      "where": "Scope: Roles",
+      "type": "role",
+      "claim": "Purview Security Administrator can create or edit a policy for the existing Copilot location.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about",
+      "quote": "Accounts with one of the following roles or role groups can create or edit a DLP policy for the Microsoft Copilot, Copilot Chat, and Copilot Cowork location:\nPurview Security Administrator",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 36,
+      "where": "Why it matters; Risk assessment; Governance guidance; Governance controls",
+      "type": "applicability",
+      "claim": "Copilot Studio agents also have separate Power Platform data-policy controls.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-copilot-studio/security-and-governance",
+      "quote": "Admins can use data policies in the Power Platform admin center to govern the use and availability of Copilot Studio features and agent capabilities",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 37,
+      "where": "controls[2]; Governance guidance: After rollout",
+      "type": "applicability",
+      "claim": "Copilot Studio prompts and responses generate audit records searchable in the Purview Audit solution.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/ai-copilot-studio",
+      "quote": "Like other activities, prompts and responses are captured in the unified audit log.\nYou can also use the Audit solution from the Microsoft Purview portal to search and find these auditing events.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 38,
+      "where": "controls[2].ui",
+      "type": "admin-path",
+      "claim": "Audit > Search in the Microsoft Purview portal reaches audit search.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/audit-search",
+      "quote": "Sign in to the Microsoft Purview portal.\nSelect the Audit solution card.\nOn the Search page, configure the following search criteria as applicable:",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 39,
+      "where": "controls[2].api; controls[2].note",
+      "type": "command",
+      "claim": "Search-UnifiedAuditLog searches the audit log in Exchange Online PowerShell.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/audit-search",
+      "quote": "The underlying cmdlet used to search the audit log is an Exchange Online cmdlet, which is Search-UnifiedAuditLog.\nYou have to run this cmdlet in Exchange Online PowerShell.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 40,
+      "where": "controls[2].note; Governance controls",
+      "type": "role",
+      "claim": "Audit search requires Audit Logs or View-Only Audit Logs roles.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/audit-search",
+      "quote": "You must be assigned the Audit Logs or View-Only Audit Logs roles in the Microsoft Purview portal to search the audit log. To access audit cmdlets, you must be assigned the Audit Logs or View-Only Audit Logs roles in the Exchange admin center.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 41,
+      "where": "licensing.notes; Cost and licensing; Scope; rationale: cost",
+      "type": "licensing",
+      "claim": "Managing AI interactions for Copilot Studio agents published to non-Microsoft channels requires enabled Purview pay-as-you-go billing.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/ai-copilot-studio",
+      "quote": "Managing these AI interactions for Copilot Studio agents published to non-Microsoft channels requires you to enable pay-as-you-go billing in your organization.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 42,
+      "where": "Cost and licensing; Governance guidance: Before rollout",
+      "type": "cost",
+      "claim": "Purview pay-as-you-go requires associating the Microsoft 365 tenant with an active Azure subscription.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/purview-billing-models",
+      "quote": "The billing mechanisms are Azure based, so you must associate your Microsoft 365 tenant with an active Azure subscription.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 43,
+      "where": "Cost and licensing; rationale: cost",
+      "type": "cost",
+      "claim": "Purview pay-as-you-go charges appear on the Azure bill.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/purview-billing-models",
+      "quote": "An Azure bill is generated at the end of the month for the total number of pay-as-you-go charges across all Microsoft solutions.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 44,
+      "where": "Cost and licensing; front matter: cost",
+      "type": "cost",
+      "claim": "The Data Security for Gen AI Applications pay-as-you-go meter covers sensitive-content classification and protection for non-Microsoft 365 AI interactions.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/purview-billing-models",
+      "quote": "Data Security for Gen AI Applications | Applies to classification and protection of sensitive content for non-M365 AI interactions (prompts/responses)",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 45,
+      "where": "Cost and licensing",
+      "type": "cost",
+      "claim": "That meter is measured in requests or messages, meaning prompts or responses.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/purview-billing-models",
+      "quote": "Number of requests or messages for non-Microsoft 365 AI interactions (prompts or responses)",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 46,
+      "where": "Cost and licensing: Indirect costs; Governance guidance: At rollout",
+      "type": "applicability",
+      "claim": "Agents-location policies let administrators choose sensitive information types per agent and block those types.",
+      "status": "unsupported",
+      "source": null,
+      "quote": "Searched: 'Purview Copilot Studio Agents sensitive information types DLP policy'. Read ai-copilot-studio, dlp-policy-reference and dlp-microsoft365-copilot-location-learn-about. SIT configuration is stated for the existing Copilot location, not Agents; the roadmap only says sensitive information.",
+      "severity": "blocker",
+      "fix": "Replace the Indirect costs sentence with 'Administrator time to choose the sensitive data to protect, test policies against each agent's tools, and triage DLP alerts.' Replace the third At rollout bullet with 'Tell the owners of in-scope agents which sensitive data the policy blocks, so they can recognise blocks in testing.'"
+    },
+    {
+      "n": 47,
+      "where": "Governance guidance: After rollout; Governance controls",
+      "type": "consistency",
+      "claim": "Every monitoring control the governance checklist asks readers to review appears in the controls table.",
+      "status": "contradicted",
+      "source": "page",
+      "quote": "Checklist: 'Review DLP alerts and Activity Explorer for matches against Agents-location policies'. Table controls: agent coverage; Microsoft Copilot location coverage; searching audit records. No row covers DLP alerts or Activity Explorer.",
+      "severity": "minor",
+      "fix": "Remove the first After rollout bullet, 'Review DLP alerts and Activity Explorer for matches against Agents-location policies, where the roadmap item says they will appear.' Keep their planned availability in What's changing; do not add an unverified control row."
+    }
+  ],
+  "precheck": {
+    "at": "2026-12-05T05:15:10.658Z",
+    "summary": {
+      "links": 8,
+      "unreachable": 0,
+      "uiPaths": 2,
+      "uiPathsWithMissingWords": 0,
+      "apiCalls": 2,
+      "apiCallsNotOnPage": 0,
+      "roadmapDrift": 0
+    },
+    "linkChecks": [
+      {
+        "url": "https://www.microsoft.com/microsoft-365/roadmap?id=582697",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/purview/ai-copilot-studio",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/purview/dlp-policy-reference",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/purview/purview-billing-models",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoft-copilot-studio/security-and-governance",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/powershell/module/exchangepowershell/new-dlpcompliancepolicy",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/purview/audit-search",
+        "ok": true,
+        "status": 200
+      }
+    ],
+    "controlChecks": [
+      {
+        "index": 1,
+        "side": "ui",
+        "governs": "Whether a DLP policy applies to the Microsoft Copilot, Copilot Chat, and Copilot Cowork location",
+        "docs": "https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about",
+        "reachable": true,
+        "segments": [
+          "Data Loss Prevention",
+          "Policies",
+          "Create policy",
+          "Custom",
+          "Custom policy",
+          "Locations",
+          "Microsoft Copilot, Copilot Chat, and Copilot Cowork"
+        ],
+        "missing": []
+      },
+      {
+        "index": 1,
+        "side": "api",
+        "governs": "Whether a DLP policy applies to the Microsoft Copilot, Copilot Chat, and Copilot Cowork location",
+        "docs": "https://learn.microsoft.com/powershell/module/exchangepowershell/new-dlpcompliancepolicy",
+        "reachable": true,
+        "token": "New-DLPCompliancePolicy",
+        "found": true
+      },
+      {
+        "index": 2,
+        "side": "ui",
+        "governs": "Searching audit records of Copilot Studio agent prompts and responses",
+        "docs": "https://learn.microsoft.com/purview/audit-search",
+        "reachable": true,
+        "segments": [
+          "Audit",
+          "Search"
+        ],
+        "missing": []
+      },
+      {
+        "index": 2,
+        "side": "api",
+        "governs": "Searching audit records of Copilot Studio agent prompts and responses",
+        "docs": "https://learn.microsoft.com/purview/audit-search",
+        "reachable": true,
+        "token": "Search-UnifiedAuditLog",
+        "found": true
+      }
+    ],
+    "roadmapDrift": []
+  },
+  "history": []
+}

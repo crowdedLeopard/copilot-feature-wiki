@@ -1,0 +1,1037 @@
+{
+  "slug": "work-iq-introducing-sharepoint-tool-in-work-iq",
+  "roadmapId": 570156,
+  "title": "Work IQ: SharePoint Tools let custom agents and apps read and change SharePoint content",
+  "status": "held",
+  "date": "2026-12-05",
+  "version": 1,
+  "model": "gpt-6.1-sol",
+  "engine": "copilot",
+  "attempts": 1,
+  "standard": "8d9ea11d6387",
+  "writerStandard": "09a7e0bf2292",
+  "verifierVerdict": "hold",
+  "notes": [],
+  "hold": {
+    "reason": "failed",
+    "since": "2026-12-05",
+    "reasons": [
+      "2 blocking findings (claims 64, 72)"
+    ]
+  },
+  "counts": {
+    "claims": 74,
+    "confirmed": 70,
+    "unconfirmed": 0,
+    "contradicted": 4,
+    "blocker": 2,
+    "major": 0,
+    "minor": 8
+  },
+  "summary": "Hold: Microsoft publishes a general Work IQ Tool API rate, so the rate that applies to tool calls should not be presented as wholly unanswered. The service-disable guidance also omits that the API refuses to disable a policy's last enabled service. The roadmap facts and the listed paths and calls are supported.",
+  "claims": [
+    {
+      "n": 1,
+      "where": "summary; What's changing; title",
+      "type": "record",
+      "claim": "Microsoft plans to expose the tools backing Copilot in SharePoint through Work IQ for developers' applications.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "We are introducing the tools backing Copilot in SharePoint to Work IQ so that developers can incorporate the extensive capabilities and bespoke agentic actions within their applications.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 2,
+      "where": "front matter: status; What's changing",
+      "type": "record",
+      "claim": "The roadmap status is In development.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"status\": \"In development\", \"statusKey\": \"in-development\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 3,
+      "where": "front matter: targetDate; What's changing; Scope",
+      "type": "record",
+      "claim": "The general availability target is February CY2027.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"targetDate\": \"February CY2027\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 4,
+      "where": "front matter: previewDate; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap preview date is October CY2026.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"previewDate\": \"October CY2026\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 5,
+      "where": "front matter: clouds; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap lists Worldwide (Standard Multi-Tenant).",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 6,
+      "where": "front matter: platforms; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap platform is Web.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"platforms\": [\"Web\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 7,
+      "where": "front matter: releasePhase",
+      "type": "record",
+      "claim": "The roadmap lists General Availability and Preview release phases.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"releasePhase\": [\"General Availability\", \"Preview\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 8,
+      "where": "front matter: products",
+      "type": "record",
+      "claim": "The roadmap products are Work IQ and Microsoft Copilot (Microsoft 365).",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"products\": [\"Work IQ\", \"Microsoft Copilot (Microsoft 365)\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 9,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "SharePoint Tools offer the same capabilities as Copilot in SharePoint.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/work-iq/sharepoint-iq",
+      "quote": "These tools offer the same capabilities as Copilot in SharePoint.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 10,
+      "where": "What's changing; Scope; Risk assessment: Data exposure",
+      "type": "behaviour",
+      "claim": "The tools work with SharePoint and OneDrive, including recent and shared files.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/work-iq/sharepoint-iq",
+      "quote": "Inspect OneDrive account and storage details, find recent and shared files, and retrieve or update favorites across OneDrive and SharePoint.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 11,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "The tools support searching site content.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/work-iq/sharepoint-iq",
+      "quote": "Search site content, discover lists and libraries, and inspect their settings, columns, content types, and views.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 12,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "The tools support organising files and folders.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/work-iq/sharepoint-iq",
+      "quote": "Create folders; copy, move, rename, and recycle files and folders; create shortcuts; change folder colors; and archive or reactivate library content.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 13,
+      "where": "What's changing; Governance guidance: At rollout",
+      "type": "behaviour",
+      "claim": "The tools can maintain and change list items.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/work-iq/sharepoint-iq",
+      "quote": "Create, update, and delete list items, including batch changes.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 14,
+      "where": "What's changing; Why it matters; rationale: risk",
+      "type": "behaviour",
+      "claim": "The tools can create, update and delete lists and document libraries.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/work-iq/sharepoint-iq",
+      "quote": "Create, update, and delete lists and document libraries, manage columns and views, and apply column and view formatting.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 15,
+      "where": "What's changing; Risk assessment: Autonomy & actions",
+      "type": "behaviour",
+      "claim": "The tools support approval workflows, including approving and cancelling requests.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/work-iq/sharepoint-iq",
+      "quote": "Configure built-in approvals and routing, create approval requests, inspect their status and history, and approve, reject, or cancel requests.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 16,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "The tools support tracking e-signature requests.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/work-iq/sharepoint-iq",
+      "quote": "List sent requests, inspect agreement details and status, and cancel pending agreements when you're the creator.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 17,
+      "where": "What's changing; Why it matters; Risk assessment: Data exposure; rationale: risk",
+      "type": "behaviour",
+      "claim": "The tools can share files through links and email notifications.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/work-iq/sharepoint-iq",
+      "quote": "Add and retrieve comments, check recipients' access, share files through links and email notifications, and remove direct file access.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 18,
+      "where": "What's changing; Why it matters; rationale: risk",
+      "type": "behaviour",
+      "claim": "The tools can remove direct file access.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/work-iq/sharepoint-iq",
+      "quote": "Add and retrieve comments, check recipients' access, share files through links and email notifications, and remove direct file access.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 19,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "The tools can restore earlier versions and deleted content.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/work-iq/sharepoint-iq",
+      "quote": "Inspect item versions, restore earlier versions, browse recycle-bin content, and restore deleted files, folders, lists, and libraries.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 20,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "The tools support managing knowledge bases.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/work-iq/sharepoint-iq",
+      "quote": "Manage knowledge-base sources, pages, navigation, validation, health, analytics, and queries. Use site-level skill instructions.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 21,
+      "where": "What's changing; rationale: impact",
+      "type": "behaviour",
+      "claim": "SharePoint Tools are exposed as resource paths under /sharepoint on the Work IQ MCP interface.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/work-iq/sharepoint-iq",
+      "quote": "Work IQ exposes SharePoint Tools through resource paths under `/sharepoint`. Agents use the Work IQ MCP interface to discover available paths and inspect their schemas",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 22,
+      "where": "What's changing; Risk assessment: Change & support",
+      "type": "behaviour",
+      "claim": "Paths and schemas are discovered at runtime, and Microsoft advises against hard-coding evolving paths and parameters.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/work-iq/sharepoint-iq",
+      "quote": "Avoid hard-coding assumptions about specific tools, parameters, or calling patterns. Discover available paths and schemas at runtime.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 23,
+      "where": "What's changing; Risk assessment: Data exposure; Scope",
+      "type": "applicability",
+      "claim": "WorkIQ.Read grants delegated read access to SharePoint information without changing content or configuration.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/work-iq/sharepoint-iq",
+      "quote": "`WorkIQ.Read` | Read SharePoint information without changing content or configuration.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 24,
+      "where": "What's changing; Why it matters; Risk assessment; Scope",
+      "type": "applicability",
+      "claim": "WorkIQ.Act permits actions that change SharePoint content or configuration and includes read access.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/work-iq/sharepoint-iq",
+      "quote": "Perform actions that change SharePoint content or configuration, such as creating, updating, or deleting resources. This scope also includes the read access provided by `WorkIQ.Read`.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 25,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "A token containing only WorkIQAgent.Ask does not expose /sharepoint paths.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/work-iq/sharepoint-iq",
+      "quote": "If your access token contains **only** the `WorkIQAgent.Ask` scope, the `/sharepoint` paths are hidden.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 26,
+      "where": "summary; What's changing; controls[1].note; Risk assessment",
+      "type": "applicability",
+      "claim": "Both WorkIQ.Read and WorkIQ.Act require administrator consent.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/work-iq/permissions",
+      "quote": "### WorkIQ.Act\nAdminConsentRequired | - | Yes\n### WorkIQ.Read\nAdminConsentRequired | - | Yes",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 27,
+      "where": "front matter: defaultState; summary; What's changing; Why it matters; Scope",
+      "type": "default",
+      "claim": "SharePoint Tools require tenant enablement and admin consent before use, supporting admin-opt-in.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/work-iq/sharepoint-iq",
+      "quote": "Before using SharePoint Tools, enable Work IQ in your organization.",
+      "severity": "minor",
+      "fix": "Keep admin-opt-in because the scopes require admin consent, but qualify manual enablement: 'The SharePoint Tools page requires Work IQ enablement; the Work IQ MCP overview says the service principal is created automatically on first use and can be provisioned manually beforehand.' Cite https://learn.microsoft.com/microsoft-365/copilot/extensibility/work-iq/mcp/overview alongside the existing enablement source."
+    },
+    {
+      "n": 28,
+      "where": "Why it matters; Risk assessment; Governance controls; Scope; rationale: risk",
+      "type": "applicability",
+      "claim": "Scopes and policy do not extend access beyond the signed-in user's existing resource permissions.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/work-iq/sharepoint-iq",
+      "quote": "OAuth scopes don't grant access beyond the signed-in user's existing SharePoint permissions. Tenant governance policies also apply to requests.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 29,
+      "where": "What's changing; Scope; front matter: changes",
+      "type": "availability",
+      "claim": "Learn documents SharePoint Tools as available in public preview, despite the roadmap's In development status.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/work-iq/sharepoint-iq",
+      "quote": "The SharePoint Tools are available in public preview.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 30,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "Copilot Studio's mcp_SharePointRemoteServer is a legacy server separate from Work IQ.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-copilot-studio/mcp-sharepoint-tools",
+      "quote": "Use this reference to look up tools and parameters for the legacy SharePoint Model Context Protocol (MCP) server that agents and agent flows use with the standard harness. These tools are separate from Work IQ.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 31,
+      "where": "Why it matters; Governance guidance: Before rollout",
+      "type": "behaviour",
+      "claim": "An existing application with WorkIQ.Read or WorkIQ.Act can discover /sharepoint paths according to its token scopes.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/work-iq/sharepoint-iq",
+      "quote": "Work IQ filters the `/sharepoint` paths exposed during discovery according to the scopes in the access token. A read-only token doesn't expose paths for actions that change data.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 32,
+      "where": "Risk assessment: Security & identity; Why it matters; Scope",
+      "type": "behaviour",
+      "claim": "The permissions and operations act on behalf of the signed-in user.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/work-iq/permissions",
+      "quote": "Allows the app to use WorkIQ to read and make changes to Microsoft 365 data that the signed-in user can access.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 33,
+      "where": "controls[1].note; Risk assessment: Security & identity; Governance guidance: At rollout",
+      "type": "applicability",
+      "claim": "Tenant-wide consent allows all users to access an application unless restricted, including by requiring user assignment.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/entra/identity/enterprise-apps/grant-admin-consent",
+      "quote": "By default, granting tenant-wide admin consent to an application allows all users to access the application unless otherwise restricted.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 34,
+      "where": "Risk assessment: Security & identity; Governance guidance: After rollout; Open questions",
+      "type": "behaviour",
+      "claim": "Microsoft is creating a separate Work IQ CLI v2 application for the new scopes.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/work-iq/sharepoint-iq",
+      "quote": "To avoid breaking existing deployments with the introduction of the new `WorkIQ.Read` and `WorkIQ.Act` scopes, Microsoft is creating a separate v2 CLI application.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 35,
+      "where": "Risk assessment: Security & identity; Open questions",
+      "type": "absence",
+      "claim": "The feature page says v2 CLI application details, setup and sign-in and consent guidance are pending.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/work-iq/sharepoint-iq",
+      "quote": "Application details, setup steps, and sign-in and consent guidance for the v2 CLI application are pending.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 36,
+      "where": "Risk assessment: Data exposure",
+      "type": "default",
+      "claim": "Default policy guardrails include bounded collection reads to reduce bulk extraction.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/work-iq/mcp/policy-governance-mcp",
+      "quote": "The exact policy behavior can depend on tenant configuration, but the main control areas are:\nData retrieval limits | Whether collection reads are bounded to reduce large-scale data extraction risk",
+      "severity": "minor",
+      "fix": "Replace the sentence with: 'The default policy's control areas include whether collection reads are bounded to reduce large-scale data extraction risk; exact policy behaviour can depend on tenant configuration.'"
+    },
+    {
+      "n": 37,
+      "where": "controls[2].note; Risk assessment: Autonomy & actions; rationale: risk",
+      "type": "default",
+      "claim": "The Work IQ MCP tenant policy blocks mutation operations by default.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/work-iq/mcp/policy-governance-mcp",
+      "quote": "By default, mutation operations aren't allowed for safety. This restriction includes create, update, delete, and action requests that modify data, such as sending email.",
+      "severity": "minor",
+      "fix": "Retain the policy-layer default but add: 'The Work IQ in Copilot Studio page separately says write operations are on by default, subject to organisational permissions and policies.' Cite https://learn.microsoft.com/microsoft-copilot-studio/agents-experience/add-work-iq and distinguish that agent experience from the tenant policy layer."
+    },
+    {
+      "n": 38,
+      "where": "Risk assessment: Autonomy & actions; Governance controls; Why it matters",
+      "type": "applicability",
+      "claim": "Administrators can enable supported mutation scenarios through Work IQ tenant policy.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/work-iq/mcp/tool-reference",
+      "quote": "Administrators can enable supported create, update, delete, and action requests through tenant policy.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 39,
+      "where": "controls[2].note; Risk assessment; Governance controls; rationale: risk",
+      "type": "applicability",
+      "claim": "Initial-release policy control is tenant-level rather than per-user, per-app or per-agent, so its allowances apply across clients.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/work-iq/mcp/policy-governance-mcp",
+      "quote": "Tenant-level control applies across the tenant. Per-user, per-app, per-agent, or scenario-specific policy templates aren't part of the initial policy control surface.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 40,
+      "where": "controls[2].note; Risk assessment: Change & support; Governance guidance: After rollout",
+      "type": "behaviour",
+      "claim": "Policy changes can take up to 24 hours to apply across the tenant.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/work-iq/mcp/policy-governance-mcp",
+      "quote": "After you save the setting, it can take up to 24 hours for the policy change to apply across your tenant.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 41,
+      "where": "front matter: licensing.model; licensing.notes; Cost and licensing; rationale: cost",
+      "type": "licensing",
+      "claim": "Work IQ API access is independent of Microsoft 365 Copilot licensing and uses consumption-based billing.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/work-iq/",
+      "quote": "Work IQ API access is independent of Microsoft 365 Copilot licensing and available through usage-based billing.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 42,
+      "where": "front matter: licensing.notes; Cost and licensing",
+      "type": "licensing",
+      "claim": "Microsoft 365 Copilot-licensed users incur Work IQ usage billing for custom and third-party agents.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/work-iq/",
+      "quote": "For Microsoft 365 Copilot licensed users, Work IQ is available in all Microsoft 365 Copilot experiences and agents. It is subject to usage-based billing for custom and third-party agents.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 43,
+      "where": "Cost and licensing",
+      "type": "licensing",
+      "claim": "Users without a Microsoft 365 Copilot licence are billed based on usage.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/work-iq/",
+      "quote": "Users without a Microsoft 365 Copilot license are billed based on usage.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 44,
+      "where": "summary; Cost and licensing; front matter: cost; rationale: cost",
+      "type": "cost",
+      "claim": "Work IQ API consumption draws on Copilot Credits shared with other eligible services, supporting a variable cost rating.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/work-iq/",
+      "quote": "Work IQ API usage consumes Copilot Credits shared with other eligible services.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 45,
+      "where": "Cost and licensing; Governance guidance: After rollout; rationale: cost",
+      "type": "admin-path",
+      "claim": "Work IQ API for custom apps and agents is managed and monitored in Microsoft 365 admin center > Copilot > Cost management.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/usage-based-billing-overview-copilot-credits",
+      "quote": "In the Microsoft admin center, **Copilot > Cost management**, admins can monitor Copilot Credit consumption and manage spending associated with the supported services such as **Cowork**, running apps hosted on the **Copilot Managed Runtime**, and **Work IQ API**.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 46,
+      "where": "Cost and licensing; Scope: Prerequisites",
+      "type": "licensing",
+      "claim": "Enablement requires a Copilot Studio usage-based billing plan with an Azure subscription and resource group assigned.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/work-iq/enable-work-iq",
+      "quote": "A usage-based billing plan set up in Copilot Studio with an Azure subscription and resource group assigned.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 47,
+      "where": "controls[0].note; Scope: Roles",
+      "type": "role",
+      "claim": "The documented one-time Work IQ setup requires a Global Administrator.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/work-iq/enable-work-iq",
+      "quote": "A user with Global Administrator role for the one-time Work IQ setup",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 48,
+      "where": "controls[1].note; Scope: Roles",
+      "type": "role",
+      "claim": "Cloud Application, AI, Application or Privileged Role Administrators can grant consent for these delegated permissions.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/entra/identity/enterprise-apps/grant-admin-consent",
+      "quote": "Cloud Application Administrator, AI Administrator, or Application Administrator, for granting consent for apps requesting any permission for any API, except Microsoft Graph app roles (application permissions).",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 49,
+      "where": "Scope: Roles",
+      "type": "role",
+      "claim": "Billing and Global Administrators can create spending policies through the API.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/cost-management/overview",
+      "quote": "With delegated access, only Billing Administrators and Global Administrators can create spending policies.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 50,
+      "where": "Cost and licensing: Limits",
+      "type": "cost",
+      "claim": "Spending policies use prepaid credits before pay-as-you-go.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/implement/usage-based-billing-manage-copilot-credits",
+      "quote": "The policy always uses prepaid credits first, whether through capacity packs or through pre-purchase plans, before moving to pay-as-you-go.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 51,
+      "where": "Cost and licensing: Limits",
+      "type": "cost",
+      "claim": "The spending-policy page specifies a minimum monthly per-user limit of 2,000 credits.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/implement/usage-based-billing-manage-copilot-credits",
+      "quote": "Monthly budget limit for users: Set at least 2,000 credits per user per month",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 52,
+      "where": "controls[4].note; Cost and licensing: Limits",
+      "type": "cost",
+      "claim": "Users hitting a limited monthly budget lose service access until credits reset on the first of the month.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/implement/usage-based-billing-manage-copilot-credits",
+      "quote": "When users hit the limit, they lose access to agents and services for the rest of the month until credits reset on the first of the month.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 53,
+      "where": "controls[3].note; Cost and licensing; Governance guidance: Before rollout",
+      "type": "default",
+      "claim": "Auto-apply new services is selected by default and automatically adds newly supported services to enabled policies.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/implement/usage-based-billing-manage-copilot-credits",
+      "quote": "By default, the **Auto-apply new services** toggle is selected for spending policies.\nWhen the setting is on, newly supported Microsoft Copilot services and agents are automatically added to the policy.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 54,
+      "where": "front matter: licensing.notes; Cost and licensing: Not yet published; rationale: cost",
+      "type": "absence",
+      "claim": "No separate credit rate specifically named for SharePoint Tools is published in the feature and Work IQ pricing documentation checked.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Work IQ SharePoint Tools pricing licensing Copilot Credits read write rate WorkIQ licensing; \"Work IQ\" \"SharePoint\" \"credits\" \"rate\". Opened SharePoint Tools, Work IQ overview and Microsoft's Work IQ GA licensing announcement; the latter publishes a general Tool API rate.",
+      "severity": "minor",
+      "fix": "Keep the narrow absence of a separate SharePoint Tools rate, but add: 'Microsoft's Work IQ licensing announcement publishes 0.1 Copilot Credits per API call for Work IQ Tool API; query-style Chat and Context consumption is variable.' Cite https://www.microsoft.com/licensing/news/work-iq-general-availability. Replace the rationale's final clause with 'Microsoft publishes a general Work IQ Tool API rate of 0.1 Copilot Credits per API call, but no separate SharePoint Tools rate.'"
+    },
+    {
+      "n": 55,
+      "where": "controls[0].ui",
+      "type": "absence",
+      "claim": "No admin-centre setting is documented for creating the Work IQ service principal; the Admin center tab instead uses Graph Explorer.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Work IQ enable tenant service principal Microsoft Entra admin center UI enable Work IQ. Opened Enable your tenant for Work IQ and Work IQ MCP overview; enablement instructions use Graph Explorer or Azure CLI, not an admin-centre setting.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 56,
+      "where": "controls[0].api",
+      "type": "command",
+      "claim": "az ad sp create --id fdcc1f02-fc51-4226-8753-f668596af7f7 creates the Work IQ service principal.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/work-iq/enable-work-iq",
+      "quote": "Create the Work IQ service principal in your organization by running the following command.\naz ad sp create --id fdcc1f02-fc51-4226-8753-f668596af7f7",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 57,
+      "where": "controls[0].note",
+      "type": "command",
+      "claim": "The documented Graph Explorer alternative creates the service principal using POST /v1.0/servicePrincipals.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/work-iq/enable-work-iq",
+      "quote": "Set the method to **POST** and the URL to `https://graph.microsoft.com/v1.0/servicePrincipals`.\n\"appId\": \"fdcc1f02-fc51-4226-8753-f668596af7f7\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 58,
+      "where": "controls[1].ui",
+      "type": "admin-path",
+      "claim": "Consent is granted at Microsoft Entra admin center > Entra ID > Enterprise apps > All applications > application > Security > Permissions > Grant admin consent.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/entra/identity/enterprise-apps/grant-admin-consent",
+      "quote": "Browse to **Entra ID** > **Enterprise apps** > **All applications**.\nselect the application from the search results.\nSelect **Permissions** under **Security**.\nselect **Grant admin consent**.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 59,
+      "where": "controls[1].api; controls[1].note",
+      "type": "command",
+      "claim": "POST /v1.0/oauth2PermissionGrants grants delegated consent, with scope and consentType in the request body.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/entra/identity/enterprise-apps/grant-admin-consent",
+      "quote": "POST https://graph.microsoft.com/v1.0/oauth2PermissionGrants\n\"consentType\": \"AllPrincipals\",\n\"scope\": \"User.Read.All Group.Read.All\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 60,
+      "where": "controls[2].ui; Governance guidance: Before rollout",
+      "type": "admin-path",
+      "claim": "Tenant Work IQ MCP policy is reached at Microsoft 365 admin center > Agents > Tools > Work IQ MCP > Policy.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/work-iq/mcp/policy-governance-mcp",
+      "quote": "In the left navigation, select **Agents** > **Tools**.\nIn the tools registry, select **Work IQ MCP**.\nOn the Work IQ MCP details pane, select the **Policy** tab when it's available.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 61,
+      "where": "controls[2].api; Governance controls",
+      "type": "absence",
+      "claim": "No Microsoft Graph operation for the Work IQ MCP tenant policy is documented at the time of writing.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Work IQ MCP policy Microsoft Graph API update policy settings tenant. Opened Policy governance for Work IQ MCP, Work IQ MCP overview, tool reference and copilotPolicySetting resource; no Work IQ MCP policy update endpoint was documented.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 62,
+      "where": "controls[3].ui",
+      "type": "admin-path",
+      "claim": "Service access is edited at Microsoft 365 admin center > Copilot > Cost Management > Configuration > spending policy > Agents and services.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/implement/usage-based-billing-manage-copilot-credits",
+      "quote": "go to **Copilot > Cost Management**.\nSelect the **Configuration** tab.\nSelect the spending policy you want to edit.\nThe spending policy details fly-out opens, where you can modify its settings.\n**Agents and services**",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 63,
+      "where": "controls[3].api",
+      "type": "command",
+      "claim": "PATCH /beta/copilot/costManagement/spendingPolicies/{id}/serviceSettings/{serviceId} updates a service setting through state.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/cost-management/spendingpolicyservicesetting-update",
+      "quote": "PATCH https://graph.microsoft.com/beta/copilot/costManagement/spendingPolicies/3f9e2c1a-0000-0000-0000-00000000c21b/serviceSettings/cowork\n\"state\": \"disabled\"",
+      "severity": "minor",
+      "fix": "Keep the call and add to controls[3].note: 'This Microsoft Graph beta API is subject to change and is not supported for production applications.'"
+    },
+    {
+      "n": 64,
+      "where": "controls[3].note",
+      "type": "command",
+      "claim": "Setting state to disabled removes the service from the policy without a stated exception.",
+      "status": "contradicted",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/cost-management/spendingpolicyservicesetting-update",
+      "quote": "Setting `state` to `disabled` is the removal semantic; the entry is retained in that state, and the collection has no `DELETE`. Disabling the last enabled service is refused with a `409 atLeastOneServiceRequired` response.",
+      "severity": "blocker",
+      "fix": "Replace 'disabled removes the service from the policy' in controls[3].note with 'disabled retains the service entry in a disabled state; disabling the last enabled service is refused with 409 atLeastOneServiceRequired'. Keep the existing PATCH call."
+    },
+    {
+      "n": 65,
+      "where": "controls[4].ui",
+      "type": "admin-path",
+      "claim": "Limits are edited at Microsoft 365 admin center > Copilot > Cost Management > Configuration > spending policy > Spending limits.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/implement/usage-based-billing-manage-copilot-credits",
+      "quote": "go to **Copilot > Cost Management**.\nSelect the **Configuration** tab.\nSelect the spending policy you want to edit.\nThe spending policy details fly-out opens, where you can modify its settings.\n**Spending limits**",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 66,
+      "where": "controls[4].api; controls[4].note",
+      "type": "command",
+      "claim": "PATCH /beta/copilot/costManagement/spendingPolicies/{id} updates periodLimit and perUserLimit.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/cost-management/spendingpolicy-update",
+      "quote": "The following properties can be updated: `displayName`, `periodLimit`, `perUserLimit`, and `billingMethods`.\nPATCH https://graph.microsoft.com/beta/copilot/costManagement/spendingPolicies/3f9e2c1a-0000-0000-0000-00000000c21b",
+      "severity": "minor",
+      "fix": "Keep the call and add to controls[4].note: 'This Microsoft Graph beta API is subject to change and is not supported for production applications.'"
+    },
+    {
+      "n": 67,
+      "where": "Governance controls",
+      "type": "role",
+      "claim": "Global or Billing Administrators can override a spending policy's billing method.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/implement/usage-based-billing-manage-copilot-credits",
+      "quote": "If you're a Global administrator or a Billing administrator, you can override this selection and select how this policy should be billed.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 68,
+      "where": "Open questions",
+      "type": "behaviour",
+      "claim": "Microsoft says every Work IQ tool invocation is logged and evaluated.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/work-iq/",
+      "quote": "Every tool invocation is logged and evaluated, enabling auditability, usage analytics, rate limiting, and real-time compliance enforcement across agents and data sources.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 69,
+      "where": "Open questions",
+      "type": "absence",
+      "claim": "Microsoft has not specified where administrators can inspect the Work IQ tool-invocation records described by its overview.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Work IQ SharePoint Tools tool invocation audit logs Purview records monitoring; \"Work IQ\" \"audit\" \"tool invocation\" logs where. Read Work IQ overview, MCP tool reference and Purview audit search excerpts; none identified an admin destination for those invocation records.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 70,
+      "where": "Governance controls",
+      "type": "behaviour",
+      "claim": "The Copilot policy settings API accepts a fixed supported setting list that does not include Work IQ MCP policy.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/resources/copilotpolicysetting",
+      "quote": "Only these values are accepted as the `{id}` path parameter.\nmicrosoft.copilot.copilotchatpinning\nmicrosoft.copilot.blockaccesstoopenfiles\nmicrosoft.copilot.imagegeneration\nmicrosoft.copilot.allowwebsearch\nmicrosoft.copilot.allowinadmincenters",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 71,
+      "where": "Cost and licensing; Governance controls; Governance guidance: At rollout",
+      "type": "applicability",
+      "claim": "Identity-based spending policies govern which users and groups can consume supported services, including Work IQ API, and their spending limits.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/usage-based-billing-overview-copilot-credits",
+      "quote": "Work IQ API for custom apps and agents\nControl which users and groups can access supported services using identity-based policies.\nSet spending limits for supported users, environments, and agents.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 72,
+      "where": "Open questions: Copilot Credit rate",
+      "type": "absence",
+      "claim": "What Copilot Credit rate applies to SharePoint Tools calls remains wholly unanswered.",
+      "status": "contradicted",
+      "source": "https://www.microsoft.com/licensing/news/work-iq-general-availability",
+      "quote": "Work IQ API consumption consists of two parts: variable charge for query-style consumption (grounding, retrieval, and reasoning) and a static usage component for actions and tools invoked through Work IQ.\nStatic | Work IQ Tool API | 0.1 Copilot Credits per API call",
+      "severity": "blocker",
+      "fix": "Remove the question 'What Copilot Credit rate applies to SharePoint Tools calls, and does a write action cost more than a read?' State in Cost and licensing instead: 'Microsoft publishes a static rate of 0.1 Copilot Credits per API call for Work IQ Tool API, covering actions and tools invoked through Work IQ; query-style Chat and Context consumption is variable. No separate SharePoint Tools rate is published.' Cite https://www.microsoft.com/licensing/news/work-iq-general-availability."
+    },
+    {
+      "n": 73,
+      "where": "Governance guidance: At rollout",
+      "type": "consistency",
+      "claim": "The checklist instructs admins to require user assignment, but the controls table has no row for that setting.",
+      "status": "contradicted",
+      "source": "page",
+      "quote": "set pilot apps to require user assignment so consent does not open them to all users.\nWhich apps may use WorkIQ.Read or WorkIQ.Act to reach SharePoint Tools",
+      "severity": "minor",
+      "fix": "The At rollout user-assignment step has no control row. Remove 'and set pilot apps to require user assignment so consent does not open them to all users' from the first At rollout bullet; keep the supported consent and assignment explanation elsewhere."
+    },
+    {
+      "n": 74,
+      "where": "Governance guidance: After rollout",
+      "type": "consistency",
+      "claim": "The checklist instructs admins to review consumption, but the controls table has no monitoring row.",
+      "status": "contradicted",
+      "source": "page",
+      "quote": "Review Work IQ API consumption by user and service in Copilot > Cost Management each month.\nMonthly policy limit and per-user limit for Copilot Credits spent on Work IQ API",
+      "severity": "minor",
+      "fix": "The first After rollout step has no monitoring control row. Remove that checklist bullet; the supported monitoring statement can remain in Cost and licensing."
+    }
+  ],
+  "precheck": {
+    "at": "2026-12-05T05:15:12.327Z",
+    "summary": {
+      "links": 15,
+      "unreachable": 0,
+      "uiPaths": 4,
+      "uiPathsWithMissingWords": 0,
+      "apiCalls": 4,
+      "apiCallsNotOnPage": 0,
+      "roadmapDrift": 0
+    },
+    "linkChecks": [
+      {
+        "url": "https://www.microsoft.com/microsoft-365/roadmap?id=570156",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/work-iq/sharepoint-iq",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/work-iq/permissions",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/work-iq/enable-work-iq",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/work-iq/mcp/policy-governance-mcp",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/work-iq/mcp/tool-reference",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/work-iq/",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoft-365/copilot/usage-based-billing-overview-copilot-credits",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/copilot/implement/usage-based-billing-manage-copilot-credits",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/cost-management/overview",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/resources/copilotpolicysetting",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/entra/identity/enterprise-apps/grant-admin-consent",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoft-copilot-studio/mcp-sharepoint-tools",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/cost-management/spendingpolicyservicesetting-update",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/cost-management/spendingpolicy-update",
+        "ok": true,
+        "status": 200
+      }
+    ],
+    "controlChecks": [
+      {
+        "index": 0,
+        "side": "api",
+        "governs": "Whether Work IQ is enabled in the tenant (Work IQ service principal created)",
+        "docs": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/work-iq/enable-work-iq",
+        "reachable": true,
+        "token": "az ad sp",
+        "found": true
+      },
+      {
+        "index": 1,
+        "side": "ui",
+        "governs": "Which apps may use WorkIQ.Read or WorkIQ.Act to reach SharePoint Tools",
+        "docs": "https://learn.microsoft.com/entra/identity/enterprise-apps/grant-admin-consent",
+        "reachable": true,
+        "segments": [
+          "Entra ID",
+          "Enterprise apps",
+          "All applications",
+          "application",
+          "Security",
+          "Permissions",
+          "Grant admin consent"
+        ],
+        "missing": []
+      },
+      {
+        "index": 1,
+        "side": "api",
+        "governs": "Which apps may use WorkIQ.Read or WorkIQ.Act to reach SharePoint Tools",
+        "docs": "https://learn.microsoft.com/entra/identity/enterprise-apps/grant-admin-consent",
+        "reachable": true,
+        "token": "/v1.0/oauth2PermissionGrants",
+        "found": true
+      },
+      {
+        "index": 2,
+        "side": "ui",
+        "governs": "Work IQ MCP policy on or off for the tenant, including whether write operations are allowed",
+        "docs": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/work-iq/mcp/policy-governance-mcp",
+        "reachable": true,
+        "segments": [
+          "Agents",
+          "Tools",
+          "Work IQ MCP"
+        ],
+        "missing": []
+      },
+      {
+        "index": 3,
+        "side": "ui",
+        "governs": "Whether users in a spending policy can consume Copilot Credits on Work IQ API",
+        "docs": "https://learn.microsoft.com/copilot/implement/usage-based-billing-manage-copilot-credits",
+        "reachable": true,
+        "segments": [
+          "Copilot",
+          "Cost Management",
+          "Configuration",
+          "spending policy",
+          "Agents and services"
+        ],
+        "missing": []
+      },
+      {
+        "index": 3,
+        "side": "api",
+        "governs": "Whether users in a spending policy can consume Copilot Credits on Work IQ API",
+        "docs": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/cost-management/spendingpolicyservicesetting-update",
+        "reachable": true,
+        "token": "/beta/copilot/costManagement",
+        "found": true
+      },
+      {
+        "index": 4,
+        "side": "ui",
+        "governs": "Monthly policy limit and per-user limit for Copilot Credits spent on Work IQ API",
+        "docs": "https://learn.microsoft.com/copilot/implement/usage-based-billing-manage-copilot-credits",
+        "reachable": true,
+        "segments": [
+          "Copilot",
+          "Cost Management",
+          "Configuration",
+          "spending policy",
+          "Spending limits"
+        ],
+        "missing": []
+      },
+      {
+        "index": 4,
+        "side": "api",
+        "governs": "Monthly policy limit and per-user limit for Copilot Credits spent on Work IQ API",
+        "docs": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/cost-management/spendingpolicy-update",
+        "reachable": true,
+        "token": "/beta/copilot/costManagement",
+        "found": true
+      }
+    ],
+    "roadmapDrift": []
+  },
+  "history": []
+}

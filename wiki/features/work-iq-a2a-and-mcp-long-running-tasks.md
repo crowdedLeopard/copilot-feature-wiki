@@ -59,7 +59,7 @@ sources:
     url: "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/cost-management/costmanagementserviceusagerecord-list"
     kind: "learn"
 videos: []
-related: ["work-iq-agent-policy-governance","copilot-credits","copilot-studio-cost-management-m365-admin-center","work-iq","agent-identity"]
+related: ["copilot-credits","copilot-studio-cost-management-m365-admin-center","work-iq","agent-identity"]
 controls:
   - governs: "Whether Work IQ MCP tool requests, including write operations, are allowed"
     scope: "tenant"
@@ -106,7 +106,7 @@ controls:
     note: "No setting specific to A2A or to long-running tasks is documented at the time of writing (November 2026)."
 confidence: "medium"
 created: "2026-11-16"
-updated: "2026-12-04"
+updated: "2026-12-05"
 roadmapModified: "2026-12-04T00:17:04"
 changes:
   - date: "2026-11-16"
@@ -135,19 +135,23 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 108 statements confirmed"
   - date: "2026-12-05"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 103 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 5
+  - date: "2026-12-05"
+    note: "Corrected after verification: the spending-policy role requirement now applies to delegated access, with application calls subject to application authorization checks."
+  - date: "2026-12-05"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 116 statements confirmed"
+version: 6
 verification:
-  status: "held"
+  status: "verified"
   date: "2026-12-05"
-  version: 5
+  version: 6
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 103
-  confirmed: 102
+  claims: 116
+  confirmed: 116
   unconfirmed: 0
-  contradicted: 1
-  attempts: 1
-  hash: "94076867977bac99e09203db87c8a7f1"
+  contradicted: 0
+  attempts: 0
+  hash: "5d2443fead7939cc3344082e270f84b2"
 ---
 
 ## What's changing
@@ -234,7 +238,7 @@ Work IQ requests run as a signed-in user, so the feature reaches only what that 
 
 No control specific to long-running tasks is documented at the time of writing (November 2026). The rows above are existing Work IQ and billing controls. The MCP policy is tenant-wide only; Learn says per-user, per-app and per-agent policy is not part of the initial control surface. Learn does not confirm that either the MCP policy or a spending policy is applied when a task is resumed.
 
-The Cost Management Graph APIs are in beta, and Microsoft says APIs under /beta are subject to change and not supported in production applications. Creating a spending policy also requires the Billing Administrator or Global Administrator role. The create call needs the CopilotCostManagement-Policy.ReadWrite.All permission; supplying a nonempty assignedGroups at creation also needs CopilotCostManagement-Assignment.ReadWrite.All. The create call's required body properties are @odata.type, displayName, periodLimit, perUserLimit and serviceSettings. Spending policies limit credits but do not reserve them.
+The Cost Management Graph APIs are in beta, and Microsoft says APIs under /beta are subject to change and not supported in production applications. For delegated access, creating a spending policy requires the signed-in user to have the Billing Administrator or Global Administrator directory role. Application calls must pass application authorization checks. The create call needs the CopilotCostManagement-Policy.ReadWrite.All permission; supplying a nonempty assignedGroups at creation also needs CopilotCostManagement-Assignment.ReadWrite.All. The create call's required body properties are @odata.type, displayName, periodLimit, perUserLimit and serviceSettings. Spending policies limit credits but do not reserve them.
 
 ## Open questions
 
@@ -248,10 +252,4 @@ The Cost Management Graph APIs are in beta, and Microsoft says APIs under /beta 
 risk: Medium. Tasks that run beyond a single request extend how long an agent acts on Microsoft 365 data; token lifetime, task-result storage and task-specific audit events are not documented.
 cost: Variable. Work IQ API use consumes Copilot Credits shared with other services; Microsoft has not published whether long-running tasks are priced differently.
 impact: Low. The roadmap lists the Developer platform; Microsoft has not stated what happens on arrival.
--->
-
-<!-- verifier-findings (2026-12-05, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] Governance controls: paragraph after the table / role: Creating a spending policy requires the Billing Administrator or Global Administrator role without distinguishing delegated from application access. | Found: For delegated access, the signed-in user must have the Billing Administrator or Global Administrator directory role. Application calls must pass the application authorization checks. | Fix: Replace 'Creating a spending policy also requires the Billing Administrator or Global Administrator role.' with 'For delegated access, creating a spending policy requires the signed-in user to have the Billing Administrator or Global Administrator directory role. Application calls must pass application authorization checks.' Cite https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/cost-management/spendingpolicy-create. | Source: https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/cost-management/spendingpolicy-create
 -->

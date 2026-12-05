@@ -5,7 +5,7 @@ roadmapId: 567315
 topic: "m365-copilot"
 products: ["Planner","Microsoft Copilot (Microsoft 365)"]
 summary: "The Planner Plugin lets Copilot Cowork read, create and update Planner plans and tasks and use them to act across Microsoft 365, with user approval. An admin installs it or makes it available; nothing is required by a deadline."
-status: "rolling-out"
+status: "launched"
 releasePhase: ["General Availability","Preview"]
 clouds: ["Worldwide (Standard Multi-Tenant)"]
 platforms: ["Desktop","Teams and Surface Devices","Web"]
@@ -82,8 +82,8 @@ controls:
     note: "Select Cowork on the Select agents and services step. A low limit does not remove access. The API call updates displayName, periodLimit, perUserLimit and billingMethods (beta)."
 confidence: "high"
 created: "2026-11-20"
-updated: "2026-11-26"
-roadmapModified: "2026-11-03T00:14:11"
+updated: "2026-12-05"
+roadmapModified: "2026-12-04T23:15:08"
 changes:
   - date: "2026-11-20"
     note: "New briefing: the Planner Plugin for Copilot Cowork, its admin-opt-in deployment, approval model, licensing and the controls that govern it."
@@ -97,19 +97,23 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 118 statements not yet confirmed"
   - date: "2026-12-04"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 98 statements not yet confirmed"
-version: 2
+  - date: "2026-12-05"
+    note: "Removed two Before rollout checklist steps (the Information Barriers check and the plan-access review) that had no matching control row; the status now reads Launched, as the roadmap record gives it."
+  - date: "2026-12-05"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 115 statements not yet confirmed"
+version: 3
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-04"
-  version: 2
+  date: "2026-12-05"
+  version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 98
-  confirmed: 97
+  claims: 115
+  confirmed: 115
   unconfirmed: 0
-  contradicted: 1
+  contradicted: 0
   attempts: 0
-  hash: "5d651afb322208f6671cc59058cf5546"
+  hash: "79ff9d6302d01694fadebbc4d0d68275"
 ---
 
 ## What's changing
@@ -120,7 +124,7 @@ Microsoft's notice MC1540339 (published 5 November 2026) adds detail: Cowork can
 
 On arrival, the Learn page says the plugin is available to users with an active Microsoft 365 Copilot licence after an admin enables or deploys it. An admin can install it for all users or for specific users and groups, so users get it automatically, or make it available so eligible users add it themselves.
 
-The roadmap item is Rolling out, with a General Availability and Preview release phase, a preview date of October CY2026 and a target date of November CY2026. MC1540339 says Microsoft began rolling out General Availability (Worldwide) in late October 2026 and expects to complete by late November 2026, and that the experience is available now in Frontier with general availability targeted for November 2026. The notice sets no act-by date. The roadmap lists Worldwide (Standard Multi-Tenant) only, on desktop, Teams and Surface devices, and web.
+The roadmap item is Launched, with a General Availability and Preview release phase, a preview date of October CY2026 and a target date of November CY2026. MC1540339 says Microsoft began rolling out General Availability (Worldwide) in late October 2026 and expects to complete by late November 2026, and that the experience is available now in Frontier with general availability targeted for November 2026. The notice sets no act-by date. The roadmap lists Worldwide (Standard Multi-Tenant) only, on desktop, Teams and Surface devices, and web.
 
 ## Why it matters
 
@@ -174,8 +178,6 @@ Learn states that Audit (Standard) provides the Copilot activity logs at no addi
 
 - Confirm that intended users hold Microsoft 365 Copilot licences and are in the scope of a spending policy that selects Cowork (second row of the controls table).
 - Choose a pilot security group, as the Learn page suggests, and decide whether to install the plugin for them or make it available for them to add.
-- Check whether Microsoft Purview Information Barriers are in use in the tenant, because Learn says they aren't currently supported for Cowork plugin management and sharing.
-- Review who can reach sensitive Planner plans, since the plugin works within each user's existing access.
 
 ### At rollout
 
@@ -219,8 +221,8 @@ cost: Variable. Users need a Microsoft 365 Copilot licence, and Cowork activity,
 impact: Medium. Licensed Copilot users who work in Planner and Cowork notice it once an admin installs it or makes it available; users outside that group see nothing.
 -->
 
-<!-- verifier-findings (2026-12-04, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-05, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [contradicted, minor] Governance guidance: Before rollout; Governance controls / consistency: Every control the governance checklist asks readers to review has a corresponding controls-table row. | Found: Check whether Microsoft Purview Information Barriers are in use in the tenant / Review who can reach sensitive Planner plans / The table covers only plugin availability and Cowork access and credit limits. | Fix: Remove the two Before rollout checklist bullets beginning 'Check whether Microsoft Purview Information Barriers are in use' and 'Review who can reach sensitive Planner plans'. Keep the supported Information Barriers and existing-permissions facts in Risk assessment; do not add control rows.
+- [supported, minor] controls[1].ui; rendered table / admin-path: The Cowork access and credit-limit path runs through Copilot > Cost Management > Configuration > + Add spending policy > Identity > Specific groups > group > Select agents and services > Cowork. | Found: Create and name the policy and then choose Identity as the scope. ... switch to Specific groups and select the directory group. ... Select the agents and services that users and groups in this policy can access. | Fix: The cited Cowork governance page supplies the Cowork selection, and the already-cited billing page supplies Identity; Identity is not an invented step. To reach the advertised policy credit limit, extend controls[1].ui.path to 'Copilot > Cost Management > Configuration > + Add spending policy > Identity > Specific groups > group > Select agents and services > Cowork > Set limits and alerts > Limited monthly budget'. Set its docs to https://learn.microsoft.com/copilot/implement/usage-based-billing-manage-copilot-credits. Add to the row note: 'Optional monthly budget limits for users are also configured on Set limits and alerts.' | Source: https://learn.microsoft.com/copilot/implement/usage-based-billing-manage-copilot-credits
 -->

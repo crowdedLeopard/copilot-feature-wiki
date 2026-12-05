@@ -81,19 +81,23 @@ changes:
     note: "Preview target moved from January to March CY2027 and general availability target from February to April CY2027; Learn still does not describe the feature."
   - date: "2026-12-05"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 0 of 45 statements contradicted, 2 unconfirmed; taken offline until corrected"
-version: 3
+  - date: "2026-12-05"
+    note: "Current preview target: March CY2027; general availability target: April CY2027. Learn does not yet describe the feature."
+  - date: "2026-12-05"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 48 statements confirmed"
+version: 4
 verification:
-  status: "held"
+  status: "verified"
   date: "2026-12-05"
-  version: 3
+  version: 4
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 45
-  confirmed: 43
-  unconfirmed: 2
+  claims: 48
+  confirmed: 48
+  unconfirmed: 0
   contradicted: 0
-  attempts: 1
-  hash: "de2e910ceb56660fac44e92cb645adc5"
+  attempts: 0
+  hash: "26f5881128fc2747b680c25237f802d8"
 ---
 
 ## What's changing
@@ -104,7 +108,7 @@ Microsoft Learn does not describe this feature yet, so what follows about its be
 
 For background, Learn describes retention policies as the cornerstone of Data Lifecycle Management: they cover Exchange, SharePoint, OneDrive, Teams and Viva Engage, and can retain content, permanently delete it after a set period, or do both.
 
-The roadmap item is In development, with a preview targeted for March CY2027 and a target of April CY2027, both later than the January and February CY2027 targets the record gave before. It lists General Availability and Preview as release phases, Worldwide (Standard Multi-Tenant) as the cloud and Web as the platform. These are Microsoft's targets, not commitments.
+The roadmap item is In development, with a preview targeted for March CY2027 and a target of April CY2027. It lists General Availability and Preview as release phases, Worldwide (Standard Multi-Tenant) as the cloud and Web as the platform. These are Microsoft's targets, not commitments.
 
 ## Why it matters
 
@@ -183,11 +187,4 @@ The cmdlet reference says a new policy is not valid until a rule is added, so sc
 risk: Low. The roadmap describes insights and recommendations, and no source says existing retention behaviour changes; retention policies that delete content remain a separate, existing admin decision.
 cost: Low. The only cost the sources show is admin time; a licence or meter specific to the insights and recommendations is not yet published.
 impact: Low. The roadmap item describes the feature as help for customers to govern sensitive data, which points to compliance administrators; Microsoft has not said who sees the insights.
--->
-
-<!-- verifier-findings (2026-12-05, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, blocker] What's changing; changes: 2026-12-05 / date: The previous roadmap preview target was January CY2027. | Found: Searched: '"562343" "January" "February"'; read the supplied roadmap record and Learn search results; glob raw/roadmap/**/*562343* found only the current record. No historical Microsoft record states the earlier preview target. | Fix: Remove 'both later than the January and February CY2027 targets the record gave before' from What's changing. Replace the December change note with 'Current preview target: March CY2027; general availability target: April CY2027. Learn does not yet describe the feature.'
-- [unsupported, blocker] What's changing; changes: 2026-12-05 / date: The previous roadmap general availability target was February CY2027. | Found: Searched: '"562343" "January" "February"'; read the supplied roadmap record and Learn search results; glob raw/roadmap/**/*562343* found only the current record. No historical Microsoft record states the earlier general availability target. | Fix: Remove 'both later than the January and February CY2027 targets the record gave before' from What's changing. Replace the December change note with 'Current preview target: March CY2027; general availability target: April CY2027. Learn does not yet describe the feature.'
 -->

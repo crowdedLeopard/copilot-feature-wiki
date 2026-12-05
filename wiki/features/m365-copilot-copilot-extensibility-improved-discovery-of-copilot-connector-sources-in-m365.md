@@ -114,15 +114,17 @@ changes:
     note: "Corrected: the publisher type and User access rows now give their Microsoft Graph beta automation (Tenant Configuration Management applyOnce monitors) in place of Not yet documented."
   - date: "2026-12-02"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 74 statements not yet confirmed"
+  - date: "2026-12-05"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 79 statements not yet confirmed"
 version: 3
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-02"
+  date: "2026-12-05"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 74
-  confirmed: 74
+  claims: 79
+  confirmed: 79
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -222,8 +224,8 @@ cost: Low. The only cost the sources show is admin time to review connectors; no
 impact: Medium. Users licensed for Microsoft 365 Copilot get a new source selection control in the Copilot Chat prompt area, so they will notice it and may ask why a connector is missing.
 -->
 
-<!-- verifier-findings (2026-12-02, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-05, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Governance guidance: At rollout / admin-path: Learn suggests checking Settings > Sources in Copilot Chat as a test user to verify federated connector availability. | Found: then sign in as a test user and check Settings > Sources in Copilot Chat. | Fix: Expand 'Settings > Sources' to '... > Settings > Sources'. The cited Federated connectors overview gives the full entry route: open Microsoft 365 Copilot Chat, select the ellipsis (...) menu, select Settings, then select Sources: https://learn.microsoft.com/microsoft-365/copilot/connectors/federated-connectors-overview. | Source: https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-federated-connectors
+- [supported, minor] Governance guidance: At rollout / admin-path: Learn recommends checking Settings > Sources in Copilot Chat as a test user to verify federated connector availability. | Found: then sign in as a test user and check Settings > Sources in Copilot Chat. | Fix: Replace 'checking Settings > Sources in Copilot Chat as a test user' with 'checking Microsoft 365 Copilot Chat > ... > Settings > Sources as a test user'. The full entry route is documented at the already-cited https://learn.microsoft.com/microsoft-365/copilot/connectors/federated-connectors-overview. | Source: https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-federated-connectors
 -->

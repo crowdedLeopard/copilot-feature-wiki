@@ -98,18 +98,20 @@ changes:
     note: "Corrected after verification: removed the unsupported $0 Agent 365 SKU and 25-instance licence statements from the licensing notes and Cost and licensing."
   - date: "2026-12-04"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 74 statements not yet confirmed"
+  - date: "2026-12-05"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 3 of 88 statements contradicted, 1 unconfirmed; taken offline until corrected"
 version: 6
 verification:
-  status: "verified-with-gaps"
-  date: "2026-12-04"
+  status: "held"
+  date: "2026-12-05"
   version: 6
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 74
-  confirmed: 73
+  claims: 88
+  confirmed: 84
   unconfirmed: 1
-  contradicted: 0
-  attempts: 0
+  contradicted: 3
+  attempts: 1
   hash: "e4ab878ec4169ceebf0b87223d480fd9"
 ---
 
@@ -204,8 +206,14 @@ cost: Variable. Microsoft publishes consumption billing via Copilot Credits for 
 impact: Low. Per the Learn page, those who manage both agents carry out the copy; sellers notice only that a new agent starts with the same playbook and settings.
 -->
 
-<!-- verifier-findings (2026-12-04, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-05, held; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, major] Risk assessment: Change & support / behaviour: Learn specifically identifies editing the export file as a cause of parsing failure. | Found: Searched: site:learn.microsoft.com "sales-dev-agent/copy-configuration" "edit". Read copy-configuration, including export instructions and Common mistakes: editing is prohibited, but the stated parsing consequence names renaming or unzipping only. | Fix: Replace the first clause with: 'Learn says to keep the file exactly as downloaded, without renaming, unzipping or editing it; its mistakes table warns that renaming or unzipping might prevent the target agent from parsing it.' Source: https://learn.microsoft.com/dynamics365/sales/sales-dev-agent/copy-configuration
+- [contradicted, blocker] Cost and licensing / date: The Microsoft 365 Resources for Agents service description lists Sales Development Agent public preview availability as December 3, 2026. | Found: Feature | Autopilot | Sales Development Agent and Service Agent | Copilot Studio Public Preview availability | November 30, 2026 | December 7, 2026 | December 7, 2026 | Fix: Replace the availability statement with: 'The Microsoft 365 Resources for Agents service description lists Sales Development Agent public preview availability as December 7, 2026.' Retain its current citation. | Source: https://learn.microsoft.com/office365/servicedescriptions/office-365-platform-service-description/microsoft-365-resources-for-agents
+- [contradicted, blocker] Cost and licensing; rationale: cost / date: Sales Development Agent consumption billing begins on December 3, 2026. | Found: Public Preview availability | November 30, 2026 | December 7, 2026 | December 7, 2026 Availability is for Frontier customers only. Consumption billing begins when each product becomes available. | Fix: Change the billing-start date in Cost and licensing and the cost rationale to December 7, 2026. Use: 'Consumption billing begins when Sales Development Agent becomes available on December 7, 2026, according to the Microsoft 365 Resources for Agents service description.' | Source: https://learn.microsoft.com/office365/servicedescriptions/office-365-platform-service-description/microsoft-365-resources-for-agents
+- [unsupported, major] Risk assessment: Change & support / behaviour: Learn specifically identifies editing the export file as a cause of parsing failure. | Found: Searched: site:learn.microsoft.com/dynamics365/sales/sales-dev-agent/copy-configuration editing parsing file. Read export instructions, Common mistakes and troubleshooting: editing is prohibited, but the stated parsing consequence names renaming or unzipping, not editing. | Fix: Replace the first clause with: 'Learn says to keep the file exactly as downloaded, without renaming, unzipping or editing it; its mistakes table warns that renaming or unzipping might prevent the target agent from parsing it.' Retain the copy-configuration citation.
+These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
+- [supported, minor] controls[1].ui; Governance controls: rendered table / admin-path: The instance-creation audience control is reached through Microsoft 365 admin center > Agents > All Agents > Sales Development (Frontier) > Activate. | Found: In the Microsoft 365 admin center, go to Agents > All Agents. Search for Sales Development (Frontier), and then select Activate. Choose the users or groups that can create Sales Development agent instances. | Fix: The printed path is correct but stops at activation before audience selection. Extend it to 'Agents > All Agents > Sales Development (Frontier) > Activate > users or groups', retaining the Microsoft 365 admin center surface and cited activation page. | Source: https://learn.microsoft.com/dynamics365/sales/sales-dev-agent/activate-agent
+- [supported, minor] front matter: licensing.notes; Cost and licensing / cost: The service description says all agent activity is billed consumptively. | Found: All agent activity is billed consumptively. | Fix: Keep the service-description attribution, but add: 'The Sales Development agent spending-policy page qualifies this: managers are charged only for billable operations the service confirms completed successfully at the API level; failed attempts are not charged.' Cite https://learn.microsoft.com/dynamics365/sales/sales-dev-agent/spend-policy. | Source: https://learn.microsoft.com/office365/servicedescriptions/office-365-platform-service-description/microsoft-365-resources-for-agents
+- [contradicted, minor] Governance guidance: After rollout; controls / consistency: The checklist asks readers to check target-agent configuration controls that have no controls-table row. | Found: Check each target agent's playbook, guidelines and language settings, persona and email footer, follow-up cadence and send window against the source. The table contains only the export/import tenant-switch gap and instance-creation access. | Fix: Remove the After rollout checklist bullet beginning 'Check each target agent's playbook'. The documented validation advice remains in the body; this correction does not add a controls row.
 -->

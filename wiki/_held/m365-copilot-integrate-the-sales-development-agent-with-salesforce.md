@@ -113,18 +113,20 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 90 statements confirmed"
   - date: "2026-12-04"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 95 statements confirmed"
+  - date: "2026-12-05"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 88 statements contradicted, 0 unconfirmed; taken offline until corrected"
 version: 4
 verification:
-  status: "verified"
-  date: "2026-12-04"
+  status: "held"
+  date: "2026-12-05"
   version: 4
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 95
-  confirmed: 95
+  claims: 88
+  confirmed: 87
   unconfirmed: 0
-  contradicted: 0
-  attempts: 0
+  contradicted: 1
+  attempts: 1
   hash: "2b155ebaea7ab07487adeafb6512e6df"
 ---
 
@@ -226,4 +228,10 @@ The Graph package calls need a Microsoft Agent 365 licence and are beta APIs. Th
 risk: High. The agent runs autonomously once launched and, through the Salesforce MCP server, can change Lead status and owner and create Task records; the integration is documented as a preview.
 cost: Variable. Microsoft publishes Copilot Credit billing for Sales Development Agent resources beginning December 3, 2026, including 100 Copilot Credits per agent per month plus consumption billing for agent activity; Salesforce licensing is also required.
 impact: Low. Only the sales managers who create agent instances and the Salesforce users who authorise the connection work with it directly; admins notice it through activation and blocking.
+-->
+
+<!-- verifier-findings (2026-12-05, held; checked by gpt-6.1-sol)
+The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [contradicted, blocker] front matter: licensing.notes; Cost and licensing: Meter; rationale: cost / date: Copilot Credit billing for Sales Development Agent resources begins December 3, 2026. | Found: Public Preview availability | November 30, 2026 | December 7, 2026 | December 7, 2026 | ... Availability is for Frontier customers only. Consumption billing begins when each product becomes available. | Fix: Replace December 3, 2026 with December 7, 2026 in licensing.notes, both billing-date statements in Cost and licensing, and the cost rationale. State: 'Microsoft lists Sales Development Agent public preview availability for Frontier customers as December 7, 2026, with consumption billing beginning when the product becomes available.' Cite https://learn.microsoft.com/office365/servicedescriptions/office-365-platform-service-description/microsoft-365-resources-for-agents. | Source: https://learn.microsoft.com/office365/servicedescriptions/office-365-platform-service-description/microsoft-365-resources-for-agents
 -->

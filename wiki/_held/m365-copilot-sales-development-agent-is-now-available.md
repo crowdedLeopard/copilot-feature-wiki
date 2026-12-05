@@ -146,18 +146,20 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 113 statements not yet confirmed"
   - date: "2026-12-04"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 111 statements not yet confirmed"
+  - date: "2026-12-05"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 112 statements contradicted, 0 unconfirmed; taken offline until corrected"
 version: 4
 verification:
-  status: "verified-with-gaps"
-  date: "2026-12-04"
+  status: "held"
+  date: "2026-12-05"
   version: 4
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 111
+  claims: 112
   confirmed: 111
   unconfirmed: 0
-  contradicted: 0
-  attempts: 0
+  contradicted: 1
+  attempts: 1
   hash: "dae37c90ecc0ea6d06deb620f47582a6"
 ---
 
@@ -259,8 +261,10 @@ cost: Variable. Microsoft publishes Copilot Credit billing for the agent's resou
 impact: Medium. Sales managers who create instances and the prospects who receive outreach notice it; admins choose which users or groups can create instances.
 -->
 
-<!-- verifier-findings (2026-12-04, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-05, held; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [contradicted, blocker] Cost and licensing; rationale: cost / date: The resource service description lists Sales Development agent Public Preview availability for Frontier customers as December 3, 2026. | Found: Feature | Autopilot | Sales Development Agent and Service Agent | Copilot Studio ... Public Preview availability | November 30, 2026 | December 7, 2026 | December 7, 2026 | Fix: Replace "December 3, 2026" with "December 7, 2026" in the Cost and licensing paragraph and the cost rationale. Retain the Public Preview and Frontier-customer qualifications and the statement that consumption billing begins on availability, as given at https://learn.microsoft.com/office365/servicedescriptions/office-365-platform-service-description/microsoft-365-resources-for-agents. | Source: https://learn.microsoft.com/office365/servicedescriptions/office-365-platform-service-description/microsoft-365-resources-for-agents
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] What's changing; Scope / availability: The overview says the preview is available to customers opting into Microsoft 365 Targeted release. | Found: The Sales Development agent is available to customers who opt into the Microsoft 365 Targeted release program. | Fix: After the Targeted release statement, add: "The Frontier guide instead distinguishes Frontier access to pre-GA features from Targeted release access early within general availability; confirm the applicable preview access requirements for your tenant." The cited https://learn.microsoft.com/microsoft-365/admin/manage/get-started-frontier says: "Frontier is for access to pre-GA features and Targeted release is for access to features early within general availability." | Source: https://learn.microsoft.com/dynamics365/sales/sales-dev-agent/sales-development-agent-overview
+- [supported, minor] What's changing; Scope / availability: The overview says the preview is available to customers who opt into Microsoft 365 Targeted release. | Found: The Sales Development agent is available to customers who opt into the Microsoft 365 Targeted release program. | Fix: After the Targeted release statement, add: "The Frontier guide instead distinguishes Frontier access to pre-GA features from Targeted release access early within general availability; confirm the applicable preview access requirements for your tenant." The cited https://learn.microsoft.com/microsoft-365/admin/manage/get-started-frontier states: "Frontier is for access to pre-GA features and Targeted release is for access to features early within general availability." | Source: https://learn.microsoft.com/dynamics365/sales/sales-dev-agent/sales-development-agent-overview
 -->

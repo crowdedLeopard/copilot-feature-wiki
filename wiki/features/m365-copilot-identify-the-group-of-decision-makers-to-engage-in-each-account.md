@@ -43,6 +43,12 @@ sources:
   - title: "Configure the Dataverse MCP server for an environment"
     url: "https://learn.microsoft.com/power-apps/maker/data-platform/data-platform-mcp-disable"
     kind: "learn"
+  - title: "Understand your Copilot Credit usage across usage-based billing features"
+    url: "https://learn.microsoft.com/copilot/implement/usage-based-billing-copilot-credits-cost"
+    kind: "learn"
+  - title: "Manage user accounts, user licenses, and security roles"
+    url: "https://learn.microsoft.com/dynamics365/customer-insights/journeys/admin-users-licenses-roles"
+    kind: "learn"
   - title: "Which users can use Copilot Cowork at all (spending policy that selects Cowork) (Microsoft Graph)"
     url: "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/cost-management/spendingpolicyservicesetting-create"
     kind: "learn"
@@ -59,13 +65,13 @@ controls:
     scope: "user"
     ui:
       surface: "Microsoft 365 admin center"
-      path: "Copilot > Cost Management > Configuration > + Add spending policy > Select agents and services > Cowork"
+      path: "Copilot > Cost Management > Configuration > + Add spending policy > Scope user and group > Specific groups > group > Select agents and services > Cowork"
       docs: "https://learn.microsoft.com/copilot/cowork/cowork-admin-governance"
     api:
       kind: "graph"
       call: "POST /beta/copilot/costManagement/spendingPolicies/{id}/serviceSettings"
       docs: "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/cost-management/spendingpolicyservicesetting-create"
-    note: "The request body sets serviceId (cowork) and state. Any policy selecting Cowork grants access; a low credit limit doesn't block it. Beta API."
+    note: "Body sets serviceId (cowork) and state. An enabled policy with its Cowork service setting enabled grants access to users in its scope; the setting has no effect while the parent policy is disabled or provisioning."
   - governs: "Which users or groups can see the Dynamics 365 Customer Insights plugin"
     scope: "group"
     ui:
@@ -106,7 +112,7 @@ controls:
     note: "Microsoft Learn documents no setting specific to this skill at the time of writing (December 2026); the plugin-level controls above apply."
 confidence: "medium"
 created: "2026-12-03"
-updated: "2026-12-03"
+updated: "2026-12-05"
 roadmapModified: "2026-12-02T23:58:27"
 changes:
   - date: "2026-12-03"
@@ -115,19 +121,23 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 62 statements not yet confirmed"
   - date: "2026-12-05"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 2 of 73 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 1
+  - date: "2026-12-05"
+    note: "Corrected the Cowork access statements: an enabled spending policy with its Cowork service setting enabled grants access, and has no effect while the policy is disabled or provisioning; completed the spending policy path."
+  - date: "2026-12-05"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 89 statements not yet confirmed"
+version: 2
 verification:
-  status: "held"
+  status: "verified-with-gaps"
   date: "2026-12-05"
-  version: 1
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 73
-  confirmed: 71
+  claims: 89
+  confirmed: 87
   unconfirmed: 0
   contradicted: 2
-  attempts: 1
-  hash: "ac88cbf70960732542c28d3abcdd575a"
+  attempts: 0
+  hash: "1b4c6f977a81e3ca1fa956dccb8ff4ef"
 ---
 
 ## What's changing
@@ -177,7 +187,7 @@ Microsoft has not stated whether the skill will be switched on inside the plugin
 ## Governance guidance
 
 ### Before rollout
-- Check which spending policies select Cowork under Copilot > Cost Management > Configuration, since any policy that selects Cowork grants its users access.
+- Check which spending policies select Cowork under Copilot > Cost Management > Configuration, since an enabled spending policy with its Cowork service setting enabled grants access to users in its scope; the service setting has no effect while the parent policy is disabled or provisioning.
 - Decide whether the Dynamics 365 Customer Insights plugin is available to all users or to a marketing security group under Agents > Tools.
 - Confirm with the Customer Insights - Journeys owner which security roles marketers hold over contacts and interaction data in production environments.
 
@@ -196,7 +206,7 @@ Microsoft has not stated whether the skill will be switched on inside the plugin
 <table class="controls">
 <thead><tr><th>Control</th><th>Admin UI</th><th>API and automation</th></tr></thead>
 <tbody>
-<tr><td data-label="Control"><strong>Which users can use Copilot Cowork at all (spending policy that selects Cowork)</strong><br><small>User</small><br><small class="controls__note">The request body sets serviceId (cowork) and state. Any policy selecting Cowork grants access; a low credit limit doesn't block it. Beta API.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Copilot › Cost Management › Configuration › + Add spending policy › Select agents and services › Cowork <a href="https://learn.microsoft.com/copilot/cowork/cowork-admin-governance" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>Microsoft Graph</strong><br><code>POST /beta/copilot/costManagement/spendingPolicies/{id}/serviceSettings</code> <a href="https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/cost-management/spendingpolicyservicesetting-create" rel="noopener" class="controls__docs">Learn</a></td></tr>
+<tr><td data-label="Control"><strong>Which users can use Copilot Cowork at all (spending policy that selects Cowork)</strong><br><small>User</small><br><small class="controls__note">Body sets serviceId (cowork) and state. An enabled policy with its Cowork service setting enabled grants access to users in its scope; the setting has no effect while the parent policy is disabled or provisioning.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Copilot › Cost Management › Configuration › + Add spending policy › Scope user and group › Specific groups › group › Select agents and services › Cowork <a href="https://learn.microsoft.com/copilot/cowork/cowork-admin-governance" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>Microsoft Graph</strong><br><code>POST /beta/copilot/costManagement/spendingPolicies/{id}/serviceSettings</code> <a href="https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/cost-management/spendingpolicyservicesetting-create" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Which users or groups can see the Dynamics 365 Customer Insights plugin</strong><br><small>Group</small><br><small class="controls__note">The request body sets availableTo and allowedUsersAndGroups. Package Management API needs a Microsoft Agent 365 licence. Tenant administrator or Copilot administrator.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Agents › Tools › plugin › Users › Available to specific users or groups <a href="https://learn.microsoft.com/copilot/cowork/cowork-manage-plugins" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>Microsoft Graph</strong><br><code>PATCH /beta/copilot/admin/catalog/packages/{id}</code> <a href="https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/package/copilotpackagedetail-update" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Which users or groups have the plugin installed for them automatically</strong><br><small>Group</small><br><small class="controls__note">The request body sets deployedTo and acquireUsersAndGroups. Admin-deployed plugins can't be removed by target users, who can still turn them off per conversation.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Agents › Tools › plugin › Installed for <a href="https://learn.microsoft.com/copilot/cowork/cowork-manage-plugins" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>Microsoft Graph</strong><br><code>PATCH /beta/copilot/admin/catalog/packages/{id}</code> <a href="https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/package/copilotpackagedetail-update" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Blocking the Dynamics 365 Customer Insights plugin for everyone in the tenant</strong><br><small>Tenant</small><br><small class="controls__note">Takes effect for new conversations. Package Management API needs a Microsoft Agent 365 licence.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Agents › Tools › plugin › Users › Block <a href="https://learn.microsoft.com/copilot/cowork/cowork-manage-plugins" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>Microsoft Graph</strong><br><code>POST /beta/copilot/admin/catalog/packages/{id}/block</code> <a href="https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/package/copilotpackage-block" rel="noopener" class="controls__docs">Learn</a></td></tr>
@@ -204,7 +214,7 @@ Microsoft has not stated whether the skill will be switched on inside the plugin
 </tbody>
 </table>
 
-Cowork access comes from any spending policy that selects Cowork, whatever its credit limit; removing a user means removing them from every such policy. The plugin controls act on the whole Dynamics 365 Customer Insights plugin, not on one skill. Blocking the plugin takes effect for new conversations; conversations in progress continue. Users can also turn a plugin off for their own conversations from the **Sources & Skills** panel. The Graph package calls are beta and require a Microsoft Agent 365 licence. Turning off the Dataverse MCP server in an environment (Power Platform admin center, Power Platform administrator role) stops every tool and agent that relies on it, not only Cowork. Plugin activity appears in Microsoft Purview audit logs under Copilot activities, which Audit Standard provides at no extra cost.
+An enabled spending policy with its Cowork service setting enabled grants access to users in its scope; the service setting has no effect while the parent policy is disabled or provisioning. A low credit limit doesn't block access, and removing a user means removing them from every spending policy that includes Cowork. The plugin controls act on the whole Dynamics 365 Customer Insights plugin, not on one skill. Blocking the plugin takes effect for new conversations; conversations in progress continue. Users can also turn a plugin off for their own conversations from the **Sources & Skills** panel. The Graph package calls are beta and require a Microsoft Agent 365 licence. Turning off the Dataverse MCP server in an environment (Power Platform admin center, Power Platform administrator role) stops every tool and agent that relies on it, not only Cowork. Plugin activity appears in Microsoft Purview audit logs under Copilot activities, which Audit Standard provides at no extra cost.
 
 ## Open questions
 
@@ -219,13 +229,10 @@ cost: Variable. Cowork is billed through usage-based billing (Copilot Credits), 
 impact: Low. Only marketers who have Cowork access, a Customer Insights licence and the Dynamics 365 Customer Insights plugin will see it.
 -->
 
-<!-- verifier-findings (2026-12-05, held; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-05, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] controls[0].note; Governance guidance: Before rollout; Governance controls / applicability: Any spending policy selecting Cowork grants access to users in its scope. | Found: A service setting has no effect while the parent policy is disabled or provisioning. | Fix: Replace each unconditional grant-of-access statement with 'An enabled spending policy with its Cowork service setting enabled grants access to users in its scope; the service setting has no effect while the parent policy is disabled or provisioning.' Apply this qualification in controls[0].note, its rendered cell, Before rollout and the paragraph after the controls table. | Source: https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/cost-management/resources/spendingpolicyservicesetting
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] rationale: cost; tags; Cost and licensing / cost: Cowork usage is measured in Copilot Credits. | Found: When you use usage-based features in Microsoft Copilot, that usage is measured in credits. These features are available in experiences such as Chat, Cowork, Code, and Autopilot. | Fix: Add https://learn.microsoft.com/copilot/implement/usage-based-billing-copilot-credits-cost to sources for the statement that Cowork consumption is measured in Copilot Credits. | Source: https://learn.microsoft.com/copilot/implement/usage-based-billing-copilot-credits-cost
-- [supported, minor] controls[0].ui; Governance controls table / admin-path: Cowork selection is under Microsoft 365 admin center > Copilot > Cost Management > Configuration > + Add spending policy > Select agents and services > Cowork. | Found: On the Scope user and group step, choose Specific groups and select the security group. On the Select agents and services step, select Cowork. | Fix: Use the complete documented group-scoped route in controls[0].ui.path and its rendered cell: Copilot > Cost Management > Configuration > + Add spending policy > Scope user and group > Specific groups > group > Select agents and services > Cowork. The omission selects policy scope, not a different policy type. | Source: https://learn.microsoft.com/copilot/cowork/cowork-admin-governance
-- [supported, minor] Why it matters; Risk assessment: Security & identity; Governance guidance: Before rollout / applicability: Customer Insights - Journeys security roles govern marketers' access to customer and marketing records. | Found: It also grants access to fundamental entities like contacts, leads, accounts, activities (tasks, phone calls, appointments), and marketing lists. | Fix: Add https://learn.microsoft.com/dynamics365/customer-insights/journeys/admin-users-licenses-roles to sources for the security-role access premise; the cited plugin page separately confirms that Cowork uses the user's delegated Dataverse identity. | Source: https://learn.microsoft.com/dynamics365/customer-insights/journeys/admin-users-licenses-roles
-- [contradicted, minor] Governance guidance; Governance controls table / consistency: The governance checklist names security-role review, plugin environment selection and audit-log searching that the controls table does not cover. | Found: Checklist: confirm security roles; check the environment selected in plugin settings; search the Purview audit log. Table: Cowork spending policy, plugin visibility, plugin installation, plugin blocking and an undocumented separate skill switch. | Fix: The checklist steps to review Customer Insights security roles, check the plugin's selected environment and search Purview audit logs have no corresponding controls-table rows. Record these unmatched steps; this finding does not request additional control rows.
+- [supported, minor] controls[2].ui; Governance controls table / admin-path: Agents > Tools > plugin > Installed for reaches the plugin's automatic-deployment control. | Found: Select Agents along with either All agents or Tools. ... Select the plugin to open its details. ... Select Installed for, and select All users or Specific users/groups. | Fix: Extend controls[2].ui.path and its rendered table cell to 'Agents > Tools > plugin > Installed for > Specific users/groups' for the scoped deployment route documented at https://learn.microsoft.com/copilot/cowork/cowork-manage-plugins. | Source: https://learn.microsoft.com/copilot/cowork/cowork-manage-plugins
+- [contradicted, minor] Governance guidance: Before rollout; Governance controls table / consistency: The checklist asks readers to take stock of Customer Insights security roles, but the controls table has no corresponding row. | Found: Confirm with the Customer Insights - Journeys owner which security roles marketers hold over contacts and interaction data ... The table contains Cowork spending policy, plugin availability, deployment, blocking and the separate-skill gap, but no security-role row. | Fix: Remove the 'Confirm with the Customer Insights - Journeys owner which security roles marketers hold over contacts and interaction data in production environments' checklist bullet. The security-role review advice already remains in Risk assessment; do not add an unverified control row.
+- [contradicted, minor] Governance guidance: After rollout; Governance controls table / consistency: The checklist asks readers to search the Purview audit log, but the controls table has no corresponding row. | Found: Search the Microsoft Purview audit log under Copilot activities for Cowork and plugin use by the pilot group. ... The table contains no audit-log control row. | Fix: Remove the 'Search the Microsoft Purview audit log under Copilot activities for Cowork and plugin use by the pilot group' checklist bullet. The documented audit coverage remains in Governance controls prose; do not add an unverified control row.
 -->

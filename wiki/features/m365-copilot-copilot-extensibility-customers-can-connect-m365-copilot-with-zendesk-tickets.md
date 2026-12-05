@@ -5,7 +5,7 @@ roadmapId: 515157
 topic: "m365-copilot"
 products: ["Microsoft Copilot (Microsoft 365)"]
 summary: "A Microsoft-built connector indexes Zendesk tickets so Copilot, Microsoft Search and agents can find and summarise them. Nothing happens until an AI administrator deploys it; who sees tickets depends on its permission settings."
-status: "in-development"
+status: "launched"
 releasePhase: ["General Availability"]
 clouds: ["Worldwide (Standard Multi-Tenant)"]
 platforms: ["Web"]
@@ -52,6 +52,9 @@ sources:
   - title: "Prebuilt connectors"
     url: "https://learn.microsoft.com/microsoft-365/copilot/connectors/prebuilt-connectors-overview"
     kind: "learn"
+  - title: "Microsoft Graph permissions reference"
+    url: "https://learn.microsoft.com/graph/permissions-reference#externalconnectionreadwriteall"
+    kind: "learn"
 videos: []
 related: ["copilot-connectors","oversharing","m365-copilot-ticket-status-updates-more-frequently-in-servicenow-tickets-copilot-connector","m365-copilot-copilot-extensibility-customers-can-connect-m365-copilot-with-pagerduty-to-ac","declarative-agents"]
 controls:
@@ -89,8 +92,8 @@ controls:
     note: "Up to 100 users and 15 Microsoft 365 groups. Edit later from Your Connections, Staged Rollout column, Edit."
 confidence: "high"
 created: "2026-12-02"
-updated: "2026-12-02"
-roadmapModified: "2025-10-23T23:00:40"
+updated: "2026-12-05"
+roadmapModified: "2026-12-04T23:12:17"
 changes:
   - date: "2026-12-02"
     note: "New briefing: the Zendesk Ticket connector, its permission and identity-mapping defaults, licensing by experience and admin centre controls."
@@ -102,19 +105,23 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 83 statements not yet confirmed"
   - date: "2026-12-03"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 85 statements not yet confirmed"
-version: 2
+  - date: "2026-12-05"
+    note: "Corrected: the Graph connection API note now gives both the overview's statement and the ExternalConnection.ReadWrite.All permission; removed an unbacked monitoring step; status updated to Launched per the roadmap record."
+  - date: "2026-12-05"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 83 statements not yet confirmed"
+version: 3
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-03"
-  version: 2
+  date: "2026-12-05"
+  version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 85
-  confirmed: 84
+  claims: 83
+  confirmed: 82
   unconfirmed: 0
   contradicted: 1
   attempts: 0
-  hash: "b1a77a42fcb6407fd3ecc76f164bb77c"
+  hash: "638ab47fba4f98d001c383e14285965c"
 ---
 
 ## What's changing
@@ -123,7 +130,7 @@ Microsoft has a prebuilt Zendesk Ticket connector that indexes tickets from a Ze
 
 According to Microsoft Learn, the connector indexes ticket metadata, status, assignee, requester, priority and other properties, but not attachments. It syncs Zendesk users, organisations and groups so that results respect Zendesk access permissions, and it runs incremental crawls every 15 minutes and full crawls daily by default. Users can ask Copilot to find or summarise tickets, and makers can use the connector as a knowledge source in declarative agents built with Copilot Studio, Agent Builder or the Microsoft 365 Agents Toolkit. The capabilities Learn lists are searching, retrieving and summarising; none of them changes a ticket in Zendesk.
 
-The connector is set up by an AI administrator from the connector gallery in the Microsoft 365 admin center; users can search tickets after it is configured. The roadmap record lists the item as In development, targeted for December CY2025, for General Availability on the web in the Worldwide cloud. Microsoft Learn already documents how to deploy the connector, so the record and Learn differ on status.
+The connector is set up by an AI administrator from the connector gallery in the Microsoft 365 admin center; users can search tickets after it is configured. The roadmap record lists the item as Launched (December CY2025), for General Availability on the web in the Worldwide cloud.
 
 ## Why it matters
 
@@ -178,7 +185,6 @@ The same page states that indexing of synced connector data incurs no extra cost
 
 ### After rollout
 - Test with a user who lacks Zendesk access that restricted tickets do not appear in Copilot or search.
-- Watch the connection state on **Your Connections**.
 
 ## Governance controls
 
@@ -194,12 +200,11 @@ The same page states that indexing of synced connector data incurs no extra cost
 </tbody>
 </table>
 
-All controls sit in the Microsoft 365 admin center and need the AI administrator role. Staged rollout accepts up to 100 users and 15 Microsoft 365 groups; ending it shows results to everyone in the organisation who has access. Microsoft documents Copilot Visibility for partner connectors; whether it applies to this Microsoft-built Zendesk Ticket connection is not confirmed. The admin centre can also pause crawls and delete the connection. The Microsoft Graph connection API manages only connections an app created or was explicitly authorised to manage, and its connection resource has no property for access permissions, staged rollout or Copilot visibility at the time of writing (December 2026).
+All controls sit in the Microsoft 365 admin center and need the AI administrator role. Staged rollout accepts up to 100 users and 15 Microsoft 365 groups; ending it shows results to everyone in the organisation who has access. Microsoft documents Copilot Visibility for partner connectors; whether it applies to this Microsoft-built Zendesk Ticket connection is not confirmed. The admin centre can also pause crawls and delete the connection. The Graph connection-management overview says apps can manage connections they created or were explicitly authorised to manage; however, the permissions reference documents ExternalConnection.ReadWrite.All as allowing an app to read and write all external connections. The Graph connection resource has no property for access permissions, staged rollout or Copilot visibility at the time of writing (December 2026).
 
 ## Open questions
 
 - Will the roadmap's "triage and resolve" wording bring actions that change Zendesk tickets, or does it describe today's search and summarising? Watch the Zendesk Ticket overview page.
-- When will the roadmap item move from In development, given that Learn already documents deployment? Watch the roadmap entry and Message center.
 - Is there a way to exclude specific Zendesk groups, brands or ticket types from indexing other than removing properties or using a separate connection per subdomain? Watch the deployment page.
 - Does the Copilot Visibility toggle, which Learn describes for partner data sources, apply to this Microsoft-built connection in every tenant? Check the connection pane after deployment.
 
@@ -209,9 +214,8 @@ cost: Low. Microsoft says synced connector indexing costs nothing extra for tena
 impact: Low. Only administrators are involved until a connection is deployed; after that, support staff and others granted access see Zendesk tickets in Copilot and search results.
 -->
 
-<!-- verifier-findings (2026-12-03, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-05, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Governance controls / applicability: The Graph connection-management API manages only connections an app created or was explicitly authorized to manage. | Found: You can only view and manage the connections that you created or were explicitly authorized to manage. | Fix: Replace this clause with: 'The Graph connection-management overview says apps can manage connections they created or were explicitly authorised to manage; however, the permissions reference documents ExternalConnection.ReadWrite.All as allowing an app to read and write all external connections.' Add https://learn.microsoft.com/graph/permissions-reference#externalconnectionreadwriteall to sources; its description says 'Allows the app to read and write all external connections without a signed-in user.' | Source: https://learn.microsoft.com/graph/connecting-external-content-manage-connections
-- [contradicted, minor] Governance guidance: After rollout; Governance controls table / consistency: The governance checklist's connection-state monitoring control is represented in the controls table. | Found: Watch the connection state on Your Connections. ... The controls table lists connection creation, access permissions, identity mapping and staged rollout, but no connection-state monitoring control. | Fix: Remove the checklist bullet 'Watch the connection state on Your Connections.' It names a monitoring control that has no controls-table row; do not add a row as part of this correction.
+- [contradicted, minor] Governance guidance: Before rollout; controls / consistency: The checklist asks readers to choose indexed properties, but Manage properties has no controls-table row. | Found: Agree with the support team's data owner whether ticket data may enter the Microsoft 365 index and which properties may be indexed. ... Controls cover creation, access permissions, identity mapping and staged rollout, but not Manage properties. | Fix: Narrow the first Before rollout bullet to 'Agree with the support team's data owner whether ticket data may enter the Microsoft 365 index.' This removes the checklist control lacking a row without adding a new row.
 -->

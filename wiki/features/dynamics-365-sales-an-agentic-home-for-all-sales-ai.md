@@ -105,15 +105,17 @@ changes:
     note: "Correction: Learn now documents the Sales agent Home tab; replaced the claim that meeting preparation is not accessible in Dynamics 365, described documented recommendation review and confirmed CRM updates, and extended the environment Copilot path to On."
   - date: "2026-12-04"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 72 statements not yet confirmed"
+  - date: "2026-12-05"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 76 statements not yet confirmed"
 version: 4
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-04"
+  date: "2026-12-05"
   version: 4
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 72
-  confirmed: 72
+  claims: 76
+  confirmed: 76
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -221,9 +223,12 @@ cost: Low. Known costs are administrator time, seller communication and possible
 impact: Medium. The planned home is aimed at sellers in Dynamics 365 Sales, rather than the wider workforce; Microsoft has not stated whether it replaces the opening screen for every seller.
 -->
 
-<!-- verifier-findings (2026-12-04, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-05, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Risk assessment: Change & support; Scope; Governance guidance: Before rollout / behaviour: Existing Sales agent access in Dynamics 365 requires Microsoft 365 Copilot to be enabled for the environment. | Found: The Sales agent is available in Dynamics 365 only when Microsoft 365 Copilot is enabled for the environment and app module. | Fix: Add: 'The Use Sales agent page currently labels access within Dynamics 365 as preview.' The passage is under Access Sales agent at https://learn.microsoft.com/microsoft-sales-copilot/use-sales-chat; distinguish that integration from the Home tab itself. | Source: https://learn.microsoft.com/microsoft-sales-copilot/install-sales-app
-- [supported, minor] front matter: licensing.notes; Cost and licensing; Open questions / licensing: Dynamics 365 Sales Enterprise or Premium access without Microsoft 365 Copilot permits CRM-only use of Sales agent. | Found: Dynamics 365 Sales Enterprise or Premium access, without a Microsoft 365 Copilot license | CRM data only | Fix: Retain the licensing-table rule, but add: 'Microsoft's Sales agent FAQ still says a Microsoft 365 Copilot licence is required to access Sales agent, which conflicts with the CRM-only option in the usage and setup licensing tables.' Cite https://learn.microsoft.com/microsoft-sales-copilot/sales-m365-copilot-faq#sales-agent-in-microsoft-365-copilot. | Source: https://learn.microsoft.com/microsoft-sales-copilot/use-sales-chat
+- [supported, minor] Risk assessment: Change & support; Scope; Governance guidance: Before rollout / applicability: Existing Sales agent access in Dynamics 365 requires Microsoft 365 Copilot enabled for the environment. | Found: The Sales agent is available in Dynamics 365 only when Microsoft 365 Copilot is enabled for the environment and app module. | Fix: Add to the existing integration description: 'The Use Sales agent page currently labels access within Dynamics 365 as preview.' Cite https://learn.microsoft.com/microsoft-sales-copilot/use-sales-chat#access-sales-agent and distinguish this integration from the Home tab itself. | Source: https://learn.microsoft.com/microsoft-sales-copilot/install-sales-app
+- [supported, minor] front matter: licensing.notes; Cost and licensing; Open questions / licensing: Dynamics 365 Sales Enterprise or Premium access without Microsoft 365 Copilot allows CRM-only Sales agent use. | Found: Dynamics 365 Sales Enterprise or Premium access, without a Microsoft 365 Copilot license | CRM data only | Fix: Retain the licensing-table rule, but add: 'Microsoft's Sales agent FAQ still says a Microsoft 365 Copilot licence is required to access Sales agent, which conflicts with the CRM-only option in the usage and setup licensing tables.' Cite https://learn.microsoft.com/microsoft-sales-copilot/sales-m365-copilot-faq#sales-agent-in-microsoft-365-copilot. | Source: https://learn.microsoft.com/microsoft-sales-copilot/use-sales-chat
+- [supported, minor] controls[1].ui; Governance controls table / admin-path: Microsoft Teams > Sales > Settings > Tenant > Access settings > Allow access to Sales agent > Dynamics 365 reaches the app access control. | Found: Under Tenant, select Access settings. Select Allow access to Sales agent. In the Sales agent pane, locate the application you want to configure: ... Dynamics 365 | Fix: Retain Microsoft Teams as the surface and expand the path to 'Sales > Settings > Tenant > Access settings > Allow access to Sales agent > Sales agent > Dynamics 365', including the Sales agent pane heading. The Sales > Settings entry route is supported by the already-cited administrator-settings-sales-app page. | Source: https://learn.microsoft.com/microsoft-sales-copilot/access-settings-apps
+- [supported, minor] controls[3].ui; Governance controls table / admin-path: Microsoft Teams > Sales > Settings > Features > Sales Chat > Add starts adding CRM entities available to Sales agent. | Found: Under Features, select Sales Chat. Select Add. ... In the Add a record type window, search and select the entities you want to add ... Select Add. | Fix: Complete the existing path as 'Sales > Settings > Features > Sales Chat > Add > Add a record type > entity > Add' on Microsoft Teams. The current path reaches the correct settings page but stops at the button opening the selection window rather than the final Add control. | Source: https://learn.microsoft.com/microsoft-sales-copilot/set-up-sales-chat
+- [supported, minor] Governance guidance: Before rollout / admin-path: Power Platform admin center > Copilot > Settings is the page from which environment Microsoft Copilot settings can be checked. | Found: In the navigation pane, go to Copilot > Settings. Under Power Apps, expand Chat Agent and choose Microsoft Copilot. | Fix: Expand the parenthetical to 'Power Platform admin center > Copilot > Settings > Power Apps > Chat Agent > Microsoft Copilot > environment > Edit Setting > On', matching controls[2].ui. The abbreviated route stops on the page listing the controls. | Source: https://learn.microsoft.com/power-apps/maker/model-driven-apps/add-microsoft-365-copilot
 -->

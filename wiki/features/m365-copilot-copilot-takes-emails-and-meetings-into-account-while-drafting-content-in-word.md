@@ -46,7 +46,7 @@ sources:
   - title: "What's new in Microsoft 365 Copilot in Word at Ignite 2024"
     url: "https://techcommunity.microsoft.com/blog/microsoft-copilot-blog/what%E2%80%99s-new-in-microsoft-365-copilot-in-word-at-ignite-2024/4303448"
     kind: "blog"
-  - title: "Which users hold a Microsoft 365 Copilot licence, which includes grounding in emails and meetings (Microsoft 365 admin center)"
+  - title: "Assign or unassign licenses for users in the Microsoft 365 admin center"
     url: "https://learn.microsoft.com/microsoft-365/admin/manage/assign-licenses-to-users"
     kind: "learn"
   - title: "Which users hold a Microsoft 365 Copilot licence, which includes grounding in emails and meetings (PowerShell)"
@@ -78,7 +78,7 @@ controls:
     scope: "tenant"
     ui:
       surface: "Microsoft Purview portal"
-      path: "Data Loss Prevention > Policies > + Create policy > Custom > Custom policy > Locations > Microsoft Copilot, Copilot Chat, and Copilot Cowork > Content contains > Sensitivity labels > Prevent Copilot and Cowork from processing content"
+      path: "Data Loss Prevention > Policies > + Create policy > Custom > Custom policy > Locations > Microsoft Copilot, Copilot Chat, and Copilot Cowork"
       docs: "https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about"
     api:
       kind: "powershell"
@@ -100,19 +100,23 @@ changes:
     note: "Corrected after the independent check: removed unsupported statements on delegated-access oversharing and on Copilot only writing into the document, narrowed the Work IQ note, extended the Purview DLP path to the label condition and action, and dropped the DLP activity review step."
   - date: "2026-12-05"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 78 statements contradicted, 2 unconfirmed; taken offline until corrected"
-version: 2
+  - date: "2026-12-05"
+    note: "Corrected after the independent check: shortened the Purview DLP path to end at the Copilot location, reworded today's drafting behaviour and the DLP help-desk note, and extended the licence review step to the product page with the group-based assignment caveat."
+  - date: "2026-12-05"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 72 statements not yet confirmed"
+version: 3
 verification:
-  status: "held"
+  status: "verified-with-gaps"
   date: "2026-12-05"
-  version: 2
+  version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 78
-  confirmed: 75
-  unconfirmed: 2
-  contradicted: 1
-  attempts: 2
-  hash: "b74c5ec2d370a84c21a5b6dd237ad1f9"
+  claims: 72
+  confirmed: 72
+  unconfirmed: 0
+  contradicted: 0
+  attempts: 0
+  hash: "3204dd446c244eaf074e24c362c35d07"
 ---
 
 ## What's changing
@@ -125,7 +129,7 @@ The roadmap item is **In development** for Worldwide (Standard Multi-Tenant), we
 
 ## Why it matters
 
-Today the user decides which emails and meetings a Word draft is built from. Under this change Copilot would make that choice, so content from a mailbox or meeting can appear in a document the user later shares more widely than the original email or meeting was. Copilot only surfaces organisational data the user can at least view, so this does not widen access. It does widen what reaches a document without a deliberate choice.
+Today, users can explicitly reference emails and meetings when drafting with Copilot in Word ([2025 Microsoft 365 Copilot release notes](https://learn.microsoft.com/microsoft-365/copilot/previous-year-release-notes)). Under this change Copilot would take them into account without the user referencing them, so content from a mailbox or meeting can appear in a document the user later shares more widely than the original email or meeting was. Copilot only surfaces organisational data the user can at least view, so this does not widen access. It does widen what reaches a document without a deliberate choice.
 
 Microsoft has not stated whether this arrives on by default. No source says existing Draft with Copilot behaviour stays as it is, so plan as if licensed users will get it. The controls you have today are general ones: who holds a Microsoft 365 Copilot licence, and Purview data loss prevention (DLP) policies that stop Copilot processing labelled files and emails. Check those before Microsoft gives a new date.
 
@@ -143,7 +147,7 @@ Microsoft has not stated whether this arrives on by default. No source says exis
 - The roadmap describes no sending, scheduling or other action.
 
 **Change & support**
-- Users may not know why a draft mentions a meeting or email they did not reference. Expect questions to the help desk, especially where a DLP policy silently drops items.
+- Users may not know why a draft mentions a meeting or email they did not reference. Expect questions to the help desk, especially where a DLP policy excludes source content.
 - The roadmap target (March CY2025) has passed while the item is still In development, so the arrival date is unclear.
 
 ## Cost and licensing
@@ -168,7 +172,7 @@ Microsoft has not stated whether this arrives on by default. No source says exis
 ## Governance guidance
 
 ### Before rollout
-- List who holds a Microsoft 365 Copilot licence (Microsoft 365 admin center > Billing > Licenses) so you know which Word for the web users would get this behaviour.
+- List who holds a Microsoft 365 Copilot licence (Microsoft 365 admin center > Billing > Licenses > product) so you know which Word for the web users would get this behaviour. Group-based assignments show the group rather than its individual members.
 - Check whether a Purview DLP policy for the **Microsoft Copilot, Copilot Chat, and Copilot Cowork** location already excludes your most sensitive labels. If not, have a Purview Data Security AI Admin create one in simulation first.
 - Confirm the tenant holds the E5-level licensing that the Purview service description lists for DLP that restricts Copilot from processing files and emails.
 - Tell meeting owners that labelled calendar invites are not covered by that DLP policy.
@@ -190,7 +194,7 @@ Microsoft has not stated whether this arrives on by default. No source says exis
 <tbody>
 <tr><td data-label="Control"><strong>Whether this automatic email and meeting context can be turned off on its own in Word</strong><br><small>Tenant</small><br><small class="controls__note">Not documented at the time of writing (December 2026). Draft with Copilot itself is not affected by this row.</small></td><td data-label="Admin UI"><em class="controls__gap">Not yet documented</em></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
 <tr><td data-label="Control"><strong>Which users hold a Microsoft 365 Copilot licence, which includes grounding in emails and meetings</strong><br><small>User</small><br><small class="controls__note">Needs at least License Administrator or User Administrator. Governs the whole licensed Copilot experience, not this Word behaviour alone.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Billing › Licenses › product › Assign licenses <a href="https://learn.microsoft.com/microsoft-365/admin/manage/assign-licenses-to-users" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-MgUserLicense -UserId $userUPN -AddLicenses @{SkuId = &quot;&lt;SkuId&gt;&quot;} -RemoveLicenses @()</code> <a href="https://learn.microsoft.com/microsoft-365/enterprise/assign-licenses-to-user-accounts-with-microsoft-365-powershell" rel="noopener" class="controls__docs">Learn</a></td></tr>
-<tr><td data-label="Control"><strong>Which labelled files and emails Copilot may not process, including in Copilot in Word</strong><br><small>Tenant</small><br><small class="controls__note">Add a rule with Content contains &gt; Sensitivity labels and the action Prevent Copilot and Cowork from processing content. Covers emails sent on or after 1 January 2025; calendar invites aren't supported.</small></td><td data-label="Admin UI"><strong>Microsoft Purview portal</strong><br>Data Loss Prevention › Policies › + Create policy › Custom › Custom policy › Locations › Microsoft Copilot, Copilot Chat, and Copilot Cowork › Content contains › Sensitivity labels › Prevent Copilot and Cowork from processing content <a href="https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>New-DLPComplianceRule -Name &quot;Copilot Rule&quot; -Policy &quot;Copilot Policy&quot; -AdvancedRule $advrule -RestrictAccess @(@{setting=&quot;ExcludeContentProcessing&quot;;value=&quot;Block&quot;})</code> <a href="https://learn.microsoft.com/powershell/module/exchangepowershell/new-dlpcompliancepolicy?view=exchange-ps" rel="noopener" class="controls__docs">Learn</a></td></tr>
+<tr><td data-label="Control"><strong>Which labelled files and emails Copilot may not process, including in Copilot in Word</strong><br><small>Tenant</small><br><small class="controls__note">Add a rule with Content contains &gt; Sensitivity labels and the action Prevent Copilot and Cowork from processing content. Covers emails sent on or after 1 January 2025; calendar invites aren't supported.</small></td><td data-label="Admin UI"><strong>Microsoft Purview portal</strong><br>Data Loss Prevention › Policies › + Create policy › Custom › Custom policy › Locations › Microsoft Copilot, Copilot Chat, and Copilot Cowork <a href="https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>New-DLPComplianceRule -Name &quot;Copilot Rule&quot; -Policy &quot;Copilot Policy&quot; -AdvancedRule $advrule -RestrictAccess @(@{setting=&quot;ExcludeContentProcessing&quot;;value=&quot;Block&quot;})</code> <a href="https://learn.microsoft.com/powershell/module/exchangepowershell/new-dlpcompliancepolicy?view=exchange-ps" rel="noopener" class="controls__docs">Learn</a></td></tr>
 </tbody>
 </table>
 
@@ -214,12 +218,8 @@ cost: Low. Grounding in emails and meetings is part of the Microsoft 365 Copilot
 impact: Medium. Users with a Microsoft 365 Copilot licence who draft in Word for the web would notice different, more personal drafts. Admins and compliance teams need to check what those drafts can draw on.
 -->
 
-<!-- verifier-findings (2026-12-05, held; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-05, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, major] Why it matters: first sentence / behaviour: Today the user decides which emails and meetings a Word draft is built from. | Found: Searched: Copilot in Word draft automatic references emails meetings frequently asked questions current behavior. Read 2025 release notes, Ignite 2024 Word blog and overview; manual reference support does not establish exclusive user selection today. | Fix: Replace the sentence with: 'Today, users can explicitly reference emails and meetings when drafting with Copilot in Word.' Keep the existing release-notes citation.
-- [unsupported, major] Risk assessment: Change & support / behaviour: DLP silently drops items in this drafting scenario. | Found: Searched: create DLP policy sensitivity labels Copilot locations. Read Copilot DLP conditions, citations and policy-tip sections. Labelled items may remain in citations; the page does not establish silent filtering for automatic Word drafting. | Fix: Replace 'especially where a DLP policy silently drops items' with 'especially where a DLP policy excludes source content'.
-- [contradicted, blocker] controls[2].ui; Governance controls: DLP row / admin-path: The printed Purview path reaches the label condition and processing action directly after the Copilot location. | Found: On the Define policy settings page, the Create or customize advanced DLP rules option should already be selected. Select Next. On the Customize advanced DLP rules page, select + Create rule. ... Select Add condition ... Select Add > Sensitivity labels | Fix: Shorten controls[2].ui.path and the rendered path to 'Data Loss Prevention > Policies > + Create policy > Custom > Custom policy > Locations > Microsoft Copilot, Copilot Chat, and Copilot Cowork', which the existing cited Copilot page documents. Keep the existing note specifying Content contains > Sensitivity labels and Prevent Copilot and Cowork from processing content; do not present those rule settings as navigation directly from Locations. | Source: https://learn.microsoft.com/purview/dlp-create-policy-spo-odb-external
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Governance guidance: Before rollout, first bullet / admin-path: Billing > Licenses is the admin-center starting point for reviewing who holds a Copilot licence. | Found: In the admin center, go to the Billing > Licenses page. Select a product. ... If a license is assigned directly to a user, the user appears individually in the list of assignments for that product. | Fix: Extend the first checklist bullet's path to 'Microsoft 365 admin center > Billing > Licenses > product'. Add: 'Group-based assignments show the group rather than its individual members.' The cited assignment page states both qualifications. | Source: https://learn.microsoft.com/microsoft-365/admin/manage/assign-licenses-to-users
+- [supported, minor] controls[2].ui; Governance controls: DLP row / admin-path: The Purview path through Data Loss Prevention, Policies, Create policy, Custom, Custom policy and Locations reaches the Copilot policy location. | Found: Go to Data Loss Prevention > Policies and select + Create policy. ... Select the Custom template, then Custom policy. ... On the Locations page, set the Microsoft Copilot, Copilot Chat, and Copilot Cowork location to on. | Fix: Clarify that the printed path ends at selecting the policy location, not at the label-exclusion setting. Retain the existing note giving the remaining configuration: 'Add a rule with Content contains > Sensitivity labels and the action Prevent Copilot and Cowork from processing content.' The cited Learn page supports both parts. | Source: https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about
 -->

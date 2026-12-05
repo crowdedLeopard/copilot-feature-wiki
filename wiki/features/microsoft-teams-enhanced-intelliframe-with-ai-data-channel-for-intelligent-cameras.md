@@ -54,7 +54,7 @@ controls:
       docs: "https://learn.microsoft.com/microsoftteams/rooms/teams-rooms-people-recognition"
     api:
       kind: "powershell"
-      call: "Set-CsTeamsMeetingPolicy -Identity <policy name> -RoomPeopleNameUserOverride On"
+      call: "Set-CsTeamsMeetingPolicy -Identity <policy name> -RoomPeopleNameUserOverride On -RoomAttributeUserOverride Attribute"
       docs: "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmeetingpolicy"
     note: "Portal path is the device setting; the PowerShell call is the meeting-policy alternative, which Learn says will be retired. Documented for IntelliFrame people recognition, not confirmed for the AI data channel."
   - governs: "Which users can enrol their face and voice profiles"
@@ -97,19 +97,23 @@ changes:
     note: "Roadmap target moved to February CY2027; MC1442614 now gives a Worldwide rollout from early to late February 2027 (previously mid-January to early February)."
   - date: "2026-12-05"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 76 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 4
+  - date: "2026-12-05"
+    note: "Corrected the meeting-policy command for people recognition to set RoomAttributeUserOverride to Attribute as well as RoomPeopleNameUserOverride to On, as the cmdlet reference requires."
+  - date: "2026-12-05"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 77 statements confirmed"
+version: 5
 verification:
-  status: "held"
+  status: "verified"
   date: "2026-12-05"
-  version: 4
+  version: 5
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 76
-  confirmed: 75
+  claims: 77
+  confirmed: 77
   unconfirmed: 0
-  contradicted: 1
-  attempts: 1
-  hash: "a2d59a7d844576efd40be25bdd3c340d"
+  contradicted: 0
+  attempts: 0
+  hash: "4a6781541ce7b6164e13fb83e19bfca6"
 ---
 
 ## What's changing
@@ -172,7 +176,7 @@ Neither the roadmap item nor MC1442614 names a separate charge or meter for the 
 - Inventory Teams Rooms on Windows to find rooms with a Teams Rooms Pro licence and IC 2.0 cameras, using aka.ms/teamsdevices as MC1442614 recommends.
 - Decide whether people recognition should be allowed in those rooms, and who owns that decision given the local-law duties the IntelliFrame page describes.
 - Check the Teams AI policy (`CsTeamsAIPolicy`) to see who can enrol their face and voice, and change it for the users who should not.
-- Check each room's Recognition setting in the Teams Rooms Pro Management Portal, or the meeting policy value that the page documents as the alternative.
+- Check each room's Recognition setting in the Teams Rooms Pro Management Portal, or the meeting policy values (`RoomPeopleNameUserOverride` and `RoomAttributeUserOverride`) that the cmdlet reference documents as required for people recognition.
 
 ### At rollout
 
@@ -193,7 +197,7 @@ Neither the roadmap item nor MC1442614 names a separate charge or meter for the 
 <table class="controls">
 <thead><tr><th>Control</th><th>Admin UI</th><th>API and automation</th></tr></thead>
 <tbody>
-<tr><td data-label="Control"><strong>Whether a room identifies in-room people by face (people recognition)</strong><br><small class="controls__note">Portal path is the device setting; the PowerShell call is the meeting-policy alternative, which Learn says will be retired. Documented for IntelliFrame people recognition, not confirmed for the AI data channel.</small></td><td data-label="Admin UI"><strong>Teams Rooms Pro Management Portal</strong><br>Rooms › Settings › Recognition › Configure with device settings › Face Recognition <a href="https://learn.microsoft.com/microsoftteams/rooms/teams-rooms-people-recognition" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-CsTeamsMeetingPolicy -Identity &lt;policy name&gt; -RoomPeopleNameUserOverride On</code> <a href="https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmeetingpolicy" rel="noopener" class="controls__docs">Learn</a></td></tr>
+<tr><td data-label="Control"><strong>Whether a room identifies in-room people by face (people recognition)</strong><br><small class="controls__note">Portal path is the device setting; the PowerShell call is the meeting-policy alternative, which Learn says will be retired. Documented for IntelliFrame people recognition, not confirmed for the AI data channel.</small></td><td data-label="Admin UI"><strong>Teams Rooms Pro Management Portal</strong><br>Rooms › Settings › Recognition › Configure with device settings › Face Recognition <a href="https://learn.microsoft.com/microsoftteams/rooms/teams-rooms-people-recognition" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-CsTeamsMeetingPolicy -Identity &lt;policy name&gt; -RoomPeopleNameUserOverride On -RoomAttributeUserOverride Attribute</code> <a href="https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmeetingpolicy" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Which users can enrol their face and voice profiles</strong><br><small>User</small><br><small class="controls__note">Enrolment is enabled by default except in tenants with Education licences, where voice and face enrolment is disabled; users still opt in. A custom policy can be assigned to specific users with New-CsTeamsAIPolicy and Grant-CsTeamsAIPolicy.</small></td><td data-label="Admin UI"><em class="controls__gap">Not yet documented</em></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-CsTeamsAIPolicy -Identity Global -EnrollFace Disabled</code> <a href="https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsaipolicy" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Tenant-wide or per-room switch for the enhanced IntelliFrame AI data channel</strong><br><small class="controls__note">No dedicated control is documented at the time of writing (December 2026).</small></td><td data-label="Admin UI"><em class="controls__gap">Not yet documented</em></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
 </tbody>
@@ -214,10 +218,4 @@ The recognition page documents two ways to set recognition and recommends device
 risk: Medium. The people labels depend on face recognition, and Microsoft says the feature is enabled by default; Learn documents recognition and enrolment settings but does not yet describe the AI data channel itself.
 cost: Low. The roadmap item says the capabilities are available with Teams Rooms Pro and neither it nor MC1442614 names a separate charge; the indirect cost is Pro licences and certified cameras for rooms that lack them.
 impact: Medium. Only rooms with Teams Rooms Pro and certified AI-capable cameras change, but in-room and remote participants in those rooms all see the new framing and labels.
--->
-
-<!-- verifier-findings (2026-12-05, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] controls[0].api; Governance controls table; Governance guidance: Before rollout / command: Set-CsTeamsMeetingPolicy -Identity <policy name> -RoomPeopleNameUserOverride On is the meeting-policy alternative for enabling a room's people recognition. | Found: Enabling people recognition requires the tenant CsTeamsMeetingPolicy roomPeopleNameUserOverride to be "On" and roomAttributeUserOverride to be Attribute for allowing individual voice and face profiles to be used for recognition in meetings. | Fix: Replace controls[0].api.call and its rendered table call with 'Set-CsTeamsMeetingPolicy -Identity <policy name> -RoomPeopleNameUserOverride On -RoomAttributeUserOverride Attribute'. The cited reference requires both settings; the omitted parameter directly enables use of the recognition profiles. | Source: https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmeetingpolicy
 -->

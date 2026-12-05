@@ -90,7 +90,7 @@ controls:
       kind: "graph"
       call: "PATCH /beta/copilot/costManagement/spendingPolicies/{id}"
       docs: "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/cost-management/spendingpolicy-update"
-    note: "Beta, delegated only. The request body can update periodLimit, perUserLimit and billingMethods. Adding pay-as-you-go funding also needs a complete billingInstrument (billingSubscriptionId, billingResourceGroup, billingRegion)."
+    note: "Beta; supports delegated work or school accounts and application permissions, using CopilotCostManagement-Policy.ReadWrite.All. The request body can update periodLimit, perUserLimit and billingMethods."
   - governs: "Tenant switch to turn Work IQ Listen on"
     scope: "tenant"
     ui: null
@@ -98,7 +98,7 @@ controls:
     note: "The Listen page says Listen must be turned on for the tenant during the preview and to contact the Listen team."
 confidence: "medium"
 created: "2026-11-21"
-updated: "2026-12-04"
+updated: "2026-12-05"
 roadmapModified: "2026-12-04T00:17:04"
 changes:
   - date: "2026-11-21"
@@ -117,19 +117,23 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 114 statements confirmed"
   - date: "2026-12-05"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 114 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 3
+  - date: "2026-12-05"
+    note: "Corrected the spending-policy API permissions: the Graph update call supports delegated work or school accounts and application permissions, not delegated only."
+  - date: "2026-12-05"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 117 statements confirmed"
+version: 4
 verification:
-  status: "held"
+  status: "verified"
   date: "2026-12-05"
-  version: 3
+  version: 4
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 114
-  confirmed: 113
+  claims: 117
+  confirmed: 117
   unconfirmed: 0
-  contradicted: 1
-  attempts: 1
-  hash: "6e7635ae56e9ee76e001c0150faf1b0b"
+  contradicted: 0
+  attempts: 0
+  hash: "e9693cda61b96f4be7e29e78ac642dd0"
 ---
 
 ## What's changing
@@ -225,7 +229,7 @@ Microsoft has not stated what happens on arrival at general availability; the Le
 <tbody>
 <tr><td data-label="Control"><strong>Whether the Work IQ MCP server, which Listen runs through, is available</strong><br><small>Tenant</small><br><small class="controls__note">AI Administrator role. Applies to the entire Work IQ MCP server, not to Listen alone.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Agents › Tools › Work IQ MCP › Block <a href="https://learn.microsoft.com/power-platform/admin/business-applications-work-iq/manage-ai-experience-access" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
 <tr><td data-label="Control"><strong>Work IQ MCP tenant policy for MCP tool requests</strong><br><small>Tenant</small><br><small class="controls__note">On or off for the tenant; can take up to 24 hours to apply. Policy cannot grant access beyond the user's own. The Policy tab is shown when available; review the current policy state there, then turn policy on or off as needed.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Agents › Tools › Work IQ MCP › Policy <a href="https://learn.microsoft.com/microsoft-365/copilot/extensibility/work-iq/mcp/policy-governance-mcp" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
-<tr><td data-label="Control"><strong>Copilot Credit spending and consumption for Work IQ API</strong><br><small>Tenant</small><br><small class="controls__note">Beta, delegated only. The request body can update periodLimit, perUserLimit and billingMethods. Adding pay-as-you-go funding also needs a complete billingInstrument (billingSubscriptionId, billingResourceGroup, billingRegion).</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Copilot › Cost management <a href="https://learn.microsoft.com/microsoft-365/copilot/usage-based-billing-overview-copilot-credits" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>Microsoft Graph</strong><br><code>PATCH /beta/copilot/costManagement/spendingPolicies/{id}</code> <a href="https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/cost-management/spendingpolicy-update" rel="noopener" class="controls__docs">Learn</a></td></tr>
+<tr><td data-label="Control"><strong>Copilot Credit spending and consumption for Work IQ API</strong><br><small>Tenant</small><br><small class="controls__note">Beta; supports delegated work or school accounts and application permissions, using CopilotCostManagement-Policy.ReadWrite.All. The request body can update periodLimit, perUserLimit and billingMethods.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Copilot › Cost management <a href="https://learn.microsoft.com/microsoft-365/copilot/usage-based-billing-overview-copilot-credits" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>Microsoft Graph</strong><br><code>PATCH /beta/copilot/costManagement/spendingPolicies/{id}</code> <a href="https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/cost-management/spendingpolicy-update" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Tenant switch to turn Work IQ Listen on</strong><br><small>Tenant</small><br><small class="controls__note">The Listen page says Listen must be turned on for the tenant during the preview and to contact the Listen team.</small></td><td data-label="Admin UI"><em class="controls__gap">Not yet documented</em></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
 </tbody>
 </table>
@@ -234,7 +238,7 @@ No Listen-specific switch, setting or admin API is documented, so the controls a
 
 The tenant policy applies across the tenant and can take up to 24 hours to take effect. Policy cannot grant access beyond what the signed-in user is already allowed to access. Listen creates subscriptions with `create_entity`. Work IQ MCP tenant policy evaluates each tool request and blocks mutation operations by default; administrators can enable supported creation requests through tenant policy. Exact policy behaviour can depend on tenant configuration.
 
-The spending policy call is a Microsoft Graph /beta/ call and supports delegated permissions only; the request body can update periodLimit and perUserLimit. A spending policy defines limits, not a reserved credit allocation; repeated retries will not resolve an exhausted spending limit.
+The spending policy call is a Microsoft Graph /beta/ call and supports delegated work or school accounts and application permissions; the request body can update periodLimit and perUserLimit. A spending policy defines limits, not a reserved credit allocation; repeated retries will not resolve an exhausted spending limit.
 
 ## Open questions
 
@@ -247,10 +251,4 @@ The spending policy call is a Microsoft Graph /beta/ call and supports delegated
 risk: Medium. Listen wakes a developer's HTTPS endpoint on mail, chat, file and meeting conditions, and the agent then reads that user's context through Work IQ. The guide lists the approval step before visible actions among components the developer builds.
 cost: Variable. The meter is Copilot Credits: Listen uses existing Work IQ rates, and fetching events and related content is charged as standard Work IQ tool calls. Notifications are not charged during the preview.
 impact: Low. In the documented preview, the people who notice are developers and admins setting it up; each subscription covers one user's own events.
--->
-
-<!-- verifier-findings (2026-12-05, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] controls[2].note; Governance controls: spending row and final paragraph / command: The spending-policy update call supports delegated permissions only. | Found: Delegated (work or school account) | CopilotCostManagement-Policy.ReadWrite.All | Not supported. ... Application | CopilotCostManagement-Policy.ReadWrite.All | Not supported. | Fix: Replace 'Beta, delegated only.' in the row note and rendered table with 'Beta; supports delegated work or school accounts and application permissions, using CopilotCostManagement-Policy.ReadWrite.All.' Replace 'supports delegated permissions only' in the final Governance controls paragraph with 'supports delegated work or school accounts and application permissions'. Reference: https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/cost-management/spendingpolicy-update. | Source: https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/cost-management/spendingpolicy-update
 -->

@@ -82,18 +82,22 @@ changes:
     note: "Corrected after verification: removed the unsupported claim that the target moved from November CY2026; the page now gives only the current roadmap target, March CY2027."
   - date: "2026-12-05"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 0 of 56 statements contradicted, 1 unconfirmed; taken offline until corrected"
-version: 5
+  - date: "2026-12-05"
+    note: "Corrected after verification: the current roadmap target is March CY2027; the Planner Agent switch is now split into an organisation-wide row and a security-group row. This replaces the earlier 2026-12-05 target-date note, which named an earlier target no source supports."
+  - date: "2026-12-05"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 56 statements confirmed"
+version: 6
 verification:
-  status: "held"
+  status: "verified"
   date: "2026-12-05"
-  version: 5
+  version: 6
   model: "gpt-6.1-sol"
   engine: "copilot"
   claims: 56
-  confirmed: 55
-  unconfirmed: 1
+  confirmed: 56
+  unconfirmed: 0
   contradicted: 0
-  attempts: 2
+  attempts: 0
   hash: "c68b7eb7413a570975c34ee47b329aa7"
 ---
 
@@ -188,10 +192,4 @@ Security group access depends on a valid group ID: Learn says that if the ID is 
 risk: Low. The roadmap describes saving a filter for reuse on plans, and Microsoft documents no new data source, action or permission for it; the existing Planner Agent access setting governs the chat it sits in.
 cost: Low. The only cost the sources show is admin time and user communication. Planner Agent in Planner already requires a Microsoft Copilot licence; nothing specific to saved filters is published.
 impact: Low. Only users of Planner Agent chat in premium plans would notice a convenience change inside the chat; other Planner users see nothing new.
--->
-
-<!-- verifier-findings (2026-12-05, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, blocker] front matter: changes, 2026-12-05 target-date change note / date: The target date moved from November CY2026 to March CY2027. | Found: Searched: "566314" "November". Read the supplied roadmap record and Copilot release notes, searching the latter for 566314 and saved filters. The record states only March CY2027; no source read establishes an earlier November CY2026 target. | Fix: Replace the change note with: "The current roadmap target is March CY2027; the Planner Agent switch is now split into an organisation-wide row and a security-group row." This removes the unestablished earlier date that remains in the page's history.
 -->
